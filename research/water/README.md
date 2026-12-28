@@ -72,6 +72,10 @@ Die meisten Inlandspunkte stammen aus Region 3. Dort allein sind es 9,5 % an der
 
 Die 389 Radarquadrate und ihre Ähnlichkeitswerte bleiben gleich. Nur ihre Gruppenzugehörigkeit wechselt. Bei den anderen Pegeln sind die Vergleichsgruppen noch kleiner. Künftig sollten neue, gleich große Gruppen je Region und je Geländeart vor der Auswertung festgelegt und zusätzlich aus einer anderen Blickrichtung geprüft werden.
 
+## Zweite Blickrichtung
+
+[Zwei Felder erreichen je zwei Schwellen.](recheck.md) Die Suchfenster überlappen sich stark. Für eines der Felder fehlt das rechte Radarbild, beim anderen wiederholen sich die Ähnlichkeitswerte dort nicht. [Bilder und Messungen öffnen](recheck.md)
+
 ## Nachvollziehen
 
 ```sh

@@ -1,0 +1,62 @@
+[
+  {
+    "tile": "1-6",
+    "cell": [
+      5,
+      0
+    ],
+    "center": [
+      52.47702,
+      355.21641
+    ],
+    "zone": "water",
+    "Left": {
+      "sha256": "3aec891ef8cb7187efbcd11732f7b07d0dd73e577ca1ecda6f0a51b735c8bb4b",
+      "valid": 65536,
+      "score": [
+        0.550153,
+        0.296594,
+        0.735367
+      ]
+    },
+    "Right": {
+      "sha256": "e139eeac793146caccdfa4f6735bc1d16e81a96c57916084e501ffec5acd1c2a",
+      "valid": 0,
+      "score": [
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "tile": "3-3",
+    "cell": [
+      2,
+      2
+    ],
+    "center": [
+      -55.28918,
+      13.7509
+    ],
+    "zone": "buffer",
+    "Left": {
+      "sha256": "649dc99752ee70aac4282993b3e47ad25591759df31f361ed6c103be9e1087b3",
+      "valid": 65536,
+      "score": [
+        0.527976,
+        0.284629,
+        0.796589
+      ]
+    },
+    "Right": {
+      "sha256": "1b4132b5c8920bb7a6293da9a0cccaacb193d655e3440283059711c5b3e7c18a",
+      "valid": 65536,
+      "score": [
+        0.096499,
+        -0.08573,
+        -0.575999
+      ]
+    }
+  }
+]

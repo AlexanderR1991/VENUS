@@ -1,0 +1,20 @@
+name: Check Magellan map inputs
+on:
+  push:
+    branches: ['site/venus-a3-globus']
+permissions:
+  contents: read
+jobs:
+  exhibit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Confirm exact Venus textures and coverage masks
+        run: |
+          git ls-tree -l HEAD -- atlas/surface.jpg atlas/surface-valid.png atlas/gtdr.png
+          file atlas/surface.jpg atlas/surface-valid.png atlas/gtdr.png
+          sha256sum atlas/surface.jpg atlas/surface-valid.png atlas/gtdr.png

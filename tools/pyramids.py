@@ -75,12 +75,9 @@ def face_score(image, mask, x, y, side, angle):
 
 def outlines(a):
     smooth = cv.GaussianBlur(a, (5, 5), 1.15)
-    mean, std = cv.meanStdDev(smooth)
-    if std.item() < 1e-5:
-        return
-    lo = mean.item()-2.5*std.item()
-    img = np.clip((smooth-lo)*(51/std.item()), 0, 255).astype('uint8')
-    edge = cv.Canny(img, 55, 120, L2gradient=True)
+    # Fixed DN thresholds keep the same contour independent of the tile histogram.
+    img = np.clip(smooth, 0, 255).astype('uint8')
+    edge = cv.Canny(img, 32, 70, L2gradient=True)
     edge = cv.morphologyEx(edge, cv.MORPH_CLOSE, np.ones((3, 3), 'uint8'))
     for contour in cv.findContours(edge, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE)[0]:
         area = cv.contourArea(contour)
@@ -102,7 +99,11 @@ def outlines(a):
 
 # DEM: project out constant and planar slopes from BOTH observations and
 # templates. Compare on identical pixel support, allowing each model its own size.
-Y, X = np.mgrid[-16:17, -16:17].reshape(2, -1).astype('f')
+# The field must include the foot and undisturbed surroundings. Otherwise a
+# crop of the apex fits many base sizes exactly after the offset is removed.
+PAD = 30
+Y, X = np.mgrid[-PAD:PAD+1, -PAD:PAD+1].reshape(2, -1).astype('f')
+DY, DX = Y.astype(int), X.astype(int)
 PLANE = np.stack((np.ones_like(X), X, Y))
 PLANE /= np.linalg.norm(PLANE, axis=1, keepdims=True)
 
@@ -132,7 +133,7 @@ def bank():
 def peaks(a, counts):
     # Propose compact local highs in compiled box/morphological filters.
     # Use relative relief so an arbitrary elevation datum has no effect.
-    if min(a.shape) < 33:
+    if min(a.shape) < 2*PAD+1:
         return
     a = a - a.mean()
     inner = cv.blur(a, (3, 3))
@@ -140,8 +141,8 @@ def peaks(a, counts):
     var = np.maximum(cv.blur(a*a, (33,33))-mid*mid, 0)
     high = (inner == cv.dilate(inner, np.ones((17,17), 'uint8')))
     high &= (inner-mid) > 1.6*np.sqrt(var) + 1e-5
-    y, x = np.where(high[16:-16,16:-16])
-    x, y = x+16, y+16
+    y, x = np.where(high[PAD:-PAD,PAD:-PAD])
+    x, y = x+PAD, y+PAD
     keep = np.ones(len(x), bool)
     for dx, dy in ((10,0), (-10,0), (0,10), (0,-10)):
         keep &= (inner[y,x]-inner[y+dy,x+dx]) > .45*(inner[y,x]-mid[y,x])
@@ -153,7 +154,7 @@ def peaks(a, counts):
     models, norm, params = bank()
     for start in range(0, len(x), 256):
         cx, cy = x[start:start+256], y[start:start+256]
-        patch = a[cy[:,None]+Y.astype(int), cx[:,None]+X.astype(int)]
+        patch = a[cy[:,None]+DY, cx[:,None]+DX]
         z = detrend(patch)
         strength = z @ models
         corr = np.maximum(0, strength) / np.maximum(np.linalg.norm(z, axis=1)[:,None], 1e-8)
@@ -187,14 +188,15 @@ def scan_tile(grid, kind, max_side, counts):
                     continue
                 if score is not None:
                     measures = dict(score=score)
-            elif not complete(mask, x, y, max(17*step, .73*side+step)):
+            elif not complete(mask, x, y, (PAD+.5)*step):
                 measures = None
             if measures is None:
                 counts['masked_or_border'] += 1
                 continue
             yield dict(x=x, y=y, side_px=side, deg=angle, **measures)
         h, w = a.shape
-        a = cv.resize(a[:h//2*2,:w//2*2], (w//2, h//2), interpolation=cv.INTER_AREA)
+        if step*40 <= max_side:
+            a = cv.resize(a[:h//2*2,:w//2*2], (w//2, h//2), interpolation=cv.INTER_AREA)
 
 
 def suppress(rows, max_side):
@@ -218,7 +220,8 @@ def scan(read, shape, kind, max_side=160, tile=1024):
     align = max(levels(max_side))
     if tile < 64 or tile % align:
         raise ValueError('tile must be >=64 and aligned with the largest scale')
-    halo = math.ceil((max_side+4*align)/align)*align
+    # Keep whole filter footprints and the same sampling phase across windows.
+    halo = (PAD+2)*align if kind == 'dem' else math.ceil(max_side/align+5)*align
     h, w = shape
     rows, counts = [], Counter()
     for y in range(0, h, tile):

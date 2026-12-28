@@ -1,0 +1,43 @@
+name: Venus public page
+on:
+  push:
+    branches: [main, site/venus-zuhause]
+    paths: ['site/**', 'tools/check_site.py', '.github/workflows/site.yml']
+  pull_request:
+    paths: ['site/**', 'tools/check_site.py', '.github/workflows/site.yml']
+  workflow_dispatch:
+    inputs:
+      live:
+        type: boolean
+        description: Check the published site
+        default: false
+  deployment_status:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event_name == 'deployment_status' && 'main' || github.sha }}
+      - name: Check both editions and the full atlas
+        env:
+          CHECK_PUBLISHED: ${{ github.event_name == 'deployment_status' || inputs.live }}
+        run: |
+          echo "SITE_TREE $(git rev-parse HEAD:site)"
+          python -m pip install playwright==1.66.1
+          if [ "$CHECK_PUBLISHED" = "true" ]; then
+            for delay in 0 10 20 30; do
+              sleep "$delay"
+              if python tools/check_site.py --live; then exit 0; fi
+            done
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/preview"
+          ln -s "$PWD/site" "$RUNNER_TEMP/preview/VENUS"
+          python -m http.server 8000 --bind 127.0.0.1 --directory "$RUNNER_TEMP/preview" >/dev/null 2>&1 &
+          python tools/check_site.py

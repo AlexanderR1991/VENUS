@@ -1,5 +1,9 @@
 # VENUS · Atlas 01
 
+[**Hat jemand ein Teleskop?**](https://alexanderr1991.github.io/VENUS/) · [Unsere Geschichte](https://alexanderr1991.github.io/VENUS/#geschichte) · [Zuhause 🏠](https://alexanderr1991.github.io/VENUS/#zuhause) · [English](https://alexanderr1991.github.io/VENUS/en.html)
+
+Wir suchen eine zweite Radaransicht von Maxwell Montes A3. Die [öffentliche Seite](site/) erzählt den Weg von der ersten Frage in Gizeh bis zu den Kontrollen. [Bildnachweise und Lizenzen](site/CREDITS.md).
+
 **Sieben Orte auf der Venus, vom Planeten bis zu einzelnen Radaraufnahmen.** Der Globus verbindet Magellans Radarbilder mit getrennt gemessenen Höhen. Im Atlas kannst du 56 Felder ansteuern und bei Maat Mons und Adivar zwischen zwei Radarblicken umschalten.
 
 [**Offline-Atlas speichern · HTML**](https://github.com/AlexanderR1991/VENUS/raw/refs/heads/main/VENUS-01.html) · [**Blender-Modell herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/VENUS/main/models/VENUS-01.blend) · [**Mustersuche 01**](research/README.md)
@@ -70,3 +74,9 @@ Die ausgelieferten Karten genügen für die Auswertung. Für die verwendeten Pyt
 - `tools/heights.py` und `tools/blender.py` erzeugen das 3D-Modell. Die Tests prüfen die Koordinaten, die registrierten Bilder und die Browserfunktionen.
 
 Daten und Bildnachweise · NASA/JPL, Magellan Team, PDS Geosciences Node und USGS Astrogeology Science Center. Dieses unabhängige Projekt ist kein Angebot der beteiligten Raumfahrtbehörden.
+
+## GitHub Pages
+
+Die veröffentlichte Fassung entspricht dem Inhalt von `site/` im geprüften Stand. Der separate Branch `gh-pages` enthält nur diesen Verzeichnisbaum. Für eine neue Ausgabe nach grünen Prüfungen den Baum `main:site` als nächsten Commit auf `gh-pages` übernehmen. Keine Zugangsdaten, Datenauswertung oder serverseitigen Dienste sind im Browser nötig.
+
+Die Seite enthält eine Kopie des eigenständigen Atlas. Bei einem neuen Atlas die veröffentlichte Kopie mit aktualisieren. Der Workflow „Venus public page“ prüft Deutsch und Englisch einschließlich Bildansicht, Koordinaten, Links und Atlas. Für die öffentliche URL kann er mit `live` erneut ausgeführt werden.

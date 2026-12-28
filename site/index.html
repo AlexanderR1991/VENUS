@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hat jemand ein Teleskop? · VENUS</title>
+<meta name="description" content="Von einer Zeichnung der Cheops-Pyramide zu zwei Richtungen im Radarbild von Maxwell Montes. Wir suchen eine zweite Aufnahme der Venusoberfläche.">
+<meta name="theme-color" content="#090c0d">
+<meta property="og:title" content="Hat jemand ein Teleskop? · VENUS">
+<meta property="og:image" content="https://alexanderr1991.github.io/VENUS/media/a3.jpg">
+<meta property="og:image:alt" content="Radarbild von Maxwell Montes A3 und die beiden geprüften Bildverschiebungen">
+<meta property="og:description" content="Wir suchen eine zweite Radaraufnahme von Maxwell Montes A3 auf der Venus.">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="media/globe.webp">
+<link rel="stylesheet" href="venus.css">
+<script defer src="venus.js"></script>
+</head>
+<body>
+<a href="#jetzt" class="skip">Zum Inhalt</a>
+<header><nav class="wrap" aria-label="Hauptmenü">
+  <a class="brand" href="#jetzt"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M12 7c14 2 19 18 12 27M18 5c12 4 17 18 11 27M7 13c14 1 17 16 11 22"/><circle cx="30" cy="9" r="2" fill="currentColor"/></svg>VENUS</a>
+  <a href="#geschichte">Unsere Geschichte</a>
+  <a href="#zuhause">Zuhause</a>
+  <a href="#mitmachen">Mitforschen</a>
+  <a href="https://github.com/AlexanderR1991/VENUS" class="git">GitHub ↗</a>
+  <a class="lang" href="en.html" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+</nav></header>
+<main id="jetzt">
+  <section class="hero" aria-labelledby="plea">
+    <div class="terrain">
+      <img src="media/maxwell-montes.png" alt="Radaraufnahme der Venus im Gebiet Maxwell Montes. A3 liegt in der oberen Reihe, drittes Feld von links." width="3634" height="768" fetchpriority="high">
+      <div class="target" aria-hidden="true"><i></i><b>A3</b><span>+</span><small>28,8 km</small></div>
+    </div>
+    <div class="intro wrap">
+      <div class="eyebrow"><em></em>Aktuelle Suche &nbsp; / &nbsp; Maxwell Montes</div>
+      <h1 id="plea">Hat jemand <br>ein <i>Teleskop?</i></h1>
+      <p>Wir suchen eine zweite Radaraufnahme von Maxwell Montes A3 auf der Venus. Bleiben die beiden schwachen Kontrastmuster auch aus einer anderen Blickrichtung erkennbar?</p>
+      <div class="actions"><a class="primary" href="#mitmachen">Eine Aufnahme beitragen ↗</a><a href="#messung">Das Bild prüfen ↓</a></div>
+    </div>
+    <div class="meta wrap"><span>MAGELLAN &nbsp; / &nbsp; NASA · JPL · USGS</span><a data-view="map" href="media/maxwell-montes.png">Radarbild öffnen ⤢</a><span>65,13706° N &nbsp; 6,32226° O</span></div>
+  </section>
+  <section class="wrap result" id="messung" aria-labelledby="question">
+    <div class="measure">
+      <div class="eyebrow">Das stabilste lokale Paar &nbsp; / &nbsp; A3</div>
+      <h2 id="question">Neunmal im selben Bild.</h2>
+      <p>Wir haben das Radarbild mit einer verschobenen Kopie verglichen. Bei zwei Verschiebungen wechselten helle und dunkle Stellen in einer bestimmten Folge. Selbst als wir den Ausschnitt neunmal unterschiedlich setzten, passte die Folge für beide Richtungen. Deshalb steht dieses Bild ganz oben.</p>
+      <p>Die Pfeile liegen 87° auseinander. Sie zeigen, wie wir die Bildkopie verschieben. Ob sich dort zwei Geländelinien treffen, wissen wir nicht.</p>
+      <div class="angles"><span>81° &nbsp; 4,95 km</span><span>168° &nbsp; 4,80 km</span></div>
+      <div class="actions"><a href="https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#venus-probe">Alle neun Ausschnitte ausprobieren ↗</a></div>
+    </div>
+    <figure>
+      <div class="crop">
+        <img src="media/maxwell.webp" width="384" height="384" alt="Quadratisches, breitenkorrigiertes Feld A3 mit hervorgehobenen Radarkontrasten">
+        <svg id="shifts" viewBox="0 0 384 384" fill="none" aria-hidden="true" stroke-width="2.25">
+          <g transform="rotate(81 192 192)" stroke="#ffbf81"><path d="M192 192v-66m-6 7 6-7 6 7"/></g>
+          <g transform="rotate(168 192 192)" stroke="#a9f3ff"><path d="M192 192v-64m-6 7 6-7 6 7"/></g>
+          <circle cx="192" cy="192" r="3" fill="white"/>
+        </svg>
+        <span>N ↑  ·  28,8 km</span>
+        <button id="switch" aria-controls="shifts" aria-pressed="true" hidden>Pfeile</button>
+      </div>
+      <figcaption>FMAP &nbsp; / &nbsp; Kontrast verstärkt · 75 m Rasterabstand</figcaption>
+    </figure>
+  </section>
+  <div class="verdict"><div class="wrap">
+    <strong>0 <span>/ 36</span></strong>
+    <div><h3>Am Bildrand änderte sich die Geschichte.</h3>
+    <p>Die neun Ausschnitte überlappen sich. In 36 auswertbaren Nachbarfeldern von Maxwell Montes und Alpha Regio wiederholte sich das jeweilige Paar kein einziges Mal. Vier weitere Felder hatten Datenlücken. Alle stammen aus demselben Radarprodukt.</p>
+    <a href="https://github.com/AlexanderR1991/VENUS/blob/bfd5d52dd88f166716185ac7bad19078b9edb00c/research/east-west/README.md">Messprotokoll der Gegenprobe ↗</a></div>
+  </div></div>
+  <section class="wrap story" id="geschichte" aria-labelledby="storytitle">
+    <div class="eyebrow">Unser Weg &nbsp; / &nbsp; Gizeh → Venus</div>
+    <h2 id="storytitle">Wie wir uns hierhergeirrt haben.</h2>
+    <ol>
+      <li><div class="step">Der Anfang</div>
+        <div><h3>„Was, wenn es um das Bauwerk selbst ging?“</h3>
+        <p>Wir wollten die Cheops-Pyramide Stein für Stein nachbauen. Beim Blick auf die Gänge und Kammern stellten wir uns ziemlich naive Fragen. Könnte man den Grundriss wie eine Platine lesen? Zeigten die Schächte auf Sterne? Und wenn ja, auf welche und wann?</p>
+        <a href="https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#sternprobe">Die Sterne über Gizeh prüfen ↗</a></div>
+      </li>
+      <li id="zuhause"><div class="step">Die Zeichnung</div>
+        <div class="origin">
+          <div><h3>Zuhause <span aria-hidden="true">🏠</span></h3>
+          <blockquote>„Und was zum Geier ist auf der Venus?“</blockquote>
+          <p>Dann sahen wir dieses Bild. Mitten im Schnitt der Pyramide blieb unser Blick an einem Wort hängen. Venus. Dieses Bild nennen wir „Zuhause“, weil hier unsere Suche auf einem anderen Planeten begann.</p>
+          <p>Hans Jelitto legte die berechneten Planetenbahnen für das Jahr 3088 über einen Pyramidenschnitt. Die Pfeile und Punkte gehören zu seinem modernen Modell. Ob die Erbauer eine solche Karte im Sinn hatten, lässt sich daraus nicht ableiten.</p>
+          <a data-view="home" href="media/zuhause.jpg">Zeichnung vergrößern ⤢</a>
+          </div>
+          <figure><a href="media/zuhause.jpg" data-view="home"><img loading="lazy" src="media/zuhause.jpg" width="2016" height="3020" alt="Hans Jelitto, Schnitt der Cheops-Pyramide mit eingezeichneten Planetenbahnen und zwei Detailansichten"></a>
+          <figcaption>© 2014–2022 Hans Jelitto · <a href="https://pyramiden-jelitto.de/p5-manual-08-2022.pdf#page=107">P5, Abb. 23, S. 93</a><br><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Originalabbildung</figcaption></figure>
+        </div>
+      </li>
+      <li><div class="step">Die große Frage</div>
+        <div><h3>„Könnten wir von dort kommen?“</h3>
+        <p>Wir stellten uns vor, eine Zivilisation müsste von Planet zu Planet ziehen. Erst Venus, dann Erde, irgendwann Mars. Ein großes Gedankenspiel. Was davon könnten wir überhaupt prüfen? Vielleicht würden wir auf Radarbildern noch eine Form erkennen, die lange überdauert.</p>
+        <p>Für eine Herkunft des Menschen von der Venus haben wir keinen Beleg. Eine geometrische Ähnlichkeit könnte das auch für sich allein nie zeigen.</p></div>
+      </li>
+      <li><div class="step">Die erste Suche</div>
+        <div><h3>„Können wir die Bilder auf den Planeten kleben?“</h3>
+        <p>Im sichtbaren Licht sehen wir vor allem die Wolken. Deshalb nahmen wir Magellans Radaraufnahmen, legten sie auf einen Globus und teilten sieben Gebiete in 56 Felder. Für die Suche nach Pyramiden prüften wir quadratische Umrisse und vier dreieckige Flächen. Kein untersuchter Kandidat erfüllte alle Kriterien.</p>
+        <a class="atlas" href="VENUS-01.html"><img src="media/globe.webp" loading="lazy" width="1050" height="1050" alt=""><span>Venus im 3D-Atlas öffnen ↗<small>Magellan C3 · Falschfarbe und simuliertes Licht</small></span></a>
+        </div>
+      </li>
+      <li><div class="step">Der Fehler</div>
+        <div><h3>„Und wenn es nur passt, weil wir lange genug suchen?“</h3>
+        <p>Am Anfang hätten wir Winkel und Abstände am liebsten so lange verändert, bis sie passten. Bei 204.960 Kombinationen erfüllten 52 der 56 Felder irgendwo unsere einfache Kontrastregel. Ein schöner Treffer war also leicht zu finden.</p>
+        <p>Wir hielten die zwei stabilsten Paare fest. Erst dann öffneten wir neue Gebiete. Die Kombinationen blieben aus. Auch die Anordnung der drei Pyramiden von Gizeh bestand unseren separaten Vergleich nicht.</p>
+        <div class="links"><a href="https://github.com/AlexanderR1991/VENUS/blob/bfd5d52dd88f166716185ac7bad19078b9edb00c/research/README.md">Erste Suche ↗</a><a href="https://github.com/AlexanderR1991/VENUS/blob/bfd5d52dd88f166716185ac7bad19078b9edb00c/research/giza.md">Gizeh-Schablone ↗</a><a href="https://github.com/AlexanderR1991/VENUS/blob/bfd5d52dd88f166716185ac7bad19078b9edb00c/research/pyramids.md">Formtest ↗</a></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+  <section id="mitmachen" class="help">
+    <div class="wrap">
+      <figure><img src="media/hubble.png" alt="Die Venus im UV-Licht, aufgenommen von Hubble" loading="lazy" width="685" height="1000">
+      <figcaption><a href="https://science.nasa.gov/photojournal/venus-cloud-tops-viewed-by-hubble/">Hubble · UV · 24.01.1995 ↗</a><br>L. Esposito (University of Colorado, Boulder) / NASA</figcaption></figure>
+      <div>
+        <div class="eyebrow">Heute &nbsp; / &nbsp; Offene Anfrage</div>
+        <h2>Wer hat einen zweiten Blick auf A3?</h2>
+        <p>Uns fehlt eine zweite vollständige Radaraufnahme von Maxwell Montes A3 mit anderer Blickrichtung. Kann jemand beim Auffinden, Ausrichten oder Auswerten helfen? Auch eine geologische Karte der Bruchlinien wäre wertvoll.</p>
+        <div class="coords"><code>65.13706° N &nbsp; 6.32226° E</code><button id="copy" hidden>Kopieren</button></div>
+        <span role="status" id="status"></span>
+        <p>Ein optisches Teleskop zeigt die Phase der Venus. Selbst Hubbles UV-Bild zeigt die Wolkenoberseiten. Deine vorhandenen Aufnahmen mit Datum, Filter und Instrument helfen uns, diesen Unterschied zu zeigen. Für den Boden brauchen wir Radar.</p>
+        <details><summary>Warum wir Hubble nicht neu ausrichten lassen können</summary><p>Die Venus bleibt innerhalb von Hubbles Sonnensperrbereich von 60,3°. Das frühere Sondermanöver ist im heutigen Betrieb nicht mehr möglich. Eine Alternative im Archiv ist die Arecibo-Nordkarte von 2015. Mit 1 km je Rasterpunkt ist sie für dieses schwache Muster womöglich zu grob. Ein Vergleich mit den Arecibo-Messwerten steht aus.</p><div class="links"><a href="https://hst-docs.stsci.edu/hsp/hubble-space-telescope-call-for-proposals-for-cycle-35/hst-proposal-types-and-categories/hst-observations-needing-special-requirements">STScI ↗</a><a href="https://pds-geosciences.wustl.edu/missions/venus_radar/venus_radar_level2.htm">Arecibo · PDS ↗</a></div></details>
+        <a class="primary" href="https://github.com/AlexanderR1991/VENUS/issues/new?title=Maxwell%20Montes%20A3%20%C2%B7%20Neue%20Beobachtung%20oder%20Gegenprobe&amp;body=Was%20ich%20beitragen%20kann%0A%0AArt%20der%20Daten%20(Radar%2C%20optisch%2C%20geologische%20Karte%20oder%20Auswertung)%0A%0AQuelle%2C%20Zeitpunkt%20in%20UTC%2C%20Instrument%20und%20Blickrichtung%2C%20soweit%20bekannt%0A%0AAufl%C3%B6sung%2C%20Bearbeitung%20und%20Grenzen%0A%0AWas%20k%C3%B6nnte%20unsere%20Erkl%C3%A4rung%20widerlegen%3F%0A%0ABitte%20nur%20%C3%B6ffentliche%20Quellen%20oder%20eigene%20Aufnahmen%20teilen%20und%20private%20Standortangaben%20weglassen.">Auf GitHub beitragen ↗</a>
+        <small>Öffnet einen Entwurf. Du entscheidest, ob du ihn öffentlich abschickst. Bitte nur eigene Aufnahmen oder freigegebene Quellen teilen.</small>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="links"><a href="#jetzt">VENUS ↑</a><a href="https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#venus">Vera · Forschungslabor ↗</a><a href="https://github.com/AlexanderR1991/VENUS">GitHub ↗</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/site/CREDITS.md">Bildnachweise ↗</a></div>
+  <p>Unabhängige, KI-gestützte Suche in offenen Daten von NASA/JPL und USGS. Dieses Projekt gehört nicht zur NASA.</p>
+</footer>
+<dialog id="viewer" aria-labelledby="caption">
+  <div class="bar"><span id="caption"></span><button id="zoom" aria-pressed="false">1:1</button><button id="close" aria-label="Schließen">×</button></div>
+  <div class="plate" tabindex="0"><img alt="" id="large"></div>
+</dialog>
+</body>
+</html>

@@ -1,17 +1,8 @@
-name: Venus public page
+name: Verify live VENUS page
 on:
   push:
-    branches: [main, site/venus-zuhause]
+    branches: [qa/venus-live]
     paths: ['site/**', 'tools/check_site.py', '.github/workflows/site.yml']
-  pull_request:
-    paths: ['site/**', 'tools/check_site.py', '.github/workflows/site.yml']
-  workflow_dispatch:
-    inputs:
-      live:
-        type: boolean
-        description: Check the published site
-        default: false
-  deployment_status:
 permissions:
   contents: read
 jobs:
@@ -26,7 +17,7 @@ jobs:
           ref: ${{ github.event_name == 'deployment_status' && 'main' || github.sha }}
       - name: Check both editions and the full atlas
         env:
-          CHECK_PUBLISHED: ${{ github.event_name == 'deployment_status' || inputs.live }}
+          CHECK_PUBLISHED: 'true'
         run: |
           echo "SITE_TREE $(git rev-parse HEAD:site)"
           python -m pip install playwright==1.66.1

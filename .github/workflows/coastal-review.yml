@@ -1,0 +1,19 @@
+name: Search potential shorelines and inland controls
+on:
+  push:
+    branches: ['site/venus-a3-globus']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install scan dependencies
+        run: python3 -m pip install -q -r requirements-scan.txt
+      - name: Check 10 existing and 24 new strips
+        run: python3 -m tools.coast_survey --output "$RUNNER_TEMP/coasts" --export

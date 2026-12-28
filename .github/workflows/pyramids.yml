@@ -5,6 +5,9 @@ on:
       - 'tools/*pyramid*.py'
       - 'tests/test_pyramids*.py'
       - 'requirements*.txt'
+      - 'atlas/registered.json'
+      - 'atlas/sources.json'
+      - 'atlas/tiles/**'
       - '.github/workflows/pyramids.yml'
   pull_request:
   workflow_dispatch:
@@ -31,7 +34,7 @@ jobs:
       - name: Measure registered windows
         if: ${{ !cancelled() }}
         run: python -m tools.pyramid_atlas --out pilot.json
-      - name: Recovery in injected synthetic overlays
+      - name: Recover synthetic shapes over real terrain
         if: ${{ !cancelled() }}
         run: python -m tools.pyramid_injection
       - uses: actions/upload-artifact@v4
@@ -42,7 +45,7 @@ jobs:
   planetary:
     env:
       OPENBLAS_NUM_THREADS: '1'
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/research/pyramid-scan')
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:

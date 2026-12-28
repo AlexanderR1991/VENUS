@@ -29,3 +29,32 @@ for (const [i,s] of sites.entries()){
 }
 assert(fs.statSync('models/VENUS-01.blend').size>1e7)
 console.log('VALID FMAP windows, source coordinates, PNG sizes, scenes, packed globe')
+
+const rows=JSON.parse(read('research/results.json'))
+const stability=JSON.parse(read('research/stability.json'))
+const pairs=JSON.parse(read('research/pairs.json'))
+const external=JSON.parse(read('research/holdout.json'))
+assert.equal(rows.length,sites.length*8)
+assert.equal(stability.length,rows.filter(r=>r.primary).length)
+assert.equal(new Set(rows.map(r=>r.id)).size,rows.length)
+for (const pair of pairs) {
+  const d=stability.find(x=>x.id===pair.id)
+  assert(d.left.alternate_passed && d.second_left.alternate_passed)
+  const pass=rs=>rs[0]<0 && rs[1]>0 && rs[2]<0 && rs[3]>0
+  const joint=d.left.subfield_r.filter((v,i)=>pass(v)&&pass(d.second_left.subfield_r[i])).length
+  if(![...d.left.subfield_r,...d.second_left.subfield_r].flat().includes(0))assert.equal(joint,pair.joint)
+}
+for (const [i,t] of external.entries()){
+  assert.equal(t.target,pairs[i].id)
+  const v=rows.find(x=>x.id===t.target)
+  assert.deepEqual(t.fixed,[v.primary,v.secondary])
+  assert.equal(t.panels.length,4)
+  const [x,y,w,h]=sites.find(s=>s.id===t.target.slice(0,8)).tile.window
+  const [a,b,c,d]=t.window
+  assert(b+d<=y-64||b>=y+h+64)
+  const image=fs.readFileSync('research/'+t.target+'-external.png')
+  assert.equal(image.readUInt32BE(16),c)
+  assert.equal(image.readUInt32BE(20),d)
+}
+assert(fs.statSync('VENUS-01.html').size>10000000)
+console.log('VALID test panels, fixed shifts and nonoverlapping holdout windows')

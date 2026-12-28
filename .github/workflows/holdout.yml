@@ -1,9 +1,6 @@
 name: Test fixed shifts in untouched neighboring terrain
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['tools/holdout.py']
 permissions:
   contents: write
 concurrency: venus-assets

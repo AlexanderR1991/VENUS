@@ -16,7 +16,11 @@ Der Einschlagkrater Jeanne liegt laut [NASA/JPL, PIA00472](https://www.jpl.nasa.
 4. Eine Höhenhypothese nur mit geeigneter unabhängiger Topographie prüfen. Bei unzureichender Auflösung bleibt sie offen.
 5. Als Erklärungen z. B. Verwerfungen, Kraterränder, Lavaflüsse, Auswurfdecken und Radarverkürzung prüfen. Das auffälligste Muster einer großen Suche braucht einen Vergleich mit der Trefferquote im Kontrollgebiet.
 
-In Version 01 wurden sechs bekannte Orte gezielt ausgewählt. Sie sind keine repräsentative Stichprobe und es wurde kein globaler Suchlauf durchgeführt.
+In Version 01 wurden sieben bekannte Orte gezielt ausgewählt. Sie sind keine repräsentative Stichprobe und es wurde kein globaler Suchlauf durchgeführt.
+
+## Milliarden Jahre als Hypothese
+
+Die Zeitangabe muss an eine bestimmte Fragestellung gebunden bleiben. Eine mögliche frühe Biosphäre und eine Wanderung des modernen Menschen würden völlig verschiedene Spuren voraussetzen. Vulkanismus und tektonische Prozesse haben große Teile der alten Oberfläche überprägt. Deshalb wurde [Alpha Regio](https://science.nasa.gov/missions/davinci/davincis-many-firsts-at-venus/) ergänzt. Die dortigen Tesserae könnten besonders alte Gesteine enthalten. Aus einem Radarbild allein lässt sich kein absolutes Alter ablesen. Ein fehlender Befund auf einer erneuerten Oberfläche bestätigt oder widerlegt für sich kein früheres Leben.
 
 ## Welche Belege bräuchte eine Herkunftshypothese?
 

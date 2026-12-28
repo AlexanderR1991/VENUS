@@ -20,9 +20,14 @@ The original embedded JPEG is unchanged. “Home” is our own name for the star
 - `media/maxwell.webp` is a contrast-adjusted display of A3. The arrow overlay represents [two image shifts](../research/README.md), not observed buildings. [Controls](../research/east-west/README.md).
 - `media/globe.webp` uses the [Magellan C3-MDIR mosaic](https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_mosaic_2025m) with illustrative lighting, colour and a mask for gaps. [Rendering script](https://github.com/AlexanderR1991/Vera/blob/bd0b523febe7e534dd1c1f30cfd86ea595f6b7c7/scripts/venus-figures.mjs).
 
-- `media/a3.jpg` is the [Maxwell A3 measurement plate](../research/PIA00149-A3.jpg) used for link previews.
+- `media/a3.jpg` is the [Maxwell A3 measurement plate](../research/PIA00149-A3.jpg) used for link previews and the interactive detail. The red circle marks a user-selected region. The arrows refer to shifts across the full field.
 
 ## Hubble
 
 - `media/hubble.png` · [Venus Cloud Tops Viewed by Hubble](https://science.nasa.gov/photojournal/venus-cloud-tops-viewed-by-hubble/), 24 January 1995. L. Esposito (University of Colorado, Boulder) and NASA. [NASA image](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/o/opo9516g.jpg) saved in PNG format.
 - [HST programme 5783, visit 02](https://hla.stsci.edu/moving_targets_2018_Jan_05_wfpc2.html) · [STScI Cycle 35](https://hst-docs.stsci.edu/hsp/hubble-space-telescope-call-for-proposals-for-cycle-35/hst-proposal-types-and-categories/hst-observations-needing-special-requirements) · [Arecibo archive guide](https://pds-geosciences.wustl.edu/venus/urn-nasa-pds-venus_radar_level2/document/venus_radar_maps_user_guide.pdf).
+
+## Venus mit Wasser / Venus with water
+
+- NASA/JPL Magellan, USGS Astrogeology Science Center. [GTDR v2](https://astrogeology.usgs.gov/search/map/venus_magellan_global_topography_4641m). `media/gtdr.png` is the [atlas elevation grid](../atlas/gtdr.png) averaged to 2,048 × 1,024 samples. `media/ocean.png` and the interactive globe depict a hypothetical water layer with illustrative colours and lighting. [Method and caveats](../research/water/).
+- `media/coast.png` uses two 19.2 km squares of [Magellan FMAP Left Look](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m). [Windows and coordinates](../research/water/survey.json), examples `coast0` and `inland0`. Individually contrast stretched with scale bars.

@@ -1,5 +1,6 @@
 """Verify the public landing page at the project subpath with a local server."""
 import hashlib
+import json
 from pathlib import Path
 import shutil
 import sys
@@ -10,9 +11,23 @@ base="https://alexanderr1991.github.io/VENUS/" if "--live" in sys.argv else "htt
 assert hashlib.sha256(Path("site/media/zuhause.jpg").read_bytes()).hexdigest()=="4ce1830ffd4c74c5675d05fbd5588dee809dced9e92c3a0d822f83caa1677911"
 assert Path("site/media/maxwell-montes.png").read_bytes()==Path("atlas/tiles/PIA00149-Left.png").read_bytes()
 
+assert Path("site/media/gtdr.png").read_bytes()==Path("atlas/gtdr.png").read_bytes()
+survey=json.loads(Path("research/water/survey.json").read_text())
+assert len(survey["rows"])==389
+for gel,by_region in survey["counts"].items():
+    for region,groups in by_region.items():
+        subset=[r for r in survey["rows"] if region=="all" or r["tile"].startswith(region+"-")]
+        assert sum(v[0] for v in groups.values())==len(subset)
+        for group,counts in groups.items():
+            passes=[r["pass"] for r in subset if r[gel]==group]
+            assert counts==[len(passes),sum(map(any,passes)),*[sum(p[i] for p in passes) for i in range(3)]]
+assert survey["counts"]["310"]["all"]["coast"][:2]==[102,10]
+assert survey["counts"]["310"]["all"]["inland"][:2]==[32,3]
+
 if "--live" in sys.argv:
     for asset in ["index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
-                  "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png"]:
+                  "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png",
+                  "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png"]:
         expected = Path("site", asset).read_bytes()
         with urlopen(base + asset, timeout=20) as response:
             assert response.status == 200 and response.read(len(expected) + 1) == expected, asset
@@ -35,10 +50,42 @@ with sync_playwright() as pw:
         p.locator("[data-view=map]").click()
         p.locator("dialog").wait_for()
         p.keyboard.press("Escape")
-        p.locator("#switch").click()
         assert not p.locator("#shifts").is_visible()
         p.locator("#switch").click()
         assert p.locator("#shifts").is_visible()
+        p.locator("#switch").click()
+        assert not p.locator("#shifts").is_visible()
+        p.locator("#mark").click()
+        assert not p.locator("#ring").is_visible()
+        p.locator("#magnify").click()
+        assert "12 km" in p.locator(".crop span").inner_text()
+        p.locator(".planet-link").click()
+        assert p.url.endswith("#wasser")
+        p.locator("#ocean").wait_for()
+        assert p.locator("#fraction").inner_text().startswith("58,8" if lang=="index" else "58.8")
+        assert p.locator("#level").inner_text()=="+832 m"
+        assert p.locator(".place b").all_inner_texts()==["+52 m","+67 m","+57 m"]
+        if w==1366:
+            for n,wet in [(340,0),(350,2),(360,3)]:
+                p.locator("#water-depth").fill(str(n))
+                assert p.locator(".place b.below").count()==wet
+            p.locator("[data-gel='310']").click()
+        p.locator("#flat-view").click()
+        assert p.locator(".pin:visible").count()==3
+        assert p.evaluate("document.documentElement.scrollWidth")<=w
+        p.locator(".pin").nth(1).click()
+        assert p.locator(".place").nth(1).get_attribute("aria-pressed")=="true"
+        p.locator("#ocean").press("ArrowLeft")
+        p.locator("[data-gel='0']").click()
+        assert p.locator("#level").inner_text()=="—"
+        p.locator("[data-gel='500']").click()
+        assert p.locator(".place b.below").count()==3
+        p.locator("#water-depth").press("ArrowRight")
+        assert p.locator("#depth").inner_text()=="510 m"
+        p.locator("#default-view").click()
+        assert p.locator("#level").inner_text()=="+832 m"
+        p.locator(".math summary").click()
+        assert p.evaluate("document.documentElement.scrollWidth")<=w
         p.locator(".origin figure a[data-view]").click()
         p.locator("#zoom").click()
         assert p.locator("#large").evaluate("e=>e.offsetWidth===2016")
@@ -46,8 +93,8 @@ with sync_playwright() as pw:
         assert not errors,errors
         p.locator("nav a[href='#mitmachen']").click()
         assert p.url.endswith("#mitmachen")
-        p.locator("summary").click()
-        assert p.locator("details").get_attribute("open") is not None
+        p.locator("#mitmachen summary").click()
+        assert p.locator("#mitmachen details").get_attribute("open") is not None
         assert "issues/new?" in p.locator("#mitmachen .primary").get_attribute("href")
         if w==1366:
             p.locator("a.atlas").click()

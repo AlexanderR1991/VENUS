@@ -1,12 +1,18 @@
 const $=id=>document.getElementById(id);
 const de=document.documentElement.lang==="de";
-const toggle=$("switch");
-toggle.hidden=false;
-toggle.addEventListener("click",()=>{
-  const visible=toggle.getAttribute("aria-pressed")!=="true";
-  toggle.setAttribute("aria-pressed",String(visible));
-  $("shifts").toggleAttribute("hidden",!visible);
-});
+document.querySelector(".a3-actions").hidden=false;
+for(const id of ["switch","mark","magnify"]){
+  const button=$(id);
+  button.addEventListener("click",()=>{
+    const active=button.getAttribute("aria-pressed")!=="true";
+    button.setAttribute("aria-pressed",String(active));
+    const target=$(button.getAttribute("aria-controls"));
+    if(id==="magnify"){
+      target.classList.toggle("inspect",active);
+      document.querySelector(".crop span").textContent=active?"N ↑  ·  12 km":(de?"N ↑  ·  28,8 km":"N ↑  ·  28.8 km");
+    }else target.toggleAttribute("hidden",!active);
+  });
+}
 const copy=$("copy");
 if(navigator.clipboard){
   copy.hidden=false;
@@ -31,11 +37,11 @@ for(const a of document.querySelectorAll("[data-view]")){
   a.addEventListener("click",event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
     event.preventDefault();
-    const map=a.dataset.view==="map";
+    const map=a.dataset.view!=="home",regional=a.dataset.view==="strip";
     image.className=map?"map":"";
     image.src=a.href;
-    image.alt=document.querySelector(map?".terrain img":".origin img").alt;
-    $("caption").textContent=map?"Maxwell Montes · NASA/JPL · USGS":"Hans Jelitto · P5 · 23 · CC BY-NC-SA 4.0";
+    image.alt=regional?$("strip").alt:document.querySelector(map?".terrain img":".origin img").alt;
+    $("caption").textContent=map?(regional?$("strip").alt:"Maxwell Montes")+" · NASA/JPL · USGS":"Hans Jelitto · P5 · 23 · CC BY-NC-SA 4.0";
     resize(false);
     viewer.showModal();
     plate.scrollTo(0,0);

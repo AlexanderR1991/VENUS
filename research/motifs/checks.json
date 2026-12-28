@@ -1,0 +1,286 @@
+{
+  "checks": [
+    [
+      0.30848,
+      -0.187144
+    ],
+    [
+      0.32597,
+      -0.038422
+    ],
+    [
+      0.376682,
+      -0.034038
+    ]
+  ],
+  "geometry": {
+    "Danu Montes": {
+      "pair": {
+        "xy": [
+          811,
+          545
+        ],
+        "lat_lon_e": [
+          59.88613,
+          324.56107
+        ],
+        "cw_from_east": 75,
+        "contrast": 7.264
+      },
+      "cross": {
+        "xy": [
+          1207,
+          687
+        ],
+        "lat_lon_e": [
+          59.78529,
+          325.12352
+        ],
+        "cw_from_east": 0,
+        "contrast": 5.459
+      }
+    },
+    "Eistla Regio": {
+      "pair": {
+        "xy": [
+          1381,
+          273
+        ],
+        "lat_lon_e": [
+          12.37921,
+          8.74541
+        ],
+        "cw_from_east": 165,
+        "contrast": 9.079
+      },
+      "cross": {
+        "xy": [
+          1423,
+          271
+        ],
+        "lat_lon_e": [
+          12.38063,
+          8.77594
+        ],
+        "cw_from_east": 30,
+        "contrast": 7.963
+      }
+    },
+    "Jeanne": {
+      "pair": {
+        "xy": [
+          745,
+          281
+        ],
+        "lat_lon_e": [
+          40.07335,
+          331.37859
+        ],
+        "cw_from_east": 75,
+        "contrast": 9.775
+      },
+      "cross": {
+        "xy": [
+          821,
+          261
+        ],
+        "lat_lon_e": [
+          40.08756,
+          331.44907
+        ],
+        "cw_from_east": 75,
+        "contrast": 6.373
+      }
+    },
+    "Adivar": {
+      "pair": {
+        "xy": [
+          1275,
+          445
+        ],
+        "lat_lon_e": [
+          8.95694,
+          76.36425
+        ],
+        "cw_from_east": 90,
+        "contrast": 9.744,
+        "right": -32.764
+      },
+      "cross": {
+        "xy": [
+          1293,
+          453
+        ],
+        "lat_lon_e": [
+          8.95126,
+          76.3772
+        ],
+        "cw_from_east": 75,
+        "contrast": 8.035,
+        "right": -6.562
+      }
+    },
+    "Maat Mons": {
+      "pair": {
+        "xy": [
+          235,
+          527
+        ],
+        "lat_lon_e": [
+          0.79861,
+          194.12085
+        ],
+        "cw_from_east": 165,
+        "contrast": 8.25,
+        "right": -4.579
+      },
+      "cross": {
+        "xy": [
+          173,
+          105
+        ],
+        "lat_lon_e": [
+          1.0983,
+          194.07682
+        ],
+        "cw_from_east": 75,
+        "contrast": 5.919,
+        "right": -15.865
+      }
+    },
+    "Alpha Regio": {
+      "pair": {
+        "xy": [
+          335,
+          495
+        ],
+        "lat_lon_e": [
+          -25.07823,
+          3.66072
+        ],
+        "cw_from_east": 120,
+        "contrast": 12.361
+      },
+      "cross": {
+        "xy": [
+          759,
+          417
+        ],
+        "lat_lon_e": [
+          -25.02283,
+          3.99281
+        ],
+        "cw_from_east": 45,
+        "contrast": 8.904
+      }
+    },
+    "Maxwell Montes W": {
+      "pair": {
+        "xy": [
+          695,
+          703
+        ],
+        "lat_lon_e": [
+          64.77417,
+          3.18757
+        ],
+        "cw_from_east": 75,
+        "contrast": 23.631
+      },
+      "cross": {
+        "xy": [
+          1321,
+          213
+        ],
+        "lat_lon_e": [
+          65.12215,
+          4.23993
+        ],
+        "cw_from_east": 15,
+        "contrast": 6.601
+      }
+    },
+    "Maxwell Montes E": {
+      "pair": {
+        "xy": [
+          695,
+          479
+        ],
+        "lat_lon_e": [
+          64.93324,
+          8.56633
+        ],
+        "cw_from_east": 75,
+        "contrast": 14.034
+      },
+      "cross": {
+        "xy": [
+          935,
+          347
+        ],
+        "lat_lon_e": [
+          65.02698,
+          8.96979
+        ],
+        "cw_from_east": 0,
+        "contrast": 6.783
+      }
+    },
+    "Alpha Regio W": {
+      "pair": {
+        "xy": [
+          589,
+          275
+        ],
+        "lat_lon_e": [
+          -24.92199,
+          2.60535
+        ],
+        "cw_from_east": 105,
+        "contrast": 17.658
+      },
+      "cross": {
+        "xy": [
+          953,
+          531
+        ],
+        "lat_lon_e": [
+          -25.10379,
+          2.89077
+        ],
+        "cw_from_east": 75,
+        "contrast": 7.997
+      }
+    },
+    "Alpha Regio E": {
+      "pair": {
+        "xy": [
+          1435,
+          67
+        ],
+        "lat_lon_e": [
+          -24.77428,
+          5.77702
+        ],
+        "cw_from_east": 135,
+        "contrast": 16.034
+      },
+      "cross": {
+        "xy": [
+          735,
+          325
+        ],
+        "lat_lon_e": [
+          -24.9575,
+          5.22812
+        ],
+        "cw_from_east": 45,
+        "contrast": 7.408
+      }
+    }
+  },
+  "examples": {
+    "pair": "Maxwell Montes W",
+    "cross": "Alpha Regio"
+  }
+}

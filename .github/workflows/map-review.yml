@@ -15,7 +15,17 @@ jobs:
           fetch-depth: 1
       - name: Check the 2015 Arecibo footprint over Maxwell Montes
         run: |
-          node tools/arecibo.mjs
-          for name in region.bin a3.bin; do
-            base64 -w 3200 "$name" | sed "s/^/$name /"
-          done
+          cd research/arecibo
+          node ../../tools/arecibo.mjs
+          node --input-type=module <<'JS'
+          import {execFileSync} from 'node:child_process';
+          import {readFileSync} from 'node:fs';
+          import {inflateSync} from 'node:zlib';
+          import assert from 'node:assert/strict';
+          for (const f of ['maxwell.png','a3.png']){
+            const git=execFileSync("git",["show","HEAD:research/arecibo/"+f]);
+            const raw=p=>inflateSync(p.subarray(41,41+p.readUInt32BE(33)));
+            assert.deepEqual(raw(readFileSync(f)),raw(git));
+            console.log("Matching pixel values", f);
+          }
+          JS

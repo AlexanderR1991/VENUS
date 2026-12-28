@@ -1,6 +1,7 @@
 // Arecibo 2015, PDS4. Read only the TIFF index and the strips we need.
 import {execFileSync} from "node:child_process";
 import {writeFileSync} from "node:fs";
+import {crc32,deflateSync} from "node:zlib";
 import assert from "node:assert/strict";
 const url="https://pds-geosciences.wustl.edu/venus/urn-nasa-pds-venus_radar_level2/browse/venus_2015_north_ocp_tiff.tif";
 const read=(a,b)=>{
@@ -54,7 +55,22 @@ function grid(width,height){
  console.log("MAP",width,height,"zero",counts[0],"saturated",counts[255],"distribution",[0,.01,.05,.5,.95,.99,1].map(q=>sorted[Math.floor((sorted.length-1)*q)]).join(","));
  return pixels;
 }
-const bytes=grid(241,161);
-writeFileSync('region.bin',bytes);
-const a3=grid(29,29);
-writeFileSync('a3.bin',a3);
+// One display pixel block represents one sample. Apply the same linear ramp to both maps.
+function save(file,w,h,zoom){
+ const pix=grid(w,h);
+ const u32=n=>{const b=Buffer.alloc(4);b.writeUInt32BE(n);return b};
+ const chunk=(tag,data)=>{
+  const body=Buffer.concat([Buffer.from(tag),data]);
+  return Buffer.concat([u32(data.length),body,u32(crc32(body))]);
+ };
+ const bytes=Buffer.alloc((w*zoom+1)*h*zoom);
+ for(let y=0;y<h*zoom;y++)for(let x=0;x<w*zoom;x++){
+   const k=Math.floor(y/zoom)*w+Math.floor(x/zoom);
+   bytes[y*(w*zoom+1)+x+1]=Math.min(255,Math.max(0,Math.round((pix[k]-115)*255/132)));
+ }
+ const header=Buffer.concat([u32(w*zoom),u32(h*zoom),Buffer.from([8,0,0,0,0])]);
+ writeFileSync(file,Buffer.concat([Buffer.from("89504e470d0a1a0a","hex"),
+    chunk("IHDR",header),chunk("IDAT",deflateSync(bytes,{level:0})),chunk("IEND",Buffer.alloc(0))]));
+}
+save('maxwell.png',241,161,3);
+save('a3.png',29,29,10);

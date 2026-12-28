@@ -77,8 +77,11 @@ def outlines(a):
     smooth = cv.GaussianBlur(a, (5, 5), 1.15)
     # Fixed DN thresholds keep the same contour independent of the tile histogram.
     img = np.clip(smooth, 0, 255).astype('uint8')
-    for low, high in ((32,70), (14,32)):
-        yield from quadrilaterals(cv.Canny(img, low, high, L2gradient=True))
+    yield from quadrilaterals(cv.Canny(img, 32, 70, L2gradient=True))
+    # Inner ridges can split a closed outline into triangles. Propose the
+    # footprint from both signs of local contrast as an independent route.
+    residual = smooth - cv.blur(smooth, (65, 65))
+    yield from quadrilaterals((abs(residual) > 16).astype('uint8'))
 
 
 def quadrilaterals(edge):
@@ -225,7 +228,7 @@ def scan(read, shape, kind, max_side=160, tile=1024):
     if tile < 64 or tile % align:
         raise ValueError('tile must be >=64 and aligned with the largest scale')
     # Keep whole filter footprints and the same sampling phase across windows.
-    halo = (PAD+2)*align if kind == 'dem' else math.ceil(max_side/align+5)*align
+    halo = (PAD+2)*align if kind == 'dem' else math.ceil(max_side/align+36)*align
     h, w = shape
     rows, counts = [], Counter()
     for y in range(0, h, tile):

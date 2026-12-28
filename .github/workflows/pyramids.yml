@@ -31,13 +31,16 @@ jobs:
       - name: Measure registered windows
         if: ${{ !cancelled() }}
         run: python -m tools.pyramid_atlas --out pilot.json
+      - name: Recovery in held-out synthetic overlays
+        if: ${{ !cancelled() }}
+        run: python -m tools.pyramid_injection
       - uses: actions/upload-artifact@v4
         with:
           name: pyramid-pilot
           path: pilot.json
           retention-days: 7
   niobe:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/research/pyramid-scan')
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:

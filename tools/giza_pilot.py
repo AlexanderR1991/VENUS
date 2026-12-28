@@ -23,6 +23,11 @@ def metric(tile):
     if (data.dtype != np.uint8 or list(data.shape[::-1]) != tile['window'][2:]
             or hashlib.sha256(data.tobytes()).hexdigest() != tile['sha256']):
         raise ValueError('FMAP bytes differ: ' + tile['stem'])
+    return metric_grid(data, tile)
+
+
+def metric_grid(data, tile):
+    """Average a verified 8-bit strip or subwindow to local metric spacing."""
     mid = (tile['north'] + tile['south']) / 2
     width = round(data.shape[1] * np.cos(np.deg2rad(mid)))
     # Exact horizontal box averages on the local metric grid, including a

@@ -24,6 +24,8 @@ Die Wege von Cheops zu Chephren und von Chephren zu Mykerinos sind jeweils etwa 
 
 [Prüfplan](docs/giza-plan.md) · [Alle Messwerte](research/giza.json) · [Auf eigenen Radarfenstern testen](research/giza.md#reproduzieren)
 
+**[Was bleibt, wenn eine Kante verblasst?](research/giza-edges/README.md)** In 36 vollständigen Nachbarfeldern lag eine einzelne starke Kante siebenmal am vorhergesagten Ort und nie am Spiegelort. Bei der Gegenprobe auf 56 anderen Feldern kehrte sich das Verhältnis um. Die Prüfung der Linien jenseits der Ecken hilft, künstliche Gitter auszusortieren.
+
 ## Erste Suche · zwei Richtungen im selben Bild
 
 Bei **Maxwell Montes → A3** passen zwei schwache Kontrastwechsel mit Prüfabständen von 4,95 km und 4,80 km in neun leicht versetzten Ausschnitten. Die Suchrichtungen liegen 87° auseinander. Im Nachbarstreifen besteht die Kombination den Test in **keinem von vier neuen Feldern**. Auch für Alpha Regio B3 gab es keine Bestätigung in vier neuen Feldern. [Versuch, Bilder und Grenzen](research/README.md)

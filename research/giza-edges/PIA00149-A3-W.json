@@ -1,0 +1,723 @@
+{
+  "strip": "PIA00149-A3-W",
+  "source_sha256": "d70905f84ce16fc8e659448bdf49eaf2bdad8d8c409874c804aeaf6a7749caa8",
+  "window": [256307,26369,3636,768],
+  "whole": {
+    "pairs": 21823,
+    "additional": 259,
+    "coarse": {
+      "pair": [0.4377,0.50202],
+      "pair_pass": false,
+      "side_a_km": 3.60747,
+      "angle_deg": 231.62046,
+      "centres": [
+        [65.090588,4.069414],
+        [65.084294,4.239562],
+        [65.091867,4.397808],
+        [65.065216,4.39229]
+      ],
+      "c": {
+        "edges": [0.72689,0.23167,0.00398,0.50135],
+        "beyond": [0.28336,0.58665,0.6374,0.41321],
+        "supported": 1,
+        "bounded": 1,
+        "strict": false,
+        "open3": false,
+        "bounded3": false
+      },
+      "mirror": {
+        "edges": [0.25738,0.32192,0.07433,0.69147],
+        "beyond": [0.25483,0.56521,0.14679,0.45967],
+        "supported": 0,
+        "bounded": 0,
+        "strict": false,
+        "open3": false,
+        "bounded3": false
+      }
+    },
+    "refined": {
+      "pair": [0.26396,0.34961],
+      "pair_pass": false,
+      "side_a_km": 4.81707,
+      "angle_deg": 150.48058,
+      "centres": [
+        [64.94159,4.201516],
+        [65.035191,4.256157],
+        [65.125005,4.265065],
+        [65.116447,4.347113]
+      ],
+      "c": {
+        "edges": [0.27882,0.17291,0.13508,0.25022],
+        "beyond": [0.5119,0.06117,0.61992,0.3609],
+        "supported": 0,
+        "bounded": 0,
+        "strict": false,
+        "open3": false,
+        "bounded3": false
+      },
+      "mirror": {
+        "edges": [0.12245,0.32494,0.44606,0.08077],
+        "beyond": [0.59885,0.12747,0.54596,0.25967],
+        "supported": 0,
+        "bounded": 0,
+        "strict": false,
+        "open3": false,
+        "bounded3": false
+      }
+    }
+  },
+  "fields": [
+    {
+      "field": "A1",
+      "missing": 298040
+    },
+    {
+      "field": "A2",
+      "missing": 111042
+    },
+    {
+      "field": "A3",
+      "missing": 0,
+      "observed": {
+        "pairs": 5020,
+        "additional": 141,
+        "coarse": {
+          "pair": [0.44425,0.40542],
+          "pair_pass": false,
+          "side_a_km": 3.59456,
+          "angle_deg": 73.63916,
+          "centres": [
+            [65.035248,3.864202],
+            [65.067932,3.711699],
+            [65.085925,3.557927],
+            [65.109673,3.586745]
+          ],
+          "c": {
+            "edges": [0.39698,0.21045,0.25316,0.09299],
+            "beyond": [0.37237,0.22917,0.28685,0.33994],
+            "supported": 0,
+            "bounded": 0,
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "edges": [0.15043,0.37104,0.37604,0.05124],
+            "beyond": [0.09797,0.54719,0.41552,0.71757],
+            "supported": 0,
+            "bounded": 0,
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "refined": {
+          "pair": [0.46753,0.29124],
+          "pair_pass": false,
+          "side_a_km": 3.84963,
+          "angle_deg": 72.98547,
+          "centres": [
+            [65.036953,3.868258],
+            [65.07117,3.703993],
+            [65.089649,3.538797],
+            [65.115229,3.568967]
+          ],
+          "c": {
+            "edges": [0.35621,0.22599,0.40886,0.3331],
+            "beyond": [0.71022,0.66295,0.47716,0.42459],
+            "supported": 0,
+            "bounded": 0,
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "edges": [0.10404,0.20909,0.26737,0.55681],
+            "beyond": [0.24302,0.23176,0.14197,0.07068],
+            "supported": 0,
+            "bounded": 0,
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        }
+      },
+      "trial": {
+        "seed": 481230,
+        "side": 56,
+        "deg": 28.280108,
+        "fade": 0,
+        "absent": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "intact": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": true,
+            "open3": true,
+            "bounded3": true
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "one": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": true,
+            "bounded3": true
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "at_truth": [0.00716,0.98425,0.98594,0.97538],
+        "rerun": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": true,
+            "bounded3": true
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "two": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "network": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": true,
+            "open3": true,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        }
+      }
+    },
+    {
+      "field": "A4",
+      "missing": 0,
+      "observed": {
+        "pairs": 5273,
+        "additional": 106,
+        "coarse": {
+          "pair": [0.48748,0.4482],
+          "pair_pass": false,
+          "side_a_km": 3.50568,
+          "angle_deg": 141.76608,
+          "centres": [
+            [65.053731,4.282835],
+            [65.12361,4.297814],
+            [65.188634,4.280694],
+            [65.186302,4.342309]
+          ],
+          "c": {
+            "edges": [0.43317,0.43221,0.24481,0.33003],
+            "beyond": [0.49077,0.25054,0.61854,0.42417],
+            "supported": 0,
+            "bounded": 0,
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "edges": [0.5344,0.27612,0.23511,0.1301],
+            "beyond": [0.52372,0.32433,0.542,0.35708],
+            "supported": 0,
+            "bounded": 0,
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "refined": {
+          "pair": [0.31151,0.45213],
+          "pair_pass": false,
+          "side_a_km": 3.36315,
+          "angle_deg": 142.27635,
+          "centres": [
+            [65.05322,4.288513],
+            [65.120201,4.304303],
+            [65.182641,4.289202],
+            [65.180182,4.348262]
+          ],
+          "c": {
+            "edges": [0.12555,0.13369,0.6658,0.05576],
+            "beyond": [0.45014,0.43048,0.82315,0.40827],
+            "supported": 0,
+            "bounded": 0,
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "edges": [0.00026,0.28797,0.42644,0.17978],
+            "beyond": [0.53784,0.42107,0.56489,0.26917],
+            "supported": 0,
+            "bounded": 0,
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        }
+      },
+      "trial": {
+        "seed": 481231,
+        "side": 54,
+        "deg": 274.08049,
+        "fade": 1,
+        "absent": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "intact": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": true,
+            "open3": true,
+            "bounded3": true
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "one": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": true,
+            "bounded3": true
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "at_truth": [0.95496,0.07951,0.96574,0.98449],
+        "rerun": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": true,
+            "bounded3": true
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "two": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "network": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": true,
+            "open3": true,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        }
+      }
+    },
+    {
+      "field": "B1",
+      "missing": 292121
+    },
+    {
+      "field": "B2",
+      "missing": 120264
+    },
+    {
+      "field": "B3",
+      "missing": 0,
+      "observed": {
+        "pairs": 5435,
+        "additional": 146,
+        "coarse": {
+          "pair": [0.42939,0.41299],
+          "pair_pass": false,
+          "side_a_km": 3.75081,
+          "angle_deg": 152.67703,
+          "centres": [
+            [64.763076,3.385508],
+            [64.835215,3.434407],
+            [64.904986,3.447619],
+            [64.897291,3.510568]
+          ],
+          "c": {
+            "edges": [0.20117,0.75351,0.28026,0.42482],
+            "beyond": [0.54292,0.42393,0.4877,0.14821],
+            "supported": 1,
+            "bounded": 1,
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "edges": [0.44479,0.53458,0.16226,0.36994],
+            "beyond": [0.86755,0.18081,0.55597,0.2502],
+            "supported": 0,
+            "bounded": 0,
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "refined": {
+          "pair": [0.2215,0.49836],
+          "pair_pass": false,
+          "side_a_km": 4.33788,
+          "angle_deg": 326.33431,
+          "centres": [
+            [64.912895,3.56933],
+            [64.827322,3.534828],
+            [64.746408,3.540634],
+            [64.751837,3.465963]
+          ],
+          "c": {
+            "edges": [0.05519,0.66068,0.29757,0.14419],
+            "beyond": null,
+            "supported": 0,
+            "bounded": null,
+            "strict": false,
+            "open3": false,
+            "bounded3": null
+          },
+          "mirror": {
+            "edges": [0.24958,0.48951,0.36053,0.37943],
+            "beyond": null,
+            "supported": 0,
+            "bounded": null,
+            "strict": false,
+            "open3": false,
+            "bounded3": null
+          }
+        }
+      },
+      "trial": {
+        "seed": 481232,
+        "side": 58,
+        "deg": 356.533479,
+        "fade": 2,
+        "absent": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "intact": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "one": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "at_truth": [0.98554,0.98377,0.53424,0.92989],
+        "rerun": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "two": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "network": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        }
+      }
+    },
+    {
+      "field": "B4",
+      "missing": 0,
+      "observed": {
+        "pairs": 5567,
+        "additional": 126,
+        "coarse": {
+          "pair": [0.36251,0.35048],
+          "pair_pass": false,
+          "side_a_km": 3.68589,
+          "angle_deg": 342.91746,
+          "centres": [
+            [64.919141,4.236976],
+            [64.853007,4.160009],
+            [64.786517,4.118529],
+            [64.798627,4.06082]
+          ],
+          "c": {
+            "edges": [0.48634,0.17577,0.40424,0.25792],
+            "beyond": [0.61295,0.38173,0.70845,0.78421],
+            "supported": 0,
+            "bounded": 0,
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "edges": [0.2099,0.0004,0.07608,0.22837],
+            "beyond": [0.39327,0.35494,0.29199,0.23165],
+            "supported": 0,
+            "bounded": 0,
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "refined": {
+          "pair": [0.21701,0.3486],
+          "pair_pass": false,
+          "side_a_km": 5.27178,
+          "angle_deg": 228.23233,
+          "centres": [
+            [64.885657,4.062729],
+            [64.882686,4.311095],
+            [64.899511,4.539357],
+            [64.860431,4.536765]
+          ],
+          "c": {
+            "edges": [0.24988,0.1414,0.13947,0.33099],
+            "beyond": null,
+            "supported": 0,
+            "bounded": null,
+            "strict": false,
+            "open3": false,
+            "bounded3": null
+          },
+          "mirror": {
+            "edges": [0.41605,0.82487,0.41502,0.16997],
+            "beyond": null,
+            "supported": 1,
+            "bounded": null,
+            "strict": false,
+            "open3": false,
+            "bounded3": null
+          }
+        }
+      },
+      "trial": {
+        "seed": 481233,
+        "side": 60,
+        "deg": 225.653867,
+        "fade": 3,
+        "absent": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "intact": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": true,
+            "bounded3": true
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "one": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "at_truth": [0.98071,0.96676,0.97931,0.63332],
+        "rerun": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "two": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": false,
+            "bounded3": false
+          }
+        },
+        "network": {
+          "pair_found": true,
+          "located": true,
+          "c": {
+            "strict": true,
+            "open3": true,
+            "bounded3": false
+          },
+          "mirror": {
+            "strict": false,
+            "open3": true,
+            "bounded3": false
+          }
+        }
+      }
+    }
+  ]
+}

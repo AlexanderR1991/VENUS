@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does anyone have a telescope? · VENUS</title>
+<meta name="description" content="A drawing of the Great Pyramid led us to two directions in a radar image of Maxwell Montes. Help us find another observation of the Venusian surface.">
+<meta name="theme-color" content="#090c0d">
+<meta property="og:title" content="Does anyone have a telescope? · VENUS">
+<meta property="og:image" content="https://alexanderr1991.github.io/VENUS/media/globe.webp">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="de" href="index.html">
+<link rel="icon" href="media/globe.webp">
+<link rel="stylesheet" href="venus.css">
+<script defer src="venus.js"></script>
+</head>
+<body>
+<a href="#jetzt" class="skip">Skip to content</a>
+<header><nav class="wrap" aria-label="Main navigation">
+  <a class="brand" href="#jetzt"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M12 7c14 2 19 18 12 27M18 5c12 4 17 18 11 27M7 13c14 1 17 16 11 22"/><circle cx="30" cy="9" r="2" fill="currentColor"/></svg>VENUS</a>
+  <a href="#geschichte">Our story</a>
+  <a href="#zuhause">Home</a>
+  <a href="#mitmachen">Take part</a>
+  <a href="https://github.com/AlexanderR1991/VENUS" class="git">GitHub ↗</a>
+  <a class="lang" href="index.html" hreflang="de" lang="de" aria-label="Auf Deutsch lesen">DE</a>
+</nav></header>
+<main id="jetzt">
+  <section class="hero" aria-labelledby="plea">
+    <div class="terrain">
+      <img src="media/maxwell-montes.png" alt="Radar image of the Maxwell Montes area on Venus. A3 is third from the left in the upper row." width="3634" height="768" fetchpriority="high">
+      <div class="target" aria-hidden="true"><i></i><b>A3</b><span>+</span><small>28.8 km</small></div>
+    </div>
+    <div class="intro wrap">
+      <div class="eyebrow"><em></em>Active search &nbsp; / &nbsp; Maxwell Montes</div>
+      <h1 id="plea">Does anyone have<br>a <i>telescope?</i></h1>
+      <p>Two faint patterns in a radar image of Venus run almost at right angles. Would both still be visible if we looked at the same place from a different direction?</p>
+      <div class="actions"><a class="primary" href="#mitmachen">Contribute an image ↗</a><a href="#messung">Check the image ↓</a></div>
+    </div>
+    <div class="meta wrap"><span>MAGELLAN &nbsp; / &nbsp; NASA · JPL · USGS</span><a data-view="map" href="media/maxwell-montes.png">Open radar image ⤢</a><span>65.13706° N &nbsp; 6.32226° E</span></div>
+  </section>
+  <section class="wrap result" id="messung" aria-labelledby="question">
+    <div class="measure">
+      <div class="eyebrow">Most stable local pair &nbsp; / &nbsp; A3</div>
+      <h2 id="question">Nine times in one image.</h2>
+      <p>We compared the radar image with a shifted copy. Along two directions the contrast changed in a particular sequence. Both directions followed that sequence in all nine overlapping crops. That is why this image comes first.</p>
+      <p>The arrows are 87° apart. They show how we shifted the image. Whether two ridges actually meet there is unknown.</p>
+      <div class="angles"><span>81° &nbsp; 4.95 km</span><span>168° &nbsp; 4.80 km</span></div>
+      <div class="actions"><a href="https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#venus-probe">Try all nine crops ↗</a></div>
+    </div>
+    <figure>
+      <div class="crop">
+        <img src="media/maxwell.webp" width="384" height="384" alt="Square A3 field with latitude correction and enhanced radar contrast">
+        <svg id="shifts" viewBox="0 0 384 384" fill="none" aria-hidden="true" stroke-width="2.25">
+          <g transform="rotate(81 192 192)" stroke="#ffbf81"><path d="M192 192v-66m-6 7 6-7 6 7"/></g>
+          <g transform="rotate(168 192 192)" stroke="#a9f3ff"><path d="M192 192v-64m-6 7 6-7 6 7"/></g>
+          <circle cx="192" cy="192" r="3" fill="white"/>
+        </svg>
+        <span>N ↑  ·  28.8 km</span>
+        <button id="switch" aria-controls="shifts" aria-pressed="true" hidden>Arrows</button>
+      </div>
+      <figcaption>FMAP &nbsp; / &nbsp; Contrast enhanced · 75 m grid spacing</figcaption>
+    </figure>
+  </section>
+  <div class="verdict"><div class="wrap">
+    <strong>0 <span>/ 36</span></strong>
+    <div><h3>The story changed at the edge of the frame.</h3>
+    <p>The nine crops overlap. Across 36 usable comparison fields near Maxwell Montes and Alpha Regio, neither local pair repeated in its respective area. Four more fields had gaps. All came from the same radar product.</p>
+    <a href="https://github.com/AlexanderR1991/VENUS/blob/bfd5d52dd88f166716185ac7bad19078b9edb00c/research/east-west/README.md">Read the control results ↗</a></div>
+  </div></div>
+  <section class="wrap story" id="geschichte" aria-labelledby="storytitle">
+    <div class="eyebrow">Our path &nbsp; / &nbsp; Giza → Venus</div>
+    <h2 id="storytitle">How we stumbled onto Venus.</h2>
+    <ol>
+      <li><div class="step">The beginning</div>
+        <div><h3>“What if it was about the building itself?”</h3>
+        <p>We wanted to rebuild the Great Pyramid stone by stone. Looking at its passages and chambers, we asked some rather naive questions. Could we read the plan like a circuit board? Did the shafts point to stars? If so, which stars, and when?</p>
+        <a href="https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#sternprobe">Test the stars above Giza ↗</a></div>
+      </li>
+      <li id="zuhause"><div class="step">The drawing</div>
+        <div class="origin">
+          <div><h3>Home <span aria-hidden="true">🏠</span></h3>
+          <blockquote>“And what on earth is on Venus?”</blockquote>
+          <p>Then we saw this drawing. One word caught our eye in the middle of the pyramid. Venus. We call this picture “Home” because this is where our search on another planet began.</p>
+          <p>Hans Jelitto superimposed planetary orbits for the year 3088 on a cross-section of the pyramid. The arrows and points belong to his modern model. The diagram cannot tell us whether the builders intended such a map.</p>
+          <a data-view="home" href="media/zuhause.jpg">Enlarge drawing ⤢</a>
+          </div>
+          <figure><a href="media/zuhause.jpg" data-view="home"><img loading="lazy" src="media/zuhause.jpg" width="2016" height="3020" alt="Hans Jelitto, section of the Great Pyramid with planetary orbits and two detail views"></a>
+          <figcaption>© 2014–2022 Hans Jelitto · <a href="https://pyramiden-jelitto.de/p5-manual-08-2022.pdf#page=107">P5, fig. 23, p. 93</a><br><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Original figure</figcaption></figure>
+        </div>
+      </li>
+      <li><div class="step">The big question</div>
+        <div><h3>“Could we have come from there?”</h3>
+        <p>We imagined a civilisation moving from planet to planet. First Venus, then Earth, perhaps Mars one day. It was a thought experiment. What could we actually test? Perhaps radar images would still show a shape that could survive for a very long time.</p>
+        <p>We have no evidence that humans came from Venus. A geometric resemblance alone could never establish that.</p></div>
+      </li>
+      <li><div class="step">The first search</div>
+        <div><h3>“Can we stick the images onto the planet?”</h3>
+        <p>Visible light mostly shows the clouds. We mapped Magellan’s radar images onto a globe and split seven regions into 56 fields. To look for pyramids we searched for square outlines with four triangular faces. No candidate we examined met all the criteria.</p>
+        <a class="atlas" href="VENUS-01.html"><img src="media/globe.webp" loading="lazy" width="1050" height="1050" alt=""><span>Explore the 3D atlas ↗<small>Magellan C3 · False colour and simulated light</small></span></a>
+        </div>
+      </li>
+      <li><div class="step">The mistake</div>
+        <div><h3>“What if it only fits because we keep looking?”</h3>
+        <p>At first we were tempted to keep adjusting the angles and distances until they fit. After 204,960 combinations, 52 of 56 fields met our simple contrast rule somewhere. Finding an attractive match was easy.</p>
+        <p>We fixed the two most stable pairs before opening new areas. The combinations did not recur. The layout of the three Giza pyramids also failed a separate comparison.</p>
+        <div class="links"><a href="https://github.com/AlexanderR1991/VENUS/blob/bfd5d52dd88f166716185ac7bad19078b9edb00c/research/README.md">Initial search ↗</a><a href="https://github.com/AlexanderR1991/VENUS/blob/bfd5d52dd88f166716185ac7bad19078b9edb00c/research/giza.md">Giza template ↗</a><a href="https://github.com/AlexanderR1991/VENUS/blob/bfd5d52dd88f166716185ac7bad19078b9edb00c/research/pyramids.md">Shape test ↗</a></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+  <section id="mitmachen" class="help">
+    <div class="wrap">
+      <figure><img src="media/hubble.png" alt="Ultraviolet view of Venus, photographed by Hubble" loading="lazy" width="685" height="1000">
+      <figcaption><a href="https://science.nasa.gov/photojournal/venus-cloud-tops-viewed-by-hubble/">Hubble · UV · 24.01.1995 ↗</a><br>L. Esposito (University of Colorado, Boulder) / NASA</figcaption></figure>
+      <div>
+        <div class="eyebrow">Today &nbsp; / &nbsp; Open request</div>
+        <h2>Who has a second view of A3?</h2>
+        <p>We need a second complete radar view of Maxwell Montes A3 from a different direction. Can you help us find, register or analyse one? A geological map of fractures in this area would also help.</p>
+        <div class="coords"><code>65.13706° N &nbsp; 6.32226° E</code><button id="copy" hidden>Copy</button></div>
+        <span role="status" id="status"></span>
+        <p>An optical telescope shows the phase of Venus. Even Hubble’s ultraviolet image shows the cloud tops. Your existing images, with date, filter and instrument, can help illustrate the difference. For the ground we need radar.</p>
+        <details><summary>Why we cannot request a new Hubble observation</summary><p>Venus stays inside Hubble’s 60.3° solar exclusion zone. The former special manoeuvre is no longer available. Arecibo’s 2015 northern map offers an archival alternative. At 1 km per grid point it may be too coarse for this faint pattern. We have yet to test the Arecibo measurements.</p><div class="links"><a href="https://hst-docs.stsci.edu/hsp/hubble-space-telescope-call-for-proposals-for-cycle-35/hst-proposal-types-and-categories/hst-observations-needing-special-requirements">STScI ↗</a><a href="https://pds-geosciences.wustl.edu/missions/venus_radar/venus_radar_level2.htm">Arecibo · PDS ↗</a></div></details>
+        <a class="primary" href="https://github.com/AlexanderR1991/VENUS/issues/new?title=Maxwell%20Montes%20A3%20%C2%B7%20Observation%20or%20independent%20check&amp;body=What%20I%20can%20contribute%0A%0AData%20type%20(radar%2C%20optical%2C%20geological%20map%20or%20analysis)%0A%0ASource%2C%20time%20in%20UTC%2C%20instrument%20and%20viewing%20direction%20if%20known%0A%0AResolution%2C%20processing%20and%20limitations%0A%0AWhat%20could%20disprove%20our%20interpretation%3F%0A%0AShare%20only%20public%20sources%20or%20your%20own%20images.%20Leave%20out%20personal%20location%20details.">Contribute on GitHub ↗</a>
+        <small>Opens a draft. You decide whether to post it publicly. Share only your own images or sources cleared for sharing.</small>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="links"><a href="#jetzt">VENUS ↑</a><a href="https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#venus">Vera · Research lab ↗</a><a href="https://github.com/AlexanderR1991/VENUS">GitHub ↗</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/site/CREDITS.md">Image credits ↗</a></div>
+  <p>Independent, AI-assisted research using open NASA/JPL and USGS data. This project is unaffiliated with NASA.</p>
+</footer>
+<dialog id="viewer" aria-labelledby="caption">
+  <div class="bar"><span id="caption"></span><button id="zoom" aria-pressed="false">1:1</button><button id="close" aria-label="Close">×</button></div>
+  <div class="plate" tabindex="0"><img alt="" id="large"></div>
+</dialog>
+</body>
+</html>

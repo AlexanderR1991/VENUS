@@ -1,4 +1,4 @@
-name: Review public Venus page assets
+name: Check public Venus page
 on:
   push:
     branches: ['site/venus-zuhause']
@@ -13,15 +13,51 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
-      - name: Extract the original diagram and verify attribution
+      - name: Check both editions on mobile and desktop
         run: |
-          git ls-tree HEAD -- atlas/tiles/PIA00149-Left.png VENUS-01.html research/PIA00149-A3.jpg
-          command -v pdfimages || { sudo apt-get -qq update && sudo apt-get -qq install poppler-utils; }
-          curl -fLsS --retry 2 --max-time 100 https://pyramiden-jelitto.de/p5-manual-08-2022.pdf -o p5.pdf
-          echo "dd5920232d43c4cfadf2394a9c3dc7a4fc3bb8319fd252c958d22ea15de10b51  p5.pdf" | sha256sum -c
-          pdfimages -f 107 -l 107 -j p5.pdf plate
-          file plate-000.jpg
-          sha256sum plate-000.jpg
-          git hash-object plate-000.jpg
-          echo "Hans Jelitto, P5, edition 2022, fig. 23 (p. 93). CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/"
-          base64 -w 3800 plate-000.jpg | sed 's/^/PICT fig23.jpg /'
+          python -m pip install playwright
+          mkdir -p "$RUNNER_TEMP/preview"
+          ln -s "$PWD/site" "$RUNNER_TEMP/preview/VENUS"
+          python -m http.server 8000 --bind 127.0.0.1 --directory "$RUNNER_TEMP/preview" >/dev/null 2>&1 &
+          python - <<'PY'
+          import shutil, base64, os
+          from playwright.sync_api import sync_playwright
+          def shot(p,key):
+              s=base64.b64encode(p.screenshot(type="jpeg",quality=75)).decode()
+              for i in range(0,len(s),3800):print(key,s[i:i+3800])
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
+              for w,h,lang in [(1366,820,"index"),(390,850,"index"),(320,800,"index"),(1280,790,"en"),(768,900,"en"),(940,810,"index")]:
+                  p=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce")
+                  p.set_default_timeout(6000)
+                  errors=[]
+                  p.on("pageerror",lambda e: errors.append(str(e)))
+                  p.goto("http://127.0.0.1:8000/VENUS/"+lang+".html")
+                  p.locator("main img").evaluate_all("(els)=>Promise.all(els.map(e=>{e.loading='eager';return e.decode()}))")
+                  print("TESTED",w,lang,p.title(),p.evaluate("document.documentElement.scrollWidth"))
+                  if w in (1366,390,940):shot(p,"HEAD"+str(w))
+                  if w==1366:
+                      p.locator("#zuhause").evaluate("e=>e.scrollIntoView()")
+                      shot(p,"HOME")
+                  assert p.evaluate("document.documentElement.scrollWidth")<=w
+                  assert p.locator(".origin img").evaluate("x=>x.naturalWidth===2016&&x.naturalHeight===3020")
+                  p.locator("[data-view=map]").click()
+                  p.locator("dialog").wait_for()
+                  p.keyboard.press("Escape")
+                  p.locator("#switch").click()
+                  assert not p.locator("#shifts").is_visible()
+                  p.locator("#switch").click()
+                  assert p.locator("#shifts").is_visible()
+                  p.locator(".origin figure a").click()
+                  p.locator("#zoom").click()
+                  assert p.locator("#large").evaluate("e=>e.offsetWidth===2016")
+                  p.locator("#close").click()
+                  assert not errors,errors
+                  p.locator("nav a[href='#mitmachen']").click()
+                  assert p.url.endswith("#mitmachen")
+                  p.locator("summary").click()
+                  assert p.locator("details").get_attribute("open") is not None
+                  assert "issues/new?" in p.locator("#mitmachen .primary").get_attribute("href")
+                  p.close()
+              browser.close()
+          PY

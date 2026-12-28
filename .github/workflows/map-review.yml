@@ -1,4 +1,4 @@
-name: Check Magellan map inputs
+name: Check radar coverage around Maxwell A3
 on:
   push:
     branches: ['site/venus-a3-globus']
@@ -13,8 +13,16 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
-      - name: Confirm exact Venus textures and coverage masks
+      - name: Read PDS map labels, check image layout and map footprint
+        timeout-minutes: 3
         run: |
-          git ls-tree -l HEAD -- atlas/surface.jpg atlas/surface-valid.png atlas/gtdr.png
-          file atlas/surface.jpg atlas/surface-valid.png atlas/gtdr.png
-          sha256sum atlas/surface.jpg atlas/surface-valid.png atlas/gtdr.png
+          cd "$RUNNER_TEMP"
+          root=https://pds-geosciences.wustl.edu/venus/urn-nasa-pds-venus_radar_level2
+          curl --retry 2 -fsSL --max-time 25 "$root/browse/venus_2015_north_ocp_tiff.xml" -o label.xml
+          cat label.xml
+          curl --retry 2 -fsSL --max-time 25 "$root/data/venus_2015_north_ocp.xml" -o label-data.xml
+          grep -iE 'latitude|longitude|radius|offset|coordinate|pixel|projection|scale' label-data.xml
+          curl --retry 2 -fsSL --max-time 45 -r 0-4095 -D headers "$root/browse/venus_2015_north_ocp_tiff.tif" -o start.tif
+          grep -iE 'http/|length|range|type' headers
+          file start.tif
+          du -h start.tif

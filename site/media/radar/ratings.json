@@ -1,0 +1,171 @@
+{
+  "scale": [
+    {
+      "key": "orange",
+      "hex": "#ffab70",
+      "de": "Orange",
+      "en": "Orange",
+      "title_de": "Möglicher Durchbruch",
+      "title_en": "Potential breakthrough"
+    },
+    {
+      "key": "violet",
+      "hex": "#cfadff",
+      "de": "Lila",
+      "en": "Purple",
+      "title_de": "Außergewöhnlich",
+      "title_en": "Exceptional"
+    },
+    {
+      "key": "blue",
+      "hex": "#80c6ff",
+      "de": "Blau",
+      "en": "Blue",
+      "title_de": "Auffällig",
+      "title_en": "Striking"
+    },
+    {
+      "key": "white",
+      "hex": "#ffffff",
+      "de": "Weiß",
+      "en": "White",
+      "title_de": "Noch offen",
+      "title_en": "Open question"
+    },
+    {
+      "key": "gray",
+      "hex": "#b2b7c1",
+      "de": "Grau",
+      "en": "Grey",
+      "title_de": "Zum Vergleich",
+      "title_en": "Reference"
+    }
+  ],
+  "sites": [
+    {
+      "id": "PIA00149",
+      "lat": 65,
+      "lon": 6,
+      "grade": "violet",
+      "name_de": "Maxwell Montes",
+      "name_en": "Maxwell Montes",
+      "why_de": "Zwei Richtungen liegen in A3 nur 3° vom rechten Winkel entfernt. Im Nachbarstreifen fehlt die Kombination.",
+      "why_en": "The two directions in A3 are just 3° short of a right angle. They do not recur together in the neighbouring strip.",
+      "source": "https://www.jpl.nasa.gov/images/pia00149-venus-maxwell-montes-and-cleopatra-crater/",
+      "field": "A3"
+    },
+    {
+      "id": "PIA00242",
+      "lat": 1,
+      "lon": 81,
+      "grade": "violet",
+      "name_de": "Ovda · Nordrand",
+      "name_en": "Ovda · northern edge",
+      "why_de": "Brüche schneiden die Bergrücken im rechten Winkel. So entsteht in der Natur ein fast gezeichnetes Raster.",
+      "why_en": "Fractures cut across ridges at right angles. The natural pattern looks almost like a drawn grid.",
+      "source": "https://science.nasa.gov/photojournal/venus-ovda-regio-2/"
+    },
+    {
+      "id": "PIA00147",
+      "lat": -25,
+      "lon": 4,
+      "grade": "blue",
+      "name_de": "Alpha Regio",
+      "name_en": "Alpha Regio",
+      "why_de": "Eine helle Linie kreuzt fast parallele Bänder. Die vermeintliche Figur bleibt an zwei Seiten offen.",
+      "why_en": "A bright line crosses nearly parallel bands. Two sides of the apparent outline remain open.",
+      "source": "https://www.jpl.nasa.gov/images/pia00147-venus-false-color-image-of-alpha-regio/",
+      "field": "B3"
+    },
+    {
+      "id": "PIA00218",
+      "lat": -1,
+      "lon": 81,
+      "grade": "blue",
+      "name_de": "Ovda · Inneres",
+      "name_en": "Ovda · interior",
+      "why_de": "Rücken und jüngere Brüche kreuzen sich. Dunkles Material füllt die breiten Täler.",
+      "why_en": "Ridges and younger fractures cross each other. Dark material fills the wider valleys.",
+      "source": "https://www.jpl.nasa.gov/images/pia00218-venus-interior-of-ovda-regio/"
+    },
+    {
+      "id": "PIA00084",
+      "lat": 12.3,
+      "lon": 8.3,
+      "grade": "blue",
+      "name_de": "Eistla Regio",
+      "name_en": "Eistla Regio",
+      "why_de": "In der JPL-Ansicht wirken die fast runden Lavadome wie riesige Scheiben. Einzelne sind rund 65 km breit.",
+      "why_en": "In the JPL view, nearly circular lava domes look like giant discs. Some span about 65 km.",
+      "source": "https://www.jpl.nasa.gov/images/pia00084-venus-eistla-region/"
+    },
+    {
+      "id": "PIA00106",
+      "lat": 0.9,
+      "lon": 194.5,
+      "grade": "blue",
+      "name_de": "Maat Mons",
+      "name_en": "Maat Mons",
+      "why_de": "Im Feld A1 bleibt ein schwaches Muster im Gegenblick sichtbar. Die JPL-Ansicht zeigt eine berechnete Perspektive mit überhöhtem Relief.",
+      "why_en": "A faint pattern in A1 persists in the opposite look. The JPL view is a rendered perspective with exaggerated relief.",
+      "source": "https://www.jpl.nasa.gov/images/pia00106-venus-3-d-perspective-view-of-maat-mons/",
+      "field": "A1"
+    },
+    {
+      "id": "PIA00472",
+      "lat": 40,
+      "lon": 331.4,
+      "grade": "blue",
+      "name_de": "Jeanne",
+      "name_en": "Jeanne",
+      "why_de": "Kurze Geraden folgen hier dem runden Kraterrand. Die JPL-Ansicht zeigt den dreieckigen Auswurffächer, der auf einen schrägen Einschlag hindeutet.",
+      "why_en": "Short, straight sections follow the curved crater rim. The JPL view shows a triangular ejecta fan suggesting an oblique impact.",
+      "source": "https://www.jpl.nasa.gov/images/pia00472-venus-impact-crater-jeanne/"
+    },
+    {
+      "id": "PIA00205",
+      "lat": 21,
+      "lon": 286.8,
+      "grade": "white",
+      "name_de": "Südöstlich von Beta Regio",
+      "name_en": "Southeast of Beta Regio",
+      "why_de": "Der höchste Wert im Nordtest bleibt unter der Schwelle. Besonders gut zu sehen ist eine helle, diagonale Störung.",
+      "why_en": "The highest north-aligned score falls short of the threshold. A bright diagonal fault stands out.",
+      "source": "https://science.nasa.gov/photojournal/venus-first-radar-test/"
+    },
+    {
+      "id": "PIA00083",
+      "lat": 9,
+      "lon": 76,
+      "grade": "white",
+      "name_de": "Adivar",
+      "name_en": "Adivar",
+      "why_de": "Im Gegenblick von B3 bleibt wenig Kontrast. Ob sich die Helligkeit regelmäßig wiederholt, ist offen.",
+      "why_en": "B3 has little contrast in the opposite look. A regular brightness pattern remains uncertain.",
+      "source": "https://www.jpl.nasa.gov/images/pia00083-venus-adivar-crater/",
+      "field": "B3"
+    },
+    {
+      "id": "PIA00201",
+      "lat": -9,
+      "lon": 199,
+      "grade": "gray",
+      "name_de": "Atla Regio",
+      "name_en": "Atla Regio",
+      "why_de": "Lava und spätere Brüche zeigen, wie sich natürliche Linien überlagern.",
+      "why_en": "Lava flows and later fractures show how natural lines overlap.",
+      "source": "https://science.nasa.gov/photojournal/venus-volcanic-features-in-atla-region/"
+    },
+    {
+      "id": "PIA00249",
+      "lat": 60,
+      "lon": 324.5,
+      "grade": "gray",
+      "name_de": "Danu Montes",
+      "name_en": "Danu Montes",
+      "why_de": "Schräg verlaufende Gräben können im seitlichen Radarblick gezackt erscheinen.",
+      "why_en": "Oblique troughs can appear jagged when seen by side-looking radar.",
+      "source": "https://www.jpl.nasa.gov/images/pia00249-venus-danu-montes-and-lakshmi-planum/"
+    }
+  ]
+}

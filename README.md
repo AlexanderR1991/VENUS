@@ -4,11 +4,17 @@
 
 Wir suchen eine zweite Radaransicht von Maxwell Montes A3. Die [öffentliche Seite](site/) erzählt den Weg von der ersten Frage in Gizeh bis zu den Kontrollen. [Bildnachweise und Lizenzen](site/CREDITS.md).
 
+[**Radarbilder auf dem Planeten**](https://alexanderr1991.github.io/VENUS/#radar) · [Direkt zum Nordrand von Ovda](https://alexanderr1991.github.io/VENUS/VENUS-01.html#PIA00242) · [Training und Kontrollbilder](research/lines/) · [Nordprobe mit Gizeh](research/compass/)
+
+**Die Farben zeigen, welche Aufnahmen Vera besonders spannend findet.** Orange bleibt einem möglichen Durchbruch vorbehalten. Lila markiert die beiden außergewöhnlichsten Aufnahmen, Blau weitere auffällige Formen. Weiß steht für offene Fragen und Grau für Vergleichsbilder. Die Begründung erscheint beim Auswählen eines Punkts. [Alle Bewertungen](site/media/radar/ratings.json)
+
+Die Linien im Radarbild lassen sich ein- und ausblenden. Wähle eine Linie aus, um ihre Länge und Richtung zu sehen. Die Vorschläge beruhen auf Bildkontrast. In vier neuen Messfenstern erreicht keine der nach Gizeh ausgerichteten Dreiergruppen die festgelegte Schwelle.
+
 [**Venus mit Wasser**](https://alexanderr1991.github.io/VENUS/#wasser) · [Küstenvergleich mit 389 Radarfeldern](research/water/) · [Drei Markierungen in Maxwell Montes](research/maxwell-scale/) · [Suche in 28 Streifen](research/motifs/) · [Fünf Arecibo-Karten](research/arecibo/)
 
 Mit einer angenommenen globalen Wasserschicht von 310 m liegen 58,8 % des erfassten heutigen Reliefs unter Wasser. Das Modell zeigt drei flache Küstenregionen. Wir finden in dieser Stichprobe keine klare Häufung der gesuchten Muster am Modellufer und keine Belege für Städte.
 
-**Sieben Orte auf der Venus, vom Planeten bis zu einzelnen Radaraufnahmen.** Der Globus verbindet Magellans Radarbilder mit getrennt gemessenen Höhen. Im Atlas kannst du 56 Felder ansteuern und bei Maat Mons und Adivar zwischen zwei Radarblicken umschalten.
+**Elf Orte auf der Venus, vom Planeten bis zu einzelnen Radaraufnahmen.** Der Globus verbindet Magellans Radarbilder mit getrennt gemessenen Höhen. In den sieben ursprünglichen Gebieten kannst du 56 Felder ansteuern und bei Maat Mons und Adivar zwischen zwei Radarblicken umschalten.
 
 [**Offline-Atlas speichern · HTML**](https://github.com/AlexanderR1991/VENUS/raw/refs/heads/main/VENUS-01.html) · [**Blender-Modell herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/VENUS/main/models/VENUS-01.blend) · [**Mustersuche 01**](research/README.md)
 
@@ -26,7 +32,7 @@ Der [erste Suchlauf](research/pyramids.md) prüft in sieben Atlasgebieten und ei
 
 ### Gizeh · Wo müsste das dritte Quadrat liegen?
 
-Die Wege von Cheops zu Chephren und von Chephren zu Mykerinos sind jeweils etwa **2,11 Grundseiten** der ersten Pyramide im Paar lang. Der [neue Suchlauf](research/giza.md) sagt aus zwei großen Umrissen die Position eines kleineren voraus. **In keinem der sieben Gebiete** erreichte die Anordnung die Schwelle. Auf denselben Hintergründen fand der erweiterte Filter 20 von 21 künstlich eingesetzten Dreiergruppen bei starkem Kontrast. Die Pyramiden in Originalgröße wären für diese Bildprüfung zu klein.
+Die Wege von Cheops zu Chephren und von Chephren zu Mykerinos sind jeweils etwa **2,11 Grundseiten** der ersten Pyramide im Paar lang. Der [erste Gizeh-Suchlauf](research/giza.md) sagt aus zwei großen Umrissen die Position eines kleineren voraus. **In keinem der sieben Gebiete** erreichte die Anordnung die Schwelle. Auf denselben Hintergründen fand der erweiterte Filter 20 von 21 künstlich eingesetzten Dreiergruppen bei starkem Kontrast. Die Pyramiden in Originalgröße wären für diese Bildprüfung zu klein.
 
 [![Die beiden großen Grundrisse legen das kleine Quadrat und den Spiegelort fest](research/giza.svg)](research/giza.md)
 
@@ -63,7 +69,7 @@ Das Netz enthält 259.202 Eckpunkte. Eine Blender-Einheit entspricht 1.000 km. D
 | [USGS · Magellan C3-MDIR](https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_mosaic_2025m) | Globale Übersicht aus 18.775 × 9.388 Pixeln. Für Blender auf 8.192 × 4.096, für den Browser auf 4.096 × 2.048 reduziert. Schwarz bzw. dunkelblau markiert Lücken. |
 | [USGS · GTDR Version 2](https://astrogeology.usgs.gov/search/map/venus_magellan_global_topography_4641m) | Ursprünglich 8.192 × 4.096 Rasterwerte mit 4.641 m Schrittweite. Höhen in Metern relativ zu 6.051.000 m. Keine fein aufgelöste Höhenkarte einzelner Gräben. |
 | [FMAP Left Look](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m) und [Right Look](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_right_look_global_mosaic_75m) | GeoTIFF-Ausschnitte verlustfrei als PNG mit originalen 8-Bit-Werten. 75 m im Kartenraster. Die physikalische Auflösung liegt [bei etwa 120 bis 300 m](https://pubs.usgs.gov/publication/70016575). |
-| [JPL-Bildberichte und Originale](atlas/locations.json) | Sieben Kontextansichten mit Quellen. Die Falschfarbe von Alpha Regio und die berechnete Perspektive des Maat Mons werden separat gezeigt. Die Suchdaten sind ausschließlich FMAP-Bildwerte. |
+| [JPL-Bildberichte und Originale](atlas/locations.json) | Sieben erste und [vier weitere Kontextansichten](research/compass/windows.json) mit Quellen. Die Falschfarbe von Alpha Regio und die berechnete Perspektive des Maat Mons werden separat gezeigt. Die Suchdaten sind ausschließlich FMAP-Bildwerte. |
 
 Die Koordinaten sind planetozentrisch und ostpositiv. Das Raster beginnt bei −180°, die Ortsliste verwendet 0 bis 360° E. Die Kartenposition stammt jeweils aus dem USGS-Transformationsraster. Die JPL-Bilder stehen für den angegebenen Ort und decken andere Flächen ab als die lokalen Fenster. Die Suchfeld-ID verwendet die Nummer des JPL-Bildberichts als Ortskürzel. Das Fenster A1 ist jeweils links oben, B4 rechts unten.
 
@@ -75,6 +81,7 @@ Die ausgelieferten Karten genügen für die Auswertung. Für die verwendeten Pyt
 
 - `tools/collect.py` liest die Originalraster und lädt die FMAP-Bereiche zeilenweise. Es prüft die mittlere Zeile jedes neuen Fensters gegen einen zweiten Rasterleser. Fehlende Werte bleiben markiert.
 - `tools/patterns.py`, `tools/stability.py` und `tools/holdout.py` berechnen Abstände, Gegenproben und die Abbildungen. `tools/pack.py` bündelt den Offline-Atlas.
+- `python -m tools.giza_compass` wiederholt die Nordprobe. [Das Training des Liniendetektors](research/lines/) bleibt davon getrennt. `python tools/pack.py` bindet beide Bildserien, Farben und Linien in den Offline-Atlas ein. Anschließend die HTML-Datei auch nach `site/` kopieren.
 - `tools/heights.py` und `tools/blender.py` erzeugen das 3D-Modell. Die Tests prüfen die Koordinaten, die registrierten Bilder und die Browserfunktionen.
 
 Daten und Bildnachweise · NASA/JPL, Magellan Team, PDS Geosciences Node und USGS Astrogeology Science Center. Dieses unabhängige Projekt ist kein Angebot der beteiligten Raumfahrtbehörden.

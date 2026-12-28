@@ -39,7 +39,7 @@
       <div class="eyebrow"><em></em>Active search &nbsp; / &nbsp; Maxwell Montes</div>
       <h1 id="plea">Does anyone have <br>a <i>telescope?</i></h1>
       <p>We’re looking for a second radar view of Maxwell Montes A3 on Venus. Would both faint contrast patterns still be visible from another direction?</p>
-      <div class="actions"><a class="primary" href="#mitmachen">Contribute an image ↗</a><a href="#messung">See the mark ↓</a><a href="#wasser" class="planet-link">Venus with water ↓</a></div>
+      <div class="actions"><a class="primary" href="#mitmachen">Contribute an image ↗</a><a href="#messung">See the mark ↓</a><a href="#radar" class="radar-link">Radar images ↓</a><a href="#wasser" class="planet-link">Venus with water ↓</a></div>
     </div>
     <div class="meta wrap"><span>MAGELLAN &nbsp; / &nbsp; NASA · JPL · USGS</span><a data-view="map" href="media/maxwell-montes.png">Open radar image ⤢</a><span>65.13706° N &nbsp; 6.32226° E</span></div>
   </section>
@@ -88,9 +88,18 @@
     <a href="https://github.com/AlexanderR1991/VENUS/blob/bfd5d52dd88f166716185ac7bad19078b9edb00c/research/east-west/README.md">Read the control results ↗</a></div>
   </div></div>
   <section id="wasser" class="hydro" aria-labelledby="hydro-title">
-    <div class="wrap">
+    <div class="wrap" id="radar">
+      <div class="layer-links" hidden>
+        <a id="radar-mode" href="#radar">Radar images</a>
+        <a id="water-mode" href="#wasser">Venus with water</a>
+      </div>
       <div class="world">
-        <div class="hydro-lead">
+        <div class="hydro-lead" data-radar hidden>
+          <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; NASA · JPL · USGS</div>
+          <h2 id="radar-title">Eleven views of Venus.</h2>
+          <p>Which image deserves a closer look? Colours show how intriguing Vera finds each pattern. Its origin is a separate question.</p>
+        </div>
+        <div class="hydro-lead" data-water>
           <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; Thought experiment</div>
           <h2 id="hydro-title">Venus with water.</h2>
           <p>Where would the coasts be if water filled the lowlands of Venus today? Whether the planet ever had oceans is still open.</p>
@@ -105,15 +114,46 @@
               <button hidden class="pin" aria-label="Region 3">3</button>
             </div>
           </div>
+          <a id="radar-current" href="#radar-panel" data-radar hidden></a>
           <div class="switcher" hidden>
             <button type="button" id="globe-view" aria-pressed="true">Globe</button>
             <button type="button" id="flat-view" aria-pressed="false">World map</button>
             <button type="button" id="default-view">↺ Reset</button>
           </div>
-          <figcaption class="key"><span>Water</span><span>Land</span><span>Data gap</span></figcaption>
+          <figcaption id="radar-key" data-radar hidden></figcaption>
+          <figcaption class="key" data-water><span>Water</span><span>Land</span><span>Data gap</span></figcaption>
           <p id="move" class="quiet">Magellan GTDR · Simulated colour and light</p>
         </figure>
-        <div class="console">
+        <div class="console" id="radar-panel" data-radar hidden>
+          <label for="radar-place">Choose an image</label>
+          <select id="radar-place"></select>
+          <div aria-live="polite">
+            <div class="plate-head"><b id="radar-grade"></b><span id="radar-position"></span></div>
+          </div>
+          <div class="radar-tools">
+            <button type="button" id="radar-fmap" aria-pressed="true">FMAP</button>
+            <button type="button" id="radar-jpl" aria-pressed="false">JPL view</button>
+            <button type="button" id="radar-lines-toggle" aria-pressed="true" aria-controls="radar-lines radar-field">Marks</button>
+          </div>
+          <div id="radar-plot">
+            <img id="radar-image" alt="" src="media/radar/PIA00149.webp" loading="lazy">
+            <span id="radar-field" aria-hidden="true" hidden></span>
+            <svg id="radar-lines" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
+            <span id="radar-tag" aria-hidden="true" hidden></span>
+          </div>
+          <div id="radar-values" hidden>
+            <select id="radar-segment" aria-label="Choose a proposed line"></select>
+            <output id="radar-reading" for="radar-segment"></output>
+          </div>
+          <p id="radar-field-note" class="quiet" hidden></p>
+          <p id="radar-method" class="quiet"></p>
+          <p id="radar-why"></p>
+          <div class="radar-links">
+            <a id="radar-atlas" href="VENUS-01.html">Open in 3D atlas ↗</a>
+            <a class="quiet" id="radar-source" href="https://science.nasa.gov/photojournal/">NASA/JPL ↗</a>
+          </div>
+        </div>
+        <div class="console" data-water>
           <div class="readout"><label for="water-depth">Global water layer</label><output id="depth" for="water-depth">310 m</output></div>
           <input id="water-depth" type="range" min="0" max="700" step="10" value="310" disabled aria-describedby="gel">
           <div class="notches"><button disabled data-gel="0" aria-pressed="false">0 m</button><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button><button disabled data-gel="700" aria-pressed="false">700 m</button></div>
@@ -130,13 +170,18 @@
           <p class="quiet" id="relative">Height above or below the model waterline · No evidence of cities.</p>
         </div>
       </div>
-      <details class="math"><summary>How we model the water and choose the sites</summary>
+      <div class="compass-result" data-radar hidden>
+        <p>We compared four new radar windows with the ground plans at Giza. None matched the layout and orientation of the three squares.</p>
+        <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/lines">How the detector learns ↗</a>
+        <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/compass">Giza comparison ↗</a>
+      </div>
+      <details class="math" data-water><summary>How we model the water and choose the sites</summary>
         <p>All depressions fill to the same level relative to a sphere of radius 6,051 km. Grid cells are weighted by surface area. Our elevation grid covers 97.4% of the planet. Grey gaps are excluded. Colours show relief. We do not model climate, rivers or past terrain.</p>
         <p>In the 310 m scenario we search between 60° S and 60° N for land 50–250 m above water. Within 75 km, 55–80% of cells must be dry. The closest wet cell centre must lie within 30 km. Of 21,067 eligible cells we choose three with low variation in land elevation, at least 3,000 km apart. One grid row spans about 19 km. Each point represents a region. Try the slider. All three points are dry at 340 m and submerged at 360 m.</p>
         <p>The 10 and 310 m water amounts come from climate scenarios. Other models describe a Venus where oceans never formed.</p>
         <div class="links"><a href="https://gmd.copernicus.org/articles/18/5825/2025/">ROCKE-3D ↗</a><a href="https://arxiv.org/abs/2110.08801">Turbet et al. ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/water">Data & method ↗</a></div>
       </details>
-      <div class="comparison" id="kueste">
+      <div class="comparison" id="kueste" data-water>
         <div>
           <div class="eyebrow">FMAP &nbsp; / &nbsp; Coastal survey · 310 m</div>
           <h3>More patterns by the water?</h3>

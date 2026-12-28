@@ -12,6 +12,15 @@ assert hashlib.sha256(Path("site/media/zuhause.jpg").read_bytes()).hexdigest()==
 assert Path("site/media/maxwell-montes.png").read_bytes()==Path("atlas/tiles/PIA00149-Left.png").read_bytes()
 
 assert Path("site/media/gtdr.png").read_bytes()==Path("atlas/gtdr.png").read_bytes()
+assert Path("site/VENUS-01.html").read_bytes()==Path("VENUS-01.html").read_bytes()
+radar=json.loads(Path("site/media/radar/ratings.json").read_text())
+lines=json.loads(Path("site/media/radar/lines.json").read_text())
+colors={g['key']:g['hex'] for g in radar['scale']}
+assert list(colors)==["orange","violet","blue","white","gray"]
+markers={r["id"]:r["grade"] for r in radar["sites"]}
+assert len(markers)==11 and markers.keys()==lines.keys()
+assert sum(map(len,lines.values()))==45 and not lines['PIA00083']
+assert all(Path("site/media/radar",code+ext).is_file() for code in markers for ext in (".webp",".jpg"))
 survey=json.loads(Path("research/water/survey.json").read_text())
 assert len(survey["rows"])==389
 for gel,by_region in survey["counts"].items():
@@ -27,7 +36,8 @@ assert survey["counts"]["310"]["all"]["inland"][:2]==[32,3]
 if "--live" in sys.argv:
     for asset in ["index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
                   "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png",
-                  "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png"]:
+                  "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
+                  "VENUS-01.html", "media/radar/ratings.json", "media/radar/lines.json"]:
         expected = Path("site", asset).read_bytes()
         with urlopen(base + asset, timeout=20) as response:
             assert response.status == 200 and response.read(len(expected) + 1) == expected, asset
@@ -41,6 +51,7 @@ with sync_playwright() as pw:
         errors=[]
         p.on("pageerror",lambda e: errors.append(str(e)))
         assert p.goto(base+("en.html" if lang=="en" else "")).ok
+        p.locator("#radar-place option").first.wait_for(state="attached")
         p.locator("main img").evaluate_all("(els)=>Promise.all(els.map(e=>{e.loading='eager';return e.decode()}))")
         print("TESTED",w,lang,p.title(),p.evaluate("document.documentElement.scrollWidth"))
         assert p.evaluate("document.documentElement.scrollWidth")<=w
@@ -59,6 +70,39 @@ with sync_playwright() as pw:
         assert not p.locator("#ring").is_visible()
         p.locator("#magnify").click()
         assert "12 km" in p.locator(".crop span").inner_text()
+        p.locator(".radar-link").click()
+        p.locator("#radar-panel").wait_for()
+        assert p.locator("#radar-key span").count()==5
+        assert p.locator(".radar-pin").evaluate_all(
+            "(els)=>els.map(e=>[e.dataset.id,e.dataset.grade,e.style.getPropertyValue('--dot')])"
+        )==[[k,g,colors[g]] for k,g in markers.items()]
+        assert p.locator("#radar-field").inner_text()=="A3"
+        p.locator("#flat-view").click()
+        assert p.locator(".radar-pin:visible").count()==11
+        p.locator(".radar-pin[data-id=PIA00242]").click()
+        assert p.locator("#radar-place").input_value()=="PIA00242"
+        assert p.locator("#radar-field").is_hidden()
+        p.select_option("#radar-place","PIA00205")
+        p.locator("#radar-lines").wait_for()
+        assert p.locator("#radar-atlas").get_attribute("href")=="VENUS-01.html#PIA00205"
+        assert p.locator("#radar-lines line").count()==len(lines["PIA00205"])
+        assert "113°" in p.locator("#radar-reading").inner_text()
+        p.select_option("#radar-segment","1")
+        assert "114°" in p.locator("#radar-reading").inner_text()
+        assert p.locator("#radar-tag").inner_text()=="2"
+        p.locator("#radar-lines-toggle").click()
+        assert p.locator("#radar-lines").is_hidden()
+        p.locator("#radar-lines-toggle").click()
+        p.locator("#radar-jpl").click()
+        assert p.locator("#radar-lines").is_hidden() and p.locator("#radar-lines-toggle").is_disabled()
+        p.locator("#radar-image").evaluate("e=>e.decode()")
+        assert p.locator("#radar-image").get_attribute("src").endswith("PIA00205.jpg")
+        p.locator("#radar-fmap").click()
+        p.locator("#radar-lines").wait_for()
+        p.select_option("#radar-place","PIA00083")
+        p.locator("#radar-field").wait_for()
+        assert p.locator("#radar-field").inner_text()=="B3" and p.locator("#radar-lines").is_hidden()
+        assert p.evaluate("document.documentElement.scrollWidth")<=w
         p.locator(".planet-link").click()
         assert p.url.endswith("#wasser")
         p.locator("#ocean").wait_for()

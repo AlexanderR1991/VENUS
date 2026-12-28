@@ -54,6 +54,8 @@ def face_score(image, mask, x, y, side, angle):
     t = math.radians(angle)
     c, s = math.cos(t)*side/2, math.sin(t)*side/2
     z = cv.remap(image, x+c*U-s*V, y+s*U+c*V, cv.INTER_LINEAR)
+    # Average locally at the scale of the object before comparing faces.
+    z = cv.GaussianBlur(z, (5,5), 1.15)
     inner = z[INTERIOR]
     variance = float(inner.var())
     if variance <= 1e-8:
@@ -81,7 +83,9 @@ def outlines(a):
     # Inner ridges can split a closed outline into triangles. Propose the
     # footprint from both signs of local contrast as an independent route.
     residual = smooth - cv.blur(smooth, (65, 65))
-    yield from quadrilaterals((abs(residual) > 16).astype('uint8'))
+    local = cv.blur(abs(residual), (3,3))
+    for threshold in (9, 21):
+        yield from quadrilaterals((local > threshold).astype('uint8'))
 
 
 def quadrilaterals(edge):
@@ -93,13 +97,13 @@ def quadrilaterals(edge):
         perimeter = cv.arcLength(contour, True)
         if not 62 <= perimeter <= 225:
             continue
-        quad = cv.approxPolyDP(contour, .032*perimeter, True)
+        quad = cv.approxPolyDP(contour, .044*perimeter, True)
         if len(quad) != 4 or not cv.isContourConvex(quad):
             continue
         (x, y), (w, h), angle = cv.minAreaRect(quad)
-        if min(w, h) < .83*max(w, h) or not .87*w*h <= area <= 1.14*w*h:
+        if min(w, h) < .83*max(w, h) or not .8*w*h <= area <= 1.28*w*h:
             continue
-        if cv.contourArea(quad) < .88*w*h:
+        if cv.contourArea(quad) < .83*w*h:
             continue
         yield x, y, (w+h)/2, angle % 90
 
@@ -220,7 +224,7 @@ def suppress(rows, max_side):
     return kept
 
 
-def scan(read, shape, kind, max_side=160, tile=1024):
+def scan(read, shape, kind, max_side=160, tile=2048):
     """read(x, y, width, height) returns a local metric array with NaN for voids."""
     if kind not in ('radar','dem'):
         raise ValueError('kind must be radar or dem')

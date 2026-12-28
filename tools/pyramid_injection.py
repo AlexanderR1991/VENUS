@@ -27,9 +27,9 @@ def inject(z, rng, amplitude):
     return truth
 
 
-def trial(z, scale):
+def trial(z, scale, seed):
     work = z.copy()
-    truth = inject(work, np.random.default_rng(81563),scale)
+    truth = inject(work, np.random.default_rng(seed),scale)
     rows, counts = array_scan(work, 'radar')
     result = Counter(trials=len(truth), recovered=0, unmatched=0,
                      proposals=counts.get('proposals',0))
@@ -50,6 +50,6 @@ if __name__ == '__main__':
     sites = json.loads((ATLAS/'registered.json').read_text())
     for amplitude in (80,40,20):
         result = Counter()
-        for source in sites:
-            result.update(trial(read_tile(source['tile']),amplitude))
+        for i, source in enumerate(sites):
+            result.update(trial(read_tile(source['tile']),amplitude,81563+i))
         print('INJECT', amplitude, dict(result))

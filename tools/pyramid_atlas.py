@@ -1,4 +1,4 @@
-"""Reproduce the preregistered-window pilot with raw Magellan FMAP bytes."""
+"""Reproduce the seven-window pilot with raw Magellan FMAP bytes."""
 import argparse
 import hashlib
 import json
@@ -67,7 +67,7 @@ def pilot():
     print('BENCHMARK', pixels, 'px', round(seconds,4),'s',
           round(pixels/seconds/1e6,2),'MPix/s (scan only, excludes I/O and resampling)')
     return dict(mode='radar-2d', spacing_m=75, min_side_px=20, max_side_px=160,
-                tile_px=1024, sites=records)
+                tile_px=2048, sites=records)
 
 
 if __name__ == '__main__':

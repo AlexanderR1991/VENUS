@@ -31,7 +31,7 @@ jobs:
       - name: Measure registered windows
         if: ${{ !cancelled() }}
         run: python -m tools.pyramid_atlas --out pilot.json
-      - name: Recovery in held-out synthetic overlays
+      - name: Recovery in injected synthetic overlays
         if: ${{ !cancelled() }}
         run: python -m tools.pyramid_injection
       - uses: actions/upload-artifact@v4

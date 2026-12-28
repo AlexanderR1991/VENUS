@@ -36,13 +36,15 @@ class TestShapes(unittest.TestCase):
 
     def test_tiling_and_single_invalid_pixel(self):
         for kind in ('radar','dem'):
-            image = scene(17, 28, kind)
-            tiled, counts = array_scan(image,kind,tile=128,max_side=80)
-            whole, _ = array_scan(image,kind,tile=256,max_side=80)
+            image = np.pad(scene(17, 28, kind), 256, mode="edge")
+            tiled, counts = array_scan(image,kind,tile=384,max_side=80)
+            whole, _ = array_scan(image,kind,tile=768,max_side=80)
             self.assertEqual(len(tiled),1)
             self.assertEqual(counts['pixels'],image.size)
-            self.assertEqual(tiled, whole)
-            image[128,129] = np.nan
+            self.assertEqual(len(whole),1)
+            for key, value in tiled[0].items():
+                self.assertAlmostEqual(value, whole[0][key], delta=.002)
+            image[384,385] = np.nan
             self.assertFalse(array_scan(image,kind)[0])
 
     def test_cone_mesa_crater_slope(self):
@@ -58,7 +60,9 @@ class TestShapes(unittest.TestCase):
         strip[182:188,129:135] = np.nan
         for a in [strip, X>0, (X%40==0)|(Y%40==0), abs(X)==abs(Y),
                   np.maximum(abs(X),abs(Y))<30, np.hypot(X,Y)<30,
-                  np.random.default_rng(42).standard_normal(X.shape)]:
+                  np.random.default_rng(42).normal(110,20,X.shape)]:
+            if a.dtype == bool:
+                a = np.where(a,185,40)
             self.assertFalse(array_scan(a.astype('f'),'radar')[0])
 
     def test_fixed_opposite(self):

@@ -8,8 +8,8 @@ import numpy as np
 
 
 def levels(max_side):
-    if not 20 <= max_side <= 4096:
-        raise ValueError("max_side must be in [20, 4096] pixels")
+    if not 20 <= max_side <= 1024:
+        raise ValueError("max_side must be in [20, 1024] pixels")
     step = 1
     while step * 20 <= max_side:
         yield step
@@ -84,7 +84,7 @@ def outlines(a):
     # footprint from both signs of local contrast as an independent route.
     residual = smooth - cv.blur(smooth, (65, 65))
     local = cv.blur(abs(residual), (3,3))
-    for threshold in (5, 10, 21):
+    for threshold in (9, 21):
         yield from quadrilaterals((local > threshold).astype('uint8'))
 
 
@@ -92,10 +92,10 @@ def quadrilaterals(edge):
     edge = cv.morphologyEx(edge, cv.MORPH_CLOSE, np.ones((3, 3), 'uint8'))
     for contour in cv.findContours(edge, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE)[0]:
         area = cv.contourArea(contour)
-        if not 110 <= area <= 2200:
+        if not 260 <= area <= 2200:
             continue
         perimeter = cv.arcLength(contour, True)
-        if not 40 <= perimeter <= 225:
+        if not 62 <= perimeter <= 225:
             continue
         quad = cv.approxPolyDP(contour, .044*perimeter, True)
         if len(quad) != 4 or not cv.isContourConvex(quad):
@@ -234,6 +234,8 @@ def scan(read, shape, kind, max_side=160, tile=2048):
     # Keep whole filter footprints and the same sampling phase across windows.
     halo = (PAD+2)*align if kind == 'dem' else math.ceil(max_side/align+36)*align
     h, w = shape
+    if min(h,tile+2*halo)*min(w,tile+2*halo) > 24_000_000:
+        raise ValueError('Reduce max_side or tile size to bound window memory')
     rows, counts = [], Counter()
     for y in range(0, h, tile):
         for x in range(0, w, tile):

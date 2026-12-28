@@ -48,8 +48,9 @@ def trial(z, scale, seed):
 if __name__ == '__main__':
     cv.setNumThreads(1)
     sites = json.loads((ATLAS/'registered.json').read_text())
+    # Fresh positions and angles after development on seeds 81563..81569.
     for amplitude in (80,40,20):
         result = Counter()
         for i, source in enumerate(sites):
-            result.update(trial(read_tile(source['tile']),amplitude,81563+i))
+            result.update(trial(read_tile(source['tile']),amplitude,749021+i))
         print('INJECT', amplitude, dict(result))

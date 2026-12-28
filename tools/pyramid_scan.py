@@ -39,18 +39,25 @@ def measure(path, kind, tile=2048, max_side=160, nodata=None):
         if proj.get('proj') == 'eqc':
             raise ValueError('Use atlas mode or reproject equirectangular data locally')
 
+        scale, offset = src.scales[0], src.offsets[0]
+        if not math.isfinite(scale) or not math.isfinite(offset) or scale == 0:
+            raise ValueError('Invalid band calibration')
+
         def read(x,y,w,h):
             nonlocal reads
             values = src.read(1,window=Window(x,y,w,h),masked=True)
-            data = values.astype('float32').filled(np.nan)
             if nodata is not None:
-                data[values.data == nodata] = np.nan
+                values = np.ma.masked_where(values.data == nodata, values)
+            if kind == 'dem':
+                values = values.astype('float64') * scale + offset
+            data = values.astype('float32').filled(np.nan)
             reads += w*h
             return data
 
         rows, counts = scan(read, src.shape, kind, max_side, tile)
         for p in rows:
-            x, y = t*(p['x']+.5, p['y']+.5)
+            x = t.c+(p['x']+.5)*t.a
+            y = t.f+(p['y']+.5)*t.e
             p.update(easting_m=x, northing_m=y, side_m=p['side_px']*t.a)
         return dict(path=str(path), kind=kind, driver=src.driver, crs=src.crs.to_wkt(),
                     transform=list(t), shape=list(src.shape), scale=src.scales[0],
@@ -77,8 +84,8 @@ def main():
     parser.add_argument('--jobs', type=int, default=1)
     parser.add_argument('--out', type=Path, required=True)
     opt = parser.parse_args()
-    if opt.jobs < 1 or opt.tile < 64 or not 20 <= opt.max_side <= 4096:
-        parser.error('jobs >= 1, tile >= 64 and 20 <= max-side <= 4096 required')
+    if opt.jobs < 1 or opt.tile < 64 or not 20 <= opt.max_side <= 1024:
+        parser.error('jobs >= 1, tile >= 64 and 20 <= max-side <= 1024 required')
     if opt.nodata is not None and not math.isfinite(opt.nodata):
         parser.error('Nonfinite samples are always masked')
     if any(not p.is_file() for p in opt.paths):

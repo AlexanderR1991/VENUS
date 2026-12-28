@@ -47,6 +47,18 @@ class TestWindows(unittest.TestCase):
             self.assertFalse(masked['hits'])
             self.assertEqual(masked['counts']['valid'],1024**2-1)
 
+    def test_calibration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'scaled.tif'
+            y,x = np.mgrid[-128:128,-128:128]
+            raw = 500 - 200*np.maximum(0,1-np.maximum(abs(x),abs(y))/16)
+            write(path,raw.astype('f'))
+            with rasterio.open(path,'r+') as dst:
+                dst.scales, dst.offsets = (-.5,), (800.,)
+            rows = measure(path,'dem')['hits']
+            self.assertEqual(len(rows),1)
+            self.assertAlmostEqual(rows[0]['relief'],100,delta=2)
+
     def test_sar_and_crs(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/'test.tif'

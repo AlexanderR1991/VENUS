@@ -39,8 +39,10 @@ jobs:
           name: pyramid-pilot
           path: pilot.json
           retention-days: 7
-  niobe:
-    if: github.event_name == 'workflow_dispatch'
+  planetary:
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/research/pyramid-scan')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
@@ -53,9 +55,12 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -q -r requirements-scan.txt
+      - run: python -u -m tools.pyramid_global --download
       - run: python -u -m tools.pyramid_region
       - uses: actions/upload-artifact@v4
         with:
-          name: niobe
-          path: niobe.json
+          name: planetary
+          path: |
+            niobe.json
+            gtdr-search.json
           retention-days: 7

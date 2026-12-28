@@ -13,3 +13,9 @@
 - Funktionsprobe mit hellen und dunklen künstlichen Quadraten auf den sieben Originalhintergründen, außerdem mit A und B allein. Für diese Kopien dasselbe Suchverfahren verwenden. Künstliche Kontrastflächen sind kein physikalisches Radarmodell.
 
 Die Form in Originalgröße ist zu klein. Cheops belegt etwa drei, Mykerinos etwa 1,4 Rasterzellen. Der Test betrifft stark vergrößerte Ähnlichkeiten im Bild. Aus Radarhelligkeit folgen weder Höhe noch Alter noch Herkunft. Siehe [Grenzen der Bilddeutung](pruefung.md) und [NASA zu natürlichen rechten Winkeln in Ovda Regio](https://science.nasa.gov/photojournal/venus-ovda-regio-2/).
+
+## Ergänzung nach dem ersten Lauf · getrennte Auswertung
+
+[Im ersten Lauf](https://github.com/AlexanderR1991/VENUS/actions/runs/52387630193) wurden nur drei von sieben vollständigen künstlichen Dreiergruppen wiedergefunden. Schon kleine Lagefehler bei A und B verschieben die Vorhersage für C. In einem Fall wurden A und B vertauscht. Der erste Lauf bleibt unter `result` und `coarse` reproduzierbar.
+
+Der zusätzliche Versuch `refined` passt nur die beiden großen Mittelpunkte an. Ausgehend vom ausgewählten Paar werden beide Reihenfolgen an den Kanten von A und B geprüft. C und der Spiegelpunkt folgen weiterhin ausschließlich aus diesen Mittelpunkten. Keine Änderung der Schwelle. Wir wiederholen die ursprünglichen Kontrollen und testen sieben weitere Geometrien mit festen Zufallsfolgen 632411 bis 632417, jeweils mit 85 und 40 Graustufen Änderung sowie ohne C bei 85. Die Hintergründe bleiben gleich. Die zweite Auswertung der Venusbilder ist explorativ.

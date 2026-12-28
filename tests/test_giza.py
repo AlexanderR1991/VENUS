@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 
 from tools.giza_geometry import (
-    AB, BC, B_RATIO, C_RATIO, Fit, Raster, edge_values, measure, select, verdict,
+    AB, BC, B_RATIO, C_RATIO, Fit, Raster, edge_values, measure, refine, select, verdict,
 )
 from tools.giza_pilot import plant
 
@@ -46,3 +46,16 @@ class GizaTests(unittest.TestCase):
             scores = measure(r, fit)
             self.assertEqual(verdict(scores), dict(layout=third, reflected=False))
         self.assertTrue((z == 125).all())
+
+    def test_refine_uses_only_two_anchors(self):
+        z = np.full((480, 540), 125., dtype='f')
+        fits = []
+        for third in (True, False):
+            work, (a, b, c) = plant(z, 68, 17, third)
+            s = Raster(work)
+            seed = Fit(a+1-1j, b+3+2j, .7, .7, 64)
+            fit = refine(s, seed)
+            self.assertLess(abs(fit.c-c), 2)
+            self.assertEqual(verdict(measure(s, fit))['layout'], third)
+            fits.append(fit)
+        self.assertEqual(*fits)

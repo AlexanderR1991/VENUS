@@ -180,3 +180,45 @@ def verdict(scores):
         vals = [scores[i] for i in indices]
         return None if None in vals else min(vals) >= LIMIT
     return dict(layout=passes((0, 1, 2)), reflected=passes((0, 1, 3)))
+
+# Second, exploratory pass. Position and order are estimated solely from
+# the two large anchors, before either small footprint is scored.
+FINE = ((.5 + np.array([-.025, .025])) + 1j*np.linspace(-.38, .38, 17)[:, None])
+FINE_TAPS = np.array([1, 1j, -1, -1j])[:, None, None] * FINE
+
+
+def sharpness(image, centres, axes):
+    pts = centres[:, None, None, None] + axes[:, None, None, None] * FINE_TAPS
+    values = ndi.map_coordinates(image, (pts.imag, pts.real), order=1, prefilter=False)
+    contrast = abs((values[..., 0] - values[..., 1]).mean(-1))
+    return np.minimum(contrast, 90).mean(-1)
+
+
+def refine(raster, pair):
+    """Refine the two measured centres together. Never move C independently."""
+    nominal = pair.nominal
+    ga, gb = raster.smooth(nominal), raster.smooth(nominal*B_RATIO)
+    best = None
+    peak = -1.
+    for a0, b0 in ((pair.a, pair.b), (pair.b, pair.a)):
+        for step in (.045, .015, .005):
+            shifts = nominal*step*(I + 1j*J).ravel()
+            a = a0 + np.repeat(shifts, len(shifts))
+            b = b0 + np.tile(shifts, len(shifts))
+            axis = (b-a) / AB
+            length = abs(axis)
+            ok = ((abs(length/nominal-1) <= .081) & raster.valid(a, length)
+                  & raster.valid(b, length*B_RATIO)
+                  & raster.valid(b+axis*BC, length*C_RATIO)
+                  & raster.valid(b+(b-a)*(BC/AB).conjugate(), length*C_RATIO))
+            if not ok.any():
+                break
+            a, b, axis = a[ok], b[ok], axis[ok]
+            values = sharpness(ga, a, axis) + sharpness(gb, b, axis*B_RATIO)
+            i = values.argmax()
+            a0, b0 = complex(a[i]), complex(b[i])
+            if values[i] > peak:
+                peak = values[i]
+                best = Fit(a0, b0, float(edge_values(ga, a0, axis[i])),
+                           float(edge_values(gb, b0, axis[i]*B_RATIO)), nominal)
+    return best if best is not None else pair

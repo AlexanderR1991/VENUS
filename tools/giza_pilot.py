@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 
 from tools.giza_geometry import (
-    AB, BC, B_RATIO, C_RATIO, SIZES, ANGLES, LIMIT, Raster, measure, select, verdict,
+    AB, BC, B_RATIO, C_RATIO, SIZES, ANGLES, LIMIT, Raster, measure, refine, select, verdict,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,12 +51,9 @@ def location(p, tile, shape):
     return [round(lat, 6), round(lon % 360, 6)]
 
 
-def observe(site, z):
-    primary = Raster(z)
-    fit, count = select(primary)
-    record = dict(id=site['id'], name=site['name'], pairs=count, result=None)
+def fixed_result(site, z, primary, fit):
     if fit is None:
-        return record
+        return None
     tile = site['tile']
     points = [fit.a, fit.b, fit.c, fit.mirror]
     result = dict(nominal_px=fit.nominal, side_a_km=round(abs(fit.axis)*.075, 4),
@@ -69,15 +66,23 @@ def observe(site, z):
                 or any(tile[k] != t[k] for k in ('window', 'north', 'south', 'west', 'east'))):
             raise ValueError('Opposite look must use the same footprint')
         result['opposite'] = readings(Raster(metric(t)), fit)
-    record['result'] = result
-    return record
+    return result
 
 
-def plant(z, side, deg, third=True, polarity=1):
+def observe(site, z):
+    primary = Raster(z)
+    fit, count = select(primary)
+    revised = refine(primary, fit) if fit else None
+    return dict(id=site['id'], name=site['name'], pairs=count,
+                result=fixed_result(site, z, primary, fit),
+                refined=fixed_result(site, z, primary, revised))
+
+
+def plant(z, side, deg, third=True, polarity=1, amplitude=85, offset=0j):
     """Flat bright/dark test patches. Keep holes and the real terrain texture."""
     h, w = z.shape
     axis = side * np.exp(1j*np.deg2rad(deg))
-    a = (w-1+1j*(h-1))/2 - (AB+BC)*axis/2
+    a = (w-1+1j*(h-1))/2 - (AB+BC)*axis/2 + offset
     b = a + AB*axis
     c = b + BC*axis
     work = z.copy()
@@ -88,23 +93,36 @@ def plant(z, side, deg, third=True, polarity=1):
         yy, xx = np.mgrid[win]
         local = (xx + 1j*yy - pos) / (axis * ratio)
         inside = np.maximum(abs(local.real), abs(local.imag)) <= .5
-        work[win][inside] += polarity * sign * 85
+        work[win][inside] += polarity * sign * amplitude
     return np.clip(work, 1, 255), (a, b, c)
 
 
-def injection(z, index, third):
-    side, deg = TRIALS[index]
-    work, truth = plant(z, side, deg, third, (-1)**index)
-    raster = Raster(work)
-    fit, _ = select(raster)
+def recovery(raster, fit, side, truth, third):
     if fit is None:
-        return dict(pair_recovered=False, full_recovered=False, measurement=None)
+        return dict(pair_recovered=False, full_recovered=False if third else None, measurement=None)
     error = [abs(p-q)/side for p, q in zip((fit.a, fit.b, fit.c), truth)]
     result = readings(raster, fit)
     pair_ok = bool(max(error[:2]) <= .15 and fit.value >= LIMIT)
     return dict(pair_recovered=pair_ok, full_recovered=bool(
-        third and pair_ok and error[2] <= .15*C_RATIO and result['layout']),
+        third and pair_ok and error[2] <= .15*C_RATIO and result['layout']) if third else None,
         error_a_units=[round(float(v), 4) for v in error], measurement=result)
+
+
+def injection(z, index, third, fresh=False, amplitude=85):
+    side, deg = TRIALS[index]
+    offset = 0j
+    if fresh:
+        rng = np.random.default_rng(632411 + index)
+        side, deg = int(rng.integers(52, 109)), float(rng.uniform(0, 360))
+        offset = complex(int(rng.integers(-215, 216)), int(rng.integers(-33, 34)))
+    work, truth = plant(z, side, deg, third, (-1)**index, amplitude, offset)
+    raster = Raster(work)
+    fit, _ = select(raster)
+    revised = refine(raster, fit) if fit else None
+    return dict(side_px=side, deg=round(deg, 6), amplitude=amplitude,
+                offset=[offset.real, offset.imag],
+                coarse=recovery(raster, fit, side, truth, third),
+                refined=recovery(raster, revised, side, truth, third))
 
 
 def pilot():
@@ -115,8 +133,10 @@ def pilot():
     for i, site in enumerate(sites):
         z = metric(site['tile'])
         rec = observe(site, z)
-        rec['trial'] = dict(side_px=TRIALS[i][0], angle_deg=TRIALS[i][1],
-                            abc=injection(z, i, True), ab_only=injection(z, i, False))
+        rec['trial'] = dict(abc=injection(z, i, True), ab_only=injection(z, i, False),
+                            fresh=injection(z, i, True, True),
+                            fresh_ab=injection(z, i, False, True),
+                            fresh_weak=injection(z, i, True, True, 40))
         print('GIZA_SITE', json.dumps(rec, allow_nan=False, separators=(',', ':')), flush=True)
         records.append(rec)
     return dict(model='GIZA-FMAP-01', nominal_px=list(SIZES), angles=list(ANGLES),

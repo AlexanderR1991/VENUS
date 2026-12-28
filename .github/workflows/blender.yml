@@ -1,9 +1,6 @@
 name: Build and reopen the packed Blender globe
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['tools/blender.py']
 permissions:
   contents: write
 concurrency: venus-assets

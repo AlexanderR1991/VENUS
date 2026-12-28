@@ -1,0 +1,26 @@
+# VENUS · Bildnachweise / Image credits
+
+Die Seite erzählt unsere Suche in eigenen Worten. Sie ist eine unabhängige, KI-gestützte Arbeit. Die jeweiligen Rechte und Quellen der Abbildungen bleiben getrennt. / This independent, AI-assisted project credits each image separately.
+
+## Zuhause 🏠
+
+Hans Jelitto, *Planetary Correlation of the Pyramids at Giza and Teotihuacán – P5 Program Description*, Ausgabe August 2022, [Abb. 23 auf S. 93, Legende auf S. 92](https://pyramiden-jelitto.de/p5-manual-08-2022.pdf#page=107). © 2014–2022 Hans Jelitto. [Creative Commons Attribution–NonCommercial–ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/). [Lizenzangabe im Buch / licence statement](https://pyramiden-jelitto.de/p5-manual-08-2022.pdf#page=4).
+
+`media/zuhause.jpg` ist die unveränderte eingebettete JPEG-Abbildung (2016 × 3020), aus PDF-Seite 107 mit `pdfimages -f 107 -l 107 -j p5.pdf plate` extrahiert. „Zuhause“ ist unser persönlicher Titel für den Ausgangspunkt der Suche. Die Legende nennt Maragioglio und Rinaldi, Teil IV, Karten 3 und 4 als Quelle der Kammer- und Gangmaße.
+
+The original embedded JPEG is unchanged. “Home” is our own name for the starting point of this project. The licence applies to this illustration independently of the project code. The figure describes a modern hypothesis, not a record of ancient planetary measurements.
+
+- PDF SHA-256 `dd5920232d43c4cfadf2394a9c3dc7a4fc3bb8319fd252c958d22ea15de10b51`
+- JPEG SHA-256 `4ce1830ffd4c74c5675d05fbd5588dee809dced9e92c3a0d822f83caa1677911`
+
+## Maxwell Montes · Magellan
+
+- NASA/JPL, Magellan Team, USGS Astrogeology Science Center. [FMAP Left Look](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m), [genaue Rasterfenster / raster windows](../atlas/registered.json).
+- `media/maxwell-montes.png` is the [original cutout](../atlas/tiles/PIA00149-Left.png). The page corrects the displayed width for latitude, increases contrast and tints the hero in CSS. The frame marks the third of four columns in the upper row. North is up. The full view displays the radar data without the overlay or tint.
+- `media/maxwell.webp` is a contrast-adjusted display of A3. The arrow overlay represents [two image shifts](../research/README.md), not observed buildings. [Controls](../research/east-west/README.md).
+- `media/globe.webp` uses the [Magellan C3-MDIR mosaic](https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_mosaic_2025m) with illustrative lighting, colour and a mask for gaps. [Rendering script](https://github.com/AlexanderR1991/Vera/blob/bd0b523febe7e534dd1c1f30cfd86ea595f6b7c7/scripts/venus-figures.mjs).
+
+## Hubble
+
+- `media/hubble.png` · [Venus Cloud Tops Viewed by Hubble](https://science.nasa.gov/photojournal/venus-cloud-tops-viewed-by-hubble/), 24 January 1995. L. Esposito (University of Colorado, Boulder) and NASA. [NASA image](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/o/opo9516g.jpg) saved in PNG format.
+- [HST programme 5783, visit 02](https://hla.stsci.edu/moving_targets_2018_Jan_05_wfpc2.html) · [STScI Cycle 35](https://hst-docs.stsci.edu/hsp/hubble-space-telescope-call-for-proposals-for-cycle-35/hst-proposal-types-and-categories/hst-observations-needing-special-requirements) · [Arecibo archive guide](https://pds-geosciences.wustl.edu/venus/urn-nasa-pds-venus_radar_level2/document/venus_radar_maps_user_guide.pdf).

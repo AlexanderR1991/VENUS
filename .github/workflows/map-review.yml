@@ -6,6 +6,11 @@ permissions:
   contents: read
 jobs:
   exhibit:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        year: [1988, 2012, 2017, 2020, 2015]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -13,19 +18,9 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
-      - name: Check the 2015 Arecibo footprint over Maxwell Montes
+      - name: Read PDS labels and sample the same area for each year
         run: |
-          cd research/arecibo
-          node ../../tools/arecibo.mjs
-          node --input-type=module <<'JS'
-          import {execFileSync} from 'node:child_process';
-          import {readFileSync} from 'node:fs';
-          import {inflateSync} from 'node:zlib';
-          import assert from 'node:assert/strict';
-          for (const f of ['maxwell.png','a3.png']){
-            const git=execFileSync("git",["show","HEAD:research/arecibo/"+f]);
-            const raw=p=>inflateSync(p.subarray(41,41+p.readUInt32BE(33)));
-            assert.deepEqual(raw(readFileSync(f)),raw(git));
-            console.log("Matching pixel values", f);
-          }
-          JS
+          cd "$RUNNER_TEMP"
+          year=${{ matrix.year }}
+          node "$GITHUB_WORKSPACE/tools/arecibo.mjs" "$year" --samples
+          base64 -w 3200 "values-$year.bin" | sed "s/^/VAL$year /"

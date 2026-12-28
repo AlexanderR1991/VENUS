@@ -5,7 +5,7 @@ const sites=JSON.parse(read('atlas/registered.json'))
 const source=JSON.parse(read('atlas/locations.json'))
 const js=read('viewer/globe.js')
 new Function(js)
-assert(sites.length<=source.length)
+assert.equal(sites.length,source.length)
 assert.equal(new Set(sites.map(s=>s.id)).size,sites.length)
 const wrap=a=>((a+180)%360+360)%360-180
 const D=Math.PI*6051000/180

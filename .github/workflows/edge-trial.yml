@@ -40,7 +40,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_edge_trial.py' -v
       - name: Compare original atlas subfields
         if: matrix.group == 3
-        run: python -u -m tools.edge_followup
+        run: python -u -m tools.edge_followup --check
       - name: Recompute two disjoint strips
         if: matrix.group != 3
         env:

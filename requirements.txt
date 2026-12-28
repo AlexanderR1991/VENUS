@@ -1,5 +1,0 @@
-numpy==2.2.6
-Pillow==11.3.0
-rasterio==1.4.3
-requests==2.32.5
-tifffile==2025.5.10

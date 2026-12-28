@@ -1,5 +1,0 @@
-# Räumlicher Test außerhalb der Suchgebiete
-
-Festgelegt nach der Entdeckungssuche, vor dem Laden der Nachbarstreifen. Die beiden bestplatzierten Paare unter den Varianten der Fensterauswahl werden in neuen, überlappungsfreien Flächen geprüft. Für Maxwell Montes A3 nördlich des Areals (81° bei 4,95 km und 168° bei 4,80 km), für Alpha Regio B3 südlich des Areals (51° bei 5,625 km und 114° bei 4,50 km). Ein 4,8 km breiter Zwischenraum bleibt frei. Die vier Felder pro Ort werden von West nach Ost gezählt. Feld 3 liegt in der Verlängerung des Ausgangsfelds.
-
-Das erste Kriterium ist die Vorzeichenfolge −, +, −, + bei beiden festgelegten Verschiebungen im gleichen neuen Feld. Die zweite Filtereinstellung wird separat als Sensitivitätsprüfung angegeben. Es wird keine andere Richtung und kein anderer Abstand gesucht. Eine Wiederholung würde auf eine mögliche räumliche Fortsetzung hindeuten. Ein Fehlschlag lässt das lokale Signal unbestätigt. Auch diese Aufnahmen stammen aus dem gleichen Radarprodukt.

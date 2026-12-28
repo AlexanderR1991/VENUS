@@ -6,6 +6,10 @@
 
 [![Drehbarer Globus aus Radardaten, rechts der Bildbericht zu Maxwell Montes](docs/venus.jpg)](https://github.com/AlexanderR1991/VENUS/raw/refs/heads/main/VENUS-01.html)
 
+## Mustersuche 02 · West und Ost
+
+[32 weitere Bildfelder](research/east-west/README.md) um Maxwell Montes und Alpha Regio. Vier Felder mit Datenlücken blieben offen. In den übrigen 28 wiederholte sich keines der beiden lokalen Richtungspaare am jeweiligen Ort. Auch der separate Formtest lieferte in den vier neuen Radarstreifen keinen Kandidaten.
+
 ## Pyramidensuche · Radar und Höhen
 
 Der [erste Suchlauf](research/pyramids.md) prüft in sieben Atlasgebieten und einem Ausschnitt der Niobe Planitia, ob vier Dreiecksflächen in einem quadratischen Umriss zusammentreffen. Für deutlich größere Geländeformen vergleicht er im globalen Höhenraster Pyramiden mit Kegeln und runden Kuppen. Kein Kandidat bestand alle Kriterien des jeweiligen Verfahrens. Die [Tests mit künstlichen Formen](research/pyramids.md#wie-empfindlich-ist-die-suche) zeigen, wie stark die Erkennung vom Kontrast abhängt.

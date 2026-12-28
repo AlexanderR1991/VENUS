@@ -1,5 +1,13 @@
 # Maxwell Montes · Vergleich in 28 Streifen
 
+### Eine helle Querlinie in Alpha Regio
+
+![Alpha Regio. Übersicht und Detail mit zwei Messpunkten in 4,1 km Abstand](alpha-scale.png)
+
+Die helle Querlinie trifft auf mehrere fast parallel verlaufende Bänder. Rechts bilden zwei davon mit der Querlinie eine eckige Figur. Die markierten Stellen liegen in der Kartenebene **rund 4,1 km** auseinander. Die obere und die untere Begrenzung einer geschlossenen Fläche lassen sich aus diesem Bild nicht zuverlässig bestimmen. [NASA/JPL](https://www.jpl.nasa.gov/images/pia00147-venus-false-color-image-of-alpha-regio/) beschreibt für Alpha Regio mehrere sich kreuzende Systeme von Rücken, Senken und Verwerfungen. Sie bilden von Natur aus vieleckige Muster.
+
+Die Stelle fiel bei einer **zusätzlichen** Suche nach ausgeprägten Linien in den zehn lokalen Streifen auf. Die beiden Punkte wurden anschließend von Hand gewählt. [Zweite Stelle bei Maxwell Montes und Messweg](linien.md) · [Drei ursprüngliche Ausschnitte](../maxwell-scale/)
+
 ## Wie viel wiederholt sich?
 
 Für 26 Streifen ließen sich Suchfenster auswerten. Im linken Radarbild fehlten zwei weitere Streifen in Lavinia komplett. Die übrigen enthielten rund **167.650 km²** gültige Rasterwerte vor Abzug der Suchränder. Alle Messungen sind Bildvergleiche. Sie bestimmen weder die Höhe noch den Ursprung eines Objekts.
@@ -32,6 +40,10 @@ Hier zeigen beide Seiten dieselbe Kartenposition in Lavinia 3 (60,59266° S, 348
 
 Der beste gemeinsame Ort liegt bei Adivar. Das mittlere Fenster liegt bei 9,13235° N und 75,77362° O, gedreht um 90° im Uhrzeigersinn, Größenfaktor 0,8. Die drei Einzelwerte betragen 0,308, 0,326 und 0,377. Über alle 8.608.911 möglichen Platzierungen gewinnt die Originalanordnung mit 0,308480 nur knapp vor dem besten Tausch mit 0,307244. Die vertauschten Anordnungen haben teils andere Randverluste. Die Reihenfolge ist kein belastbarer Befund.
 
+![Adivar mit denselben drei Messfenstern im Links- und Rechtsblick](adivisp.png)
+
+**Gegenprobe bei Adivar.** Oben der linke Radarblick, unten der rechte. Dieselben Vorlagen ergeben an denselben Kartenpositionen in der zweiten Aufnahme −0,187, −0,038 und −0,034. Keines der drei positiven Kontrastmuster wiederholt sich dort. Das prüft nur das Bildmuster. Eine andere Blickrichtung kann die Helligkeitsverteilung auch bei unverändertem Gelände umkehren. Die Positionen wurden nach der Auswahl nicht verschoben. [Prüfwerte](checks.json) · [Folgeprüfung](../../tools/motif_check.py)
+
 ## Daten und Reproduktion
 
 Die Tafeln zeigen den breitenkorrigierten Magellan-Rasterausschnitt mit lokaler Grauwertspreizung zwischen dem 1. und 99. Perzentil je Bild. Bewertet wurde der gefilterte Kontrast im 300-m-Raster. Die Abbildungen zeigen die zugrunde liegenden Werte im 75-m-Raster. Skalenbalken gelten jeweils für ihr eigenes Bild. Fehlende Werte werden verworfen. Unmarkierte Mosaiknähte können unentdeckt bleiben. Die letzten Stellen der Koordinaten dienen dem Wiederfinden der Rasterfenster.
@@ -44,6 +56,7 @@ Python 3.11 oder 3.12 im Projektstamm. Der erste Lauf liest lokale Daten. Der zw
 python -m pip install -r requirements-scan.txt
 python -m tools.motif_scan --directory atlas-suche
 python -m tools.motif_scan --fresh --directory erweiterung
+python -m tools.motif_check --output gegenprobe
 ```
 
 NASA/JPL · USGS Magellan FMAP [Left Look](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m) und [Right Look](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_right_look_global_mosaic_75m). Die drei neuen Bänder sind rund um die NASA-Bildmitten von [Ovda](https://science.nasa.gov/photojournal/venus-interior-of-ovda-regio/), [Lakshmi](https://science.nasa.gov/photojournal/venus-lineated-plains-in-lakshmi-region/) und [Lavinia](https://science.nasa.gov/photojournal/venus-left-and-right-looking-images-of-lavinia-region/) gewählt. Die Suchstreifen reichen über die Abbildungen hinaus.

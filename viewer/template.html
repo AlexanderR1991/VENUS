@@ -67,7 +67,7 @@ dialog img{width:100%;height:75vh;object-fit:contain;display:block;margin:10px a
 #other{font-size:12px;padding:4px 10px}
 @media(min-width:861px) and (max-height:940px){aside{gap:13px}#thumb img{height:clamp(125px,18vh,210px)}}
 @media(max-width:860px){.bottom{max-width:calc(100% - 96px)}}
-#scale{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 9px;margin:9px 0;font:12px system-ui;color:#dfe3eb}
+#scale{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 9px;margin:9px 0;font:12px system-ui;color:#dfe3eb}
 #scale span::before,#grade::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--tone);margin-right:.42em}
 #grade{display:block;color:var(--tone);font-weight:550;margin-bottom:3px}
 #assessment{font-size:13px;color:#c5cbd4;line-height:1.45}
@@ -81,6 +81,10 @@ aside>div{flex-shrink:0}
 #lines{font-size:13px;color:#a6e8f9}
 #lines[aria-pressed=true]{color:#10202a;background:#a6e8f9}
 #lines[hidden],#segments[hidden]{display:none}
+#beta{font-size:13px;color:#c5cbd4}
+#beta button{margin:0 6px 6px 0}
+#betanote strong{color:#8df8ff;font-weight:500}
+#betanote b{color:#ffd18e;font-weight:500}
 @media(min-width:861px) and (max-width:1330px){.bottom{bottom:86px}.toolbar{left:28px;right:auto}}
 </style>
 </head>
@@ -108,6 +112,11 @@ aside>div{flex-shrink:0}
 <div><div id="kind" class="micro"></div><h2 id="name"></h2><div id="loc"></div><div id="ht"></div></div>
 <div id="assessment" aria-live="polite"><b id="grade"></b><span id="reason"></span><small>Veras persönliche Einschätzung zur Aufnahme. Die Farbe sagt nichts über ihren Ursprung aus.</small></div>
 <div><button id="zoomtile" class="primary">Ins Radarbild zoomen</button><div class="hint" id="meta"></div></div>
+<div id="beta" hidden>
+<button id="betamode" type="button" aria-pressed="false">113°-Test</button>
+<button id="betafit" type="button">Alle vier Fenster</button>
+<p id="betanote" hidden><b>Gold gestrichelt</b> zeigt die gerade Verlängerung. <strong>Türkis</strong> markiert lokal nachverfolgte Stücke. <span id="betacount"></span></p>
+</div>
 <div id="segments" hidden><select id="segment" aria-label="Linienvorschlag auswählen"></select>
 <button id="focusline" type="button">Linie zentrieren</button>
 <p id="line-note">Türkis zeigt die ausgewählte Linie im Linksblick. Winkel ab Nord, 0° bis unter 180°. Gemessen wird der Bildkontrast. Der Ursprung bleibt offen.</p></div>

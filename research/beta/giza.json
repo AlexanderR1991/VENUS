@@ -1,0 +1,774 @@
+{
+  "model": "GIZA-FMAP-COMPASS-01",
+  "seed_excluded": "PIA00205",
+  "flipped": "Entire layout reflected east-west before rotation",
+  "half_width_deg": 5,
+  "angle_step_deg": 1,
+  "nominal_px": [
+    48,
+    55,
+    64,
+    75,
+    88,
+    103,
+    120,
+    139,
+    160
+  ],
+  "factors": [
+    0.94,
+    0.955,
+    0.97,
+    0.985,
+    1.0,
+    1.015,
+    1.03,
+    1.045,
+    1.06
+  ],
+  "threshold": 0.7,
+  "order": [
+    "A",
+    "B",
+    "C",
+    "reflected_C"
+  ],
+  "coordinates": "lat, lon east deg",
+  "windows": [
+    {
+      "id": "north",
+      "sha256": "c85d7231cffb20d0e6beafe06d59161bc68feb799386d6feb13b4022301b8979",
+      "metric_shape": [
+        512,
+        766
+      ],
+      "missing": 0,
+      "sectors": [
+        {
+          "target_deg": 0,
+          "flipped": false,
+          "pairs": 26714,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.384,
+            "angle_deg": 5.0,
+            "centres": [
+              [
+                21.43536,
+                286.63485
+              ],
+              [
+                21.390378,
+                286.580452
+              ],
+              [
+                21.339891,
+                286.539694
+              ],
+              [
+                21.358652,
+                286.521786
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.32531,
+                0.34847,
+                0.41192,
+                0.14375
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 0,
+          "flipped": true,
+          "pairs": 27399,
+          "result": {
+            "nominal_px": 55,
+            "side_a_km": 4.0631,
+            "angle_deg": 3.0,
+            "centres": [
+              [
+                21.483822,
+                286.888237
+              ],
+              [
+                21.421877,
+                286.944842
+              ],
+              [
+                21.355509,
+                286.984238
+              ],
+              [
+                21.375031,
+                287.0089
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.38708,
+                0.4542,
+                0.26069,
+                0.12019
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 30,
+          "flipped": false,
+          "pairs": 36572,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.438,
+            "angle_deg": 31.0,
+            "centres": [
+              [
+                21.425913,
+                286.729094
+              ],
+              [
+                21.407388,
+                286.657896
+              ],
+              [
+                21.378181,
+                286.596521
+              ],
+              [
+                21.402736,
+                286.589145
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.39056,
+                0.39,
+                0.01925,
+                0.16354
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 30,
+          "flipped": true,
+          "pairs": 27210,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.492,
+            "angle_deg": 33.0,
+            "centres": [
+              [
+                21.42608,
+                286.72865
+              ],
+              [
+                21.357335,
+                286.74218
+              ],
+              [
+                21.292181,
+                286.740861
+              ],
+              [
+                21.296848,
+                286.76823
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.42319,
+                0.41379,
+                0.00806,
+                0.08654
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": -30,
+          "flipped": false,
+          "pairs": 24399,
+          "result": {
+            "nominal_px": 55,
+            "side_a_km": 4.3106,
+            "angle_deg": -28.0,
+            "centres": [
+              [
+                21.419011,
+                286.934652
+              ],
+              [
+                21.335829,
+                286.910066
+              ],
+              [
+                21.255575,
+                286.904157
+              ],
+              [
+                21.264054,
+                286.871041
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.37168,
+                0.38143,
+                0.12291,
+                0.23695
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": -30,
+          "flipped": true,
+          "pairs": 26840,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.816,
+            "angle_deg": -31.0,
+            "centres": [
+              [
+                21.343176,
+                286.594155
+              ],
+              [
+                21.322613,
+                286.673181
+              ],
+              [
+                21.290195,
+                286.741304
+              ],
+              [
+                21.31745,
+                286.749491
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.38701,
+                0.35265,
+                0.07846,
+                0.04516
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "east",
+      "sha256": "24aaffefb29259632286368401aefaf5094a629dd8a34b61ce4b20416449ae96",
+      "metric_shape": [
+        512,
+        768
+      ],
+      "missing": 0,
+      "sectors": [
+        {
+          "target_deg": 0,
+          "flipped": false,
+          "pairs": 20816,
+          "result": {
+            "nominal_px": 64,
+            "side_a_km": 4.656,
+            "angle_deg": 5.0,
+            "centres": [
+              [
+                21.032173,
+                287.628934
+              ],
+              [
+                20.970282,
+                287.554282
+              ],
+              [
+                20.900818,
+                287.49835
+              ],
+              [
+                20.926631,
+                287.473775
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.31386,
+                0.36168,
+                0.09745,
+                0.08401
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 0,
+          "flipped": true,
+          "pairs": 27401,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.6,
+            "angle_deg": -1.0,
+            "centres": [
+              [
+                21.036389,
+                287.294767
+              ],
+              [
+                20.984894,
+                287.348769
+              ],
+              [
+                20.928501,
+                287.387895
+              ],
+              [
+                20.947174,
+                287.408343
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.43,
+                0.43707,
+                0.06495,
+                0.04084
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 30,
+          "flipped": false,
+          "pairs": 28726,
+          "result": {
+            "nominal_px": 55,
+            "side_a_km": 4.2487,
+            "angle_deg": 32.0,
+            "centres": [
+              [
+                21.011243,
+                287.462052
+              ],
+              [
+                20.989782,
+                287.373878
+              ],
+              [
+                20.954925,
+                287.297563
+              ],
+              [
+                20.985414,
+                287.289041
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.34752,
+                0.32603,
+                0.00566,
+                0.00763
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 30,
+          "flipped": true,
+          "pairs": 26394,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.6,
+            "angle_deg": 26.0,
+            "centres": [
+              [
+                21.125983,
+                287.596062
+              ],
+              [
+                21.057223,
+                287.619126
+              ],
+              [
+                20.9904,
+                287.626552
+              ],
+              [
+                20.998376,
+                287.653855
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.38494,
+                0.39098,
+                0.08925,
+                0.10659
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": -30,
+          "flipped": false,
+          "pairs": 25028,
+          "result": {
+            "nominal_px": 55,
+            "side_a_km": 4.1869,
+            "angle_deg": -26.0,
+            "centres": [
+              [
+                21.073971,
+                287.476739
+              ],
+              [
+                20.994002,
+                287.449914
+              ],
+              [
+                20.916285,
+                287.441278
+              ],
+              [
+                20.925561,
+                287.409524
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.39959,
+                0.34269,
+                0.11606,
+                0.02988
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": -30,
+          "flipped": true,
+          "pairs": 44901,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.492,
+            "angle_deg": -33.0,
+            "centres": [
+              [
+                21.012877,
+                287.382243
+              ],
+              [
+                20.996421,
+                287.455031
+              ],
+              [
+                20.968799,
+                287.51828
+              ],
+              [
+                20.993967,
+                287.524814
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.3325,
+                0.32666,
+                0.02185,
+                0.11194
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "far",
+      "sha256": "d6ac757e5a1a4aed86a5f137f4e3826f59fd3851d52383d7739c0c2df0221aed",
+      "metric_shape": [
+        512,
+        770
+      ],
+      "missing": 0,
+      "sectors": [
+        {
+          "target_deg": 0,
+          "flipped": false,
+          "pairs": 17016,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.546,
+            "angle_deg": 1.0,
+            "centres": [
+              [
+                20.742763,
+                288.034924
+              ],
+              [
+                20.692042,
+                287.981869
+              ],
+              [
+                20.636494,
+                287.94343
+              ],
+              [
+                20.654887,
+                287.923342
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.33109,
+                0.3411,
+                0.19916,
+                0.12598
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 0,
+          "flipped": true,
+          "pairs": 24313,
+          "result": {
+            "nominal_px": 55,
+            "side_a_km": 3.9394,
+            "angle_deg": 5.0,
+            "centres": [
+              [
+                20.859279,
+                287.736865
+              ],
+              [
+                20.797475,
+                287.789186
+              ],
+              [
+                20.731927,
+                287.824761
+              ],
+              [
+                20.750066,
+                287.849239
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.34755,
+                0.36365,
+                0.06959,
+                0.16624
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 30,
+          "flipped": false,
+          "pairs": 33156,
+          "result": {
+            "nominal_px": 55,
+            "side_a_km": 4.0631,
+            "angle_deg": 29.0,
+            "centres": [
+              [
+                20.742399,
+                288.052581
+              ],
+              [
+                20.717785,
+                287.969742
+              ],
+              [
+                20.680933,
+                287.898915
+              ],
+              [
+                20.709651,
+                287.889167
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.36296,
+                0.36656,
+                0.10176,
+                0.0109
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 30,
+          "flipped": true,
+          "pairs": 20469,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.654,
+            "angle_deg": 32.0,
+            "centres": [
+              [
+                20.86966,
+                288.099052
+              ],
+              [
+                20.797967,
+                288.114477
+              ],
+              [
+                20.729778,
+                288.114375
+              ],
+              [
+                20.735126,
+                288.142769
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.37595,
+                0.33628,
+                0.00637,
+                0.02238
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": -30,
+          "flipped": false,
+          "pairs": 14205,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.6,
+            "angle_deg": -30.0,
+            "centres": [
+              [
+                20.790147,
+                287.909493
+              ],
+              [
+                20.720053,
+                287.891671
+              ],
+              [
+                20.652909,
+                287.889265
+              ],
+              [
+                20.659088,
+                287.861504
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.34856,
+                0.33616,
+                0.11774,
+                0.09657
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": -30,
+          "flipped": true,
+          "pairs": 37506,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.492,
+            "angle_deg": -28.0,
+            "centres": [
+              [
+                20.840185,
+                287.708722
+              ],
+              [
+                20.817872,
+                287.779511
+              ],
+              [
+                20.78521,
+                287.839783
+              ],
+              [
+                20.809752,
+                287.84862
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.35606,
+                0.33035,
+                0.19343,
+                0.12156
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        }
+      ]
+    }
+  ]
+}

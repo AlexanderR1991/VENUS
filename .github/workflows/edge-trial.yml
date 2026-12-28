@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - 'tools/edge_trial.py'
+      - 'tools/edge_followup.py'
+      - 'atlas/tiles/**'
       - 'tools/giza_*.py'
       - 'tests/test_edge_trial.py'
       - 'atlas/sources.json'
@@ -22,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [0, 1, 2]
+        group: [0, 1, 2, 3]
     env:
       OPENBLAS_NUM_THREADS: '1'
     steps:
@@ -36,11 +38,15 @@ jobs:
           python -m pip install --only-binary=:all: -q "numpy==1.26.4" "Pillow==11.3.0" "scipy==1.15.3"
       - name: Check masks, geometry and artificial controls
         run: python -m unittest discover -s tests -p 'test_edge_trial.py' -v
+      - name: Compare original atlas subfields
+        if: matrix.group == 3
+        run: python -u -m tools.edge_followup
       - name: Recompute two disjoint strips
+        if: matrix.group != 3
         env:
           GROUP: ${{ matrix.group }}
         run: |
           for i in $((2*GROUP)) $((2*GROUP+1))
           do
-            python -u -m tools.edge_trial --strip "$i"
+            python -u -m tools.edge_trial --strip "$i" --check
           done

@@ -1,0 +1,36 @@
+name: Build and reopen the packed Blender globe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/blender.py']
+permissions:
+  contents: write
+concurrency: venus-assets
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Assemble and verify
+        run: |
+          python -m pip install -q "numpy==1.26.4" "Pillow==11.3.0" "bpy==4.3.0"
+          python tools/heights.py
+          python -u tools/blender.py
+          test -s models/VENUS-01.blend
+          du -h models/*
+      - name: Save checked products in this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- models/VENUS-01.blend
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Build and reopen the packed Blender globe"
+          gh auth setup-git
+          git push origin HEAD:main

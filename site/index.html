@@ -49,7 +49,7 @@
       <h2 id="question">Neunmal im selben Bild.</h2>
       <p class="mark-copy">Im roten Kreis fallen mehrere dunkle Streifen auf. Hier möchten wir genauer hinsehen. Der Kreis markiert unsere Frage. Die beiden Richtungen haben wir im gesamten Feld A3 gemessen.</p>
       <p>Wir haben das Radarbild mit einer verschobenen Kopie verglichen. Bei zwei Verschiebungen wechselten helle und dunkle Stellen in einer bestimmten Folge. Selbst als wir den Ausschnitt neunmal unterschiedlich setzten, passte die Folge für beide Richtungen. Deshalb steht dieses Bild ganz oben.</p>
-      <p>Die Pfeile zeigen zwei Verschiebungen im Winkel von 87°. Ob sich dort Geländelinien treffen, ist offen.</p>
+      <p>Die einblendbaren Pfeile zeigen zwei Verschiebungen im Winkel von 87°. Ob sich dort Geländelinien treffen, ist offen.</p>
       <div class="angles"><span>81° &nbsp; 4,95 km</span><span>168° &nbsp; 4,80 km</span></div>
       <div class="actions"><a href="https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#venus-probe">Alle neun Ausschnitte ausprobieren ↗</a></div>
     </div>
@@ -118,8 +118,8 @@
           <input id="water-depth" type="range" min="0" max="700" step="10" value="310" disabled aria-describedby="gel">
           <div class="notches"><button disabled data-gel="0" aria-pressed="false">0 m</button><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button><button disabled data-gel="700" aria-pressed="false">700 m</button></div>
           <div class="stats" aria-live="polite">
-            <div><strong id="fraction">58,8 %</strong>der erfassten Fläche nass</div>
-            <div><strong id="level">+832 m</strong>Pegel über Referenzhöhe</div>
+            <div><strong id="fraction">58,8 %</strong>der Fläche unter Wasser</div>
+            <div><strong id="level">+832 m</strong>Pegel zur Referenzhöhe</div>
           </div>
           <p class="quiet" id="gel">Die Schicht beschreibt die Wassermenge, gleichmäßig verteilt gedacht. Im Modell sammelt sie sich in Senken.</p>
           <h3>Wo wäre Platz für eine Stadt?</h3>
@@ -132,7 +132,7 @@
       </div>
       <details class="math"><summary>Wie wir Wasser und Standorte berechnen</summary>
         <p>Wir füllen alle Senken bis zum gleichen Pegel relativ zur 6.051-km-Kugel. Dabei gewichten wir die Rasterzellen nach ihrer Fläche. Unsere Höhenkarte deckt 97,4 % der Oberfläche ab. Graue Lücken zählen nicht mit. Die Farben zeigen das Relief. Klima, Flüsse und frühere Landschaften bleiben offen.</p>
-        <p>Im 310-m-Szenario suchen wir zwischen 60° Süd und 60° Nord. Die drei Punkte liegen 50 bis 250 m über Wasser. Im Umkreis von 75 km sind 55 bis 80 % der Zellen trocken. Die nächste nasse Rastermitte liegt höchstens 30 km entfernt. Aus 21.067 passenden Zellen wählen wir nach geringer Höhenstreuung an Land und mindestens 3.000 km Abstand zueinander. Eine Rasterzeile entspricht rund 19 km. Die Punkte stehen für ganze Regionen.</p>
+        <p>Im 310-m-Szenario suchen wir zwischen 60° Süd und 60° Nord. Die drei Punkte liegen 50 bis 250 m über Wasser. Im Umkreis von 75 km sind 55 bis 80 % der Zellen trocken. Die nächste nasse Rastermitte liegt höchstens 30 km entfernt. Aus 21.067 passenden Zellen wählen wir nach geringer Höhenstreuung an Land und mindestens 3.000 km Abstand zueinander. Eine Rasterzeile entspricht rund 19 km. Die Punkte stehen für ganze Regionen. Probiere den Regler aus. Bei 340 m liegen alle drei Punkte trocken, bei 360 m sind alle drei unter Wasser.</p>
         <p>Die Wassermengen 10 und 310 m stammen aus Klimaszenarien. Andere Modelle beschreiben eine Venus, auf der nie Ozeane entstanden.</p>
         <div class="links"><a href="https://gmd.copernicus.org/articles/18/5825/2025/">ROCKE-3D ↗</a><a href="https://arxiv.org/abs/2110.08801">Turbet et al. ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/water">Daten & Rechenweg ↗</a></div>
       </details>
@@ -141,7 +141,7 @@
           <div class="eyebrow">FMAP &nbsp; / &nbsp; Küstenvergleich · 310 m</div>
           <h3>Häufen sich die Muster am Wasser?</h3>
           <p>Wir haben drei markierte Formen aus Maxwell Montes in 389 vollständigen Radarfeldern gesucht. An der Modellküste erreichten 10 von 102 Feldern die Ähnlichkeitsschwelle, im Inland 3 von 32.</p>
-          <p>9,8 % und 9,4 % liegen dicht beieinander. Fast alle Inlandsfelder stammen aus derselben Region. Die Stichprobe ist zu klein und zu ungleich verteilt, um daraus eine Vorliebe für Küsten abzuleiten.</p>
+          <p>9,8 % und 9,4 % liegen dicht beieinander. Fast alle Inlandsfelder stammen aus derselben Region. Betrachtet man nur diese Region, liegen die Anteile bei 9,5 % und 10,0 %. In dieser kleinen Stichprobe zeigt sich keine klare Häufung am Ufer.</p>
           <div class="links"><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/water">Alle 389 Felder ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/motifs">Die drei Vorlagen ↗</a></div>
         </div>
         <figure>

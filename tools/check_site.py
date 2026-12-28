@@ -1,5 +1,6 @@
 """Verify the public landing page at the project subpath with a local server."""
 import hashlib
+import json
 from pathlib import Path
 import shutil
 import sys
@@ -9,6 +10,19 @@ from playwright.sync_api import sync_playwright
 base="https://alexanderr1991.github.io/VENUS/" if "--live" in sys.argv else "http://127.0.0.1:8000/VENUS/"
 assert hashlib.sha256(Path("site/media/zuhause.jpg").read_bytes()).hexdigest()=="4ce1830ffd4c74c5675d05fbd5588dee809dced9e92c3a0d822f83caa1677911"
 assert Path("site/media/maxwell-montes.png").read_bytes()==Path("atlas/tiles/PIA00149-Left.png").read_bytes()
+
+assert Path("site/media/gtdr.png").read_bytes()==Path("atlas/gtdr.png").read_bytes()
+survey=json.loads(Path("research/water/survey.json").read_text())
+assert len(survey["rows"])==389
+for gel,by_region in survey["counts"].items():
+    for region,groups in by_region.items():
+        subset=[r for r in survey["rows"] if region=="all" or r["tile"].startswith(region+"-")]
+        assert sum(v[0] for v in groups.values())==len(subset)
+        for group,counts in groups.items():
+            passes=[r["pass"] for r in subset if r[gel]==group]
+            assert counts==[len(passes),sum(map(any,passes)),*[sum(p[i] for p in passes) for i in range(3)]]
+assert survey["counts"]["310"]["all"]["coast"][:2]==[102,10]
+assert survey["counts"]["310"]["all"]["inland"][:2]==[32,3]
 
 if "--live" in sys.argv:
     for asset in ["index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
@@ -51,6 +65,11 @@ with sync_playwright() as pw:
         assert p.locator("#fraction").inner_text().startswith("58,8" if lang=="index" else "58.8")
         assert p.locator("#level").inner_text()=="+832 m"
         assert p.locator(".place b").all_inner_texts()==["+52 m","+67 m","+57 m"]
+        if w==1366:
+            for n,wet in [(340,0),(350,2),(360,3)]:
+                p.locator("#water-depth").fill(str(n))
+                assert p.locator(".place b.below").count()==wet
+            p.locator("[data-gel='310']").click()
         p.locator("#flat-view").click()
         assert p.locator(".pin:visible").count()==3
         assert p.evaluate("document.documentElement.scrollWidth")<=w

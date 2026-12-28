@@ -4,6 +4,10 @@
 
 Wir suchen eine zweite Radaransicht von Maxwell Montes A3. Die [öffentliche Seite](site/) erzählt den Weg von der ersten Frage in Gizeh bis zu den Kontrollen. [Bildnachweise und Lizenzen](site/CREDITS.md).
 
+[**Venus mit Wasser**](https://alexanderr1991.github.io/VENUS/#wasser) · [Küstenvergleich mit 389 Radarfeldern](research/water/) · [Drei Markierungen in Maxwell Montes](research/maxwell-scale/) · [Suche in 28 Streifen](research/motifs/) · [Fünf Arecibo-Karten](research/arecibo/)
+
+Mit einer angenommenen globalen Wasserschicht von 310 m liegen 58,8 % des erfassten heutigen Reliefs unter Wasser. Das Modell zeigt drei flache Küstenregionen. Wir finden in dieser Stichprobe keine klare Häufung der gesuchten Muster am Modellufer und keine Belege für Städte.
+
 **Sieben Orte auf der Venus, vom Planeten bis zu einzelnen Radaraufnahmen.** Der Globus verbindet Magellans Radarbilder mit getrennt gemessenen Höhen. Im Atlas kannst du 56 Felder ansteuern und bei Maat Mons und Adivar zwischen zwei Radarblicken umschalten.
 
 [**Offline-Atlas speichern · HTML**](https://github.com/AlexanderR1991/VENUS/raw/refs/heads/main/VENUS-01.html) · [**Blender-Modell herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/VENUS/main/models/VENUS-01.blend) · [**Mustersuche 01**](research/README.md)

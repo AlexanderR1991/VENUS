@@ -58,7 +58,7 @@ mesh.polygons.foreach_set('use_smooth',np.ones(len(mesh.polygons),dtype=bool))
 planet=add('Venus · Radar + Höhe',mesh)
 planet['Referenzradius_m']=6051000
 planet['Modell']='1 BU = 1000 km. gueltig = 0 bezeichnet die Referenzkugel in Datenlücken.'
-planet['Radar']='C3-Übersicht im Solid-Modus. Sechs FMAP-Fenster in der Materialvorschau und im Render.'
+planet['Radar']='C3-Übersicht im Solid-Modus. Sieben FMAP-Fenster in der Materialvorschau und im Render.'
 for name,data in [('hoehe_m',height),('gueltig',valid.astype(np.float32))]:
     attr=mesh.attributes.new(name,'FLOAT','POINT')
     attr.data.foreach_set('value',data)
@@ -132,7 +132,7 @@ for i,s in enumerate(sites):
     links.new(prev,mix.inputs[1])
     links.new(tile.outputs[0],mix.inputs[2])
     prev=mix.outputs[0]
-    planet[s['name']]=f"{s['lat']}° N · {s['lon']}° E · {s['id']}"
+    planet[s['name']]=f"{abs(s['lat'])}° {'N' if s['lat']>=0 else 'S'} · {s['lon']}° E · {s['id']}"
 ramp=node('ShaderNodeValToRGB',-435,-620)
 ramp.color_ramp.elements[0].color=(.006,.011,.021,1)
 ramp.color_ramp.elements[1].color=(1,.87,.69,1)
@@ -180,6 +180,6 @@ for screen in bpy.data.screens:
 print('VALID Blender',len(mesh.vertices),len(mesh.polygons),int(valid.sum()),flush=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(out),compress=True)
 bpy.ops.wm.open_mainfile(filepath=str(out))
-assert sum(1 for i in bpy.data.images if i.packed_file)==7
+assert sum(1 for i in bpy.data.images if i.packed_file)==8
 assert len(bpy.context.scene.objects['Venus · Radar + Höhe'].data.vertices)==W*H+2
 print('VALID reopen',out.stat().st_size)

@@ -7,6 +7,7 @@ const wrap=a=>((a+180)%360+360)%360-180;
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 const fmt=x=>x.toFixed(2).replace('.',',');
 const position=(a,b)=>fmt(Math.abs(a))+'° '+(a<0?'S':'N')+'   ·   '+fmt((b%360+360)%360)+'° E';
+let opposite=false,activeField=null;
 let W,H,r0,lat=29,lon=10,zoom=1,selected=0,mode='copper',grid=false,ready=false;
 let ground,valid,hmap,tiles=[],frame,timer,drag,pins=[];
 const px=(base,i)=>base[i*4];
@@ -85,7 +86,7 @@ function paint(fast=false){
         for(let i=0;i<near.length;i++){
           const t=near[i];
           if(inside(t,a,b)){
-            const dn=t.data[pixel(t,a,b)];
+            const dn=(opposite&&t.other&&t===tiles[selected]?t.other:t.data)[pixel(t,a,b)];
             if(dn){color=palette[clamp(Math.round((dn-125)*1.8+138),12,255)];isTile=true}
             break;
           }
@@ -133,6 +134,11 @@ function annotate(){
     for(let a=a0;a<a1;a+=step)line(pts(b0,b1).map(b=>[a,b]),col);
     for(let b=b0;b<b1;b+=step*Math.max(1,Math.ceil(span/(step*80))))line(pts(a0,a1).map(a=>[a,b]),col);
   }
+  if(activeField&&zoom>20){
+    const t=sites[selected].tile, a=activeField.lat, b=wrap(activeField.lon_e);
+    const dx=(t.east-t.west)/8,dy=(t.north-t.south)/4;
+    line([[a+dy,b-dx],[a+dy,b+dx],[a-dy,b+dx],[a-dy,b-dx],[a+dy,b-dx]],'#ffcf91');
+  }
   pins=[];
   for(const [i,s] of sites.entries()){
     const [x,y,z]=project(s.lat,s.lon);
@@ -169,7 +175,10 @@ function annotate(){
   if(mode!=='height'){
     const k=4*(Math.min(2047,Math.floor((90-lat)*2048/180))*4096+Math.floor((lon+180)*4096/360)%4096);
     if(!valid[k])current='C3 · Datenlücke';
-    if(tile&&tile.data[pixel(tile,lat,lon)]) current='FMAP · '+sites[tiles.indexOf(tile)].name+' · 75 m Raster';
+    if(tile){
+      const flip=opposite&&tile===tiles[selected]&&tile.other;
+      current=(flip?tile.other:tile.data)[pixel(tile,lat,lon)]?'FMAP · '+(flip?'Gegenblick':sites[tiles.indexOf(tile)].name)+' · 75 m Raster':'FMAP · Datenlücke';
+    }
   }
   $('source').textContent=current;
   const unit=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,2000,5000].filter(l=>l*r0*zoom/R<130).pop()||.1;
@@ -195,7 +204,13 @@ function setMode(m){
   $('legend').hidden=m!=='height';schedule();
 }
 function select(i,center=true){
-  selected=i;const s=sites[i];$('place').value=i;
+  selected=i;const s=sites[i];activeField=null;opposite=false;
+  $('other').hidden=!s.other;$('other').setAttribute('aria-pressed','false');
+  $('info').textContent='';
+  $('field').replaceChildren(new Option('Feld und Prüfabstand …',''));
+  for(const f of [...s.fields].sort((a,b)=>a.id.localeCompare(b.id))){
+    $('field').add(new Option(f.id.slice(-2)+'   ·   '+(f.primary?fmt(f.primary.km)+' km   /   '+f.primary.angle+'°':'ohne Wert'),f.id));
+  }$('place').value=i;
   $('counter').textContent='0'+(i+1)+' / 0'+sites.length;
   for(const item of ['name','kind'])$(item).textContent=s[item];
   $('loc').textContent=s.anchor+' · '+position(s.lat,s.lon);
@@ -209,12 +224,29 @@ function select(i,center=true){
   schedule();
 }
 function change(f){zoom=clamp(zoom*f,1,1000);schedule(true)}
-function home(){lat=29;lon=10;zoom=1;schedule()}
+function home(){activeField=null;$('field').value='';$('info').textContent='';lat=29;lon=10;zoom=1;schedule()}
 function locate(){
+  activeField=null;$('field').value='';$('info').textContent='';
   const s=sites[selected];lat=s.lat;lon=wrap(s.lon);
   zoom=Math.min(W*.91*R/115.2,H*.71*R/57.6)/r0;
   setMode('radar');
 }
+$('other').onclick=()=>{
+  opposite=!opposite;$('other').setAttribute('aria-pressed',String(opposite));
+  if(!activeField || zoom<10)locate();else setMode('radar');
+};
+$('field').onchange=()=>{
+  const field=sites[selected].fields.find(v=>v.id===$('field').value);
+  if(!field)return locate();
+  activeField=field;
+  lat=field.lat;lon=wrap(field.lon_e);
+  zoom=Math.min(W*.78,H*.65)*R/(28.8*r0);
+  const p=field.primary;
+  $('info').textContent=p?('Abstand im ersten Blick entlang '+p.angle+'° ab Nord. '+
+    (field.opposite_fixed?(field.opposite_fixed.passes?'Gegenblick erfüllt die Vorzeichenregel.':'Gegenblick erfüllt die Kriterien nicht.'):'Kein auswertbarer Gegenblick.')+
+    (field.axis_warning?' Nahe der Bildachse.':'')+(field.boundary?' Am Suchrand.':'')):'Kein Wert.';
+  setMode('radar');
+};
 function pointer(e){
   const rect=canvas.getBoundingClientRect();return [e.clientX-rect.left,e.clientY-rect.top];
 }
@@ -260,7 +292,7 @@ window.addEventListener('resize',size);
 size();select(0,false);
 async function boot(){
   [ground,valid,hmap]=await Promise.all(['surface.jpg','surface-valid.png','gtdr.png'].map(f=>decode(assets[f])));
-  tiles=await Promise.all(sites.map(async s=>({...s.tile,data:await decode(s.pixels)})));
+  tiles=await Promise.all(sites.map(async s=>({...s.tile,data:await decode(s.pixels),other:s.other?await decode(s.other):null})));
   ready=true;$('loading').hidden=true;paint();
 }
 boot().catch(err=>{$('loading').textContent='Karte konnte nicht geladen werden.';console.error(err)});

@@ -1,4 +1,4 @@
-name: Build and test the offline Venus atlas
+name: Validate seven sites, two looks and sensitivity to cropping
 on:
   workflow_dispatch:
   push:
@@ -20,18 +20,21 @@ jobs:
           python-version: '3.11'
       - name: Assemble and verify
         run: |
-          python -m pip install -q "numpy==2.2.6" "Pillow==11.3.0" "playwright==1.51.0"
+          python -m pip install -q "numpy==1.26.4" "Pillow==11.3.0" "bpy==4.3.0" "playwright==1.51.0" "scipy==1.15.3"
           if ! command -v google-chrome && ! command -v chromium; then python -m playwright install chromium; fi
+          python -u tools/stability.py
+          python tools/heights.py
+          python -u tools/blender.py
           node tests/check.mjs
           python tools/pack.py
           python -u tests/offline.py
-          du -h VENUS-01.html docs/*
+          du -h VENUS-01.html models/* docs/*
       - name: Save checked products in this repository
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- VENUS-01.html docs/venus.jpg docs/jeanne.jpg docs/gtdr.jpg
+          git add -- models/VENUS-01.blend VENUS-01.html docs/venus.jpg docs/jeanne.jpg docs/gtdr.jpg docs/maat.jpg research/stability.json research/edge-control.json
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Build and test the offline Venus atlas"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Validate seven sites, two looks and sensitivity to cropping"
           gh auth setup-git
           git push origin HEAD:main

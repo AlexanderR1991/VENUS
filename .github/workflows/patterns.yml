@@ -1,9 +1,6 @@
 name: Measure recurring radar contrasts in 56 panels
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['tools/patterns.py']
 permissions:
   contents: write
 concurrency: venus-assets

@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         }
         home();return true
     }""")
-    for i in [0,1,2,4,5,3]:
+    for i in [0,1,2,4,5,6,3]:
         page.select_option('#place',str(i))
         page.click('#zoomtile')
         page.wait_for_function("document.getElementById('source').textContent.includes('FMAP') && document.getElementById('source').textContent.includes(document.getElementById('name').textContent)")
@@ -43,6 +43,13 @@ with sync_playwright() as pw:
     page.click('#thumb')
     assert page.locator('#detail').is_visible()
     page.click('#close')
+    page.select_option('#place','5')
+    page.select_option('#field','PIA00106-A1')
+    page.wait_for_function("document.getElementById('info').textContent.includes('57°')")
+    snap('maat')
+    page.click('#other')
+    page.wait_for_function("document.getElementById('source').textContent.includes('Gegenblick')")
+    page.click('#other')
     page.click('#home')
     page.click('#height')
     page.click('#grid')
@@ -55,5 +62,5 @@ with sync_playwright() as pw:
     page.click('#zoomtile')
     page.wait_for_function("document.getElementById('source').textContent.includes('Adivar')")
     assert not errors,errors
-    print('VALID desktop, mobile, 6 tiles, round trips, modal, layers')
+    print('VALID desktop, mobile, 7 tiles + opposite look, round trips, modal, layers')
     browser.close()

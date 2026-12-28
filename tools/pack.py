@@ -1,4 +1,4 @@
-"""Create one self-contained offline atlas."""
+"""Create one self-contained offline atlas ."""
 from pathlib import Path
 import base64, json, hashlib
 import numpy as np
@@ -18,6 +18,12 @@ for s in sites:
         assert list(im.size)==t['window'][2:]
         assert hashlib.sha256(im.tobytes()).hexdigest()==t['sha256']
     s['pixels']=uri(tile)
+    if 'comparison' in s:
+        backup=root/'tiles'/(s['comparison']['stem']+'.png')
+        with Image.open(backup) as im:
+            assert hashlib.sha256(im.tobytes()).hexdigest()==s['comparison']['sha256']
+        s['other']=uri(backup)
+    s['fields']=[v for v in json.loads(Path('research/results.json').read_text()) if v['region']==s['name']]
     s['image']=uri(root/'scenes'/(s['id']+'.jpg'))
 page=Path('viewer/template.html').read_text()
 page=page.replace('/*ENGINE*/',Path('viewer/globe.js').read_text())

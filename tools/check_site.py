@@ -3,11 +3,20 @@ import hashlib
 from pathlib import Path
 import shutil
 import sys
+from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
 
 base="https://alexanderr1991.github.io/VENUS/" if "--live" in sys.argv else "http://127.0.0.1:8000/VENUS/"
 assert hashlib.sha256(Path("site/media/zuhause.jpg").read_bytes()).hexdigest()=="4ce1830ffd4c74c5675d05fbd5588dee809dced9e92c3a0d822f83caa1677911"
 assert Path("site/media/maxwell-montes.png").read_bytes()==Path("atlas/tiles/PIA00149-Left.png").read_bytes()
+
+if "--live" in sys.argv:
+    for asset in ["index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
+                  "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png"]:
+        expected = Path("site", asset).read_bytes()
+        with urlopen(base + asset, timeout=20) as response:
+            assert response.status == 200 and response.read(len(expected) + 1) == expected, asset
+        print("Verified", asset, len(expected))
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))

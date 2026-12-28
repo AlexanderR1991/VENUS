@@ -20,6 +20,8 @@ The original embedded JPEG is unchanged. “Home” is our own name for the star
 - `media/maxwell.webp` is a contrast-adjusted display of A3. The arrow overlay represents [two image shifts](../research/README.md), not observed buildings. [Controls](../research/east-west/README.md).
 - `media/globe.webp` uses the [Magellan C3-MDIR mosaic](https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_mosaic_2025m) with illustrative lighting, colour and a mask for gaps. [Rendering script](https://github.com/AlexanderR1991/Vera/blob/bd0b523febe7e534dd1c1f30cfd86ea595f6b7c7/scripts/venus-figures.mjs).
 
+- `media/a3.jpg` is the [Maxwell A3 measurement plate](../research/PIA00149-A3.jpg) used for link previews.
+
 ## Hubble
 
 - `media/hubble.png` · [Venus Cloud Tops Viewed by Hubble](https://science.nasa.gov/photojournal/venus-cloud-tops-viewed-by-hubble/), 24 January 1995. L. Esposito (University of Colorado, Boulder) and NASA. [NASA image](https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/o/opo9516g.jpg) saved in PNG format.

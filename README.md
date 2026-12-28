@@ -16,6 +16,14 @@ Der [erste Suchlauf](research/pyramids.md) prüft in sieben Atlasgebieten und ei
 
 [Auf eigenen Satellitendaten starten](research/pyramids.md#eigene-szenen) · [Messprotokoll](research/pyramid-run.json)
 
+### Gizeh · Wo müsste das dritte Quadrat liegen?
+
+Die Wege von Cheops zu Chephren und von Chephren zu Mykerinos sind jeweils etwa **2,11 Grundseiten** der ersten Pyramide im Paar lang. Der [neue Suchlauf](research/giza.md) sagt aus zwei großen Umrissen die Position eines kleineren voraus. **In keinem der sieben Gebiete** erreichte die Anordnung die Schwelle. Auf denselben Hintergründen fand der erweiterte Filter 20 von 21 künstlich eingesetzten Dreiergruppen bei starkem Kontrast. Die Pyramiden in Originalgröße wären für diese Bildprüfung zu klein.
+
+[![Die beiden großen Grundrisse legen das kleine Quadrat und den Spiegelort fest](research/giza.svg)](research/giza.md)
+
+[Prüfplan](docs/giza-plan.md) · [Alle Messwerte](research/giza.json) · [Auf eigenen Radarfenstern testen](research/giza.md#reproduzieren)
+
 ## Erste Suche · zwei Richtungen im selben Bild
 
 Bei **Maxwell Montes → A3** passen zwei schwache Kontrastwechsel mit Prüfabständen von 4,95 km und 4,80 km in neun leicht versetzten Ausschnitten. Die Suchrichtungen liegen 87° auseinander. Im Nachbarstreifen besteht die Kombination den Test in **keinem von vier neuen Feldern**. Auch für Alpha Regio B3 gab es keine Bestätigung in vier neuen Feldern. [Versuch, Bilder und Grenzen](research/README.md)

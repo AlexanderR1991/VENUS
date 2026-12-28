@@ -10,6 +10,7 @@ def uri(file):
     mime='jpeg' if file.suffix=='.jpg' else 'png'
     return 'data:image/'+mime+';base64,'+base64.b64encode(file.read_bytes()).decode('ascii')
 
+stable={r['id']:r for r in json.loads(Path('research/stability.json').read_text())}
 assets={f:uri(root/f) for f in ['surface.jpg','surface-valid.png','gtdr.png']}
 for s in sites:
     t=s['tile']
@@ -25,6 +26,8 @@ for s in sites:
         s['other']=uri(backup)
     s['fields']=[v for v in json.loads(Path('research/results.json').read_text()) if v['region']==s['name']]
     s['image']=uri(root/'scenes'/(s['id']+'.jpg'))
+    for field in s['fields']:
+        field['stability']=stable.get(field['id'])
 page=Path('viewer/template.html').read_text()
 page=page.replace('/*ENGINE*/',Path('viewer/globe.js').read_text())
 page=page.replace('/*PAYLOAD*/',json.dumps(dict(assets=assets,sites=sites),ensure_ascii=False).replace('</','<\\/'))

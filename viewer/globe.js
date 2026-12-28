@@ -102,7 +102,7 @@ function paint(fast=false){
       if(!color){p[k]=18;p[k+1]=34;p[k+2]=52;p[k+3]=255;continue}
       const light=tint&&zoom<4?(.21+1.01*Math.pow(Math.max(0,.82*z-.52*u+.28*v),.64)):1;
       const edgeGlow=tint&&zoom<3?Math.pow(1-z,5)*68:0;
-      const power=light*(!topo && !isTile && near.length && zoom>38 ? .77 : 1);
+      const power=light*(!topo && !isTile && near.length && zoom>38 ? .32 : 1);
       p[k]=color[0]*power+edgeGlow;p[k+1]=color[1]*power+edgeGlow*.68;
       p[k+2]=color[2]*power+edgeGlow*.41;p[k+3]=255;
     }
@@ -242,9 +242,12 @@ $('field').onchange=()=>{
   lat=field.lat;lon=wrap(field.lon_e);
   zoom=Math.min(W*.78,H*.65)*R/(28.8*r0);
   const p=field.primary;
+  const st=field.stability;
   $('info').textContent=p?('Abstand im ersten Blick entlang '+p.angle+'° ab Nord. '+
     (field.opposite_fixed?(field.opposite_fixed.passes?'Gegenblick erfüllt die Vorzeichenregel.':'Gegenblick erfüllt die Kriterien nicht.'):'Kein auswertbarer Gegenblick.')+
-    (field.axis_warning?' Nahe der Bildachse.':'')+(field.boundary?' Am Suchrand.':'')):'Kein Wert.';
+    (field.axis_warning?' Nahe der Bildachse.':'')+(field.boundary?' Am Suchrand.':'')+
+    (st?' Stabil in '+st.left.subfields+'/9 Teilfenstern'+(st.right?', im Gegenblick '+st.right.subfields+'/9.':'.'):'')+
+    (field.secondary?' Zweite Richtung '+field.secondary.angle+'° bei '+fmt(field.secondary.km)+' km.':'')):'Kein Wert.';
   setMode('radar');
 };
 function pointer(e){

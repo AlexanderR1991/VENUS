@@ -52,9 +52,9 @@ function grid(width,height){
  for(const p of pixels)counts[p]++;
  const sorted=Uint8Array.from(pixels).sort();
  console.log("MAP",width,height,"zero",counts[0],"saturated",counts[255],"distribution",[0,.01,.05,.5,.95,.99,1].map(q=>sorted[Math.floor((sorted.length-1)*q)]).join(","));
- const name="arecibo-"+width+".pgm";
- writeFileSync(name,Buffer.concat([Buffer.from("P5\n"+width+" "+height+"\n255\n"),pixels]));
+ return pixels;
 }
-grid(513,401);
-grid(115,57);
-grid(29,29);
+const bytes=grid(241,161);
+writeFileSync('region.bin',bytes);
+const a3=grid(29,29);
+writeFileSync('a3.bin',a3);

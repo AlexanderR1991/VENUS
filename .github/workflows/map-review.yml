@@ -16,9 +16,6 @@ jobs:
       - name: Check the 2015 Arecibo footprint over Maxwell Montes
         run: |
           node tools/arecibo.mjs
-          command -v convert || sudo apt-get -qq install -y imagemagick
-          convert arecibo-513.pgm -quality 91 sample.jpg
-          convert arecibo-115.pgm -sample 600% sample2.png
-          for name in sample.jpg sample2.png arecibo-29.pgm; do
+          for name in region.bin a3.bin; do
             base64 -w 3200 "$name" | sed "s/^/$name /"
           done

@@ -77,7 +77,11 @@ def outlines(a):
     smooth = cv.GaussianBlur(a, (5, 5), 1.15)
     # Fixed DN thresholds keep the same contour independent of the tile histogram.
     img = np.clip(smooth, 0, 255).astype('uint8')
-    edge = cv.Canny(img, 32, 70, L2gradient=True)
+    for low, high in ((32,70), (14,32)):
+        yield from quadrilaterals(cv.Canny(img, low, high, L2gradient=True))
+
+
+def quadrilaterals(edge):
     edge = cv.morphologyEx(edge, cv.MORPH_CLOSE, np.ones((3, 3), 'uint8'))
     for contour in cv.findContours(edge, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE)[0]:
         area = cv.contourArea(contour)
@@ -238,8 +242,11 @@ def scan(read, shape, kind, max_side=160, tile=1024):
             if not np.isfinite(core).any():
                 continue
             for hit in scan_tile(grid,kind,max_side,counts):
-                hit['x'] += l
-                hit['y'] += t
+                # Quantize only floating-point roundoff from translated contours.
+                hit['x'] = round(hit['x']+l, 3)
+                hit['y'] = round(hit['y']+t, 3)
+                hit['side_px'] = round(hit['side_px'], 3)
+                hit['deg'] = round(hit['deg'], 3) % 90
                 if x <= hit['x'] < x+tile and y <= hit['y'] < y+tile:
                     rows.append(hit)
     kept = suppress(rows, max_side)

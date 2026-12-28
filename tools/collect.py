@@ -14,6 +14,11 @@ cache, atlas = Path('cache'), Path('atlas')
 cache.mkdir(exist_ok=True)
 (atlas/'scenes').mkdir(exist_ok=True)
 sites = json.loads((atlas/'locations.json').read_text())
+# Reuse a registered left-look tile only after verifying its provenance.
+old = {}
+if (atlas/'registered.json').exists():
+    old={s['id']:s for s in json.loads((atlas/'registered.json').read_text())}
+
 sources = {}
 def fetch(url, name):
     file = cache/name
@@ -133,6 +138,14 @@ def tiles(look, targets):
                 win=Window(left,top,width,height)
                 west,south,east,north=np.array(ds.window_bounds(win))/D
                 assert west<lon<east and south<lat<north
+                if s['id'] in old:
+                    tile=old[s['id']].get('tile' if look=='Left' else 'comparison')
+                    if tile and (atlas/'sources.json').exists() and json.loads((atlas/'sources.json').read_text())[look]['etag']==etag and tile['look']==look and tile['window']==[left,top,width,height]:
+                        path=atlas/'tiles'/(tile['stem']+'.png')
+                        if path.exists() and hashlib.sha256(Image.open(path).tobytes()).hexdigest()==tile['sha256']:
+                            print('CHECK saved',path)
+                            s['tile']=tile
+                            continue
                 def line(j):
                     return subset(url,offsets[j]+left,width,etag)[0]
                 check=ds.read(1,window=Window(left,y,width,1))
@@ -155,5 +168,13 @@ missing=[s for s in sites if 'tile' not in s]
 if missing:
     tiles('Right',missing)
 assert all('tile' in s for s in sites)
+# Save opposite views independently. Never splice them into the search windows.
+reverse=[dict(s) for s in sites if s['tile']['look']=='Left']
+for s in reverse:
+    s.pop('tile')
+tiles('Right',reverse)
+for s in reverse:
+    if 'tile' in s:
+        next(t for t in sites if t['id']==s['id'])['comparison']=s['tile']
 (atlas/'registered.json').write_text(json.dumps(sites,ensure_ascii=False,indent=2)+'\n')
 (atlas/'sources.json').write_text(json.dumps(sources,sort_keys=True,indent=2)+'\n')

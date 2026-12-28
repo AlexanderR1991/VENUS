@@ -64,5 +64,16 @@
     "note": "Am Horizont der berechneten Perspektive liegt Maat Mons. Das Relief der Ansicht ist stark überhöht. Der Marker bezeichnet den Vulkan.",
     "source": "https://www.jpl.nasa.gov/images/pia00106-venus-3-d-perspective-view-of-maat-mons/",
     "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00106.jpg"
+  },
+  {
+    "id": "PIA00147",
+    "name": "Alpha Regio",
+    "kind": "Tessera · Falschfarbe",
+    "lat": -25,
+    "lon": 4,
+    "anchor": "Regionmitte",
+    "note": "Im Hochland kreuzen sich Grate und Gräben. Vulkanische Ebenen füllen einige tiefe Bereiche. Die relative Abfolge lässt sich untersuchen, das absolute Alter bleibt offen.",
+    "source": "https://www.jpl.nasa.gov/images/pia00147-venus-false-color-image-of-alpha-regio/",
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00147.jpg"
   }
 ]

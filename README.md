@@ -6,6 +6,12 @@
 
 [![Drehbarer Globus aus Radardaten, rechts der Bildbericht zu Maxwell Montes](docs/venus.jpg)](https://github.com/AlexanderR1991/VENUS/raw/refs/heads/main/VENUS-01.html)
 
+## Pyramidensuche · Radar und Höhen
+
+Der [erste Suchlauf](research/pyramids.md) prüft in sieben Atlasgebieten und einem Ausschnitt der Niobe Planitia, ob vier Dreiecksflächen in einem quadratischen Umriss zusammentreffen. Für deutlich größere Geländeformen vergleicht er im globalen Höhenraster Pyramiden mit Kegeln und runden Kuppen. Kein Kandidat bestand alle Kriterien des jeweiligen Verfahrens. Die [Tests mit künstlichen Formen](research/pyramids.md#wie-empfindlich-ist-die-suche) zeigen, wie stark die Erkennung vom Kontrast abhängt.
+
+[Auf eigenen Satellitendaten starten](research/pyramids.md#eigene-szenen) · [Messprotokoll](research/pyramid-run.json)
+
 ## Erste Suche · zwei Richtungen im selben Bild
 
 Bei **Maxwell Montes → A3** passen zwei schwache Kontrastwechsel mit Prüfabständen von 4,95 km und 4,80 km in neun leicht versetzten Ausschnitten. Die Suchrichtungen liegen 87° auseinander. Im Nachbarstreifen besteht die Kombination den Test in **keinem von vier neuen Feldern**. Auch für Alpha Regio B3 gab es keine Bestätigung in vier neuen Feldern. [Versuch, Bilder und Grenzen](research/README.md)

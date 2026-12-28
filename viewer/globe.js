@@ -172,7 +172,7 @@ function annotate(){
     if(tile&&tile.data[pixel(tile,lat,lon)]) current='FMAP · '+sites[tiles.indexOf(tile)].name+' · 75 m Raster';
   }
   $('source').textContent=current;
-  let unit=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,2000,5000].filter(l=>l*r0*zoom/R<130).pop()||.1;
+  const unit=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,2000,5000].filter(l=>l*r0*zoom/R<130).pop()||.1;
   $('rule').style.width=(2*r0*zoom*Math.sin(unit/(2*R)))+'px';
   $('distance').textContent=unit.toLocaleString('de-DE')+' km · Bildmitte';
 }

@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     page.wait_for_function("document.getElementById('loading').hidden",timeout=30000)
     def snap(name):
         page.wait_for_timeout(410)
-        page.screenshot(path='docs/'+name+'.jpg',quality=89)
+        page.screenshot(path='docs/'+name+'.jpg',type='jpeg',quality=89)
     snap("venus")
     assert page.evaluate("""() => {
         for(const [a,b] of [[0,0],[12,8],[65,6],[-42,166],[3,-179],[89,76]]){

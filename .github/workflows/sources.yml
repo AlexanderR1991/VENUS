@@ -21,22 +21,29 @@ jobs:
                   with requests.get(src,stream=True,timeout=22) as r:
                       print('SOURCE',src,r.status_code,r.headers.get('Content-Type'),r.headers.get('Content-Length'),flush=True)
                       if not r.ok: return
+                      if 'astrogeology.usgs.gov/search/map' in src:
+                          print('PRODUCTS',re.findall(r'https://[^\s"<>]*?\.tif',r.text)[:6])
                       if src.endswith('/mosaic/'):
                           print('PRODUCTS',re.findall('href="([^"]*[Vv]enus[^"]*)"',r.text)[:70])
                       if src.endswith('.tif'):
                           with open('/tmp/dem.tif','wb') as f:
                               for data in r.iter_content(2**19): f.write(data)
                           with rasterio.open('/tmp/dem.tif') as ds:
-                              a=ds.read(1,masked=True)
-                              print('TOPO',ds.profile,ds.bounds,ds.tags(),a.min(),a.max(),a.count(),flush=True)
+                              a=ds.read(1,out_shape=(1024,2048))
+                              import numpy as np
+                              print('TOPO',ds.profile,ds.bounds,ds.tags(),np.percentile(a,[0,1,5,50,95,99,100]),flush=True)
               except Exception as e: print('ERROR',src,e)
           with concurrent.futures.ThreadPoolExecutor(4) as pool:
               list(pool.map(check,[
-                  'https://planetarymaps.usgs.gov/mosaic/',
-                  'https://planetarymaps.usgs.gov/mosaic/Venus_Magellan_Topography_Global_4641m_v02.tif',
-                  'https://maps.jpl.nasa.gov/tmaps/pix/ven0ajj2.jpg',
+                  'https://planetarymaps.usgs.gov/mosaic/Venus_Magellan_C3-MDIR_Global_Mosaic_2025m.tif',
+                  'https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m',
+                  'https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_right_look_global_mosaic_75m',
+                  'https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_mosaic_2025m',
                   'https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00149.jpg',
-                  'https://planetarymaps.usgs.gov/arcgis/rest/services/Venus?f=pjson',
-                  'https://astrogeology.usgs.gov/search/map/venus_magellan_global_topography_4641m'
+                  'https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00249.jpg',
+                  'https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00084.jpg',
+                  'https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00472.jpg',
+                  'https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00083.jpg',
+                  'https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00106.jpg'
               ]))
           PY

@@ -44,6 +44,7 @@ h2{font-size:clamp(28px,2.3vw,40px);font-weight:480;line-height:1.12;letter-spac
 #loc,#ht{font:13px ui-monospace,monospace;color:#d4d7da;line-height:1.6}
 #thumb{display:block;width:100%;padding:0;position:relative;overflow:hidden;border-radius:6px;min-height:130px}
 #thumb img{width:100%;height:clamp(160px,24vh,285px);object-fit:cover;display:block}
+#study[hidden] + div #photo{object-fit:contain;background:#000}
 #thumb span{position:absolute;right:9px;bottom:9px;background:#090c10d9;padding:5px 9px;border-radius:5px;font-size:12px}
 #desc{margin:10px 0;color:#ced1d6;font-size:14px}
 .links{display:flex;gap:20px;font-size:13px}
@@ -65,6 +66,22 @@ dialog img{width:100%;height:75vh;object-fit:contain;display:block;margin:10px a
 #info:empty{margin:0}
 #other{font-size:12px;padding:4px 10px}
 @media(min-width:861px) and (max-height:940px){aside{gap:13px}#thumb img{height:clamp(125px,18vh,210px)}}
+@media(max-width:860px){.bottom{max-width:calc(100% - 96px)}}
+#scale{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 9px;margin:9px 0;font:12px system-ui;color:#dfe3eb}
+#scale span::before,#grade::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--tone);margin-right:.42em}
+#grade{display:block;color:var(--tone);font-weight:550;margin-bottom:3px}
+#assessment{font-size:13px;color:#c5cbd4;line-height:1.45}
+#assessment small{display:block;margin-top:5px;font:12px/1.45 system-ui;letter-spacing:0;text-transform:none}
+#place{border-left:3px solid var(--tone);min-width:0}
+#archive{min-width:0}
+aside>div{flex-shrink:0}
+#segments{font-size:13px;color:#c5cbd4}
+#segments select{width:100%;margin-bottom:6px;color:#a6e8f9}
+#focusline{font-size:13px;padding:5px 10px}
+#lines{font-size:13px;color:#a6e8f9}
+#lines[aria-pressed=true]{color:#10202a;background:#a6e8f9}
+#lines[hidden],#segments[hidden]{display:none}
+@media(min-width:861px) and (max-width:1330px){.bottom{bottom:86px}.toolbar{left:28px;right:auto}}
 </style>
 </head>
 <body>
@@ -78,16 +95,22 @@ dialog img{width:100%;height:75vh;object-fit:contain;display:block;margin:10px a
 <div class="segment"><button id="copper" aria-pressed="true">Kupfer</button><button id="radar" aria-pressed="false">Radar</button><button id="height" aria-pressed="false">Höhe</button></div></header>
 <div class="bottom"><div id="read"></div><div class="hint" id="source"></div><div id="legend" hidden>−3 <span id="key"></span> +12 km</div><div id="rule"></div><div id="distance" class="hint"></div></div>
 <div class="toolbar">
+<button id="lines" hidden aria-pressed="true" aria-controls="marks">Linien</button>
 <button id="grid" aria-pressed="false" title="Koordinatennetz">Netz</button>
 <button id="home" title="Ganzer Planet">Globus</button>
 <button id="minus" aria-label="Herauszoomen">−</button><button id="plus" aria-label="Hineinzoomen">+</button>
 </div>
 </section>
 <aside>
-<div class="line"><span class="micro">Bildarchiv</span><small id="counter"></small></div>
-<select id="place" aria-label="Region auswählen"></select>
+<div id="archive"><div class="line"><span class="micro">Bildarchiv</span><small id="counter"></small></div>
+<div id="scale" aria-label="Farbskala"></div>
+<select id="place" aria-label="Region nach Farbe auswählen"></select></div>
 <div><div id="kind" class="micro"></div><h2 id="name"></h2><div id="loc"></div><div id="ht"></div></div>
-<div><button id="zoomtile" class="primary">Ins Radarbild zoomen</button><div class="hint" id="meta">FMAP · ca. 115 × 58 km pro Ausschnitt</div></div>
+<div id="assessment" aria-live="polite"><b id="grade"></b><span id="reason"></span><small>Veras persönliche Einschätzung zur Aufnahme. Die Farbe sagt nichts über ihren Ursprung aus.</small></div>
+<div><button id="zoomtile" class="primary">Ins Radarbild zoomen</button><div class="hint" id="meta"></div></div>
+<div id="segments" hidden><select id="segment" aria-label="Linienvorschlag auswählen"></select>
+<button id="focusline" type="button">Linie zentrieren</button>
+<p id="line-note">Türkis zeigt die ausgewählte Linie im Linksblick. Winkel ab Nord, 0° bis unter 180°. Gemessen wird der Bildkontrast. Der Ursprung bleibt offen.</p></div>
 <div id="study"><div class="line"><small>Prüffelder</small><button id="other" hidden>Gegenblick</button></div>
 <select id="field" aria-label="Prüffeld auswählen"></select>
 <p id="info"></p></div>

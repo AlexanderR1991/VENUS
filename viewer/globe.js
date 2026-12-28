@@ -7,7 +7,7 @@ const wrap=a=>((a+180)%360+360)%360-180;
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 const fmt=x=>x.toFixed(2).replace('.',',');
 const position=(a,b)=>fmt(Math.abs(a))+'° '+(a<0?'S':'N')+'   ·   '+fmt((b%360+360)%360)+'° E';
-let opposite=false,activeField=null;
+let opposite=false,activeField=null,showLines=true;
 let W,H,r0,lat=29,lon=10,zoom=1,selected=0,mode='copper',grid=false,ready=false;
 let ground,valid,hmap,tiles=[],frame,timer,drag,pins=[];
 const px=(base,i)=>base[i*4];
@@ -110,6 +110,46 @@ function paint(fast=false){
   ctx.putImageData(image,0,0);
   annotate();
 }
+// Map the measured image fractions back through the same projection as the FMAP
+// pixels. Mark only the source view. A change of radar look can move features.
+function endpoints(tile,segment){
+  return [1,2].map(n=>[
+    tile.north+(tile.south-tile.north)*segment['y'+n],
+    tile.west+(tile.east-tile.west)*segment['x'+n]
+  ]);
+}
+function drawSegments(c){
+  const site=sites[selected],t=site.tile;
+  const visible=mode!=='height'&&!opposite&&zoom>24&&site.lines.length>0;
+  $('lines').hidden=!visible;
+  $('segments').hidden=!visible||!showLines;
+  if($('segments').hidden)return;
+  const active=$('segment').selectedIndex;
+  c.save();
+  c.lineCap='round';
+  c.font='bold 11px system-ui';c.textAlign='center';c.textBaseline='middle';
+  // The chosen line stays visible even when two proposals cross.
+  const order=site.lines.map((s,i)=>i).filter(i=>i!==active);
+  order.push(active);
+  for(const i of order){
+    const points=endpoints(t,site.lines[i]).map(([a,b])=>project(a,b));
+    if(points.some(p=>p[2]<=0))continue;
+    const [[x,y],[u,v]]=points;
+    if(Math.hypot(u-x,v-y)<4)continue;
+    const focus=i===active,ink=focus?'#8df8ff':'#fff';
+    c.beginPath();c.moveTo(x,y);c.lineTo(u,v);
+    c.strokeStyle='#000b';c.lineWidth=focus?4:3;c.stroke();
+    c.strokeStyle=ink;c.lineWidth=focus?2:1.2;c.stroke();
+    if(focus){
+      const size=Math.hypot(u-x,v-y);
+      const tx=x+11*(x-u)/size,ty=y+11*(y-v)/size;
+      c.beginPath();c.arc(tx,ty,9,0,2*PI);
+      c.fillStyle='#061820';c.fill();c.strokeStyle=ink;c.lineWidth=1;c.stroke();
+      c.fillStyle=ink;c.fillText(String(i+1),tx,ty);
+    }
+  }
+  c.restore();
+}
 function annotate(){
   const c=marks.getContext('2d'),d=marks.width/W;
   c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);
@@ -148,18 +188,37 @@ function annotate(){
       line([[a,b],[a,e],[f,e],[f,b],[a,b]],'#ffd4a7');
     }
     if(zoom>24||x<0||y<0||x>W||y>H)continue;
-    pins.push({x,y,i});
-    const active=i===selected,fill=active?'#ffc089':'#fff';
-    c.beginPath();c.arc(x,y,active?6:4,0,2*PI);
-    c.fillStyle=fill;c.strokeStyle='#151515';c.lineWidth=1.5;c.fill();c.stroke();
+    // Keep the true location at the end of a short leader when dots overlap.
+    let px=x,py=y;
+    for(let trial=0;trial<16&&pins.some(p=>Math.hypot(p.x-px,p.y-py)<24);trial++){
+      const a=trial*PI/4+PI/2,r=25+Math.floor(trial/8)*16;
+      px=clamp(x+r*Math.cos(a),8,W-8);py=clamp(y+r*Math.sin(a),8,H-8);
+    }
+    const fill=data.scale[s.grade].hex;
+    if(px!==x||py!==y){
+      c.strokeStyle=fill;c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(px,py);c.stroke();
+    }
+    pins.push({x:px,y:py,i,fill});
+  }
+  for(const {x,y,i,fill} of pins){
+    const active=i===selected, radius=[8,7,6,5,4.5][sites[i].grade];
+    c.beginPath();c.arc(x,y,radius,0,2*PI);
+    c.fillStyle=fill;c.strokeStyle='#0a0c11';c.lineWidth=2;c.fill();c.stroke();
     if(active){
-      c.strokeStyle=fill;c.beginPath();c.arc(x,y,10,0,2*PI);c.stroke();
-      const width=c.measureText(s.name).width+14;
-      const left=x+15+width<W?x+15:x-width-15;
-      c.fillStyle='#070a0ce3';c.fillRect(left,y-12,width,24);
-      c.fillStyle=fill;c.fillText(s.name,left+7,y+4);
+      c.strokeStyle=fill;c.beginPath();c.arc(x,y,radius+4,0,2*PI);c.stroke();
     }
   }
+  const picked=pins.find(p=>p.i===selected);
+  if(picked){
+    const {x,y,fill}=picked,name=sites[selected].name,width=c.measureText(name).width+14;
+    const left=clamp(x+15+width<W?x+15:x-width-15,0,W-width);
+    const top=clamp(y-12,0,H-24);
+    if(!pins.some(p=>p.i!==selected&&p.x>=left-7&&p.x<=left+width+7&&Math.abs(p.y-top-12)<19)){
+      c.fillStyle='#070a0ce3';c.fillRect(left,top,width,24);
+      c.fillStyle=fill;c.fillText(name,left+7,top+16);
+    }
+  }
+  drawSegments(c);
   c.strokeStyle='#fff';c.lineWidth=1;c.shadowColor='black';c.shadowBlur=3;
   c.beginPath();
   for(let i of [-1,1]){
@@ -190,8 +249,18 @@ function schedule(fast=false){
   frame=requestAnimationFrame(()=>paint(fast));
   if(fast)timer=setTimeout(()=>schedule(false),150);
 }
+// FMAP uses an equatorial grid. True east-west distances shrink with latitude.
+function extent({lat,tile:t}){
+  return [(t.east-t.west)*Math.cos(lat*D)*D*R,(t.north-t.south)*D*R];
+}
+function fitTile(){
+  const [width,height]=extent(sites[selected]);
+  return Math.min(W*.91/width,H*.71/height)*R/r0;
+}
 function size(){
+  const fitted=r0 && zoom===fitTile();
   W=stage.clientWidth;H=stage.clientHeight;r0=Math.min(W*.445,H*.398);
+  if(fitted)zoom=fitTile();
   marks.width=W*Math.min(2,devicePixelRatio);marks.height=H*Math.min(2,devicePixelRatio);
   const sky=$('sky');sky.width=W;sky.height=H;
   let seed=93;const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
@@ -205,13 +274,21 @@ function setMode(m){
 }
 function select(i,center=true){
   selected=i;const s=sites[i];activeField=null;opposite=false;
+  $('segment').replaceChildren(...s.lines.map((l,n)=>new Option(
+    'Linie '+(n+1)+' · '+fmt(l.km)+' km · '+fmt(l.deg)+'°',n)));
   $('other').hidden=!s.other;$('other').setAttribute('aria-pressed','false');
+  $('study').hidden=!s.fields.length;
   $('info').textContent='';
   $('field').replaceChildren(new Option('Feld und Prüfabstand …',''));
   for(const f of [...s.fields].sort((a,b)=>a.id.localeCompare(b.id))){
     $('field').add(new Option(f.id.slice(-2)+'   ·   '+(f.primary?fmt(f.primary.km)+' km   /   '+f.primary.angle+'°':'ohne Wert'),f.id));
   }$('place').value=i;
-  $('counter').textContent='0'+(i+1)+' / 0'+sites.length;
+  const grade=data.scale[s.grade];
+  $('grade').textContent=grade.de+' · '+grade.title_de;
+  $('reason').textContent=s.why;
+  for(const id of ['grade','place'])$(id).style.setProperty('--tone',grade.hex);
+  $('counter').textContent=[s.rank+1,sites.length].map(n=>String(n).padStart(2,'0')).join(' / ');
+  $('meta').textContent='FMAP · ca. '+extent(s).map(Math.round).join(' × ')+' km pro Ausschnitt';
   for(const item of ['name','kind'])$(item).textContent=s[item];
   $('loc').textContent=s.anchor+' · '+position(s.lat,s.lon);
   $('ht').textContent='GTDR am Punkt · '+(s.gtdr_m===null?'keine Daten':(s.gtdr_m>0?'+':'')+s.gtdr_m.toLocaleString('de-DE')+' m');
@@ -228,7 +305,7 @@ function home(){activeField=null;$('field').value='';$('info').textContent='';la
 function locate(){
   activeField=null;$('field').value='';$('info').textContent='';
   const s=sites[selected];lat=s.lat;lon=wrap(s.lon);
-  zoom=Math.min(W*.91*R/115.2,H*.71*R/57.6)/r0;
+  zoom=fitTile();
   setMode('radar');
 }
 $('other').onclick=()=>{
@@ -268,7 +345,11 @@ canvas.onpointerup=e=>{
   if(!drag||e.pointerId!==drag.id)return;
   const [x,y]=pointer(e);
   if(Math.hypot(x-drag.x,y-drag.y)<5){
-    const pin=pins.find(p=>Math.hypot(p.x-x,p.y-y)<14);
+    let pin,nearest=14;
+    for(const p of pins){
+      const distance=Math.hypot(p.x-x,p.y-y);
+      if(distance<nearest){pin=p;nearest=distance}
+    }
     if(pin)select(pin.i);
     else {const p=unproject(x,y);if(p)[lat,lon]=p}
   }
@@ -289,10 +370,40 @@ $('home').onclick=home;$('plus').onclick=()=>change(1.7);$('minus').onclick=()=>
 $('grid').onclick=()=>{$('grid').setAttribute('aria-pressed',String(grid=!grid));schedule()};
 $('thumb').onclick=()=>$('detail').showModal();$('close').onclick=()=>$('detail').close();
 $('zoomtile').onclick=locate;
-sites.forEach((s,i)=>$('place').add(new Option(s.name,i)));
+$('lines').onclick=()=>{
+  showLines=!showLines;
+  $('lines').setAttribute('aria-pressed',String(showLines));schedule();
+};
+$('focusline').onclick=$('segment').onchange=()=>{
+  const s=sites[selected],segment=s.lines[$('segment').selectedIndex];
+  const [a,b]=endpoints(s.tile,segment);
+  lat=(a[0]+b[0])/2;lon=wrap((a[1]+b[1])/2);
+  zoom=clamp(Math.min(W,H)*.55*R/(r0*segment.km),fitTile(),1000);
+  activeField=null;$('field').value='';$('info').textContent='';
+  schedule();
+};
+data.scale.forEach(({de,hex,title_de},grade)=>{
+  const items=sites.filter(s=>s.grade===grade).sort((a,b)=>a.rank-b.rank);
+  const mark=document.createElement('span');
+  mark.style.setProperty('--tone',hex);
+  mark.title=title_de;
+  mark.textContent=de+' '+items.length;
+  $('scale').append(mark);
+  if(!items.length)return;
+  const group=document.createElement('optgroup');
+  group.label=de+' · '+title_de;
+  for(const s of items)group.append(new Option(s.name,sites.indexOf(s)));
+  $('place').append(group);
+});
 $('place').onchange=e=>select(+e.target.value);
 window.addEventListener('resize',size);
-size();select(0,false);
+function openLocation(){
+  const i=sites.findIndex(s=>s.id===location.hash.slice(1));
+  if(i<0){select(0,false);home();return}
+  select(i,false);locate();
+}
+window.addEventListener('hashchange',openLocation);
+size();openLocation();
 async function boot(){
   [ground,valid,hmap]=await Promise.all(['surface.jpg','surface-valid.png','gtdr.png'].map(f=>decode(assets[f])));
   tiles=await Promise.all(sites.map(async s=>({...s.tile,data:await decode(s.pixels),other:s.other?await decode(s.other):null})));

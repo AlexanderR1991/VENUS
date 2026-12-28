@@ -11,12 +11,43 @@ with sync_playwright() as pw:
     errors=[]
     page.on("pageerror",lambda e: errors.append(str(e)))
     page.on("console",lambda msg: print('BROWSER',msg.text[:250]) if msg.type=='error' else None)
-    page.goto(Path("VENUS-01.html").resolve().as_uri())
+    atlas=Path("VENUS-01.html").resolve().as_uri()
+    # Open a deep link from cold, then follow three links in the same document.
+    for code in ('PIA00242','PIA00218','PIA00201','PIA00205'):
+        page.goto(atlas+'#'+code)
+        page.wait_for_function("""code => ready && sites[selected].id===code &&
+          $('source').textContent.includes('FMAP · '+sites[selected].name) &&
+          $('photo').complete && $('photo').naturalWidth>0""",arg=code)
+        assert page.locator('#study').is_hidden()
+        assert page.locator('#radar').get_attribute('aria-pressed')=='true'
+        assert page.locator('#meta').inner_text().endswith('58 × 38 km pro Ausschnitt')
+        assert page.evaluate("""() => {
+          const t=tiles[selected], a=project(t.north,t.west), b=project(t.south,t.east);
+          return a[0]>0 && a[1]>0 && b[0]<W && b[1]<H && b[0]-a[0]>W*.85 &&
+            $('place').options.length===11 && $('counter').textContent.endsWith(' / 11');
+        }""")
+    page.locator('#segments').wait_for()
+    assert page.locator('#segment option').count()==2
+    assert '10,80 km' in page.locator('#segment option').first.inner_text()
+    page.click('#focusline')
+    page.wait_for_function("() => {const a=sites[selected];return endpoints(a.tile,a.lines[0]).every(([x,y])=>{const [u,v]=project(x,y);return u>0 && u<W && v>0 && v<H}) && zoom>300}")
+    page.click('#lines')
+    page.locator('#segments').wait_for(state="hidden")
+    page.click('#lines')
+    page.locator('#segments').wait_for()
+    page.click('#height')
+    page.locator('#lines').wait_for(state="hidden")
+    page.goto(atlas)
+    page.reload()
     page.wait_for_function("document.getElementById('loading').hidden",timeout=30000)
     def snap(name):
         page.wait_for_timeout(410)
         page.screenshot(path='docs/'+name+'.jpg',type='jpeg',quality=89)
     snap("venus")
+    assert page.locator('#scale span').all_text_contents()==['Orange 0','Lila 2','Blau 5','Weiß 2','Grau 2']
+    assert page.evaluate("""() => [...$('place').options].every((o,i)=>sites[o.value].rank===i)
+        && pins.every(p=>p.fill===data.scale[sites[p.i].grade].hex)
+        && $('grade').textContent.startsWith('Lila')""")
     assert page.evaluate("""() => {
         for(const [a,b] of [[0,0],[12,8],[65,6],[-42,166],[3,-179],[89,76]]){
           lat=a;lon=b;
@@ -28,6 +59,9 @@ with sync_playwright() as pw:
     }""")
     for i in [0,1,2,4,5,6,3]:
         page.select_option('#place',str(i))
+        assert page.locator('#study').is_visible()
+        assert page.locator('#field option').count()==9
+        assert page.locator('#meta').inner_text().endswith('115 × 58 km pro Ausschnitt')
         page.click('#zoomtile')
         page.wait_for_function("document.getElementById('source').textContent.includes('FMAP') && document.getElementById('source').textContent.includes(document.getElementById('name').textContent)")
         n=page.evaluate("""() => {
@@ -49,7 +83,9 @@ with sync_playwright() as pw:
     snap('maat')
     page.click('#other')
     page.wait_for_function("document.getElementById('source').textContent.includes('Gegenblick')")
+    assert page.locator('#lines').is_hidden() and page.locator('#segments').is_hidden()
     page.click('#other')
+    page.locator('#lines').wait_for()
     page.click('#home')
     page.click('#height')
     page.click('#grid')
@@ -61,6 +97,21 @@ with sync_playwright() as pw:
     page.select_option('#place','4')
     page.click('#zoomtile')
     page.wait_for_function("document.getElementById('source').textContent.includes('Adivar')")
+    # The two Ovda pins are closer than a single touch target at globe scale.
+    page.goto(atlas+'#PIA00242')
+    page.wait_for_function("ready && sites[selected].id==='PIA00242' && zoom>100")
+    page.click('#home')
+    page.select_option('#place',page.evaluate("String(sites.findIndex(s=>s.id==='PIA00242'))"))
+    page.wait_for_function("pins.some(p=>sites[p.i].id==='PIA00218' && Math.abs(p.x-W/2)<1)")
+    point=page.evaluate("""() => {
+      const {x,y}=pins.find(p=>sites[p.i].id==='PIA00218');
+      return {x,y}
+    }""")
+    page.locator('#map').click(position=point)
+    assert page.evaluate("sites[selected].id==='PIA00218'")
+    page.click('#zoomtile')
+    page.wait_for_function("$('source').textContent.includes('FMAP · '+sites[selected].name)")
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors,errors
-    print('VALID desktop, mobile, 7 tiles + opposite look, round trips, modal, layers')
+    print('VALID desktop, mobile, 11 tiles, 56 fields, deep links, nearest pin, opposite look, round trips, modal, layers')
     browser.close()

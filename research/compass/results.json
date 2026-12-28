@@ -1,0 +1,1083 @@
+{
+  "model": "GIZA-FMAP-COMPASS-01",
+  "period_deg": 360,
+  "half_width_deg": 5,
+  "angle_step_deg": 1,
+  "nominal_px": [
+    48,
+    55,
+    64,
+    75,
+    88,
+    103,
+    120,
+    139,
+    160
+  ],
+  "factors": [
+    0.94,
+    0.955,
+    0.97,
+    0.985,
+    1.0,
+    1.015,
+    1.03,
+    1.045,
+    1.06
+  ],
+  "centre_offsets_per_axis": [
+    -0.020833333333333332,
+    0,
+    0.020833333333333332
+  ],
+  "threshold": 0.7,
+  "order": [
+    "A",
+    "B",
+    "C",
+    "reflected_C"
+  ],
+  "coordinates": "lat, lon east deg",
+  "windows": [
+    {
+      "id": "PIA00242",
+      "sha256": "c15b9d8bca3f846f0c92aa020ffd3230e2bee6f6526e8045abb64287767f6679",
+      "missing": 0,
+      "sectors": [
+        {
+          "target_deg": 0,
+          "pairs": 14609,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.492,
+            "angle_deg": 358.0,
+            "centres": [
+              [
+                1.057466,
+                80.876605
+              ],
+              [
+                1.005027,
+                80.830404
+              ],
+              [
+                0.948546,
+                80.797899
+              ],
+              [
+                0.965666,
+                80.778468
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.53793,
+                0.43826,
+                0.04243,
+                0.21754
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 30,
+          "pairs": 14951,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.438,
+            "angle_deg": 26.0,
+            "centres": [
+              [
+                1.035381,
+                80.982101
+              ],
+              [
+                1.01115,
+                80.917701
+              ],
+              [
+                0.977076,
+                80.863339
+              ],
+              [
+                1.000939,
+                80.854361
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.41616,
+                0.40527,
+                0.20725,
+                0.05275
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": -30,
+          "pairs": 13288,
+          "result": {
+            "nominal_px": 64,
+            "side_a_km": 5.088,
+            "angle_deg": 333.0,
+            "centres": [
+              [
+                1.03108,
+                80.898526
+              ],
+              [
+                0.933383,
+                80.869807
+              ],
+              [
+                0.838784,
+                80.861663
+              ],
+              [
+                0.849426,
+                80.825462
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.41272,
+                0.43361,
+                0.07443,
+                0.032
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "PIA00218",
+      "sha256": "891527c42043cc2a6b1369f82baf52d593911b1b5b107a6b51a2681fa478cb20",
+      "missing": 0,
+      "sectors": [
+        {
+          "target_deg": 0,
+          "pairs": 14384,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.708,
+            "angle_deg": 2.0,
+            "centres": [
+              [
+                -1.007338,
+                81.152642
+              ],
+              [
+                -1.059463,
+                81.099818
+              ],
+              [
+                -1.116884,
+                81.061204
+              ],
+              [
+                -1.09731,
+                81.041889
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.39881,
+                0.41814,
+                0.05303,
+                0.33541
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 30,
+          "pairs": 29157,
+          "result": {
+            "nominal_px": 75,
+            "side_a_km": 5.7938,
+            "angle_deg": 31.0,
+            "centres": [
+              [
+                -1.017813,
+                81.130291
+              ],
+              [
+                -1.049032,
+                81.018618
+              ],
+              [
+                -1.098252,
+                80.922351
+              ],
+              [
+                -1.056872,
+                80.910782
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.48483,
+                0.4851,
+                0.02117,
+                0.03887
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": -30,
+          "pairs": 18554,
+          "result": {
+            "nominal_px": 55,
+            "side_a_km": 3.9394,
+            "angle_deg": 331.0,
+            "centres": [
+              [
+                -0.954213,
+                80.946807
+              ],
+              [
+                -1.030584,
+                80.927225
+              ],
+              [
+                -1.104003,
+                80.92348
+              ],
+              [
+                -1.096747,
+                80.895181
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.52092,
+                0.48128,
+                0.00374,
+                0.11578
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "PIA00205",
+      "sha256": "e3cf793ef1c7305b3048aae9bdd9eb2edcb3be1ccb53d5a81d3e96c666e17fbf",
+      "missing": 0,
+      "sectors": [
+        {
+          "target_deg": 0,
+          "pairs": 18123,
+          "result": {
+            "nominal_px": 55,
+            "side_a_km": 4.0631,
+            "angle_deg": 1.0,
+            "centres": [
+              [
+                20.984246,
+                287.008624
+              ],
+              [
+                20.926127,
+                286.947674
+              ],
+              [
+                20.862478,
+                286.903515
+              ],
+              [
+                20.883554,
+                286.880437
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.50207,
+                0.46458,
+                0.20929,
+                0.0288
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 30,
+          "pairs": 47666,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.654,
+            "angle_deg": 35.0,
+            "centres": [
+              [
+                21.07685,
+                286.801611
+              ],
+              [
+                21.062122,
+                286.724848
+              ],
+              [
+                21.035391,
+                286.657625
+              ],
+              [
+                21.061934,
+                286.651776
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.37833,
+                0.44971,
+                0.05258,
+                0.03703
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": -30,
+          "pairs": 24696,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.6,
+            "angle_deg": 329.0,
+            "centres": [
+              [
+                21.144248,
+                287.028015
+              ],
+              [
+                21.073873,
+                287.01146
+              ],
+              [
+                21.006701,
+                287.010304
+              ],
+              [
+                21.012425,
+                286.98236
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.39537,
+                0.39278,
+                0.11691,
+                0.00719
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "PIA00201",
+      "sha256": "b8be9dd046af32adad299f0875ebd691eea1d3e988d5b18c5eab89e9714d629c",
+      "missing": 0,
+      "sectors": [
+        {
+          "target_deg": 0,
+          "pairs": 26685,
+          "result": {
+            "nominal_px": 55,
+            "side_a_km": 4.1869,
+            "angle_deg": 359.0,
+            "centres": [
+              [
+                -9.002785,
+                198.943227
+              ],
+              [
+                -9.064683,
+                198.886008
+              ],
+              [
+                -9.131712,
+                198.845337
+              ],
+              [
+                -9.110782,
+                198.822102
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.44309,
+                0.39418,
+                0.07475,
+                0.03621
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": 30,
+          "pairs": 33829,
+          "result": {
+            "nominal_px": 55,
+            "side_a_km": 4.125,
+            "angle_deg": 27.0,
+            "centres": [
+              [
+                -9.049311,
+                198.999278
+              ],
+              [
+                -9.077031,
+                198.920501
+              ],
+              [
+                -9.116769,
+                198.853714
+              ],
+              [
+                -9.087954,
+                198.843309
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.38298,
+                0.38659,
+                0.09719,
+                0.02236
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        },
+        {
+          "target_deg": -30,
+          "pairs": 15406,
+          "result": {
+            "nominal_px": 48,
+            "side_a_km": 3.492,
+            "angle_deg": 330.0,
+            "centres": [
+              [
+                -8.863487,
+                199.027281
+              ],
+              [
+                -8.931478,
+                199.010896
+              ],
+              [
+                -8.996607,
+                199.008684
+              ],
+              [
+                -8.990614,
+                198.983162
+              ]
+            ],
+            "first": {
+              "scores": [
+                0.36861,
+                0.36616,
+                0.07972,
+                0.03424
+              ],
+              "layout": false,
+              "reflected": false
+            },
+            "opposite": null
+          }
+        }
+      ]
+    }
+  ],
+  "synthetic": {
+    "angle_deg": 0,
+    "amplitude": 85,
+    "seed": 42,
+    "trials": [
+      {
+        "side_px": 48,
+        "third": true,
+        "initial": {
+          "pairs": 3758,
+          "pair_recovered": true,
+          "full_recovered": false,
+          "error_a_units": [
+            0.0272,
+            0.0252,
+            0.07
+          ],
+          "measurement": {
+            "scores": [
+              0.9742,
+              0.9812,
+              0.43327,
+              0.23976
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        },
+        "grid": {
+          "pairs": 33808,
+          "pair_recovered": true,
+          "full_recovered": true,
+          "error_a_units": [
+            0.0073,
+            0.0073,
+            0.0073
+          ],
+          "measurement": {
+            "scores": [
+              0.9878,
+              0.98732,
+              0.97712,
+              0.06861
+            ],
+            "layout": true,
+            "reflected": false
+          }
+        }
+      },
+      {
+        "side_px": 48,
+        "third": false,
+        "initial": {
+          "pairs": 4068,
+          "pair_recovered": true,
+          "full_recovered": null,
+          "error_a_units": [
+            0.0272,
+            0.0252,
+            0.07
+          ],
+          "measurement": {
+            "scores": [
+              0.9742,
+              0.9812,
+              0.02584,
+              0.23976
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        },
+        "grid": {
+          "pairs": 36597,
+          "pair_recovered": true,
+          "full_recovered": null,
+          "error_a_units": [
+            0.0073,
+            0.0073,
+            0.0073
+          ],
+          "measurement": {
+            "scores": [
+              0.9878,
+              0.98732,
+              0.02289,
+              0.06861
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        }
+      },
+      {
+        "side_px": 55,
+        "third": true,
+        "initial": {
+          "pairs": 3877,
+          "pair_recovered": true,
+          "full_recovered": false,
+          "error_a_units": [
+            0.0348,
+            0.0348,
+            0.0348
+          ],
+          "measurement": {
+            "scores": [
+              0.98399,
+              0.97909,
+              0.17405,
+              0.0508
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        },
+        "grid": {
+          "pairs": 34910,
+          "pair_recovered": true,
+          "full_recovered": true,
+          "error_a_units": [
+            0.0073,
+            0.0073,
+            0.0073
+          ],
+          "measurement": {
+            "scores": [
+              0.98682,
+              0.98748,
+              0.98015,
+              0.13461
+            ],
+            "layout": true,
+            "reflected": false
+          }
+        }
+      },
+      {
+        "side_px": 55,
+        "third": false,
+        "initial": {
+          "pairs": 4207,
+          "pair_recovered": true,
+          "full_recovered": null,
+          "error_a_units": [
+            0.0348,
+            0.0348,
+            0.0348
+          ],
+          "measurement": {
+            "scores": [
+              0.98399,
+              0.97909,
+              0.06635,
+              0.0508
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        },
+        "grid": {
+          "pairs": 37869,
+          "pair_recovered": true,
+          "full_recovered": null,
+          "error_a_units": [
+            0.0073,
+            0.0073,
+            0.0073
+          ],
+          "measurement": {
+            "scores": [
+              0.98682,
+              0.98748,
+              0.01242,
+              0.13461
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        }
+      },
+      {
+        "side_px": 64,
+        "third": true,
+        "initial": {
+          "pairs": 3929,
+          "pair_recovered": true,
+          "full_recovered": false,
+          "error_a_units": [
+            0.0272,
+            0.0144,
+            0.045
+          ],
+          "measurement": {
+            "scores": [
+              0.98106,
+              0.98858,
+              0.57266,
+              0.1286
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        },
+        "grid": {
+          "pairs": 35343,
+          "pair_recovered": true,
+          "full_recovered": false,
+          "error_a_units": [
+            0.0168,
+            0.0154,
+            0.0449
+          ],
+          "measurement": {
+            "scores": [
+              0.98812,
+              0.98831,
+              0.68842,
+              0.10796
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        }
+      },
+      {
+        "side_px": 64,
+        "third": false,
+        "initial": {
+          "pairs": 4293,
+          "pair_recovered": true,
+          "full_recovered": null,
+          "error_a_units": [
+            0.0272,
+            0.0144,
+            0.045
+          ],
+          "measurement": {
+            "scores": [
+              0.98106,
+              0.98858,
+              0.05782,
+              0.1286
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        },
+        "grid": {
+          "pairs": 38621,
+          "pair_recovered": true,
+          "full_recovered": null,
+          "error_a_units": [
+            0.0168,
+            0.0154,
+            0.0449
+          ],
+          "measurement": {
+            "scores": [
+              0.98812,
+              0.98831,
+              0.07276,
+              0.10796
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        }
+      },
+      {
+        "side_px": 75,
+        "third": true,
+        "initial": {
+          "pairs": 4047,
+          "pair_recovered": true,
+          "full_recovered": true,
+          "error_a_units": [
+            0.0301,
+            0.0138,
+            0.0385
+          ],
+          "measurement": {
+            "scores": [
+              0.97673,
+              0.9857,
+              0.73197,
+              0.17653
+            ],
+            "layout": true,
+            "reflected": false
+          }
+        },
+        "grid": {
+          "pairs": 36438,
+          "pair_recovered": true,
+          "full_recovered": true,
+          "error_a_units": [
+            0.013,
+            0.013,
+            0.013
+          ],
+          "measurement": {
+            "scores": [
+              0.99037,
+              0.98957,
+              0.96955,
+              0.02101
+            ],
+            "layout": true,
+            "reflected": false
+          }
+        }
+      },
+      {
+        "side_px": 75,
+        "third": false,
+        "initial": {
+          "pairs": 4329,
+          "pair_recovered": true,
+          "full_recovered": null,
+          "error_a_units": [
+            0.0301,
+            0.0138,
+            0.0385
+          ],
+          "measurement": {
+            "scores": [
+              0.97673,
+              0.9857,
+              0.09189,
+              0.17653
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        },
+        "grid": {
+          "pairs": 38974,
+          "pair_recovered": true,
+          "full_recovered": null,
+          "error_a_units": [
+            0.013,
+            0.013,
+            0.013
+          ],
+          "measurement": {
+            "scores": [
+              0.99037,
+              0.98957,
+              0.07463,
+              0.02101
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        }
+      },
+      {
+        "side_px": 88,
+        "third": true,
+        "initial": {
+          "pairs": 4103,
+          "pair_recovered": true,
+          "full_recovered": false,
+          "error_a_units": [
+            0.0301,
+            0.0301,
+            0.0301
+          ],
+          "measurement": {
+            "scores": [
+              0.98138,
+              0.98103,
+              0.60019,
+              0.12091
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        },
+        "grid": {
+          "pairs": 36945,
+          "pair_recovered": true,
+          "full_recovered": true,
+          "error_a_units": [
+            0.0125,
+            0.0125,
+            0.0125
+          ],
+          "measurement": {
+            "scores": [
+              0.98973,
+              0.99047,
+              0.98194,
+              0.00064
+            ],
+            "layout": true,
+            "reflected": false
+          }
+        }
+      },
+      {
+        "side_px": 88,
+        "third": false,
+        "initial": {
+          "pairs": 4355,
+          "pair_recovered": true,
+          "full_recovered": null,
+          "error_a_units": [
+            0.0301,
+            0.0301,
+            0.0301
+          ],
+          "measurement": {
+            "scores": [
+              0.98138,
+              0.98103,
+              0.13,
+              0.12091
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        },
+        "grid": {
+          "pairs": 39214,
+          "pair_recovered": true,
+          "full_recovered": null,
+          "error_a_units": [
+            0.0125,
+            0.0125,
+            0.0125
+          ],
+          "measurement": {
+            "scores": [
+              0.98973,
+              0.99047,
+              0.01047,
+              0.00064
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        }
+      },
+      {
+        "side_px": 103,
+        "third": true,
+        "initial": {
+          "pairs": 4060,
+          "pair_recovered": true,
+          "full_recovered": false,
+          "error_a_units": [
+            0.0272,
+            0.0144,
+            0.045
+          ],
+          "measurement": {
+            "scores": [
+              0.98389,
+              0.99011,
+              0.24927,
+              0.11772
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        },
+        "grid": {
+          "pairs": 36538,
+          "pair_recovered": true,
+          "full_recovered": true,
+          "error_a_units": [
+            0.013,
+            0.013,
+            0.013
+          ],
+          "measurement": {
+            "scores": [
+              0.99046,
+              0.99028,
+              0.98271,
+              0.00093
+            ],
+            "layout": true,
+            "reflected": false
+          }
+        }
+      },
+      {
+        "side_px": 103,
+        "third": false,
+        "initial": {
+          "pairs": 4428,
+          "pair_recovered": true,
+          "full_recovered": null,
+          "error_a_units": [
+            0.0272,
+            0.0144,
+            0.045
+          ],
+          "measurement": {
+            "scores": [
+              0.98389,
+              0.99011,
+              0.03437,
+              0.11772
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        },
+        "grid": {
+          "pairs": 39852,
+          "pair_recovered": true,
+          "full_recovered": null,
+          "error_a_units": [
+            0.013,
+            0.013,
+            0.013
+          ],
+          "measurement": {
+            "scores": [
+              0.99046,
+              0.99028,
+              0.10369,
+              0.00093
+            ],
+            "layout": false,
+            "reflected": false
+          }
+        }
+      }
+    ]
+  },
+  "exploratory_prior_fields": {
+    "fields": 36,
+    "period_deg": 90,
+    "counts": [
+      {
+        "target_deg": 0,
+        "coarse": 0,
+        "refined": 1
+      },
+      {
+        "target_deg": 30,
+        "coarse": 6,
+        "refined": 4
+      },
+      {
+        "target_deg": -30,
+        "coarse": 8,
+        "refined": 8
+      }
+    ]
+  }
+}

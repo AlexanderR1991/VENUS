@@ -1,0 +1,413 @@
+{
+  "features": [
+    "contrast",
+    "coherence",
+    "support",
+    "weakest_block",
+    "weaker_flank",
+    "centred",
+    "crest"
+  ],
+  "mean": [
+    24.9495631009,
+    0.7026139781,
+    0.7481476314,
+    12.3736747617,
+    20.6845082055,
+    0.7459464906,
+    11.686028843
+  ],
+  "std": [
+    17.0611901784,
+    0.2977341354,
+    0.2983863747,
+    21.5624817036,
+    20.6707043185,
+    0.2982492972,
+    7.9265223857
+  ],
+  "intercept": -0.5922648112,
+  "weights": [
+    0.030292923,
+    0.685986382,
+    1.2985335404,
+    1.4788386775,
+    0.1515195513,
+    0.8179643986,
+    0.1231582362
+  ],
+  "l2": 0.02,
+  "threshold": 0.7,
+  "iterations": 51,
+  "train_seed_base": 260129,
+  "test_seed_base": 260130,
+  "per_window": 384,
+  "train": [
+    "PIA00149",
+    "PIA00249",
+    "PIA00084",
+    "PIA00472",
+    "PIA00083",
+    "PIA00106",
+    "PIA00147"
+  ],
+  "test": [
+    "PIA00242",
+    "PIA00218",
+    "PIA00205",
+    "PIA00201"
+  ],
+  "lengths_px": [
+    60,
+    96,
+    144,
+    192
+  ],
+  "sources": {
+    "PIA00149": "68c56e152c6399af7982cb1d4536a2d4553ec6fba8cb03e2439b1c3860e6d485",
+    "PIA00249": "701e85a26cfd9a790f1fbf8a25f94dbb0b187703b6f221d8f353dbc1a59a548b",
+    "PIA00084": "4d5372715362b5dd72281d07a040488e18ff3c334d945dc51bd89a1d32fb4cff",
+    "PIA00472": "81cf806cfbc656e29badc6a00dfc272584c78fb0b165c70258f52e99c4f4fe0c",
+    "PIA00083": "b5c6f03f7d3df8e63e211a2f191473362524d46211efc5d0eb1b3cef64b5d614",
+    "PIA00106": "21cb28d12d37e163c90b9aaecbf31e45ccf154e0c9f7b1174c6af6765e09ccbb",
+    "PIA00147": "c787d847a118769c785b1fb7fd0f7ef5110ae9410dad9ff9dec892cb4431334d",
+    "PIA00242": "c15b9d8bca3f846f0c92aa020ffd3230e2bee6f6526e8045abb64287767f6679",
+    "PIA00218": "891527c42043cc2a6b1369f82baf52d593911b1b5b107a6b51a2681fa478cb20",
+    "PIA00205": "e3cf793ef1c7305b3048aae9bdd9eb2edcb3be1ccb53d5a81d3e96c666e17fbf",
+    "PIA00201": "b8be9dd046af32adad299f0875ebd691eea1d3e988d5b18c5eab89e9714d629c"
+  },
+  "train_metrics": {
+    "n": 2688,
+    "tp": 1302,
+    "fp": 10,
+    "fn": 42,
+    "tn": 1334,
+    "precision": 0.99238,
+    "recall": 0.96875,
+    "by_pattern": {
+      "background": {
+        "accepted": 0,
+        "n": 224
+      },
+      "interrupted": {
+        "accepted": 9,
+        "n": 224
+      },
+      "step": {
+        "accepted": 0,
+        "n": 224
+      },
+      "bend": {
+        "accepted": 1,
+        "n": 224
+      },
+      "blobs": {
+        "accepted": 0,
+        "n": 224
+      },
+      "edge": {
+        "accepted": 0,
+        "n": 224
+      },
+      "bright": {
+        "accepted": 639,
+        "n": 660
+      },
+      "dark": {
+        "accepted": 663,
+        "n": 684
+      }
+    }
+  },
+  "test_metrics": {
+    "n": 1536,
+    "tp": 710,
+    "fp": 10,
+    "fn": 58,
+    "tn": 758,
+    "precision": 0.98611,
+    "recall": 0.92448,
+    "by_pattern": {
+      "background": {
+        "accepted": 0,
+        "n": 128
+      },
+      "interrupted": {
+        "accepted": 10,
+        "n": 128
+      },
+      "step": {
+        "accepted": 0,
+        "n": 128
+      },
+      "bend": {
+        "accepted": 0,
+        "n": 128
+      },
+      "blobs": {
+        "accepted": 0,
+        "n": 128
+      },
+      "edge": {
+        "accepted": 0,
+        "n": 128
+      },
+      "bright": {
+        "accepted": 391,
+        "n": 423
+      },
+      "dark": {
+        "accepted": 319,
+        "n": 345
+      }
+    }
+  },
+  "per_test_window": {
+    "PIA00242": {
+      "n": 384,
+      "tp": 186,
+      "fp": 4,
+      "fn": 6,
+      "tn": 188,
+      "precision": 0.97895,
+      "recall": 0.96875,
+      "by_pattern": {
+        "background": {
+          "accepted": 0,
+          "n": 32
+        },
+        "interrupted": {
+          "accepted": 4,
+          "n": 32
+        },
+        "step": {
+          "accepted": 0,
+          "n": 32
+        },
+        "bend": {
+          "accepted": 0,
+          "n": 32
+        },
+        "blobs": {
+          "accepted": 0,
+          "n": 32
+        },
+        "edge": {
+          "accepted": 0,
+          "n": 32
+        },
+        "bright": {
+          "accepted": 110,
+          "n": 113
+        },
+        "dark": {
+          "accepted": 76,
+          "n": 79
+        }
+      }
+    },
+    "PIA00218": {
+      "n": 384,
+      "tp": 159,
+      "fp": 3,
+      "fn": 33,
+      "tn": 189,
+      "precision": 0.98148,
+      "recall": 0.82812,
+      "by_pattern": {
+        "background": {
+          "accepted": 0,
+          "n": 32
+        },
+        "interrupted": {
+          "accepted": 3,
+          "n": 32
+        },
+        "step": {
+          "accepted": 0,
+          "n": 32
+        },
+        "bend": {
+          "accepted": 0,
+          "n": 32
+        },
+        "blobs": {
+          "accepted": 0,
+          "n": 32
+        },
+        "edge": {
+          "accepted": 0,
+          "n": 32
+        },
+        "bright": {
+          "accepted": 83,
+          "n": 101
+        },
+        "dark": {
+          "accepted": 76,
+          "n": 91
+        }
+      }
+    },
+    "PIA00205": {
+      "n": 384,
+      "tp": 187,
+      "fp": 1,
+      "fn": 5,
+      "tn": 191,
+      "precision": 0.99468,
+      "recall": 0.97396,
+      "by_pattern": {
+        "background": {
+          "accepted": 0,
+          "n": 32
+        },
+        "interrupted": {
+          "accepted": 1,
+          "n": 32
+        },
+        "step": {
+          "accepted": 0,
+          "n": 32
+        },
+        "bend": {
+          "accepted": 0,
+          "n": 32
+        },
+        "blobs": {
+          "accepted": 0,
+          "n": 32
+        },
+        "edge": {
+          "accepted": 0,
+          "n": 32
+        },
+        "bright": {
+          "accepted": 103,
+          "n": 107
+        },
+        "dark": {
+          "accepted": 84,
+          "n": 85
+        }
+      }
+    },
+    "PIA00201": {
+      "n": 384,
+      "tp": 178,
+      "fp": 2,
+      "fn": 14,
+      "tn": 190,
+      "precision": 0.98889,
+      "recall": 0.92708,
+      "by_pattern": {
+        "background": {
+          "accepted": 0,
+          "n": 32
+        },
+        "interrupted": {
+          "accepted": 2,
+          "n": 32
+        },
+        "step": {
+          "accepted": 0,
+          "n": 32
+        },
+        "bend": {
+          "accepted": 0,
+          "n": 32
+        },
+        "blobs": {
+          "accepted": 0,
+          "n": 32
+        },
+        "edge": {
+          "accepted": 0,
+          "n": 32
+        },
+        "bright": {
+          "accepted": 95,
+          "n": 102
+        },
+        "dark": {
+          "accepted": 83,
+          "n": 90
+        }
+      }
+    }
+  },
+  "injection_trials": {
+    "PIA00242": [
+      {
+        "x": 168.0,
+        "y": 130.0,
+        "angle_from_east": 27,
+        "amplitude": 85,
+        "before": false,
+        "after": true
+      },
+      {
+        "x": 606.0,
+        "y": 366.0,
+        "angle_from_east": 122,
+        "amplitude": -85,
+        "before": false,
+        "after": true
+      }
+    ],
+    "PIA00218": [
+      {
+        "x": 168.0,
+        "y": 130.0,
+        "angle_from_east": 27,
+        "amplitude": 85,
+        "before": false,
+        "after": true
+      },
+      {
+        "x": 606.0,
+        "y": 366.0,
+        "angle_from_east": 122,
+        "amplitude": -85,
+        "before": false,
+        "after": true
+      }
+    ],
+    "PIA00205": [
+      {
+        "x": 168.0,
+        "y": 130.0,
+        "angle_from_east": 27,
+        "amplitude": 85,
+        "before": false,
+        "after": true
+      },
+      {
+        "x": 606.0,
+        "y": 366.0,
+        "angle_from_east": 122,
+        "amplitude": -85,
+        "before": false,
+        "after": true
+      }
+    ],
+    "PIA00201": [
+      {
+        "x": 168.0,
+        "y": 130.0,
+        "angle_from_east": 27,
+        "amplitude": 85,
+        "before": false,
+        "after": true
+      },
+      {
+        "x": 606.0,
+        "y": 366.0,
+        "angle_from_east": 122,
+        "amplitude": -85,
+        "before": false,
+        "after": true
+      }
+    ]
+  }
+}

@@ -137,6 +137,22 @@
       ],
       "valid": 1195008,
       "sha256": "b5c6f03f7d3df8e63e211a2f191473362524d46211efc5d0eb1b3cef64b5d614"
+    },
+    "comparison": {
+      "stem": "PIA00083-Right",
+      "look": "Right",
+      "west": 75.44700920547142,
+      "south": 8.727560937099206,
+      "east": 76.55201952924875,
+      "north": 9.272964490223242,
+      "window": [
+        359703,
+        105225,
+        1556,
+        768
+      ],
+      "valid": 1195004,
+      "sha256": "49289dc646d6d15eeb5e7a9474586608b5e0daadd906026eb768149b3ba94a2a"
     }
   },
   {
@@ -165,6 +181,50 @@
       ],
       "valid": 1179648,
       "sha256": "21cb28d12d37e163c90b9aaecbf31e45ccf154e0c9f7b1174c6af6765e09ccbb"
+    },
+    "comparison": {
+      "stem": "PIA00106-Right",
+      "look": "Right",
+      "west": -166.04603747947772,
+      "south": 0.6274659801555146,
+      "east": -164.95523037322963,
+      "north": 1.1728695332795505,
+      "window": [
+        19649,
+        116631,
+        1536,
+        768
+      ],
+      "valid": 1179646,
+      "sha256": "02c60b072ef2bd77186d4394c41f12f9a236ac8bf6a098a0a48420a4133c1a19"
+    }
+  },
+  {
+    "id": "PIA00147",
+    "name": "Alpha Regio",
+    "kind": "Tessera · Falschfarbe",
+    "lat": -25,
+    "lon": 4,
+    "anchor": "Regionmitte",
+    "note": "Im Hochland kreuzen sich Grate und Gräben. Vulkanische Ebenen füllen einige tiefe Bereiche. Die relative Abfolge lässt sich untersuchen, das absolute Alter bleibt offen.",
+    "source": "https://www.jpl.nasa.gov/images/pia00147-venus-false-color-image-of-alpha-regio/",
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00147.jpg",
+    "gtdr_m": 1309,
+    "tile": {
+      "stem": "PIA00147-Left",
+      "look": "Left",
+      "west": 3.398347644734506,
+      "south": -25.27210118447156,
+      "east": 4.601360169463825,
+      "north": -24.726697631347523,
+      "window": [
+        258249,
+        153101,
+        1694,
+        768
+      ],
+      "valid": 1300992,
+      "sha256": "c787d847a118769c785b1fb7fd0f7ef5110ae9410dad9ff9dec892cb4431334d"
     }
   }
 ]

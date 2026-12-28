@@ -42,6 +42,15 @@
     ],
     "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00106.jpg"
   },
+  "PIA00147.jpg": {
+    "bytes": 2258668,
+    "sha256": "6444049aaee22a0a849745be8f07b4d230a823c96dd2e7a45ac1519996455ff6",
+    "size": [
+      3584,
+      3584
+    ],
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00147.jpg"
+  },
   "PIA00149.jpg": {
     "bytes": 4965687,
     "sha256": "bff68ac45aa0818738c6ba6091f8c88fe7a8846ab3488e9e07aa10fd8502cc13",
@@ -68,6 +77,22 @@
       1024
     ],
     "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00472.jpg"
+  },
+  "Right": {
+    "crs": "PROJCS[\"Equirectangular Venus\",GEOGCS[\"GCS_Venus\",DATUM[\"D_Venus\",SPHEROID[\"Venus_localRadius\",6051000,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",0],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "etag": "\"d2976c39160f255d1ac9f19b64d5a492-6979\"",
+    "transform": [
+      75.0,
+      0.0,
+      -19009775.9367,
+      0.0,
+      -75.0,
+      8871191.6025,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Venus_Magellan_RightLook_mosaic_global_75m.tif"
   },
   "Venus_Magellan_C3-MDIR_Global_Mosaic_2025m.tif": {
     "bounds": [

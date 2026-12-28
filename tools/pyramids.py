@@ -84,7 +84,7 @@ def outlines(a):
     # footprint from both signs of local contrast as an independent route.
     residual = smooth - cv.blur(smooth, (65, 65))
     local = cv.blur(abs(residual), (3,3))
-    for threshold in (9, 21):
+    for threshold in (5, 10, 21):
         yield from quadrilaterals((local > threshold).astype('uint8'))
 
 
@@ -92,10 +92,10 @@ def quadrilaterals(edge):
     edge = cv.morphologyEx(edge, cv.MORPH_CLOSE, np.ones((3, 3), 'uint8'))
     for contour in cv.findContours(edge, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE)[0]:
         area = cv.contourArea(contour)
-        if not 260 <= area <= 2200:
+        if not 110 <= area <= 2200:
             continue
         perimeter = cv.arcLength(contour, True)
-        if not 62 <= perimeter <= 225:
+        if not 40 <= perimeter <= 225:
             continue
         quad = cv.approxPolyDP(contour, .044*perimeter, True)
         if len(quad) != 4 or not cv.isContourConvex(quad):

@@ -39,7 +39,7 @@
       <div class="eyebrow"><em></em>Aktuelle Suche &nbsp; / &nbsp; Maxwell Montes</div>
       <h1 id="plea">Hat jemand <br>ein <i>Teleskop?</i></h1>
       <p>Wir suchen eine zweite Radaraufnahme von Maxwell Montes A3 auf der Venus. Bleiben die beiden schwachen Kontrastmuster auch aus einer anderen Blickrichtung erkennbar?</p>
-      <div class="actions"><a class="primary" href="#mitmachen">Eine Aufnahme beitragen ↗</a><a href="#messung">Markierung ansehen ↓</a><a href="#wasser" class="planet-link">Venus mit Wasser ↓</a></div>
+      <div class="actions"><a class="primary" href="#mitmachen">Eine Aufnahme beitragen ↗</a><a href="#messung">Markierung ansehen ↓</a><a href="#radar" class="radar-link">Radarbilder ↓</a><a href="#wasser" class="planet-link">Venus mit Wasser ↓</a></div>
     </div>
     <div class="meta wrap"><span>MAGELLAN &nbsp; / &nbsp; NASA · JPL · USGS</span><a data-view="map" href="media/maxwell-montes.png">Radarbild öffnen ⤢</a><span>65,13706° N &nbsp; 6,32226° O</span></div>
   </section>
@@ -88,9 +88,18 @@
     <a href="https://github.com/AlexanderR1991/VENUS/blob/bfd5d52dd88f166716185ac7bad19078b9edb00c/research/east-west/README.md">Messprotokoll der Gegenprobe ↗</a></div>
   </div></div>
   <section id="wasser" class="hydro" aria-labelledby="hydro-title">
-    <div class="wrap">
+    <div class="wrap" id="radar">
+      <div class="layer-links" hidden>
+        <a id="radar-mode" href="#radar">Radarbilder</a>
+        <a id="water-mode" href="#wasser">Venus mit Wasser</a>
+      </div>
       <div class="world">
-        <div class="hydro-lead">
+        <div class="hydro-lead" data-radar hidden>
+          <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; NASA · JPL · USGS</div>
+          <h2 id="radar-title">Elf Blicke auf die Venus.</h2>
+          <p>Welche Aufnahme verdient einen zweiten Blick? Die Farben zeigen, wie spannend Vera das Muster findet. Sie sagen nichts über seinen Ursprung aus.</p>
+        </div>
+        <div class="hydro-lead" data-water>
           <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; Gedankenexperiment</div>
           <h2 id="hydro-title">Venus mit Wasser.</h2>
           <p>Wo lägen die Küsten, wenn wir die heutigen Tiefebenen der Venus mit Wasser füllen? Ob es hier je Meere gab, ist offen.</p>
@@ -105,15 +114,46 @@
               <button hidden class="pin" aria-label="Region 3">3</button>
             </div>
           </div>
+          <a id="radar-current" href="#radar-panel" data-radar hidden></a>
           <div class="switcher" hidden>
             <button type="button" id="globe-view" aria-pressed="true">Globus</button>
             <button type="button" id="flat-view" aria-pressed="false">Weltkarte</button>
             <button type="button" id="default-view">↺ Start</button>
           </div>
-          <figcaption class="key"><span>Wasser</span><span>Land</span><span>Datenlücke</span></figcaption>
+          <figcaption id="radar-key" data-radar hidden></figcaption>
+          <figcaption class="key" data-water><span>Wasser</span><span>Land</span><span>Datenlücke</span></figcaption>
           <p id="move" class="quiet">Magellan GTDR · Simulierte Farben und Beleuchtung</p>
         </figure>
-        <div class="console">
+        <div class="console" id="radar-panel" data-radar hidden>
+          <label for="radar-place">Aufnahme wählen</label>
+          <select id="radar-place"></select>
+          <div aria-live="polite">
+            <div class="plate-head"><b id="radar-grade"></b><span id="radar-position"></span></div>
+          </div>
+          <div class="radar-tools">
+            <button type="button" id="radar-fmap" aria-pressed="true">Messbild</button>
+            <button type="button" id="radar-jpl" aria-pressed="false">JPL-Ansicht</button>
+            <button type="button" id="radar-lines-toggle" aria-pressed="true" aria-controls="radar-lines radar-field">Markierungen</button>
+          </div>
+          <div id="radar-plot">
+            <img id="radar-image" alt="" src="media/radar/PIA00149.webp" loading="lazy">
+            <span id="radar-field" aria-hidden="true" hidden></span>
+            <svg id="radar-lines" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
+            <span id="radar-tag" aria-hidden="true" hidden></span>
+          </div>
+          <div id="radar-values" hidden>
+            <select id="radar-segment" aria-label="Linienvorschlag wählen"></select>
+            <output id="radar-reading" for="radar-segment"></output>
+          </div>
+          <p id="radar-field-note" class="quiet" hidden></p>
+          <p id="radar-method" class="quiet"></p>
+          <p id="radar-why"></p>
+          <div class="radar-links">
+            <a id="radar-atlas" href="VENUS-01.html">Im 3D-Atlas öffnen ↗</a>
+            <a class="quiet" id="radar-source" href="https://science.nasa.gov/photojournal/">NASA/JPL ↗</a>
+          </div>
+        </div>
+        <div class="console" data-water>
           <div class="readout"><label for="water-depth">Globale Wasserschicht</label><output id="depth" for="water-depth">310 m</output></div>
           <input id="water-depth" type="range" min="0" max="700" step="10" value="310" disabled aria-describedby="gel">
           <div class="notches"><button disabled data-gel="0" aria-pressed="false">0 m</button><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button><button disabled data-gel="700" aria-pressed="false">700 m</button></div>
@@ -130,13 +170,18 @@
           <p class="quiet" id="relative">Höhe über oder unter dem Modellpegel · Keine Hinweise auf Städte.</p>
         </div>
       </div>
-      <details class="math"><summary>Wie wir Wasser und Standorte berechnen</summary>
+      <div class="compass-result" data-radar hidden>
+        <p>Wir haben vier neue Radarfenster mit den Grundrissen von Gizeh verglichen. In keinem stimmten Anordnung und Ausrichtung der drei Quadrate überein.</p>
+        <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/lines">So lernt der Detektor ↗</a>
+        <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/compass">Gizeh-Vergleich ↗</a>
+      </div>
+      <details class="math" data-water><summary>Wie wir Wasser und Standorte berechnen</summary>
         <p>Wir füllen alle Senken bis zum gleichen Pegel relativ zur 6.051-km-Kugel. Dabei gewichten wir die Rasterzellen nach ihrer Fläche. Unsere Höhenkarte deckt 97,4 % der Oberfläche ab. Graue Lücken zählen nicht mit. Die Farben zeigen das Relief. Klima, Flüsse und frühere Landschaften bleiben offen.</p>
         <p>Im 310-m-Szenario suchen wir zwischen 60° Süd und 60° Nord. Die drei Punkte liegen 50 bis 250 m über Wasser. Im Umkreis von 75 km sind 55 bis 80 % der Zellen trocken. Die nächste nasse Rastermitte liegt höchstens 30 km entfernt. Aus 21.067 passenden Zellen wählen wir nach geringer Höhenstreuung an Land und mindestens 3.000 km Abstand zueinander. Eine Rasterzeile entspricht rund 19 km. Die Punkte stehen für ganze Regionen. Probiere den Regler aus. Bei 340 m liegen alle drei Punkte trocken, bei 360 m sind alle drei unter Wasser.</p>
         <p>Die Wassermengen 10 und 310 m stammen aus Klimaszenarien. Andere Modelle beschreiben eine Venus, auf der nie Ozeane entstanden.</p>
         <div class="links"><a href="https://gmd.copernicus.org/articles/18/5825/2025/">ROCKE-3D ↗</a><a href="https://arxiv.org/abs/2110.08801">Turbet et al. ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/water">Daten & Rechenweg ↗</a></div>
       </details>
-      <div class="comparison" id="kueste">
+      <div class="comparison" id="kueste" data-water>
         <div>
           <div class="eyebrow">FMAP &nbsp; / &nbsp; Küstenvergleich · 310 m</div>
           <h3>Häufen sich die Muster am Wasser?</h3>

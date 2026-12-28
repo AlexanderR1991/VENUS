@@ -1,11 +1,52 @@
-# VENUS
+# VENUS · Atlas 01
 
-Ein drehbarer Atlas der Venus. Grundlage sind veröffentlichte Radarmosaike. Die Bildhelligkeit zeigt die Stärke der Rückstreuung. Höhen werden getrennt aus der Radaraltimetrie betrachtet.
+**Sieben Orte auf der Venus, vom Planeten bis zu einzelnen Radaraufnahmen.** Der Globus verbindet Magellans Radarbilder mit getrennt gemessenen Höhen. Im Atlas kannst du 56 Felder ansteuern und bei Maat Mons und Adivar zwischen zwei Radarblicken umschalten.
 
-## Prinzip
+[**Offline-Atlas speichern · HTML**](https://github.com/AlexanderR1991/VENUS/raw/refs/heads/main/VENUS-01.html) · [**Blender-Modell herunterladen**](https://raw.githubusercontent.com/AlexanderR1991/VENUS/main/models/VENUS-01.blend) · [**Mustersuche 01**](research/README.md)
 
-* Zuerst erhält jede Aufnahme eine Quelle, Koordinaten und einen Maßstab, sofern bekannt.
-* Bestätigte Kartenraster werden auf die Kugel projiziert. Einzelbilder mit unbekannter Entzerrung bleiben am angegebenen Mittelpunkt verankert.
-* Eine auffällige Form ist eine Beobachtung. Ihre Ursache prüfen wir unabhängig von Beleuchtung, Blickrichtung und Bildnähten.
+[![Drehbarer Globus aus Radardaten, rechts der Bildbericht zu Maxwell Montes](docs/venus.jpg)](https://github.com/AlexanderR1991/VENUS/raw/refs/heads/main/VENUS-01.html)
 
-[Magellan · USGS-Datenübersicht](https://fdp.astrogeology.usgs.gov/fdp/venus/) · [NASA/JPL · Globale Bildkarten](https://maps.jpl.nasa.gov/tmaps/venus.html)
+## Erste Suche · zwei Richtungen im selben Bild
+
+Bei **Maxwell Montes → A3** passen zwei schwache Kontrastwechsel mit Prüfabständen von 4,95 km und 4,80 km in neun leicht versetzten Ausschnitten. Die Suchrichtungen liegen 87° auseinander. Im Nachbarstreifen besteht die Kombination den Test in **keinem von vier neuen Feldern**. Auch für Alpha Regio B3 gab es keine Bestätigung in vier neuen Feldern. [Versuch, Bilder und Grenzen](research/README.md)
+
+[![Maxwell Montes A3 mit den geprüften Verschiebungen](research/PIA00149-A3.jpg)](research/README.md)
+
+## Auf die Oberfläche
+
+Die HTML-Datei lokal speichern und im Browser öffnen. Bilder, Koordinaten und Suchergebnisse sind eingebettet. Internet ist nur für die Quellenlinks nötig. **Ziehen** dreht die Kugel, **Klick** zentriert die ausgewählte Stelle, **Mausrad** oder **+/−** zoomt. Mit den Pfeiltasten lässt sich der fokussierte Globus bewegen.
+
+1. Wähle **Maat Mons → Prüffelder → A1**. Die Umrandung begrenzt das etwa 28,8 km breite Prüffeld.
+2. Schalte **Gegenblick** ein und aus. Die gemessene Rückstreuung variiert mit der Blickrichtung. Das Bild rechts zeigt die ergänzende JPL-Ansicht.
+3. Wechsle zu **Globus → Höhe**. Hier siehst du die gröbere Radaraltimetrie. Das Feld „GTDR am Punkt“ gehört zur angegebenen Ortsposition. Die Anzeige am Fadenkreuz folgt dem Kartenmittelpunkt.
+
+[![Prüffeld am Maat Mons](docs/maat.jpg)](research/README.md)
+
+## Blender
+
+Die gepackte Datei wurde mit Blender 4.3 erzeugt und nach dem Speichern zur Kontrolle geöffnet. **Leertaste** startet eine 20 Sekunden lange Kamerafahrt. Die Texturansicht zeigt die globale Graustufenkarte. Materialvorschau und Render enthalten die sieben FMAP-Fenster und die Kupfer-Falschfarbe. Im Objekt „Venus · Radar + Höhe“ ist die Standardhöhe maßstabsgetreu zum Referenzradius. Der zweite Formschlüssel überhöht das Relief bei Wert 1 auf das 25-Fache.
+
+Das Netz enthält 259.202 Eckpunkte. Eine Blender-Einheit entspricht 1.000 km. Die Höhen wurden für die Darstellung auf ein 0,5°-Gitter reduziert. Wo kein Höhenwert vorliegt, schließt die Referenzkugel das Netz. Das Punktattribut `gueltig` trennt diese Stellen von Höhenmessungen. Die beiden Pole sind ungemessen. Höhen und Radarhelligkeit sind unabhängig. Der Atlas im Browser verwendet eine orthografische Kugelprojektion, die Blender-Datei zusätzlich ein verformtes Netz.
+
+## Daten
+
+| Produkt | Verwendung |
+| --- | --- |
+| [USGS · Magellan C3-MDIR](https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_mosaic_2025m) | Globale Übersicht aus 18.775 × 9.388 Pixeln. Für Blender auf 8.192 × 4.096, für den Browser auf 4.096 × 2.048 reduziert. Schwarz bzw. dunkelblau markiert Lücken. |
+| [USGS · GTDR Version 2](https://astrogeology.usgs.gov/search/map/venus_magellan_global_topography_4641m) | Ursprünglich 8.192 × 4.096 Rasterwerte mit 4.641 m Schrittweite. Höhen in Metern relativ zu 6.051.000 m. Keine fein aufgelöste Höhenkarte einzelner Gräben. |
+| [FMAP Left Look](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m) und [Right Look](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_right_look_global_mosaic_75m) | GeoTIFF-Ausschnitte verlustfrei als PNG mit originalen 8-Bit-Werten. 75 m im Kartenraster. Die physikalische Auflösung liegt [bei etwa 120 bis 300 m](https://pubs.usgs.gov/publication/70016575). |
+| [JPL-Bildberichte und Originale](atlas/locations.json) | Sieben Kontextansichten mit Quellen. Die Falschfarbe von Alpha Regio und die berechnete Perspektive des Maat Mons werden separat gezeigt. Die Suchdaten sind ausschließlich FMAP-Bildwerte. |
+
+Die Koordinaten sind planetozentrisch und ostpositiv. Das Raster beginnt bei −180°, die Ortsliste verwendet 0 bis 360° E. Die Kartenposition stammt jeweils aus dem USGS-Transformationsraster. Die JPL-Bilder stehen für den angegebenen Ort und decken andere Flächen ab als die lokalen Fenster. Die Suchfeld-ID verwendet die Nummer des JPL-Bildberichts als Ortskürzel. Das Fenster A1 ist jeweils links oben, B4 rechts unten.
+
+[Quellen, Prüfsummen und Transformationen](atlas/sources.json) · [Koordinaten der Fenster](atlas/registered.json) · [Prüfplan](docs/search-plan.md) · [Grenzen der Interpretation](docs/pruefung.md) · [Messwerte als CSV](research/results.csv)
+
+## Reproduzieren
+
+Die ausgelieferten Karten genügen für die Auswertung. Für die verwendeten Python-Pakete und Tests stehen die Befehle in den [Workflows](.github/workflows). Die Datenerzeugung ist manuell startbar. Für das Aktualisieren zuerst die Bilddaten, dann die Mustersuche, dann die Tests der Nachbarstreifen und zum Schluss die beiden Modelle bauen. Die Prüfung des Atlas läuft bei Änderungen automatisch.
+
+- `tools/collect.py` liest die Originalraster und lädt die FMAP-Bereiche zeilenweise. Es prüft die mittlere Zeile jedes neuen Fensters gegen einen zweiten Rasterleser. Fehlende Werte bleiben markiert.
+- `tools/patterns.py`, `tools/stability.py` und `tools/holdout.py` berechnen Abstände, Gegenproben und die Abbildungen. `tools/pack.py` bündelt den Offline-Atlas.
+- `tools/heights.py` und `tools/blender.py` erzeugen das 3D-Modell. Die Tests prüfen die Koordinaten, die registrierten Bilder und die Browserfunktionen.
+
+Daten und Bildnachweise · NASA/JPL, Magellan Team, PDS Geosciences Node und USGS Astrogeology Science Center. Dieses unabhängige Projekt ist kein Angebot der beteiligten Raumfahrtbehörden.

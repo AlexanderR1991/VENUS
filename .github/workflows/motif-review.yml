@@ -1,0 +1,19 @@
+name: Verify Adivar and test line profiles
+on:
+  push:
+    branches: ['site/venus-a3-globus']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install scan dependencies
+        run: python3 -m pip install -q -r requirements-scan.txt
+      - name: Check filtered samples and measured geometry
+        run: python3 -m tools.motif_check --output "$RUNNER_TEMP/lines" --export

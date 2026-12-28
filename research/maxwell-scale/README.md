@@ -1,23 +1,29 @@
-# Maxwell Montes · Größen im Radarbild
+# Maxwell Montes · Drei Ausschnitte im Vergleich
 
-![Drei Messstrecken in einem Ausschnitt von Maxwell Montes](measure.png)
+![Lage und Vergrößerung der drei Bildbereiche](closeup.png)
 
-[Ohne Maßlinien](base.png) · [Knick und dunkler Keil, dreifach vergrößert](tip.png) · [Unteres Drittel, zweifach vergrößert](lower.png) · [FMAP-Ausgangsbild](../../atlas/tiles/PIA00149-Left.png)
+[Übersicht ohne Markierungen](context.png) · [Detail 3 ohne Markierungen](detail-3.png) · [FMAP-Quelldaten](../../atlas/tiles/PIA00149-Left.png)
 
-Der abgebildete Bereich ist rund **54 × 48 km** groß und liegt um 65,017° N und 6,432° O. Er umfasst Teile mehrerer Atlasfelder. Die Kreise markieren visuell gewählte Endpunkte. Die Maßlinien sind seitlich versetzt. Gemessen wurde die direkte Entfernung auf der Karte, ohne Geländehöhen. Die Bildränder begrenzen die Auswahl.
+Die farbigen Ecken links zeigen die ungefähre Lage von drei Stellen. Die Ausschnitte rechts zeigen das Radarbild mit etwas Umgebung. Die horizontale Skala entspricht jeweils 1 km. Alle drei Vergrößerungen stammen aus derselben Aufnahme.
 
-| Strecke | Beobachtung | Start (x, y) | Ende (x, y) | Abstand, gerundet |
-| --- | --- | --- | --- | --- |
-| A | Heller, geknickter Streifen rechts oben | 506, 115 | 538, 320 | 16 km |
-| B | Dunkler Keil neben dem Streifen | 524, 228 | 557, 261 | 3,5 km |
-| C | Unterbrochenes diagonales Band bis zum unteren Bildrand | 161, 333 | 410, 638 | 30 km |
+| Bereich | Mitte, ungefähr | Breite × Höhe der Auswahl |
+| --- | --- | --- |
+| 1 · zwei dunkle Streifen | 65,13° N · 6,41° O | 5 × 6 km |
+| 2 · unterbrochene Bögen und Kanten | 65,05° N · 6,40° O | 13 × 9 km |
+| 3 · kurze schräge Striche | 64,92° N · 6,47° O | 3,5 × 2,8 km |
 
-Die Strecken beschreiben die Spannweite von Kontrasten im Radarbild. Wo ein Geländeobjekt anfängt oder endet und ob alle Abschnitte einer Linie zusammengehören, ist damit nicht geklärt. Besonders bei B können andere plausible Endpunkte die Schätzung um mehrere hundert Meter ändern.
+Die Zahlen messen nur die jeweils ausgewählte Bildfläche. In Bereich 1 lassen sich zwei dunkle Streifen über rund 2 und 3 km verfolgen. Das sind visuelle Schätzungen. Auf dieser Aufnahme sind weder ein geschlossener Gebäudeumriss noch eine eindeutige Schrift zu erkennen. Helligkeit und Dunkelheit hängen unter anderem von der Lage des Hangs zum Radar und der Rauheit der Oberfläche ab.
 
-## Maßstab und Darstellung
+## Messweg
 
-Die Koordinaten in der Tabelle beziehen sich auf Pixelmittelpunkte in [base.png](base.png) ab (0, 0) links oben. Das Bild hat 724 × 644 Rasterpunkte. Ausgangspunkt ist die in [registered.json](../../atlas/registered.json) beschriebene Kachel PIA00149-Left mit 3634 × 768 Werten. Wie im Atlas wird die Breite bei 65° N auf 1536 Spalten korrigiert. Aus der ursprünglichen Kachel wurde ab Spalte 1570 und Zeile 39 gelesen. Für jede Zielspalte x wurden die Quellwerte im Intervall von 1570 + x × 3634/1536 bis 1570 + (x+1) × 3634/1536 anteilig gemittelt. Die Zeilen bleiben unverändert.
+Aus dem Magellan-FMAP-Streifen PIA00149-Left mit 3634 × 768 Rasterwerten wird bei 65° N ein Bild mit 1536 × 768 Punkten im lokalen 75-m-Raster. Werte werden in der Breite flächengewichtet gemittelt. Die Übersicht entspricht dem Teilfenster ab Spalte 885 und Zeile 120 mit 240 × 435 Punkten. In dieser Übersicht wurden vor der Vergrößerung folgende Koordinaten ab links oben verwendet (x, y, Breite, Höhe).
 
-Ein Rasterabstand entspricht hier näherungsweise 75 m. Für die Messung wurden die Endpunkte zusätzlich über die Grenzen der Kachel in Breite und Länge umgerechnet und die kürzeste Strecke auf einer Kugel mit 6051 km Radius berechnet. Die Auflösung des Radars ist gröber als der Rasterabstand. Die Darstellung spreizt die Grauwerte 108 bis 221 linear. Außerhalb dieses Bereichs werden sie schwarz oder weiß dargestellt. Bei der Vergrößerung bleiben die einzelnen Rasterzellen sichtbar.
+- 1 · (94, 34, 66, 83)
+- 2 · (37, 127, 169, 123)
+- 3 · (138, 353, 47, 38)
 
-**Daten** · NASA/JPL Magellan SAR, [USGS FMAP Left Look](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m) · [Bildauflösung](https://pubs.usgs.gov/publication/70016575) · [Wie Radarkontraste entstehen](https://www.lpi.usra.edu/publications/slidesets/venus/slide_6.shtml)
+Die Strecken in Bereich 1 laufen ungefähr von (93, 78) nach (99, 102) und von (117, 72) nach (128, 114). Die Wahl der Endpunkte ist subjektiv. Der erste Streifen verläuft nahe dem linken Rand der Auswahl. Die Grauwertspreizung 122 bis 208 ist in allen drei Bildern gleich. Die Vergrößerung wiederholt einzelne Rasterpunkte. Es wurden keine Konturen nachgezeichnet.
+
+**Daten** · NASA/JPL Magellan · [USGS FMAP](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m) · [Auflösung](https://pubs.usgs.gov/publication/70016575) · [Interpretation von Radarhelligkeit](https://www.lpi.usra.edu/publications/slidesets/venus/slide_6.shtml)
+
+[Weitere Messstrecken im benachbarten Gelände](overview.md)

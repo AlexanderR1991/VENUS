@@ -1,0 +1,17 @@
+# Gizeh 02 · Wenn eine Seite fehlt
+
+**Vor der Rechnung festgelegt.** Ausgangspunkt ist [Gizeh 01](../research/giza.md). Wir verwenden den [Suchkern vom letzten geprüften Stand](https://github.com/AlexanderR1991/VENUS/blob/ce2e28112fff9e74ec53e8e9b0b990739667deab/tools/giza_geometry.py) ohne Änderung. Die neuen Bilder für diesen Test sind die vier [Ost-West-Streifen](../research/east-west/README.md) und die zwei [Nord- bzw. Südstreifen](../research/holdout.json). Sie wurden schon auf andere Muster untersucht. Kein neues Datenprodukt, keine andere Mission.
+
+## Vorhersage auf dem Gelände
+
+1. **Primär** alle sechs Streifen separat als zusammenhängende Bilder prüfen. Wie bisher bleibt das stärkste Paar A/B je Bild maßgeblich. Alle Seiten von A, B und dem daraus vorhergesagten C müssen einzeln mindestens 0,70 erreichen. Die ursprüngliche Paarwahl und die bereits entwickelte Verfeinerung getrennt ausweisen. Keine Veränderung der Größe oder Lage von C. Gleiches Vorgehen am Spiegelort.
+2. **Zusätzlich** dieselbe Prüfung je vollständigem Teilfeld von nominell 28,8 × 28,8 km wiederholen. Vier der 40 Felder haben Lücken und werden im Feldtest ausgelassen. In den ganzen Streifen gilt die bestehende lokale Maske. Die beiden Auswertungen überlappen sich und werden nie zu einer Stichprobe addiert. Große Anordnungen passen nicht in ein einzelnes Feld.
+3. **Beschädigter Grundriss.** A und B bleiben streng. Nur am kleinen Quadrat C und am Spiegelort genügt versuchsweise der zweitschwächste der vier Kantenwerte ≥ 0,70. Die fehlende Seite darf beliebig liegen. Ohne gültige Daten wird keine Seite ersetzt.
+4. **Weiterlaufende Linien.** Wir messen denselben Kontrast entlang der gedachten Verlängerungen von C und Spiegelquadrat. Die mittleren 56 % jeder Seite und zwei gleich lange Abschnitte mit Mittelpunkten bei ±0,93 Seitenlängen ab Seitenmitte werden verglichen. Eine Seite mit einem Wert ≥ 0,70 im Inneren und ≥ 0,70 auf mindestens einer Verlängerung markieren wir als weiterlaufend, unabhängig vom Vorzeichen. Bei fehlendem Umfeld bleibt dieser Test offen. Als Zusatzdiagnose zählen wir, ob drei Seiten stark sind und an beiden Enden schwache Verlängerungen haben. Dieser Test ändert die Hauptwertung nicht. Ein passendes Liniennetz ist eine mögliche geologische Alternative.
+
+## Kontrollversuch mit eingefügten Signalen
+
+- Je vollständigem Feld ein künstliches Paar A/B auf dem echten Hintergrund, alternierende Polarität, 85 Graustufen. A zwischen 48 und 60 Rasterzellen, Drehwinkel und Positionsversatz aus festen Folgen ab 481230. Alle vier Ausfallseiten je neunmal. Die Suchsoftware sieht die wahren Koordinaten nicht.
+- Zuerst A/B in einem Bild ohne C suchen und die verfeinerte Vorhersage festhalten. Genau dieselben Messstellen in Varianten mit vollständigem C, einer oder zwei benachbarten ausgeblendeten Kanten, ohne C sowie mit einem fortgesetzten rechtwinkligen Liniennetz prüfen. Ein zusätzlicher kompletter Suchlauf mit einer ausgeblendeten Seite prüft, ob die Vorauswahl kippt.
+- Wir bewerten die Bildkontraste und zusätzlich die richtige Zuordnung. Beide großen Mittelpunkte müssen innerhalb von 15 % der A-Seite liegen, der dritte innerhalb von 15 % seiner eigenen Seite. Für künstliche Paare ohne C zählt jede vollständige Meldung als Fehlalarm. Die Testflächen sind idealisierte Kontrastmuster. Sie simulieren weder Alterung noch Radarstreuung.
+- Die Spiegellage ist eine Kontrolle derselben Geometrie im selben Bild. Es gibt keine Signifikanzbehauptung. Keine dieser Messungen belegt Höhe, Alter oder Herkunft.

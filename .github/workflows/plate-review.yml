@@ -1,0 +1,52 @@
+name: Review public Venus page assets
+on:
+  push:
+    branches: ['site/venus-zuhause']
+permissions:
+  contents: read
+jobs:
+  exhibit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Review radar fields and identify the licensed plate
+        run: |
+          python -m pip install pillow
+          command -v pdfimages || { sudo apt-get -qq update && sudo apt-get -qq install poppler-utils; }
+          python - <<'PY'
+          import os,base64,subprocess
+          from pathlib import Path
+          from PIL import Image,ImageOps
+          def send(f):
+              b=base64.b64encode(Path(f).read_bytes()).decode()
+              for i in range(0,len(b),5000):print("PICT",f,b[i:i+5000])
+          for f in ("research/PIA00149-A3.jpg","research/focus.jpg","atlas/tiles/PIA00149-Left.png"):
+              im=Image.open(f)
+              print("IMAGE",f,im.size)
+              if f.endswith(".png"):
+                  im=im.resize((1536,768),Image.Resampling.BOX)
+              im.thumbnail((660,540))
+              im.save(Path(f).stem+".jpg",quality=80)
+              send(Path(f).stem+".jpg")
+          for doc in ["08-2022","03-2025"]:
+              pdf="p5-manual-"+doc+".pdf"
+              try:
+                  subprocess.run(["curl","-fsSL","--max-time","40","--retry","1","https://pyramiden-jelitto.de/"+pdf,"-o",pdf],check=True)
+                  subprocess.run(["sha256sum",pdf],check=True)
+                  subprocess.run(["pdftotext","-layout",pdf,"jelitto.txt"],check=True)
+                  pages=Path("jelitto.txt").read_text().split("\f")
+                  page=107
+                  for num,p in enumerate(pages,1):
+                      if "Figure 23:" in p or "Fig. 23:" in p or "41.09" in p or "41.09°" in p:
+                          print("REF",num,p[:80].strip())
+                  for j in [106,107,108]:
+                      subprocess.run(["pdftoppm","-f",str(j),"-l",str(j),"-singlefile","-scale-to","800","-png",pdf,"p"+str(j)],check=True)
+                      im=Image.open("p"+str(j)+".png");im.thumbnail((340,460));im.save(str(j)+".jpg");send(str(j)+".jpg")
+                  print("IMAGES",subprocess.check_output(["pdfimages","-f","106","-l","108","-list",pdf]).decode()[:640])
+                  break
+              except Exception as e:print("PROBLEM",str(e)[:160])
+          PY

@@ -19,6 +19,18 @@ from rasterio.windows import Window
 from tools.pyramids import scan
 
 
+def giza_profile(relief_m, side_m):
+    """Compare fitted relief to historical ideal forms, once per fit.
+
+    Reference heights and sides in inches, GIZA 07 data/scales.v1.json.
+    Residuals are signed differences in H/L, not significance scores.
+    """
+    refs = dict(Cheops=5776/9068.8, Chephren=5664/8474.9, Mykerinos=2564/4153.6)
+    ratio = relief_m / side_m
+    return dict(height_over_side=ratio, slope_deg=math.degrees(math.atan(2*ratio)),
+                delta={name: ratio-target for name, target in refs.items()})
+
+
 def giza_scene(grid, transform):
     """One locked prediction per scene. Keep negative diagnostic scores."""
     from tools.giza_geometry import (
@@ -95,6 +107,9 @@ def measure(path, kind, tile=2048, max_side=160, nodata=None):
                 x = t.c+(p['x']+.5)*t.a
                 y = t.f+(p['y']+.5)*t.e
                 p.update(easting_m=x, northing_m=y, side_m=p['side_px']*t.a)
+                unit = (src.units[0] or '').strip().lower()
+                if kind == 'dem' and unit in {'m', 'metre', 'meter', 'metres', 'meters'}:
+                    p['giza_profile'] = giza_profile(p['relief'], p['side_m'])
         return dict(path=str(path), kind=kind, driver=src.driver, crs=src.crs.to_wkt(),
                     transform=list(t), shape=list(src.shape), scale=src.scales[0],
                     offset=src.offsets[0], units=src.units[0], nodata=str(src.nodata),

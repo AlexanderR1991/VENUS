@@ -94,23 +94,7 @@ for f in [radar,dem]:
 
 # FMAP has one 506928-byte strip per row. Read only the requested columns.
 # Standard byte ranges prevent an accidental 117 GB download.
-import io, threading, tifffile
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
-local=threading.local()
-def subset(url,a,n,etag=None):
-    if not hasattr(local,'session'):
-        local.session=requests.Session()
-        local.session.mount('https://', HTTPAdapter(max_retries=Retry(
-            total=4,backoff_factor=.6,status_forcelist=(429,500,502,503,504))))
-    headers={'Range':f'bytes={a}-{a+n-1}'}
-    if etag: headers['If-Match']=etag
-    with local.session.get(url, headers=headers,stream=True,timeout=(15,35)) as res:
-        assert res.status_code==206 and res.headers['Content-Range'].startswith(f'bytes {a}-{a+n-1}/')
-        data=res.content
-        assert len(data)==n
-        return data,res.headers['ETag']
-
+from ranges import subset, io, tifffile
 (atlas/'tiles').mkdir(exist_ok=True)
 def tiles(look, targets):
     url='https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Venus_Magellan_'+look+'Look_mosaic_global_75m.tif'

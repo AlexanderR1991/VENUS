@@ -1,9 +1,6 @@
 name: Validate seven sites, two looks and sensitivity to cropping
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['viewer/globe.js']
 permissions:
   contents: write
 concurrency: venus-assets

@@ -1,0 +1,108 @@
+{
+  "Left": {
+    "crs": "PROJCS[\"Equirectangular Venus\",GEOGCS[\"GCS_Venus\",DATUM[\"D_Venus\",SPHEROID[\"Venus_localRadius\",6051000,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",0],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "etag": "\"f242b14ace35ace3f9c81422c9c1a2ee-6979\"",
+    "transform": [
+      75.0,
+      0.0,
+      -19009775.9367,
+      0.0,
+      -75.0,
+      8871191.6025,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Venus_Magellan_LeftLook_mosaic_global_75m.tif"
+  },
+  "PIA00083.jpg": {
+    "bytes": 3100514,
+    "sha256": "77d314c708c7e60be72ac47370297c761393c2fa1b812944b9d90a9513d01138",
+    "size": [
+      2857,
+      5000
+    ],
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00083.jpg"
+  },
+  "PIA00084.jpg": {
+    "bytes": 2509745,
+    "sha256": "e4d91915215758cda8388d81d43899ccb46b83e48f5c663d46afa644fc3cddec",
+    "size": [
+      3304,
+      2114
+    ],
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00084.jpg"
+  },
+  "PIA00106.jpg": {
+    "bytes": 1140585,
+    "sha256": "4e76462fcb17a8e82551db202cd800e11fed169bde90f8208bd336d7b7a5aaab",
+    "size": [
+      4000,
+      3000
+    ],
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00106.jpg"
+  },
+  "PIA00149.jpg": {
+    "bytes": 4965687,
+    "sha256": "bff68ac45aa0818738c6ba6091f8c88fe7a8846ab3488e9e07aa10fd8502cc13",
+    "size": [
+      5120,
+      4600
+    ],
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00149.jpg"
+  },
+  "PIA00249.jpg": {
+    "bytes": 266174,
+    "sha256": "372117ba8c07369f24546ff81749fa79ca69d6a6e46697cb8a39a237f5a12de6",
+    "size": [
+      1000,
+      1000
+    ],
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00249.jpg"
+  },
+  "PIA00472.jpg": {
+    "bytes": 398058,
+    "sha256": "b05a616a4e943b94ad33e7831014849a38a22fad467f827f915a10f01d213525",
+    "size": [
+      975,
+      1024
+    ],
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00472.jpg"
+  },
+  "Venus_Magellan_C3-MDIR_Global_Mosaic_2025m.tif": {
+    "bounds": [
+      -19009777.146872,
+      -9505811.426564,
+      19009597.853128,
+      9504888.573436
+    ],
+    "bytes": 176335453,
+    "crs": "PROJCS[\"Equirectangular Venus\",GEOGCS[\"GCS_Venus\",DATUM[\"D_Venus\",SPHEROID[\"Venus_localRadius\",6051000,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",0],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": 0.0,
+    "pixel": 2025.0,
+    "sha256": "833d5368564b626a787b6d0a2b2432a0afaa89f72d4b46e5221a19b3a01ec380",
+    "size": [
+      18775,
+      9388
+    ],
+    "url": "https://planetarymaps.usgs.gov/mosaic/Venus_Magellan_C3-MDIR_Global_Mosaic_2025m.tif"
+  },
+  "Venus_Magellan_Topography_Global_4641m_v02.tif": {
+    "bounds": [
+      -19009777.2544,
+      -9504888.6272,
+      19009777.2544,
+      9504888.6272
+    ],
+    "bytes": 67142279,
+    "crs": "PROJCS[\"SimpleCylindrical Venus\",GEOGCS[\"GCS_Venus\",DATUM[\"D_Venus\",SPHEROID[\"Venus\",6051000,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",0],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "nodata": -32768.0,
+    "pixel": 4641.0589,
+    "sha256": "92dd2c8850b128f9dcceb400f1367e3df96229f5309840fee4275b74f192ea11",
+    "size": [
+      8192,
+      4096
+    ],
+    "url": "https://planetarymaps.usgs.gov/mosaic/Venus_Magellan_Topography_Global_4641m_v02.tif"
+  }
+}

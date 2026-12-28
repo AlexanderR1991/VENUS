@@ -1,0 +1,170 @@
+[
+  {
+    "id": "PIA00149",
+    "name": "Maxwell Montes",
+    "kind": "Hochland",
+    "lat": 65,
+    "lon": 6,
+    "anchor": "Bildmitte",
+    "note": "Rechts liegt das rund 100 km breite Einschlagbecken Cleopatra mit zwei Ringen. Die hellen Gebirgszüge reflektieren Radar besonders stark.",
+    "source": "https://www.jpl.nasa.gov/images/pia00149-venus-maxwell-montes-and-cleopatra-crater/",
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00149.jpg",
+    "gtdr_m": 8766,
+    "tile": {
+      "stem": "PIA00149-Left",
+      "look": "Left",
+      "west": 4.7093046226862905,
+      "south": 64.72800701151193,
+      "east": 7.290029247754971,
+      "north": 65.27341056463598,
+      "window": [
+        260095,
+        26369,
+        3634,
+        768
+      ],
+      "valid": 2790912,
+      "sha256": "68c56e152c6399af7982cb1d4536a2d4553ec6fba8cb03e2439b1c3860e6d485"
+    }
+  },
+  {
+    "id": "PIA00249",
+    "name": "Danu Montes",
+    "kind": "Bruchzonen",
+    "lat": 60,
+    "lon": 324.5,
+    "anchor": "Bildmitte",
+    "note": "Schräg verlaufende Gräben durchschneiden das Gebirge. Wegen des seitlichen Radarblicks können gerade Brüche im Bild gezackt wirken.",
+    "source": "https://www.jpl.nasa.gov/images/pia00249-venus-danu-montes-and-lakshmi-planum/",
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00249.jpg",
+    "gtdr_m": 4243,
+    "tile": {
+      "stem": "PIA00249-Left",
+      "look": "Left",
+      "west": -36.590811308930164,
+      "south": 59.72776428033181,
+      "east": -34.40919709643402,
+      "north": 60.27316783345585,
+      "window": [
+        201939,
+        33410,
+        3072,
+        768
+      ],
+      "valid": 2359296,
+      "sha256": "701e85a26cfd9a790f1fbf8a25f94dbb0b187703b6f221d8f353dbc1a59a548b"
+    }
+  },
+  {
+    "id": "PIA00084",
+    "name": "Eistla Regio",
+    "kind": "Lavadome",
+    "lat": 12.3,
+    "lon": 8.3,
+    "anchor": "Bildmitte",
+    "note": "Die flachen, runden Vulkandome sind etwa 65 km breit. In den Oberflächen zeichnen sich Risse und Senken ab.",
+    "source": "https://www.jpl.nasa.gov/images/pia00084-venus-eistla-region/",
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00084.jpg",
+    "gtdr_m": 683,
+    "tile": {
+      "stem": "PIA00084-Left",
+      "look": "Left",
+      "west": 7.741691565185813,
+      "south": 12.0276785300255,
+      "east": 8.858064462986574,
+      "north": 12.573082083149536,
+      "window": [
+        264365,
+        100578,
+        1572,
+        768
+      ],
+      "valid": 1207296,
+      "sha256": "4d5372715362b5dd72281d07a040488e18ff3c334d945dc51bd89a1d32fb4cff"
+    }
+  },
+  {
+    "id": "PIA00472",
+    "name": "Jeanne",
+    "kind": "Einschlagkrater",
+    "lat": 40,
+    "lon": 331.4,
+    "anchor": "Kraterlage",
+    "note": "Ein dreieckiger Fächer umgibt den 19,5 km breiten Krater. Das ausgeworfene Material spricht für einen schrägen Einschlag aus Südwesten.",
+    "source": "https://www.jpl.nasa.gov/images/pia00472-venus-impact-crater-jeanne/",
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00472.jpg",
+    "gtdr_m": 236,
+    "tile": {
+      "stem": "PIA00472-Left",
+      "look": "Left",
+      "west": -29.312372486054844,
+      "south": 39.72750351648777,
+      "east": -27.887789767868885,
+      "north": 40.272907069611804,
+      "window": [
+        212188,
+        61573,
+        2006,
+        768
+      ],
+      "valid": 1540608,
+      "sha256": "81cf806cfbc656e29badc6a00dfc272584c78fb0b165c70258f52e99c4f4fe0c"
+    }
+  },
+  {
+    "id": "PIA00083",
+    "name": "Adivar",
+    "kind": "Einschlagkrater",
+    "lat": 9,
+    "lon": 76,
+    "anchor": "Kraterlage",
+    "note": "Westlich des 30 km breiten Kraters erstreckt sich ein heller Streifen über mehrere hundert Kilometer.",
+    "source": "https://www.jpl.nasa.gov/images/pia00083-venus-adivar-crater/",
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00083.jpg",
+    "gtdr_m": 860,
+    "tile": {
+      "stem": "PIA00083-Left",
+      "look": "Left",
+      "west": 75.44700920547142,
+      "south": 8.727560937099206,
+      "east": 76.55201952924875,
+      "north": 9.272964490223242,
+      "window": [
+        359703,
+        105225,
+        1556,
+        768
+      ],
+      "valid": 1195008,
+      "sha256": "b5c6f03f7d3df8e63e211a2f191473362524d46211efc5d0eb1b3cef64b5d614"
+    }
+  },
+  {
+    "id": "PIA00106",
+    "name": "Maat Mons",
+    "kind": "Vulkan · 3D-Ansicht",
+    "lat": 0.9,
+    "lon": 194.5,
+    "anchor": "Gipfelregion",
+    "note": "Am Horizont der berechneten Perspektive liegt Maat Mons. Das Relief der Ansicht ist stark überhöht. Der Marker bezeichnet den Vulkan.",
+    "source": "https://www.jpl.nasa.gov/images/pia00106-venus-3-d-perspective-view-of-maat-mons/",
+    "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00106.jpg",
+    "gtdr_m": 9610,
+    "tile": {
+      "stem": "PIA00106-Left",
+      "look": "Left",
+      "west": -166.04603747947772,
+      "south": 0.6274659801555146,
+      "east": -164.95523037322963,
+      "north": 1.1728695332795505,
+      "window": [
+        19649,
+        116631,
+        1536,
+        768
+      ],
+      "valid": 1179648,
+      "sha256": "21cb28d12d37e163c90b9aaecbf31e45ccf154e0c9f7b1174c6af6765e09ccbb"
+    }
+  }
+]

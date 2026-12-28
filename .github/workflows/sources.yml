@@ -15,35 +15,13 @@ jobs:
         run: |
           python -m pip install -q rasterio requests
           python - <<'PY'
-          import requests, re, rasterio, concurrent.futures
-          def check(src):
-              try:
-                  with requests.get(src,stream=True,timeout=22) as r:
-                      print('SOURCE',src,r.status_code,r.headers.get('Content-Type'),r.headers.get('Content-Length'),flush=True)
-                      if not r.ok: return
-                      if 'astrogeology.usgs.gov/search/map' in src:
-                          print('PRODUCTS',re.findall(r'https://[^\s"<>]*?\.tif',r.text)[:6])
-                      if src.endswith('/mosaic/'):
-                          print('PRODUCTS',re.findall('href="([^"]*[Vv]enus[^"]*)"',r.text)[:70])
-                      if src.endswith('.tif'):
-                          with open('/tmp/dem.tif','wb') as f:
-                              for data in r.iter_content(2**19): f.write(data)
-                          with rasterio.open('/tmp/dem.tif') as ds:
-                              a=ds.read(1,out_shape=(1024,2048))
-                              import numpy as np
-                              print('TOPO',ds.profile,ds.bounds,ds.tags(),np.percentile(a,[0,1,5,50,95,99,100]),flush=True)
-              except Exception as e: print('ERROR',src,e)
-          with concurrent.futures.ThreadPoolExecutor(4) as pool:
-              list(pool.map(check,[
-                  'https://planetarymaps.usgs.gov/mosaic/Venus_Magellan_C3-MDIR_Global_Mosaic_2025m.tif',
-                  'https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m',
-                  'https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_right_look_global_mosaic_75m',
-                  'https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_mosaic_2025m',
-                  'https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00149.jpg',
-                  'https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00249.jpg',
-                  'https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00084.jpg',
-                  'https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00472.jpg',
-                  'https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00083.jpg',
-                  'https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00106.jpg'
-              ]))
+          import requests, rasterio
+          for look in ['Left','Right']:
+              src='https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Venus_Magellan_'+look+'Look_mosaic_global_75m.tif'
+              with requests.get(src,stream=True,headers={'Range':'bytes=0-4095'},timeout=25) as r:
+                  print('SOURCE',src,r.status_code,r.headers.get('Content-Range'),r.headers.get('ETag'))
+                  if r.status_code != 206: continue
+              with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',GDAL_HTTP_TIMEOUT='30'):
+                  with rasterio.open('/vsicurl/'+src) as ds:
+                      print('TOPO',ds.profile,ds.bounds,ds.tags(),ds.overviews(1))
           PY

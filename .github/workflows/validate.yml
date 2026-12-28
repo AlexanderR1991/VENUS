@@ -1,0 +1,15 @@
+name: Atlas checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test -s README.md
+      - if: hashFiles('tests/check.mjs') != ''
+        run: node tests/check.mjs

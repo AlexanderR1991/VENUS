@@ -45,7 +45,7 @@ if "--live" in sys.argv:
                   "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
                   "VENUS-01.html", "media/radar/ratings.json", "media/radar/lines.json",
-                  "media/radar/beta-lines.json","media/radar/beta-trace.json",
+                  "media/beta-verlauf.png", "media/radar/beta-lines.json","media/radar/beta-trace.json",
                   "media/radar/BETA-N.webp","media/radar/BETA-E.webp","media/radar/BETA-SE.webp"]:
         expected = Path("site", asset).read_bytes()
         with urlopen(base + asset, timeout=20) as response:
@@ -115,6 +115,8 @@ with sync_playwright() as pw:
         assert p.locator("#radar-atlas").get_attribute("href")=="VENUS-01.html#BETA-N"
         p.locator("#beta-toggle").click()
         p.locator("#beta-trace").wait_for()
+        assert p.locator(".beta-figure").is_visible()
+        assert p.locator(".beta-figure").get_attribute("href")=="media/beta-verlauf.png"
         assert "spur=1" in p.url and p.locator("#radar-lines").is_hidden()
         assert p.locator("#beta-trace line.observed").count()==10
         assert p.locator("#beta-trace line.forecast").count()==1

@@ -16,6 +16,10 @@ Festgelegt am 28.12.2026 UTC. Dies ist ein lokal fixierter Entwurf, keine öffen
 
 **Die helle Spur reicht über den nördlichen Bildrand hinaus. Die starre Verlängerung mit 113° verfehlt sie.** Im [Nordfenster auf dem Globus](https://alexanderr1991.github.io/VENUS/?bild=BETA-N#radar) folgt eine gesonderte, bewegliche Suche dem hellen Band über zehn aufeinanderfolgende Abschnitte mit zusammen rund 30,3 km. Am westlichen Ende liegt die Mitte des äußersten Abschnitts 3,83 km seitlich der Prognose, am östlichen Ende 0,90 km. Das sind Abstände quer zur Prognoselinie.
 
+[![Die goldene Verlängerung verläuft unterhalb der türkis markierten Stücke im Nordfenster.](../../site/media/beta-verlauf.png)](https://alexanderr1991.github.io/VENUS/media/beta-verlauf.png)
+
+Die Grafik zeigt die untere Hälfte des Nordfensters direkt über der oberen Hälfte des Ausgangsbilds. Beide wurden einzeln im Kontrast verstärkt. Die Punktlinie markiert die gemeinsame Bildkante. Die Lücke zwischen den türkis markierten Teilstücken bleibt offen. Gold gibt die vorhergesagte Richtung wieder, auch dort, wo sie das helle Band verfehlt.
+
 [NASA/JPL](https://science.nasa.gov/photojournal/venus-first-radar-test/) beschreibt eine markante Störung im Gebiet. Alle vier Ausschnitte gehören zum selben Radarmosaik. Die benachbarten Pixel erweitern die räumliche Abdeckung. Eine Bestätigung mit einem zweiten Instrument oder aus einer anderen Blickrichtung steht aus.
 
 | Fenster | Helle Blöcke auf der Prognose | Helle Blöcke auf den sechs Parallelen | Bewegliche Suche |

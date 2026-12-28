@@ -37,6 +37,7 @@ function buildWaterModel(z) {
     return 2*R*Math.asin(Math.sqrt(Math.min(1,t)));
   }
   function select(level){
+    if(level===null)return {sites:[],candidates:0};
     const list=[];
     for(let y=6;y<H-6;y++){
       const lat=phi(y),dxkm=km*Math.cos(lat*rad);

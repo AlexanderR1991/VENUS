@@ -14,7 +14,10 @@
 <link rel="alternate" hreflang="de" href="index.html">
 <link rel="icon" href="media/globe.webp">
 <link rel="stylesheet" href="venus.css">
+<link rel="stylesheet" href="planet.css">
 <script defer src="venus.js"></script>
+<script defer src="water-model.js"></script>
+<script defer src="planet.js"></script>
 </head>
 <body>
 <a href="#jetzt" class="skip">Skip to content</a>
@@ -36,7 +39,7 @@
       <div class="eyebrow"><em></em>Active search &nbsp; / &nbsp; Maxwell Montes</div>
       <h1 id="plea">Does anyone have <br>a <i>telescope?</i></h1>
       <p>We’re looking for a second radar view of Maxwell Montes A3 on Venus. Would both faint contrast patterns still be visible from another direction?</p>
-      <div class="actions"><a class="primary" href="#mitmachen">Contribute an image ↗</a><a href="#messung">Check the image ↓</a></div>
+      <div class="actions"><a class="primary" href="#mitmachen">Contribute an image ↗</a><a href="#messung">See the mark ↓</a><a href="#wasser" class="planet-link">Venus with water ↓</a></div>
     </div>
     <div class="meta wrap"><span>MAGELLAN &nbsp; / &nbsp; NASA · JPL · USGS</span><a data-view="map" href="media/maxwell-montes.png">Open radar image ⤢</a><span>65.13706° N &nbsp; 6.32226° E</span></div>
   </section>
@@ -44,23 +47,38 @@
     <div class="measure">
       <div class="eyebrow">Most stable local pair &nbsp; / &nbsp; A3</div>
       <h2 id="question">Nine times in one image.</h2>
+      <p class="mark-copy">Several dark streaks stand out inside the red circle. That is where we want a closer look. The circle marks our area of interest. Both directions were measured across the entire A3 field.</p>
       <p>We compared the radar image with a shifted copy. Along two directions the contrast changed in a particular sequence. Both directions followed that sequence in all nine overlapping crops. That is why this image comes first.</p>
-      <p>The arrows are 87° apart. They show how we shifted the image. Whether two ridges actually meet there is unknown.</p>
+      <p>The optional arrows show how we shifted the image along two directions 87° apart. Whether ridges actually meet there is unknown.</p>
       <div class="angles"><span>81° &nbsp; 4.95 km</span><span>168° &nbsp; 4.80 km</span></div>
       <div class="actions"><a href="https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#venus-probe">Try all nine crops ↗</a></div>
     </div>
-    <figure>
+    <figure class="a3-figure" id="a3">
+      <div class="plate-head"><b>Maxwell Montes</b> <span>PIA00149-A3</span></div>
       <div class="crop">
-        <img src="media/maxwell.webp" width="384" height="384" alt="Square A3 field with latitude correction and enhanced radar contrast">
-        <svg id="shifts" viewBox="0 0 384 384" fill="none" aria-hidden="true" stroke-width="2.25">
+        <div id="a3-scene">
+          <div class="a3-raster">
+            <img src="media/a3.jpg" width="1410" height="785" alt="Radar image of field A3. Several dark streaks are visible just below and to the right of centre.">
+          </div>
+          <svg id="ring" viewBox="0 0 384 384" fill="none" aria-hidden="true">
+            <path d="M0 0H384V384H0Z M244 211m-55 0a55 53 0 1 0 110 0a55 53 0 1 0 -110 0" fill="#030609" fill-rule="evenodd" opacity=".23"/>
+            <ellipse cx="244" cy="211" rx="55" ry="53" stroke="#260200" opacity=".8" stroke-width="4.3"/>
+            <ellipse cx="244" cy="211" rx="55" ry="53" stroke="#ff443d" stroke-width="2.8"/>
+          </svg>
+          <svg id="shifts" hidden viewBox="0 0 384 384" fill="none" aria-hidden="true" stroke-width="2.25">
           <g transform="rotate(81 192 192)" stroke="#ffbf81"><path d="M192 192v-66m-6 7 6-7 6 7"/></g>
           <g transform="rotate(168 192 192)" stroke="#a9f3ff"><path d="M192 192v-64m-6 7 6-7 6 7"/></g>
           <circle cx="192" cy="192" r="3" fill="white"/>
         </svg>
+        </div>
         <span>N ↑  ·  28.8 km</span>
-        <button id="switch" aria-controls="shifts" aria-pressed="true" hidden>Arrows</button>
       </div>
-      <figcaption>FMAP &nbsp; / &nbsp; Contrast enhanced · 75 m grid spacing</figcaption>
+      <div class="a3-actions" hidden>
+        <button id="mark" aria-controls="ring" aria-pressed="true">Circle</button>
+        <button id="switch" aria-controls="shifts" aria-pressed="false">Arrows</button>
+        <button id="magnify" aria-controls="a3-scene" aria-pressed="false">Detail 2.4×</button>
+      </div>
+      <figcaption>FMAP · Contrast enhanced · 75 m grid spacing <a href="media/a3.jpg">Full plate ↗</a></figcaption>
     </figure>
   </section>
   <div class="verdict"><div class="wrap">
@@ -69,6 +87,71 @@
     <p>The nine crops overlap. Across 36 usable comparison fields near Maxwell Montes and Alpha Regio, neither local pair repeated in its respective area. Four more fields had gaps. All came from the same radar product.</p>
     <a href="https://github.com/AlexanderR1991/VENUS/blob/bfd5d52dd88f166716185ac7bad19078b9edb00c/research/east-west/README.md">Read the control results ↗</a></div>
   </div></div>
+  <section id="wasser" class="hydro" aria-labelledby="hydro-title">
+    <div class="wrap">
+      <div class="world">
+        <div class="hydro-lead">
+          <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; Thought experiment</div>
+          <h2 id="hydro-title">Venus with water.</h2>
+          <p>Where would the coasts be if water filled the lowlands of Venus today? Whether the planet ever had oceans is still open.</p>
+        </div>
+        <figure class="orbital">
+          <div class="sphere">
+            <div id="projection">
+              <img src="media/ocean.png" id="still" width="520" height="520" alt="Model of Venus with a 310 m global water layer. Bright coasts surround brown uplands.">
+              <canvas id="ocean" width="680" height="680" hidden tabindex="0" role="img" aria-label="Use arrow keys to rotate the globe and Home to reset."></canvas>
+              <button hidden class="pin" aria-label="Region 1">1</button>
+              <button hidden class="pin" aria-label="Region 2">2</button>
+              <button hidden class="pin" aria-label="Region 3">3</button>
+            </div>
+          </div>
+          <div class="switcher" hidden>
+            <button type="button" id="globe-view" aria-pressed="true">Globe</button>
+            <button type="button" id="flat-view" aria-pressed="false">World map</button>
+            <button type="button" id="default-view">↺ Reset</button>
+          </div>
+          <figcaption class="key"><span>Water</span><span>Land</span><span>Data gap</span></figcaption>
+          <p id="move" class="quiet">Magellan GTDR · Simulated colour and light</p>
+        </figure>
+        <div class="console">
+          <div class="readout"><label for="water-depth">Global water layer</label><output id="depth" for="water-depth">310 m</output></div>
+          <input id="water-depth" type="range" min="0" max="700" step="10" value="310" disabled aria-describedby="gel">
+          <div class="notches"><button disabled data-gel="0" aria-pressed="false">0 m</button><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button><button disabled data-gel="700" aria-pressed="false">700 m</button></div>
+          <div class="stats" aria-live="polite">
+            <div><strong id="fraction">58.8%</strong>of mapped area wet</div>
+            <div><strong id="level">+832 m</strong>level vs. reference</div>
+          </div>
+          <p class="quiet" id="gel">The layer gives the amount of water if spread evenly. In the model it pools in depressions.</p>
+          <h3>Where might a city fit?</h3>
+          <p>Given a suitable climate and fresh water, flat coastal land might be a starting point. Three examples from the 310 m model stay marked as you move the slider.</p>
+          <div class="places"><button class="place" type="button" aria-pressed="false" disabled><span>1</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>52.3° N · 351.7° E</span><b>+52 m</b></button>
+          <button class="place" type="button" aria-pressed="false" disabled><span>2</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>35.9° N · 238.6° E</span><b>+67 m</b></button>
+          <button class="place" type="button" aria-pressed="false" disabled><span>3</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>55.1° S · 16.6° E</span><b>+57 m</b></button></div>
+          <p class="quiet" id="relative">Height above or below the model waterline · No evidence of cities.</p>
+        </div>
+      </div>
+      <details class="math"><summary>How we model the water and choose the sites</summary>
+        <p>All depressions fill to the same level relative to a sphere of radius 6,051 km. Grid cells are weighted by surface area. Our elevation grid covers 97.4% of the planet. Grey gaps are excluded. Colours show relief. We do not model climate, rivers or past terrain.</p>
+        <p>In the 310 m scenario we search between 60° S and 60° N for land 50–250 m above water. Within 75 km, 55–80% of cells must be dry. The closest wet cell centre must lie within 30 km. Of 21,067 eligible cells we choose three with low variation in land elevation, at least 3,000 km apart. One grid row spans about 19 km. Each point represents a region.</p>
+        <p>The 10 and 310 m water amounts come from climate scenarios. Other models describe a Venus where oceans never formed.</p>
+        <div class="links"><a href="https://gmd.copernicus.org/articles/18/5825/2025/">ROCKE-3D ↗</a><a href="https://arxiv.org/abs/2110.08801">Turbet et al. ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/water">Data & method ↗</a></div>
+      </details>
+      <div class="comparison" id="kueste">
+        <div>
+          <div class="eyebrow">FMAP &nbsp; / &nbsp; Coastal survey · 310 m</div>
+          <h3>More patterns by the water?</h3>
+          <p>We searched 389 complete radar squares for three shapes marked at Maxwell Montes. At the model coast, 10 of 102 squares reached the similarity threshold. Inland, 3 of 32 did.</p>
+          <p>9.8% and 9.4% are close. Almost all inland squares come from one region. This small, uneven sample gives no clear indication of a coastal preference.</p>
+          <div class="links"><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/water">All 389 squares ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/motifs">The three templates ↗</a></div>
+        </div>
+        <figure>
+          <div class="plate-head"><b>01 &nbsp; Model coast</b><b>02 &nbsp; Inland</b></div>
+          <a href="media/coast.png"><img src="media/coast.png" width="916" height="464" loading="lazy" alt="Radar comparison showing fine grain on the left and oblique bands on the right."></a>
+          <figcaption>Best match for template 1 in each group. Each frame spans 19.2 × 19.2 km, north up. Contrast adjusted separately. This comparison stays fixed at 310 m.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
   <section class="wrap story" id="geschichte" aria-labelledby="storytitle">
     <div class="eyebrow">Our path &nbsp; / &nbsp; Giza → Venus</div>
     <h2 id="storytitle">How we stumbled onto Venus.</h2>
@@ -121,7 +204,7 @@
         <div class="coords"><code>65.13706° N &nbsp; 6.32226° E</code><button id="copy" hidden>Copy</button></div>
         <span role="status" id="status"></span>
         <p>An optical telescope shows the phase of Venus. Even Hubble’s ultraviolet image shows the cloud tops. Your existing images, with date, filter and instrument, can help illustrate the difference. For the ground we need radar.</p>
-        <details><summary>Why we cannot request a new Hubble observation</summary><p>Venus stays inside Hubble’s 60.3° solar exclusion zone. The former special manoeuvre is no longer available. Arecibo’s 2015 northern map offers an archival alternative. At 1 km per grid point it may be too coarse for this faint pattern. We have yet to test the Arecibo measurements.</p><div class="links"><a href="https://hst-docs.stsci.edu/hsp/hubble-space-telescope-call-for-proposals-for-cycle-35/hst-proposal-types-and-categories/hst-observations-needing-special-requirements">STScI ↗</a><a href="https://pds-geosciences.wustl.edu/missions/venus_radar/venus_radar_level2.htm">Arecibo · PDS ↗</a></div></details>
+        <details><summary>Why we cannot request a new Hubble observation</summary><p>Venus stays inside Hubble’s 60.3° solar exclusion zone. The former special manoeuvre is no longer available. Arecibo’s 2015 northern map offers an archival alternative. At 1 km per grid point it may be too coarse for this faint pattern. <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/arecibo">The Arecibo excerpts are now available. ↗</a> Confirmation is still pending.</p><div class="links"><a href="https://hst-docs.stsci.edu/hsp/hubble-space-telescope-call-for-proposals-for-cycle-35/hst-proposal-types-and-categories/hst-observations-needing-special-requirements">STScI ↗</a><a href="https://pds-geosciences.wustl.edu/missions/venus_radar/venus_radar_level2.htm">Arecibo · PDS ↗</a></div></details>
         <a class="primary" href="https://github.com/AlexanderR1991/VENUS/issues/new?title=Maxwell%20Montes%20A3%20%C2%B7%20Observation%20or%20independent%20check&amp;body=What%20I%20can%20contribute%0A%0AData%20type%20(radar%2C%20optical%2C%20geological%20map%20or%20analysis)%0A%0ASource%2C%20time%20in%20UTC%2C%20instrument%20and%20viewing%20direction%20if%20known%0A%0AResolution%2C%20processing%20and%20limitations%0A%0AWhat%20could%20disprove%20our%20interpretation%3F%0A%0AShare%20only%20public%20sources%20or%20your%20own%20images.%20Leave%20out%20personal%20location%20details.">Contribute on GitHub ↗</a>
         <small>Opens a draft. You decide whether to post it publicly. Share only your own images or sources cleared for sharing.</small>
       </div>

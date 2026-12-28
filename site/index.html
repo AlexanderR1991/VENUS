@@ -14,7 +14,10 @@
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="icon" href="media/globe.webp">
 <link rel="stylesheet" href="venus.css">
+<link rel="stylesheet" href="planet.css">
 <script defer src="venus.js"></script>
+<script defer src="water-model.js"></script>
+<script defer src="planet.js"></script>
 </head>
 <body>
 <a href="#jetzt" class="skip">Zum Inhalt</a>
@@ -36,7 +39,7 @@
       <div class="eyebrow"><em></em>Aktuelle Suche &nbsp; / &nbsp; Maxwell Montes</div>
       <h1 id="plea">Hat jemand <br>ein <i>Teleskop?</i></h1>
       <p>Wir suchen eine zweite Radaraufnahme von Maxwell Montes A3 auf der Venus. Bleiben die beiden schwachen Kontrastmuster auch aus einer anderen Blickrichtung erkennbar?</p>
-      <div class="actions"><a class="primary" href="#mitmachen">Eine Aufnahme beitragen ↗</a><a href="#messung">Das Bild prüfen ↓</a></div>
+      <div class="actions"><a class="primary" href="#mitmachen">Eine Aufnahme beitragen ↗</a><a href="#messung">Markierung ansehen ↓</a><a href="#wasser" class="planet-link">Venus mit Wasser ↓</a></div>
     </div>
     <div class="meta wrap"><span>MAGELLAN &nbsp; / &nbsp; NASA · JPL · USGS</span><a data-view="map" href="media/maxwell-montes.png">Radarbild öffnen ⤢</a><span>65,13706° N &nbsp; 6,32226° O</span></div>
   </section>
@@ -44,23 +47,38 @@
     <div class="measure">
       <div class="eyebrow">Das stabilste lokale Paar &nbsp; / &nbsp; A3</div>
       <h2 id="question">Neunmal im selben Bild.</h2>
+      <p class="mark-copy">Im roten Kreis fallen mehrere dunkle Streifen auf. Hier möchten wir genauer hinsehen. Der Kreis markiert unsere Frage. Die beiden Richtungen haben wir im gesamten Feld A3 gemessen.</p>
       <p>Wir haben das Radarbild mit einer verschobenen Kopie verglichen. Bei zwei Verschiebungen wechselten helle und dunkle Stellen in einer bestimmten Folge. Selbst als wir den Ausschnitt neunmal unterschiedlich setzten, passte die Folge für beide Richtungen. Deshalb steht dieses Bild ganz oben.</p>
-      <p>Die Pfeile liegen 87° auseinander. Sie zeigen, wie wir die Bildkopie verschieben. Ob sich dort zwei Geländelinien treffen, wissen wir nicht.</p>
+      <p>Die Pfeile zeigen zwei Verschiebungen im Winkel von 87°. Ob sich dort Geländelinien treffen, ist offen.</p>
       <div class="angles"><span>81° &nbsp; 4,95 km</span><span>168° &nbsp; 4,80 km</span></div>
       <div class="actions"><a href="https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#venus-probe">Alle neun Ausschnitte ausprobieren ↗</a></div>
     </div>
-    <figure>
+    <figure class="a3-figure" id="a3">
+      <div class="plate-head"><b>Maxwell Montes</b> <span>PIA00149-A3</span></div>
       <div class="crop">
-        <img src="media/maxwell.webp" width="384" height="384" alt="Quadratisches, breitenkorrigiertes Feld A3 mit hervorgehobenen Radarkontrasten">
-        <svg id="shifts" viewBox="0 0 384 384" fill="none" aria-hidden="true" stroke-width="2.25">
+        <div id="a3-scene">
+          <div class="a3-raster">
+            <img src="media/a3.jpg" width="1410" height="785" alt="Radarbild von Feld A3. Knapp rechts unter der Bildmitte sind mehrere dunkle Streifen zu sehen.">
+          </div>
+          <svg id="ring" viewBox="0 0 384 384" fill="none" aria-hidden="true">
+            <path d="M0 0H384V384H0Z M244 211m-55 0a55 53 0 1 0 110 0a55 53 0 1 0 -110 0" fill="#030609" fill-rule="evenodd" opacity=".23"/>
+            <ellipse cx="244" cy="211" rx="55" ry="53" stroke="#260200" opacity=".8" stroke-width="4.3"/>
+            <ellipse cx="244" cy="211" rx="55" ry="53" stroke="#ff443d" stroke-width="2.8"/>
+          </svg>
+          <svg id="shifts" hidden viewBox="0 0 384 384" fill="none" aria-hidden="true" stroke-width="2.25">
           <g transform="rotate(81 192 192)" stroke="#ffbf81"><path d="M192 192v-66m-6 7 6-7 6 7"/></g>
           <g transform="rotate(168 192 192)" stroke="#a9f3ff"><path d="M192 192v-64m-6 7 6-7 6 7"/></g>
           <circle cx="192" cy="192" r="3" fill="white"/>
         </svg>
+        </div>
         <span>N ↑  ·  28,8 km</span>
-        <button id="switch" aria-controls="shifts" aria-pressed="true" hidden>Pfeile</button>
       </div>
-      <figcaption>FMAP &nbsp; / &nbsp; Kontrast verstärkt · 75 m Rasterabstand</figcaption>
+      <div class="a3-actions" hidden>
+        <button id="mark" aria-controls="ring" aria-pressed="true">Kreis</button>
+        <button id="switch" aria-controls="shifts" aria-pressed="false">Pfeile</button>
+        <button id="magnify" aria-controls="a3-scene" aria-pressed="false">Detail 2,4×</button>
+      </div>
+      <figcaption>FMAP · Kontrast verstärkt · 75 m Rasterabstand <a href="media/a3.jpg">Messtafel ↗</a></figcaption>
     </figure>
   </section>
   <div class="verdict"><div class="wrap">
@@ -69,6 +87,71 @@
     <p>Die neun Ausschnitte überlappen sich. In 36 auswertbaren Nachbarfeldern von Maxwell Montes und Alpha Regio wiederholte sich das jeweilige Paar kein einziges Mal. Vier weitere Felder hatten Datenlücken. Alle stammen aus demselben Radarprodukt.</p>
     <a href="https://github.com/AlexanderR1991/VENUS/blob/bfd5d52dd88f166716185ac7bad19078b9edb00c/research/east-west/README.md">Messprotokoll der Gegenprobe ↗</a></div>
   </div></div>
+  <section id="wasser" class="hydro" aria-labelledby="hydro-title">
+    <div class="wrap">
+      <div class="world">
+        <div class="hydro-lead">
+          <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; Gedankenexperiment</div>
+          <h2 id="hydro-title">Venus mit Wasser.</h2>
+          <p>Wo lägen die Küsten, wenn wir die heutigen Tiefebenen der Venus mit Wasser füllen? Ob es hier je Meere gab, ist offen.</p>
+        </div>
+        <figure class="orbital">
+          <div class="sphere">
+            <div id="projection">
+              <img src="media/ocean.png" id="still" width="520" height="520" alt="Modell der Venus mit 310 m globaler Wasserschicht. Helle Küsten umgeben die braunen Hochländer.">
+              <canvas id="ocean" width="680" height="680" hidden tabindex="0" role="img" aria-label="Kugel mit Pfeiltasten drehen, mit Pos1 zurücksetzen."></canvas>
+              <button hidden class="pin" aria-label="Region 1">1</button>
+              <button hidden class="pin" aria-label="Region 2">2</button>
+              <button hidden class="pin" aria-label="Region 3">3</button>
+            </div>
+          </div>
+          <div class="switcher" hidden>
+            <button type="button" id="globe-view" aria-pressed="true">Globus</button>
+            <button type="button" id="flat-view" aria-pressed="false">Weltkarte</button>
+            <button type="button" id="default-view">↺ Start</button>
+          </div>
+          <figcaption class="key"><span>Wasser</span><span>Land</span><span>Datenlücke</span></figcaption>
+          <p id="move" class="quiet">Magellan GTDR · Simulierte Farben und Beleuchtung</p>
+        </figure>
+        <div class="console">
+          <div class="readout"><label for="water-depth">Globale Wasserschicht</label><output id="depth" for="water-depth">310 m</output></div>
+          <input id="water-depth" type="range" min="0" max="700" step="10" value="310" disabled aria-describedby="gel">
+          <div class="notches"><button disabled data-gel="0" aria-pressed="false">0 m</button><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button><button disabled data-gel="700" aria-pressed="false">700 m</button></div>
+          <div class="stats" aria-live="polite">
+            <div><strong id="fraction">58,8 %</strong>der erfassten Fläche nass</div>
+            <div><strong id="level">+832 m</strong>Pegel über Referenzhöhe</div>
+          </div>
+          <p class="quiet" id="gel">Die Schicht beschreibt die Wassermenge, gleichmäßig verteilt gedacht. Im Modell sammelt sie sich in Senken.</p>
+          <h3>Wo wäre Platz für eine Stadt?</h3>
+          <p>Wären Klima und Trinkwasser günstig, käme flaches Land in Küstennähe infrage. Drei Beispiele aus dem 310-m-Modell bleiben beim Verschieben des Reglers markiert.</p>
+          <div class="places"><button class="place" type="button" aria-pressed="false" disabled><span>1</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>52,3° N · 351,7° O</span><b>+52 m</b></button>
+          <button class="place" type="button" aria-pressed="false" disabled><span>2</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>35,9° N · 238,6° O</span><b>+67 m</b></button>
+          <button class="place" type="button" aria-pressed="false" disabled><span>3</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>55,1° S · 16,6° O</span><b>+57 m</b></button></div>
+          <p class="quiet" id="relative">Höhe über oder unter dem Modellpegel · Keine Hinweise auf Städte.</p>
+        </div>
+      </div>
+      <details class="math"><summary>Wie wir Wasser und Standorte berechnen</summary>
+        <p>Wir füllen alle Senken bis zum gleichen Pegel relativ zur 6.051-km-Kugel. Dabei gewichten wir die Rasterzellen nach ihrer Fläche. Unsere Höhenkarte deckt 97,4 % der Oberfläche ab. Graue Lücken zählen nicht mit. Die Farben zeigen das Relief. Klima, Flüsse und frühere Landschaften bleiben offen.</p>
+        <p>Im 310-m-Szenario suchen wir zwischen 60° Süd und 60° Nord. Die drei Punkte liegen 50 bis 250 m über Wasser. Im Umkreis von 75 km sind 55 bis 80 % der Zellen trocken. Die nächste nasse Rastermitte liegt höchstens 30 km entfernt. Aus 21.067 passenden Zellen wählen wir nach geringer Höhenstreuung an Land und mindestens 3.000 km Abstand zueinander. Eine Rasterzeile entspricht rund 19 km. Die Punkte stehen für ganze Regionen.</p>
+        <p>Die Wassermengen 10 und 310 m stammen aus Klimaszenarien. Andere Modelle beschreiben eine Venus, auf der nie Ozeane entstanden.</p>
+        <div class="links"><a href="https://gmd.copernicus.org/articles/18/5825/2025/">ROCKE-3D ↗</a><a href="https://arxiv.org/abs/2110.08801">Turbet et al. ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/water">Daten & Rechenweg ↗</a></div>
+      </details>
+      <div class="comparison" id="kueste">
+        <div>
+          <div class="eyebrow">FMAP &nbsp; / &nbsp; Küstenvergleich · 310 m</div>
+          <h3>Häufen sich die Muster am Wasser?</h3>
+          <p>Wir haben drei markierte Formen aus Maxwell Montes in 389 vollständigen Radarfeldern gesucht. An der Modellküste erreichten 10 von 102 Feldern die Ähnlichkeitsschwelle, im Inland 3 von 32.</p>
+          <p>9,8 % und 9,4 % liegen dicht beieinander. Fast alle Inlandsfelder stammen aus derselben Region. Die Stichprobe ist zu klein und zu ungleich verteilt, um daraus eine Vorliebe für Küsten abzuleiten.</p>
+          <div class="links"><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/water">Alle 389 Felder ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/motifs">Die drei Vorlagen ↗</a></div>
+        </div>
+        <figure>
+          <div class="plate-head"><b>01 &nbsp; Modellküste</b><b>02 &nbsp; Inland</b></div>
+          <a href="media/coast.png"><img src="media/coast.png" width="916" height="464" loading="lazy" alt="Radarvergleich mit feinkörnigem Gelände links und mehreren schrägen Bändern rechts."></a>
+          <figcaption>Pro Gruppe das ähnlichste Feld für Vorlage 1. Je 19,2 × 19,2 km, Norden oben. Kontrast je Bild angepasst. Der Vergleich bleibt fest bei 310 m.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
   <section class="wrap story" id="geschichte" aria-labelledby="storytitle">
     <div class="eyebrow">Unser Weg &nbsp; / &nbsp; Gizeh → Venus</div>
     <h2 id="storytitle">Wie wir uns hierhergeirrt haben.</h2>
@@ -121,7 +204,7 @@
         <div class="coords"><code>65.13706° N &nbsp; 6.32226° E</code><button id="copy" hidden>Kopieren</button></div>
         <span role="status" id="status"></span>
         <p>Ein optisches Teleskop zeigt die Phase der Venus. Selbst Hubbles UV-Bild zeigt die Wolkenoberseiten. Deine vorhandenen Aufnahmen mit Datum, Filter und Instrument helfen uns, diesen Unterschied zu zeigen. Für den Boden brauchen wir Radar.</p>
-        <details><summary>Warum wir Hubble nicht neu ausrichten lassen können</summary><p>Die Venus bleibt innerhalb von Hubbles Sonnensperrbereich von 60,3°. Das frühere Sondermanöver ist im heutigen Betrieb nicht mehr möglich. Eine Alternative im Archiv ist die Arecibo-Nordkarte von 2015. Mit 1 km je Rasterpunkt ist sie für dieses schwache Muster womöglich zu grob. Ein Vergleich mit den Arecibo-Messwerten steht aus.</p><div class="links"><a href="https://hst-docs.stsci.edu/hsp/hubble-space-telescope-call-for-proposals-for-cycle-35/hst-proposal-types-and-categories/hst-observations-needing-special-requirements">STScI ↗</a><a href="https://pds-geosciences.wustl.edu/missions/venus_radar/venus_radar_level2.htm">Arecibo · PDS ↗</a></div></details>
+        <details><summary>Warum wir Hubble nicht neu ausrichten lassen können</summary><p>Die Venus bleibt innerhalb von Hubbles Sonnensperrbereich von 60,3°. Das frühere Sondermanöver ist im heutigen Betrieb nicht mehr möglich. Eine Alternative im Archiv ist die Arecibo-Nordkarte von 2015. Mit 1 km je Rasterpunkt ist sie für dieses schwache Muster womöglich zu grob. <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/arecibo">Die Arecibo-Ausschnitte sind jetzt verfügbar. ↗</a> Eine Bestätigung steht noch aus.</p><div class="links"><a href="https://hst-docs.stsci.edu/hsp/hubble-space-telescope-call-for-proposals-for-cycle-35/hst-proposal-types-and-categories/hst-observations-needing-special-requirements">STScI ↗</a><a href="https://pds-geosciences.wustl.edu/missions/venus_radar/venus_radar_level2.htm">Arecibo · PDS ↗</a></div></details>
         <a class="primary" href="https://github.com/AlexanderR1991/VENUS/issues/new?title=Maxwell%20Montes%20A3%20%C2%B7%20Neue%20Beobachtung%20oder%20Gegenprobe&amp;body=Was%20ich%20beitragen%20kann%0A%0AArt%20der%20Daten%20(Radar%2C%20optisch%2C%20geologische%20Karte%20oder%20Auswertung)%0A%0AQuelle%2C%20Zeitpunkt%20in%20UTC%2C%20Instrument%20und%20Blickrichtung%2C%20soweit%20bekannt%0A%0AAufl%C3%B6sung%2C%20Bearbeitung%20und%20Grenzen%0A%0AWas%20k%C3%B6nnte%20unsere%20Erkl%C3%A4rung%20widerlegen%3F%0A%0ABitte%20nur%20%C3%B6ffentliche%20Quellen%20oder%20eigene%20Aufnahmen%20teilen%20und%20private%20Standortangaben%20weglassen.">Auf GitHub beitragen ↗</a>
         <small>Öffnet einen Entwurf. Du entscheidest, ob du ihn öffentlich abschickst. Bitte nur eigene Aufnahmen oder freigegebene Quellen teilen.</small>
       </div>

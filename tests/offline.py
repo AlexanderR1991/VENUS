@@ -24,7 +24,7 @@ with sync_playwright() as pw:
         assert page.evaluate("""() => {
           const t=tiles[selected], a=project(t.north,t.west), b=project(t.south,t.east);
           return a[0]>0 && a[1]>0 && b[0]<W && b[1]<H && b[0]-a[0]>W*.85 &&
-            $('place').options.length===11 && $('counter').textContent.endsWith(' / 11');
+            $('place').options.length===14 && $('counter').textContent.endsWith(' / 14');
         }""")
     page.locator('#segments').wait_for()
     assert page.locator('#segment option').count()==2
@@ -37,6 +37,23 @@ with sync_playwright() as pw:
     page.locator('#segments').wait_for()
     page.click('#height')
     page.locator('#lines').wait_for(state="hidden")
+    for code in ('BETA-E','BETA-SE','BETA-N'):
+        page.goto(atlas+'#'+code)
+        page.wait_for_function("id=>sites[selected].id===id && $('source').textContent.includes(sites[selected].name)",arg=code)
+        page.locator('#beta').wait_for()
+        assert page.locator('#photoid').inner_text().startswith('PIA00205')
+        assert page.locator('#lines').is_visible()==(code=='BETA-N')
+    assert '14,40 km' in page.locator('#segment option').first.inner_text()
+    page.click('#betafit')
+    page.locator('#betanote').wait_for()
+    assert page.locator('#segments').is_hidden()
+    assert page.evaluate('''() => sites.filter(s=>s.trace).every(s=>{
+      const t=s.tile, a=project(t.north,t.west), b=project(t.south,t.east);
+      return a[0]>=0 && a[1]>=0 && b[0]<W && b[1]<H
+    })''')
+    page.screenshot(path='beta-test.jpg')
+    page.click('#betamode')
+    page.locator('#betanote').wait_for(state="hidden")
     page.goto(atlas)
     page.reload()
     page.wait_for_function("document.getElementById('loading').hidden",timeout=30000)
@@ -44,7 +61,7 @@ with sync_playwright() as pw:
         page.wait_for_timeout(410)
         page.screenshot(path='docs/'+name+'.jpg',type='jpeg',quality=89)
     snap("venus")
-    assert page.locator('#scale span').all_text_contents()==['Orange 0','Lila 2','Blau 5','Weiß 2','Grau 2']
+    assert page.locator('#scale span').all_text_contents()==['Orange 0','Lila 2','Blau 6','Grün 2','Weiß 2','Grau 2']
     assert page.evaluate("""() => [...$('place').options].every((o,i)=>sites[o.value].rank===i)
         && pins.every(p=>p.fill===data.scale[sites[p.i].grade].hex)
         && $('grade').textContent.startsWith('Lila')""")
@@ -113,5 +130,5 @@ with sync_playwright() as pw:
     page.wait_for_function("$('source').textContent.includes('FMAP · '+sites[selected].name)")
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors,errors
-    print('VALID desktop, mobile, 11 tiles, 56 fields, deep links, nearest pin, opposite look, round trips, modal, layers')
+    print('VALID desktop, mobile, 14 tiles, 56 fields, deep links, nearest pin, opposite look, round trips, modal, layers')
     browser.close()

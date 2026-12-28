@@ -96,7 +96,7 @@
       <div class="world">
         <div class="hydro-lead" data-radar hidden>
           <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; NASA · JPL · USGS</div>
-          <h2 id="radar-title">Elf Blicke auf die Venus.</h2>
+          <h2 id="radar-title">14 Blicke auf die Venus.</h2>
           <p>Welche Aufnahme verdient einen zweiten Blick? Die Farben zeigen, wie spannend Vera das Muster findet. Sie sagen nichts über seinen Ursprung aus.</p>
         </div>
         <div class="hydro-lead" data-water>
@@ -135,12 +135,18 @@
             <button type="button" id="radar-jpl" aria-pressed="false">JPL-Ansicht</button>
             <button type="button" id="radar-lines-toggle" aria-pressed="true" aria-controls="radar-lines radar-field">Markierungen</button>
           </div>
+          <div id="beta-row" hidden>
+            <button type="button" id="beta-toggle" aria-pressed="false" aria-controls="beta-trace">113°-Test</button>
+            <div id="beta-nav"></div>
+          </div>
           <div id="radar-plot">
             <img id="radar-image" alt="" src="media/radar/PIA00149.webp" loading="lazy">
             <span id="radar-field" aria-hidden="true" hidden></span>
             <svg id="radar-lines" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
+            <svg id="beta-trace" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
             <span id="radar-tag" aria-hidden="true" hidden></span>
           </div>
+          <p id="beta-note" class="quiet" hidden><b>Gold gestrichelt</b> zeigt die gerade Verlängerung, <strong>Türkis</strong> die lokal nachverfolgten Stücke. <span id="beta-count"></span> <a class="beta-figure" href="media/beta-verlauf.png" target="_blank" rel="noopener">Beide Bilder zusammen ansehen ↗</a></p>
           <div id="radar-values" hidden>
             <select id="radar-segment" aria-label="Linienvorschlag wählen"></select>
             <output id="radar-reading" for="radar-segment"></output>
@@ -171,9 +177,10 @@
         </div>
       </div>
       <div class="compass-result" data-radar hidden>
-        <p>Wir haben vier neue Radarfenster mit den Grundrissen von Gizeh verglichen. In keinem stimmten Anordnung und Ausrichtung der drei Quadrate überein.</p>
-        <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/lines">So lernt der Detektor ↗</a>
-        <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/compass">Gizeh-Vergleich ↗</a>
+        <p>Bei Beta Regio biegt die helle Spur nach Nordwesten ab. Die gerade Verlängerung bei 113° verfehlt sie. In den drei Nachbarfenstern ergibt auch die Anordnung von Gizeh keinen Treffer.</p>
+        <a href="?bild=BETA-N&amp;spur=1#radar">Spur ansehen ↗</a>
+        <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/beta/detector.md">So lernt der Detektor ↗</a>
+        <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/beta/giza.md">Gizeh-Vergleich ↗</a>
       </div>
       <details class="math" data-water><summary>Wie wir Wasser und Standorte berechnen</summary>
         <p>Wir füllen alle Senken bis zum gleichen Pegel relativ zur 6.051-km-Kugel. Dabei gewichten wir die Rasterzellen nach ihrer Fläche. Unsere Höhenkarte deckt 97,4 % der Oberfläche ab. Graue Lücken zählen nicht mit. Die Farben zeigen das Relief. Klima, Flüsse und frühere Landschaften bleiben offen.</p>

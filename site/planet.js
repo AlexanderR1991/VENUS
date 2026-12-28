@@ -219,6 +219,40 @@ function waterView(z) {
     const preview=$("radar-image"),overlay=$("radar-lines"),picker=$("radar-segment");
     const lineButton=$("radar-lines-toggle"),tag=$("radar-tag");
     const field=$("radar-field"),fieldNote=$("radar-field-note");
+    const tracePlot=$("beta-trace"),traceButton=$("beta-toggle");
+    const params=new URLSearchParams(location.search);
+    let traceIndex={},traceMode=params.get("spur")==="1";
+    function traceAvailable(){return !!traceIndex[images[selected]?.id]}
+    function compare(){return traceMode&&traceAvailable()}
+    function addMark(layer,s,kind){
+      const el=document.createElementNS("http://www.w3.org/2000/svg","line");
+      for(const name of ["x1","y1","x2","y2"])el.setAttribute(name,s[name]);
+      if(kind)el.classList.add(kind);
+      layer.append(el);
+    }
+    function prepareTrace(id){
+      tracePlot.replaceChildren();
+      const trace=traceIndex[id];
+      if(!trace){traceMode=false;return}
+      trace.projection.forEach(s=>addMark(tracePlot,s,"forecast"));
+      trace.observed.forEach(s=>addMark(tracePlot,s,"observed"));
+      const {bright,n}=trace.fixed,km=trace.observed.reduce((sum,s)=>sum+s.km,0);
+      const length=km.toLocaleString(lang,{maximumFractionDigits:1});
+      $("beta-count").textContent=t(bright+" von "+n+" Abschnitten der Vorhersage sind hell. ",
+        bright+" of "+n+" predicted sections are bright. ")+(km?
+        t("Lokal nachverfolgt · ","Locally traced · ")+length+" km.":
+        t("Keine zusammenhängende Spur gefunden.","No connected track found."));
+      for(const b of $("beta-nav").children)toggle(b,b.dataset.id===id);
+    }
+    function updateLink(){
+      if(location.protocol==="file:")return;
+      const link=new URL(location.href);
+      link.searchParams.set("bild",images[selected].id);
+      if(compare()&&marked&&fmap)link.searchParams.set("spur","1");
+      else link.searchParams.delete("spur");
+      link.hash="radar";
+      history.replaceState(history.state,"",link);
+    }
     let lineIndex={},segments=[],fmap=true,marked=true;
     function selectSegment(i){
       picker.selectedIndex=i;
@@ -238,11 +272,16 @@ function waterView(z) {
     }
     function syncLines(){
       const area=images[selected]?.field;
-      const available=fmap&&(segments.length>0||!!area),show=fmap&&marked&&segments.length>0;
+      const available=fmap&&(segments.length>0||!!area||compare());
+      const show=fmap&&marked&&!compare()&&segments.length>0;
       lineButton.disabled=!available;
       toggle(lineButton,marked&&available);
       $("radar-values").hidden=!show;
       const loading=!preview.complete||!preview.naturalWidth;
+      $("beta-row").hidden=!fmap||!traceAvailable();
+      toggle(traceButton,compare()&&fmap);
+      tracePlot.toggleAttribute("hidden",!fmap||!marked||!compare()||loading);
+      $("beta-note").hidden=!fmap||!marked||!compare()||loading;
       overlay.toggleAttribute("hidden",!show||loading);
       tag.hidden=!show||loading;
       field.hidden=fieldNote.hidden=!(area&&fmap&&marked&&!loading);
@@ -257,11 +296,13 @@ function waterView(z) {
     }
     function setPreview(useMap){
       fmap=useMap;
-      const site=images[selected],source="media/radar/"+site.id+(fmap?".webp":".jpg");
+      const site=images[selected],scene=site.context||site.id;
+      const source="media/radar/"+(fmap?site.id+".webp":scene+".jpg");
       $("radar-plot").classList.toggle("context",!fmap);
       toggle($("radar-fmap"),fmap);
       toggle($("radar-jpl"),!fmap);
-      preview.alt=site["name_"+lang]+(fmap?" · Magellan FMAP · USGS":" · NASA/JPL · "+site.id);
+      preview.alt=fmap?site["name_"+lang]+" · Magellan FMAP · USGS":
+        t("JPL-Übersicht der Region","JPL regional context")+" · "+scene;
       if(preview.getAttribute("src")!==source)preview.src=source;
       const info=$("radar-method");
       if(!fmap)info.textContent=t("JPL-Ansicht des Gebiets. Die Messung bezieht sich auf einen anderen Bildausschnitt.","JPL view of the region. The measured area covers a different footprint.");
@@ -271,15 +312,17 @@ function waterView(z) {
       else info.textContent=t("FMAP · Kontrast verstärkt. Tippe auf eine weiße Linie. Türkis zeigt deine Auswahl. Die Software misst den Bildkontrast. Winkel ab Nord, 0° bis unter 180°.","FMAP · Enhanced contrast. Tap a white line. Cyan marks your selection. The software measures image contrast. Bearings run from 0° to just under 180°.");
       if(fmap&&marked&&segments.length===1)info.textContent=t("FMAP · Kontrast verstärkt. Türkis markiert die Linie, die der Detektor anhand des Bildkontrasts vorschlägt.",
           "FMAP · Enhanced contrast. Cyan marks the line proposed by the detector from image contrast.");
+      if(fmap&&compare())info.textContent=marked?
+        t("Der 113°-Test nutzt die Richtung der längsten Linie im Ausgangsbild. Die lokale Suche darf davon abweichen.",
+          "The 113° test extends the longest line in the original window. The local search can change direction."):
+        t("Markierungen ausgeblendet.","Marks hidden.");
       syncLines();
     }
     function prepareSegments(id){
       segments=lineIndex[id]||[];
       picker.replaceChildren();overlay.replaceChildren();
       segments.forEach((s,i)=>{
-        const el=document.createElementNS("http://www.w3.org/2000/svg","line");
-        for(const name of ["x1","y1","x2","y2"])el.setAttribute(name,s[name]);
-        overlay.append(el);
+        addMark(overlay,s);
         picker.add(new Option(t("Linie ","Line ")+(i+1)+" / "+segments.length,i));
       });
       selectSegment(0);
@@ -299,9 +342,10 @@ function waterView(z) {
     };
     picker.onchange=()=>selectSegment(picker.selectedIndex);
     preview.onload=syncLines;
-    $("radar-fmap").onclick=()=>setPreview(true);
-    $("radar-jpl").onclick=()=>setPreview(false);
-    lineButton.onclick=()=>{marked=!marked;setPreview(true)};
+    $("radar-fmap").onclick=()=>{setPreview(true);updateLink()};
+    $("radar-jpl").onclick=()=>{setPreview(false);updateLink()};
+    lineButton.onclick=()=>{marked=!marked;setPreview(true);updateLink()};
+    traceButton.onclick=()=>{traceMode=!traceMode;marked=true;setPreview(true);updateLink()};
 
     function showImage(i,overview=false,updateUrl=true){
       selected=i;
@@ -315,16 +359,12 @@ function waterView(z) {
       $("radar-position").textContent=degrees(site.lat)+(site.lat<0?" S":" N")+" · "+degrees(site.lon)+t(" O"," E");
       $("radar-why").textContent=site["why_"+lang];
       prepareSegments(site.id);
+      prepareTrace(site.id);
       setPreview(fmap);
       $("radar-atlas").href="VENUS-01.html#"+site.id;
-      if(updateUrl&&radar&&location.protocol!=="file:"){
-        const link=new URL(location.href);
-        link.searchParams.set("bild",site.id);
-        link.hash="radar";
-        history.replaceState(history.state,"",link);
-      }
+      if(updateUrl&&radar)updateLink();
       $("radar-source").href=site.source;
-      $("radar-source").textContent="NASA/JPL · "+site.id+" ↗";
+      $("radar-source").textContent="NASA/JPL · "+(site.context||site.id)+" ↗";
       lat=overview?26:site.lat;lon=overview?14:normal(site.lon);
       flat=false;draw();
     }
@@ -349,13 +389,12 @@ function waterView(z) {
       }
     }
     try{
-      const [response,lines]=await Promise.all([
-        fetch("media/radar/ratings.json"),
-        fetch("media/radar/lines.json").then(r=>r.ok?r.json():{}).catch(()=>({}))
-      ]);
-      lineIndex=lines;
-      if(!response.ok)throw Error("Radar index");
-      const data=await response.json();
+      const [response,lines,beta,traces]=await Promise.all(
+        ["ratings","lines","beta-lines","beta-trace"].map(name=>
+          fetch("media/radar/"+name+".json").then(r=>r.ok?r.json():{}).catch(()=>({}))));
+      lineIndex={...lines,...beta};
+      traceIndex=traces;
+      const data=response;
       images=data.sites.map(site=>({...site,rating:data.scale.find(g=>g.key===site.grade)}));
       if(!images.length||images.some(site=>!site.rating))throw Error("Radar rating");
       for(const grade of data.scale){
@@ -377,7 +416,16 @@ function waterView(z) {
         radarPins.push(pin);pane.append(pin);
         places.add(new Option(grade[lang]+" · "+site["name_"+lang],site.id));
       });
-      const requested=new URLSearchParams(location.search).get("bild");
+      for(const [id,label] of [["BETA-N",t("Nord","North")],["PIA00205",t("Start","Start")],
+                               ["BETA-E",t("Ost","East")],["BETA-SE",t("Südost","SE")]]){
+        const i=images.findIndex(s=>s.id===id);
+        if(i<0)continue;
+        const b=document.createElement("button");
+        b.type="button";b.dataset.id=id;b.textContent=label;
+        b.onclick=()=>{traceMode=true;marked=true;showImage(i)};
+        $("beta-nav").append(b);
+      }
+      const requested=params.get("bild");
       selected=Math.max(0,images.findIndex(s=>s.id===requested));
       places.onchange=()=>showImage(places.selectedIndex);
       document.querySelector(".layer-links").hidden=false;

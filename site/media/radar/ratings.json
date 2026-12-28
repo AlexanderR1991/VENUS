@@ -25,6 +25,14 @@
       "title_en": "Striking"
     },
     {
+      "key": "green",
+      "hex": "#83d9a8",
+      "de": "Grün",
+      "en": "Green",
+      "title_de": "Lehrreich",
+      "title_en": "Instructive"
+    },
+    {
       "key": "white",
       "hex": "#ffffff",
       "de": "Weiß",
@@ -123,15 +131,41 @@
       "source": "https://www.jpl.nasa.gov/images/pia00472-venus-impact-crater-jeanne/"
     },
     {
+      "id": "BETA-N",
+      "lat": 21.36345341,
+      "lon": 286.80004043,
+      "grade": "blue",
+      "name_de": "Beta · Nordfenster",
+      "name_en": "Beta · north window",
+      "why_de": "Der helle Streifen biegt ab. Der Detektor markiert 14,4 km bei 120°. Die gerade Verlängerung aus dem Ausgangsbild läuft südlich daran vorbei.",
+      "why_en": "The bright band bends. The detector marks 14.4 km at 120°. The straight extension from the original window misses it to the south.",
+      "source": "https://science.nasa.gov/photojournal/venus-first-radar-test/",
+      "context": "PIA00205",
+      "gtdr_m": 2604
+    },
+    {
       "id": "PIA00205",
       "lat": 21,
       "lon": 286.8,
-      "grade": "white",
+      "grade": "green",
       "name_de": "Südöstlich von Beta Regio",
       "name_en": "Southeast of Beta Regio",
-      "why_de": "Der höchste Wert im Nordtest bleibt unter der Schwelle. Besonders gut zu sehen ist eine helle, diagonale Störung.",
-      "why_en": "The highest north-aligned score falls short of the threshold. A bright diagonal fault stands out.",
+      "why_de": "Zwei helle Stücke verlaufen fast parallel zur 113°-Richtung. Am Bildrand können wir prüfen, wie genau sich die Spur vorhersagen lässt.",
+      "why_en": "Two bright sections follow almost the same 113° bearing. At the edge we can test how accurately the track can be predicted.",
       "source": "https://science.nasa.gov/photojournal/venus-first-radar-test/"
+    },
+    {
+      "id": "BETA-E",
+      "lat": 20.99985104,
+      "lon": 287.38450283,
+      "grade": "green",
+      "name_de": "Beta · Ostfenster",
+      "name_en": "Beta · east window",
+      "why_de": "Am linken Rand ist der Streifen noch schwach zu sehen. Weiter östlich verliert sich der Kontrast. Das zeigt, wo wir eine Linie nicht weiterzeichnen sollten.",
+      "why_en": "The band is still faintly visible on the left. Farther east its contrast fades. This helps us decide where to stop drawing a line.",
+      "source": "https://science.nasa.gov/photojournal/venus-first-radar-test/",
+      "context": "PIA00205",
+      "gtdr_m": 2314
     },
     {
       "id": "PIA00083",
@@ -144,6 +178,19 @@
       "why_en": "B3 has little contrast in the opposite look. A regular brightness pattern remains uncertain.",
       "source": "https://www.jpl.nasa.gov/images/pia00083-venus-adivar-crater/",
       "field": "B3"
+    },
+    {
+      "id": "BETA-SE",
+      "lat": 20.72714927,
+      "lon": 287.96896523,
+      "grade": "white",
+      "name_de": "Beta · Südostfenster",
+      "name_en": "Beta · southeast window",
+      "why_de": "Auch weiter südöstlich fehlt an der vorhergesagten Stelle eine klare Spur. Ob die Bruchzone hier endet oder anders verläuft, bleibt offen.",
+      "why_en": "Farther southeast, the predicted position also lacks a clear trace. The fault zone could end or change direction.",
+      "source": "https://science.nasa.gov/photojournal/venus-first-radar-test/",
+      "context": "PIA00205",
+      "gtdr_m": 1903
     },
     {
       "id": "PIA00201",

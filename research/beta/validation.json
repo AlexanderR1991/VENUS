@@ -1,0 +1,430 @@
+{
+  "baseline_sha256": "604bc15dc5bdd64767dd875b6a6288d8b474fbb3e6c0c2f5d913bbbf944152e2",
+  "sources": {
+    "BETA-N": "c85d7231cffb20d0e6beafe06d59161bc68feb799386d6feb13b4022301b8979",
+    "BETA-E": "24aaffefb29259632286368401aefaf5094a629dd8a34b61ce4b20416449ae96",
+    "BETA-SE": "d6ac757e5a1a4aed86a5f137f4e3826f59fd3851d52383d7739c0c2df0221aed"
+  },
+  "variant": {
+    "features": [
+      "contrast",
+      "coherence",
+      "support",
+      "weakest_block",
+      "weaker_flank",
+      "centred",
+      "crest"
+    ],
+    "mean": [
+      25.10188627,
+      0.7174184209,
+      0.7492435516,
+      9.7846542785,
+      21.4236555923,
+      0.7653769841,
+      11.7256786311
+    ],
+    "std": [
+      15.8504519358,
+      0.2713244378,
+      0.269638689,
+      20.1078806488,
+      19.051100403,
+      0.2732657302,
+      7.3911960289
+    ],
+    "intercept": -1.4934180208,
+    "weights": [
+      -0.1402135329,
+      0.6383498736,
+      1.4072135713,
+      1.8270301761,
+      -0.0418155318,
+      0.6851241283,
+      -0.0140551999
+    ],
+    "l2": 0.02,
+    "threshold": 0.7,
+    "iterations": 50,
+    "train": [
+      "PIA00149",
+      "PIA00249",
+      "PIA00084",
+      "PIA00472",
+      "PIA00083",
+      "PIA00106",
+      "PIA00147"
+    ],
+    "rows": 2688,
+    "weighted_rows": 3360,
+    "interrupted_weight": 4,
+    "interrupted_rows": 224
+  },
+  "seeds": {
+    "BETA-N": 350131,
+    "BETA-E": 350132,
+    "BETA-SE": 350133
+  },
+  "total": {
+    "baseline": {
+      "n": 1152,
+      "tp": 568,
+      "fp": 4,
+      "fn": 8,
+      "tn": 572,
+      "precision": 0.99301,
+      "recall": 0.98611,
+      "by_pattern": {
+        "background": {
+          "accepted": 0,
+          "n": 96
+        },
+        "interrupted": {
+          "accepted": 4,
+          "n": 96
+        },
+        "step": {
+          "accepted": 0,
+          "n": 96
+        },
+        "bend": {
+          "accepted": 0,
+          "n": 96
+        },
+        "blobs": {
+          "accepted": 0,
+          "n": 96
+        },
+        "edge": {
+          "accepted": 0,
+          "n": 96
+        },
+        "bright": {
+          "accepted": 278,
+          "n": 280
+        },
+        "dark": {
+          "accepted": 290,
+          "n": 296
+        }
+      }
+    },
+    "variant": {
+      "n": 1152,
+      "tp": 550,
+      "fp": 0,
+      "fn": 26,
+      "tn": 576,
+      "precision": 1.0,
+      "recall": 0.95486,
+      "by_pattern": {
+        "background": {
+          "accepted": 0,
+          "n": 96
+        },
+        "interrupted": {
+          "accepted": 0,
+          "n": 96
+        },
+        "step": {
+          "accepted": 0,
+          "n": 96
+        },
+        "bend": {
+          "accepted": 0,
+          "n": 96
+        },
+        "blobs": {
+          "accepted": 0,
+          "n": 96
+        },
+        "edge": {
+          "accepted": 0,
+          "n": 96
+        },
+        "bright": {
+          "accepted": 273,
+          "n": 280
+        },
+        "dark": {
+          "accepted": 277,
+          "n": 296
+        }
+      }
+    },
+    "corrected": 4,
+    "regressed": 18
+  },
+  "windows": {
+    "BETA-N": {
+      "baseline": {
+        "n": 384,
+        "tp": 187,
+        "fp": 1,
+        "fn": 5,
+        "tn": 191,
+        "precision": 0.99468,
+        "recall": 0.97396,
+        "by_pattern": {
+          "background": {
+            "accepted": 0,
+            "n": 32
+          },
+          "interrupted": {
+            "accepted": 1,
+            "n": 32
+          },
+          "step": {
+            "accepted": 0,
+            "n": 32
+          },
+          "bend": {
+            "accepted": 0,
+            "n": 32
+          },
+          "blobs": {
+            "accepted": 0,
+            "n": 32
+          },
+          "edge": {
+            "accepted": 0,
+            "n": 32
+          },
+          "bright": {
+            "accepted": 91,
+            "n": 93
+          },
+          "dark": {
+            "accepted": 96,
+            "n": 99
+          }
+        }
+      },
+      "variant": {
+        "n": 384,
+        "tp": 180,
+        "fp": 0,
+        "fn": 12,
+        "tn": 192,
+        "precision": 1.0,
+        "recall": 0.9375,
+        "by_pattern": {
+          "background": {
+            "accepted": 0,
+            "n": 32
+          },
+          "interrupted": {
+            "accepted": 0,
+            "n": 32
+          },
+          "step": {
+            "accepted": 0,
+            "n": 32
+          },
+          "bend": {
+            "accepted": 0,
+            "n": 32
+          },
+          "blobs": {
+            "accepted": 0,
+            "n": 32
+          },
+          "edge": {
+            "accepted": 0,
+            "n": 32
+          },
+          "bright": {
+            "accepted": 90,
+            "n": 93
+          },
+          "dark": {
+            "accepted": 90,
+            "n": 99
+          }
+        }
+      },
+      "corrected": 1,
+      "regressed": 7
+    },
+    "BETA-E": {
+      "baseline": {
+        "n": 384,
+        "tp": 189,
+        "fp": 2,
+        "fn": 3,
+        "tn": 190,
+        "precision": 0.98953,
+        "recall": 0.98438,
+        "by_pattern": {
+          "background": {
+            "accepted": 0,
+            "n": 32
+          },
+          "interrupted": {
+            "accepted": 2,
+            "n": 32
+          },
+          "step": {
+            "accepted": 0,
+            "n": 32
+          },
+          "bend": {
+            "accepted": 0,
+            "n": 32
+          },
+          "blobs": {
+            "accepted": 0,
+            "n": 32
+          },
+          "edge": {
+            "accepted": 0,
+            "n": 32
+          },
+          "bright": {
+            "accepted": 87,
+            "n": 87
+          },
+          "dark": {
+            "accepted": 102,
+            "n": 105
+          }
+        }
+      },
+      "variant": {
+        "n": 384,
+        "tp": 183,
+        "fp": 0,
+        "fn": 9,
+        "tn": 192,
+        "precision": 1.0,
+        "recall": 0.95312,
+        "by_pattern": {
+          "background": {
+            "accepted": 0,
+            "n": 32
+          },
+          "interrupted": {
+            "accepted": 0,
+            "n": 32
+          },
+          "step": {
+            "accepted": 0,
+            "n": 32
+          },
+          "bend": {
+            "accepted": 0,
+            "n": 32
+          },
+          "blobs": {
+            "accepted": 0,
+            "n": 32
+          },
+          "edge": {
+            "accepted": 0,
+            "n": 32
+          },
+          "bright": {
+            "accepted": 85,
+            "n": 87
+          },
+          "dark": {
+            "accepted": 98,
+            "n": 105
+          }
+        }
+      },
+      "corrected": 2,
+      "regressed": 6
+    },
+    "BETA-SE": {
+      "baseline": {
+        "n": 384,
+        "tp": 192,
+        "fp": 1,
+        "fn": 0,
+        "tn": 191,
+        "precision": 0.99482,
+        "recall": 1.0,
+        "by_pattern": {
+          "background": {
+            "accepted": 0,
+            "n": 32
+          },
+          "interrupted": {
+            "accepted": 1,
+            "n": 32
+          },
+          "step": {
+            "accepted": 0,
+            "n": 32
+          },
+          "bend": {
+            "accepted": 0,
+            "n": 32
+          },
+          "blobs": {
+            "accepted": 0,
+            "n": 32
+          },
+          "edge": {
+            "accepted": 0,
+            "n": 32
+          },
+          "bright": {
+            "accepted": 100,
+            "n": 100
+          },
+          "dark": {
+            "accepted": 92,
+            "n": 92
+          }
+        }
+      },
+      "variant": {
+        "n": 384,
+        "tp": 187,
+        "fp": 0,
+        "fn": 5,
+        "tn": 192,
+        "precision": 1.0,
+        "recall": 0.97396,
+        "by_pattern": {
+          "background": {
+            "accepted": 0,
+            "n": 32
+          },
+          "interrupted": {
+            "accepted": 0,
+            "n": 32
+          },
+          "step": {
+            "accepted": 0,
+            "n": 32
+          },
+          "bend": {
+            "accepted": 0,
+            "n": 32
+          },
+          "blobs": {
+            "accepted": 0,
+            "n": 32
+          },
+          "edge": {
+            "accepted": 0,
+            "n": 32
+          },
+          "bright": {
+            "accepted": 98,
+            "n": 100
+          },
+          "dark": {
+            "accepted": 89,
+            "n": 92
+          }
+        }
+      },
+      "corrected": 1,
+      "regressed": 5
+    }
+  }
+}

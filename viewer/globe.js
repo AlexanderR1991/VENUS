@@ -7,13 +7,24 @@ const wrap=a=>((a+180)%360+360)%360-180;
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 const fmt=x=>x.toFixed(2).replace('.',',');
 const position=(a,b)=>fmt(Math.abs(a))+'° '+(a<0?'S':'N')+'   ·   '+fmt((b%360+360)%360)+'° E';
-let opposite=false,activeField=null,showLines=true;
+let opposite=false,activeField=null,showLines=true,traceMode=false;
 let W,H,r0,lat=29,lon=10,zoom=1,selected=0,mode='copper',grid=false,ready=false;
 let ground,valid,hmap,tiles=[],frame,timer,drag,pins=[];
 const px=(base,i)=>base[i*4];
-async function decode(src){
+// RFC 1924, with three HTML-safe substitutions as in tools/pack.py.
+const digits=new Uint8Array(128);
+Array.from('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%:()*+-;.=,?@^_`{|}~',
+  (ch,i)=>digits[ch.charCodeAt(0)]=i);
+async function decode([type,length,src]){
+  const raw=new Uint8Array(length);
+  for(let i=0,j=0;i<src.length;i+=5){
+    let word=0;
+    for(let k=0;k<5;k++)word=85*word+digits[src.charCodeAt(i+k)];
+    for(let n=24;n>=0&&j<length;n-=8)raw[j++]=word>>>n;
+  }
   const img=new Image();
-  img.src=src; await img.decode();
+  img.src=URL.createObjectURL(new Blob([raw],{type:'image/'+type}));
+  try{await img.decode()}finally{URL.revokeObjectURL(img.src)}
   const c=document.createElement('canvas');
   c.width=img.width;c.height=img.height;
   const g=c.getContext('2d',{willReadFrequently:true});
@@ -120,9 +131,31 @@ function endpoints(tile,segment){
 }
 function drawSegments(c){
   const site=sites[selected],t=site.tile;
-  const visible=mode!=='height'&&!opposite&&zoom>24&&site.lines.length>0;
+  const local=mode!=='height'&&!opposite&&zoom>24;
+  const compare=local&&site.trace&&traceMode;
+  $('beta').hidden=!(local&&site.trace);
+  $('betamode').setAttribute('aria-pressed',String(!!compare));
+  $('betanote').hidden=!compare;
+  const visible=local&&!compare&&site.lines.length>0;
   $('lines').hidden=!visible;
   $('segments').hidden=!visible||!showLines;
+  if(compare){
+    c.save();
+    for(const key of ['projection','observed']){
+      const forecast=key==='projection';
+      c.setLineDash(forecast?[6,5]:[]);
+      for(const row of sites.filter(s=>s.trace)){
+        for(const seg of row.trace[key]){
+          const [[x,y,z],[u,v,w]]=endpoints(row.tile,seg).map(([a,b])=>project(a,b));
+          if(z<=0||w<=0)continue;
+          c.beginPath();c.moveTo(x,y);c.lineTo(u,v);
+          c.lineWidth=4;c.strokeStyle='#000b';c.stroke();
+          c.lineWidth=2;c.strokeStyle=forecast?'#ffd18e':'#8df8ff';c.stroke();
+        }
+      }
+    }
+    c.restore();
+  }
   if($('segments').hidden)return;
   const active=$('segment').selectedIndex;
   c.save();
@@ -201,7 +234,7 @@ function annotate(){
     pins.push({x:px,y:py,i,fill});
   }
   for(const {x,y,i,fill} of pins){
-    const active=i===selected, radius=[8,7,6,5,4.5][sites[i].grade];
+    const active=i===selected, radius=[8,7,6,5.5,5,4.5][sites[i].grade];
     c.beginPath();c.arc(x,y,radius,0,2*PI);
     c.fillStyle=fill;c.strokeStyle='#0a0c11';c.lineWidth=2;c.fill();c.stroke();
     if(active){
@@ -274,6 +307,11 @@ function setMode(m){
 }
 function select(i,center=true){
   selected=i;const s=sites[i];activeField=null;opposite=false;
+  traceMode=false;
+  if(s.trace){
+    const {bright,n}=s.trace.fixed;
+    $('betacount').textContent=bright+' von '+n+' Abschnitten auf der vorhergesagten Linie sind hell.';
+  }
   $('segment').replaceChildren(...s.lines.map((l,n)=>new Option(
     'Linie '+(n+1)+' · '+fmt(l.km)+' km · '+fmt(l.deg)+'°',n)));
   $('other').hidden=!s.other;$('other').setAttribute('aria-pressed','false');
@@ -292,10 +330,11 @@ function select(i,center=true){
   for(const item of ['name','kind'])$(item).textContent=s[item];
   $('loc').textContent=s.anchor+' · '+position(s.lat,s.lon);
   $('ht').textContent='GTDR am Punkt · '+(s.gtdr_m===null?'keine Daten':(s.gtdr_m>0?'+':'')+s.gtdr_m.toLocaleString('de-DE')+' m');
-  $('photo').src=$('big').src=s.image;
-  $('photo').alt=$('big').alt=s.kind+' · '+s.name;
-  $('caption').textContent=s.name+' · NASA/JPL · '+s.id;
-  $('photoid').textContent=s.id+'  ↗';$('desc').textContent=s.note;
+  const scene=s.context?sites.find(item=>item.id===s.context):s;
+  $('photo').src=$('big').src=scene.image;
+  $('photo').alt=$('big').alt=scene.kind+' · '+scene.name;
+  $('caption').textContent=scene.name+' · NASA/JPL · '+scene.id;
+  $('photoid').textContent=scene.id+'  ↗';$('desc').textContent=s.note;
   $('origin').href=s.source;$('full').href=$('original').href=s.url;
   if(center){lat=s.lat;lon=wrap(s.lon);zoom=1.05}
   schedule();
@@ -370,6 +409,16 @@ $('home').onclick=home;$('plus').onclick=()=>change(1.7);$('minus').onclick=()=>
 $('grid').onclick=()=>{$('grid').setAttribute('aria-pressed',String(grid=!grid));schedule()};
 $('thumb').onclick=()=>$('detail').showModal();$('close').onclick=()=>$('detail').close();
 $('zoomtile').onclick=locate;
+$('betamode').onclick=()=>{traceMode=!traceMode;schedule()};
+$('betafit').onclick=()=>{
+  const tiles=sites.filter(s=>s.trace).map(s=>s.tile);
+  const strip={north:Math.max(...tiles.map(t=>t.north)),south:Math.min(...tiles.map(t=>t.south)),
+               west:Math.min(...tiles.map(t=>t.west)),east:Math.max(...tiles.map(t=>t.east))};
+  lat=(strip.north+strip.south)/2;lon=(strip.west+strip.east)/2;
+  const [w,h]=extent({lat,tile:strip});
+  zoom=Math.min(W*.9/w,H*.74/h)*R/r0;
+  traceMode=true;setMode('radar');
+};
 $('lines').onclick=()=>{
   showLines=!showLines;
   $('lines').setAttribute('aria-pressed',String(showLines));schedule();

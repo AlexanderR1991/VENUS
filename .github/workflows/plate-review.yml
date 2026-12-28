@@ -48,7 +48,7 @@ jobs:
                   assert not p.locator("#shifts").is_visible()
                   p.locator("#switch").click()
                   assert p.locator("#shifts").is_visible()
-                  p.locator(".origin figure a").click()
+                  p.locator(".origin figure a[data-view]").click()
                   p.locator("#zoom").click()
                   assert p.locator("#large").evaluate("e=>e.offsetWidth===2016")
                   p.locator("#close").click()
@@ -58,6 +58,11 @@ jobs:
                   p.locator("summary").click()
                   assert p.locator("details").get_attribute("open") is not None
                   assert "issues/new?" in p.locator("#mitmachen .primary").get_attribute("href")
+                  if w==1366:
+                      p.locator("a.atlas").click()
+                      p.locator("canvas#map").wait_for(timeout=14000)
+                      assert "Magellan" in p.title()
+                      print("Atlas loaded", p.title())
                   p.close()
               browser.close()
           PY

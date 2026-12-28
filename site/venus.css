@@ -20,15 +20,15 @@ nav a,.links a,.actions a{display:inline-flex;align-items:center;min-height:44px
 .lang,.eyebrow,.meta,.step,.angles,figcaption,.crop span,.coords,.bar{font:400 .78rem/1.5 var(--mono);letter-spacing:.065em}
 .lang{color:var(--muted)}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#050709;display:flex;flex-direction:column;justify-content:center;min-height:clamp(620px,49vw,830px);border-bottom:1px solid #ffffff38}
-.terrain{position:absolute;width:100%;aspect-ratio:2/1;top:50%;transform:translateY(-46%);left:7%;z-index:-3}
+.terrain{position:absolute;width:100%;aspect-ratio:2/1;top:3.25rem;transform:none;left:7%;z-index:-3}
 .terrain>img{width:100%;height:100%;filter:contrast(1.68) brightness(.83) sepia(.24)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,#050709 7%,#050709f2 17%,#050709bf 36%,#05070933 57%,transparent 71%),linear-gradient(0deg,#06090bf7 0%,transparent 32%),linear-gradient(180deg,#050709c9,transparent 23%)}
-.target{position:absolute;left:50%;top:0;width:25%;height:50%;color:white;filter:drop-shadow(0 1px 3px #000);font:500 .78rem/1 var(--mono)}
+.terrain::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#050709 0%,#050709f2 13%,#050709ce 30%,#05070942 52%,transparent 68%),linear-gradient(0deg,#06090b 0%,transparent 45%),linear-gradient(180deg,#050709,transparent 19%)}
+.target{position:absolute;z-index:2;left:50%;top:0;width:25%;height:50%;color:white;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 3px #0008);font:500 .78rem/1 var(--mono)}
 .target::before,.target::after,.target i::before,.target i::after{content:"";position:absolute;width:8%;height:8%;border:solid #fff;border-width:2px 0 0 2px}
 .target::after{right:0;transform:rotate(90deg)}
 .target i::before{bottom:0;transform:rotate(-90deg)}
 .target i::after{right:0;bottom:0;transform:rotate(180deg)}
-.target b{position:absolute;left:5%;top:5%;font-size:1rem;letter-spacing:.14em}
+.target b{position:absolute;left:5%;top:6%;font-size:1rem;letter-spacing:.14em}
 .target span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:200 2rem/1 var(--sans)}
 .target small{position:absolute;bottom:5%;right:5%;font-size:.78rem}
 .intro{padding:5.7rem 0 7rem}
@@ -110,8 +110,8 @@ body:has(dialog[open]){overflow:hidden}
 [hidden]{display:none!important}
 @media(min-width:1700px){.hero{min-height:54vw}}
 @media(max-width:1100px){
-  .terrain{width:116%;left:0;transform:translateY(-50%)}
-  .hero::after{background:linear-gradient(90deg,#050709 0%,#050709ad 42%,transparent 68%),linear-gradient(0deg,#050709 4%,transparent 34%),linear-gradient(180deg,#050709 2%,transparent 24%)}
+  .terrain{width:116%;left:0;transform:none}
+  .terrain::after{background:linear-gradient(90deg,#050709 0%,#050709ad 42%,transparent 68%),linear-gradient(0deg,#050709 4%,transparent 34%),linear-gradient(180deg,#050709 2%,transparent 24%)}
   .target{top:0}
   .origin{grid-template-columns:1fr .85fr;gap:1.8rem}
   li{grid-template-columns:19% minmax(0,1fr)}
@@ -123,9 +123,9 @@ body:has(dialog[open]){overflow:hidden}
   .git{display:none}
   .hero{min-height:0;justify-content:flex-start;background:#050709}
   .terrain{width:144%;left:-34%;top:0;transform:none;position:relative;flex:none;margin-bottom:-24vw}
-  .hero::after{background:linear-gradient(180deg,transparent 22vw,#050709 70vw)}
-  .target{top:0}
+  .terrain::after{background:linear-gradient(180deg,transparent 22vw,#050709 70vw)}
   .terrain .target{transform:none}
+  .terrain{border-top:12px solid #050709}
   .intro{padding:0 0 2.4rem}
   h1,:lang(en) h1{font-size:clamp(3.2rem,10vw,5rem)}
   .intro p{max-width:45ch}
@@ -163,3 +163,9 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:385px){nav{gap:0 .72rem;font-size:.75rem}.wrap{width:90%}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,button{transition:color .18s,background-color .18s}}
+
+@media(min-width:851px){
+  .terrain{top:2.6rem}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(0deg,#06090bf7 0%,transparent 28%)}
+  .meta span:last-child{text-shadow:0 1px 3px black}
+}

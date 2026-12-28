@@ -124,12 +124,14 @@ def proposals(raster, smooth, side, deg):
     return origin + (x[top] + 1j*y[top])*axis
 
 
-def anchor_pairs(raster, side, angles):
+def anchor_pairs(raster, side, angles, peaks=None):
     """Lock A/B using no scores at C or its reflection. Search all turns."""
     ga = raster.smooth(side)
     gb = raster.smooth(side*B_RATIO)
     for deg in angles:
         centres = proposals(raster, ga, side, deg)
+        if peaks is not None:
+            peaks.extend((p, side, deg) for p in centres)
         if not len(centres):
             continue
         rotations = np.exp(1j * np.deg2rad(deg + np.arange(4)*90))
@@ -151,10 +153,10 @@ def anchor_pairs(raster, side, angles):
         yield Fit(complex(a[i]), complex(b[i]), float(sa[i]), float(sb[i]), side), len(a)
 
 
-def select(raster, sizes=SIZES, angles=ANGLES):
+def select(raster, sizes=SIZES, angles=ANGLES, peaks=None):
     best, count = None, 0
     for side in sizes:
-        for pair, n in anchor_pairs(raster, side, angles):
+        for pair, n in anchor_pairs(raster, side, angles, peaks):
             count += n
             if best is None or pair.value > best.value:
                 best = pair
@@ -222,3 +224,62 @@ def refine(raster, pair):
                 best = Fit(a0, b0, float(edge_values(ga, a0, axis[i])),
                            float(edge_values(gb, b0, axis[i]*B_RATIO)), nominal)
     return best if best is not None else pair
+
+# A second proposal route pairs observed local maxima on a finer size ladder.
+# Angles are in image coordinates, modulo the four turns of a square.
+INTERMEDIATE = (55, 75, 103, 139)
+
+
+def peak_pairs(raster, peaks):
+    for side in INTERMEDIATE:
+        smooth = raster.smooth(side)
+        for deg in ANGLES:
+            peaks.extend((p, side, deg) for p in proposals(raster, smooth, side, deg))
+    if not peaks:
+        return
+    points, widths, angles = (np.array(col) for col in zip(*peaks))
+    # At most 9 x 9 x 12 proposals. Pair guards are evaluated before
+    # sampling any edge. Length and direction come from the two centres.
+    rows = []
+    for p, width, angle in peaks:
+        axes = (points-p)/AB
+        sides = abs(axes)
+        keep = (abs(sides/width-1) <= .12) & (abs(sides*B_RATIO/widths-1) <= .12)
+        i = np.flatnonzero(keep)
+        if not len(i):
+            continue
+        deg = np.angle(axes[i], deg=True)
+        for j in i[(abs((deg-angle+45) % 90 - 45) <= 10)
+                   & (abs((deg-angles[i]+45) % 90 - 45) <= 10)]:
+            rows.append((p, points[j]))
+    if not rows:
+        return
+    a, b = np.unique(np.array(rows), axis=0).T
+    axis = (b-a)/AB
+    length = abs(axis)
+    usable = (raster.valid(a, length) & raster.valid(b, length*B_RATIO)
+              & raster.valid(b+axis*BC, length*C_RATIO)
+              & raster.valid(b+(b-a)*(BC/AB).conjugate(), length*C_RATIO))
+    sizes = np.array(sorted(SIZES + INTERMEDIATE))
+    delta = abs(length[:, None]/sizes - 1)
+    closest = delta.argmin(1)
+    for k, side in enumerate(sizes):
+        sel = usable & (closest == k) & (delta[:, k] <= .081)
+        if not sel.any():
+            continue
+        sa = edge_values(raster.smooth(side), a[sel], axis[sel])
+        sb = edge_values(raster.smooth(side*B_RATIO), b[sel], axis[sel]*B_RATIO)
+        i = np.minimum(sa, sb).argmax()
+        yield Fit(complex(a[sel][i]), complex(b[sel][i]), float(sa[i]), float(sb[i]),
+                  int(side)), int(sel.sum())
+
+
+def solve(raster):
+    """Report the original search alongside one exploratory A/B-only fit."""
+    peaks = []
+    pair, n = select(raster, peaks=peaks)
+    extra = list(peak_pairs(raster, peaks))
+    nearest = max((item[0] for item in extra), key=lambda p: p.value, default=None)
+    revised = max((refine(raster, seed) for seed in (pair, nearest) if seed is not None),
+                  key=lambda p: p.value, default=None)
+    return pair, n, revised, sum(m for _, m in extra)

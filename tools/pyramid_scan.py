@@ -22,27 +22,28 @@ from tools.pyramids import scan
 def giza_scene(grid, transform):
     """One locked prediction per scene. Keep negative diagnostic scores."""
     from tools.giza_geometry import (
-        B_RATIO, C_RATIO, LIMIT, Raster, measure as scores_at, refine, select, verdict,
+        B_RATIO, C_RATIO, LIMIT, Raster, measure as scores_at, solve, verdict,
     )
     raster = Raster(grid)
-    pair, n = select(raster)
-    counts = dict(pixels=grid.size, valid=int(np.isfinite(grid).sum()), pairs=n)
+    pair, n, revised, additional = solve(raster)
+    counts = dict(pixels=grid.size, valid=int(np.isfinite(grid).sum()), pairs=n, extra_pairs=additional)
     report = dict(threshold=LIMIT, coarse=None, refined=None)
-    if pair is None:
-        return [], counts, report
-    for name, fit in (('coarse', pair), ('refined', refine(raster, pair))):
+    for name, fit in (('coarse', pair), ('refined', revised)):
+        if fit is None:
+            continue
         scores = scores_at(raster, fit)
         marks = {}
         for label, p, k, value in zip(('A', 'B', 'C', 'reflected_C'),
                                      (fit.a, fit.b, fit.c, fit.mirror),
                                      (1, B_RATIO, C_RATIO, C_RATIO), scores):
-            x, y = transform * (p.real+.5, p.imag+.5)
+            x = transform.c + (p.real+.5)*transform.a
+            y = transform.f + (p.imag+.5)*transform.e
             marks[label] = dict(x=p.real, y=p.imag, easting_m=x, northing_m=y,
                                 side_m=abs(fit.axis)*k*transform.a, score=value)
         report[name] = dict(points=marks, angle_deg=float(np.angle(fit.axis, deg=True)) % 360,
                             **verdict(scores))
     # Keep the predeclared single test separate from the exploratory refinement.
-    hits = [report['coarse']] if report['coarse']['layout'] else []
+    hits = [report['coarse']] if pair and report['coarse']['layout'] else []
     return hits, counts, report
 
 

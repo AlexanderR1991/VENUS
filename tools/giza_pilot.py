@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 
 from tools.giza_geometry import (
-    AB, BC, B_RATIO, C_RATIO, SIZES, ANGLES, LIMIT, Raster, measure, refine, select, verdict,
+    AB, BC, B_RATIO, C_RATIO, SIZES, ANGLES, LIMIT, Raster, measure, solve, verdict,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,9 +71,8 @@ def fixed_result(site, z, primary, fit):
 
 def observe(site, z):
     primary = Raster(z)
-    fit, count = select(primary)
-    revised = refine(primary, fit) if fit else None
-    return dict(id=site['id'], name=site['name'], pairs=count,
+    fit, count, revised, additional = solve(primary)
+    return dict(id=site['id'], name=site['name'], pairs=count, extra_pairs=additional,
                 result=fixed_result(site, z, primary, fit),
                 refined=fixed_result(site, z, primary, revised))
 
@@ -108,17 +107,16 @@ def recovery(raster, fit, side, truth, third):
         error_a_units=[round(float(v), 4) for v in error], measurement=result)
 
 
-def injection(z, index, third, fresh=False, amplitude=85):
+def injection(z, index, third, fresh=False, amplitude=85, seed=632411):
     side, deg = TRIALS[index]
     offset = 0j
     if fresh:
-        rng = np.random.default_rng(632411 + index)
+        rng = np.random.default_rng(seed + index)
         side, deg = int(rng.integers(52, 109)), float(rng.uniform(0, 360))
         offset = complex(int(rng.integers(-215, 216)), int(rng.integers(-33, 34)))
     work, truth = plant(z, side, deg, third, (-1)**index, amplitude, offset)
     raster = Raster(work)
-    fit, _ = select(raster)
-    revised = refine(raster, fit) if fit else None
+    fit, _, revised, _ = solve(raster)
     return dict(side_px=side, deg=round(deg, 6), amplitude=amplitude,
                 offset=[offset.real, offset.imag],
                 coarse=recovery(raster, fit, side, truth, third),
@@ -136,7 +134,9 @@ def pilot():
         rec['trial'] = dict(abc=injection(z, i, True), ab_only=injection(z, i, False),
                             fresh=injection(z, i, True, True),
                             fresh_ab=injection(z, i, False, True),
-                            fresh_weak=injection(z, i, True, True, 40))
+                            fresh_weak=injection(z, i, True, True, 40),
+                            validation=injection(z, i, True, True, seed=903179),
+                            validation_ab=injection(z, i, False, True, seed=903179))
         print('GIZA_SITE', json.dumps(rec, allow_nan=False, separators=(',', ':')), flush=True)
         records.append(rec)
     return dict(model='GIZA-FMAP-01', nominal_px=list(SIZES), angles=list(ANGLES),

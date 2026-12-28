@@ -45,8 +45,9 @@ def trial(z, scale, seed):
     return result
 
 
-if __name__ == '__main__':
+def recover():
     cv.setNumThreads(1)
+    records = []
     sites = json.loads((ATLAS/'registered.json').read_text())
     # Fresh positions and angles after development on seeds 81563..81569.
     for amplitude in (80,40,20):
@@ -54,3 +55,9 @@ if __name__ == '__main__':
         for i, source in enumerate(sites):
             result.update(trial(read_tile(source['tile']),amplitude,749021+i))
         print('INJECT', amplitude, dict(result))
+        records.append(dict(amplitude=amplitude, **result))
+    return records
+
+
+if __name__ == '__main__':
+    recover()

@@ -1,0 +1,33 @@
+name: Repeat fixed contrasts on the eastern and western flanks
+on:
+  push:
+    branches: ['research/east-west-repeat']
+    paths: ['tools/east_west.py']
+permissions:
+  contents: write
+concurrency: venus-east-west
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Assemble and verify
+        run: |
+          python -m pip install -q --only-binary=:all: -r requirements-scan.txt scipy==1.15.3
+          python -u -m tools.east_west --download
+          python -u -m tools.east_west
+      - name: Save checked products in this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- research/east-west/results.json research/east-west/PIA*.png
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Repeat fixed contrasts on the eastern and western flanks"
+          gh auth setup-git
+          git push origin HEAD:research/east-west-repeat

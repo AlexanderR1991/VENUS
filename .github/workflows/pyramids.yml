@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'tools/*pyramid*.py'
+      - 'tools/giza_*.py'
       - 'tests/test_pyramids*.py'
       - 'requirements*.txt'
       - 'atlas/registered.json'

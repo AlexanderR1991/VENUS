@@ -76,3 +76,28 @@ class TestWindows(unittest.TestCase):
             write(path,a,crs='EPSG:4326')
             with self.assertRaises(ValueError):
                 measure(path,'radar')
+
+    def test_giza_scene(self):
+        from tools.giza_pilot import plant
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'layout.tif'
+            raw = np.full((480, 540), 125., dtype='f')
+            picture, truth = plant(raw, 64, 30)
+            write(path, picture.astype('uint8'))
+            output = Path(tmp)/'results.jsonl'
+            subprocess.run([sys.executable, '-m', 'tools.pyramid_scan', str(path),
+                            '--kind', 'giza', '--out', str(output)], check=True)
+            data = json.loads(output.read_text())
+            self.assertGreater(data['counts']['pairs'], 0)
+            fit = data['giza']['refined']
+            self.assertTrue(fit['layout'])
+            self.assertFalse(fit['reflected'])
+            self.assertEqual(len(data['hits']), int(data['giza']['coarse']['layout']))
+            c = fit['points']['C']
+            self.assertAlmostEqual(c['easting_m'], 500000 + (truth[2].real+.5)*25, delta=60)
+            self.assertAlmostEqual(c['northing_m'], 6000000 - (truth[2].imag+.5)*25, delta=60)
+            with self.assertRaises(ValueError):
+                measure(path, 'giza', tile=256)
+            write(path, raw)
+            with self.assertRaises(ValueError):
+                measure(path, 'giza')

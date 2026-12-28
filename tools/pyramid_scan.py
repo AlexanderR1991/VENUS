@@ -19,6 +19,33 @@ from rasterio.windows import Window
 from tools.pyramids import scan
 
 
+def giza_scene(grid, transform):
+    """One locked prediction per scene. Keep negative diagnostic scores."""
+    from tools.giza_geometry import (
+        B_RATIO, C_RATIO, LIMIT, Raster, measure as scores_at, refine, select, verdict,
+    )
+    raster = Raster(grid)
+    pair, n = select(raster)
+    counts = dict(pixels=grid.size, valid=int(np.isfinite(grid).sum()), pairs=n)
+    report = dict(threshold=LIMIT, coarse=None, refined=None)
+    if pair is None:
+        return [], counts, report
+    for name, fit in (('coarse', pair), ('refined', refine(raster, pair))):
+        scores = scores_at(raster, fit)
+        marks = {}
+        for label, p, k, value in zip(('A', 'B', 'C', 'reflected_C'),
+                                     (fit.a, fit.b, fit.c, fit.mirror),
+                                     (1, B_RATIO, C_RATIO, C_RATIO), scores):
+            x, y = transform * (p.real+.5, p.imag+.5)
+            marks[label] = dict(x=p.real, y=p.imag, easting_m=x, northing_m=y,
+                                side_m=abs(fit.axis)*k*transform.a, score=value)
+        report[name] = dict(points=marks, angle_deg=float(np.angle(fit.axis, deg=True)) % 360,
+                            **verdict(scores))
+    # Keep the predeclared single test separate from the exploratory refinement.
+    hits = [report['coarse']] if report['coarse']['layout'] else []
+    return hits, counts, report
+
+
 def measure(path, kind, tile=2048, max_side=160, nodata=None):
     """Use finite heights in the DEM's vertical units or 8-bit backscatter DN."""
     cv.setNumThreads(1)
@@ -29,7 +56,7 @@ def measure(path, kind, tile=2048, max_side=160, nodata=None):
         if not (src.crs and src.crs.is_projected and src.crs.linear_units_factor[1] == 1
                 and t.b == t.d == 0 and t.a > 0 and math.isclose(t.a,-t.e,rel_tol=1e-5)):
             raise ValueError('Reproject to north-up square metre grid first')
-        if src.count != 1 or (kind == 'radar' and src.dtypes[0] != 'uint8'):
+        if src.count != 1 or (kind in ('radar', 'giza') and src.dtypes[0] != 'uint8'):
             raise ValueError('Expected a single band, radar in 8-bit DN')
         if np.issubdtype(np.dtype(src.dtypes[0]), np.complexfloating):
             raise ValueError('Convert complex samples to real measurements first')
@@ -54,16 +81,24 @@ def measure(path, kind, tile=2048, max_side=160, nodata=None):
             reads += w*h
             return data
 
-        rows, counts = scan(read, src.shape, kind, max_side, tile)
-        for p in rows:
-            x = t.c+(p['x']+.5)*t.a
-            y = t.f+(p['y']+.5)*t.e
-            p.update(easting_m=x, northing_m=y, side_m=p['side_px']*t.a)
+        extra = {}
+        if kind == 'giza':
+            if max_side != 160 or max(src.shape) > tile or tile > 4096:
+                raise ValueError('Giza uses one scene per file, max-side 160 and '
+                                 'both dimensions <= tile <= 4096')
+            rows, counts, report = giza_scene(read(0, 0, src.width, src.height), t)
+            extra['giza'] = report
+        else:
+            rows, counts = scan(read, src.shape, kind, max_side, tile)
+            for p in rows:
+                x = t.c+(p['x']+.5)*t.a
+                y = t.f+(p['y']+.5)*t.e
+                p.update(easting_m=x, northing_m=y, side_m=p['side_px']*t.a)
         return dict(path=str(path), kind=kind, driver=src.driver, crs=src.crs.to_wkt(),
                     transform=list(t), shape=list(src.shape), scale=src.scales[0],
                     offset=src.offsets[0], units=src.units[0], nodata=str(src.nodata),
                     extra_nodata=nodata, tile_px=tile, max_side_px=max_side, counts=counts,
-                    read_px=reads, seconds=round(time.perf_counter()-start,4), hits=rows)
+                    read_px=reads, seconds=round(time.perf_counter()-start,4), hits=rows, **extra)
 
 
 def process(task):
@@ -77,7 +112,7 @@ def process(task):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('paths',nargs='+',type=Path)
-    parser.add_argument('--kind', required=True, choices=['radar','dem'])
+    parser.add_argument('--kind', required=True, choices=['radar','dem','giza'])
     parser.add_argument('--tile', type=int, default=2048)
     parser.add_argument('--max-side', type=int, default=160)
     parser.add_argument('--nodata', type=float, help='Additional invalid value, e.g. 0 for FMAP')

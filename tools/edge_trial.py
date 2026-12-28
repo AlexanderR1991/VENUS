@@ -54,12 +54,12 @@ def load_strip(path, row):
 
 def panels(dn, row):
     x, y, w, h = row['window']
-    if w % 4 or h not in (384, 768):
+    if w < 4 or h not in (384, 768) or dn.shape != (h, w):
         raise ValueError('Expected four columns of atlas fields')
     for j in range(h//384):
         for i in range(4):
             part = dn[j*384:(j+1)*384, i*w//4:(i+1)*w//4]
-            window = [x+i*w//4, y+j*384, w//4, 384]
+            window = [x+i*w//4, y+j*384, part.shape[1], 384]
             yield 'AB'[j]+str(i+1), part, bounds(window)
 
 

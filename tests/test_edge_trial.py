@@ -52,3 +52,13 @@ class Edges(unittest.TestCase):
         self.assertIsNone(partial['beyond'])
         self.assertIsNone(decisions(True, partial)['bounded3'])
         self.assertIsNone(line_test(r, r.smooth(40), 130+100j, 40))
+
+    def test_atlas_remainders(self):
+        dn = np.arange(384*1538).reshape(384, 1538)
+        row = dict(window=[260095, 26369, 1538, 384])
+        parts = list(panels(dn, row))
+        self.assertEqual([p.shape[1] for _, p, _ in parts], [384, 385, 384, 385])
+        np.testing.assert_array_equal(np.hstack([p for _, p, _ in parts]), dn)
+        for left, right in zip(parts, parts[1:]):
+            self.assertAlmostEqual(left[2]['east'], right[2]['west'])
+        self.assertAlmostEqual(parts[-1][2]['east'], bounds(row['window'])['east'])

@@ -1,0 +1,68 @@
+name: Pyramid checks
+on:
+  push:
+    paths:
+      - 'tools/*pyramid*.py'
+      - 'tests/test_pyramids*.py'
+      - 'requirements*.txt'
+      - 'atlas/registered.json'
+      - 'atlas/sources.json'
+      - 'atlas/tiles/**'
+      - 'research/pyramid-run.json'
+      - '.github/workflows/pyramids.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shapes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: python -m pip install -q -r requirements-scan.txt
+      - run: python -m unittest discover -s tests -p 'test_pyramids*.py' -v
+      - name: Measure registered windows
+        run: python -m tools.pyramid_atlas --out pilot.json
+      - name: Verify the pilot and recover synthetic shapes over real terrain
+        run: PYTHONPATH=. python tests/test_pyramids_record.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pyramid-pilot
+          path: pilot.json
+          retention-days: 7
+  planetary:
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -q -r requirements-scan.txt
+      - run: python -u -m tools.pyramid_global --download
+      - run: python -u -m tools.pyramid_region
+      - uses: actions/upload-artifact@v4
+        with:
+          name: planetary
+          path: |
+            niobe.json
+            gtdr-search.json
+          retention-days: 7

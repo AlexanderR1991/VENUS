@@ -28,4 +28,4 @@ jobs:
           python -m pip install --only-binary=:all: -q "numpy==1.26.4" "Pillow==11.3.0" "scipy==1.15.3"
       - run: python -m unittest discover -s tests -p 'test_giza*.py' -v
       - name: Seven registered windows and paired injection trials
-        run: python -u -m tools.giza_pilot
+        run: python -u -m tools.giza_pilot --check research/giza.json

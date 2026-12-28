@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 
 from tools.giza_geometry import (
-    AB, BC, B_RATIO, C_RATIO, SIZES, ANGLES, LIMIT, Raster, measure, solve, verdict,
+    AB, BC, B_RATIO, C_RATIO, SIZES, INTERMEDIATE, ANGLES, LIMIT, Raster, measure, solve, verdict,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -139,7 +139,8 @@ def pilot():
                             validation_ab=injection(z, i, False, True, seed=903179))
         print('GIZA_SITE', json.dumps(rec, allow_nan=False, separators=(',', ':')), flush=True)
         records.append(rec)
-    return dict(model='GIZA-FMAP-01', nominal_px=list(SIZES), angles=list(ANGLES),
+    return dict(model='GIZA-FMAP-01', nominal_px=list(SIZES),
+                intermediate_px=list(INTERMEDIATE), angles=list(ANGLES),
                 threshold=LIMIT, order=['A', 'B', 'C', 'reflected_C'],
                 coordinates='lat, lon east deg', sites=records)
 

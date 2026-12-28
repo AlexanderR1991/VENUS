@@ -59,6 +59,8 @@ python -m tools.pyramid_region
 
 ## Eigene Szenen
 
+Für die gemeinsame Lage von drei Grundrissen ergänzt [Gizeh](giza.md#reproduzieren) den Modus `--kind giza`. Bei Höhenmodellen mit ausgewiesener Meterangabe zeigt `--kind dem` für passende Formen auch das Verhältnis von Höhe zu Grundseite und den Vergleich mit den drei rekonstruierten Pyramiden.
+
 [Der Stapellauf](../tools/pyramid_scan.py) verarbeitet lokale Einzelbandraster mit einer für die Region geeigneten Projektion, Nord oben und quadratischen Pixeln in Metern. Globale Längen- und Breitengradkarten müssen zuerst lokal entzerrt werden. Der allgemeine Scanner prüft Rastereinheiten und Achsen, kann aber keine beliebigen Projektionsverzerrungen erkennen. Für die Venus sind die beiden spezialisierten Befehle oben vorzuziehen.
 
 ```bash

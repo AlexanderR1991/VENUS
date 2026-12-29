@@ -82,12 +82,28 @@
 #lightbox .caption a{padding:.75rem 0}
 #meere .solar{grid-column:1/-1;width:100%;margin:0 auto;min-width:0}
 #radar{scroll-margin-top:1rem}
+.book #projection{scroll-margin-top:6rem}
 #zuhause,#bildquellen,.book .trials-nav{scroll-margin-top:4.2rem}
 .book .chapter{padding:clamp(2.7rem,5.4vw,5.4rem) 0}
 .book .chapter h2{font-size:clamp(2.25rem,3.8vw,4rem)}
 #aufbruch blockquote{margin:1.4rem 0;color:var(--warm);font-size:clamp(1.7rem,2.65vw,2.4rem);letter-spacing:-.03em;line-height:1.17}
+/* Keep the drawing between its introduction and the personal reading on phones. */
+.book #aufbruch{padding-bottom:clamp(1rem,2.4vw,2rem);row-gap:1.2rem}
+#aufbruch .drawing{order:0}
+#aufbruch figcaption a{white-space:nowrap}
+#aufbruch .drawing img{height:auto;max-height:42rem}
+@media(min-width:741px){
+  #aufbruch .drawing{grid-area:1/2/3/3}
+  #aufbruch #zuhause{align-self:end}
+  #aufbruch .copy:last-child{align-self:start}
+}
+#aufbruch .routes{display:flex;flex-wrap:wrap;column-gap:1.5rem;margin-top:.85rem}
+#aufbruch .return-globe{gap:.65rem;flex-basis:100%}
+#aufbruch .return-globe span{
+  display:grid;place-items:center;width:1.65rem;aspect-ratio:1;
+  border:1px solid #89e8de77;border-radius:50%;line-height:1
+}
 /* The dedication is the entire second chapter on the landing page. */
-.book #aufbruch{padding-bottom:clamp(1rem,2.4vw,2rem)}
 .book #jelitto{padding:0;scroll-margin-top:4.25rem}
 /* Pair the plan with a die, then the colonnade with a row of switching stages.
    The two grids use the native image ratios so no detail has to be cropped. */

@@ -1,6 +1,13 @@
 const t = (de,en) => document.documentElement.lang === "de" ? de : en;
 const byId = id => document.getElementById(id);
 
+// Keep the current selection and let the native anchor handle scrolling and history.
+document.querySelector(".return-globe").addEventListener("click",event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  const globe = byId("globe-view");
+  if (globe.getAttribute("aria-pressed") === "false") globe.click();
+});
+
 // Keep all six experiments mounted. Switching preserves the trial, globe and sliders.
 const trials = [...document.querySelectorAll(".trials-nav a")];
 function activate(link) {
@@ -63,8 +70,8 @@ const plates = {
   mons:["Maxwell Montes · A3", t("Der Kreis zeigt, wo uns eine Form aufgefallen ist. Die Linien im Gesamtbild zeigen die getesteten Verschiebungen des ganzen Feldes. Weder eine Spitze noch die Höhe sind daraus ablesbar.",
     "The circle marks a shape that caught our eye. Lines in the full frame show the shifts tested across the entire tile. We cannot read off an apex or a height.")+
     " Magellan · NASA/JPL · USGS · PIA00149-A3"],
-  sketch:["Hans Jelitto · P5", t("Die obere Zeichnung zeigt den Schnitt, die untere den Grundriss. Suche in beiden die zwei Sonnenpunkte.",
-    "The section is above, the plan below. Look for the two locations of the Sun in each.")+
+  sketch:["Hans Jelitto · P5", t("Im oberen Schnitt steht „Earth“ unter der Königskammer und „Venus“ unter der Königinnenkammer. Die Zuordnung stammt von Hans Jelitto.",
+    "In the top drawing, Hans Jelitto placed “Earth” below the King’s Chamber and “Venus” below the Queen’s Chamber.")+
     " © Hans Jelitto · CC BY-NC-SA 4.0"]
 };
 const box = byId("lightbox"), picture = byId("picture"), reframe = byId("reframe");

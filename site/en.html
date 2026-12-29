@@ -42,10 +42,10 @@
 </script>
 <script defer src="water-model.js"></script>
 <script defer src="solar.js"></script>
-<script defer src="planet-research.js?v=6eb01680"></script>
+<script defer src="planet-research.js?v=6dd93d4a"></script>
 <script defer src="planet-atlas.js?v=68daf44d"></script>
 <script defer src="atlas-view.js?v=4324cd13"></script>
-<script defer src="planet.js?v=fac7e62d"></script>
+<script defer src="planet.js?v=d963b532"></script>
 <script type="module" src="expedition.js?v=b3390b5a"></script>
 <script type="module" src="book.js?v=4e63b63d"></script>
 <script type="module" src="research-desk.js?v=e056e06d"></script>
@@ -156,6 +156,7 @@
                 <div><span></span></div>
               </div>
               <p>The search covered <b id="scan-count"></b> radar windows. The percentage refers to the entire surface of Venus. Each area counts once, even with multiple viewing angles. Gaps and images without precise map locations are excluded.</p>
+              <p id="scan-review"></p>
               <p>The area includes valid radar data. Near the edges, the search can miss larger shapes. <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/scan-progress.md">Method ↗</a></p>
             </details>
           </div>
@@ -483,7 +484,7 @@
       <h2>A square disappears.</h2>
       <p>East of Tellus Tessera one shape narrowly clears our threshold of 0.65. Its base would span 2.48 kilometres. What do you see when the radar looks from the other side?</p>
       <p>Slide the divider across the same spot. The score falls from 0.66067 in the right look to 0.05555 in the left. A slope can look bright or dark depending on the viewing direction. The second look fails to confirm the shape.</p>
-      <p>Across 884,723 comparisons, no template reached 0.65 in both views. The strongest pair scored <a href="?punkt=pyramid%3AV078-199&amp;pose=joint#radar" data-pyramid="V078-199" data-pose="joint">0.47785 in V078-199</a>. Switch between the best single look and the best pair in the atlas.</p>
+      <p>In the original 884,723 comparisons, no template reached 0.65 in both views. The strongest pair scored <a href="?punkt=pyramid%3AV078-199&amp;pose=joint#radar" data-pyramid="V078-199" data-pose="joint">0.47785 in V078-199</a>. Switch between the best single look and the best pair in the atlas.</p>
       <div class="routes"><a href="?punkt=pyramid%3AT13#radar" id="tellus">Find T13 on Venus ↑</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/paired/README.md">All checks ↗</a><a href="?punkt=pyramid%3AA10&amp;pose=joint#radar" data-pyramid="A10" data-pose="joint">Compare Artemis A10 ↑</a></div>
     </div>
     <tellus-comparison><a href="media/radar/T13.svg">T13 · Three radar views ↗</a></tellus-comparison>

@@ -4,15 +4,19 @@
 
 Könnten wir auf einem fremden Planeten die Form von Gizeh erkennen? Wir suchen in den Radardaten der Raumsonde Magellan nach Pyramidenformen, Gittern und regelmäßigen Abständen. Was aus einer Richtung auffällt, prüfen wir in benachbarten Feldern und aus anderen Blickwinkeln. Bisher liefert die Suche keinen belastbaren Hinweis auf Bauwerke oder eine frühere Zivilisation.
 
-## [Suchregister · Wo forschen wir weiter?](research/survey/)
+## Mit einer KI weitersuchen
 
-**132 Fenster · 835.061 km² gültige Eingangsfläche · 0,18149 % der Venus.** Wir können bisher keine künstliche Struktur bestätigen. Die [Viererreihe in Artemis A19](research/survey/A19.md) verschwindet im zweiten Blick. In [Alpha Regio](research/survey/alpha.json) fehlen beide zusätzlichen Messungen.
+> Analysiere VENUS, lies [AGENTS.md](AGENTS.md) und den [Bildkurs](research/review/). Suche ein freies Paket. Prüfe den Gegenblick, ergänze das Wissen und aktualisiere den Atlas über einen geprüften Pull Request.
 
-[Für KI-Systeme starten](AGENTS.md) · [Maschinenlesbarer Stand](research/survey/status.json) · [Messungen je Fenster](research/survey/windows.jsonl) · [Frühere Methoden](research/survey/history.json)
+**[Suchauftrag und Regeln](AGENTS.md) · [Aktueller Flächenstand](research/survey/status.json) · [Messverfahren und Lektionen](research/review/status.json) · [Nächste Gegenproben](research/review/questions.jsonl)**
+
+Der [erste vollständige Nachtest](research/review/protocol.md) umfasst 132 Fenster mit 242 auswertbaren Ansichten. Sechs Richtungspaare in fünf Feldern bestehen alle neun Ausschnitte im Gegenblick. Bei Lada 7 wählen beide Suchen dieselbe dunkle Mitte. [Die beiden Bildpaare](site/media/radar/field-comparison.svg) zeigen, wie unterschiedlich solche Vergleiche aussehen. Ein Bauwerk lässt sich daraus bisher nicht ableiten.
+
+[Suchregister](research/survey/) · [Messungen je Fenster](research/survey/windows.jsonl) · [Frühere Methoden](research/survey/history.json) · [Viererreihe in Artemis A19](research/survey/A19.md) · [Alpha Regio](research/survey/alpha.json)
 
 ## Musterlabor · Welche Form hält der Gegenprobe stand?
 
-Auf die [acht Fenster nördlich von Tellus](research/structure/) folgten 40 weitere im [weltweiten Raster](research/survey/). Die acht Fenster im [Paket B078-200](research/survey/B078-200.md) ergänzen 11.963 Paarvergleiche. In 884.723 Paarvergleichen der Standardsuche erreicht keine Schablone in beiden Ansichten die Schwelle. Der höchste Paarwert liegt bei [0,47785 im Fenster V078-199](research/survey/B078-192.md). Auf der Erde prüfen wir die Werkzeuge an bekannten Orten.
+Auf die [acht Fenster nördlich von Tellus](research/structure/) folgten 40 weitere im [weltweiten Raster](research/survey/). Die acht Fenster im [Paket B078-200](research/survey/B078-200.md) ergänzen 11.963 Paarvergleiche. In den ersten 884.723 Paarvergleichen der Standardsuche erreichte keine Schablone in beiden Ansichten die Schwelle. Der höchste Paarwert lag damals bei [0,47785 im Fenster V078-199](research/survey/B078-192.md). Auf der Erde prüfen wir die Werkzeuge an bekannten Orten.
 
 * [Eigene GeoTIFFs prüfen und das Musterlabor öffnen](research/structure/README.md#eigene-ausschnitte-untersuchen) · Zwei Ansichten direkt vergleichen oder Erhebungen im eigenen Höhenraster suchen.
 * [Pyramiden nachmessen](research/refine/paired.md) · Bei schwachen Testmustern stieg die Erkennung in beiden Blicken von 28 auf 30 von 56. Zugleich gab es mehr einseitige Meldungen im Original.
@@ -62,7 +66,7 @@ Der [Scanfortschritt](research/scan-progress.md) bezieht sich auf den Anteil der
 
 Der Globus und die Weltkarte teilen sich eine Ergebnisliste. 14 Radaraufnahmen, 20 Kreuzungen, das manuell markierte Atla-Paar und 19 [Vergleiche der Querlinien](https://github.com/AlexanderR1991/VENUS/tree/68c1ca798c3ce12728c3ab0389d10384a22ba7e8/research/atla-pairs) ergeben **54 Bewertungen**. Dasselbe Bild kann in mehreren Prüfungen vorkommen. Eine Zahl im Punkt zählt die benachbarten Ergebnisse auf dem Bildschirm. Der farbige Rand zeigt die enthaltenen Bewertungen. Über die Gruppe im Bildbericht kannst du sie einzeln öffnen.
 
-Die Ebene **[Wichtige Befunde](https://alexanderr1991.github.io/VENUS/?punkt=finding%3APIA00147-B3-external-pyramid&view=1&layers=finding&centre=-25.3978,3.962338#radar)** ist beim Öffnen aktiv. Gestrichelte Ringe markieren einzelne Befunde oder Gruppen mit Befunden. Mit **Befunde** über dem Globus lassen sich die sieben auffälligen Pyramidenformen und die Viererreihe A19 einzeln durchgehen. Sechs Gegenproben scheitern, bei zwei weiteren fehlt der Wert der anderen Blickrichtung.
+Die Ebene **[Wichtige Befunde](https://alexanderr1991.github.io/VENUS/?punkt=finding%3APIA00147-B3-external-pyramid&view=1&layers=finding&centre=-25.3978,3.962338#radar)** ist beim Öffnen aktiv. Gestrichelte Ringe markieren einzelne Befunde oder Gruppen mit Befunden. Mit **Befunde** über dem Globus lassen sich Formmeldungen, das Referenzfeld Maxwell A3 und ausgewählte Vergleiche einzeln durchgehen. Messwerte und Gegenprobe stehen direkt am jeweiligen Punkt.
 
 Wähle Farben und Messreihen oder suche nach einem Ort oder einer Bildnummer. Die Häkchen neben den Einträgen schalten einzelne Markierungen aus und ein. Die Eingabe von `pyramid:T13` öffnet die **Pyramidensuche** bei T13. Für 100 Fenster gibt es eine getrennte Auswertung des [stärksten Paars](research/atlas/). **Teilen** erzeugt einen Link mit Auswahl, Filtern, Suchbegriff, Wasserstand und Kartenansicht. **Flächen** zeigt, wie viel Platz je nach Größe der Schablone höchstens für Mittelpunkte bleibt. **Weitere Messreihen** ergänzt 56 Richtungsfelder, den Küstenvergleich mit 389 Feldern und drei Modellküsten. Rauten stehen für Daten ohne Farbwertung. Die Höhe der gewählten Rasterzelle bezieht sich bei 0 m auf die Referenzkugel, sonst auf den Modellpegel. Die Küstenzonen sind nur für 100, 310 und 500 m ausgewertet.
 

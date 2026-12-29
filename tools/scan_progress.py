@@ -79,9 +79,14 @@ def summary(root=ROOT):
     total = 4 * math.pi * RADIUS_KM**2
     if not reports or area > total:
         raise ValueError('No scan reports or impossible surface area')
-    return dict(method='pyramid-grid-v1', windows=len(areas), validPixels=pixels,
+    result = dict(method='pyramid-grid-v1', windows=len(areas), validPixels=pixels,
                 areaKm2=round(area), surfaceKm2=round(total),
                 percent=round(100 * area / total, 8), reports=reports)
+    review = research/'review/status.json'
+    if review.exists():
+        data = read(review)
+        result['review'] = dict(epoch=data['epoch'], **data['summary'])
+    return result
 
 
 if __name__ == '__main__':

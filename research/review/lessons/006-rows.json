@@ -1,0 +1,9 @@
+{
+  "id": "006-rows",
+  "window": "A19",
+  "channel": "modules",
+  "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+  "note": "Die Viererreihe scheitert im Gegenbild. Im Feld B2 hält ein eigenes Richtungspaar in 7/9 Ausschnitten des Gegenbildes.",
+  "limit": "Die Teilbefunde betreffen verschiedene Tests. Der Richtungstest bestätigt die Viererreihe nicht.",
+  "nextTest": "Vor gemeinsamen Aussagen die räumliche Überlappung und Abhängigkeit der Tests bestimmen."
+}

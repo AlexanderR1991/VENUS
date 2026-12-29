@@ -87,7 +87,7 @@ if "--live" in sys.argv:
                   "human-computer.html", "human-computer-en.html", "human-computer.css", "human-computer.js",
                   "media/edfu.jpg", "media/tl072.jpg", "media/dendera.jpg", "media/uln2003.jpg",
                   "research-desk.css", "research-desk.js", "media/giza-sirc.jpg", "media/giza-pleiades.jpg",
-                  "planet-atlas.js", "planet-research.js", "media/radar/T13.svg",
+                  "planet-atlas.js", "planet-research.js", "media/radar/T13.svg", "media/radar/field-comparison.svg",
                   "media/radar/context.json", "media/radar/atla-pairs.json",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
                   "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
@@ -638,6 +638,10 @@ def check_expedition(p,w,de):
         expect(p.locator("#selection")).to_have_attribute("data-key", key)
         expect(p.locator(".atlas-pin.has-finding[aria-pressed=true]")).to_have_attribute("data-key", key)
         assert p.locator("#research-panel a").first.get_attribute("href").endswith("/"+finding["source"])
+        if finding["id"] in {"A27-direction-B3", "LADA-7-dark"} and finding["source"].endswith("legacy-3361b4008074b2fa.json"):
+            photo = p.locator('#research-panel img[src$="field-comparison.svg"]')
+            photo.evaluate("el=>el.decode()")
+            assert photo.evaluate("el=>el.naturalWidth") == 1000
         scores = p.locator("#research-panel .stats strong").all_text_contents()
         assert ("—" in scores) == (finding["opposite"] is None)
         assert p.evaluate("document.documentElement.scrollWidth")<=w

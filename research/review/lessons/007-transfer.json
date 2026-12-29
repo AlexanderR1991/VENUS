@@ -1,0 +1,10 @@
+{
+  "id": "007-transfer",
+  "window": "V078-210",
+  "channel": "directions",
+  "source": "research/review/runs/B078-208-3361b4008074b2fa.json",
+  "control": "research/survey/B078-208-controls.json",
+  "note": "Das vorher festgelegte Paar aus Artemis A27-B3 erreicht in V078-210-A3 beide Vollfeldtests und 6 von 9 Ausschnitten. Keines der beiden übertragenen Paare schafft 9 von 9 in den 64 Linksfeldern.",
+  "limit": "Freie Richtungswahl und Übertragung fester Winkel und Abstände beantworten verschiedene Fragen. Überlappende Ausschnitte sind abhängig.",
+  "nextTest": "Im nächsten Streifen dieselben zwei Paare ohne Nachjustierung prüfen. Ergebnisse getrennt von frei gewählten Paaren zählen."
+}

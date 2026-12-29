@@ -1,0 +1,10 @@
+{
+  "id": "009-stereo",
+  "window": "V078-211",
+  "channel": "pyramid",
+  "source": "research/review/runs/B078-208-3361b4008074b2fa.json",
+  "control": "research/survey/B078-208-stereo.json",
+  "note": "Die 1,50-km-Schablone erreicht links 0,60 und im Stereomosaik bei fester Lage 0,00. Der höchste Stereowert der 25 Lagen ist 0,08995.",
+  "limit": "Links bleibt der Höchstwert unter 0,65. Ein messbarer Nullwert im Stereomosaik hat eine andere Bedeutung als die fehlenden Daten in V078-208, V078-209 und V078-215 an den jeweiligen Prüfstellen.",
+  "nextTest": "Bei weiteren einseitigen Maxima die Abdeckung am exakten Ort prüfen. Den Nullwert und fehlende Messungen getrennt speichern."
+}

@@ -97,6 +97,28 @@ def directions():
                    primary=axis(row.get("primary")), secondary=axis(row.get("secondary")))
 
 
+def stereo_checks(points):
+    """Attach fixed diagnostics only to the exact original single-view maxima."""
+    by_id = {p["id"]: p for p in points}
+    for path in sorted((ROOT / "research/survey").glob("B???-???-stereo.json")):
+        evidence = read(path)
+        if evidence["method"] != "fixed-left-stereo-v1":
+            raise ValueError(f"Unknown stereo test in {path.name}")
+        for r in evidence["records"]:
+            p = by_id[r["id"]]
+            pose = r["pose"]
+            if ("stereo" in p or p["look"] != "Left" or
+                    (p["lat"], p["lon"], p["side"], p["deg"], p["score"]) !=
+                    (pose["lat"], pose["lon_e"], pose["side_km"], pose["deg"], pose["score"])):
+                raise ValueError(f"Stereo pose mismatch for {r['id']}")
+            test = r["stereo"]
+            valid = [s for s in test["scores"] if s is not None]
+            if len(valid) != test["tested"] or test["central"] != test["scores"][12]:
+                raise ValueError(f"Invalid stereo diagnostic for {r['id']}")
+            p["stereo"] = dict(central=test["central"], tested=len(valid),
+                               maximum=max(valid, default=None), source="survey/" + path.name)
+
+
 def build():
     layers = {
         "finding": atlas_findings.build(),
@@ -104,6 +126,7 @@ def build():
         "coast": sorted(coasts(), key=lambda p: -sum(p["pass"])),
         "direction": list(directions()),
     }
+    stereo_checks(layers["pyramid"])
     for kind, points in layers.items():
         if (not points and kind != "finding") or len({p["id"] for p in points}) != len(points):
             raise ValueError(f"Empty layer or duplicate IDs in {kind}")

@@ -97,6 +97,7 @@ const venusTerrain=(async function(){
     let lat=26,lon=14,flat=false,drag,frame,timer,atlas,current;
     let water=model.flood(0),waterEdited=false;
     const lang=de?"de":"en";
+    const survey=scanView(lang,()=>draw());
     const fingers=t("Ziehen oder Pfeiltasten zum Drehen","Drag or use arrow keys to rotate");
     function paint(canvas,w,h,a,b,style){
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
@@ -123,6 +124,7 @@ const venusTerrain=(async function(){
         return [(1+x)/2,(1-y)/2];
       }
       atlas?.projectPoints(project);
+      survey.draw(project,flat,current);
     }
     const book=document.body.classList.contains("book");
     let flight;
@@ -170,6 +172,10 @@ const venusTerrain=(async function(){
       slider.style.setProperty("--filled",water.gel/Number(slider.max)*100+"%");
       $("level").textContent=water.level===null?"—":signed(water.level);
       presets.forEach(x=>toggle(x,Number(x.dataset.gel)===water.gel));
+      if($("shore-state")){
+        const dry=sites.filter(r=>water.level===null||r.alt>=water.level).length;
+        $("shore-state").textContent=water.gel? t(dry+" von 3 Modellorten über Wasser",dry+" of 3 model sites above water"):t("Alle 3 Modellorte trocken","All 3 model sites dry");
+      }
       if(current?.kind==="water")plots.forEach((el,i)=>{
         const r=sites[i],b=el.querySelector("b");
         toggle(el,current.index===i);
@@ -200,7 +206,7 @@ const venusTerrain=(async function(){
       slider.value=current?.kind==="water"?310:0;
       if(current?.kind==="coast")current.render($("research-panel"),Number(slider.value));
       flat=false;
-      lat=current?.lat??26;lon=current?.lon??14;
+      lat=current?.lat??26;lon=normal(current?.lon??14);
       refreshWater();draw();
     }
     $("default-view").onclick=reset;
@@ -260,10 +266,11 @@ const venusTerrain=(async function(){
         t("Keine zusammenhängende Spur gefunden.","No connected track found."));
       for(const b of $("beta-nav").children)toggle(b,b.dataset.id===id);
     }
-    function updateLink(){
+    const viewKeys=["view","layers","colours","query","hide","pegel","centre","map","extent","image","line","marks","look","zoom"];
+    function currentUrl(){
       if(location.protocol==="file:")return;
       const link=new URL(location.href);
-      for(const key of ["bild","kreuz","spur","punkt"])link.searchParams.delete(key);
+      for(const key of ["bild","kreuz","spur","punkt","pose",...viewKeys])link.searchParams.delete(key);
       link.hash="radar";
       if(current?.kind==="radar"){
         link.searchParams.set("bild",current.id);
@@ -275,6 +282,12 @@ const venusTerrain=(async function(){
         link.searchParams.set("punkt",current.key);
         if(current.kind==="water")link.hash="wasser";
       }
+      if(current?.mode==="joint")link.searchParams.set("pose","joint");
+      return link;
+    }
+    function updateLink(){
+      const link=currentUrl();
+      if(!link)return;
       history.replaceState(history.state,"",link);
       syncLanguage();
     }
@@ -517,7 +530,7 @@ const venusTerrain=(async function(){
     lineIndex={...lines,...beta};
     traceIndex=traces;
     const records=sites.map((site,index)=>({...site,kind:"water",index,id:String(index+1),
-      name:t("Modellküste ","Model shore ")+(index+1)}));
+      name:t("Modellküste ","Model shore ")+(index+1),aliases:"Modellküste Model shore"}));
     for(const [kind,rows] of [["radar",data.sites],["cross",checks.sites],["pair",pairs.sites]]){
       if(!data.scale||!Array.isArray(rows))continue;
       for(const r of rows){
@@ -526,11 +539,20 @@ const venusTerrain=(async function(){
       }
     }
     if(data.scale&&checks.example)records.push({...checks.example,kind:"pair",example:true});
-    try{records.push(...researchRecords(context,lang,data.sites))}
+    try{
+      const localized=researchRecords(context,lang,data.sites);
+      const alternate=researchRecords(context,lang==="de"?"en":"de",data.sites);
+      for(const [i,r] of localized.entries()){
+        const other=alternate[i];
+        if(other?.id===r.id&&other.kind===r.kind)r.aliases=other.name+" "+other.keywords;
+        records.push(r);
+      }
+    }
     catch(error){console.warn("Research index unavailable",error)}
 
     function select(site,centre,write){
-      const changed=current!==site;
+      const changed=current!==site||site?.kind==="pyramid";
+      $("share-status").hidden=true;
       current=site;
       const kind=site?.kind;
       $("radar-panel").hidden=kind!=="radar";
@@ -560,6 +582,29 @@ const venusTerrain=(async function(){
       else {cancelAnimationFrame(flight);draw()}
     }
     atlas=planetAtlas(records,data.scale||[],lang,select);
+    for(const r of records)if(r.setMode){
+      r.switchPose=mode=>{
+        r.setMode(mode);
+        atlas.open(r.key);
+        $("research-panel").querySelector('[data-pose="'+r.mode+'"]')?.focus({preventScroll:true});
+      };
+    }
+    const focusPyramid=(id,mode)=>{
+      const r=records.find(item=>item.key==="pyramid:"+id);
+      if(!r)return;
+      r.setMode(mode);
+      atlas.only("pyramid",r.key);
+    };
+    for(const link of document.querySelectorAll("[data-pyramid]")){
+      link.addEventListener("click",event=>{
+        if(event.ctrlKey||event.metaKey||event.shiftKey||!atlas.has("pyramid:"+link.dataset.pyramid))return;
+        event.preventDefault();
+        history.pushState(null,"",link.href);
+        focusPyramid(link.dataset.pyramid,link.dataset.pose);
+        if(!link.closest(".flight"))$("atlas").scrollIntoView();
+        if(matchMedia("(max-width:740px)").matches)$("selection").scrollIntoView({block:"start"});
+      });
+    }
     for(const [id,label] of [["BETA-N",t("Nord","North")],["PIA00205","Start"],
                              ["BETA-E",t("Ost","East")],["BETA-SE",t("Südost","SE")]]){
       if(!atlas.has("radar:"+id))continue;
@@ -577,11 +622,95 @@ const venusTerrain=(async function(){
         e.preventDefault();
         if(book)history.pushState(null,"",$(id).href);
         if(id==="shore"){slider.value=310;change()}
-        atlas.open(key);
+        if(id==="tellus"&&book)focusPyramid("T13","single");
+        else atlas.open(key);
         if(id==="trace-link"){traceMode=true;marked=true;setPreview(true);updateLink()}
         if(book)$("atlas").scrollIntoView({block:"start"});
         else $("selection").scrollIntoView({block:"start"});
       };
+    }
+    // The address bar keeps the short legacy link. A full snapshot is opt-in.
+    function snapshotURL(){
+      const link=currentUrl(),p=link.searchParams;
+      for(const k of [...p.keys()])if(!["punkt","bild","kreuz","spur","pose"].includes(k))p.delete(k);
+      p.set("view","1");p.set("pegel",water.gel);
+      p.set("centre",[lat.toFixed(5),lon.toFixed(5)].join(","));
+      if(flat)p.set("map","1");
+      if(survey.value()!==null)p.set("extent",survey.value());
+      atlas.snapshot(p);
+      if(current.kind==="radar"){
+        if(compare())p.set("spur","1");
+        if(!fmap)p.set("image","jpl");
+        if(!marked)p.set("marks","0");
+        if(picker.selectedIndex>0)p.set("line",picker.selectedIndex);
+      }
+      if(["pair","cross"].includes(current.kind)){
+        if(crossRight)p.set("look","right");
+        if(!crossZoom)p.set("zoom","0");
+        if(!crossMarked)p.set("marks","0");
+      }
+      return link;
+    }
+    const language=document.querySelector(".lang");
+    function translateView(){
+      if(!current||location.protocol==="file:")return;
+      const link=snapshotURL();
+      language.search=link.search;
+      language.hash=location.hash && !["#radar","#kreuzungen","#wasser"].includes(location.hash)
+        ? location.hash : link.hash;
+    }
+    // Serialize only when following a language link or explicitly sharing.
+    for(const action of ["focus","pointerdown","click","contextmenu"])
+      language.addEventListener(action,translateView);
+    const invalidateShare=event=>{
+      if(!$("share-status").hidden && !event.target.closest?.("#share-view,#share-status"))
+        $("share-status").hidden=true;
+    };
+    for(const action of ["input","change","click","keydown","pointerdown"])
+      document.addEventListener(action,invalidateShare,true);
+    $("share-view").onclick=async()=>{
+      if(!current)return;
+      const link=snapshotURL();
+      const status=$("share-status");
+      status.hidden=false;status.replaceChildren();
+      const input=document.createElement("input");
+      input.readOnly=true;input.value=link.href;
+      input.setAttribute("aria-label",t("Link zur Ansicht","View link"));
+      input.onfocus=()=>input.select();
+      const label=document.createElement("span");
+      status.append(label,input);
+      try{
+        await navigator.clipboard.writeText(link.href);
+        label.textContent=t("Link kopiert · einschließlich Filter und Suchbegriff","Link copied · includes filters and search");
+      }catch{
+        label.textContent=t("Link mit Filter und Suche auswählen und kopieren","Select and copy the link, including filters and search");
+        input.focus();
+      }
+    };
+    function restoreView(p,key){
+      cancelAnimationFrame(flight);
+      const gel=Number(p.get("pegel"));
+      if(p.has("pegel")&&Number.isInteger(gel)&&gel>=0&&gel<=700&&gel%10===0){
+        slider.value=gel;waterEdited=true;refreshWater();
+      }
+      flat=p.get("map")==="1";
+      atlas.restore(p,key);
+      const ll=(p.get("centre")||"").split(",").map(Number);
+      if(ll.length===2&&ll.every(Number.isFinite)&&Math.abs(ll[0])<=90&&Math.abs(ll[1])<=180)
+        [lat,lon]=ll;
+      if(current?.kind==="radar"){
+        traceMode=p.get("spur")==="1";marked=p.get("marks")!=="0";
+        setPreview(p.get("image")!=="jpl");
+        const i=Number(p.get("line"));
+        if(Number.isInteger(i)&&i>=0&&i<segments.length)selectSegment(i);
+      }else if(["pair","cross"].includes(current?.kind)){
+        crossRight=!!current.rightImage&&p.get("look")==="right";
+        crossMarked=p.get("marks")!=="0";crossZoom=p.get("zoom")!=="0";
+        drawCross();
+      }
+      survey.restore(p.get("extent"));
+      refreshWater();
+      syncLanguage();
     }
     function followLink(initial){
       const p=new URLSearchParams(location.search);
@@ -590,14 +719,18 @@ const venusTerrain=(async function(){
       let key=p.get("punkt");
       const waterLink=h==="#wasser"||h==="#kueste",crossLink=h==="#kreuzungen"||h==="#cross-panel";
       if(waterLink)key=key?.startsWith("water:")?key:"water:1";
-      else if(crossLink){
+      else if(crossLink||(!waterLink&&p.has("kreuz")&&p.get("view")==="1")){
         const id=p.get("kreuz")||checks.sites?.[0]?.id;
         key=((id===checks.example?.id||id?.startsWith("PAIR-"))?"pair:":"cross:")+id;
       }else if(!key||key.startsWith("water:"))key="radar:"+(p.get("bild")||data.sites?.[0]?.id);
+      records.find(r=>r.key===key)?.setMode?.(p.get("pose"));
+      if(p.get("view")==="1"&&atlas.has(key))return restoreView(p,key);
       if(!atlas.open(key,waterLink||crossLink||!!p.get("bild")||!!p.get("punkt"),false))atlas.start();
       if(!initial&&["#wasser","#radar","#kreuzungen"].includes(h))updateLink();
       else syncLanguage();
     }
+    // pushState between atlas records can leave the fragment unchanged.
+    window.addEventListener("popstate",()=>followLink(false));
     window.addEventListener("hashchange",()=>followLink(false));
     window.addEventListener("resize",queue);
     followLink(true);

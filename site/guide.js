@@ -14,6 +14,14 @@ export const shelves = [
   {
     de: 'Venus im Radar', en: 'Venus in radar images', items: [
       ['Venusatlas mit allen Ebenen', 'Venus atlas with all layers', ...atlas('#radar')],
+      ['Gizeh von oben · 30 bis 300 m', 'Giza from above · 30 to 300 m', ...atlas('#massstab')],
+      ['Blindtest · sieben Radarbilder', 'Blind test · seven radar images', ...atlas('#blindtest')],
+      ['Die vier Seiten · Pyramidenfilter im Vergleich', 'Four faces · comparing pyramid filters', ...atlas('#licht')],
+      ['Artemis A10 · bestes Paar', 'Artemis A10 · best pair', ...atlas('?punkt=pyramid%3AA10&pose=joint#radar')],
+      ['Versuchsprotokoll · benachbarte helle Flächen', 'Experiment · adjacent bright faces', paper('sidelook/README.md')],
+      ['Flächen und Nahtstellen der Suche', 'Search footprints and seams', paper('atlas/README.md')],
+      ['Blindtest · Verfahren und Bilddaten', 'Blind test · method and images', paper('blind/README.md')],
+      ['Höhenraster von Gizeh · Methode', 'Giza elevation grid · method', paper('earth/README.md')],
       ['Maxwell Montes · das Feld A3', 'Maxwell Montes · field A3', ...atlas('?bild=PIA00149#radar')],
       ['Alpha Regio · zwei Richtungen in B3', 'Alpha Regio · two directions in B3', ...atlas('?punkt=direction%3APIA00147-B3#radar')],
       ['Ovda Regio · der Nordrand', 'Ovda Regio · the northern edge', ...atlas('?bild=PIA00242#radar')],

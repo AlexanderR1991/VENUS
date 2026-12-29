@@ -65,5 +65,14 @@
       }
     },
     "reverseNineFields": 5
+  },
+  "visual": {
+    "windows": 148,
+    "views": 258,
+    "comparisons": 208,
+    "alerts": 32,
+    "alertWindows": 27,
+    "patches": 1774,
+    "addedAreaKm2": 0
   }
 }

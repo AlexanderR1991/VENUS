@@ -17,6 +17,12 @@
 #show-survey:is(:hover,[aria-pressed=true]){
   border-color:var(--aqua);background:#8ce4e01f
 }
+#survey-key,#survey-key label,#survey-key span{display:flex;align-items:center;gap:.35rem}
+#survey-key{gap:.15rem .9rem;flex-wrap:wrap;margin-top:.35rem;font:.78rem/1.35 var(--sans);color:var(--muted)}
+#survey-key label{cursor:pointer;min-height:30px;color:var(--ink);margin-right:auto}
+#survey-visible{accent-color:var(--aqua);width:1rem;height:1rem;cursor:pointer;margin:0}
+#survey-key span:before{content:"";width:.9rem;height:3px;border-radius:3px;background:#ffd4ad}
+#survey-key span:last-child:before{background:#8ff9fb}
 #survey{margin:.65rem 0 1rem;padding:.75rem 0;border-block:1px solid var(--line);font-size:.87rem}
 #survey[hidden],#survey-figures[hidden],#survey-overlay[hidden]{display:none}
 #survey .survey-choice,#survey .survey-example{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
@@ -31,15 +37,17 @@
 #survey .survey-example{justify-content:start;gap:.8rem}
 #survey-inset{width:37%;max-width:10rem;flex-shrink:0;display:block}
 #survey-inset rect{vector-effect:non-scaling-stroke;stroke-width:1px}
-#survey-interior{fill:#12212b}
+#survey-interior{fill:#12212b;stroke:#aab8bf}
 #survey .survey-example div{flex:1;min-width:8rem;overflow-wrap:anywhere}
 #survey-name,#survey-margin{display:block;font:.78rem/1.5 var(--mono)}
 #survey-margin{color:var(--muted)}
 #scan-progress #survey-note{font-size:.82rem;line-height:1.5;margin:.65rem 0 0}
 #survey-overlay{
   position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;
-  pointer-events:none;z-index:3;filter:drop-shadow(0 0 1.5px #061c29)
+  pointer-events:none;opacity:.82;filter:drop-shadow(0 0 1px #061c29)
 }
+#projection:not(.survey-active) .atlas-pin{z-index:1}
+#projection.survey-active #survey-overlay{z-index:3;opacity:1}
 #projection.survey-active .atlas-pin{opacity:.17}
 #projection.survey-active .atlas-pin[aria-pressed=true]{opacity:.42}
 #projection.survey-active .atlas-pin:is(:focus-visible,:hover){opacity:1;z-index:4}

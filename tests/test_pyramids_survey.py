@@ -95,3 +95,51 @@ class MissionTests(unittest.TestCase):
         self.assertEqual(state['canonical']['windows'], state['canonicalPlan']['completedTiles'])
         self.assertEqual(state['standardArea']['windows'],grid.read(api.ATLAS/'scan-progress.json')['windows'])
         self.assertEqual(state['history'], 'research/survey/history.json')
+
+
+class ZRegisteredMeasurement(unittest.TestCase):
+    """Run the bounded, image-reviewed survey on the acquisition branch only."""
+    def test_registered_work(self):
+        import base64
+        import json
+        import os
+        import subprocess
+        import sys
+        import zlib
+        from tools import visual_review as vr, survey_review as sr
+
+        if (os.getenv('GITHUB_REF') != 'refs/heads/research/venus-register-b078-224'
+                or os.getenv('GITHUB_EVENT_NAME') != 'push'):
+            self.skipTest('Acquisition run only')
+
+        job = 'B078-224'
+        def command(*args):
+            return subprocess.check_output([sys.executable, '-m', *args], text=True, cwd=grid.ROOT)
+
+        def emit(key, raw):
+            data = base64.b64encode(raw if key.endswith('.png') else zlib.compress(raw, 9)).decode('ascii')
+            print('VENUSFILE', key, grid.digest(raw), len(raw), flush=True)
+            for i in range(0, len(data), 4800):
+                print('VENUSDATA', key, i, data[i:i+4800], flush=True)
+
+        def evidence(path):
+            emit(path.relative_to(grid.ROOT).as_posix(), path.read_bytes())
+
+        folder = vr.CACHE/grid.identity(vr.method())[:16]/job
+        subprocess.run(['git', 'fetch', '--depth=1', 'origin', 'main'], cwd=grid.ROOT, check=True)
+        self.assertEqual(subprocess.check_output(['git', 'rev-parse', 'FETCH_HEAD'],
+                                                 cwd=grid.ROOT, text=True).strip(), 'e35d70bf3cc728fc8b709d4fd1d599780d089322')
+        plan = json.loads(command('tools.survey', 'next'))
+        self.assertEqual(plan['job'], job)
+        self.assertNotIn(plan.get('action'), ('resume', 'visual'))
+        self.assertEqual(plan, grid.read(api.STATUS)['canonicalPlan']['next'])
+        print('PLAN', job, plan['epoch'], plan['visualEpoch'], flush=True)
+        measured = command(*plan['run'].split()[2:])
+        print('MEASURED', measured, flush=True)
+        self.assertIn('remainingVisual', measured)
+        evidence(grid.receipt(job, grid.version()))
+        evidence(sr.path_for(job, sr.method()))
+        command('tools.visual_review', 'prepare', '--id', job)
+        emit('notes.tsv', (folder/'notes.tsv').read_bytes())
+        for p in sorted(folder.glob('[0-9][0-9][0-9].png')):
+            emit(p.name, p.read_bytes())

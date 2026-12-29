@@ -1,10 +1,10 @@
 {
   "method": "pyramid-grid-v1",
-  "windows": 116,
-  "validPixels": 129689266,
-  "areaKm2": 729502,
+  "windows": 132,
+  "validPixels": 148455347,
+  "areaKm2": 835061,
   "surfaceKm2": 460112646,
-  "percent": 0.15854859,
+  "percent": 0.18149063,
   "reports": [
     "research/layers/run.json",
     "research/paired/artemis-run.json",

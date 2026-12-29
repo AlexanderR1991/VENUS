@@ -7,9 +7,10 @@ if (window === window.top && typeof HTMLDialogElement !== "undefined" &&
   const pages = new Map([
     ["plateau.html", "plateau"], ["plateau-en.html", "plateau"],
     ["jelitto.html", "jelitto"], ["jelitto-en.html", "jelitto"],
+    ["human-computer.html", "human"], ["human-computer-en.html", "human"],
     ["zawyet/viewer.html", "vat"]
   ].map(([file,kind]) => [local(file).pathname,kind]));
-  const titles = {plateau:t("Gizeh in 3D","Giza in 3D"),jelitto:"Hans Jelitto",vat:"Zawyet el-Aryan"};
+  const titles = {plateau:t("Gizeh in 3D","Giza in 3D"),jelitto:"Hans Jelitto",human:"The Human Computer",vat:"Zawyet el-Aryan"};
   const desk = document.createElement("dialog");
   desk.id = "research-desk";
   desk.setAttribute("aria-labelledby","desk-title");
@@ -17,7 +18,7 @@ if (window === window.top && typeof HTMLDialogElement !== "undefined" &&
     <div class="desk-top">
       <button type="button" data-desk-back hidden aria-label="${t("Zum Modell","Back to model")}">←</button>
       <h2 id="desk-title"></h2>
-      <a data-desk-page target="_blank" rel="noopener" aria-label="${t("In neuem Tab öffnen","Open in new tab")}"><span>${t("Eigene Seite","Full page")}</span> ↗</a>
+      <a data-desk-page target="_blank" rel="noopener" aria-label="${t("In neuem Tab öffnen","Open in new tab")}"><span>${t("Eigene Seite","Full page")}</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
       <button type="button" data-desk-close autofocus aria-label="${t("Schließen","Close")}">×</button>
     </div>
     <div class="desk-pane"><p role="status"></p></div>`;
@@ -93,7 +94,7 @@ if (window === window.top && typeof HTMLDialogElement !== "undefined" &&
   function mount(el) {
     const doc = el.contentDocument;
     const kind = doc && page(new URL(doc.URL));
-    if (!kind || !doc.querySelector({plateau:"#model",jelitto:"#werk",vat:"#wanne"}[kind])) {
+    if (!kind || !doc.querySelector({plateau:"#model",jelitto:"#werk",human:"#evidence",vat:"#wanne"}[kind])) {
       status.textContent = t("Die Ansicht fehlt. Öffne die eigene Seite oben.","View unavailable. Open the full page above.");
       return;
     }
@@ -131,7 +132,8 @@ if (window === window.top && typeof HTMLDialogElement !== "undefined" &&
     previous = parent;
     back.hidden = !previous;
     if (previous) back.setAttribute("aria-label",page(previous) === "jelitto" ?
-      t("Zurück zu Hans Jelitto","Back to Hans Jelitto") : t("Zum Modell","Back to model"));
+      t("Zurück zu Hans Jelitto","Back to Hans Jelitto") : page(previous) === "human" ?
+      t("Zurück zur Beweislage","Back to the evidence") : t("Zum Modell","Back to model"));
     full.href = url.href;
     desk.querySelector("#desk-title").textContent = titles[kind];
     status.textContent = t("Ansicht wird geladen …","Loading view …");

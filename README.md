@@ -44,6 +44,10 @@ Mit einer angenommenen globalen Wasserschicht von 310 m liegen 58,8 % des erfass
 
 ## Pyramidensuche · Radar und Höhen
 
+**[Lada Nord · Drei Formen in einem Kontrollfenster](research/layers/lada-north/)** · [Linksblick, Schablone und Rechtsblick](research/layers/lada-north/LN04.png)
+
+In 16 weiteren Fenstern überschreiten drei verschiedene Stellen in LN04 die Schwelle in jeweils einer Ansicht. Bei 120.213 beidseitig prüfbaren Lagen erreicht keine in beiden Blickrichtungen 0,65. Der stärkste gemeinsame Wert beträgt 0,44828.
+
 **[T13 · Drei Ansichten derselben Stelle](research/paired/)** · [Radarausschnitte mit und ohne Schablone](research/paired/T13.svg)
 
 In 56 neuen Kartenfenstern mit je zwei Blickrichtungen und neun weiteren NASA-Bildern überschreitet eine Stelle die Formschwelle. Östlich von Tellus Tessera erreicht T13 im Rechtsblick 0,661 und im Linksblick nur 0,056. Keine der 522.573 beidseitig prüfbaren Lagen erreicht in beiden Ansichten 0,65.

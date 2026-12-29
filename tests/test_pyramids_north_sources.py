@@ -1,24 +1,60 @@
-"""LN04 field verification for the three archived single-look proposals."""
-import json
-import os
+"""Offline checks for the six LN04 crops and the paired report."""
 import unittest
 
-from tools.motif_data import block, header
-from tools.pyramid_north_detail import diagnose, extract, find_hit, ORIGINS, LOOKS
+import numpy as np
+
+from tools.pyramid_north import FOLDER, LOOKS, N, read_json
+from tools.pyramid_north_detail import archived, diagnose, find_hit
+from tools.pyramid_layers import LIMIT
 
 
-@unittest.skipUnless(os.environ.get('GITHUB_EVENT_NAME') == 'push' and
-                     os.environ.get('GITHUB_REF') == 'refs/heads/research/venus-lada-north-03',
-                     'Verify two source rectangles once for this experiment')
 class TestNorthSources(unittest.TestCase):
     def test_ln04(self):
-        field, _ = find_hit('L')
-        x, y, w, h = field['window']
-        raws = [block(k, header(k), x, y, w) for k in LOOKS]
-        for label in ORIGINS:
-            crops = extract(field, raws, label)
-            print('THREE_TEST', json.dumps(diagnose(crops, label), allow_nan=False), flush=True)
-            if label != 'L':
-                for look, values in crops.items():
-                    for i, line in enumerate(values):
-                        print('THREE_DN', label, look, i, line.tobytes().hex())
+        data = read_json(FOLDER/'ln04.json')
+        self.assertEqual([d['target'] for d in data], ['L', 'R1', 'R2'])
+        for record in data:
+            label = record['target']
+            with self.subTest(target=label):
+                field, hit = find_hit(label)
+                self.assertEqual(field['group'], 'control')
+                self.assertEqual(hit['kind'], 'pyramid')
+                self.assertEqual(hit['scene'], 'LN04')
+                dn = read_json(FOLDER/f'ln04-{label}-dn.json')
+                for look in LOOKS:
+                    raw = np.asarray(dn[look])
+                    self.assertEqual(raw.shape, (112, 192))
+                    self.assertLessEqual(raw.max(), 255)
+                    self.assertGreaterEqual(raw.min(), 0)
+                self.assertEqual(diagnose(archived(label), label), record)
+                order = LOOKS if label == 'L' else LOOKS[::-1]
+                for look, expected in zip(order, (hit['score'], hit['opposite_score'])):
+                    view = record['views'][look]
+                    self.assertAlmostEqual(view['locked']['score'], expected, delta=.0001)
+                    self.assertEqual(view['scores'][2][2], view['locked']['score'])
+                    self.assertEqual(np.shape(view['scores']), (5, 5))
+                self.assertGreaterEqual(hit['score'], LIMIT)
+                self.assertIsNotNone(hit['opposite_score'])
+                self.assertLess(hit['opposite_score'], LIMIT)
+
+    def test_before_suppression(self):
+        original = read_json(FOLDER/'run.json')['scenes'][2:]
+        pairs = read_json(FOLDER/'paired.json')
+        self.assertEqual(len(pairs), N)
+        for r, p in zip(original, pairs):
+            self.assertEqual((r['id'], r['group']), (p['id'], p['group']))
+            self.assertLessEqual(p['shared_pixels'], min(r['counts']['valid'], r['opposite_valid']))
+            right = p['right']['counts']
+            self.assertEqual(right['valid'], r['opposite_valid'])
+            self.assertEqual(len(p['right']['hits']),
+                             right['pyramid']['retained'] + right['grid']['retained'])
+            for counts, joint in [(r['counts'], p['left_pairs']), (right, right['paired'])]:
+                self.assertEqual(joint['tested']+joint['missing'], counts['pyramid']['tested'])
+                self.assertLessEqual(joint['passed'], joint['tested'])
+                best = joint['best']
+                if not joint['tested']:
+                    self.assertIsNone(best)
+                else:
+                    self.assertIsNotNone(best)
+                    self.assertEqual(best['score'], min(best['primary']['score'],
+                                                        best['opposite']['score']))
+                    self.assertEqual(best['score'] >= LIMIT, joint['passed'] > 0)

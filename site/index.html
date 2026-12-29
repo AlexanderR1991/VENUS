@@ -19,9 +19,9 @@
 <link rel="stylesheet" href="book.css">
 <link rel="stylesheet" href="giza-scale.css">
 <link rel="stylesheet" href="blind.css">
-<link rel="stylesheet" href="research-desk.css?v=50ac304a">
+<link rel="stylesheet" href="research-desk.css?v=aea7af04">
 <link rel="stylesheet" href="solar.css">
-<link rel="stylesheet" href="expedition.css?v=d5489b77">
+<link rel="stylesheet" href="expedition.css?v=ccebec9a">
 <script type="module" src="giza-scale.js"></script>
 <script defer src="blind.js"></script>
 <script>
@@ -46,9 +46,9 @@
 <script defer src="planet-atlas.js?v=68daf44d"></script>
 <script defer src="atlas-view.js?v=4324cd13"></script>
 <script defer src="planet.js?v=fac7e62d"></script>
-<script type="module" src="expedition.js"></script>
-<script type="module" src="book.js?v=5d2c3ae4"></script>
-<script type="module" src="research-desk.js?v=c4a466b7"></script>
+<script type="module" src="expedition.js?v=e44f28e5"></script>
+<script type="module" src="book.js?v=4e63b63d"></script>
+<script type="module" src="research-desk.js?v=e056e06d"></script>
 <script type="module" src="tellus.js"></script>
 </head>
 <body class="book" id="atlas">
@@ -354,29 +354,35 @@
       <span class="arrow" aria-hidden="true">→</span>
     </a>
   </section>
-  <section id="human-computer" class="chapter spread">
-    <div class="copy">
+  <section id="human-computer" class="chapter" aria-labelledby="human-title">
+    <div class="human-question">
       <div class="folio">03 &nbsp; / &nbsp; The Human Computer</div>
-      <h2>Was, wenn die Menschen der Rechner waren?</h2>
-      <p>In einem Dienstplan aus Abusir steht am achten Tag ein roter Strich, wo wir Izys Namen erwarten würden. Das University College London deutet ihn als Hinweis auf eine unerledigte Aufgabe.</p>
-      <p>Durch einen Chip fließen Ladungen. Durch eine Siedlung bewegen sich Menschen, Güter und Nachrichten. In unserem Gedankenmodell ist der Dienstplan ein Speicher. Ein Mensch bemerkt eine Abweichung, ein anderer kann später darauf reagieren.</p>
-      <div class="routes"><a href="https://www.ucl.ac.uk/museums-static/digitalegypt/abughurab/abusirtranslation1.html">Izys Dienstplan · UC32366 D ↗</a><a href="plateau.html#nil">Vom Nil zum Plateau in 3D →</a></div>
+      <h2 id="human-title">Was, wenn die Menschen der Rechner waren?</h2>
+      <p>Folge einer Nachricht. Im Tempel geht sie von Hand zu Hand. Im Chip läuft sie als elektrisches Signal über eine Leiterbahn.</p>
     </div>
-    <figure class="doors">
-      <h3>Zwei Türen verschwinden.</h3>
-      <p>In der Siedlung Heit el-Ghurab in Gizeh verbanden zwei Türen die Südstraße mit einem Gang zu den Speichern. Was änderte sich, als man sie zumauerte?</p>
-      <svg viewBox="0 0 360 170" aria-hidden="true">
-        <text x="180" y="23">Gang zu den Speichern</text>
-        <text x="180" y="157">Südstraße</text>
-        <path stroke="#789097" stroke-width="1" d="M12 43H348M12 127H348"/>
-        <path stroke="#dda577" stroke-width="14" d="M12 85H95M125 85H235M265 85H348"/>
-        <path id="sealed" stroke="#dda577" stroke-width="14" d="M94 85H126M234 85H266"/>
-        <path id="paths" stroke="#8ce4e0" fill="none" stroke-width="2" d="M110 127V43m-6 7 6-7 6 7 M250 127V43m-6 7 6-7 6 7"/>
-      </svg>
-      <div class="switch-row"><button type="button" data-doors="2" aria-pressed="true">Zuerst</button><button type="button" data-doors="0" aria-pressed="false">Später</button></div>
-      <output id="door-result" aria-live="polite"></output>
-      <figcaption>Schema · Nur die beiden Durchgänge in Mauer 7419 · <a href="https://austriaca.at/0xc1aa5572%200x0023894d.pdf#page=36">Grabungsbericht ↗</a></figcaption>
-    </figure>
+    <div class="comparisons" role="group" aria-label="Tempel und Mikrochips im Bildvergleich">
+      <div>
+        <a data-plate="edfu" href="media/edfu.jpg">
+          <img loading="lazy" decoding="async" src="media/edfu.jpg" width="1644" height="2460" alt="Grundriss mit einem Tor, einem offenen Hof und Kammern entlang der Mittelachse">
+          <span>Edfu · Grundriss</span>
+        </a>
+        <a data-plate="tl072" href="media/tl072.jpg">
+          <img loading="lazy" decoding="async" src="media/tl072.jpg" width="960" height="799" alt="Türkisfarbener Chip mit beinahe spiegelgleichen Leiterbahnen links und rechts">
+          <span>Mikrochip · TL072</span>
+        </a>
+      </div>
+      <div>
+        <a data-plate="dendera" href="media/dendera.jpg">
+          <img loading="lazy" decoding="async" src="media/dendera.jpg" width="960" height="606" alt="Beleuchtete Säulen vor einem dunklen Innenraum im Tempelbezirk">
+          <span>Säulen · Dendera</span>
+        </a>
+        <a data-plate="uln2003" href="media/uln2003.jpg">
+          <img loading="lazy" decoding="async" src="media/uln2003.jpg" width="960" height="662" alt="Sieben goldfarbene Schaltstufen in einer Reihe">
+          <span>Mikrochip · ULN2003</span>
+        </a>
+      </div>
+    </div>
+    <a class="evidence-link" href="human-computer.html">Was ist belegt?<span aria-hidden="true">→</span></a>
   </section>
   <section id="silizium" class="chapter">
     <div class="folio">04 &nbsp; / &nbsp; Silizium</div>
@@ -568,6 +574,10 @@
       <p><a href="https://www.flickr.com/photos/sentinelhub/51672229979/">The Great Pyramids of Giza, Egypt · Sentinel Hub · 03.11.2021 · True Color Script by Sabina Dolenc · © CNES (2021), Distribution AIRBUS DS [2021], contains Pleiades data processed by Sentinel Hub</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
       <p><a href="https://www.jpl.nasa.gov/images/pia01793-space-radar-image-of-giza-egypt-with-enlargement/">Giza · NASA/JPL · Endeavour · SIR-C/X-SAR · 19.04.1994 · PIA01793</a> · Ausschnitt einer Vergrößerung</p>
       <p><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/PIA00149-A3.jpg">Maxwell Montes · Magellan · NASA/JPL · USGS · PIA00149-A3</a> · Ausschnitt und rote Markierung von VENUS</p>
+      <p><a href="https://commons.wikimedia.org/wiki/File:The_Nile._Notes_for_travellers_in_Egypt_(1893)_(14576716448).jpg">Horustempel · Edfu</a> · E. A. Wallis Budge · <i>The Nile</i> (1893) · Internet Archive Book Images · Keine bekannten Urheberrechtsbeschränkungen</p>
+      <p><a href="https://commons.wikimedia.org/wiki/File:ST-TL072CDT-HD.jpg">Mikrochip · TL072</a> · ZeptoBars · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+      <p><a href="https://commons.wikimedia.org/wiki/File:Dendera_1999_02.jpg">Säulen · Dendera</a> · LBM1948 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+      <p><a href="https://commons.wikimedia.org/wiki/File:ULN2003_Darlington_Transistor_Array_Micrograph.jpg">Mikrochip · ULN2003</a> · Zeptobars.ru · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
     </details>
     <p id="empty-index" hidden>Kein Eintrag gefunden. Versuche „Gizeh“ oder „Radar“.</p>
     <noscript><a href="https://github.com/AlexanderR1991/VENUS">Alle Messberichte und Quellen ↗</a></noscript>

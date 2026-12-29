@@ -27,19 +27,6 @@ for (const tab of trials) tab.addEventListener("click",event => {
   route();
 });
 
-const doors = [...document.querySelectorAll("[data-doors]")];
-function setDoors(button) {
-  const open = button.dataset.doors === "2";
-  for (const option of doors) option.setAttribute("aria-pressed",String(button === option));
-  byId("sealed").style.display = open ? "none" : "";
-  byId("paths").style.display = open ? "" : "none";
-  byId("door-result").value = open ?
-    t("2 direkte Wege durch die Mauer.","2 direct routes through the wall.") :
-    t("0 direkte Wege an dieser Stelle. Andere Zugänge bleiben möglich.","0 direct routes here. Other entrances are possible.");
-}
-for (const door of doors) door.onclick = () => setDoors(door);
-setDoors(doors[0]);
-
 const ratio = byId("ratio");
 function decode() {
   const width = ratio.valueAsNumber;
@@ -51,6 +38,20 @@ ratio.oninput = decode;
 decode();
 
 const plates = {
+  edfu:[t("Horustempel · Edfu","Temple of Horus · Edfu"),
+    t("Vom Tor unten führt eine gerade Achse durch den Hof bis zum Heiligtum. Die Punkte stehen für Säulen.",
+      "A central axis leads from the gate at the bottom through the court to the sanctuary. Dots mark columns.")+
+    " E. A. Wallis Budge · The Nile, 1893 · Internet Archive Book Images"],
+  tl072:["ST TL072 · ZeptoBars",
+    t("Die beiden Hälften liegen fast spiegelbildlich nebeneinander. Der Chip enthält zwei Operationsverstärker.",
+      "The two halves are almost mirror images. This chip contains two operational amplifiers.")+
+    " © ZeptoBars · CC BY 3.0"],
+  dendera:[t("Tempelbezirk · Dendera","Temple complex · Dendera"),
+    t("Das Licht zeichnet die Umrisse der Säulen vor dem dunklen Innenraum nach.",
+      "The columns stand out against the dark interior.")+" © LBM1948 · 1999 · CC BY-SA 4.0"],
+  uln2003:["ULN2003 · ZeptoBars",
+    t("Was wie eine Säulenreihe aussieht, sind sieben nebeneinanderliegende Schaltstufen.",
+      "What looks like a colonnade is a row of seven switching stages.")+" © Zeptobars.ru · CC BY 3.0"],
   light:[t("Gizeh","Giza")+" · Pléiades", t("Die Schatten lassen die Höhe der drei Bauwerke erahnen. Die Aufnahme entstand am 3. November 2021.",
     "Shadows give a sense of the height of the three buildings. Acquired on 3 November 2021.")+
     " © CNES (2021), Distribution AIRBUS DS [2021], contains Pleiades data processed by Sentinel Hub · CC BY 2.0"],

@@ -84,6 +84,8 @@ if "--live" in sys.argv:
                   "atlas-view.js", "atlas-view.css", "giza-scale.js", "giza-scale.css", "blind.js", "blind.css",
                   "media/radar/blind.json", "media/radar/sensitivity.json", "media/radar/footprints.json",
                   "sun-model.css", "sun-model.js", "expedition.css", "expedition.js",
+                  "human-computer.html", "human-computer-en.html", "human-computer.css", "human-computer.js",
+                  "media/edfu.jpg", "media/tl072.jpg", "media/dendera.jpg", "media/uln2003.jpg",
                   "research-desk.css", "research-desk.js", "media/giza-sirc.jpg", "media/giza-pleiades.jpg",
                   "planet-atlas.js", "planet-research.js", "media/radar/T13.svg",
                   "media/radar/context.json", "media/radar/atla-pairs.json",
@@ -400,7 +402,14 @@ def check_sun(p,de):
     sun.locator("summary").click()
 
 
-def check_readings(p,de):
+def check_evidence(p,de):
+    # The sources and the wall experiment must work both in the desk and on their own.
+    expect(p.locator("html")).to_have_attribute("lang","de" if de else "en")
+    assert p.locator("html").evaluate("el=>el.scrollWidth<=el.clientWidth")
+    expect(p.locator('a[href*="ucl.ac.uk/"][href*="abusirtranslation1"]').first).to_be_visible()
+    expect(p.locator('a[href*="austriaca.at/"][href*="0023894d.pdf"]').first).to_be_visible()
+    plateau="plateau.html" if de else "plateau-en.html"
+    expect(p.locator(f'a[href="{plateau}#nil"]').first).to_be_visible()
     doors=p.locator('[data-doors="2"]')
     doors.click()
     expect(p.locator("#door-result")).to_contain_text("2 direkte Wege" if de else "2 direct routes")
@@ -412,6 +421,31 @@ def check_readings(p,de):
     expect(p.locator("#paths")).to_be_hidden()
     # A horizontal SVG segment has a zero-height bounding box even when drawn.
     assert p.locator("#sealed").evaluate("el=>getComputedStyle(el).display!='none'")
+    assert p.locator("html").evaluate("el=>el.scrollWidth<=el.clientWidth")
+
+
+def check_readings(p,de):
+    chapter=p.locator("#human-computer")
+    expect(p.locator("[data-doors]")).to_have_count(0)
+    expect(chapter.locator("a.evidence-link")).to_have_attribute(
+        "href","human-computer.html" if de else "human-computer-en.html")
+    plates=chapter.locator("a[data-plate]")
+    expect(plates).to_have_count(4)
+    assert plates.evaluate_all("links=>new Set(links.map(a=>a.href)).size===4")
+    box=p.locator("#lightbox")
+    for link in plates.all():
+        link.scroll_into_view_if_needed()
+        img=link.locator("img")
+        expect(img).to_be_visible()
+        assert img.evaluate("async e=>{await e.decode();return e.alt.trim().length>0}")
+        link.click()
+        expect(box).to_be_visible()
+        expect(box.locator("#original")).to_have_js_property("href",link.evaluate("a=>a.href"))
+        expect(box.locator("#picture img")).to_have_js_property("src",img.evaluate("e=>e.src"))
+        assert box.evaluate("d=>d.matches(':modal') && d.scrollWidth<=d.clientWidth")
+        p.keyboard.press("Escape")
+        expect(box).to_be_hidden()
+        expect(link).to_be_focused()
     ratio=p.locator("#ratio")
     assert ratio.evaluate("r=>[r.min,r.max,r.value]")==["50","150","60"]
     expect(p.locator("#decoded")).to_have_text("60% · Ellipse")
@@ -464,6 +498,12 @@ def check_desk(p,w,de):
     expect(model).to_have_attribute("data-scene","nil")
     expect(desk.locator("[data-desk-page]")).to_have_js_property("href",base+plateau+"#nil")
     # Exercise Escape while focus is inside the frame.
+    p.keyboard.press("Escape")
+    returned(entry)
+
+    entry=p.locator("#human-computer a.evidence-link")
+    launch(entry)
+    check_evidence(child,de)
     p.keyboard.press("Escape")
     returned(entry)
 
@@ -744,6 +784,10 @@ def check_world(p,w,lang):
     de=lang=="index"
     home=base+("" if de else "en.html")
     check_book(p,w,lang,home)
+    assert p.goto(base+("human-computer.html" if de else "human-computer-en.html")).ok
+    check_evidence(p,de)
+    expect(p.locator(".lang")).to_have_js_property("href",base+("human-computer-en.html" if de else "human-computer.html"))
+    expect(p.locator(f'a[href="{lang}.html#human-computer"]').first).to_be_visible()
     plateau=base+("plateau.html" if de else "plateau-en.html")
     assert p.goto(plateau).ok
     model=p.locator("#model")

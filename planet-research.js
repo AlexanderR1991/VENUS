@@ -295,6 +295,20 @@ function researchRecords(data, lang, images) {
           box.append(a);
         }
         if (/^V078-23[2-9](?:-|$)/.test(id)) {
+          if (id === "V078-237") {
+            const link = node("a"), image = node("img");
+            link.href = image.src = "media/radar/B078-232-237.svg";
+            image.alt = t("V078-237 · Benachbarte Felder A3 und A4 im Linksblick",
+              "V078-237 · Adjacent fields A3 and A4 in the left look");
+            image.width = 600;
+            image.height = 300;
+            link.append(image);
+            box.append(link, node("p", t(
+              "Zwei benachbarte Felder derselben Aufnahme. In beiden wiederholen sich Helligkeitsmuster bei 3,900 und 5,475 km. Die Winkel zwischen den beiden Richtungen betragen 84° und 66°. Auch mit vertauschten Abständen passt keines der Muster in einen der neun Ausschnitte des Nachbarfelds.",
+              "Two adjacent fields from the same look. Both show recurring brightness patterns at 3.900 and 5.475 km. The angles between the two directions are 84° and 66°. Even after swapping the distances, neither pattern matches any of the nine crops in the neighbouring field."), "quiet"));
+            box.append(links(["survey/B078-232-comparison.md", t("Die beiden Felder im Vergleich", "Comparing both fields (German)")],
+              ["survey/B078-232-rotation.json", t("Tausch und Drehung", "Swap and rotation tests")]));
+          }
           box.append(links(["survey/B078-232.md", t("Bericht zu den acht Fenstern", "Survey report (German)")],
             ["survey/B078-232-transfer.json", t("Übertragung und Winkelprobe", "Transfer and angle test")]));
         }
@@ -425,6 +439,38 @@ function researchRecords(data, lang, images) {
       "Gestrichelt siehst du denselben Kartenpunkt, durchgezogen die Vorhersage aus dem umliegenden Gelände. Der Versatz belegt keine Bewegung. ",
       "Dashed circles mark the same map position. The solid circle shows the prediction from surrounding terrain. The offset does not establish motion. ")+note, "quiet"));
   }
+  function secondReading(box, number) {
+    const notes = {
+      232: t("Beide Markierungen liegen am hellen Kern. Für eine Vorhersage im Stereobild gibt es nur einen geeigneten Vergleichsblock.",
+        "Both readings mark the bright core. Only one usable patch is available to predict its position in stereo."),
+      234: t("Die zweite Markierung liegt am Knick, rund 3,95 km von der ersten entfernt. Mit demselben Versatz beträgt die Korrelation dort +0,47675. Am ersten Prüfpunkt sind es +0,16146.",
+        "The second mark is on the bend, about 3.95 km from the first. With the same offset, correlation here is +0.47675 compared with +0.16146 at the first point."),
+      235: t("Die zweite Sichtung markiert eine schwächer werdende Linie rund 13,85 km von der Kreuzung entfernt. Die Farbe der Kreuzung gilt nur dort.",
+        "The second reading marks a fading line about 13.85 km from the crossing. The crossing’s grade applies only at that location."),
+      238: t("Die Markierungen liegen rund 0,69 km auseinander. Die Korrelation steigt an beiden Stellen. Trotzdem ist eine Spitze dunkler als das Innenfeld.",
+        "The marks are about 0.69 km apart. Correlation improves at both positions, yet one tip is darker than the interior."),
+      239: t("Die zweite Sichtung markiert eine Verzweigung rund 48,51 km von der Sichel entfernt. Beide liegen in derselben Aufnahme und zeigen verschiedene Stellen.",
+        "The second reading marks a fork about 48.51 km from the crescent. They are separate locations in the same image.")
+    };
+    if (!notes[number]) return;
+    const stereo = ["232", "234", "238"].includes(number);
+    const details = node("details", "", "second-reading");
+    const link = node("a"), image = node("img");
+    link.href = image.src = "media/radar/B078-232-detail-"+number+".svg";
+    image.width = 600;
+    image.height = 300;
+    image.alt = "V078-"+number+t(" · Zweite Markierung im Linksblick", " · Second location in the left look");
+    link.append(image);
+    details.append(node("summary", t("Zweitsicht vergleichen", "Compare second reading")),
+      node("p", notes[number]), link, node("p", stereo
+        ? t("Links der Linksblick, rechts das Stereomosaik. Jede Hälfte zeigt 22,5 km Breite.",
+            "Left look on the left, stereo mosaic on the right. Each half spans 22.5 km.")
+        : t("Links der Linksblick. Die schwarze Hälfte steht für den fehlenden Rechtsblick. Auch in Stereo fehlt am Prüfpunkt ein vollständiger Vergleich.",
+            "Left look on the left. Black marks the missing right look. Stereo coverage at this point is also incomplete."), "quiet"),
+      links(["survey/B078-232-comparison.md", t("Vergleich der Markierungen", "Comparing the marks (German)")],
+        ["survey/B078-232-second.json", t("Zweitprotokoll", "Second review log")]));
+    box.append(details);
+  }
   for (const row of data.visual || []) {
     const look = row.look === "Right" ? t("Rechtsblick", "Right look") : t("Linksblick", "Left look");
     const status = reviewStatus[row.status] || reviewStatus.open;
@@ -497,6 +543,7 @@ function researchRecords(data, lang, images) {
               ? t("Kreuzung ohne offenen Bogen. Im Stereomosaik fehlt die Bildmitte.", "Crossing without an open arc. The centre is missing in stereo.")
               : t("Für eine Vorhersage fehlen genügend Vergleichsflächen außerhalb des Bildes.",
                   "Too few patches outside the image are available for a prediction."), "quiet"));
+            secondReading(box, stereo);
           }
         }
       }

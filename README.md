@@ -6,7 +6,7 @@ Könnten wir auf einem fremden Planeten die Form von Gizeh erkennen? Wir suchen 
 
 ## Die Expedition
 
-[Kann eine Form eine Botschaft sein?](https://alexanderr1991.github.io/VENUS/#botschaft) Das Plateau von Gizeh im Tageslicht, im Radar und daneben die markierte Form bei Maxwell Montes. [Nechebus Inschrift](https://www.gizapyramids.org/pdf_library/dunham_jea_24_1938.pdf#page=6) hält die ausdrückliche Bitte um Weitergabe von Worten fest. Für eine Nachricht in der Form der Pyramiden fehlt ein vergleichbarer Beleg. [Bildquellen](site/CREDITS.md)
+[Was würden wir bauen, damit eine fremde Intelligenz in 100.000 Jahren erkennt, dass es uns gab?](https://alexanderr1991.github.io/VENUS/#botschaft) [Halbiere im Modell die Höhe einer Pyramide](https://alexanderr1991.github.io/VENUS/plateau.html#form). Sieben Achtel ihres Volumens bleiben, und die Seitenflächen verraten, wo die Spitze war. Vergleiche Gizeh im Tageslicht und im Radar mit der markierten Stelle auf der Venus. [Nechebus Inschrift](https://alexanderr1991.github.io/VENUS/#inschrift) zeigt, welche Worte er weitergeben wollte. Ob die Pyramiden selbst eine Botschaft tragen sollten, ist offen. [Bildquellen](site/CREDITS.md)
 
 | Kapitel | Selbst ausprobieren | Messberichte und Quellen |
 | --- | --- | --- |

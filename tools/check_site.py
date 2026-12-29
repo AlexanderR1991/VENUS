@@ -437,6 +437,12 @@ def check_desk(p,w,de):
         expect(link).to_be_focused()
         assert p.url==previous
     plateau="plateau.html" if de else "plateau-en.html"
+    entry=p.locator(f'#botschaft a[href="{plateau}#form"]')
+    launch(entry)
+    expect(child.locator("#model")).to_have_attribute("data-scene","form",timeout=20000)
+    expect(child.locator("#remaining")).to_contain_text("87,5" if de else "87.5")
+    desk.locator("[data-desk-close]").click()
+    returned(entry)
     entry=p.locator(f'#aufbruch a[href="{plateau}#gizeh"]').first
     launch(entry)
     model=child.locator("#model")
@@ -473,8 +479,22 @@ def check_desk(p,w,de):
     print("Embedded model and catalogue",w,"de" if de else "en")
 
 
-def check_opening(p,w):
-    expect(p.locator("#botschaft h1")).to_be_in_viewport()
+def check_opening(p,w,de):
+    question=p.locator("#botschaft h1")
+    expect(question).to_be_in_viewport()
+    expect(question).to_contain_text("100.000" if de else "100,000")
+    expect(p.locator("#botschaft strong")).to_contain_text("87,5" if de else "87.5")
+    # Keep the entire comparison visible before the first scroll.
+    sheet=p.locator("#botschaft .contact-sheet")
+    expect(sheet).to_be_in_viewport(ratio=0.99)
+    print("Opening",w,question.bounding_box(),sheet.bounding_box())
+    for note in ("speicher","inschrift"):
+        details=p.locator("#"+note)
+        expect(details).to_have_js_property("open",False)
+        details.locator("summary").click()
+        expect(details.locator("p").first).to_be_visible()
+        assert p.evaluate("document.documentElement.scrollWidth")<=w
+        details.locator("summary").click()
     expect(p.locator("#botschaft a[data-plate]")).to_have_count(3)
     box=p.locator("#lightbox")
     for plate in ("light","echo","mons"):
@@ -587,7 +607,7 @@ def check_book(p,w,lang,home):
     assert p.evaluate("""[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))""")
     selection=p.locator("#selection")
     expect(selection).to_have_attribute("data-key","radar:PIA00149",timeout=20000)
-    check_opening(p,w)
+    check_opening(p,w,de)
     expect(p.locator("#ocean")).to_be_in_viewport()
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     check_scan_progress(p,w,lang)

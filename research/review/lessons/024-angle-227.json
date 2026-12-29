@@ -1,0 +1,11 @@
+{
+  "id": "024-angle-227",
+  "window": "V078-227",
+  "channel": "directions",
+  "source": "research/review/runs/B078-224-3361b4008074b2fa.json",
+  "control": "research/survey/B078-224-transfer.json",
+  "note": "Von vier lokal ausgewählten Richtungspaaren in B078-224 besteht allein V078-227 A2 beide Ganzfeldfilter und alle neun Ausschnitte auch bei ±3° am zweiten Winkel. Im Stereomosaik bestehen am Ausgangswinkel fünf von neun Ausschnitten.",
+  "limit": "Die neun Ausschnitte überlappen. Das Feld wurde anhand des Linksblicks ausgewählt. Der Rechtsblick fehlt.",
+  "nextTest": "Im nächsten freien Streifen 120° und 159° bei 5,700 und 3,375 km unverändert auf alle vollständigen Felder übertragen. Vor Ort keine Winkel nachstellen.",
+  "stereo": "research/survey/B078-224-stereo.json"
+}

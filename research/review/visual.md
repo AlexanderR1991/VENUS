@@ -67,3 +67,7 @@ Insgesamt waren 208 lokale Vergleiche möglich. 1.774 vollständige Texturfelder
 | 500 m | 42,00 % |
 
 Im 310-m-Szenario befinden sich 17 der 32 markierten Punkte auf oder über dem Modellpegel und 15 darunter. Die Auswahl der Fenster, die unterschiedliche Radarabdeckung und Mehrfachmeldungen verhindern einen direkten Schluss auf eine Bevorzugung von Land.
+
+## B078-224 · Zwei ähnliche Sicheln
+
+Acht weitere [Linksbilder](runs/visual/B078-224-eb38a0bf35b6cd13.json) ergänzen die erste Sichtung. Vier Stellen blieben nach der Detailprüfung offen. Der Rechtsblick fehlt durchgehend. Im [Vergleich von V078-228](../survey/B078-224.md) ist eine ähnliche Sichel im Stereomosaik versetzt zu sehen. Bei der zweiten Sichel in V078-231 fehlt das Stereobild am markierten Ort. Die beiden Stellen bleiben getrennt. Das [Register](visual.json) umfasst nun 266 Ansichten und 36 Hinweise in 31 Fenstern.

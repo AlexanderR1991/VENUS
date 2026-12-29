@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 126,
-  "questionsSHA256": "fc6717c1c9296e3a982b271d54d1b7f158199e890d141070fb6e04591ac96268",
+  "questionCount": 130,
+  "questionsSHA256": "ff96ad0809b7421ba043fd216a429c9e0ee353c7289c9bca68ca225f612ff166",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 148,
-    "views": 258,
+    "windows": 156,
+    "views": 266,
     "pairedTests": 966043,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 108,
+    "nine": 112,
     "reverseNine": 6,
-    "reverseMissing": 26,
+    "reverseMissing": 30,
     "localRepeat": 1,
-    "standardTests": 1104539,
+    "standardTests": 1109184,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 40654050,
+    "moduleTests": 40852885,
     "moduleHits": 1,
-    "localPoses": 1593861,
-    "sideTests": 51567,
-    "fields": 2013,
-    "valid": 1743,
-    "eligible": 753,
+    "localPoses": 1594617,
+    "sideTests": 51811,
+    "fields": 2077,
+    "valid": 1805,
+    "eligible": 780,
     "reverseJoint0to9": [
       50,
       11,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 9026752,
+        "tested": 9325252,
         "available": 208,
         "positive": 0
       },
       "dark": {
-        "tested": 9026752,
+        "tested": 9325252,
         "available": 211,
         "positive": 11
       },
       "junction": {
-        "tested": 9026752,
+        "tested": 9325252,
         "available": 205,
         "positive": 0
       }
@@ -547,6 +547,64 @@
         },
         "reverseNineFields": 0
       }
+    },
+    {
+      "job": "B078-224",
+      "source": "research/review/runs/B078-224-3361b4008074b2fa.json",
+      "digest": "b7d2885aec530e9eae3c2cb6fa627aadf8d94406ee9a4a335fbfd54e0dc9a930",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 4,
+        "reverseNine": 0,
+        "reverseMissing": 4,
+        "localRepeat": 0,
+        "standardTests": 4645,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 198835,
+        "moduleHits": 0,
+        "localPoses": 756,
+        "sideTests": 244,
+        "fields": 64,
+        "valid": 62,
+        "eligible": 27,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 298500,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 298500,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 298500,
+            "available": 0,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
     }
   ],
   "archive": [],
@@ -774,20 +832,51 @@
       "note": "Für A27-B3 liegt die Streifenlösung 108° nahe an der Bildrichtung beider Blicke (113–118°). Für Maxwell A3 liegen beide Einperiodenlösungen 35° und 124° abseits der schwach ausgeprägten Bildrichtung (152–168°).",
       "limit": "Zwei nachträglich ausgewählte Felder. Mehrere Scharen, höhere Harmonische, Kontrastwechsel und Relief bleiben möglich. Der Richtungstest erkennt keine Kreuzung.",
       "nextTest": "Vor weiteren Messungen Streifenmodell und Skalen festlegen. Rücken in einem Blick nachzeichnen und das Signal nach Ausblendung im ungezeigten Gegenblick prüfen."
+    },
+    {
+      "id": "024-angle-227",
+      "window": "V078-227",
+      "channel": "directions",
+      "source": "research/review/runs/B078-224-3361b4008074b2fa.json",
+      "control": "research/survey/B078-224-transfer.json",
+      "note": "Von vier lokal ausgewählten Richtungspaaren in B078-224 besteht allein V078-227 A2 beide Ganzfeldfilter und alle neun Ausschnitte auch bei ±3° am zweiten Winkel. Im Stereomosaik bestehen am Ausgangswinkel fünf von neun Ausschnitten.",
+      "limit": "Die neun Ausschnitte überlappen. Das Feld wurde anhand des Linksblicks ausgewählt. Der Rechtsblick fehlt.",
+      "nextTest": "Im nächsten freien Streifen 120° und 159° bei 5,700 und 3,375 km unverändert auf alle vollständigen Felder übertragen. Vor Ort keine Winkel nachstellen.",
+      "stereo": "research/survey/B078-224-stereo.json"
+    },
+    {
+      "id": "025-stripes-227",
+      "window": "V078-227",
+      "channel": "directions",
+      "source": "research/review/runs/B078-224-3361b4008074b2fa.json",
+      "control": "research/survey/B078-224-context.json",
+      "note": "Sieben von acht berechneten Bildern mit nur einer Schar paralleler Streifen bestehen die Winkelprobe einschließlich beider Filter. Für V078-227 A2 liegt eine mögliche Streifenrichtung bei 85,39°. Das Radarbild ergibt je nach Glättung 76,75° bis 82,33°.",
+      "limit": "Die Streifen wurden aus den beobachteten Verschiebungen konstruiert. Das Gegenbeispiel zeigt, dass die Probe keine Kreuzung erfordert. Es schätzt weder eine Fehlerrate noch die Ursache vor Ort.",
+      "nextTest": "Den stärksten zusammenhängenden Rücken vor der Messung markieren. Mit gleicher Maske an versetzten Kontrollorten prüfen, ob außerhalb des Rückens eine zweite Richtung bleibt."
+    },
+    {
+      "id": "026-crescent-228",
+      "window": "V078-228",
+      "channel": "visual",
+      "source": "research/review/runs/B078-224-3361b4008074b2fa.json",
+      "control": "research/survey/B078-224-context.json",
+      "note": "An der hellen Sichel in V078-228 beträgt die lokale Helligkeitskorrelation mit Stereo −0,10534. Zwei von fünf gültigen Versätzen sind im Betrag stärker. Weiter links und tiefer erscheint ein ähnlicher Bogen.",
+      "limit": "Der Vergleich gilt für das markierte 65er-Feld. Das Pyramidenmaximum desselben Fensters liegt anderswo und hat keine Stereodaten. Die beiden Bögen könnten verschiedene Strukturen sein.",
+      "nextTest": "Eine mögliche Verschiebung an umliegenden Rücken ohne die Sichel bestimmen. Danach die beiden Enden und die dunkle Kerbe an der vorhergesagten Position vergleichen."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 148,
-      "views": 258,
+      "windows": 156,
+      "views": 266,
       "comparisons": 208,
-      "alerts": 32,
-      "alertWindows": 27,
-      "patches": 1774,
+      "alerts": 36,
+      "alertWindows": 31,
+      "patches": 1836,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "37406bd0f452ea6dde5f73211f130bd753a6c49ba2c8a915cbb90933b8a366bc"
+    "sha256": "d5918b1f2a263e2dd1a5cf3f769d2737a8eb20e4646d684b81768ee709b7b674"
   }
 }

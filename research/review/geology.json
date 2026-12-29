@@ -582,5 +582,57 @@
     },
     "input": "a827c4d62d80710e30ec91316f29ec1e5e58119176ccfb3db2f9dc85aa72368f",
     "vision": "support"
+  },
+  "visual:114bf609": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die scheinbare Ecke geht in einen gebogenen Rücken über. Die schräge Linie im Inneren setzt sich über den Rand hinaus fort. Im Stereomosaik fehlt die markierte Stelle.",
+      "en": "The apparent corner curves into a ridge. The oblique line inside continues beyond the edge. The marked location is missing in the stereo mosaic."
+    },
+    "test": {
+      "de": "Beide Schenkel über die Ecke hinaus nachzeichnen und an der Lücke mit einem weiteren Radarbild prüfen, ob sie eine Fläche schließen.",
+      "en": "Trace both arms past the corner. Use another radar image across the gap to test whether they enclose an area."
+    },
+    "input": "29002e8aa4ad9539a24fce72b77a2aad9f73800484c1e26a69e8238453c1629a"
+  },
+  "visual:1af7378d": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Über dem breiten Bogen sitzt eine kleine helle Sichel mit dunkler Kerbe. Eine Kuppe könnte so aussehen. Im Stereomosaik liegt eine ähnliche Sichel weiter links und tiefer. Die Zuordnung ist offen.",
+      "en": "A small bright crescent with a dark notch sits above the broad arc. A hill could look like this. A similar crescent lies lower and to the left in stereo. The match is uncertain."
+    },
+    "test": {
+      "de": "Die Bilder zuerst an benachbarten Rücken ausrichten, dann die beiden Enden der Sichel vergleichen und nach einem geschlossenen Rand suchen.",
+      "en": "Register the images on neighbouring ridges first. Then compare both tips of the crescent and check for a closed rim."
+    },
+    "input": "eb67a04d4dee46e07a5ae7ec977335e1b5469c24aedbb94a86e10956d28a0941"
+  },
+  "visual:69ec752b": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Die helle Sichel berührt eine dünne Querlinie am Hang. Schräge Bänder setzen sich daneben fort. Ob der Bogen einen eigenen Rand hat, bleibt ohne weitere Ansicht offen.",
+      "en": "The bright crescent touches a thin transverse line on a slope. Oblique bands continue alongside it. A separate rim remains uncertain without another view."
+    },
+    "test": {
+      "de": "In einer weiteren Aufnahme die Querlinie auf beiden Seiten verfolgen und prüfen, ob die Sichel unabhängig davon die dunkle Stelle umschließt.",
+      "en": "Trace the transverse line on both sides in a further image. Test whether the crescent encloses the dark patch independently of that line."
+    },
+    "input": "267ef4ef4bc155237c2446b8d23632e057a754103fdd1bdcb9c6927d8bd14a7f"
+  },
+  "visual:97724c2c": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Mehrere Fächer aus kurzen hellen Strichen folgen einem langen schrägen Rücken. Falten im Gelände können diese Folge erklären. Am festen Ort ist die Stereoähnlichkeit schwach.",
+      "en": "Fans of short bright strokes follow a long oblique ridge. Folds in the terrain could explain that sequence. Stereo similarity at the fixed point is weak."
+    },
+    "test": {
+      "de": "Den Rücken in beiden Bildern unabhängig nachzeichnen. Die Abstände der Striche entlang des Rückens mit denen auf den Nachbarhängen vergleichen.",
+      "en": "Trace the ridge independently in both images. Compare the spacing of the strokes along it with that on adjacent slopes."
+    },
+    "input": "2360af2de35af03774483b1116a1b95085fd0c95f32148eab6f21479716e708b"
   }
 }

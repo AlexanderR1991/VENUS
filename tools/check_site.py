@@ -556,7 +556,9 @@ def check_expedition(p,w,de):
     expect(position).to_have_text(centre)
     p.locator("#show-survey").click()
     p.locator("#survey-size").select_option("12")
-    expect(p.locator("#survey-all")).to_contain_text("247.600" if de else "247,600")
+    limit = next(s["areaKm2"] for s in scan_footprints()["sizes"] if s["side"] == 12)
+    area_label = f"{limit:,}".replace(",", ".") if de else f"{limit:,}"
+    expect(p.locator("#survey-all")).to_contain_text(area_label)
     p.locator("#water-depth").fill("350")
     p.locator("#flat-view").click()
     p.locator("#share-view").click()

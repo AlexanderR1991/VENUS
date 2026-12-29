@@ -43,6 +43,8 @@ def templates(scene, views, source):
     if not hits:
         best = [(look, view["counts"]["pyramid"]["best"], "")
                 for look, view in views.items() if view["counts"]["pyramid"]["best"]]
+        if not best:
+            return  # No measurable pose, even if a few pixels are valid.
         hits = [max(best, key=lambda row: row[1]["score"])]
     pair = best_pair(scene, views)
     for look, hit, tag in hits:
@@ -60,11 +62,12 @@ def pyramids():
             continue
         hits = [h for h in run["hits"] if h["scene"] == scene["id"]]
         yield from templates(scene["id"], {"Left": dict(scene, hits=hits)}, path)
-    for region in ("artemis", "tellus", "lada-north"):
-        path = f"research/paired/{region}-run.json"
-        if region == "lada-north" and not (ROOT / path).exists():
+    for report in sorted((ROOT / "research/paired").rglob("*-run.json")):
+        path = report.relative_to(ROOT).as_posix()
+        run = read(path)
+        if run.get("group") == "nasa":
             continue
-        for scene in read(path)["records"]:
+        for scene in run["records"]:
             views = {look: scene[look] for look in ("Left", "Right")}
             yield from templates(scene["id"], views, path)
 

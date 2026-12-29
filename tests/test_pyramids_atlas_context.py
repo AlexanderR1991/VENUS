@@ -1,6 +1,7 @@
 """Regression tests for the map exported from registered FMAP measurements."""
 import json
 import math
+import re
 import unittest
 
 from tools import planet_context as atlas
@@ -29,14 +30,27 @@ class AtlasTest(unittest.TestCase):
         self.assertNotEqual(pair["lat"], one["lat"])
         self.assertIsNone(self.points["LADA-1"]["pair"])
 
+    def points_in(self, scene):
+        suffix = re.compile(re.escape(scene) + r"(?:-[LR]\d*)?")
+        return [v for k, v in self.points.items() if suffix.fullmatch(k)]
+
     def test_bidirectional_maximum(self):
-        for group in ("artemis", "tellus"):
+        for group in ("artemis", "tellus", "north10", "equator"):
             for row in read(ROOT / f"research/paired/{group}-run.json")["records"]:
-                point = self.points[row["id"]]
+                points = self.points_in(row["id"])
+                count = sum(h["kind"] == "pyramid" for look in ("Left", "Right")
+                            for h in row[look]["hits"])
+                measured = any(row[look]["counts"]["pyramid"]["best"] for look in ("Left", "Right"))
+                self.assertEqual(len(points), count or int(measured))
                 choices = [row[look]["counts"]["paired"]["best"]
                            for look in ("Left", "Right")]
-                winner = max((x for x in choices if x), key=lambda x: x["score"])
-                pair = point["pair"]
+                winner = max((x for x in choices if x), key=lambda x: x["score"], default=None)
+                if not winner:
+                    self.assertTrue(all(p["pair"] is None for p in points))
+                    continue
+                self.assertTrue(points)
+                pair = points[0]["pair"]
+                self.assertTrue(all(p["pair"] == pair for p in points))
                 self.assertEqual(pair["score"], winner["score"])
                 self.assertEqual(pair["score"], min(pair["left"], pair["right"]))
                 self.assertEqual(pair["deg"], winner["deg"])
@@ -61,9 +75,10 @@ class AtlasTest(unittest.TestCase):
             latitude = math.radians((row["north"] + row["south"]) / 2)
             self.assertEqual(round(east_km * math.cos(latitude) / STEP_KM), row["width"])
             self.assertEqual(round(north_km / STEP_KM), row["height"])
-            one = self.points[row["id"]]
-            for p in (one, one["pair"]):
-                if p:
+            for one in self.points_in(row["id"]):
+                for p in (one, one["pair"]):
+                    if p is None:
+                        continue
                     self.assertLess((p["lon"] - row["west"]) % 360, row["east"] - row["west"])
                     self.assertTrue(row["south"] < p["lat"] < row["north"])
 

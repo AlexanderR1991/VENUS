@@ -62,7 +62,7 @@ def experiment(grid, other, original, meta):
     added = combine(base, extra)[len(base):]
     rows = strict_hits(added)
     data, mask = prepare(other)
-    for hit in rows:
+    for hit in added:
         hit.update(point(hit, meta, grid.shape))
         x, y, d, angle = fixed_pose(hit)
         hit['opposite'] = None
@@ -72,7 +72,8 @@ def experiment(grid, other, original, meta):
                                    side_seams=round(float(values[-1]), 5),
                                    passed=bool(values[0] >= SIDE_LIMIT and
                                                values[-1] >= FOUR_FACE_MIN))
-    return dict(counts=counts, additional=len(added), strict=rows)
+    return dict(counts=counts, additional=len(added), strict=rows,
+                rejected=[r for r in added if not r['four_face']])
 
 
 def controls(grid, seed):
@@ -99,7 +100,7 @@ def evaluate_pair(args):
     return record, extra
 
 
-def survey(group, download=False, jobs=1, report=None):
+def survey(group, download=False, jobs=1):
     cv.setNumThreads(1)
     tiles = acquire(group) if download else read_json(FOLDER / (group+'.json'))
     if [dict(id=t['id'], window=t['window']) for t in tiles] != layout(group):
@@ -109,14 +110,10 @@ def survey(group, download=False, jobs=1, report=None):
               for i, t in enumerate(tiles, 1)]
     records, extras = [], []
     with ProcessPoolExecutor(max_workers=jobs) as pool:
-        for i, (record, extra) in enumerate(pool.map(evaluate_pair, inputs)):
+        for record, extra in pool.map(evaluate_pair, inputs):
             records.append(record)
             extras.append(extra)
-            if report:
-                report(group, tiles[i]['id'], [tiles[i], record, extra])
     edges = seams(tiles, CACHE)
-    if report:
-        report(group, 'edges', edges['records'])
     return {group+'.json': tiles,
             group+'-run.json': dict(group=group, thresholds=dict(pyramid=LIMIT, grid=GRID_LIMIT),
                                     records=records),

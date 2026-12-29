@@ -1,22 +1,28 @@
-"""One-off acquisition on the dedicated research branch, before the offline fixture exists."""
+"""Once on this branch, reproduce the frozen real-data records before offline review."""
+import base64
+import io
 import json
 import os
 import unittest
 
-from tools.pyramid_transects import BANDS, survey
-
-
-def report(group, key, data):
-    raw = json.dumps(data, separators=(',', ':'), allow_nan=False)
-    for i in range(0, len(raw), 4500):
-        print('VEN_PAIR', group, key, i, raw[i:i+4500], flush=True)
+from tools.pyramid_comparison import plot
+from tools.pyramid_transects import BANDS, FOLDER, read_json, survey
 
 
 @unittest.skipUnless(os.environ.get('GITHUB_REF') == 'refs/heads/research/venus-equator-north10'
-                     and os.environ.get('GITHUB_EVENT_NAME') == 'push', 'New strip acquisition')
-class LiveTransects(unittest.TestCase):
-    def test_extract(self):
+                     and os.environ.get('GITHUB_EVENT_NAME') == 'push', 'Live reproduction')
+class LiveReproduction(unittest.TestCase):
+    def test_repeat(self):
         for group in BANDS:
-            with self.subTest(group=group):
-                result = survey(group, download=True, jobs=3, report=report)
-                self.assertEqual(len(result[group+'-run.json']['records']), 16)
+            for name, result in survey(group, download=True, jobs=3).items():
+                if name.endswith('-extra.json'):
+                    for row in result['records']:
+                        print('VEN_EXTRA', group, json.dumps(row, separators=(',', ':'),
+                                                             allow_nan=False), flush=True)
+                else:
+                    self.assertTrue(result == read_json(FOLDER / name), name)
+        out = io.BytesIO()
+        plot().save(out, 'PNG', optimize=True)
+        raw = base64.b64encode(out.getvalue()).decode('ascii')
+        for i in range(0, len(raw), 3500):
+            print('VEN_PLOT', i, raw[i:i+3500], flush=True)

@@ -44,6 +44,8 @@ function researchRecords(data, lang, images) {
     const area = north ? t("Lada Nord", "Lada North") :
       id.startsWith("LADA-") ? "Lada Terra" :
       /^T\d/.test(id) ? "Tellus" : /^A\d/.test(id) ? "Artemis" :
+      id.startsWith("N10-") ? t("10,5° Nord", "10.5° North") :
+      id.startsWith("EQ-") ? t("Äquator", "Equator") :
       regions.get(id) || regions.get(id.split("-")[0]) || "FMAP";
     const method = north ? "layers/lada-north" : source.startsWith("research/paired/") ? "paired" : "layers";
     const hit = score >= 0.65;

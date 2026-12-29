@@ -5,7 +5,7 @@ import numpy as np
 
 from tools.radar_lines import (
     COUNT, FEATURES, LENGTHS, LINES, MODEL, STEP, TEST, TRAIN, detect, evaluate, examples,
-    fit, load, matched, output, score, separated,
+    fit, injection, load, matched, output, score, separated,
 )
 
 
@@ -65,13 +65,37 @@ class RadarLinesTests(unittest.TestCase):
         self.assertEqual(detect(np.full((256, 384), 110., dtype='f'), self.model), [])
         self.assertTrue(np.all(score(np.zeros((3, len(FEATURES))), self.model) < .7))
 
-    def test_injected_lines_and_controls(self):
-        for key, trials in self.model['injection_trials'].items():
-            self.assertIn(key, TEST)
-            self.assertEqual([t['amplitude'] for t in trials], [85, -85])
+    def test_match_geometry(self):
         self.assertTrue(matched([(100+100j, 1, 144, .9)], 100+100j, 1))
         self.assertFalse(matched([(100+104j, 1, 144, .9)], 100+100j, 1))
         self.assertFalse(matched([(100+100j, 1j, 144, .9)], 100+100j, 1))
+        self.assertTrue(matched([(36+3j, -1, 72, .9)], 0j, 1))
+        self.assertFalse(matched([(36.01+0j, 1, 72, .9)], 0j, 1))
+        self.assertFalse(matched([(0j, 1, 71, .9)], 0j, 1))
+        self.assertFalse(matched([(0j, np.exp(1j*np.deg2rad(3.01)), 144, .9)], 0j, 1))
+
+    def test_match_projects_injection_centre_onto_detected_segment(self):
+        u = np.exp(1j*np.deg2rad(3))
+        # The detected centre is just 2 px off the injection axis, but the
+        # injection centre is 5.14 px from the detected line.
+        self.assertFalse(matched([(60-2j, u, 144, .9)], 0j, 1))
+        # Conversely, a tilted segment can pass through the injection centre
+        # even when its own midpoint is more than 3 px from the injection axis.
+        for axis in (u, -u):
+            self.assertTrue(matched([(60*u, axis, 144, .9)], 0j, 1))
+
+    def test_injected_lines_and_controls(self):
+        stored = self.model['injection_trials']
+        self.assertEqual(set(stored), set(TEST))
+        for key in TEST:
+            with self.subTest(window=key):
+                grid = self.grids[key]
+                original = detect(grid, self.model)
+                trials = injection(grid, original, self.model)
+                self.assertEqual(trials, stored[key])
+                self.assertEqual([t['amplitude'] for t in trials], [85, -85])
+                self.assertEqual([(t['before'], t['after']) for t in trials],
+                                 [(False, True), (False, True)])
 
 
 if __name__ == '__main__':

@@ -91,8 +91,10 @@
   </div></div>
   <section id="wasser" class="hydro" aria-labelledby="hydro-title">
     <div class="wrap" id="radar">
+      <span id="kreuzungen" aria-hidden="true"></span>
       <div class="layer-links" hidden>
         <a id="radar-mode" href="#radar">Radar images</a>
+        <a id="cross-mode" href="#kreuzungen" hidden>Patterns</a>
         <a id="water-mode" href="#wasser">Venus with water</a>
       </div>
       <div class="world">
@@ -100,6 +102,12 @@
           <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; NASA · JPL · USGS</div>
           <h2 id="radar-title">14 views of Venus.</h2>
           <p>Which image deserves a closer look? Colours show how intriguing Vera finds each pattern. Its origin is a separate question.</p>
+        </div>
+        <div class="hydro-lead" data-cross hidden>
+          <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; 20 test points + 1 example</div>
+          <h2 id="cross-title">Where do the lines cross?</h2>
+          <p>None of the 20 test points has enough contrast on all four arms. Why look closer? The green dot in Atla shows two lines too short for the original search.</p>
+          <button type="button" id="atla-example" aria-controls="cross-panel">See the two crossbars →</button>
         </div>
         <div class="hydro-lead" data-water>
           <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; Thought experiment</div>
@@ -130,12 +138,14 @@
             </div>
           </div>
           <a id="radar-current" href="#radar-panel" data-radar hidden></a>
+          <a id="cross-current" href="#cross-panel" data-cross hidden></a>
           <div class="switcher" hidden>
             <button type="button" id="globe-view" aria-pressed="true">Globe</button>
             <button type="button" id="flat-view" aria-pressed="false">World map</button>
             <button type="button" id="default-view">↺ Reset</button>
           </div>
           <figcaption id="radar-key" data-radar hidden></figcaption>
+          <figcaption id="cross-key" data-cross hidden></figcaption>
           <figcaption class="key" data-water><span>Water</span><span>Land</span><span>Data gap</span></figcaption>
           <p id="move" class="quiet">Magellan GTDR · Simulated colour and light</p>
         </figure>
@@ -174,6 +184,31 @@
             <a class="quiet" id="radar-source" href="https://science.nasa.gov/photojournal/">NASA/JPL ↗</a>
           </div>
         </div>
+        <div class="console" id="cross-panel" data-cross hidden>
+          <label for="cross-place">Choose a test point</label>
+          <select id="cross-place"></select>
+          <div class="plate-head"><b id="cross-grade"></b><span id="cross-position"></span></div>
+          <div class="radar-tools">
+            <button type="button" id="cross-mark" aria-pressed="true" aria-controls="cross-overlay">Marks</button>
+            <button type="button" id="cross-zoom" aria-pressed="false" aria-controls="cross-plot">Detail</button>
+            <button type="button" id="cross-right" aria-pressed="false" aria-controls="cross-plot" hidden>Opposite look</button>
+          </div>
+          <button type="button" id="cross-plot" aria-pressed="false" aria-label="Close-up of the test point">
+            <img id="cross-image" src="media/radar/PIA00201.png" alt="" loading="lazy">
+            <svg id="cross-overlay" aria-hidden="true" preserveAspectRatio="none" hidden></svg>
+            <span id="cross-error" hidden>Radar image unavailable.</span>
+          </button>
+          <p class="quiet" id="cross-caption"></p>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="stats">
+              <div><strong id="cross-score"></strong><span id="score-label">grey levels</span></div>
+              <div><strong id="cross-angle"></strong><span id="angle-label">crossing angle</span></div>
+            </div>
+            <p id="cross-result"></p>
+            <p id="cross-control" class="quiet"></p>
+          </div>
+          <div class="radar-links"><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/crossings">Method and measurements ↗</a></div>
+        </div>
         <div class="console" data-water>
           <div class="notches"><span>Presets</span><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button></div>
           <div class="stats" aria-live="polite">
@@ -188,6 +223,10 @@
           <button class="place" type="button" aria-pressed="false" disabled><span>3</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>55.1° S · 16.6° E</span><b>+57 m</b></button></div>
           <p class="quiet" id="relative">Height above or below the model waterline · No evidence of cities.</p>
         </div>
+      </div>
+      <div class="compass-result" data-cross hidden>
+        <p id="cross-explain">Cyan and gold show the two directions we tested. We measured 8 to 29 pixels from the centre, leaving a gap in the middle. Select “Detail” to compare the four arms with and without marks.</p>
+        <p id="bars-explain" hidden>Hide the marks and look at the gap between the bright lines. Both run about 82° from north. Their endpoints were chosen by eye. This does not establish a closed shape.</p>
       </div>
       <div class="compass-result" data-radar hidden>
         <p>Near Beta Regio the bright band bends to the northwest. The straight 113° projection misses it. None of the three neighbouring windows matches the Giza layout.</p>

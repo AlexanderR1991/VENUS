@@ -8,40 +8,50 @@ from tools.pyramid_north import FOLDER, H, W, LOOKS, digest, read_json
 from tools.pyramid_layers import verify
 from tools.pyramids import prepare, square_pixels
 
-# Rectangle in the raw, equirectangular LN04 tile. Right and bottom are exclusive.
-X0, Y0, X1, Y1 = 150, 513, 342, 625
+# 192 x 112 raw samples per crop. Origin is in the equirectangular LN04 tile.
+ORIGINS = {'L': (150, 513), 'R1': (613, 9), 'R2': (822, 279)}
 
 
-def find_hit():
+def find_hit(label):
     report = read_json(FOLDER/'run.json')
-    hit, = report['hits']
+    if label == 'L':
+        hit, = report['hits']
+    else:
+        fields = read_json(FOLDER/'paired.json')
+        scene, = [s for s in fields if s['id'] == 'LN04']
+        hit = dict(scene=scene['id'], **scene['right']['hits'][int(label[1])-1])
     field, = [s for s in report['scenes'] if s['id'] == 'LN04']
+    x0, y0 = ORIGINS[label]
+    if not (abs((hit['x']+.5)*W/1536 - x0-96) <= 1 and abs(hit['y']+.5 - y0-56) <= 1):
+        raise ValueError('Check target order and raw crop')
     if hit['scene'] != field['id'] or field['shape'] != [H, 1536]:
         raise ValueError('Different target')
     return field, hit
 
 
-def extract(field, looks):
+def extract(field, looks, label):
+    x0, y0 = ORIGINS[label]
     rows = {}
     for look, raw, expected in zip(LOOKS, looks, field['sha256']):
         if digest(raw) != expected or raw.shape != (H, W):
             raise ValueError('Unverified source')
-        rows[look] = raw[Y0:Y1, X0:X1].copy()
+        rows[look] = raw[y0:y0+112, x0:x0+192].copy()
     return rows
 
 
-def diagnose(raws):
+def diagnose(raws, label):
+    x0, y0 = ORIGINS[label]
     cv.setNumThreads(1)
-    field, hit = find_hit()
+    field, hit = find_hit(label)
     col, row, _, _ = field['window']
-    data = dict(scene='LN04', raw_window=[col+X0, row+Y0, X1-X0, Y1-Y0], views={})
+    data = dict(scene='LN04', target=label, raw_window=[col+x0, row+y0, 192, 112], views={})
     for look in LOOKS:
         values = raws[look]
-        if values.shape != (Y1-Y0, X1-X0) or values.dtype != np.uint8:
+        if values.shape != (112, 192) or values.dtype != np.uint8:
             raise ValueError('Wrong raw sample format')
         # Preserve the exact pixel phase for OpenCV area resampling.
         raw = np.zeros((H, W), np.uint8)
-        raw[Y0:Y1, X0:X1] = values
+        raw[y0:y0+112, x0:x0+192] = values
         grid = square_pixels(raw, field['shape'][1])
         mask = field['masks'][field['looks'].index(look)]
         for x in mask['cols']:
@@ -64,10 +74,10 @@ def diagnose(raws):
     return data
 
 
-def archived():
-    series = read_json(FOLDER/'ln04-dn.json')
+def archived(label):
+    series = read_json(FOLDER/f'ln04-{label}-dn.json')
     return {k: np.array(series[k], dtype=np.uint8) for k in LOOKS}
 
 
 if __name__ == '__main__':
-    print(json.dumps(diagnose(archived()), indent=2, allow_nan=False))
+    print(json.dumps([diagnose(archived(k), k) for k in ORIGINS], indent=2, allow_nan=False))

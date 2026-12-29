@@ -1,20 +1,24 @@
-"""One-off verification of the full two-direction experiment."""
+"""LN04 field verification for the three archived single-look proposals."""
 import json
 import os
 import unittest
 
-from tools.pyramid_north_pairs import compare
-from tools.pyramid_north_detail import diagnose, extract, find_hit
-from tools.pyramid_north import new_views
+from tools.motif_data import block, header
+from tools.pyramid_north_detail import diagnose, extract, find_hit, ORIGINS, LOOKS
 
 
 @unittest.skipUnless(os.environ.get('GITHUB_EVENT_NAME') == 'push' and
                      os.environ.get('GITHUB_REF') == 'refs/heads/research/venus-lada-north-03',
-                     'External FMAP verification only for the Lada North experiment')
+                     'Verify two source rectangles once for this experiment')
 class TestNorthSources(unittest.TestCase):
-    def test_dual_fmap(self):
-        for row in compare(download=True):
-            print('PAIR_FIELD', json.dumps(row, separators=(',', ':'), allow_nan=False), flush=True)
-        field, hit = find_hit()
-        record, = [r for r in new_views(False) if r[0] == field['id']]
-        print('PAIR_DIAG', json.dumps(diagnose(extract(field, record[3:])), allow_nan=False), flush=True)
+    def test_ln04(self):
+        field, _ = find_hit('L')
+        x, y, w, h = field['window']
+        raws = [block(k, header(k), x, y, w) for k in LOOKS]
+        for label in ORIGINS:
+            crops = extract(field, raws, label)
+            print('THREE_TEST', json.dumps(diagnose(crops, label), allow_nan=False), flush=True)
+            if label != 'L':
+                for look, values in crops.items():
+                    for i, line in enumerate(values):
+                        print('THREE_DN', label, look, i, line.tobytes().hex())

@@ -473,6 +473,14 @@ def check_book(p,w,lang,home):
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     print("Venus · atlas, chapters, T13, sea and index",w,lang)
     check_expedition(p,w,de)
+    if w in (390,768):
+        # The async atlas grows above the target after a native fragment jump.
+        assert p.goto(home+"#blindtest").ok
+        expect(selection).to_have_attribute("data-key","radar:PIA00149",timeout=20000)
+        expect(p.locator("#blindtest img")).to_be_in_viewport()
+        expect(p.locator('#blindtest [data-choice="yes"]')).to_be_visible()
+        p.locator('#blindtest [data-choice="yes"]').click()
+        expect(p.locator("#blindtest [data-blind-result] strong")).to_be_visible()
 
 
 def check_world(p,w,lang):

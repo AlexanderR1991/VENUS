@@ -719,7 +719,7 @@ const venusTerrain=(async function(){
       let key=p.get("punkt");
       const waterLink=h==="#wasser"||h==="#kueste",crossLink=h==="#kreuzungen"||h==="#cross-panel";
       if(waterLink)key=key?.startsWith("water:")?key:"water:1";
-      else if(crossLink){
+      else if(crossLink||(!waterLink&&p.has("kreuz")&&p.get("view")==="1")){
         const id=p.get("kreuz")||checks.sites?.[0]?.id;
         key=((id===checks.example?.id||id?.startsWith("PAIR-"))?"pair:":"cross:")+id;
       }else if(!key||key.startsWith("water:"))key="radar:"+(p.get("bild")||data.sites?.[0]?.id);

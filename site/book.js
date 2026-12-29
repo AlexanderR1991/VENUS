@@ -3,6 +3,30 @@ import {shelves} from "./guide.js";
 const lang = document.documentElement.lang;
 const en = lang === "en";
 const get = id => document.getElementById(id);
+// The async radar panel can grow by more than a phone screen after the
+// browser's initial fragment jump. Keep the requested chapter in place only
+// until the reader takes over. Never override history scroll restoration.
+function landAtChapter() {
+  const target = get(location.hash.slice(1));
+  if (!target?.matches(".chapter, #blindtest, #register") ||
+      performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
+  const controller = new AbortController();
+  const observer = new ResizeObserver(() => {
+    if (!controller.signal.aborted) target.scrollIntoView({block:"start",behavior:"instant"});
+  });
+  const stop = () => {
+    observer.disconnect();
+    controller.abort();
+    clearTimeout(deadline);
+  };
+  const deadline = setTimeout(stop,15000);
+  for (const type of ["wheel","touchstart","pointerdown","keydown","hashchange","pagehide"])
+    addEventListener(type,stop,{signal:controller.signal,passive:true,capture:true});
+  for (const section of document.querySelectorAll(".hydro, .chapter, #blindtest"))
+    observer.observe(section);
+}
+landAtChapter();
+
 const dialog = get("filters");
 get("open-filters").onclick = () => {
   dialog.showModal();

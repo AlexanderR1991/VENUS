@@ -591,6 +591,10 @@ def check_expedition(p,w,de):
     expect(p.locator("#water-depth")).to_have_value("350")
     expect(p.locator("#flat-view")).to_have_attribute("aria-pressed","true")
     expect(p.locator("#shown")).to_have_text(str(len(context["pyramid"])))
+    language=p.locator(".mast .lang")
+    language.focus()
+    translated=language.get_attribute("href")
+    assert translated.endswith("#radar") and "pose=joint" in translated and "pegel=350" in translated
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     print("Giza, blind trial, sensitivity, survey, shared pair",w,"de" if de else "en")
 
@@ -659,6 +663,14 @@ def check_book(p,w,lang,home):
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     print("Venus · atlas, chapters, T13, sea and index",w,lang)
     check_expedition(p,w,de)
+    if w in (390,1280):
+        assert p.goto(home).ok
+        expect(selection).to_have_attribute("data-key","radar:PIA00149",timeout=20000)
+        p.locator(".mast .lang").click()
+        expect(p.locator("html")).to_have_attribute("lang","en" if de else "de")
+        expect(selection).to_have_attribute("data-key","radar:PIA00149",timeout=20000)
+        assert "#" not in p.url
+        expect(p.locator("#botschaft .contact-sheet")).to_be_in_viewport(ratio=0.99)
     if w in (390,768):
         # The async atlas grows above the target after a native fragment jump.
         assert p.goto(home+"#blindtest").ok

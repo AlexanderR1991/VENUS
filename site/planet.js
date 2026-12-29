@@ -656,8 +656,10 @@ const venusTerrain=(async function(){
       if(!current||location.protocol==="file:")return;
       const link=snapshotURL();
       language.search=link.search;
-      language.hash=location.hash && !["#radar","#kreuzungen","#wasser"].includes(location.hash)
-        ? location.hash : link.hash;
+      // On the landing page an empty fragment means the opening, not the globe.
+      const inAtlas=["#radar","#kreuzungen","#wasser"].includes(location.hash)
+        || (!book && !location.hash);
+      language.hash=inAtlas ? link.hash : location.hash;
     }
     // Serialize only when following a language link or explicitly sharing.
     for(const action of ["focus","pointerdown","click","contextmenu"])

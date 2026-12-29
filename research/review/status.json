@@ -961,6 +961,36 @@
       "note": "In V078-235 ergibt die auf 78,763° gerundete Schablone 0,39920 statt 0,39916. Der eindeutige ursprüngliche Kandidat mit 78,76275634765625° reproduziert alle fünf Werte des Linksblicks. Erst damit ist die Lage für den Stereotest bestimmt.",
       "limit": "Die Abweichung betrifft die Wiedergabe einer Schablone. Sie ändert weder die Ausgangssuche noch die Schwelle. Ein ähnlicher Wert allein genügt nicht zur Identifikation.",
       "nextTest": "Bei jeder weiteren Abweichung alle gespeicherten Komponenten und die Eindeutigkeit der Kandidaten prüfen. Bei Mehrdeutigkeit abbrechen und die Ausgangsparameter sichern."
+    },
+    {
+      "id": "031-rotation-237",
+      "window": "V078-237",
+      "channel": "directions",
+      "source": "research/review/runs/B078-232-3361b4008074b2fa.json",
+      "control": "research/survey/B078-232-rotation.json",
+      "note": "Zu Lektion 028. In V078-237 ergeben beide Übertragungen ins Nachbarfeld je 0/9, auch bei vertauschten Abständen. Beide Ganzfeldfilter scheitern in allen vier Fällen. Die Zwischenwinkel betragen 84° und 66°. Bei gemeinsamer Drehung in 60 Schritten erreicht A3 in A4 stets 0/9. Umgekehrt sind es bei 168° höchstens 2/9 trotz beider bestandener Ganzfeldfilter.",
+      "limit": "Nachträglich ausgewählte Nachbarn im selben Linksblick. Die Drehungen sind abhängig. Getestet werden feste Verschiebungen auf dem 3°-Raster. Die Messung entscheidet nicht über gemeinsame geologische Ursachen.",
+      "nextTest": "Bei der nächsten Gleichheit der Abstände vor der Drehung beide Zwischenwinkel vergleichen. Dieselben festen Paare auch in den übrigen Feldern prüfen, ohne ihre relative Öffnung zu verändern."
+    },
+    {
+      "id": "032-stereo-fields-237",
+      "window": "V078-237",
+      "channel": "directions",
+      "source": "research/review/runs/B078-232-3361b4008074b2fa.json",
+      "control": "research/survey/B078-232-stereo-fields.json",
+      "note": "Das feste Paar aus V078-227 A2 lässt sich in 14 der 64 Stereofelder des Streifens B078-232 ohne Lücken prüfen. In jedem sind 0 von 9 Ausschnitten erfolgreich. Im Linksblick lag das beste Ergebnis bei 2 von 9 in V078-237 B2.",
+      "limit": "Ein Streifen mit durchgehend fehlendem Rechtsblick. Nur 14 von 64 Feldern sind in Stereo vollständig. Die neun Ausschnitte sind abhängig. Der Versuch begrenzt die räumliche Übertragbarkeit der zwei festen Verschiebungen.",
+      "nextTest": "Dasselbe Paar im nächsten Streifen mit vollständigem Rechtsblick unverändert prüfen. Die Zahl der gemeinsamen Felder vor der Auswertung festhalten."
+    },
+    {
+      "id": "033-centre-234",
+      "window": "V078-234",
+      "channel": "visual",
+      "source": "research/review/runs/B078-232-3361b4008074b2fa.json",
+      "control": "research/survey/B078-232-context.json",
+      "note": "Zwei Sichtungen wählen im selben Fenster V078-234 verschiedene Prüfmitten am Doppelrand. Dieselben zwölf Umgebungsblöcke sagen den Versatz (−43, +12) voraus. Die Korrelation am versetzten Ort beträgt +0,16146 am ersten Punkt und +0,47675 am zweiten. In V078-238 liefern dieselben 31 Blöcke (−32, +13). Der vorab festgelegte Randtest dort scheitert trotz besserer Korrelation an beiden Punkten.",
+      "limit": "Dieselben Ausgangsbilder und Blöcke. Die zweite Auswertung des Versatzes folgte der Sichtung. Die Korrelation hängt vom Zentrum ab und bestätigt weder eine geschlossene Form noch Bewegung. In V078-235 und V078-239 betreffen die Markierungen unterschiedliche Stellen.",
+      "nextTest": "Bei der nächsten Bogenprüfung das Zentrum und zwei zusätzliche Zwischenpunkte am Rand vor Sichtung des Stereobilds festlegen. Randkontraste getrennt von der Korrelation des gesamten Ausschnitts prüfen."
     }
   ],
   "visual": {

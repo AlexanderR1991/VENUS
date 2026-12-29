@@ -221,6 +221,36 @@ def check_gallery(p, w, lang):
     expect(p.locator("#frame img")).to_have_attribute("src", right["image"])
     p.keyboard.press("Escape")
     expect(p.locator("#viewer")).to_be_hidden()
+    # The direct entry from the explorer must preserve chronology and the chosen look.
+    history = read(Path("research/review/runs/gallery/index.json"))["oldestFirst"]
+    last = [job for job in reversed(history) if job != "legacy"][:2]
+    assert [b["job"] for b in batches] == last and len(set(last)) == len(last)
+    if last:
+        expected = [r for r in rows if r["job"] in last]
+        assert p.goto(base+gallery+"?run=latest").ok
+        expect(p.locator("#run")).to_have_value("latest")
+        expect(cards).to_have_count(len(expected))
+        assert cards.evaluate_all("a=>a.map(x=>x.dataset.id)") == [r["id"] for r in expected]
+        newest = [r for r in expected if r["job"] == last[0]]
+        if newest:
+            target = next((r for r in newest if r.get("detail")), newest[0])
+            assert p.goto(base+gallery+"?run="+last[0]+"&image="+target["id"]).ok
+            expect(p.locator("#run")).to_have_value(last[0])
+            expect(cards).to_have_count(len(newest))
+            expect(p.locator("#viewer")).to_be_visible()
+            expect(p.locator("#frame img")).to_have_attribute("src",target["image"])
+            p.locator("#frame img").evaluate("img=>img.decode()")
+            expect(p.locator("#explanation .original")).to_have_text(target["note"])
+            expect(p.locator("#related details")).to_have_count(len(target["keys"]))
+            p.keyboard.press("Escape")
+    # Both readings refer to the same catalogue rows, including unflagged images.
+    second = read(Path("research/survey/B078-232-second.json"))
+    for rec in second["records"]:
+        note = rec["views"]["Left"]
+        row, = [r for r in rows if r["id"] == note["sha256"][:16]]
+        assert row["second"]["note"] == note["observation"]["note"]
+        assert row["second"].get("point") == ([note["observation"][k] for k in ("x", "y")]
+                                               if "followUp" in note else None)
     print("Radar methods and gallery", lang, w, len(rows), flush=True)
 
 
@@ -848,6 +878,19 @@ def check_visual(p, w, de):
         if i:
             p.locator("#next").click()
         code = row["id"]
+        if row["source"].endswith("/B078-232-eb38a0bf35b6cd13.json"):
+            check_priority(p, "visual:"+code)
+            extra = panel.locator("details.second-reading")
+            expect(extra).not_to_have_attribute("open", "")
+            extra.locator("summary").click()
+            number = row["window"][-3:]
+            picture = "media/radar/B078-232-detail-"+number+".svg"
+            expect(extra.locator("img")).to_have_attribute("src", picture)
+            assert extra.locator("img").evaluate(
+                "async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}") == [600, 300]
+            expect(extra.locator('a[href$="/survey/B078-232-second.json"]')).to_have_count(1)
+            assert p.evaluate("document.documentElement.scrollWidth") <= w
+            extra.locator("summary").click()
         if code not in examples:
             continue
         number = examples[code]
@@ -946,6 +989,13 @@ def check_expedition(p,w,de):
         scores = p.locator("#research-panel .stats strong").all_text_contents()
         assert ("—" in scores) == (finding["opposite"] is None)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
+    p.locator("#open-filters").click()
+    p.locator("#atlas-search").fill("pyramid:V078-237")
+    p.locator('.atlas-result[data-key="pyramid:V078-237"] button').click()
+    field = p.locator('#research-panel img[src="media/radar/B078-232-237.svg"]')
+    assert field.evaluate("async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}") == [600, 300]
+    expect(p.locator("#research-panel")).to_contain_text("84°")
+    expect(p.locator("#research-panel")).to_contain_text("66°")
     p.locator("#open-filters").click()
     p.locator("#atlas-search").fill("pyramid:T13")
     expect(p.locator("#atlas-count")).to_have_text("1 / 1")

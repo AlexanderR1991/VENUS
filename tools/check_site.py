@@ -9,6 +9,19 @@ from playwright.sync_api import expect, sync_playwright
 from jelitto import check, display, results
 from jelitto_index import catalogue
 from scan_progress import OUTPUT, read, summary
+from planet_context import build as planet_context
+from compose_atlas import compose
+
+for german in (True, False):
+    path, composed = compose(german)
+    assert path.read_text(encoding="utf-8") == composed, "Refresh with python tools/compose_atlas.py --write"
+
+assert Path("site/media/radar/context.json").read_text(encoding="utf-8") == planet_context()
+assert Path("site/media/radar/T13.svg").read_bytes() == Path("research/paired/T13.svg").read_bytes()
+context = read(Path("site/media/radar/context.json"))
+pairs = read(Path("site/media/radar/atla-pairs.json"))
+assert {s["id"] for s in pairs["sites"]} == {"PAIR-"+s["id"] for s in read(Path("site/media/radar/crossings.json"))["sites"] if s["id"]!="PIA00201"}
+assert (len(context["coast"]), len(context["direction"])) == (389, 56)
 
 coverage = summary()
 assert read(OUTPUT) == coverage, "Refresh with python tools/scan_progress.py --write"
@@ -26,7 +39,7 @@ radar=json.loads(Path("site/media/radar/ratings.json").read_text())
 crossings=json.loads(Path("site/media/radar/crossings.json").read_text(encoding="utf-8"))
 cross_points=crossings["sites"]+[crossings["example"]]
 assert len(crossings["sites"])==20 and len({r["id"] for r in cross_points})==21
-for r in cross_points:
+for r in cross_points+pairs["sites"]:
     for key in ("image","rightImage"):
         if key in r:
             assert Path("site",r[key]).is_file()
@@ -58,10 +71,13 @@ assert survey["counts"]["310"]["all"]["inland"][:2]==[32,3]
 
 if "--live" in sys.argv:
     for asset in [*["zawyet/"+f.name for f in sorted(Path("site/zawyet").iterdir()) if f.is_file()],
+                  "plateau.html", "plateau-en.html", "book.css", "book.js", "guide.js", "tellus.css", "tellus.js",
                   "suche.html", "search.html", "journey.css", "journey.js", "stations.js",
                   "plateau-data.js", "plateau.js", "cheops.js", "zawyet.js", "nile.js", "software.js",
                   "vendor/three.module.min.js", "vendor/three-LICENSE.txt", "index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
                   "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png",
+                  "planet-atlas.js", "planet-research.js", "media/radar/T13.svg",
+                  "media/radar/context.json", "media/radar/atla-pairs.json",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
                   "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
                   "jelitto.css", "jelitto.js", "media/hamburg.svg", "media/jelitto.json",
@@ -117,24 +133,103 @@ def check_radar_water(p, lang):
         for(let i=0;i<data.length;i+=64) if(data[i+2]>data[i]+40) blue++;
         return blue>0.05*data.length/64;
     }""")
-    assert p.locator(".radar-pin[aria-pressed=true]:visible").get_attribute("data-id")=="PIA00083"
+    assert p.locator(".atlas-pin[aria-pressed=true]:visible").get_attribute("data-key")=="radar:PIA00083"
     assert p.locator("#radar-image").get_attribute("src").endswith("PIA00083.webp")
     p.locator("#default-view").click()
     expect(water).to_have_value("0")
     water.fill("340")
 
+def open_list(p):
+    for selector in ("#layers", "#catalogue-list"):
+        if not p.locator(selector).evaluate("e=>e.open"):
+            p.locator(selector+" > summary").click()
+
+
+def choose(p,key):
+    open_list(p)
+    p.locator(f'.atlas-result[data-key="{key}"] button').click()
+    expect(p.locator("#selection")).to_have_attribute("data-key",key)
+
+
+def total_on_map(p):
+    return p.locator(".atlas-pin").evaluate_all("els=>els.reduce((s,e)=>s+Number(e.dataset.count),0)")
+
+
+def check_filters(p,w):
+    open_list(p)
+    expect(p.locator("#grade-filters button")).to_have_count(6)
+    assert p.locator("#grade-filters button").evaluate_all("els=>els.map(e=>e.dataset.grade)")==list(colors)
+    expected=[(k+":"+r["id"],r["grade"],colors[r["grade"]]) for k,items in (
+        ("radar",radar["sites"]),("cross",crossings["sites"]),("pair",pairs["sites"]+[crossings["example"]])) for r in items]
+    expected.sort(key=lambda row:list(colors).index(row[1]))
+    actual=p.locator(".atlas-result").evaluate_all(
+        "(els)=>els.map(e=>[e.dataset.key,e.dataset.grade,e.style.getPropertyValue('--dot')])")
+    assert actual==[list(row) for row in expected]
+    assert p.locator("#radar-field").inner_text()=="A3"
+    p.locator("#flat-view").click()
+    assert total_on_map(p)==len(expected)
+    p.locator('#grade-filters [data-grade=gray]').click()
+    assert total_on_map(p)==sum(g!="gray" for _,g,_ in expected)
+    p.locator("#no-colours").click()
+    expect(p.locator("#no-results")).to_be_visible()
+    assert total_on_map(p)==0
+    p.locator('#grade-filters [data-grade=violet]').click()
+    assert total_on_map(p)==2
+    p.locator('.atlas-result[data-key="radar:PIA00149"] input').uncheck()
+    assert total_on_map(p)==1
+    expect(p.locator("#selection")).to_have_attribute("data-key","radar:PIA00242")
+    p.locator("#hide-all").click()
+    assert total_on_map(p)==0
+    p.locator("#show-all").click()
+    p.locator("#all-colours").click()
+    p.locator('#series [value=radar]').uncheck()
+    assert total_on_map(p)==len(expected)-14
+    p.locator('#series [value=radar]').check()
+    p.locator("#atlas-search").fill("Maxwell")
+    assert 0<total_on_map(p)<len(expected)
+    assert all("Maxwell" in s for s in p.locator(".atlas-result button").all_text_contents())
+    p.locator("#clear-filters").click()
+    assert total_on_map(p)==len(expected)
+    p.locator(".atlas-pin").first.click()
+    assert p.locator("#flat-view").get_attribute("aria-pressed")=="true"
+    p.locator("#next").click()
+    p.locator("#previous").click()
+    p.locator("#globe-view").click()
+    choose(p,"radar:PIA00149")
+    expect(p.locator("#nearby-pick")).to_be_visible()
+    p.select_option("#nearby-pick","cross:PIA00149")
+    expect(p.locator("#cross-panel")).to_be_visible()
+    choose(p,"radar:PIA00242")
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+
+
+def check_research(p,w):
+    p.locator("#tellus").click()
+    expect(p.locator("#selection")).to_have_attribute("data-key","pyramid:T13")
+    p.locator("#research-panel img").evaluate("img=>img.decode()")
+    p.locator("#flat-view").click()
+    open_list(p)
+    p.locator("#more-series summary").click()
+    for key in ["direction","coast","water"]:
+        p.locator(f'#extras [value={key}]').check()
+    total=54+3+sum(len(v) for v in context.values())
+    assert total_on_map(p)==total
+    choose(p,"direction:PIA00149-A3")
+    expect(p.locator("#research-panel rect")).to_have_attribute("x","201")
+    choose(p,"coast:"+context["coast"][0]["id"])
+    p.locator('[data-gel="310"]').click()
+    expect(p.locator("#research-panel .quiet strong")).to_contain_text("310 m")
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+    p.locator("#clear-filters").click()
+    assert total_on_map(p)==54
+    p.locator("#default-view").click()
+
+
 def check_crossings(p, w, lang):
-    p.locator("#cross-mode").click()
+    choose(p,"cross:PIA00147-B3-external")
     p.locator("#cross-panel").wait_for()
     assert p.locator("#radar-panel").is_hidden()
     expect(p.locator("#scan-progress")).to_be_visible()
-    assert p.locator("#cross-key span").count()==6
-    assert p.locator(".cross-pin").evaluate_all(
-        "(els)=>els.map(e=>[e.dataset.id,e.dataset.grade,e.style.getPropertyValue('--dot')])"
-    )==[[r["id"],r["grade"],colors[r["grade"]]] for r in cross_points]
-    p.locator("#flat-view").click()
-    assert p.locator(".cross-pin:visible").count()==len(cross_points)
-    p.locator('.cross-pin[data-id="PIA00147-B3-external"]').click()
     p.locator("#cross-overlay").wait_for()
     assert p.locator("#cross-overlay line").count()==4
     assert p.locator("#cross-score").inner_text()=="7"
@@ -155,16 +250,23 @@ def check_crossings(p, w, lang):
     assert p.locator("#cross-image").get_attribute("src").endswith("PIA00201.png")
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     for key in ["PIA00106","PIA00083"]:
-        p.select_option("#cross-place",key)
+        choose(p,"cross:"+key)
         p.locator("#cross-right").click()
         p.locator("#cross-image").evaluate("img=>img.decode()")
         assert p.locator("#cross-image").get_attribute("src").endswith(key+"-Right.png")
         assert p.locator("#cross-score").inner_text()=="0"
         assert p.evaluate("document.documentElement.scrollWidth")<=w
-    p.locator("#radar-mode").click()
-    p.locator("#radar-panel").wait_for()
+    p.locator("#danu").click()
+    expect(p.locator("#selection")).to_have_attribute("data-key","pair:PAIR-PIA00249")
+    assert p.locator("#cross-overlay line").count()==2
+    assert p.locator("#cross-score").inner_text()==("12,762" if lang=="index" else "12.762")
+    assert p.locator("#cross-angle").inner_text()==("10,027" if lang=="index" else "10.027")
+    assert ("3,977" if lang=="index" else "3.977") in p.locator("#cross-result").inner_text()
+    choose(p,"pair:PAIR-PIA00106")
+    p.locator("#cross-right").click()
+    assert p.locator("#cross-score").inner_text()=="0"
+    choose(p,"radar:PIA00083")
     assert p.locator("#cross-panel").is_hidden() and "kreuz=" not in p.url
-    assert p.locator(".cross-pin:visible").count()==0
     print("Mustersuche · 20 points, two looks and Atla",w,lang)
 
 
@@ -180,7 +282,7 @@ def check_solar(p, w, lang):
     assert not details.evaluate("e=>e.open")
     assert strip.bounding_box()["height"]<=(225 if w>850 else 275)
     def state():
-        return p.locator("#water-depth").input_value(),p.locator("#radar-place").input_value()
+        return p.locator("#water-depth").input_value(),p.locator("#selection").get_attribute("data-key")
 
     original=state()
     start=strip.locator("#solar-date").text_content()
@@ -245,11 +347,66 @@ def check_jelitto(p, w, lang):
     assert p.evaluate("document.documentElement.scrollWidth") <= w
     print('Jelitto · sky, catalogue and Venus ratios', w, lang)
 
+def check_book(p,w,lang,home):
+    de=lang=="index"
+    assert p.goto(home).ok
+    assert p.locator("html").get_attribute("lang")==("de" if de else "en")
+    assert p.locator("header .giza").get_attribute("href")==("plateau.html" if de else "plateau-en.html")
+    chapters=["atlas","aufbruch","massstab","gegenblick","meere","ausblick","register"]
+    assert p.locator(".spine a").evaluate_all("links=>links.map(a=>a.hash.slice(1))")==chapters
+    assert p.evaluate("""[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))""")
+    selection=p.locator("#selection")
+    expect(selection).to_have_attribute("data-key","radar:PIA00149",timeout=20000)
+    expect(p.locator("#ocean")).to_be_in_viewport()
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+    check_scan_progress(p,w,lang)
+    count=len(radar["sites"])+len(crossings["sites"])+len(pairs["sites"])+1
+    expect(p.locator("#shown")).to_have_text(str(count))
+    p.locator("#open-filters").click()
+    dialog=p.locator("#filters")
+    expect(dialog).to_be_visible()
+    assert dialog.evaluate("d=>d.scrollWidth<=d.clientWidth")
+    expect(dialog.locator("#atlas-search")).to_be_visible()
+    expect(dialog.locator("#grade-filters button")).to_have_count(len(colors))
+    p.keyboard.press("Escape")
+    expect(dialog).to_be_hidden()
+    p.locator("#next").click()
+    expect(selection).to_have_attribute("data-key","radar:PIA00242")
+    p.locator(".launch").click()
+    expect(p).to_have_url(p.url.split("#")[0]+"#aufbruch")
+    p.locator('[data-side="1500"]').click()
+    expect(p.locator("#side")).to_have_value("1500")
+    expect(p.locator("#size")).to_contain_text("20 px")
+
+    comparison=p.locator("tellus-comparison")
+    comparison.locator("input").fill("75")
+    expect(comparison.locator(".t13-field img")).to_have_count(2)
+    assert comparison.locator(".t13-field").evaluate("el=>el.style.getPropertyValue('--split')")=="75%"
+    comparison.locator("button").click()
+    expect(comparison.locator(".t13-template")).to_be_visible()
+    comparison.locator("button").click()
+    expect(comparison.locator(".t13-template")).to_be_hidden()
+
+    level=p.locator("#sea-level")
+    level.scroll_into_view_if_needed()
+    expect(level).to_be_enabled(timeout=20000)
+    expect(p.locator("#sea-share")).to_contain_text("58,8" if de else "58.8")
+    level.fill("390")
+    expect(p.locator("#sea-share")).to_contain_text("65,2" if de else "65.2")
+    p.locator("#find").fill("T13")
+    matches=p.locator("#shelves a:visible")
+    expect(matches.first).to_contain_text("T13")
+    assert all("T13" in title for title in matches.all_inner_texts())
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+    print("Venus · atlas, chapters, T13, sea and index",w,lang)
+
+
 def check_world(p,w,lang):
     de=lang=="index"
     home=base+("" if de else "en.html")
-    study="suche.html" if de else "search.html"
-    assert p.goto(home).ok
+    check_book(p,w,lang,home)
+    plateau=base+("plateau.html" if de else "plateau-en.html")
+    assert p.goto(plateau).ok
     model=p.locator("#model")
     expect(model).to_have_attribute("data-scene","gizeh",timeout=20000)
     assert p.evaluate("document.documentElement.scrollWidth")<=w
@@ -258,7 +415,7 @@ def check_world(p,w,lang):
     assert p.locator("#reise article").count()==4
     assert p.locator("#reise .tribute a").first.get_attribute("href")==("jelitto.html" if de else "jelitto-en.html")
     expect(p.locator("#extras")).to_contain_text("0,224" if de else "0.224")
-    assert p.locator("header a[href$='#radar']").get_attribute("href")==study+"#radar"
+    assert p.locator("header a[href$='#radar']").get_attribute("href")==("index.html" if de else "en.html")+"#radar"
     # Test the actual 3D math against the historical inputs, independently of display copy.
     a,b,c=p.evaluate("""async () => {
       const {forms}=await import('./plateau-data.js')
@@ -288,7 +445,7 @@ def check_world(p,w,lang):
         expect(p.locator("#lid")).to_have_attribute("aria-pressed","false")
         switch("cheops")
         p.select_option("#station","cheops/king")
-        expect(p.locator("#language")).to_have_js_property("href",base+("en.html" if de else "index.html")+"#cheops/king")
+        expect(p.locator("#language")).to_have_js_property("href",base+("plateau-en.html" if de else "plateau.html")+"#cheops/king")
         assert p.locator("#sources a").first.get_attribute("href").endswith("cheops.md#kammer")
         switch("form")
         expect(p.locator("#remaining")).to_contain_text("87,5" if de else "87.5")
@@ -308,7 +465,8 @@ def check_world(p,w,lang):
         assert p.evaluate("document.documentElement.scrollWidth")<=w
     print("3D ·",w,lang,model.get_attribute("data-renderer"))
     if w in (1366,1280):
-        p.goto(home+"#zawyet/vessel")
+        p.goto(home+"#zawyet/vessel",wait_until="commit")
+        p.wait_for_url(plateau+"#zawyet/vessel")
         p.locator('#sources a[href^="zawyet/"]').click()
         expect(p.locator(".bottom nav button")).to_have_count(6,timeout=20000)
         expect(p.locator(".bottom")).to_be_visible(timeout=20000)
@@ -318,11 +476,11 @@ def check_world(p,w,lang):
         expect(p.locator("#about")).to_be_visible()
         p.keyboard.press("Escape")
         p.goto(home+"?kreuz=ATLA-2#kreuzungen",wait_until="commit")
-        p.wait_for_url(base+study+"?kreuz=ATLA-2#kreuzungen")
-        expect(p.locator("#cross-place")).to_have_value("ATLA-2")
+        p.wait_for_url(home+"?kreuz=ATLA-2#kreuzungen")
+        expect(p.locator("#selection")).to_have_attribute("data-key","pair:ATLA-2")
         p.goto(home+"?bild=BETA-N&spur=1#radar",wait_until="commit")
-        p.wait_for_url(base+study+"?bild=BETA-N&spur=1#radar")
-        expect(p.locator("#radar-place")).to_have_value("BETA-N")
+        p.wait_for_url(home+"?bild=BETA-N&spur=1#radar")
+        expect(p.locator("#selection")).to_have_attribute("data-key","radar:BETA-N")
         p.locator("#beta-trace").wait_for()
 
 
@@ -334,8 +492,9 @@ with sync_playwright() as pw:
         errors=[]
         p.on("pageerror",lambda e: errors.append(str(e)))
         check_world(p,w,lang)
+        assert not errors,errors
         assert p.goto(base+("search.html" if lang=="en" else "suche.html")).ok
-        p.locator("#radar-place option").first.wait_for(state="attached")
+        p.locator("#selection[data-key]").wait_for()
         p.locator("main img").evaluate_all("(els)=>Promise.all(els.map(e=>{e.loading='eager';return e.decode()}))")
         print("TESTED",w,lang,p.title(),p.evaluate("document.documentElement.scrollWidth"))
         assert p.evaluate("document.documentElement.scrollWidth")<=w
@@ -357,17 +516,9 @@ with sync_playwright() as pw:
         p.locator(".radar-link").click()
         p.locator("#radar-panel").wait_for()
         check_scan_progress(p,w,lang)
-        assert p.locator("#radar-key span").count()==6
-        assert p.locator(".radar-pin").evaluate_all(
-            "(els)=>els.map(e=>[e.dataset.id,e.dataset.grade,e.style.getPropertyValue('--dot')])"
-        )==[[k,g,colors[g]] for k,g in markers.items()]
-        assert p.locator("#radar-field").inner_text()=="A3"
-        p.locator("#flat-view").click()
-        assert p.locator(".radar-pin:visible").count()==14
-        p.locator(".radar-pin[data-id=PIA00242]").click()
-        assert p.locator("#radar-place").input_value()=="PIA00242"
+        check_filters(p,w)
         assert p.locator("#radar-field").is_hidden()
-        p.select_option("#radar-place","PIA00205")
+        choose(p,"radar:PIA00205")
         p.locator("#radar-lines").wait_for()
         assert p.locator("#radar-atlas").get_attribute("href")=="VENUS-01.html#PIA00205"
         assert p.locator("#radar-lines line").count()==len(lines["PIA00205"])
@@ -384,8 +535,8 @@ with sync_playwright() as pw:
         assert p.locator("#radar-image").get_attribute("src").endswith("PIA00205.jpg")
         p.locator("#radar-fmap").click()
         p.locator("#radar-lines").wait_for()
-        assert p.locator(".radar-pin[data-grade=green]").count()==2
-        p.select_option("#radar-place","BETA-N")
+        assert p.locator('.atlas-result[data-key^="radar:"][data-grade=green]').count()==2
+        choose(p,"radar:BETA-N")
         p.locator("#radar-lines").wait_for()
         assert "120°" in p.locator("#radar-reading").inner_text()
         assert p.locator("#radar-atlas").get_attribute("href")=="VENUS-01.html#BETA-N"
@@ -399,7 +550,7 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth")<=w
         p.locator("#beta-nav [data-id=BETA-E]").click()
         p.locator("#beta-trace").wait_for()
-        assert p.locator("#radar-place").input_value()=="BETA-E"
+        assert p.locator("#selection").get_attribute("data-key")=="radar:BETA-E"
         assert p.locator("#beta-trace line.observed").count()==0
         p.locator("#radar-lines-toggle").click()
         assert p.locator("#beta-trace").is_hidden()
@@ -408,10 +559,12 @@ with sync_playwright() as pw:
         assert p.locator("#beta-trace").is_hidden()
         assert p.locator("#radar-image").get_attribute("src").endswith("PIA00205.jpg")
         p.locator("#radar-fmap").click()
-        p.select_option("#radar-place","PIA00083")
+        choose(p,"radar:PIA00083")
         assert p.locator("#beta-row").is_hidden()
         p.locator("#radar-field").wait_for()
         assert p.locator("#radar-field").inner_text()=="B3" and p.locator("#radar-lines").is_hidden()
+        check_research(p,w)
+        choose(p,"radar:PIA00083")
         check_radar_water(p,lang)
         check_crossings(p,w,lang)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
@@ -419,7 +572,7 @@ with sync_playwright() as pw:
         assert p.url.endswith("#wasser")
         p.locator("#ocean").wait_for()
         p.locator("#radar-panel").wait_for(state="hidden")
-        expect(p.locator("#scan-progress")).to_be_hidden()
+        expect(p.locator("#scan-progress")).to_be_visible()
         expect(p.locator("#depth")).to_have_text("340 m")
         p.locator("[data-gel='310']").click()
         assert p.locator("#fraction").inner_text().startswith("58,8" if lang=="index" else "58.8")
@@ -431,9 +584,10 @@ with sync_playwright() as pw:
                 assert p.locator(".place b.below").count()==wet
             p.locator("[data-gel='310']").click()
         p.locator("#flat-view").click()
-        assert p.locator(".pin:visible").count()==3
+        assert total_on_map(p)==57
         assert p.evaluate("document.documentElement.scrollWidth")<=w
-        p.locator(".pin").nth(1).click()
+        p.locator(".place").nth(1).click()
+        p.locator("#globe-view").click()
         assert p.locator(".place").nth(1).get_attribute("aria-pressed")=="true"
         p.locator("#ocean").press("ArrowLeft")
         p.locator("[data-gel='0']").click()

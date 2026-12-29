@@ -21,6 +21,7 @@
 .orbital{grid-area:ball;min-width:0;text-align:center}
 .console{grid-area:controls;min-width:0}
 .hydro h2{font-size:clamp(2.5rem,4.4vw,4.8rem);margin:.85rem 0 1.15rem}
+.hydro a.solar-link{display:inline-flex;align-items:center;color:var(--warm);min-height:44px;font-size:.92rem;margin-top:.35rem}
 .hydro h3{font-size:clamp(1.75rem,2.4vw,2.65rem);margin:1.7rem 0 .75rem}
 .hydro p{font-size:1rem}
 .hydro .quiet,.stats,.notches,.key{color:var(--muted)}
@@ -42,8 +43,30 @@
 .key span:nth-child(2):before{background:#c99e6e}
 .key span:nth-child(3):before{background:repeating-linear-gradient(45deg,#39394a,#39394a 3px,#555565 3px,#555565 6px)}
 .readout label{font-weight:500}
-.readout output{font:1.36rem var(--mono)}
-#water-depth{width:100%;height:2rem;margin:.5rem 0 0;accent-color:var(--aqua);cursor:pointer}
+/* The model water layer stays in reach in both views of the globe. */
+.tide{width:min(96%,31rem);margin:0 auto 1rem;text-align:left}
+.tide .readout{gap:.6rem;flex-wrap:wrap;font-size:.92rem}
+.tide label{margin-right:auto}
+.tide output{font:1.07rem var(--mono);color:var(--aqua)}
+#water-cover{font:.8rem var(--mono);color:var(--muted);white-space:nowrap;border-left:1px solid var(--line);padding-left:.6rem}
+.tide-track{display:flex;gap:.75rem;align-items:center}
+.tide-track button{font:.79rem var(--mono);white-space:nowrap;color:var(--muted);padding:0;min-width:36px}
+.tide-track button:hover,.tide-track button[aria-pressed=true]{color:var(--aqua)}
+#water-depth{width:100%;height:44px;min-width:0;margin:0;accent-color:var(--aqua);appearance:none;cursor:pointer;background:transparent;
+  --track:linear-gradient(to right,var(--aqua) var(--filled,0%),#506369 var(--filled,0%))}
+#water-depth:focus-visible{outline:2px solid var(--aqua);outline-offset:0}
+#water-depth::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--track)}
+#water-depth::-moz-range-track{height:4px;border-radius:4px;background:var(--track)}
+#water-depth::-webkit-slider-thumb{appearance:none;box-sizing:border-box;width:20px;height:20px;border-radius:50%;margin-top:-8px;background:var(--aqua);box-shadow:0 0 14px #83e5ed70}
+#water-depth::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border-radius:50%;border:0;background:var(--aqua)}
+@media(max-width:410px){
+  .tide{width:100%;margin-bottom:.55rem}
+  .tide .readout{gap:.38rem}
+  .tide .readout label{font-size:.8rem}
+  .tide output{font-size:.94rem}
+  #water-cover{font-size:.74rem;padding-left:.38rem}
+}
+@media(forced-colors:active){#water-depth{appearance:auto}}
 .notches button{padding:0 .28rem;font-size:.8rem}
 .notches button[aria-pressed=true]{color:var(--aqua);text-decoration:underline;text-underline-offset:.4em}
 .stats{border-block:1px solid var(--line);padding:.9rem 0;margin-top:.6rem;gap:.45rem}

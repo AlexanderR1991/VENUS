@@ -794,6 +794,8 @@ const venusTerrain=(async function(){
     const panel=$("scan-progress");
     panel.style.setProperty("--coverage",percent+"%");
     panel.hidden=false;
+    const count=$("gallery-count");
+    if(count&&Number.isSafeInteger(visual?.views)&&visual.views>=0)count.textContent=visual.views.toLocaleString(locale);
     const line=$("scan-review");
     if(line && review){
       const format=n=>n.toLocaleString(locale);

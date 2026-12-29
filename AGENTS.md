@@ -50,6 +50,8 @@ Nach dem Festhalten der Erstnotizen helfen die [optionalen Gegenproben](research
 
 ## Übergabe und Website
 
+`build` erzeugt zu jeder geprüften Blickrichtung eine Vorschau in [views](site/media/radar/views/), die [Bildliste](site/media/radar/gallery.json) und ihren [Index](research/review/runs/gallery/index.json). Bei fehlenden Rohdaten zuerst `python -m tools.visual_review replay --id JOB --download` ausführen. Alle drei Ausgaben mitliefern. Bei parallelen Läufen die Reihenfolge aus dem aktuellen Hauptzweig im Index erhalten und die Ausgaben mit `build` neu erzeugen. Jede Bildkennung nur einmal zählen. Im Explorer sowie auf der Methoden- und Bildseite die Anzahlen abgleichen. Auch den Filter für die letzten beiden unterschiedlichen Pakete und die Zuordnung zum jeweiligen Blick prüfen.
+
 Prüfe den Diff und den aktuellen Hauptzweig erneut. Bei Konflikten Einzelbelege vergleichen und generierte Dateien gemeinsam neu bauen. Übernimm ausschließlich auftragsbezogene Änderungen und veröffentliche nach erteilter Freigabe über einen geprüften Pull Request. Die Website übernimmt einen geprüften Such-Merge aus `main` über den [Veröffentlichungsablauf](.github/workflows/survey-pages.yml). Eine lokale Messung allein ändert die öffentliche Website nicht. Überprüfe den veröffentlichten Atlas und den Link zum Messbeleg.
 
 Melde Version, Paket, Ansichten, neue gültige Fläche, fehlende Daten, Gegenproben, neue Fragen, Tests, PR und tatsächlichen Live-Stand. Bei fehlender Ausführungsumgebung benenne die verwendeten Belege und den nächsten Befehl. Kennzeichne klar, was du selbst nachgemessen hast.

@@ -4,6 +4,10 @@
 
 Könnten wir auf einem fremden Planeten die Form von Gizeh erkennen? Wir suchen in den Radardaten der Raumsonde Magellan nach Pyramidenformen, Gittern und regelmäßigen Abständen. Was aus einer Richtung auffällt, prüfen wir in benachbarten Feldern und aus anderen Blickwinkeln. Bisher liefert die Suche keinen belastbaren Hinweis auf Bauwerke oder eine frühere Zivilisation.
 
+[**Explorer**](https://alexanderr1991.github.io/VENUS/#radar) · [Prüfverfahren im Bild](https://alexanderr1991.github.io/VENUS/verfahren.html) · [Alle Radaraufnahmen](https://alexanderr1991.github.io/VENUS/aufnahmen.html) · [Die letzten beiden Suchpakete](https://alexanderr1991.github.io/VENUS/aufnahmen.html?run=latest)
+
+Jede geprüfte Blickrichtung hat eine Vorschau. Die Farbe zeigt die höchste Prüfpriorität in diesem Bild. Pro Ort kann es mehrere Messungen und zwei Blickrichtungen geben. Ein zweites Urteil zur gleichen Aufnahme vergrößert die gescannte Fläche nicht.
+
 ## Mit einer KI weitersuchen
 
 > Analysiere VENUS, lies [AGENTS.md](AGENTS.md) und den [Bildkurs](research/review/). Suche ein freies Paket. Sieh jede Aufnahme selbst an, melde Auffälligkeiten, prüfe den Gegenblick, ergänze das Wissen und aktualisiere den Atlas über einen geprüften Pull Request.

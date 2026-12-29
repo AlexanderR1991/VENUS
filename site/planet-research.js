@@ -450,7 +450,6 @@ function planetPriorityPanel(lang) {
   rules.href = "https://github.com/AlexanderR1991/VENUS/blob/main/research/review/colours.md";
   details.append(rules);
   panel.append(status, reason, details);
-  $("nearby").before(panel);
 
   function dimension(key, label, support, mixed, against, missing) {
     const row = node("div"), value = node("dd");
@@ -481,8 +480,13 @@ function planetPriorityPanel(lang) {
       t("Stützt das Muster", "Supports the pattern"), t("Uneindeutig", "Inconclusive"),
       t("Spricht dagegen", "Weighs against it"), t("Nicht auswertbar", "Unavailable"))
   ];
-  return (priority, verdict) => {
+  return (priority, verdict, kind) => {
     panel.hidden = !priority;
+    // Keep the image and its controls together, with the full interpretation below them.
+    const anchor = kind === "radar" ? $("radar-method") :
+      kind === "cross" || kind === "pair" ? $("cross-caption") :
+      kind === "visual" ? $("research-panel").querySelector(".stats") : $("nearby");
+    if (panel.nextElementSibling !== anchor) anchor.before(panel);
     if (!priority) return;
     status.hidden = !verdict;
     status.textContent = verdict || "";

@@ -12,6 +12,7 @@ def compose(de):
     # The book and lab use the same accessible markup, assets, data and event handlers.
     for name, start, end in [
         ('solar', '<section id="sonne"', '\n        </div>\n      </li>'),
+        ('intro', '<div class="atlas-intro">', '\n        </div>\n          <div id="scan-progress"'),
         ('progress', '<div id="scan-progress"', '\n      </div>\n      <div class="atlas-tools"'),
         ('filters', '<div class="atlas-tools"', '\n      <div class="world">'),
         ('catalogue', '<aside id="catalogue"', '\n        <figure class="orbital">'),

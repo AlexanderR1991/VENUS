@@ -37,8 +37,8 @@ export const shelves = [
     de: 'Hans Jelitto und die Planeten', en: 'Hans Jelitto and the planets', items: [
       ['Wie die Suche begann', 'How the search began', ...atlas('#aufbruch')],
       ['Das Wort „Venus“ im Schnitt der Cheops-Pyramide', 'The word “Venus” inside Khufu’s pyramid', ...atlas('#zuhause')],
-      ['Zwei Sonnen im Grundriss', 'Two suns in plan view', ...atlas('#jelitto')],
-      ['1.246 Merkur-Umläufe nachrechnen', 'Reproduce the 1,246 Mercury orbits', paper('silizium/README.md')],
+      ['Jelittos zwei Sonnenpunkte im Grundriss', 'Jelitto’s two Sun positions in plan view', ...hans('#sonnenmodell')],
+      ['1.246 Paare von Merkurstellungen nachrechnen', 'Reproduce the 1,246 pairs of Mercury positions', paper('silizium/README.md')],
       ['Für Hans Jelitto', 'In memory of Hans Jelitto', ...hans()],
       ['Sternkarte über Hamburg am 19. März 2026', 'The sky over Hamburg on 19 March 2026', 'media/hamburg.svg'],
       ['Jelittos Werkverzeichnis durchsuchen', 'Search Jelitto’s catalogue', ...hans('#werk')],

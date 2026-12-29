@@ -53,7 +53,7 @@ if (window === window.top && typeof HTMLDialogElement !== "undefined" &&
       if (url.pathname === current.pathname && url.search === current.search) {
         win.location.replace(url.href);
       } else {
-        openPage(url, page(current) === "plateau" ? current : null);
+        openPage(url, page(current) === "vat" ? null : current);
       }
     } else if (page(current) === "vat" && link.id === "back") {
       openPage(previous || local(t("plateau.html#zawyet/vessel","plateau-en.html#zawyet/vessel")));
@@ -71,10 +71,9 @@ if (window === window.top && typeof HTMLDialogElement !== "undefined" &&
     nav.className = "desk-chapters";
     nav.setAttribute("aria-label",t("Hans Jelitto · Kapitel","Hans Jelitto · Sections"));
     const sections = [...doc.querySelectorAll("main > section")];
-    const labels = [t("Gedenken","Tribute"),t("Leben","Life"),t("Werke","Works"),t("Rechnung","Calculation")];
-    const tabs = sections.map((section,i) => {
+    const tabs = sections.map(section => {
       const link = doc.createElement("a");
-      link.textContent = labels[i];
+      link.textContent = section.dataset.tab || section.querySelector("h1,h2").textContent;
       link.href = "#" + (section.id || section.getAttribute("aria-labelledby"));
       nav.append(link);
       return link;
@@ -116,7 +115,7 @@ if (window === window.top && typeof HTMLDialogElement !== "undefined" &&
     win.addEventListener("hashchange",sync);
     const sheet = doc.createElement("link");
     sheet.rel = "stylesheet";
-    sheet.href = local("research-desk.css").href;
+    sheet.href = document.querySelector('link[href^="research-desk.css"]')?.href || local("research-desk.css").href;
     sheet.onload = sheet.onerror = () => {
       if (frame !== el) return;
       sync();
@@ -131,6 +130,8 @@ if (window === window.top && typeof HTMLDialogElement !== "undefined" &&
     const kind = page(url);
     previous = parent;
     back.hidden = !previous;
+    if (previous) back.setAttribute("aria-label",page(previous) === "jelitto" ?
+      t("Zurück zu Hans Jelitto","Back to Hans Jelitto") : t("Zum Modell","Back to model"));
     full.href = url.href;
     desk.querySelector("#desk-title").textContent = titles[kind];
     status.textContent = t("Ansicht wird geladen …","Loading view …");

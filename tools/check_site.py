@@ -354,7 +354,10 @@ def check_jelitto(p, w, lang):
         expected = [n.replace(',', '.').replace(' ', '') for n in expected]
     assert p.locator('#probe td').all_text_contents() == expected
     assert p.evaluate("document.documentElement.scrollWidth") <= w
-    print('Jelitto · sky, catalogue and Venus ratios', w, lang)
+    p.locator('nav a[href="#sonnenmodell"]').click()
+    expect(p.locator('.lang')).to_have_js_property('href', base + ('jelitto-en.html' if de else 'jelitto.html') + '#sonnenmodell')
+    check_sun(p,de)
+    print('Jelitto · sky, catalogue, Venus ratios and Sun', w, lang)
 
 def select_trial(p, section):
     link=p.locator(f'.trials-nav a[href="#{section}"]')
@@ -368,7 +371,7 @@ def select_trial(p, section):
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
-def check_readings(p,de):
+def check_sun(p,de):
     sun=p.locator("sun-model")
     def local(value):
         return value.replace(".",",") if de else value
@@ -388,8 +391,11 @@ def check_readings(p,de):
         expect(sun.locator("[data-miss]")).to_have_text(local(miss+" m"))
         expect(sun.locator("[data-site]")).to_contain_text(local(angle+"°"))
         expect(sun.locator("[data-sky]")).to_contain_text(local("12.1°"))
-    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert p.locator("html").evaluate("el=>el.scrollWidth<=el.clientWidth")
     sun.locator("summary").click()
+
+
+def check_readings(p,de):
     doors=p.locator('[data-doors="2"]')
     doors.click()
     expect(p.locator("#door-result")).to_contain_text("2 direkte Wege" if de else "2 direct routes")
@@ -456,8 +462,15 @@ def check_desk(p,w,de):
     p.keyboard.press("Escape")
     returned(entry)
 
-    entry=p.locator('#jelitto a[href$="#werk"]').first
+    entry=p.locator("#jelitto .sky-strip")
     launch(entry)
+    expect(child.locator(".night img")).to_be_visible()
+    expect(child.locator("#sonnenmodell")).to_be_hidden()
+    tabs=child.locator(".desk-chapters")
+    expect(tabs.locator("a")).to_have_count(5)
+    tabs.locator('a[href="#man"]').click()
+    expect(child.locator("#man")).to_be_visible()
+    tabs.locator('a[href="#werk"]').click()
     expect(child.locator("#hits")).to_contain_text("173")
     child.locator("#query").fill("#37")
     expect(child.locator("#entries article")).to_have_count(1)
@@ -465,6 +478,16 @@ def check_desk(p,w,de):
     expect(child.locator("#werk")).to_be_hidden()
     expect(child.locator("#probe")).to_be_visible()
     assert child.locator("html").evaluate("el=>el.scrollWidth<=el.clientWidth")
+    child.locator('#probe a[href$="#planeten"]').click()
+    expect(child.locator("#model")).to_have_attribute("data-scene","planeten",timeout=20000)
+    desk.locator("[data-desk-back]").click()
+    expect(child.locator("#probe")).to_be_visible()
+    tabs.locator('a[href="#sonnenmodell"]').click()
+    expect(child.locator("#sonnenmodell")).to_be_visible()
+    expect(child.locator("#probe")).to_be_hidden()
+    check_sun(child,de)
+    child.locator(".epoch-note summary").click()
+    expect(child.locator(".epoch-note p")).to_contain_text("1.246" if de else "1,246")
     desk.locator("[data-desk-close]").click()
     returned(entry)
     if w==320:
@@ -473,6 +496,11 @@ def check_desk(p,w,de):
         entry=p.locator('#shelves a[href$="#probe"]')
         launch(entry)
         expect(child.locator("#probe")).to_be_visible()
+        desk.locator("[data-desk-close]").click()
+        returned(entry)
+        entry=p.locator('#shelves a[href$="#sonnenmodell"]')
+        launch(entry)
+        expect(child.locator("sun-model")).to_be_visible()
         desk.locator("[data-desk-close]").click()
         returned(entry)
         p.locator("#find").clear()
@@ -611,6 +639,13 @@ def check_book(p,w,lang,home):
     assert p.evaluate("""[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))""")
     selection=p.locator("#selection")
     expect(selection).to_have_attribute("data-key","radar:PIA00149",timeout=20000)
+    strip=p.locator("#aufbruch + #jelitto .sky-strip")
+    expect(strip).to_have_attribute("href", "jelitto.html" if de else "jelitto-en.html")
+    expect(strip.locator("img")).to_have_attribute("src","media/hamburg.svg")
+    assert strip.locator("img").evaluate("async e=>{await e.decode();return e.naturalWidth===1440}")
+    expect(p.locator("sun-model")).to_have_count(0)
+    assert 60 < strip.bounding_box()["height"] <= 135
+    print("Jelitto strip",w,strip.bounding_box())
     check_opening(p,w,de)
     expect(p.locator("#ocean")).to_be_in_viewport()
     assert p.evaluate("document.documentElement.scrollWidth")<=w

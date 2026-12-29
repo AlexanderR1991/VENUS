@@ -9,7 +9,9 @@
 <link rel="alternate" hreflang="de" href="jelitto.html">
 <link rel="icon" href="media/globe.webp">
 <link rel="stylesheet" href="venus.css">
-<link rel="stylesheet" href="jelitto.css">
+<link rel="stylesheet" href="jelitto.css?v=19b0c2b8">
+<link rel="stylesheet" href="sun-model.css">
+<script type="module" src="sun-model.js"></script>
 <script defer src="jelitto.js"></script>
 </head>
 <body>
@@ -18,11 +20,12 @@
   <a class="brand" href="en.html#zuhause"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M12 7c14 2 19 18 12 27M18 5c12 4 17 18 11 27M7 13c14 1 17 16 11 22"/><circle cx="30" cy="9" r="2" fill="currentColor"/></svg>VENUS</a>
   <a href="en.html#zuhause">← The drawing</a>
   <a href="#werk">Catalogue</a>
-  <a href="#probe">Calculations</a>
+  <a href="#probe">Planets</a>
+  <a href="#sonnenmodell">Sun</a>
   <a class="lang" href="jelitto.html" lang="de" hreflang="de" aria-label="Auf Deutsch lesen">DE</a>
 </nav></header>
 <main class="wrap">
-  <section class="night" aria-labelledby="name">
+  <section class="night" aria-labelledby="name" data-tab="Sky">
     <div>
       <div class="eyebrow">In memory of Dr Hans Jelitto</div>
       <h1 id="name">For <i>Hans</i> <br>Jelitto.</h1>
@@ -32,11 +35,11 @@
       <p class="thanks">Thank you for sending us on this journey.</p>
     </div>
     <figure>
-      <a href="media/hamburg.svg"><img src="media/hamburg.svg" width="720" height="720" alt="Sky map over Hamburg. Jupiter in the south, Venus just above the western horizon. Enlarge map."></a>
+      <a href="media/hamburg.svg" target="_blank" rel="noopener"><img src="media/hamburg.svg" width="720" height="720" alt="Sky map over Hamburg. Jupiter in the south, Venus just above the western horizon. Enlarge map."></a>
       <figcaption>Hamburg · 19 March 2026 · 19:30 CET<br>We chose this evening hour for the chart. <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/jelitto/README.md#hamburg">Method ↗︎</a></figcaption>
     </figure>
   </section>
-  <section class="chapter" aria-labelledby="man">
+  <section class="chapter" aria-labelledby="man" data-tab="Life">
     <div class="eyebrow">The person</div>
     <div>
       <h2 id="man">The names he wrote down.</h2>
@@ -48,7 +51,7 @@
       <div class="links"><a href="https://pyramiden-jelitto.de/dr-hans-jelitto.html">Biography ↗︎</a><a href="https://pyramiden-jelitto.de/pup-vorwort.html">His preface ↗︎</a><a href="https://pyramiden-jelitto.de/">His website ↗︎</a></div>
     </div>
   </section>
-  <section class="chapter" id="werk" aria-labelledby="works">
+  <section class="chapter" id="werk" aria-labelledby="works" data-tab="Works">
     <div class="eyebrow">1983 — 2026</div>
     <div>
       <h2 id="works">Hans Jelitto’s work.</h2>
@@ -75,7 +78,7 @@
       </aside>
     </div>
   </section>
-  <section class="chapter" id="probe" aria-labelledby="ratios">
+  <section class="chapter" id="probe" aria-labelledby="ratios" data-tab="Planets">
     <div class="eyebrow">A question from Hans</div>
     <div>
       <h2 id="ratios">How close is Khafre to Venus?</h2>
@@ -91,7 +94,24 @@
         </tbody>
       </table>
       <p>Jelitto pointed out that the same volume rule fails for Menkaure and Mercury. There he compared base lengths with the planets’ greatest distances from the Sun. The close numerical match for Venus is reproducible. It cannot tell us what the builders intended.</p>
+      <div class="links"><a href="plateau-en.html#planeten">Compare pyramids and planets in 3D →</a><a href="#sonnenmodell">The Sun in the chambers →</a></div>
       <div class="links"><a href="https://pyramiden-jelitto.de/pup-pyramidengroesse.html">Jelitto’s explanation ↗︎</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/jelitto/rechnung.md">Three calculations and controls ↗︎</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/tools/jelitto.py">Python ↗︎</a></div>
+    </div>
+  </section>
+  <section class="chapter" id="sonnenmodell" aria-labelledby="sun-question" data-tab="Sun">
+    <div class="sun-study">
+      <div>
+        <div class="eyebrow">Hans Jelitto · Model year 3088</div>
+        <h2 id="sun-question">One sun or two?</h2>
+        <p>Jelitto laid planetary orbits for the year 3088 over a section of the pyramid. He matched Mercury to the underground chamber, Venus to the Queen’s Chamber and Earth to the King’s Chamber.</p>
+        <p>In cross section the two calculated positions of the Sun almost coincide. Turn the drawing to plan view. How far apart are they in space?</p>
+        <details class="epoch-note"><summary>What about the age of the pyramids?</summary>
+          <p>In a separate calculation we tested 1,246 pairs of Mercury positions between about 2700 and 2400 BCE. The best joint fit leaves gaps of 0.83 m inside and 26.27 m on the plateau. Each triangle could rotate independently. This cannot date the building.</p>
+          <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/silizium">Method and limits ↗</a> · <a href="https://egymonuments.gov.eg/en/monuments/the-great-pyramid/">Khufu’s tomb ↗</a>
+        </details>
+        <div class="links"><a href="media/zuhause.jpg" target="_blank" rel="noopener">Jelitto’s drawing · P5 ↗</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/silizium/README.md">Our calculations ↗</a></div>
+      </div>
+      <sun-model></sun-model>
     </div>
   </section>
 </main>

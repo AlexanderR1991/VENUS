@@ -1,4 +1,4 @@
-import {shelves} from "./guide.js";
+import {shelves} from "./guide.js?v=3df0ef78";
 
 const lang = document.documentElement.lang;
 const en = lang === "en";

@@ -1,0 +1,10 @@
+{
+  "id": "038-centre-006",
+  "window": "V079-006",
+  "channel": "visual",
+  "source": "research/review/runs/B079-000-3361b4008074b2fa.json",
+  "control": "research/survey/B079-000-context.json",
+  "note": "Die nachträgliche Prüfung verschiebt die Mitte mit allen Kontrollen um ein, zwei und drei Pixel je veränderter Achse. In V079-006 bestehen 8, 7 und 3 von je 8 Positionen. In V079-000 sind es 8, 8 und 4. Die Empfindlichkeit steigt in beiden Bildern bei drei Pixeln deutlich.",
+  "limit": "Verschobene Proben überlappen sich. Diagonale Schritte sind länger als axiale. Die Messung liefert weder unabhängige Bestätigungen noch die Größe eines Bauwerks.",
+  "nextTest": "Eine zweite Lesung soll die beiden Mittelpunkte ohne Sektoren und ohne die bisherigen Marken setzen. An den neuen Mittelpunkten beide Winkelstellungen unverändert prüfen."
+}

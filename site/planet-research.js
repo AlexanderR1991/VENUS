@@ -294,6 +294,24 @@ function researchRecords(data, lang, images) {
           a.append(image);
           box.append(a);
         }
+        if (/^V079-00[0-7](?:-|$)/.test(id)) {
+          if (id === "V079-003") {
+            const link = node("a"), image = node("img");
+            link.href = image.src = "media/radar/B079-000-refine.svg";
+            image.alt = t("Feinsuche im Rippenfeld links. Rechts fehlt die Stereoaufnahme.",
+              "Refinement among ridges on the left. Stereo data are missing on the right.");
+            image.width = 600;
+            image.height = 300;
+            link.append(image);
+            box.append(node("strong", t("Feinsuche weiter östlich", "Refinement farther east")),
+              node("p", t("Bei 40,627306° N und 185,605400° O erreicht eine 1,95 km breite Schablone 0,58566. Alle 81 Varianten bleiben unter 0,65. Die schwarze Hälfte zeigt die Lücke im Stereomosaik.",
+                "At 40.627306° N, 185.605400° E a 1.95 km template scores 0.58566. All 81 variants fall below 0.65. The black half marks the gap in the stereo mosaic.")), link);
+            sampleOverlay(box, link, t("Schablone anzeigen", "Show template"), [[150.04,149.96,26,89.997]]);
+            box.append(links(["survey/B079-000-refine.json", t("Alle 81 Varianten", "All 81 variants")]));
+          }
+          box.append(links(["survey/B079-000.md", t("Bericht zur neuen Reihe", "Survey report (German)")],
+            ["survey/B079-000-transfer.json", t("Richtungen und Abstände", "Directions and distances")]));
+        }
         if (/^V078-24[0-7](?:-|$)/.test(id)) {
           if (id === "V078-242") {
             const link = node("a"), image = node("img");
@@ -484,6 +502,66 @@ function researchRecords(data, lang, images) {
       "Gestrichelt siehst du denselben Kartenpunkt, durchgezogen die Vorhersage aus dem umliegenden Gelände. Der Versatz belegt keine Bewegung. ",
       "Dashed circles mark the same map position. The solid circle shows the prediction from surrounding terrain. The offset does not establish motion. ")+note, "quiet"));
   }
+  // Zero-based exceptions to the brightness test in clockwise order, at 0° and 15°.
+  const smallRings = {
+    cf238a89: {gaps:[[], []], control:6, shifts:[8,8,4]},
+    d34e958b: {gaps:[[1], [1,8]], control:7, shifts:[8,7,3]}
+  };
+  function ringDetail(box, row, sample) {
+    const fig = node("figure", "", "rim-sample"), frame = node("div"), img = node("img");
+    const svg = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
+    const overlay = svg("svg"), controls = node("div", "", "radar-tools");
+    const status = node("figcaption");
+    img.src = "media/radar/B079-000-ring-"+row.id+".svg";
+    img.width = img.height = 486;
+    img.alt = row.window+t(" · Vergrößerung des kleinen hellen Saums im Linksblick",
+      " · Enlarged view of the small bright rim in the left look");
+    overlay.setAttribute("viewBox", "-40.5 -40.5 81 81");
+    overlay.setAttribute("aria-hidden", "true");
+    status.setAttribute("aria-live", "polite");
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", t("Einteilung des Randes", "Rim divisions"));
+    const buttons = [t("Bild", "Image"), "0°", "15°"].map((label, mode) => {
+      const btn = node("button", label);
+      btn.type = "button";
+      btn.onclick = () => show(mode);
+      controls.append(btn);
+      return btn;
+    });
+    function show(mode) {
+      buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(mode === i)));
+      overlay.replaceChildren();
+      if (!mode) {
+        status.textContent = t("Linksblick · 81 × 81 Pixel · 6,075 km breit. Mit 0° und 15° blendest du zwei Einteilungen desselben Bildes ein.",
+          "Left look · 81 × 81 pixels · 6.075 km wide. Choose 0° or 15° to see two divisions of the same image.");
+        return;
+      }
+      const gaps = sample.gaps[mode-1];
+      for (const radius of [4, 15, 21]) {
+        const c = svg("circle");
+        c.setAttribute("r", radius);
+        overlay.append(c);
+      }
+      const xy = degrees => [9.5*Math.cos(degrees*Math.PI/180), 9.5*Math.sin(degrees*Math.PI/180)].join(" ");
+      for (let i=0; i<12; ++i) {
+        const arc = svg("path"), start = (mode-1)*15 + i*30;
+        arc.setAttribute("d","M "+xy(start+2)+" A 9.5 9.5 0 0 1 "+xy(start+28));
+        arc.setAttribute("class", gaps.includes(i) ? "weak" : "bright");
+        overlay.append(arc);
+      }
+      status.textContent = (12-gaps.length)+t(" von 12 Abschnitten sind heller als der Kern und das äußere Band. Türkis markiert diese Abschnitte. ",
+        " of 12 sectors are brighter than the core and the outer band. These sectors are marked in turquoise. ")+
+        (gaps.length ? t("Gestrichelte Abschnitte verfehlen die Bedingung.", "Dashed sectors fall short.") : "");
+    }
+    frame.append(img, overlay);
+    fig.append(node("strong", t("Wie weit reicht der helle Rand?", "How far does the bright rim extend?")), frame, controls, status);
+    show(0);
+    box.append(fig, node("p", t("Beste von acht versetzten Kontrollen im schwächeren Durchgang",
+      "Best of eight offset controls using the lower count") + " · "+sample.control+"/12", "quiet"),
+      node("p", t("Zusatzprobe mit verschobener Mitte. Bei 1, 2 und 3 Pixeln je veränderter Achse bestehen ",
+        "Follow-up with shifted centres. At 1, 2 and 3 pixels along each shifted axis, the passing counts are ")+
+        sample.shifts.map(k => k+"/8").join(" · ")+t(". Für einen zweiten Blick fehlen Daten.", ". No second look is available."), "quiet"));
+  }
   function secondReading(box, number) {
     const notes = {
       232: t("Beide Markierungen liegen am hellen Kern. Für eine Vorhersage im Stereobild gibt es nur einen geeigneten Vergleichsblock.",
@@ -561,6 +639,15 @@ function researchRecords(data, lang, images) {
         box.append(line);
       }
       const refs = [[row.source, t("Prüfprotokoll", "Review log")+" · "+row.id]];
+      if (row.source === "review/runs/visual/B079-000-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B079-000.md", t("Bericht zur neuen Reihe", "Survey report (German)")],
+          ["survey/B079-000-offsets.json", t("Gegenproben", "Controls")]);
+        if (smallRings[row.id]) {
+          ringDetail(box, row, smallRings[row.id]);
+          refs.push(["survey/B079-000-arcs.json", t("Festgelegte Sektoren", "Fixed sectors")],
+            ["survey/B079-000-context.json", t("Verschobene Mittelpunkte", "Shifted centres")]);
+        }
+      }
       const batch = /^review\/runs\/visual\/(B078-(?:224|232|240))-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
       if (batch) {
         refs.push(["survey/"+batch+".md", t("Bericht zum Streifen", "Survey report (German)")]);

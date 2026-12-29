@@ -897,6 +897,34 @@ def check_visual(p, w, de):
         if i:
             p.locator("#next").click()
         code = row["id"]
+        if row["source"].endswith("/B079-000-eb38a0bf35b6cd13.json"):
+            fixed = read(Path("research/survey/B079-000-offsets.json"))["records"][code]
+            expect(panel.locator('a[href$="/survey/B079-000.md"]')).to_have_count(1)
+            sample = panel.locator(".rim-sample")
+            expect(sample).to_have_count(int("ring" in fixed))
+            if "ring" in fixed:
+                extra = read(Path("research/survey/B079-000-context.json"))["records"][code]
+                photo = sample.locator("img")
+                expect(photo).to_have_attribute("src", extra["image"])
+                assert photo.evaluate("async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}") == [486,486]
+                left = fixed["ring"]["left"]
+                paths = sample.locator("svg path")
+                buttons = sample.locator("button")
+                expect(paths).to_have_count(0)
+                for i, rot in enumerate(left["centre"]["rotations"], 1):
+                    btn = buttons.nth(i)
+                    expect(btn).to_have_text(str(int(rot["turn"]*30))+"°")
+                    btn.click()
+                    expect(btn).to_have_attribute("aria-pressed", "true")
+                    assert paths.evaluate_all("a=>a.map(e=>e.classList.contains('bright'))") == [
+                        seg["above"] for seg in rot["sectors"]]
+                    expect(sample.locator("figcaption")).to_contain_text(str(rot["count"])+(" von 12" if de else " of 12"))
+                buttons.first.click()
+                expect(paths).to_have_count(0)
+                expect(panel).to_contain_text(str(max(v["minimum"] for v in left["controls"]))+"/12")
+                counts = [sum(v["outcome"]=="pass" for v in extra["shifts"] if v["step"]==k) for k in (1,2,3)]
+                expect(panel).to_contain_text(" · ".join(str(n)+"/8" for n in counts))
+            assert p.evaluate("document.documentElement.scrollWidth") <= w
         if row["source"].endswith("/B078-240-eb38a0bf35b6cd13.json"):
             mark = read(Path("research/survey/B078-240-arcs.json"))["marks"].get(code)
             proof = read(Path("research/survey/B078-240-offsets.json"))["records"][code]
@@ -1023,6 +1051,18 @@ def check_expedition(p,w,de):
         scores = p.locator("#research-panel .stats strong").all_text_contents()
         assert ("—" in scores) == (finding["opposite"] is None)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
+    p.locator("#open-filters").click()
+    refinement = read(Path("research/survey/B079-000-refine.json"))
+    key = "pyramid:"+refinement["id"]
+    p.locator("#atlas-search").fill(key)
+    p.locator(f'.atlas-result[data-key="{key}"] button').click()
+    best = refinement["best"]
+    u, v = refinement["origin"]
+    panel = p.locator("#research-panel")
+    expect(panel.locator(".stereo-window img")).to_have_attribute("src", refinement["image"])
+    expect(panel.locator('a[href$="/survey/B079-000-refine.json"]')).to_have_count(1)
+    check_samples(panel, [(best["x"]-u, best["y"]-v)], best["side_px"], best["deg"])
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     p.locator("#open-filters").click()
     p.locator("#atlas-search").fill("pyramid:V078-242")
     p.locator('.atlas-result[data-key="pyramid:V078-242"] button').click()

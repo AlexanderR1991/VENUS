@@ -1,0 +1,19 @@
+{
+  "job": "B079-000",
+  "basis": "Ergänzende Hypothese nach dem Ansehen der unveränderten Linksbilder, vor Kontrastmessung und Stereovergleich. Positionen im linken 300er-Detail ab null, von Hand gelesen. Für die Korrelation bleiben die ursprünglichen Sichtmarken bestehen.",
+  "question": "Der helle Saum in V079-000 umgibt die Mitte gleichmäßiger als das vermeintliche Auge in V079-006. Nur der erste sollte die folgende Bedingung im Linksblick erfüllen.",
+  "rule": "Im korrigierten Raster den Mittelwert im Ring je Sektor mit dem Mittelwert des gesamten Kerns und dem des äußeren Bands im selben Sektor vergleichen. Beide strikt übertreffen. Bei der Startlage ab Bildrechts im Uhrzeigersinn und nach halbem Sektor Drehung mindestens neun von zwölf. Das schwächere Ergebnis muss außerdem die schwächeren Ergebnisse aller acht um 48 Pixel je veränderter Achse versetzten Kontrollen übertreffen. Keine Teilmasken. Stereo getrennt an identischer Stelle, keine Optimierung. Keine Änderung der Suchschwellen.",
+  "radiiPx": {"coreMax": 4, "rimInclusive": [7,12], "outerInclusive": [15,21]},
+  "sectors": 12,
+  "turns": [0,0.5],
+  "required": 9,
+  "stepPx": 48,
+  "marks": {
+    "cf238a89": {"centre": [151,163]},
+    "d34e958b": {"centre": [146,146]}
+  },
+  "excluded": {
+    "2ffcfa08": "Keil zwischen Rippen ohne rundes Zentrum.",
+    "c7f37e9f": "Zwei durchlaufende Säume ohne beide Enden im Ausschnitt."
+  }
+}

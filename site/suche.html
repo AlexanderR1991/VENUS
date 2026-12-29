@@ -116,6 +116,24 @@
           <a class="solar-link" href="#sonne">Sonne und Meere im Zeitraffer ↓</a>
         </div>
         <figure class="orbital">
+          <div id="scan-progress" hidden>
+            <div class="scan-heading">
+              <span id="scan-label">Venusoberfläche gescannt</span>
+              <strong id="scan-percent"></strong>
+            </div>
+            <div id="scan-track" role="progressbar" aria-labelledby="scan-label" aria-describedby="scan-scope" aria-valuemin="0" aria-valuemax="100">
+              <span></span>
+            </div>
+            <details>
+              <summary><span id="scan-scope">Pyramiden &amp; Gitter · <span id="scan-area"></span></span><span class="scan-more">Details</span></summary>
+              <div id="scan-zoom" aria-hidden="true">
+                <span>0 %</span><span>Erstes Prozent · vergrößert</span><span>1 %</span>
+                <div><span></span></div>
+              </div>
+              <p>Die Suche erfasste <b id="scan-count"></b> Radarfenster. Bezugsgröße ist die gesamte Venusoberfläche. Jede Fläche zählt einmal, auch bei mehreren Blickrichtungen. Datenlücken und Bilder ohne genaue Kartenposition bleiben außen vor.</p>
+              <p>Die Fläche umfasst gültige Radardaten. Am Bildrand lassen sich große Formen nur eingeschränkt prüfen. <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/scan-progress.md">Berechnung ↗</a></p>
+            </details>
+          </div>
           <div class="tide" hidden>
             <div class="readout">
               <label for="water-depth">Wasser im Modell</label>

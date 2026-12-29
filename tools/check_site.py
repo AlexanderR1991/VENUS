@@ -8,6 +8,10 @@ from urllib.request import urlopen
 from playwright.sync_api import expect, sync_playwright
 from jelitto import check, display, results
 from jelitto_index import catalogue
+from scan_progress import OUTPUT, read, summary
+
+coverage = summary()
+assert read(OUTPUT) == coverage, "Refresh with python tools/scan_progress.py --write"
 
 check(*results())
 assert json.loads(Path("site/media/jelitto.json").read_text(encoding="utf-8")) == json.loads(json.dumps(catalogue()))
@@ -64,12 +68,39 @@ if "--live" in sys.argv:
                   "VENUS-01.html", "media/radar/ratings.json", "media/radar/lines.json",
                   "media/beta-verlauf.png", "media/radar/beta-lines.json","media/radar/beta-trace.json",
                   "media/radar/BETA-N.webp","media/radar/BETA-E.webp","media/radar/BETA-SE.webp",
-                  "media/radar/crossings.json", "media/radar/crossings/PIA00147-B3-external.png",
+                  "media/radar/scan-progress.json", "media/radar/crossings.json", "media/radar/crossings/PIA00147-B3-external.png",
                   "media/radar/PIA00201.png", "media/radar/crossings/PIA00083-Right.png"]:
         expected = Path("site", asset).read_bytes()
         with urlopen(base + asset, timeout=20) as response:
             assert response.status == 200 and response.read(len(expected) + 1) == expected, asset
         print("Verified", asset, len(expected))
+
+def check_scan_progress(p, w, lang):
+    panel = p.locator("#scan-progress")
+    track = panel.get_by_role("progressbar")
+    expect(track).to_be_visible()
+    percent = coverage["percent"]
+    assert float(track.get_attribute("aria-valuenow")) == percent
+    value = f"{percent:.4f}"
+    area = f"{coverage['areaKm2']:,}"
+    if lang == "index":
+        value, area = value.replace(".", ","), area.replace(",", ".")
+    expect(panel.locator("#scan-percent")).to_have_text(value + (" %" if lang=="index" else "%"))
+    expect(panel.locator("#scan-area")).to_contain_text(area)
+    assert abs(track.locator("span").bounding_box()["width"] / track.bounding_box()["width"] - percent/100) < .001
+    panel.locator("summary").click()
+    expect(panel.locator("#scan-count")).to_be_visible()
+    assert int("".join(c for c in panel.locator("#scan-count").inner_text() if c.isdigit())) == coverage["windows"]
+    zoom = panel.locator("#scan-zoom > div")
+    if percent < 1:
+        expect(zoom).to_be_visible()
+        assert abs(zoom.locator("span").bounding_box()["width"] / zoom.bounding_box()["width"] - percent) < .001
+    else:
+        expect(zoom).to_be_hidden()
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
+    panel.locator("summary").click()
+    print("Scan progress", lang, w, percent, area, coverage["windows"])
+
 
 def check_radar_water(p, lang):
     water=p.locator(".orbital #water-depth")
@@ -96,6 +127,7 @@ def check_crossings(p, w, lang):
     p.locator("#cross-mode").click()
     p.locator("#cross-panel").wait_for()
     assert p.locator("#radar-panel").is_hidden()
+    expect(p.locator("#scan-progress")).to_be_visible()
     assert p.locator("#cross-key span").count()==6
     assert p.locator(".cross-pin").evaluate_all(
         "(els)=>els.map(e=>[e.dataset.id,e.dataset.grade,e.style.getPropertyValue('--dot')])"
@@ -324,6 +356,7 @@ with sync_playwright() as pw:
         assert "12 km" in p.locator(".crop span").inner_text()
         p.locator(".radar-link").click()
         p.locator("#radar-panel").wait_for()
+        check_scan_progress(p,w,lang)
         assert p.locator("#radar-key span").count()==6
         assert p.locator(".radar-pin").evaluate_all(
             "(els)=>els.map(e=>[e.dataset.id,e.dataset.grade,e.style.getPropertyValue('--dot')])"
@@ -386,6 +419,7 @@ with sync_playwright() as pw:
         assert p.url.endswith("#wasser")
         p.locator("#ocean").wait_for()
         p.locator("#radar-panel").wait_for(state="hidden")
+        expect(p.locator("#scan-progress")).to_be_hidden()
         expect(p.locator("#depth")).to_have_text("340 m")
         p.locator("[data-gel='310']").click()
         assert p.locator("#fraction").inner_text().startswith("58,8" if lang=="index" else "58.8")

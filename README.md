@@ -2,6 +2,10 @@
 
 [**Hat jemand ein Teleskop?**](https://alexanderr1991.github.io/VENUS/) · [Unsere Geschichte](https://alexanderr1991.github.io/VENUS/#geschichte) · [Zuhause 🏠](https://alexanderr1991.github.io/VENUS/#zuhause) · [English](https://alexanderr1991.github.io/VENUS/en.html)
 
+[**Für Hans Jelitto · 1955–2026**](https://alexanderr1991.github.io/VENUS/jelitto.html) · [Seine Arbeiten](research/jelitto/) · [Drei Rechnungen](research/jelitto/rechnung.md)
+
+In seiner Zeichnung der Cheops-Pyramide blieb unser Blick an einem Wort hängen. **Venus.** Dort begann unsere Suche. Hans, danke, dass du uns auf diese Reise geschickt hast.
+
 Wir suchen eine zweite Radaransicht von Maxwell Montes A3. Die [öffentliche Seite](site/) erzählt den Weg von der ersten Frage in Gizeh bis zu den Kontrollen. [Bildnachweise und Lizenzen](site/CREDITS.md).
 
 [**Radarbilder auf dem Planeten**](https://alexanderr1991.github.io/VENUS/#radar) · [Direkt zum Nordrand von Ovda](https://alexanderr1991.github.io/VENUS/VENUS-01.html#PIA00242) · [Training und Kontrollbilder](research/lines/) · [Nordprobe mit Gizeh](research/compass/)

@@ -8,6 +8,8 @@
 
 **[Weiter zu Gizeh 02 · Wo endet eine Kante?](giza-edges/README.md)** Sechs zusätzliche Radarstreifen, eine Gegenprobe in 56 Teilfeldern und ein Versuch mit teilweise verblassten Konturen.
 
+[Hans Jelittos Vergleich von Pyramiden und Planeten](jelitto/rechnung.md) betrachtet andere Größen. Der hier beschriebene Suchlauf prüft nur die Lage und die Größe dreier Quadrate im Radarbild.
+
 ## Zwei fast gleiche Schritte
 
 Nimmt man die Grundseite der **jeweils ersten** Pyramide als Einheit, ergeben sich aus den historischen Achsmaßen zwei fast gleiche Werte.

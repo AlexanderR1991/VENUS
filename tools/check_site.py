@@ -6,6 +6,11 @@ import shutil
 import sys
 from urllib.request import urlopen
 from playwright.sync_api import expect, sync_playwright
+from jelitto import check, display, results
+from jelitto_index import catalogue
+
+check(*results())
+assert json.loads(Path("site/media/jelitto.json").read_text(encoding="utf-8")) == json.loads(json.dumps(catalogue()))
 
 base="https://alexanderr1991.github.io/VENUS/" if "--live" in sys.argv else "http://127.0.0.1:8000/VENUS/"
 assert hashlib.sha256(Path("site/media/zuhause.jpg").read_bytes()).hexdigest()=="4ce1830ffd4c74c5675d05fbd5588dee809dced9e92c3a0d822f83caa1677911"
@@ -44,7 +49,8 @@ if "--live" in sys.argv:
     for asset in ["index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
                   "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
-                  "solar.js", "solar.css",
+                  "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
+                  "jelitto.css", "jelitto.js", "media/hamburg.svg", "media/jelitto.json",
                   "VENUS-01.html", "media/radar/ratings.json", "media/radar/lines.json",
                   "media/beta-verlauf.png", "media/radar/beta-lines.json","media/radar/beta-trace.json",
                   "media/radar/BETA-N.webp","media/radar/BETA-E.webp","media/radar/BETA-SE.webp"]:
@@ -115,6 +121,41 @@ def check_solar(p, w, lang):
     slider.press("Home")
     expect(strip.locator("#solar-date")).to_have_text(start)
     assert state()==original and p.evaluate("document.documentElement.scrollWidth")<=w
+
+def check_jelitto(p, w, lang):
+    de = lang == 'index'
+    link = p.locator('#zuhause #jelitto')
+    expect(link).to_have_attribute('href', 'jelitto.html' if de else 'jelitto-en.html')
+    link.click()
+    expect(p.locator('h1')).to_contain_text('Hans Jelitto')
+    assert p.locator('.night img').evaluate('async e=>{await e.decode();return e.naturalWidth===1440}')
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
+    assert p.evaluate("[...document.querySelectorAll('a[href^=\"#\"]')].every(a=>document.getElementById(a.hash.slice(1)))")
+    expect(p.locator('#hits')).to_contain_text('173')
+    p.locator('#next').click()
+    expect(p.locator('#entries article')).to_have_count(16)
+    p.select_option('#field', 'pyramiden')
+    expect(p.locator('#hits')).to_contain_text('44')
+    p.locator('#query').fill('Teotihuacan')
+    expect(p.locator('#entries')).to_contain_text('Sedna')
+    p.locator('#query').fill('#37')
+    expect(p.locator('#entries article')).to_have_count(1)
+    expect(p.locator('#entries')).to_contain_text('Pyramiden und Planeten')
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
+    p.select_option('#field', 'physik')
+    expect(p.locator('#entries article')).to_have_count(0)
+    p.locator('#query').fill('')
+    expect(p.locator('#hits')).to_contain_text('129')
+    p.locator('#reset').click()
+    expect(p.locator('#hits')).to_contain_text('173')
+    p.locator('nav a[href="#probe"]').click()
+    expect(p.locator('.lang')).to_have_js_property('href', base + ('jelitto-en.html' if de else 'jelitto.html') + '#probe')
+    expected = [display(row.venus) for row in results()[0].values()]
+    if not de:
+        expected = [n.replace(',', '.').replace(' ', '') for n in expected]
+    assert p.locator('#probe td').all_text_contents() == expected
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
+    print('Jelitto · sky, catalogue and Venus ratios', w, lang)
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
@@ -248,5 +289,8 @@ with sync_playwright() as pw:
             p.locator("canvas#map").wait_for(timeout=14000)
             assert "Magellan" in p.title()
             print("Atlas loaded", p.title())
+            p.go_back()
+        check_jelitto(p,w,lang)
+        assert not errors,errors
         p.close()
     browser.close()

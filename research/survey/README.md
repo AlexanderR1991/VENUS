@@ -1,8 +1,8 @@
 # VENUS · Was wurde wo untersucht?
 
-Am 29. Dezember 2026 umfasst die kombinierte Suche **835.061 km² gültige Eingangsfläche**. Das entspricht **0,18149 % der Venusoberfläche**. Davon lassen sich auf 605.356 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
+Am 29. Dezember 2026 umfasst die kombinierte Suche **888.145 km² gültige Eingangsfläche**. Das entspricht **0,19303 % der Venusoberfläche**. Davon lassen sich auf 605.356 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
 
-[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [Fünf Messpakete](runs/)
+[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [Sechs Messpakete](runs/)
 
 | Stand der Suche | Fenster mit Daten | Gültige Fläche | Vergleiche an gleicher Stelle |
 | --- | ---: | ---: | ---: |
@@ -11,11 +11,13 @@ Am 29. Dezember 2026 umfasst die kombinierte Suche **835.061 km² gültige Einga
 | [Mit dem ersten Rasterstreifen](../paired/grid-v1-run.json) | 116 | 729.502 km² | 839.914 |
 | [Mit B078-192](B078-192.md) | 124 | 782.499 km² | 872.760 |
 | [Mit B078-200](B078-200.md) | 132 | 835.061 km² | 884.723 |
+| [Mit B078-208](B078-208.md) | 140 | 888.145 km² | 884.723 |
 
 Die Zeilen sind aufeinanderfolgende Gesamtstände. Eine Stelle kann viele Schablonen, Drehungen und Größen erzeugen. Das stärkste Paar der Standardsuche liegt in [V078-199](B078-192.md) mit 0,47785. Bisher führte [Artemis A10](../atlas/) mit 0,44828. Die Schwelle beträgt 0,65. Die Formwerte sind keine Wahrscheinlichkeiten.
 
 ## Was die neuen Werkzeuge verändert haben
 
+* **[B078-208 · V078-208 bis V078-215](B078-208.md).** 53.084 km² neue Eingangsfläche. Ohne Rechtsblick bleibt die Zahl der Standardvergleiche gleich. Für fünf der acht Maxima gibt es Stereodaten. Drei lokale Richtungspaare bleiben offen. [Messbeleg](runs/B078-208-8ebeed49bc341d49.json)
 * **[B078-200 · V078-200 bis V078-207](B078-200.md).** 52.562 km² neue Eingangsfläche, 11.963 Paarvergleiche und keine neue Meldung. Bei den letzten beiden Fenstern fehlt der Rechtsblick. [Messbeleg](runs/B078-200-8ebeed49bc341d49.json)
 * **[B078-192 · V078-192 bis V078-199](B078-192.md).** Das vierte Paket umfasst acht Fenster mit beidseitigen Daten. Bei 32.846 Paarvergleichen, 61.890 Varianten der Feinsuche und 1.930.842 Paarprüfungen der Modulsuche gab es keine neue Meldung. Die gültige Eingangsfläche wächst um rund 52.997 km². [Messbeleg](runs/B078-192-8ebeed49bc341d49.json)
 * **Die ersten 24 Rasterfenster.** Die drei Pakete B078-168, B078-176 und B078-184 erstrecken sich nördlich des bisherigen Tellus-Streifens. Von 48 Ansichten sind 34 vollständig und zwölf teilweise belegt. Bei V078-168 und V078-169 fehlt der Rechtsblick vollständig. Die gültige Eingangsfläche nimmt um 158.669 km² zu. 217.849 beidseitige Schablonenprüfungen, die Feinsuche und die Modulprüfung liefern hier keine Meldung. Die [23 inneren Nähte](band-seams.json) ergeben weitere 9.109 Paarprüfungen und 1.184 fehlende Vergleiche. Diese Zusatzprobe erhöht weder die Fläche noch den Standardzähler.
@@ -24,7 +26,7 @@ Die Zeilen sind aufeinanderfolgende Gesamtstände. Eine Stelle kann viele Schabl
 
 ![Vergleich der sechs Korrelationen und der 25 Nachbarlagen](A19.svg)
 
-In allen 132 Fenstern zusammen melden die Standardsuche drei und die Feinsuche einschließlich dieser drei sieben einseitige Pyramidenformen. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
+In allen 140 Fenstern zusammen melden die Standardsuche drei und die Feinsuche einschließlich dieser drei sieben einseitige Pyramidenformen. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
 
 ## Erweiterte Nachprüfung
 

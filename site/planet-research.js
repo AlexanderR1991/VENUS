@@ -210,6 +210,27 @@ function researchRecords(data, lang, images) {
           box.append(node("p", t("Die dritte Ansicht im Stereomosaik erreicht hier 0,10345. Alle 25 getesteten Positionen bleiben unter der Schwelle.",
             "The stereo mosaic scores 0.10345 here. All 25 tested positions remain below the threshold."), "quiet"));
         }
+        if (row.stereo) {
+          const s = row.stereo;
+          const here = s.central == null
+            ? t("Im Stereomosaik fehlen hier Daten.", "Stereo mosaic data are incomplete here.")
+            : t("Das Stereomosaik ergibt an derselben Stelle ", "At the same position the stereo mosaic scores ") + fmt(s.central) + ".";
+          const nearby = s.tested ? t(" Höchster Wert in ", " Highest score across ") + s.tested +
+            t(" Lagen einschließlich der Mitte bei bis zu 150 m Versatz je Achse · ",
+              " positions up to 150 m along each axis, including the centre when available · ") + fmt(s.maximum) + "." : "";
+          box.append(node("p", here + nearby, "quiet"));
+          if (id === "V078-211") {
+            const a = node("a"), image = node("img");
+            a.href = image.src = "media/radar/V078-211.svg";
+            image.alt = t("Links und Stereo in zwei Maßstäben. Orange markiert die Schablone. Keine der 25 Lagen je Bild erreicht 0,65. Zum Vergrößern öffnen.",
+              "Left and stereo views at two scales. The orange square is the template. None of the 25 positions in either view reaches 0.65. Open to enlarge (German labels).");
+            image.width = 1000;
+            image.height = 1344;
+            a.append(image);
+            box.append(a, links(["survey/B078-208.md", t("Bericht zu den acht Fenstern", "Survey report (German)")]));
+          }
+          box.append(links([s.source, t("Stereomessung", "Stereo measurements")]));
+        }
         if (id.startsWith("LN04-")) {
           const a = node("a"), image = node("img");
           a.href = image.src = "media/radar/LN04.png";

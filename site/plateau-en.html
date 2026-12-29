@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VENUS · From Giza to Venus</title>
+<meta name="description" content="What can we still recognise from space when all that remains of a structure is its shape?">
+<meta name="theme-color" content="#090e11">
+<meta property="og:title" content="VENUS · From Giza to Venus">
+<meta property="og:description" content="What can we still recognise from space when all that remains of a structure is its shape?">
+<meta property="og:image" content="https://alexanderr1991.github.io/VENUS/media/globe.webp">
+<link rel="alternate" hreflang="de" href="plateau.html">
+<link rel="icon" href="media/globe.webp">
+<link rel="stylesheet" href="journey.css">
+<script>
+  // Old bookmarks, including radar selections, retain the query and fragment.
+  function redirectStudy() {
+    if (location.hash && !/^#(gizeh|nil|zawyet|cheops|form|planeten|terra|welt|reise|archiv)(\/[-a-z0-9]+)?$/.test(location.hash))
+      location.replace('search.html'+location.search+location.hash)
+  }
+  redirectStudy()
+  addEventListener('hashchange',redirectStudy)
+</script>
+<script type="module" src="journey.js"></script>
+</head>
+<body>
+<a class="skip" href="#welt">Skip to model</a>
+<header><nav class="wrap">
+  <a class="brand" href="en.html"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M12 7c14 2 19 18 12 27M18 5c12 4 17 18 11 27M7 13c14 1 17 16 11 22"/><circle cx="30" cy="9" r="2" fill="currentColor"/></svg>VENUS</a>
+  <a href="#reise">Research</a>
+  <a href="en.html#radar">Venus globe</a>
+  <a class="join" href="search.html#mitmachen">Take part ›</a>
+  <a id="language" href="plateau.html" hreflang="de">DE</a>
+</nav></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>From Giza to Venus<i>.</i></h1>
+    <p>What can we still recognise from space when all that remains of a structure is its shape?</p>
+  </div>
+  <section id="welt" aria-label="Interactive 3D world">
+    <nav id="chapters" aria-label="3D views">
+        <a href="#gizeh" data-scene="gizeh">Plateau</a>
+        <a href="#nil" data-scene="nil">Nile Delta</a>
+        <a href="#zawyet" data-scene="zawyet">Granite vat</a>
+        <a href="#cheops" data-scene="cheops">Inside Khufu</a>
+        <a href="#form" data-scene="form">Shape</a>
+        <a href="#planeten" data-scene="planeten">Planets</a>
+        <a href="#terra" data-scene="terra">Earth relief</a>
+      <a href="en.html#radar">Venus ›</a>
+    </nav>
+    <div class="scene">
+      <div id="viewport">
+        <canvas id="model" tabindex="0" aria-label="3D model. Arrow keys rotate, plus and minus zoom, Home resets."></canvas>
+        <div id="pins"></div>
+        <div id="legend"></div>
+        <div class="instruments"><button id="closer" aria-label="Zoom in" title="Zoom in">+</button><button id="further" aria-label="Zoom out" title="Zoom out">−</button><button id="north" aria-label="Plan view, north up" title="Plan view, north up">N↑</button><button id="reset" aria-label="Reset view" title="Reset view">↺</button><button id="expand" aria-label="Toggle large view" title="Toggle large view">⛶</button></div>
+        <div class="axis"><span id="azimuth">↑</span> N</div>
+        <div id="scale"></div>
+      </div>
+      <aside>
+        <div aria-live="polite">
+          <small id="kind">GIZA 07 · 3D</small>
+          <h2 id="heading">Two almost equal steps</h2>
+          <p id="copy">Each distance between centres measures about 2.11 times the base side of the first pyramid in that pair.</p>
+        </div>
+        <div id="extras"></div>
+        <div id="sources" class="refs"><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/giza.md">Measurements <span aria-hidden="true">›</span></a></div>
+        <label id="selectWrap"><select id="station" aria-label="Choose a detail"></select></label>
+      </aside>
+    </div>
+  </section>
+  <div class="help"><span>Drag to rotate · Shift-drag to pan · Pinch or ± to zoom</span>
+    <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/plateau/README.md">Model data and limits <span aria-hidden="true">›</span></a></div>
+  <section id="reise">
+    <div class="section-title"><h2>The path to Venus</h2><a href="search.html#geschichte">Our story ›</a></div>
+    <div class="stories">
+    <article id="idee">
+      <a class="photo" href="search.html#zuhause"><img loading="lazy" src="media/zuhause.jpg" alt="Planetary orbits drawn by Jelitto"></a>
+      <div><small>01 · The drawing</small><h3>Why Venus?</h3>
+      <p>Hans Jelitto drew planetary orbits over a section of the Great Pyramid. Our search began where he placed Venus.</p>
+      <div class="refs"><a href="search.html#zuhause">Drawing · CC BY-NC-SA 4.0 <span aria-hidden="true">›</span></a> <a href="#planeten">Compare volumes <span aria-hidden="true">›</span></a></div></div>
+    </article>
+    <article id="test">
+      <a class="photo" href="en.html#radar"><img loading="lazy" src="media/globe.webp" alt="Venus from Magellan data"></a>
+      <div><small>02 · The prediction</small><h3>Where would the third pyramid be?</h3>
+      <p>Two squares predict where a third should fall. No pattern passed the Giza test in seven radar regions of Venus.</p>
+      <div class="refs"><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/giza.md">Giza test <span aria-hidden="true">›</span></a> <a href="en.html#radar">14 radar windows <span aria-hidden="true">›</span></a> <a href="en.html#kreuzungen">20 pattern tests <span aria-hidden="true">›</span></a></div></div>
+    </article>
+    <article id="ufer">
+      <a class="photo" href="en.html#wasser"><img loading="lazy" src="media/ocean.png" alt="A model ocean on Venus"></a>
+      <div><small>03 · Water</small><h3>Do patterns cluster on the coast?</h3>
+      <p>Spreading a 310 m layer of water across Venus would flood 58.8% of the mapped terrain. Across 389 fields we find no clear concentration along model coasts.</p>
+      <div class="refs"><a href="en.html#wasser">Change water level <span aria-hidden="true">›</span></a> <a href="search.html#sonne">The young Sun <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/water/README.md">Coast test <span aria-hidden="true">›</span></a></div></div>
+    </article>
+    <article id="maxwell">
+      <a class="photo" href="search.html#messung"><img loading="lazy" src="media/a3.jpg" alt="A3 in the Maxwell Montes radar image"></a>
+      <div><small>04 · Maxwell Montes</small><h3>Two directions, 87° apart</h3>
+      <p>The pattern holds in nine crops of one image. Neither of the two direction pairs we tested repeated in full across 28 new comparison fields.</p>
+      <div class="refs"><a href="search.html#messung">Inspect A3 <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/east-west/README.md">Control <span aria-hidden="true">›</span></a> <a href="en.html?bild=BETA-N&amp;spur=1#radar">Beta Regio <span aria-hidden="true">›</span></a></div></div>
+    </article>
+    </div>
+    <div class="next"><div><small>Next observation</small>
+      <h2>Does anyone have a telescope?</h2>
+      <p>We need an independent radar view of A3 from another angle.</p></div>
+      <a href="search.html#mitmachen">Take part →</a>
+    </div>
+    <div class="tribute"><a href="jelitto-en.html">For Hans Jelitto <small>1955 – 2026</small></a>
+      <p>Hans, thank you for sending us on this journey.</p>
+      <a href="jelitto-en.html#werk">173 works <span aria-hidden="true">›</span></a></div>
+    <details id="archiv"><summary>More projects and studies</summary><div class="refs"><a href="en.html?kreuz=ATLA-2#kreuzungen">Crossbars in Atla ›</a> <a href="https://github.com/AlexanderR1991/GIZA">GIZA · Blender <span aria-hidden="true">›</span></a> <a href="https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#human-computer">The Human Computer <span aria-hidden="true">›</span></a> <a href="https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#sternprobe">Star test <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/plateau/form.md#wiederholung">Fractals <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/TERRA">TERRA <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/pyramids.md">Pyramid search <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/giza-edges/README.md">Edges <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/compass/README.md">North test <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/lines/README.md">Pattern detection <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/motifs/README.md">28 strips <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/arecibo/README.md">Arecibo <span aria-hidden="true">›</span></a> <a href="VENUS-01.html">Atlas 01 <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/README.md">All studies <span aria-hidden="true">›</span></a></div></details>
+  </section>
+</main>
+<footer class="wrap"><a href="en.html#register">Index</a> <a href="https://github.com/AlexanderR1991/VENUS">GitHub <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/site/CREDITS.md">Sources and licences <span aria-hidden="true">›</span></a><a href="#welt">Back to the model ↑</a></footer>
+</body>
+</html>

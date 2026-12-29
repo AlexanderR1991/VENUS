@@ -1,8 +1,24 @@
-# VENUS · Von Gizeh zur Venus
+# VENUS · Was erkennt man aus dem All?
 
-[**Das Plateau in 3D**](https://alexanderr1991.github.io/VENUS/) · [Nildelta](https://alexanderr1991.github.io/VENUS/#nil) · [Granitwanne](https://alexanderr1991.github.io/VENUS/#zawyet/vessel) · [Cheops im Schnitt](https://alexanderr1991.github.io/VENUS/#cheops) · [Planetenvergleich](https://alexanderr1991.github.io/VENUS/#planeten) · [Alle Modelle und Quellen](research/plateau/)
+[**Venus erkunden**](https://alexanderr1991.github.io/VENUS/) · [English edition](https://alexanderr1991.github.io/VENUS/en.html) · [Register mit allen Themen](https://alexanderr1991.github.io/VENUS/#register)
 
-[**Hat jemand ein Teleskop?**](https://alexanderr1991.github.io/VENUS/suche.html) · [Unsere Geschichte](https://alexanderr1991.github.io/VENUS/#geschichte) · [Zuhause 🏠](https://alexanderr1991.github.io/VENUS/#zuhause) · [English](https://alexanderr1991.github.io/VENUS/en.html)
+Könnten wir auf einem fremden Planeten die Form von Gizeh erkennen? Wir suchen in den Radardaten der Raumsonde Magellan nach Pyramidenformen, Gittern und regelmäßigen Abständen. Was aus einer Richtung auffällt, prüfen wir in benachbarten Feldern und aus anderen Blickwinkeln. Bisher liefert die Suche keinen belastbaren Hinweis auf Bauwerke oder eine frühere Zivilisation.
+
+## Die Expedition
+
+| Kapitel | Selbst ausprobieren | Messberichte und Quellen |
+| --- | --- | --- |
+| [01 · Die Frage](https://alexanderr1991.github.io/VENUS/#aufbruch) | Wie führt eine Zeichnung von Gizeh zur Venus? | [Hans Jelitto](research/jelitto/) · [Das Plateau](research/plateau/) · [Das dritte Quadrat](research/giza.md) |
+| [02 · Maßstab](https://alexanderr1991.github.io/VENUS/#massstab) | Vergrößere Cheops bis zur kleinsten Schablone im Radarbild. | [Pyramiden und Gitter](research/layers/) · [Kontrollbilder](research/lines/) · [Kanten](research/giza-edges/) |
+| [03 · Gegenblick](https://alexanderr1991.github.io/VENUS/#gegenblick) | Verschiebe die Trennlinie über Tellus T13. | [Beide Blickrichtungen](research/paired/) · [Kreuzungen](research/crossings/) · [Beta Regio](research/beta/) |
+| [04 · Wasser](https://alexanderr1991.github.io/VENUS/#meere) | Flute die Senken im heutigen Höhenmodell. | [Die Modellküste](research/water/) · [Die junge Sonne](https://alexanderr1991.github.io/VENUS/suche.html#sonne) |
+| [05 · Mitforschen](https://alexanderr1991.github.io/VENUS/#ausblick) | Prüfe den Winkel bei Maxwell Montes A3. | [Erste Messung](research/README.md) · [Nachbarstreifen](research/east-west/) · [Weitere Radarkarten](research/arecibo/) |
+
+## Gizeh und der Nil
+
+[**Das Plateau in 3D**](https://alexanderr1991.github.io/VENUS/plateau.html) · [Nildelta](https://alexanderr1991.github.io/VENUS/plateau.html#nil) · [Granitwanne](https://alexanderr1991.github.io/VENUS/plateau.html#zawyet/vessel) · [Cheops im Schnitt](https://alexanderr1991.github.io/VENUS/plateau.html#cheops) · [Planetenvergleich](https://alexanderr1991.github.io/VENUS/plateau.html#planeten) · [Alle Modelle und Quellen](research/plateau/)
+
+[**Hat jemand ein Teleskop?**](https://alexanderr1991.github.io/VENUS/suche.html) · [Unsere Geschichte](https://alexanderr1991.github.io/VENUS/suche.html#geschichte) · [Zuhause 🏠](https://alexanderr1991.github.io/VENUS/suche.html#zuhause) · [English](https://alexanderr1991.github.io/VENUS/en.html)
 
 [**Für Hans Jelitto · 1955–2026**](https://alexanderr1991.github.io/VENUS/jelitto.html) · [Seine Arbeiten](research/jelitto/) · [Drei Rechnungen](research/jelitto/rechnung.md)
 
@@ -10,9 +26,19 @@ In seiner Zeichnung der Cheops-Pyramide blieb unser Blick an einem Wort hängen.
 
 Wir suchen eine zweite Radaransicht von Maxwell Montes A3. Die [öffentliche Seite](site/) erzählt den Weg von der ersten Frage in Gizeh bis zu den Kontrollen. [Bildnachweise und Lizenzen](site/CREDITS.md).
 
-[**Radarbilder auf dem Planeten**](https://alexanderr1991.github.io/VENUS/#radar) · [Direkt zum Nordrand von Ovda](https://alexanderr1991.github.io/VENUS/VENUS-01.html#PIA00242) · [Training und Kontrollbilder](research/lines/) · [Nordprobe mit Gizeh](research/compass/)
+## Radaratlas und Suchfläche
 
-**Die Farben zeigen, welche Aufnahmen Vera besonders spannend findet.** Orange bleibt einem möglichen Durchbruch vorbehalten. Lila markiert die beiden außergewöhnlichsten Aufnahmen, Blau weitere auffällige Formen. Grün steht für lehrreiche Bilder, an denen wir die Erkennung prüfen können. Weiß steht für offene Fragen und Grau für Vergleichsbilder. Die Begründung erscheint beim Auswählen eines Punkts. [Alle Bewertungen](site/media/radar/ratings.json)
+Der [Scanfortschritt](research/scan-progress.md) bezieht sich auf den Anteil der gesamten Venusoberfläche, den die aktuelle Pyramiden- und Gittersuche geprüft hat. Überlappungen zählen nur einmal. Die Filter ändern die sichtbaren Ergebnisse, die geprüfte Fläche bleibt gleich.
+
+[**Venusatlas · alle Ebenen**](https://alexanderr1991.github.io/VENUS/#radar) · [Direkt zum Nordrand von Ovda](https://alexanderr1991.github.io/VENUS/VENUS-01.html#PIA00242) · [Training und Kontrollbilder](research/lines/) · [Nordprobe mit Gizeh](research/compass/)
+
+Der Globus und die Weltkarte teilen sich eine Ergebnisliste. 14 Radaraufnahmen, 20 Kreuzungen, das manuell markierte Atla-Paar und 19 [Vergleiche der Querlinien](https://github.com/AlexanderR1991/VENUS/tree/68c1ca798c3ce12728c3ab0389d10384a22ba7e8/research/atla-pairs) ergeben **54 Bewertungen**. Dasselbe Bild kann in mehreren Prüfungen vorkommen. Eine Zahl im Punkt zählt die benachbarten Ergebnisse auf dem Bildschirm. Der farbige Rand zeigt die enthaltenen Bewertungen. Über die Gruppe im Bildbericht kannst du sie einzeln öffnen.
+
+Wähle Farben und Messreihen oder suche nach einem Ort oder einer Bildnummer. Die Häkchen neben den Einträgen schalten einzelne Markierungen aus und ein. **Weitere Messreihen** ergänzt die Pyramidensuche, 56 Richtungsfelder, den Küstenvergleich mit 389 Feldern und drei Modellküsten. Rauten stehen für Daten ohne Farbwertung. Die Höhe der gewählten Rasterzelle bezieht sich bei 0 m auf die Referenzkugel, sonst auf den Modellpegel. Die Küstenzonen sind nur für 100, 310 und 500 m ausgewertet.
+
+Nach Änderungen an den Messberichten aktualisiert `python tools/planet_context.py --write` die zusätzlichen Messpunkte und Abbildungen. Mit `python tools/planet_context.py --check` lässt sich der Export prüfen. Die Messwerte stammen aus den jeweiligen Originalrastern. Unverortete Fotos bleiben im Messbericht.
+
+**Die Farben zeigen, welche Aufnahmen Vera besonders spannend findet.** Orange bleibt einem möglichen Durchbruch vorbehalten. Lila markiert die beiden außergewöhnlichsten Aufnahmen, Blau weitere auffällige Formen. Grün steht für lehrreiche Bilder, an denen wir die Erkennung prüfen können. Weiß steht für offene Fragen und Grau für Vergleichsbilder. Die Begründung erscheint beim Auswählen eines Punkts. [Bildbewertungen](site/media/radar/ratings.json) · [Kreuzungen und Atla](site/media/radar/crossings.json) · [Querlinien](site/media/radar/atla-pairs.json)
 
 Die Linien im Radarbild lassen sich ein- und ausblenden. Wähle eine Linie aus, um ihre Länge und Richtung zu sehen. Die Vorschläge beruhen auf Bildkontrast. Der Detektor markiert 46 gerade Stücke in elf der 14 Fenster. Alle drei neuen Fenster sind benachbarte Ausschnitte desselben Radarmosaiks.
 
@@ -20,7 +46,7 @@ Die Linien im Radarbild lassen sich ein- und ausblenden. Wähle eine Linie aus, 
 
 [**Mustersuche auf dem Globus**](https://alexanderr1991.github.io/VENUS/?kreuz=PIA00147-B3-external#kreuzungen) · [Zwei kurze Querlinien in Atla](https://alexanderr1991.github.io/VENUS/?kreuz=ATLA-2#kreuzungen) · [Messverfahren, Gegenproben und Grenzen](research/crossings/)
 
-Der Reiter **Mustersuche** zeigt pro Radarfenster die stärkste geprüfte Stelle. In 14 bekannten und sechs benachbarten Fenstern erreicht keine Kreuzung die gewählte Schwelle. Südlich von Alpha Regio bleibt eine offene Frage (weiß), 19 Punkte dienen zum Vergleich (grau). Der grüne Punkt in Atla ist ein getrenntes, von Hand markiertes Lernbeispiel. Bei Adivar und Maat Mons lässt sich dieselbe Schablone im Gegenblick prüfen. Die ursprünglichen Bildfarben, 46 Linien und der Offline-Atlas bleiben unverändert.
+Die Ebene **Kreuzungen** zeigt pro Radarfenster die stärkste geprüfte Stelle. In 14 bekannten und sechs benachbarten Fenstern erreicht keine Kreuzung die gewählte Schwelle. Südlich von Alpha Regio bleibt eine offene Frage (weiß), 19 Punkte dienen zum Vergleich (grau). Der grüne Punkt in Atla ist ein getrenntes, von Hand markiertes Lernbeispiel. Bei Adivar und Maat Mons lässt sich dieselbe Schablone im Gegenblick prüfen. Die ursprünglichen Bildfarben, 46 Linien und der Offline-Atlas bleiben unverändert.
 
 ### Wo geht die helle Linie weiter?
 
@@ -28,9 +54,13 @@ Der Reiter **Mustersuche** zeigt pro Radarfenster die stärkste geprüfte Stelle
 
 Im Nordfenster bei Beta Regio biegt das helle Band ab. Die gerade Verlängerung aus dem [Ausgangsbild](https://alexanderr1991.github.io/VENUS/?bild=PIA00205&spur=1#radar) verfehlt es. Eine nach Sichtung entwickelte Suche verfolgt dort zehn Teilstücke mit zusammen rund 30,3 km. Im Osten und Südosten reicht der Kontrast für diese Methode nicht aus. Wähle im Atlas **Alle vier Fenster**, um die Prognose in Gold und die lokal verfolgten Abschnitte in Türkis zu vergleichen. Bei der separaten Suche nach der Anordnung von Gizeh bleibt selbst das stärkste Paar unter der Schwelle.
 
+### Wasser auf dem heutigen Relief
+
 [**Venus mit Wasser**](https://alexanderr1991.github.io/VENUS/#wasser) · [Küstenvergleich mit 389 Radarfeldern](research/water/) · [Drei Markierungen in Maxwell Montes](research/maxwell-scale/) · [Suche in 28 Streifen](research/motifs/) · [Fünf Arecibo-Karten](research/arecibo/)
 
 Mit einer angenommenen globalen Wasserschicht von 310 m liegen 58,8 % des erfassten heutigen Reliefs unter Wasser. Das Modell zeigt drei flache Küstenregionen. Wir finden in dieser Stichprobe keine klare Häufung der gesuchten Muster am Modellufer und keine Belege für Städte.
+
+### Offline-Atlas und 3D-Modell
 
 **14 Messfenster auf der Venus, vom Planeten bis zu einzelnen Radaraufnahmen.** Der Globus verbindet Magellans Radarbilder mit getrennt gemessenen Höhen. In den sieben ursprünglichen Gebieten kannst du 56 Felder ansteuern und bei Maat Mons und Adivar zwischen zwei Radarblicken umschalten.
 
@@ -102,6 +132,8 @@ Die Koordinaten sind planetozentrisch und ostpositiv. Das Raster beginnt bei −
 [Quellen, Prüfsummen und Transformationen](atlas/sources.json) · [Koordinaten der Fenster](atlas/registered.json) · [Prüfplan](docs/search-plan.md) · [Grenzen der Interpretation](docs/pruefung.md) · [Messwerte als CSV](research/results.csv)
 
 ## Reproduzieren
+
+Die [deutsche](site/index.html) und die [englische Ausgabe](site/en.html) teilen sich den Atlas mit den beiden Forschungsseiten. Nach Änderungen an den Bedienelementen in [suche.html](site/suche.html) oder [search.html](site/search.html) synchronisiert `python tools/compose_atlas.py --write` die Startseiten. Ohne `--write` prüft der Befehl die Übereinstimmung. [Das Register](site/guide.js) verbindet die Kapitel mit den Berichten, Daten, Werkzeugen und externen Projekten. Bestehende Forschungsdateien behalten ihre Pfade.
 
 Die ausgelieferten Karten genügen für die Auswertung. Für die verwendeten Python-Pakete und Tests stehen die Befehle in den [Workflows](.github/workflows). Die Datenerzeugung ist manuell startbar. Für das Aktualisieren zuerst die Bilddaten, dann die Mustersuche, dann die Tests der Nachbarstreifen und zum Schluss die beiden Modelle bauen. Die Prüfung des Atlas läuft bei Änderungen automatisch.
 

@@ -61,3 +61,9 @@ The map uses 20 registered FMAP windows and two opposite looks. The PNG copies r
 - [Nile Delta sources and attribution](../research/plateau/nil.md). Natural Earth, Mapzen Terrain Tiles, ETOPO1 (NOAA), SRTM and GMTED2010 (USGS). The relief is exaggerated 20×. The branch lines indicate modern geography.
 - [Three.js 0.160.1](https://www.npmjs.com/package/three/v/0.160.1) · [MIT licence](vendor/three-LICENSE.txt). Unmodified build served locally. The software renderer in `software.js` uses the same scene data.
 - [Detailed excavation viewer from Vera](https://github.com/AlexanderR1991/Vera/tree/bd0b523febe7e534dd1c1f30cfd86ea595f6b7c7/public/research/zawyet) · AlexanderR1991. Geometry, renderings, textures and six viewpoints at the cited revision. VENUS adds return navigation. This separate view loads on demand.
+
+## Venusatlas / Venus atlas
+
+- [Querlinien aus Atla / Atla crossbars](https://github.com/AlexanderR1991/VENUS/tree/68c1ca798c3ce12728c3ab0389d10384a22ba7e8/research/atla-pairs) · The unchanged [map data](media/radar/atla-pairs.json) from that revision use the FMAP windows credited above.
+- [T13](../research/paired/T13.svg) · Magellan, NASA/JPL and USGS FMAP, left and right looks and the stereo mosaic. The plate shows three renderings of the original data with and without the template. Chapter 03 reuses its two 80 × 80 radar crops and template at the same coordinates. The divider changes only which view is visible. [Processing and sources](../research/paired/README.md).
+- [Additional points](media/radar/context.json) · [Export](../tools/planet_context.py) from the [direction tests](../research/results.json), [coastal comparison](../research/water/survey.json), [shape tests](../research/layers/) and [paired radar tests](../research/paired/). These map entries do not carry a colour rating.

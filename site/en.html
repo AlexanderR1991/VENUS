@@ -3,113 +3,352 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VENUS · From Giza to Venus</title>
-<meta name="description" content="What can we still recognise from space when all that remains of a structure is its shape?">
-<meta name="theme-color" content="#090e11">
-<meta property="og:title" content="VENUS · From Giza to Venus">
-<meta property="og:description" content="What can we still recognise from space when all that remains of a structure is its shape?">
+<title>VENUS · Explore the planet</title>
+<meta name="description" content="Turn Venus, explore Magellan radar images and see how a possible pyramid shape holds up from another angle.">
+<meta name="theme-color" content="#070c11">
+<meta property="og:title" content="VENUS · Explore the planet">
+<meta property="og:description" content="Turn Venus, explore Magellan radar images and see how a possible pyramid shape holds up from another angle.">
 <meta property="og:image" content="https://alexanderr1991.github.io/VENUS/media/globe.webp">
 <link rel="alternate" hreflang="de" href="index.html">
 <link rel="icon" href="media/globe.webp">
-<link rel="stylesheet" href="journey.css">
+<link rel="preload" as="image" href="media/gtdr.png">
+<link rel="stylesheet" href="venus.css">
+<link rel="stylesheet" href="planet.css">
+<link rel="stylesheet" href="tellus.css">
+<link rel="stylesheet" href="book.css">
 <script>
-  // Old bookmarks, including radar selections, retain the query and fragment.
-  function redirectStudy() {
-    if (location.hash && !/^#(gizeh|nil|zawyet|cheops|form|planeten|terra|welt|reise|archiv)(\/[-a-z0-9]+)?$/.test(location.hash))
-      location.replace('search.html'+location.search+location.hash)
+  const $=id=>document.getElementById(id);
+  const de=document.documentElement.lang==="de";
+  function followBookmark(){
+    const h=location.hash;
+    if(!h)return;
+    const plateau=/^#(gizeh|nil|zawyet|cheops|form|planeten|terra|welt|reise|archiv)(\/[-a-z0-9]+)?$/.test(h);
+    if(plateau)location.replace((de?"plateau.html":"plateau-en.html")+location.search+h);
+    // Keep links to controls and field notes that remain exclusive to the lab.
+    else if(document.readyState!=="loading"&&!document.getElementById(h.slice(1)))
+      location.replace((de?"suche.html":"search.html")+location.search+h);
   }
-  redirectStudy()
-  addEventListener('hashchange',redirectStudy)
+  followBookmark();
+  addEventListener("DOMContentLoaded",followBookmark);
+  addEventListener("hashchange",followBookmark);
 </script>
-<script type="module" src="journey.js"></script>
+<script defer src="water-model.js"></script>
+<script defer src="planet-research.js"></script>
+<script defer src="planet-atlas.js"></script>
+<script defer src="planet.js"></script>
+<script type="module" src="book.js"></script>
+<script type="module" src="tellus.js"></script>
 </head>
-<body>
-<a class="skip" href="#welt">Skip to model</a>
-<header><nav class="wrap">
-  <a class="brand" href="en.html"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M12 7c14 2 19 18 12 27M18 5c12 4 17 18 11 27M7 13c14 1 17 16 11 22"/><circle cx="30" cy="9" r="2" fill="currentColor"/></svg>VENUS</a>
-  <a href="#reise">Research</a>
-  <a href="search.html#radar">Venus globe</a>
-  <a class="join" href="search.html#mitmachen">Take part ›</a>
-  <a id="language" href="index.html" hreflang="de">DE</a>
-</nav></header>
-<main class="wrap">
-  <div class="intro">
-    <h1>From Giza to Venus<i>.</i></h1>
-    <p>What can we still recognise from space when all that remains of a structure is its shape?</p>
-  </div>
-  <section id="welt" aria-label="Interactive 3D world">
-    <nav id="chapters" aria-label="3D views">
-        <a href="#gizeh" data-scene="gizeh">Plateau</a>
-        <a href="#nil" data-scene="nil">Nile Delta</a>
-        <a href="#zawyet" data-scene="zawyet">Granite vat</a>
-        <a href="#cheops" data-scene="cheops">Inside Khufu</a>
-        <a href="#form" data-scene="form">Shape</a>
-        <a href="#planeten" data-scene="planeten">Planets</a>
-        <a href="#terra" data-scene="terra">Earth relief</a>
-      <a href="search.html#radar">Venus ›</a>
-    </nav>
-    <div class="scene">
-      <div id="viewport">
-        <canvas id="model" tabindex="0" aria-label="3D model. Arrow keys rotate, plus and minus zoom, Home resets."></canvas>
-        <div id="pins"></div>
-        <div id="legend"></div>
-        <div class="instruments"><button id="closer" aria-label="Zoom in" title="Zoom in">+</button><button id="further" aria-label="Zoom out" title="Zoom out">−</button><button id="north" aria-label="Plan view, north up" title="Plan view, north up">N↑</button><button id="reset" aria-label="Reset view" title="Reset view">↺</button><button id="expand" aria-label="Toggle large view" title="Toggle large view">⛶</button></div>
-        <div class="axis"><span id="azimuth">↑</span> N</div>
-        <div id="scale"></div>
+<body class="book" id="atlas">
+<a class="skip" href="#aufbruch">Skip to the story</a>
+<header class="mast">
+  <nav class="horizon" aria-label="Main navigation">
+    <a class="brand" href="#atlas"><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="21" cy="21" r="13.8"/><path d="M17 8q18 5 10 25M9 29q-5 5-6 2C-1 24 40 4 39 11c0 3-7 9-16 13S10 30 9 29"/><circle cx="33" cy="12" r="2" fill="currentColor"/></svg>VENUS</a>
+    <a href="#aufbruch">Expedition</a><a href="plateau-en.html" class="giza">Giza in 3D</a>
+    <a href="#register">Index</a><a href="https://github.com/AlexanderR1991/VENUS" class="repo">GitHub</a>
+    <a class="lang" href="index.html" hreflang="de" lang="de" aria-label="Auf Deutsch lesen">DE</a>
+  </nav>
+</header>
+<main>
+<section class="hydro" id="wasser" aria-labelledby="hydro-title">
+  <canvas aria-hidden="true" id="stars"></canvas>
+  <div class="horizon" id="radar">
+    <span id="kreuzungen"></span>
+    <h1 id="hydro-title" class="sr">Explore Venus · Interactive radar atlas</h1>
+    <div class="world">
+      <div class="flight">
+        <button id="open-filters" aria-haspopup="dialog" aria-controls="filters" disabled>
+          <svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18"/><g fill="#08101a"><circle cx="7" cy="5" r="2"/><circle cx="15" cy="11" r="2"/><circle cx="8" cy="17" r="2"/></g></svg>
+          Places &amp; filters <span id="shown"></span>
+        </button>
+        <!-- orbit -->
+<figure class="orbital">
+          <div class="switcher" hidden>
+            <button type="button" id="globe-view" aria-pressed="true">Globe</button>
+            <button type="button" id="flat-view" aria-pressed="false">World map</button>
+            <button type="button" id="default-view">↺ Reset</button>
+          </div>
+          <div class="sphere">
+            <div id="projection">
+              <img src="media/ocean.png" id="still" width="520" height="520" alt="Model of Venus with a 310 m global water layer. Bright coasts surround brown uplands.">
+              <canvas id="ocean" width="680" height="680" hidden tabindex="0" role="img" aria-label="Use arrow keys to rotate the globe and Home to reset."></canvas>
+            </div>
+          </div>
+          <button type="button" id="jump-to-record" hidden></button>
+          <p id="move" class="quiet">Magellan GTDR · Simulated colour and light</p>
+          <div id="scan-progress" hidden>
+            <div class="scan-heading">
+              <span id="scan-label">Surface of Venus scanned</span>
+              <strong id="scan-percent"></strong>
+            </div>
+            <div id="scan-track" role="progressbar" aria-labelledby="scan-label" aria-describedby="scan-scope" aria-valuemin="0" aria-valuemax="100">
+              <span></span>
+            </div>
+            <details>
+              <summary><span id="scan-scope">Pyramids &amp; grids · <span id="scan-area"></span></span><span class="scan-more">Details</span></summary>
+              <div id="scan-zoom" aria-hidden="true">
+                <span>0 %</span><span>First percent · enlarged</span><span>1 %</span>
+                <div><span></span></div>
+              </div>
+              <p>The search covered <b id="scan-count"></b> radar windows. The percentage refers to the entire surface of Venus. Each area counts once, even with multiple viewing angles. Gaps and images without precise map locations are excluded.</p>
+              <p>The area includes valid radar data. Near the edges, the search can miss larger shapes. <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/scan-progress.md">Method ↗</a></p>
+            </details>
+          </div>
+          <div class="tide" hidden>
+            <div class="readout">
+              <label for="water-depth">Model water layer</label>
+              <output id="depth" for="water-depth">310 m</output>
+              <span id="water-cover">58.8% sea</span>
+            </div>
+            <div class="tide-track">
+              <button type="button" data-gel="0" aria-label="Remove water">0 m</button>
+              <input id="water-depth" type="range" min="0" max="700" step="10" value="310" disabled aria-describedby="gel" aria-controls="ocean">
+              <button type="button" data-gel="700" aria-label="700 metre water layer">700 m</button>
+            </div>
+          </div>
+          <div class="notches"><span>Presets</span><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button></div>
+          <p id="local-height" class="quiet" hidden></p>
+          <figcaption class="key"><span>Water</span><span>Land</span><span>Data gap</span></figcaption>
+        </figure>
+<!-- /orbit -->
       </div>
-      <aside>
-        <div aria-live="polite">
-          <small id="kind">GIZA 07 · 3D</small>
-          <h2 id="heading">Two almost equal steps</h2>
-          <p id="copy">Each distance between centres measures about 2.11 times the base side of the first pyramid in that pair.</p>
+      <div class="observation">
+      <!-- inspector -->
+<div id="inspector">
+          <div id="selection" hidden>
+            <div class="selection-top">
+              <span id="record-type" class="eyebrow"></span>
+              <button type="button" id="previous" aria-label="Previous result">←</button>
+              <button type="button" id="next" aria-label="Next result">→</button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <h2 id="record-name" tabindex="-1"></h2>
+              <div class="plate-head"><b id="record-grade"></b><span id="record-position"></span></div>
+            </div>
+            <label id="nearby" hidden><span>In this group</span><select id="nearby-pick"></select></label>
+          </div>
+          <div id="no-results" hidden role="status">
+            <h3>No points visible</h3>
+            <p>Change the filters or show places in the list again. The water slider stays active.</p>
+            <button type="button" id="restore">Reset filters</button>
+          </div>
+          <p id="atlas-fallback">Loading the map. <a href="VENUS-01.html">Open offline atlas ↗</a></p>
+        <div class="console" id="radar-panel" hidden>
+          <div class="radar-tools">
+            <button type="button" id="radar-fmap" aria-pressed="true">FMAP</button>
+            <button type="button" id="radar-jpl" aria-pressed="false">JPL view</button>
+            <button type="button" id="radar-lines-toggle" aria-pressed="true" aria-controls="radar-lines radar-field">Marks</button>
+          </div>
+          <div id="beta-row" hidden>
+            <button type="button" id="beta-toggle" aria-pressed="false" aria-controls="beta-trace">113° test</button>
+            <div id="beta-nav"></div>
+          </div>
+          <div id="radar-plot">
+            <img id="radar-image" alt="" src="media/radar/PIA00149.webp" loading="lazy">
+            <span id="radar-field" aria-hidden="true" hidden></span>
+            <svg id="radar-lines" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
+            <svg id="beta-trace" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
+            <span id="radar-tag" aria-hidden="true" hidden></span>
+          </div>
+          <p id="beta-note" class="quiet" hidden><b>Dashed gold</b> shows the straight projection, <strong>cyan</strong> the sections traced locally. <span id="beta-count"></span> <a class="beta-figure" href="media/beta-verlauf.png" target="_blank" rel="noopener">See the two images together (German labels) ↗</a></p>
+          <div id="radar-values" hidden>
+            <select id="radar-segment" aria-label="Choose a proposed line"></select>
+            <output id="radar-reading" for="radar-segment"></output>
+          </div>
+          <p id="radar-field-note" class="quiet" hidden></p>
+          <p id="radar-method" class="quiet"></p>
+          <p id="radar-why"></p>
+          <div class="radar-links">
+            <a id="radar-atlas" href="VENUS-01.html">Open in 3D atlas ↗</a>
+            <a class="quiet" id="radar-source" href="https://science.nasa.gov/photojournal/">NASA/JPL ↗</a>
+          </div>
         </div>
-        <div id="extras"></div>
-        <div id="sources" class="refs"><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/giza.md">Measurements <span aria-hidden="true">›</span></a></div>
-        <label id="selectWrap"><select id="station" aria-label="Choose a detail"></select></label>
-      </aside>
+        <div class="console" id="cross-panel" hidden>
+          <div class="radar-tools">
+            <button type="button" id="cross-mark" aria-pressed="true" aria-controls="cross-overlay">Marks</button>
+            <button type="button" id="cross-zoom" aria-pressed="false" aria-controls="cross-plot">Detail</button>
+            <button type="button" id="cross-right" aria-pressed="false" aria-controls="cross-plot" hidden>Opposite look</button>
+          </div>
+          <button type="button" id="cross-plot" aria-pressed="false" aria-label="Close-up of the test point">
+            <img id="cross-image" src="media/radar/PIA00201.png" alt="" loading="lazy">
+            <svg id="cross-overlay" aria-hidden="true" preserveAspectRatio="none" hidden></svg>
+            <span id="cross-error" hidden>Radar image unavailable.</span>
+          </button>
+          <p class="quiet" id="cross-caption"></p>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="stats">
+              <div><strong id="cross-score"></strong><span id="score-label">grey levels</span></div>
+              <div><strong id="cross-angle"></strong><span id="angle-label">crossing angle</span></div>
+            </div>
+            <p id="cross-result"></p>
+            <p id="cross-control" class="quiet"></p>
+          </div>
+          <details class="method"><summary>How was this tested?</summary>
+            <p id="cross-explain">Cyan and gold show the two directions we tested. We measured 8 to 29 pixels from the centre, leaving a gap in the middle. Select “Detail” to compare the four arms with and without marks.</p>
+            <p id="bars-explain" hidden>Hide the marks and look at the gap between the bright lines. Both run about 82° from north. Their endpoints were chosen by eye. This does not establish a closed shape.</p>
+            <p id="pairs-explain" hidden>The Atla template reaches 12 grey levels in 5 of 19 windows, as does its mirror image. Blue marks a pair that also beats every control, green one with at least one equally strong control. This search is exploratory.</p>
+          </details>
+          <div class="radar-links"><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/crossings">Method and measurements ↗</a></div>
+        </div>
+        <div class="console" id="water-panel" hidden>
+          <div class="stats" aria-live="polite">
+            <div><strong id="fraction">58.8%</strong>of mapped area wet</div>
+            <div><strong id="level">+832 m</strong>level vs. reference</div>
+          </div>
+          <p class="quiet" id="gel">The layer gives the amount of water if spread evenly. In the model it pools in depressions.</p>
+          <h3>Where might a city fit?</h3>
+          <p>Given a suitable climate and fresh water, flat coastal land might be a starting point. Three examples from the 310 m model stay marked as you move the slider.</p>
+          <div class="places"><button class="place" type="button" aria-pressed="false" disabled><span>1</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>52.3° N · 351.7° E</span><b>+52 m</b></button>
+          <button class="place" type="button" aria-pressed="false" disabled><span>2</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>35.9° N · 238.6° E</span><b>+67 m</b></button>
+          <button class="place" type="button" aria-pressed="false" disabled><span>3</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>55.1° S · 16.6° E</span><b>+57 m</b></button></div>
+          <p class="quiet" id="relative">Height above or below the model waterline · No evidence of cities.</p>
+        </div>
+          <div class="console" id="research-panel" hidden></div>
+        </div>
+<!-- /inspector -->
+      <a class="launch" href="#aufbruch">Why we are looking here <span>↓</span></a>
+      </div>
+    </div>
+    <dialog id="filters" aria-labelledby="filter-title">
+      <form method="dialog" class="dialog-head"><h2 id="filter-title">Places &amp; filters</h2><button aria-label="Close">×</button></form>
+      <!-- filters -->
+<div class="atlas-tools" hidden>
+        <div class="grade-bar" role="group" aria-label="Filter by colour">
+          <div id="grade-filters"></div>
+          <button type="button" id="all-colours">All</button>
+          <button type="button" id="no-colours">None</button>
+        </div>
+        <div class="legend-line">
+          <span>Colours show which patterns Vera finds most intriguing. Their origin remains open.</span>
+          <button type="button" id="clear-filters">Reset filters</button>
+        </div>
+      </div>
+<!-- /filters -->
+      <!-- catalogue -->
+<aside id="catalogue" hidden aria-label="Results and filters">
+          <div class="catalogue-top">
+            <label for="atlas-search">Results</label>
+            <output id="atlas-count" aria-live="polite"></output>
+          </div>
+          <input type="search" id="atlas-search" autocomplete="off" placeholder="Place, pattern or ID">
+          <button type="button" id="extend-search" hidden></button>
+          <details id="layers" open>
+            <summary>Layers and places</summary>
+            <div id="series" role="group" aria-label="Rated results"></div>
+            <details id="more-series">
+              <summary>Other datasets <span id="extras-count"></span></summary>
+              <p class="quiet">Unrated · separate map symbols</p>
+              <div id="extras"></div>
+            </details>
+            <details id="catalogue-list" open>
+              <summary>Locations on the map</summary>
+              <div class="map-actions">
+                <button type="button" id="show-all">Show all</button>
+                <button type="button" id="hide-all">Hide all</button>
+              </div>
+              <div id="atlas-results"></div>
+            </details>
+          </details>
+        </aside>
+<!-- /catalogue -->
+      <form method="dialog" class="dialog-foot"><button>Back to map →</button></form>
+    </dialog>
+  </div>
+</section>
+<nav class="spine" aria-label="Chapters">
+  <a href="#atlas" aria-label="Back to Venus">↑ <b>VENUS</b></a><a href="#aufbruch"><span>01</span> The question</a><a href="#massstab"><span>02</span> Scale</a><a href="#gegenblick"><span>03</span> Second look</a><a href="#meere"><span>04</span> Water</a><a href="#ausblick"><span>05</span> Take part</a><a href="#register">Index</a>
+</nav>
+<div class="pages">
+  <section class="chapter dawn" id="aufbruch">
+    <div class="prologue">
+      <div class="folio">01 &nbsp; / &nbsp; The question</div>
+      <h2>What would remain of us if no one remembered where to look?</h2>
+      <p>Imagine seeing Earth for the first time. No place names, no road map. Just one radar image. Would you recognise Giza?</p>
+      <p>We turned that question around. On Venus we search radar data from the Magellan spacecraft for pyramid shapes and regular grids. We want to see which traces are visible from orbit and how easily terrain can fool us.</p>
+    </div>
+    <div class="spread">
+      <figure class="drawing">
+        <a href="search.html#zuhause"><img loading="lazy" src="media/zuhause.jpg" width="2016" height="3020" alt="Section through the Great Pyramid with planetary orbits"></a>
+        <figcaption>© Hans Jelitto · <a href="https://pyramiden-jelitto.de/p5-manual-08-2022.pdf#page=107">P5 · Fig. 23</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
+      </figure>
+      <div class="copy">
+        <div class="folio">Giza · The beginning</div>
+        <h3>One word in a drawing.</h3>
+        <p>Hans Jelitto drew planetary orbits across a section through the Great Pyramid. One name caught our eye. Venus.</p>
+        <p>The drawing gave us the idea. Distances on the plateau gave us a test. If two squares match Giza, we should be able to predict the position of a third. No arrangement passed that test in seven regions of Venus. But how big would a pyramid have to be for us to see it at all?</p>
+        <div class="routes"><a href="plateau-en.html#gizeh">Explore the plateau in 3D →</a><a href="jelitto-en.html">Hans Jelitto and his work ↗</a></div>
+      </div>
     </div>
   </section>
-  <div class="help"><span>Drag to rotate · Shift-drag to pan · Pinch or ± to zoom</span>
-    <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/plateau/README.md">Model data and limits <span aria-hidden="true">›</span></a></div>
-  <section id="reise">
-    <div class="section-title"><h2>The path to Venus</h2><a href="search.html#geschichte">Our story ›</a></div>
-    <div class="stories">
-    <article id="idee">
-      <a class="photo" href="search.html#zuhause"><img loading="lazy" src="media/zuhause.jpg" alt="Planetary orbits drawn by Jelitto"></a>
-      <div><small>01 · The drawing</small><h3>Why Venus?</h3>
-      <p>Hans Jelitto drew planetary orbits over a section of the Great Pyramid. Our search began where he placed Venus.</p>
-      <div class="refs"><a href="search.html#zuhause">Drawing · CC BY-NC-SA 4.0 <span aria-hidden="true">›</span></a> <a href="#planeten">Compare volumes <span aria-hidden="true">›</span></a></div></div>
-    </article>
-    <article id="test">
-      <a class="photo" href="search.html#radar"><img loading="lazy" src="media/globe.webp" alt="Venus from Magellan data"></a>
-      <div><small>02 · The prediction</small><h3>Where would the third pyramid be?</h3>
-      <p>Two squares predict where a third should fall. No pattern passed the Giza test in seven radar regions of Venus.</p>
-      <div class="refs"><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/giza.md">Giza test <span aria-hidden="true">›</span></a> <a href="search.html#radar">14 radar windows <span aria-hidden="true">›</span></a> <a href="search.html#kreuzungen">20 pattern tests <span aria-hidden="true">›</span></a></div></div>
-    </article>
-    <article id="ufer">
-      <a class="photo" href="search.html#wasser"><img loading="lazy" src="media/ocean.png" alt="A model ocean on Venus"></a>
-      <div><small>03 · Water</small><h3>Do patterns cluster on the coast?</h3>
-      <p>Spreading a 310 m layer of water across Venus would flood 58.8% of the mapped terrain. Across 389 fields we find no clear concentration along model coasts.</p>
-      <div class="refs"><a href="search.html#wasser">Change water level <span aria-hidden="true">›</span></a> <a href="search.html#sonne">The young Sun <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/water/README.md">Coast test <span aria-hidden="true">›</span></a></div></div>
-    </article>
-    <article id="maxwell">
-      <a class="photo" href="search.html#messung"><img loading="lazy" src="media/a3.jpg" alt="A3 in the Maxwell Montes radar image"></a>
-      <div><small>04 · Maxwell Montes</small><h3>Two directions, 87° apart</h3>
-      <p>The pattern holds in nine crops of one image. Neither of the two direction pairs we tested repeated in full across 28 new comparison fields.</p>
-      <div class="refs"><a href="search.html#messung">Inspect A3 <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/east-west/README.md">Control <span aria-hidden="true">›</span></a> <a href="search.html?bild=BETA-N&amp;spur=1#radar">Beta Regio <span aria-hidden="true">›</span></a></div></div>
-    </article>
+  <section id="massstab" class="chapter spread">
+    <div class="copy">
+      <div class="folio">02 &nbsp; / &nbsp; Scale</div>
+      <h2>Three pixels for Khufu.</h2>
+      <p>The Great Pyramid is about 230 metres wide. The Venus radar grid is spaced at 75 metres. That leaves just three pixels across an entire side.</p>
+      <p>Enlarge the square. Our filter starts at 20 pixels and tests up to 160. It looks for four outer edges and four triangular faces. The image alone cannot tell us whether the terrain rises to a point.</p>
+      <div class="routes"><a href="plateau-en.html#form">Wear down a pyramid →</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/layers/README.md">Testing the filters ↗</a></div>
     </div>
-    <div class="next"><div><small>Next observation</small>
-      <h2>Does anyone have a telescope?</h2>
-      <p>We need an independent radar view of A3 from another angle.</p></div>
-      <a href="search.html#mitmachen">Take part →</a>
-    </div>
-    <div class="tribute"><a href="jelitto-en.html">For Hans Jelitto <small>1955 – 2026</small></a>
-      <p>Hans, thank you for sending us on this journey.</p>
-      <a href="jelitto-en.html#werk">173 works <span aria-hidden="true">›</span></a></div>
-    <details id="archiv"><summary>More projects and studies</summary><div class="refs"><a href="search.html?kreuz=ATLA-2#kreuzungen">Crossbars in Atla ›</a> <a href="https://github.com/AlexanderR1991/GIZA">GIZA · Blender <span aria-hidden="true">›</span></a> <a href="https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#human-computer">The Human Computer <span aria-hidden="true">›</span></a> <a href="https://alexanderr1991.github.io/Vera/en/open-source-forschung/archaeologie/#sternprobe">Star test <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/plateau/form.md#wiederholung">Fractals <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/TERRA">TERRA <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/pyramids.md">Pyramid search <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/giza-edges/README.md">Edges <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/compass/README.md">North test <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/lines/README.md">Pattern detection <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/motifs/README.md">28 strips <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/arecibo/README.md">Arecibo <span aria-hidden="true">›</span></a> <a href="VENUS-01.html">Atlas 01 <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/README.md">All studies <span aria-hidden="true">›</span></a></div></details>
+    <figure class="pixels">
+      <svg viewBox="0 0 400 312" aria-hidden="true"><defs><pattern id="cells" y="5" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#7895a6" stroke-width=".55"/></pattern></defs>
+        <rect x="0" y="5" width="400" height="300" fill="#101c25"/>
+        <g transform="translate(200 155)"><g id="sample" transform="scale(15.33333)"><path fill="#f3a965" d="M-1-1H1L0 0Z"/><path fill="#a66445" d="M1-1V1L0 0Z"/><path fill="#674334" d="M1 1H-1L0 0Z"/><path fill="#ecc090" d="M-1 1V-1L0 0Z"/></g></g>
+        <rect y="5" width="400" height="300" fill="url(#cells)"/>
+        <rect x="100" y="55" width="200" height="200" stroke="#99e0e0" fill="none" stroke-dasharray="3 5"/>
+        <text x="200" y="40" fill="#99e0e0" font-size="12" text-anchor="middle" font-family="monospace">Search limit · 20 px</text>
+      </svg>
+      <div class="meter"><label for="side">Base length</label><output id="size" for="side"></output></div>
+      <input id="side" type="range" min="230" max="2100" step="10" value="230">
+      <div class="scale-actions"><button data-side="230">Cheops · 230 m</button><button data-side="1500">Search limit · 1 500 m</button></div>
+      <figcaption>Scale comparison · idealised shape, no simulated radar signal</figcaption>
+    </figure>
   </section>
+  <section id="gegenblick" class="chapter spread">
+    <div class="copy">
+      <div class="folio">03 &nbsp; / &nbsp; Second look · T13</div>
+      <h2>A square disappears.</h2>
+      <p>East of Tellus Tessera one shape narrowly clears our threshold of 0.65. Its base would span 2.48 kilometres. What do you see when the radar looks from the other side?</p>
+      <p>Slide the divider across the same spot. The score falls from 0.66067 in the right look to 0.05555 in the left. A slope can look bright or dark depending on the viewing direction. The second look fails to confirm the shape.</p>
+      <div class="routes"><a href="?punkt=pyramid%3AT13#radar" id="tellus">Find T13 on Venus ↑</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/paired/README.md">All checks ↗</a></div>
+    </div>
+    <tellus-comparison><a href="media/radar/T13.svg">T13 · Three radar views ↗</a></tellus-comparison>
+  </section>
+  <section id="meere" class="chapter spread">
+    <div class="copy">
+      <div class="folio">04 &nbsp; / &nbsp; Thought experiment</div>
+      <h2>Where would the coast be?</h2>
+      <p>A different question might narrow the search. Where would you build? Take the present terrain of Venus and add enough water for a uniform layer 310 metres deep. Water collects in the lowlands. In this model, 58.8% of the mapped surface lies underwater.</p>
+      <p>Near a coast? We compared 389 radar fields. Along the model shore 10 out of 102 fields resembled our templates, against 3 out of 32 inland. The coast barely stands out. Whether Venus ever had such oceans remains open.</p>
+      <div class="routes"><a id="shore" href="?punkt=water%3A1#wasser">Try 310 metres in the atlas ↑</a><a href="search.html#sonne">Time lapse of the young Sun →</a></div>
+    </div>
+    <figure class="sea">
+      <div><img loading="lazy" id="sea-image" src="media/ocean.png" width="520" height="520" alt="Venus in the water model"><canvas id="sea-past" width="760" height="760" hidden></canvas></div>
+      <div class="meter"><label for="sea-level">Water layer</label><output id="sea-share" for="sea-level">310 m</output></div>
+      <input type="range" id="sea-level" min="0" max="700" step="10" value="310" disabled>
+      <figcaption>Model based on present terrain · Magellan GTDR</figcaption>
+    </figure>
+  </section>
+  <section id="ausblick" class="chapter spread">
+    <div class="copy">
+      <div class="folio">05 &nbsp; / &nbsp; Maxwell Montes · A3</div>
+      <h2>One view is missing.</h2>
+      <p>Look back at the gold frame at Maxwell Montes, where our journey began. Across nine crops of the same radar image, two directions recur 87° apart. The trail goes cold in the neighbouring strip. We need an independent radar view of this exact location.</p>
+      <p>So far we have found no reliable evidence of buildings or a past civilisation. If you work with radar data, help us check A3 from a different angle. A negative result helps too.</p>
+      <div class="routes"><a href="search.html#mitmachen">Contribute an observation →</a><a href="search.html#messung">Check the 87° angle ↗</a></div>
+    </div>
+    <figure class="signal"><a href="?punkt=direction%3APIA00149-A3#radar"><img width="1410" height="785" loading="lazy" src="media/a3.jpg" alt="Original A3 radar crop in Maxwell Montes"></a>
+      <figcaption>Magellan · NASA/JPL · USGS &nbsp; / &nbsp; PIA00149-A3</figcaption></figure>
+  </section>
+</div>
+<section id="register" class="index">
+  <div class="pages">
+    <div class="folio">Further reading</div>
+    <h2>Index</h2>
+    <div class="lookup"><input id="find" type="search" aria-label="Search the index" placeholder="Find a topic or place"><output for="find" id="found" aria-live="polite"></output></div>
+    <div id="shelves"></div>
+    <p id="empty-index" hidden>No results. Try “Giza” or “radar”.</p>
+    <noscript><a href="https://github.com/AlexanderR1991/VENUS">All reports and sources ↗</a></noscript>
+  </div>
+</section>
 </main>
-<footer class="wrap"><a href="https://github.com/AlexanderR1991/VENUS">GitHub <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/site/CREDITS.md">Sources and licences <span aria-hidden="true">›</span></a><a href="#welt">Back to the model ↑</a></footer>
-</body>
-</html>
+<footer class="horizon"><a href="#atlas">↑ Back to Venus</a><a href="jelitto-en.html">For Hans Jelitto</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/site/CREDITS.md">Credits</a><a href="https://github.com/AlexanderR1991/VENUS">GitHub</a></footer>
+</body></html>

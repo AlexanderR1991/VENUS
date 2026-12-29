@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="solar.css">
 <script defer src="venus.js"></script>
 <script defer src="water-model.js"></script>
+<script defer src="planet-research.js"></script>
+<script defer src="planet-atlas.js"></script>
 <script defer src="planet.js"></script>
 <script defer src="solar.js"></script>
 </head>
@@ -25,10 +27,10 @@
 <a href="#jetzt" class="skip">Zum Inhalt</a>
 <header><nav class="wrap" aria-label="Hauptmenü">
   <a class="brand" href="index.html"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M12 7c14 2 19 18 12 27M18 5c12 4 17 18 11 27M7 13c14 1 17 16 11 22"/><circle cx="30" cy="9" r="2" fill="currentColor"/></svg>VENUS</a>
-  <a href="index.html">3D-Plateau</a>
+  <a href="plateau.html">3D-Plateau</a>
   <a href="#zuhause">Zuhause</a>
   <a href="#mitmachen">Mitforschen</a>
-  <a href="https://github.com/AlexanderR1991/VENUS" class="git">GitHub ↗</a>
+  <a href="index.html#register" class="git">Register</a>
   <a class="lang" href="search.html" hreflang="en" lang="en" aria-label="Read in English">EN</a>
 </nav></header>
 <main id="jetzt">
@@ -41,7 +43,7 @@
       <div class="eyebrow"><em></em>Aktuelle Suche &nbsp; / &nbsp; Maxwell Montes</div>
       <h1 id="plea">Hat jemand <br>ein <i>Teleskop?</i></h1>
       <p>Wir suchen eine zweite Radaraufnahme von Maxwell Montes A3 auf der Venus. Bleiben die beiden schwachen Kontrastmuster auch aus einer anderen Blickrichtung erkennbar?</p>
-      <div class="actions"><a class="primary" href="#mitmachen">Eine Aufnahme beitragen ↗</a><a href="#messung">Markierung ansehen ↓</a><a href="#radar" class="radar-link">Radarbilder ↓</a><a href="#wasser" class="planet-link">Venus mit Wasser ↓</a></div>
+      <div class="actions"><a class="primary" href="#mitmachen">Eine Aufnahme beitragen ↗</a><a href="#messung">Markierung ansehen ↓</a><a href="#radar" class="radar-link">Venusatlas ↓</a><a href="#wasser" class="planet-link">Venus mit Wasser ↓</a></div>
     </div>
     <div class="meta wrap"><span>MAGELLAN &nbsp; / &nbsp; NASA · JPL · USGS</span><a data-view="map" href="media/maxwell-montes.png">Radarbild öffnen ⤢</a><span>65,13706° N &nbsp; 6,32226° O</span></div>
   </section>
@@ -92,30 +94,11 @@
   <section id="wasser" class="hydro" aria-labelledby="hydro-title">
     <div class="wrap" id="radar">
       <span id="kreuzungen" aria-hidden="true"></span>
-      <div class="layer-links" hidden>
-        <a id="radar-mode" href="#radar">Radarbilder</a>
-        <a id="cross-mode" href="#kreuzungen" hidden>Mustersuche</a>
-        <a id="water-mode" href="#wasser">Venus mit Wasser</a>
-      </div>
-      <div class="world">
-        <div class="hydro-lead" data-radar hidden>
+      <div class="atlas-heading">
+        <div>
           <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; NASA · JPL · USGS</div>
-          <h2 id="radar-title">14 Blicke auf die Venus.</h2>
-          <p>Welche Aufnahme verdient einen zweiten Blick? Die Farben zeigen, wie spannend Vera das Muster findet. Sie sagen nichts über seinen Ursprung aus.</p>
+          <h2 id="hydro-title">Venusatlas<i>.</i></h2>
         </div>
-        <div class="hydro-lead" data-cross hidden>
-          <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; 20 Prüfstellen + 1 Lernbeispiel</div>
-          <h2 id="cross-title">Wo kreuzen sich die Linien?</h2>
-          <p>Keine der 20 Prüfstellen zeigt auf allen vier Armen genug Kontrast. Warum lohnt sich trotzdem ein genauer Blick? Der grüne Punkt in Atla zeigt zwei Linien, die für die bisherige Suche zu kurz sind.</p>
-          <button type="button" id="atla-example" aria-controls="cross-panel">Die zwei Querlinien ansehen →</button>
-        </div>
-        <div class="hydro-lead" data-water>
-          <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; Gedankenexperiment</div>
-          <h2 id="hydro-title">Venus mit Wasser.</h2>
-          <p>Wo lägen die Küsten, wenn wir die heutigen Tiefebenen der Venus mit Wasser füllen? Ob es hier je Meere gab, ist offen.</p>
-          <a class="solar-link" href="#sonne">Sonne und Meere im Zeitraffer ↓</a>
-        </div>
-        <figure class="orbital">
           <div id="scan-progress" hidden>
             <div class="scan-heading">
               <span id="scan-label">Venusoberfläche gescannt</span>
@@ -134,6 +117,58 @@
               <p>Die Fläche umfasst gültige Radardaten. Am Bildrand lassen sich große Formen nur eingeschränkt prüfen. <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/scan-progress.md">Berechnung ↗</a></p>
             </details>
           </div>
+      </div>
+      <div class="atlas-tools" hidden>
+        <div class="grade-bar" role="group" aria-label="Nach Farbe filtern">
+          <div id="grade-filters"></div>
+          <button type="button" id="all-colours">Alle</button>
+          <button type="button" id="no-colours">Keine</button>
+        </div>
+        <div class="legend-line">
+          <span>Die Farben zeigen, welche Muster Vera besonders spannend findet. Der Ursprung bleibt offen.</span>
+          <button type="button" id="clear-filters">Filter zurücksetzen</button>
+        </div>
+      </div>
+      <div class="world">
+        <aside id="catalogue" hidden aria-label="Ergebnisse und Filter">
+          <div class="catalogue-top">
+            <label for="atlas-search">Ergebnisse</label>
+            <output id="atlas-count" aria-live="polite"></output>
+          </div>
+          <input type="search" id="atlas-search" autocomplete="off" placeholder="Ort, Muster oder ID">
+          <button type="button" id="extend-search" hidden></button>
+          <details id="layers" open>
+            <summary>Ebenen und Orte</summary>
+            <div id="series" role="group" aria-label="Bewertete Ergebnisse"></div>
+            <details id="more-series">
+              <summary>Weitere Messreihen <span id="extras-count"></span></summary>
+              <p class="quiet">Ohne Farbwertung · eigene Kartensymbole</p>
+              <div id="extras"></div>
+            </details>
+            <details id="catalogue-list" open>
+              <summary>Orte auf der Karte</summary>
+              <div class="map-actions">
+                <button type="button" id="show-all">Alle einblenden</button>
+                <button type="button" id="hide-all">Ausblenden</button>
+              </div>
+              <div id="atlas-results"></div>
+            </details>
+          </details>
+        </aside>
+        <figure class="orbital">
+          <div class="switcher" hidden>
+            <button type="button" id="globe-view" aria-pressed="true">Globus</button>
+            <button type="button" id="flat-view" aria-pressed="false">Weltkarte</button>
+            <button type="button" id="default-view">↺ Start</button>
+          </div>
+          <div class="sphere">
+            <div id="projection">
+              <img src="media/ocean.png" id="still" width="520" height="520" alt="Modell der Venus mit 310 m globaler Wasserschicht. Helle Küsten umgeben die braunen Hochländer.">
+              <canvas id="ocean" width="680" height="680" hidden tabindex="0" role="img" aria-label="Kugel mit Pfeiltasten drehen, mit Pos1 zurücksetzen."></canvas>
+            </div>
+          </div>
+          <button type="button" id="jump-to-record" hidden></button>
+          <p id="move" class="quiet">Magellan GTDR · Simulierte Farben und Beleuchtung</p>
           <div class="tide" hidden>
             <div class="readout">
               <label for="water-depth">Wasser im Modell</label>
@@ -146,33 +181,30 @@
               <button type="button" data-gel="700" aria-label="700 Meter Wasserschicht">700 m</button>
             </div>
           </div>
-          <div class="sphere">
-            <div id="projection">
-              <img src="media/ocean.png" id="still" width="520" height="520" alt="Modell der Venus mit 310 m globaler Wasserschicht. Helle Küsten umgeben die braunen Hochländer.">
-              <canvas id="ocean" width="680" height="680" hidden tabindex="0" role="img" aria-label="Kugel mit Pfeiltasten drehen, mit Pos1 zurücksetzen."></canvas>
-              <button hidden class="pin" aria-label="Region 1">1</button>
-              <button hidden class="pin" aria-label="Region 2">2</button>
-              <button hidden class="pin" aria-label="Region 3">3</button>
-            </div>
-          </div>
-          <a id="radar-current" href="#radar-panel" data-radar hidden></a>
-          <a id="cross-current" href="#cross-panel" data-cross hidden></a>
-          <div class="switcher" hidden>
-            <button type="button" id="globe-view" aria-pressed="true">Globus</button>
-            <button type="button" id="flat-view" aria-pressed="false">Weltkarte</button>
-            <button type="button" id="default-view">↺ Start</button>
-          </div>
-          <figcaption id="radar-key" data-radar hidden></figcaption>
-          <figcaption id="cross-key" data-cross hidden></figcaption>
-          <figcaption class="key" data-water><span>Wasser</span><span>Land</span><span>Datenlücke</span></figcaption>
-          <p id="move" class="quiet">Magellan GTDR · Simulierte Farben und Beleuchtung</p>
+          <div class="notches"><span>Vorgaben</span><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button></div>
+          <p id="local-height" class="quiet" hidden></p>
+          <figcaption class="key"><span>Wasser</span><span>Land</span><span>Datenlücke</span></figcaption>
         </figure>
-        <div class="console" id="radar-panel" data-radar hidden>
-          <label for="radar-place">Aufnahme wählen</label>
-          <select id="radar-place"></select>
-          <div aria-live="polite">
-            <div class="plate-head"><b id="radar-grade"></b><span id="radar-position"></span></div>
+        <div id="inspector">
+          <div id="selection" hidden>
+            <div class="selection-top">
+              <span id="record-type" class="eyebrow"></span>
+              <button type="button" id="previous" aria-label="Vorheriges Ergebnis">←</button>
+              <button type="button" id="next" aria-label="Nächstes Ergebnis">→</button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <h3 id="record-name" tabindex="-1"></h3>
+              <div class="plate-head"><b id="record-grade"></b><span id="record-position"></span></div>
+            </div>
+            <label id="nearby" hidden><span>In dieser Gruppe</span><select id="nearby-pick"></select></label>
           </div>
+          <div id="no-results" hidden role="status">
+            <h3>Keine Punkte sichtbar</h3>
+            <p>Ändere die Filter oder blende Orte in der Liste wieder ein. Der Wasserregler bleibt aktiv.</p>
+            <button type="button" id="restore">Filter zurücksetzen</button>
+          </div>
+          <p id="atlas-fallback">Die Karte wird geladen. <a href="VENUS-01.html">Offline-Atlas öffnen ↗</a></p>
+        <div class="console" id="radar-panel" hidden>
           <div class="radar-tools">
             <button type="button" id="radar-fmap" aria-pressed="true">Messbild</button>
             <button type="button" id="radar-jpl" aria-pressed="false">JPL-Ansicht</button>
@@ -202,10 +234,7 @@
             <a class="quiet" id="radar-source" href="https://science.nasa.gov/photojournal/">NASA/JPL ↗</a>
           </div>
         </div>
-        <div class="console" id="cross-panel" data-cross hidden>
-          <label for="cross-place">Prüfstelle wählen</label>
-          <select id="cross-place"></select>
-          <div class="plate-head"><b id="cross-grade"></b><span id="cross-position"></span></div>
+        <div class="console" id="cross-panel" hidden>
           <div class="radar-tools">
             <button type="button" id="cross-mark" aria-pressed="true" aria-controls="cross-overlay">Markierungen</button>
             <button type="button" id="cross-zoom" aria-pressed="false" aria-controls="cross-plot">Detail</button>
@@ -225,10 +254,14 @@
             <p id="cross-result"></p>
             <p id="cross-control" class="quiet"></p>
           </div>
+          <details class="method"><summary>Wie wurde geprüft?</summary>
+            <p id="cross-explain">Die türkisfarbenen und goldenen Striche zeigen die zwei geprüften Richtungen. Wir messen 8 bis 29 Pixel vom Mittelpunkt entfernt. Die Lücke in der Mitte bleibt ungeprüft. Wähle „Detail“, um die vier Arme mit und ohne Markierungen zu vergleichen.</p>
+            <p id="bars-explain" hidden>Blende die Markierungen aus und achte auf den Abstand zwischen den hellen Linien. Beide verlaufen ungefähr 82° ab Nord. Die Endpunkte wurden im Bild von Hand gewählt. Eine geschlossene Form ist hier nicht belegt.</p>
+            <p id="pairs-explain" hidden>Die Atla-Schablone erreicht in 5 von 19 Fenstern die Schwelle von 12 Graustufen. Ihr Spiegelbild erreicht sie ebenso oft. Blau kennzeichnet ein Paar, das auch alle Kontrollen übertrifft, Grün ein Paar mit mindestens einer ebenso starken Kontrolle. Die Suche ist explorativ.</p>
+          </details>
           <div class="radar-links"><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/crossings">Prüfverfahren und Messwerte ↗</a></div>
         </div>
-        <div class="console" data-water>
-          <div class="notches"><span>Vorgaben</span><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button></div>
+        <div class="console" id="water-panel" hidden>
           <div class="stats" aria-live="polite">
             <div><strong id="fraction">58,8 %</strong>der Fläche unter Wasser</div>
             <div><strong id="level">+832 m</strong>Pegel zur Referenzhöhe</div>
@@ -241,24 +274,46 @@
           <button class="place" type="button" aria-pressed="false" disabled><span>3</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>55,1° S · 16,6° O</span><b>+57 m</b></button></div>
           <p class="quiet" id="relative">Höhe über oder unter dem Modellpegel · Keine Hinweise auf Städte.</p>
         </div>
+          <div class="console" id="research-panel" hidden></div>
+        </div>
       </div>
-      <div class="compass-result" data-cross hidden>
-        <p id="cross-explain">Die türkisfarbenen und goldenen Striche zeigen die zwei geprüften Richtungen. Wir messen 8 bis 29 Pixel vom Mittelpunkt entfernt. Die Lücke in der Mitte bleibt ungeprüft. Wähle „Detail“, um die vier Arme mit und ohne Markierungen zu vergleichen.</p>
-        <p id="bars-explain" hidden>Blende die Markierungen aus und achte auf den Abstand zwischen den hellen Linien. Beide verlaufen ungefähr 82° ab Nord. Die Endpunkte wurden im Bild von Hand gewählt. Eine geschlossene Form ist hier nicht belegt.</p>
-      </div>
-      <div class="compass-result" data-radar hidden>
+      <div class="field-notes">
+        <div class="shortcuts">
+          <span class="eyebrow">Genauer hinsehen</span>
+          <button id="atla-example" type="button" hidden>Atla · Querlinien ↗</button>
+          <button id="danu" type="button" hidden>Danu Montes · Spiegelprobe ↗</button>
+          <button id="tellus" type="button" hidden>Tellus · T13 ↗</button>
+          <button id="shore" type="button" hidden>Modellküsten · 310 m ↗</button>
+          <a href="#sonne">Sonne und Meere im Zeitraffer ↓</a>
+        </div>
+        <details id="research-notes">
+          <summary>Was die Messreihen zeigen</summary>
+          <div class="note-grid">
+            <div><h3>Linien im Radarbild</h3>
+              <p>Der Detektor markiert 46 gerade Stücke in 11 von 14 Fenstern. An keiner der 20 geprüften Kreuzungen erreichen alle vier Arme die Kontrastschwelle. Das grüne Atla-Beispiel wurde von Hand markiert.</p>
+              <div class="radar-links"><a href="#messung">Maxwell Montes · A3 ↑</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/lines">Training ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/arecibo">Arecibo ↗</a></div>
+            </div>
+            <div><h3>Formen und Gegenproben</h3>
+              <p>In sieben Gebieten bestand kein Muster den Gizeh-Test. Bei Tellus T13 erreicht eine Form im Rechtsblick die Schwelle. Der Linksblick bestätigt sie nicht. Bilder ohne verlässliche Koordinaten bleiben im Messbericht.</p>
+              <div class="radar-links"><a href="plateau.html#gizeh">Giza · 3D ↗</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/giza.md">Gizeh-Test ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/paired">Gegenblicke ↗</a></div>
+            </div>
+          </div>
+      <div class="compass-result">
         <p>Bei Beta Regio biegt die helle Spur nach Nordwesten ab. Die gerade Verlängerung bei 113° verfehlt sie. In den drei Nachbarfenstern ergibt auch die Anordnung von Gizeh keinen Treffer.</p>
-        <a href="?bild=BETA-N&amp;spur=1#radar">Spur ansehen ↗</a>
+        <a id="trace-link" href="?bild=BETA-N&amp;spur=1#radar">Spur ansehen ↗</a>
         <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/beta/detector.md">So lernt der Detektor ↗</a>
         <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/beta/giza.md">Gizeh-Vergleich ↗</a>
       </div>
-      <details class="math" data-water><summary>Wie wir Wasser und Standorte berechnen</summary>
+          <div class="radar-links"><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/compass">Nordprobe ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/giza-edges">Kanten ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/maxwell-scale">Maßstab ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research">Alle Messberichte ↗</a></div>
+        </details>
+      </div>
+      <details class="math"><summary>Wie wir Wasser und Standorte berechnen</summary>
         <p>Wir füllen alle Senken bis zum gleichen Pegel relativ zur 6.051-km-Kugel. Dabei gewichten wir die Rasterzellen nach ihrer Fläche. Unsere Höhenkarte deckt 97,4 % der Oberfläche ab. Graue Lücken zählen nicht mit. Die Farben zeigen das Relief. Klima, Flüsse und frühere Landschaften bleiben offen.</p>
         <p>Im 310-m-Szenario suchen wir zwischen 60° Süd und 60° Nord. Die drei Punkte liegen 50 bis 250 m über Wasser. Im Umkreis von 75 km sind 55 bis 80 % der Zellen trocken. Die nächste nasse Rastermitte liegt höchstens 30 km entfernt. Aus 21.067 passenden Zellen wählen wir nach geringer Höhenstreuung an Land und mindestens 3.000 km Abstand zueinander. Eine Rasterzeile entspricht rund 19 km. Die Punkte stehen für ganze Regionen. Probiere den Regler aus. Bei 340 m liegen alle drei Punkte trocken, bei 360 m sind alle drei unter Wasser.</p>
         <p>Die Wassermengen 10 und 310 m stammen aus Klimaszenarien. Andere Modelle beschreiben eine Venus, auf der nie Ozeane entstanden.</p>
         <div class="links"><a href="https://gmd.copernicus.org/articles/18/5825/2025/">ROCKE-3D ↗</a><a href="https://arxiv.org/abs/2110.08801">Turbet et al. ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/water">Daten & Rechenweg ↗</a></div>
       </details>
-      <div class="comparison" id="kueste" data-water>
+      <div class="comparison" id="kueste">
         <div>
           <div class="eyebrow">FMAP &nbsp; / &nbsp; Küstenvergleich · 310 m</div>
           <h3>Häufen sich die Muster am Wasser?</h3>

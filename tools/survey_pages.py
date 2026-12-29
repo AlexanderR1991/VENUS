@@ -59,7 +59,8 @@ def verify_live():
     for delay in (0, 5, 10, 15, 20, 30, 45, 60):
         time.sleep(delay)
         try:
-            for name in ('media/radar/context.json', 'media/radar/scan-progress.json',
+            for name in ('media/radar/priorities.json', 'planet-atlas.js',
+                         'media/radar/context.json', 'media/radar/scan-progress.json',
                          'media/radar/footprints.json', 'index.html', 'en.html', 'planet-research.js'):
                 expected = (Path('site')/name).read_bytes()
                 with urlopen(SITE+name, timeout=20) as res:

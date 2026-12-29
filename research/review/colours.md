@@ -1,0 +1,85 @@
+# Warum diese Farbe?
+
+Die Farbe entscheidet, was wir zuerst nachprüfen. Ein Treffer ist eine Frage an das Bild. Eine hohe Priorität sagt nichts über die Wahrscheinlichkeit eines Bauwerks aus.
+
+[Atlas](https://alexanderr1991.github.io/VENUS/#radar) · [Prüfprotokoll](protocol.md) · [Bildbeispiele](visual.md) · [Gegenproben](counterchecks.md) · [Aktuelle Bewertungen](../../site/media/radar/priorities.json)
+
+## Vom Bild zur Entscheidung
+
+Jede Markierung hat einen eigenen Schlüssel aus Ebene und Kennung. Jeder Eintrag führt fünf Urteile. Die Werte `support`, `mixed`, `against` und `missing` bedeuten Unterstützung, uneindeutige Hinweise, Gegenargument oder fehlende Prüfung. Die fünf Felder sind abhängig. Es gibt keine Addition von Stimmen.
+
+| Prüfung | Frage vor dem Einstufen |
+| --- | --- |
+| KI-Sichtprüfung | Welche Kontur fiel im unmarkierten Bild auf? Für einen Messbefund zusätzlich genau die Messstelle öffnen. Erster Eindruck und gezielte Nachschau getrennt halten. |
+| Mathematik | Ist die Lage vorgegeben? Hält das Signal bei festen Versätzen, anderer Filterung und an benachbarten Stellen? |
+| Räumliche Passung | Gehören Konturen zu derselben Struktur? Ort, Blick, Ausrichtung, Größenordnung, Abstände und räumliche Auflösung vergleichen. Ein Feldmittelpunkt lokalisiert keine Kreuzung. |
+| Geologie | Welche Form wäre hier durch Kraterrand, Auswurf, Brüche, Falten, Fließfronten, Rauheit, Hanglage oder Radarartefakte zu erwarten? Was müsste über die Markierung hinaus sichtbar sein? |
+| Gegenblick | Bleibt die Form an derselben Stelle bei anderer Blickrichtung erkennbar? Bildlücken offenlassen. Ein gescheiterter Test ist ein Gegenargument. |
+
+### Reihenfolge der Farben
+
+| Farbe | Entscheidung |
+| --- | --- |
+| Orange | Alle fünf Prüfungen stützen das Muster und ein unabhängiges Verfahren bestätigt es. Der aktuelle Export kann diese unabhängige Bestätigung nicht erteilen. |
+| Lila | Alle fünf Prüfungen stützen das Muster. Die unten beschriebene Maxwell-Gesamtaufnahme ist die einzige redaktionelle Referenz mit eigener Regel. |
+| Blau | Mathematik, passende Lage und eine bestandene Kontrolle sind erforderlich. Zusätzlich stützt die Sichtprüfung oder der Gegenblick das Muster. Die Geologie ist geprüft und liefert bislang kein überzeugendes Gegenargument. |
+| Grün | Ein zunächst auffälliger Treffer wird durch Gelände, Lage, Gegenbild oder eine Kontrolle relativiert. Auch das Trainingsbeispiel Atla gehört hierher. |
+| Weiß | Eine Frage bleibt offen. Vergleichsmöglichkeiten fehlen oder die Aussagen passen noch nicht hinreichend zusammen. |
+| Grau | Die Eingangsschwelle des jeweiligen Verfahrens wurde verfehlt. Der Messwert bleibt als Vergleich sichtbar. |
+
+Im [Code](../../tools/atlas_priority.py) stehen das Trainingsbeispiel und die Eingangsschwelle vor den Gegenargumenten. Ein Gegenargument sperrt jeden Aufstieg. Fehlende Geologie oder fehlende Ortsprüfung begrenzt die Priorität auf Weiß. Bewertungen zu einem anderen Blick oder zu einer anderen Schablonengröße werden nicht übernommen. Modellküsten und der Küstenvergleich tragen eigene Symbole und bleiben unbewertet.
+
+## Drei Gegenproben zum Nachmachen
+
+### [Jeanne](https://alexanderr1991.github.io/VENUS/?punkt=radar%3APIA00472#radar) · Grün
+
+Drei 4,5 km lange Geraden liegen an einem gebogenen hellen Saum. Eine kleine Strecke auf einem großen Bogen kann gerade aussehen. Prüfe deshalb, ob sich die Richtung der Abschnitte so ändert, wie der Verlauf eines Kraterrands vorhersagt.
+
+Der [Kratervergleich](../../tools/crater_context.py) rechnet die Mittelpunkte der 46 eingezeichneten Strecken in Kartenkoordinaten um. Er vergleicht die Linie mit der Tangente senkrecht zur Richtung vom Katalogzentrum zum Mittelpunkt in der lokalen Kartenebene. Wir nehmen den kleineren Winkel modulo 180°. Kein Zentrum wurde an die Striche angepasst.
+
+| Linie im Atlas | Richtung ab Nord | Abweichung vom LPI-Kreis | Abweichung mit dem USGS-Zentrum |
+| --- | ---: | ---: | ---: |
+| 1 | 2° | 6,4° | 3,3° |
+| 2 | 20° | 6,7° | 2,3° |
+| 3 | 152° | 11,7° | 4,8° |
+
+Beide Vergleiche passen zu einem Rand. Die drei Strecken sind abhängig. Jeanne war Teil der Trainingsgebiete des Liniendetektors. Als Nächstes den Rand ohne Linienmarkierungen nachzeichnen und das Verfahren an zurückgehaltenen Kratern prüfen.
+
+### [Maxwell Montes](https://alexanderr1991.github.io/VENUS/?punkt=radar%3APIA00149#radar) · Lila
+
+Die ganze Szene bleibt eine gesetzte Referenz für die Suche. Dafür müssen die Sichtprüfung und die Mathematik tragen. Die Verschiebungen 81° bei 4,95 km und 168° bei 4,80 km müssen in A3 gemeinsam in neun von neun überlappenden Ausschnitten bestehen und in allen sieben Nachbarfeldern jeweils in null von neun. Ein negatives Gegenargument hebt die Ausnahme auf.
+
+Der Abstand der Richtungen beträgt 87°. Es handelt sich um Bildverschiebungen. Der Keil liegt östlich von A3, die an R/X erinnernden Striche südlich davon. Die Lage einer Kreuzung, ein lesbares Zeichen und ein Radarschatten sind unbestätigt. Der vollständige Gegenblick fehlt. Das [einzelne Feld A3](https://alexanderr1991.github.io/VENUS/?punkt=direction%3APIA00149-A3#radar) bleibt Weiß. Die Schablone für eine Pyramide am Ort ihres eigenen Maximums bleibt unter der Schwelle.
+
+### [A27, Feld B3](https://alexanderr1991.github.io/VENUS/?punkt=finding%3AA27-direction-B3#radar) · Grün
+
+Die beiden festen Verschiebungen bestehen in beiden Blicken jeweils neunmal. Die [Streifenprobe](counterchecks.md#streifen) zeigt, wie das schon einer einzigen Schar paralleler Linien gelingt. Wir haben für A27 und Maxwell beide Vorzeichen der zweiten Periode ausprobiert und anschließend die wirkliche Kantenrichtung in den Radardaten gemessen.
+
+| Feld | Zwei einfache Streifenmodelle | Vorzugsrichtung der realen Kanten | Richtungsstärke |
+| --- | --- | --- | --- |
+| A27 B3 | 108° oder 14° | 113–118° in beiden Blicken | 0,25–0,78 |
+| Maxwell A3 | 124° oder 35° | 152–168° im Linksblick | 0,08–0,24 |
+
+In A27 passen die sichtbaren gestaffelten Rücken zur ersten Lösung. Bei Maxwell ist die Vorzugsrichtung schwach und weicht von beiden Lösungen ab. Komplexeres Relief oder mehrere natürliche Scharen bleiben möglich. Der Unterschied liefert eine Frage für den nächsten Test. Dazu vor dem Gegenblick die Rücken markieren, ausblenden und mit gleich großen Kontrollmasken vergleichen.
+
+<details>
+<summary>Messweg und Grenzen</summary>
+
+[Code](../../tools/ridge_bearing.py) · [Messwerte](ridge-bearing.json). Wiederholung mit lokalem FMAP-Cache für A27 und den mitgelieferten Maxwell-Daten über `python -m tools.ridge_bearing`. Für zwei Verschiebungsvektoren d₁, d₂ lösen wir q·d₁ = 1 und q·d₂ = ±1. Die synthetischen Sinusstreifen senkrecht zu q bestehen die fest vorgegebenen Tests. Für das echte 384 × 384-Feld bestimmen wir nach Gauß-Glättung mit σ = 1, 2, 4 und 8 Pixeln das komplexe Mittel der quadrierten Gradienten, normiert mit ihrer Energie. Der halbe Winkel gibt die Linienrichtung ab Norden modulo 180° an. Der Betrag reicht von null bei fehlender Vorzugsrichtung bis eins bei parallelen Kanten. Die Skalen und Blicke sind abhängig. Zwei nachträglich untersuchte Felder bestimmen keine allgemeine Schwelle. Wir haben keine freie Suche auf den Sinusbildern ausgewertet.
+
+</details>
+
+## Katalog, Ortsgrenzen und nächste Läufe
+
+- Der [LPI-Auszug](craters.json) enthält 942 Nummern, Koordinaten, Nennradien und Vertrauensklassen. Import über `python -m tools.crater_context rel3main.txt` mit geprüfter Dateisumme. Die Kugeldistanz nutzt 6.051 km Radius und berücksichtigt den Längensprung. Für auf Zehntelgrad gerundete Zentren ist ein zusätzlicher Spielraum von rund 7,47 km angesetzt. Das ist keine statistische Fehlergrenze.
+- Sechs der ersten 32 Sichtmarken fallen in fünf nominelle Kraterkreise. Eine Markierung im Rundungsbereich eines sicheren Katalogkraters löst eine Gegenprüfung aus und begrenzt die Priorität eines Einzelhinweises auf Grün. Ein bloßer Kontakt des weiteren Prüffelds genügt dafür nicht. Fehlende Katalogtreffer schließen andere geologische Formen nicht aus. Der Katalog deckt keine vollständige Vulkan- oder Bruchkartierung ab.
+- Die [Erstnotizen](visual.json) bleiben versiegelt. Die Sichtprüfung vergleicht das feste markierte Detail mit acht versetzten Kontrollen. Nur eine positive Korrelation, die im Betrag alle acht übertrifft, stützt diese mathematische Prüfung. Gegenläufige Helligkeiten können durch die Blickrichtung entstehen. Kontrollen untereinander sind abhängig.
+- [Geologische Einordnungen](geology.json) enthalten für jeden Sichtalarm und jeden ausgewählten Befund eine Ortsprüfung, geologische Alternative und einen prüfbaren nächsten Schritt auf Deutsch und Englisch. Für die Befunde kommt die gezielte Sichtprüfung hinzu. [Gesamtszenen](scenes.json) werden separat gelesen. Für übrige Einzelmessungen ohne eigene geologische Einordnung bleibt diese Dimension ausdrücklich offen. Ein Hinweis in der Nähe ist höchstens Kontext.
+- Nach dem [Arbeitsablauf](../../AGENTS.md) `python -m tools.survey stage` ausführen, dann `python -m tools.atlas_priority --pending`. Jede neue oder geänderte Markierung einzeln mit dem angezeigten `input`-Hash prüfen und eintragen. Danach `python -m tools.survey build` und `python -m tools.survey check`. Der Export blockiert bei fehlenden Beurteilungen. `python -m tools.survey show --id A27` zeigt auch die zuletzt gebauten Prioritäten.
+- Die [Protokolle](runs/priorities/) bewahren die Eingabeversionen, das Ergebnis und null zusätzliche Fläche. Maßgeblich für die Karte ist `priorities.json`. Alte Farbfelder in den Messdateien bleiben als Historie und zur Auflösung früherer Links erhalten. Die Zählung bezieht sich auf Einträge. Mehrere Einträge können dasselbe Gelände beschreiben.
+
+## Quellen
+
+- [Herrick et al., Venus Crater Database](https://www.lpi.usra.edu/resources/vc/) · [Felder und Unsicherheit](https://www.lpi.usra.edu/resources/vc/README.html) · [Release 3, Haupttabelle](https://www.lpi.usra.edu/venus/craters/rel3main.txt). Herrick, R. R., V. L. Sharpton, M. C. Malin, S. N. Lyons & K. Feely (1997), *Morphology and Morphometry of Impact Craters*, Venus II, University of Arizona Press, S. 1015–1046.
+- [Schaber, Kirk & Strom, USGS OFR 98-104, Tabelle 1](https://pubs.usgs.gov/of/1998/0104/report.pdf#page=14) · [Fünf im Repo erfasste Referenzzentren](../../tools/visual_context.py).
+- [USGS, Venus Geologic Mappers' Handbook](https://pubs.usgs.gov/of/1994/0438/report.pdf) · [NASA/JPL, Jeanne](https://www.jpl.nasa.gov/images/pia00472-venus-impact-crater-jeanne/) · [NASA, Maxwell Montes](https://science.nasa.gov/photojournal/venus-maxwell-montes-and-cleopatra-crater/).

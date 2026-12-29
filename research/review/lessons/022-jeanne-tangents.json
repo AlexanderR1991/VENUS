@@ -1,0 +1,10 @@
+{
+  "id": "022-jeanne-tangents",
+  "window": "PIA00472",
+  "channel": "geology",
+  "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+  "control": "tools/crater_context.py",
+  "note": "Die drei 4,5 km langen Abschnitte weichen an ihrem Mittelpunkt etwa 6°, 7° und 12° von Tangenten an den LPI-Modellkreis von Jeanne ab. Am USGS-Zentrum sind es rund 3°, 2° und 5°.",
+  "limit": "Jeanne war im Training der Linienerkennung. Die Katalogzentren weichen voneinander ab. Benachbarte Linien auf demselben Bogen sind abhängig.",
+  "nextTest": "Den Rand in einem verdeckten Bild unabhängig digitalisieren und den Richtungsfehler an nicht zum Training verwendeten Kratern vergleichen."
+}

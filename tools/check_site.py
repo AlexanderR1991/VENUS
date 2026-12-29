@@ -11,6 +11,8 @@ from jelitto_index import catalogue
 from scan_progress import OUTPUT, read, summary
 from planet_context import build as planet_context
 from compose_atlas import compose
+sys.path.insert(0, str(Path.cwd()))
+from tools.atlas_priority import files as priority_files
 from scan_footprints import build as scan_footprints
 from sensitivity import build as sensitivity
 
@@ -58,13 +60,40 @@ for r in cross_points+pairs["sites"]:
 lines=json.loads(Path("site/media/radar/lines.json").read_text())
 lines.update(json.loads(Path("site/media/radar/beta-lines.json").read_text()))
 traces=json.loads(Path("site/media/radar/beta-trace.json").read_text())
-colors={g['key']:g['hex'] for g in radar['scale']}
+for path,content in priority_files(context).items():
+    assert path.read_text(encoding="utf-8") == content, path
+priorities=read(Path("site/media/radar/priorities.json"))
+scale={g["key"]:g for g in priorities["scale"]}
+colors={k:g["hex"] for k,g in scale.items()}
 assert list(colors)==["orange","violet","blue","green","white","gray"]
-markers={r["id"]:r["grade"] for r in radar["sites"]}
-assert len(markers)==14 and markers.keys()==lines.keys()
+assert len(priorities["scale"])==6 and colors=={g["key"]:g["hex"] for g in radar["scale"]}
+ratings=priorities["records"]
+assert len(radar["sites"])==14 and {r["id"] for r in radar["sites"]}==lines.keys()
 assert sum(map(len,lines.values()))==46 and not lines['PIA00083']
-assert colors["green"]=="#83d9a8"
-assert list(markers.values())==sorted(markers.values(), key=list(colors).index)
+assert ratings["radar:PIA00149"]["grade"]=="violet"
+# Match insertion order before the stable grade sort, including the manual crossbar example.
+sources={"radar":radar["sites"], "cross":crossings["sites"], "pair":pairs["sites"]+[crossings["example"]],
+         **{k:context[k] for k in ("finding","pyramid","direction","visual")}}
+by_key={kind+":"+r["id"]:r for kind,items in sources.items() for r in items}
+assert len(by_key)==sum(map(len,sources.values())) and by_key.keys()==ratings.keys()
+for key,entry in ratings.items():
+    assert entry["grade"] in colors, key
+    assert set(entry["evidence"])=={"vision","math","place","geology","reverse"}, key
+    assert set(entry["evidence"].values()) <= {"support","mixed","missing","against"}, key
+    for field in ("reason","geo","test"):
+        assert all(entry[field][lang].strip() for lang in ("de","en")), (key,field)
+assert priorities["counts"]=={g:sum(v["grade"]==g for v in ratings.values()) for g in colors}
+ranked=sorted(by_key,key=lambda k:list(colors).index(ratings[k]["grade"]))
+default_keys=[k for k in ranked if k.split(":")[0] in ("radar","cross","pair","finding")]
+first_radar=next(k for k in default_keys if k.startswith("radar:"))
+water_keys=["water:"+str(i+1) for i in range(len(read(Path("research/water/scenarios.json"))["sites"]))]
+unrated=water_keys+["coast:"+row["id"] for row in context["coast"]]
+
+
+def ranked_rows(kind):
+    return [by_key[key] for key in ranked if key.startswith(kind+":")]
+
+
 assert set(traces)=={"PIA00205","BETA-N","BETA-E","BETA-SE"}
 for r in radar["sites"]:
     assert Path("site/media/radar",r["id"]+".webp").is_file()
@@ -95,7 +124,7 @@ if "--live" in sys.argv:
                   "media/edfu.jpg", "media/tl072.jpg", "media/dendera.jpg", "media/uln2003.jpg",
                   "research-desk.css", "research-desk.js", "media/giza-sirc.jpg", "media/giza-pleiades.jpg",
                   "planet-atlas.js", "planet-research.js", "media/radar/T13.svg", "media/radar/field-comparison.svg",
-                  "media/radar/context.json", "media/radar/atla-pairs.json",
+                  "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
                   "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
                   "jelitto.css", "jelitto.js", "media/hamburg.svg", "media/jelitto.json",
@@ -173,45 +202,103 @@ def total_on_map(p):
     return p.locator(".atlas-pin").evaluate_all("els=>els.reduce((s,e)=>s+Number(e.dataset.count),0)")
 
 
+def check_priority(p, key, reveal=False):
+    expect(p.locator("#selection")).to_have_attribute("data-key", key)
+    badge = p.locator("#record-grade")
+    if key in unrated:
+        assert badge.get_attribute("data-grade") is None
+        expect(p.locator("#priority")).to_be_hidden()
+        return
+    lang = p.locator("html").get_attribute("lang")
+    entry = ratings[key]
+    grade = entry["grade"]
+    expect(badge).to_have_attribute("data-grade", grade)
+    prefix = "Prüfpriorität" if lang=="de" else "Review priority"
+    expect(badge).to_have_text(" · ".join((prefix, scale[grade][lang], scale[grade]["title_"+lang])))
+    assert badge.evaluate("e=>e.style.getPropertyValue('--dot')")==colors[grade]
+    rgb = tuple(bytes.fromhex(colors[grade][1:]))
+    expect(badge).to_have_css("color", f"rgb{rgb}")
+    expect(p.locator("#priority-reason")).to_be_visible()
+    if key.startswith(("finding:", "visual:")):
+        expect(p.locator("#priority-status")).to_be_visible()
+    else:
+        expect(p.locator("#priority-status")).to_be_hidden()
+    for field in ("reason","geo","test"):
+        expect(p.locator("#priority-"+field)).to_have_text(entry[field][lang])
+    states = p.locator("#priority-evidence > div").evaluate_all(
+        "els=>els.map(e=>[e.dataset.dimension,e.dataset.state])")
+    assert len(states)==5 and dict(states)==entry["evidence"], key
+    if reveal:
+        toggle = p.locator("#priority-details summary")
+        expect(toggle).to_have_text("Warum diese Farbe?" if lang=="de" else "Why this colour?")
+        toggle.click()
+        labels = (["KI-Sichtprüfung","Mathematik","Räumliche Passung","Geologie","Gegenblick"] if lang=="de"
+                  else ["AI image review","Mathematics","Spatial fit","Geology","Opposite look"])
+        expect(p.locator("#priority-evidence dt")).to_have_text(labels)
+        expect(p.locator("#priority-geo")).to_be_visible()
+        expect(p.locator("#priority-test")).to_be_visible()
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        toggle.click()
+        expect(p.locator("#priority-test")).to_be_hidden()
+
+
+def check_catalogue(p, keys):
+    expected = []
+    for key in keys:
+        grade = ratings[key]["grade"] if key in ratings else None
+        expected.append([key,grade,colors.get(grade,"var(--aqua)")])
+    actual = p.locator(".atlas-result").evaluate_all(
+        "els=>els.map(e=>[e.dataset.key,e.dataset.grade??null,e.style.getPropertyValue('--dot')])")
+    assert actual==expected, "Wrong priority order, grade or colour"
+    lang = p.locator("html").get_attribute("lang")
+    counts = p.locator("#grade-filters button").evaluate_all(
+        "els=>els.map(e=>[e.dataset.grade,e.title,e.style.getPropertyValue('--dot'),Number(e.querySelector('b').textContent)])")
+    assert counts==[[g,scale[g]["title_"+lang],colors[g],sum(row[1]==g for row in expected)] for g in colors]
+
+
 def check_filters(p,w):
+    if first_radar!="radar:PIA00149":
+        choose(p,"radar:PIA00149")
     open_list(p)
     shown = p.locator('#series [value=finding]')
     expect(shown).to_be_checked()
-    shown.uncheck()  # isolate the editorial colour scale
-    expect(p.locator("#grade-filters button")).to_have_count(6)
-    assert p.locator("#grade-filters button").evaluate_all("els=>els.map(e=>e.dataset.grade)")==list(colors)
-    expected=[(k+":"+r["id"],r["grade"],colors[r["grade"]]) for k,items in (
-        ("radar",radar["sites"]),("cross",crossings["sites"]),("pair",pairs["sites"]+[crossings["example"]])) for r in items]
-    expected.sort(key=lambda row:list(colors).index(row[1]))
-    actual=p.locator(".atlas-result").evaluate_all(
-        "(els)=>els.map(e=>[e.dataset.key,e.dataset.grade,e.style.getPropertyValue('--dot')])")
-    assert actual==[list(row) for row in expected]
+    check_catalogue(p, default_keys)
+    check_priority(p,"radar:PIA00149",reveal=True)
+    shown.uncheck()
+    expected = [k for k in default_keys if not k.startswith("finding:")]
+    check_catalogue(p, expected)
     assert p.locator("#radar-field").inner_text()=="A3"
     p.locator("#flat-view").click()
     assert total_on_map(p)==len(expected)
     p.locator('#grade-filters [data-grade=gray]').click()
-    assert total_on_map(p)==sum(g!="gray" for _,g,_ in expected)
+    assert total_on_map(p)==sum(ratings[k]["grade"]!="gray" for k in expected)
     p.locator("#no-colours").click()
     expect(p.locator("#no-results")).to_be_visible()
     assert total_on_map(p)==0
     p.locator('#grade-filters [data-grade=violet]').click()
-    assert total_on_map(p)==2
+    violet = [k for k in expected if ratings[k]["grade"]=="violet"]
+    assert total_on_map(p)==len(violet)
     p.locator('.atlas-result[data-key="radar:PIA00149"] input').uncheck()
-    assert total_on_map(p)==1
-    expect(p.locator("#selection")).to_have_attribute("data-key","radar:PIA00242")
+    assert total_on_map(p)==len(violet)-1
+    others = [k for k in violet if k!="radar:PIA00149"]
+    if others:
+        expect(p.locator("#selection")).to_have_attribute("data-key",others[0])
+    else:
+        expect(p.locator("#no-results")).to_be_visible()
+        p.locator("#show-all").click()
     p.locator("#hide-all").click()
     assert total_on_map(p)==0
     p.locator("#show-all").click()
     p.locator("#all-colours").click()
     p.locator('#series [value=radar]').uncheck()
-    assert total_on_map(p)==len(expected)-14
+    assert total_on_map(p)==len(expected)-len(radar["sites"])
     p.locator('#series [value=radar]').check()
     p.locator("#atlas-search").fill("Maxwell")
     assert 0<total_on_map(p)<len(expected)
     assert all("Maxwell" in s for s in p.locator(".atlas-result button").all_text_contents())
     p.locator("#clear-filters").click()
     expect(shown).to_be_checked()
-    assert total_on_map(p)==len(expected)+len(context["finding"])
+    assert total_on_map(p)==len(default_keys)
     assert p.locator(".atlas-pin.has-finding").count()>0
     p.locator(".atlas-pin").first.click()
     assert p.locator("#flat-view").get_attribute("aria-pressed")=="true"
@@ -222,13 +309,14 @@ def check_filters(p,w):
     expect(p.locator("#nearby-pick")).to_be_visible()
     p.select_option("#nearby-pick","cross:PIA00149")
     expect(p.locator("#cross-panel")).to_be_visible()
+    check_priority(p,"cross:PIA00149")
     choose(p,"radar:PIA00242")
     assert p.evaluate("document.documentElement.scrollWidth")<=w
 
 
 def check_research(p,w):
     p.locator("#tellus").click()
-    expect(p.locator("#selection")).to_have_attribute("data-key","pyramid:T13")
+    check_priority(p,"pyramid:T13")
     p.locator("#research-panel img").evaluate("img=>img.decode()")
     p.locator("#flat-view").click()
     open_list(p)
@@ -237,16 +325,22 @@ def check_research(p,w):
         if key == "visual" and not context["visual"]:
             continue
         p.locator(f'#extras [value={key}]').check()
-    total=54+3+sum(len(v) for v in context.values())
-    assert total_on_map(p)==total
+    check_catalogue(p,ranked+unrated)
+    assert total_on_map(p)==len(ranked)+len(unrated)
+    p.locator("#no-colours").click()
+    assert total_on_map(p)==len(unrated)
+    assert p.locator(".atlas-result").evaluate_all("els=>els.map(e=>e.dataset.key)")==unrated
+    p.locator("#all-colours").click()
     choose(p,"direction:PIA00149-A3")
+    check_priority(p,"direction:PIA00149-A3")
     expect(p.locator("#research-panel rect")).to_have_attribute("x","201")
     choose(p,"coast:"+context["coast"][0]["id"])
+    check_priority(p,"coast:"+context["coast"][0]["id"])
     p.locator('[data-gel="310"]').click()
     expect(p.locator("#research-panel .quiet strong")).to_contain_text("310 m")
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     p.locator("#clear-filters").click()
-    assert total_on_map(p)==54+len(context["finding"])
+    assert total_on_map(p)==len(default_keys)
     expect(p.locator("#extras [value=visual]:checked")).to_have_count(0)
     p.locator("#default-view").click()
 
@@ -270,6 +364,7 @@ def check_crossings(p, w, lang):
     p.locator("#atla-example").click()
     p.locator("#cross-overlay").wait_for()
     assert "kreuz=ATLA-2#kreuzungen" in p.url
+    check_priority(p,"pair:ATLA-2")
     assert p.locator("#cross-overlay line").count()==2
     assert p.locator("#cross-overlay").get_attribute("viewBox").endswith("160 160")
     assert p.locator("#cross-score").inner_text()==("2,7 km" if lang=="index" else "2.7 km")
@@ -613,7 +708,7 @@ def check_visual(p, w, de):
     expect(overlay).to_be_hidden()
     switch.check()
     expect(overlay).to_be_visible()
-    rows = context["visual"]
+    rows = ranked_rows("visual")
     link = p.locator("#focus-findings + #focus-visual")
     if not rows:
         expect(link).to_have_count(0)
@@ -627,8 +722,8 @@ def check_visual(p, w, de):
     }""") == [key, "visual", "1", "#radar"]
     link.click()
     expect(p.locator("#shown")).to_have_text(str(len(rows)))
-    expect(p.locator("#selection")).to_have_attribute("data-key", key)
-    expect(p.locator(".atlas-result[data-grade]")).to_have_count(0)
+    check_priority(p,key)
+    check_catalogue(p,["visual:"+r["id"] for r in rows])
     panel = p.locator("#research-panel")
     image = panel.locator("img")
     expect(image).to_have_attribute("src", first["image"])
@@ -677,14 +772,23 @@ def check_expedition(p,w,de):
     blind.locator('[data-action="restart"]').click()
     expect(blind).to_have_attribute("data-trial","1")
     check_visual(p, w, de)
-    p.locator("#focus-findings").click()
-    expect(p.locator("#shown")).to_have_text(str(len(context["finding"])))
-    for i, finding in enumerate(context["finding"]):
+    findings = ranked_rows("finding")
+    focus = p.locator("#focus-findings")
+    assert focus.evaluate("a=>new URL(a.href).searchParams.get('punkt')")=="finding:"+findings[0]["id"]
+    focus.click()
+    expect(p.locator("#shown")).to_have_text(str(len(findings)))
+    check_catalogue(p,["finding:"+r["id"] for r in findings])
+    for i, finding in enumerate(findings):
         if i:
             p.locator("#next").click()
         key = "finding:"+finding["id"]
-        expect(p.locator("#selection")).to_have_attribute("data-key", key)
-        expect(p.locator(".atlas-pin.has-finding[aria-pressed=true]")).to_have_attribute("data-key", key)
+        check_priority(p,key)
+        pin = p.locator(".atlas-pin.has-finding[aria-pressed=true]")
+        expect(pin).to_have_attribute("data-key", key)
+        expect(pin).to_have_attribute("data-grade", ratings[key]["grade"])
+        hue = colors[ratings[key]["grade"]]
+        assert pin.evaluate("el=>el.style.getPropertyValue('--dot')")==hue
+        assert pin.evaluate("el=>getComputedStyle(el,'::before').backgroundColor")==f"rgb{tuple(bytes.fromhex(hue[1:]))}"
         assert p.locator("#research-panel a").first.get_attribute("href").endswith("/"+finding["source"])
         if finding["id"] in {"A27-direction-B3", "LADA-7-dark"} and finding["source"].endswith("legacy-3361b4008074b2fa.json"):
             photo = p.locator('#research-panel img[src$="field-comparison.svg"]')
@@ -758,7 +862,7 @@ def check_book(p,w,lang,home):
         "radar","aufbruch","jelitto","human-computer","versuche"]
     assert p.evaluate("""[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))""")
     selection=p.locator("#selection")
-    expect(selection).to_have_attribute("data-key","radar:PIA00149",timeout=20000)
+    expect(selection).to_have_attribute("data-key",first_radar,timeout=20000)
     strip=p.locator("#aufbruch + #jelitto .sky-strip")
     expect(strip).to_have_attribute("href", "jelitto.html" if de else "jelitto-en.html")
     expect(strip.locator("img")).to_have_attribute("src","media/hamburg.svg")
@@ -770,8 +874,7 @@ def check_book(p,w,lang,home):
     expect(p.locator("#ocean")).to_be_in_viewport()
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     check_scan_progress(p,w,lang)
-    count=len(radar["sites"])+len(crossings["sites"])+len(pairs["sites"])+1+len(context["finding"])
-    expect(p.locator("#shown")).to_have_text(str(count))
+    expect(p.locator("#shown")).to_have_text(str(len(default_keys)))
     p.locator("#open-filters").click()
     dialog=p.locator("#filters")
     expect(dialog).to_be_visible()
@@ -781,7 +884,7 @@ def check_book(p,w,lang,home):
     p.keyboard.press("Escape")
     expect(dialog).to_be_hidden()
     p.locator("#next").click()
-    expect(selection).to_have_attribute("data-key","radar:PIA00242")
+    check_priority(p,default_keys[(default_keys.index(first_radar)+1)%len(default_keys)])
     p.locator(".launch").click()
     expect(p).to_have_url(p.url.split("#")[0]+"#aufbruch")
     if w in (1366,320,1280):
@@ -829,16 +932,16 @@ def check_book(p,w,lang,home):
     check_expedition(p,w,de)
     if w in (390,1280):
         assert p.goto(home).ok
-        expect(selection).to_have_attribute("data-key","radar:PIA00149",timeout=20000)
+        expect(selection).to_have_attribute("data-key",first_radar,timeout=20000)
         p.locator(".mast .lang").click()
         expect(p.locator("html")).to_have_attribute("lang","en" if de else "de")
-        expect(selection).to_have_attribute("data-key","radar:PIA00149",timeout=20000)
+        expect(selection).to_have_attribute("data-key",first_radar,timeout=20000)
         assert "#" not in p.url
         expect(p.locator("#botschaft .contact-sheet")).to_be_in_viewport(ratio=0.99)
     if w in (390,768):
         # The async atlas grows above the target after a native fragment jump.
         assert p.goto(home+"#blindtest").ok
-        expect(selection).to_have_attribute("data-key","radar:PIA00149",timeout=20000)
+        expect(selection).to_have_attribute("data-key",first_radar,timeout=20000)
         expect(p.locator("#blindtest img")).to_be_in_viewport()
         expect(p.locator('#blindtest [data-choice="yes"]')).to_be_visible()
         p.locator('#blindtest [data-choice="yes"]').click()
@@ -983,7 +1086,8 @@ with sync_playwright() as pw:
         assert p.locator("#radar-image").get_attribute("src").endswith("PIA00205.jpg")
         p.locator("#radar-fmap").click()
         p.locator("#radar-lines").wait_for()
-        assert p.locator('.atlas-result[data-key^="radar:"][data-grade=green]').count()==2
+        assert p.locator('.atlas-result[data-key^="radar:"][data-grade=green]').count()==sum(
+            ratings["radar:"+r["id"]]["grade"]=="green" for r in radar["sites"])
         choose(p,"radar:BETA-N")
         p.locator("#radar-lines").wait_for()
         assert "120°" in p.locator("#radar-reading").inner_text()
@@ -1032,7 +1136,8 @@ with sync_playwright() as pw:
                 assert p.locator(".place b.below").count()==wet
             p.locator("[data-gel='310']").click()
         p.locator("#flat-view").click()
-        assert total_on_map(p)==57+len(context["finding"])
+        assert total_on_map(p)==len(default_keys)+len(water_keys)
+        check_priority(p,"water:1")
         assert p.evaluate("document.documentElement.scrollWidth")<=w
         p.locator(".place").nth(1).click()
         p.locator("#globe-view").click()

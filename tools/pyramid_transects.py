@@ -122,6 +122,22 @@ def survey(group, download=False, jobs=1):
             'two-strips/'+group+'-seams.json': edges}
 
 
+def compare_result(actual, expected, path):
+    """Stop at the first discrepancy and identify the precise field for review."""
+    if isinstance(actual, dict) and isinstance(expected, dict):
+        if actual.keys() != expected.keys():
+            raise ValueError(f'{path}: different keys {actual.keys() ^ expected.keys()}')
+        for key in actual:
+            compare_result(actual[key], expected[key], f'{path}.{key}')
+    elif isinstance(actual, list) and isinstance(expected, list):
+        if len(actual) != len(expected):
+            raise ValueError(f'{path}: {len(actual)} rows, expected {len(expected)}')
+        for i, (a, b) in enumerate(zip(actual, expected)):
+            compare_result(a, b, f'{path}[{i}]')
+    elif actual != expected or isinstance(actual, bool) != isinstance(expected, bool):
+        raise ValueError(f'{path}: got {actual!r}, expected {expected!r}')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('group', choices=BANDS)
@@ -135,6 +151,6 @@ if __name__ == '__main__':
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open('x', encoding='utf8') as out:
                 print(json.dumps(result, indent=2, allow_nan=False), file=out)
-        elif read_json(FOLDER / name) != result:
-            raise SystemExit('Mismatch: '+name)
+        else:
+            compare_result(result, read_json(FOLDER / name), name)
         print('OK', name)

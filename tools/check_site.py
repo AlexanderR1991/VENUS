@@ -537,6 +537,11 @@ def check_expedition(p,w,de):
     blind.locator('[data-action="restart"]').click()
     expect(blind).to_have_attribute("data-trial","1")
     p.locator("#open-filters").click()
+    for key, label in (("N10-14", "10,5° Nord" if de else "10.5° North"),
+                       ("EQ-11", "Äquator" if de else "Equator")):
+        p.locator("#atlas-search").fill("pyramid:" + key)
+        expect(p.locator("#atlas-count")).to_have_text("1 / 1")
+        expect(p.locator(f'.atlas-result[data-key="pyramid:{key}"]')).to_contain_text(label)
     p.locator("#atlas-search").fill("pyramid:T13")
     expect(p.locator("#atlas-count")).to_have_text("1 / 1")
     p.locator('.atlas-result[data-key="pyramid:T13"] button').click()

@@ -47,7 +47,9 @@ function researchRecords(data, lang, images) {
       id.startsWith("N10-") ? t("10,5° Nord", "10.5° North") :
       id.startsWith("EQ-") ? t("Äquator", "Equator") :
       regions.get(id) || regions.get(id.split("-")[0]) || "FMAP";
-    const method = north ? "layers/lada-north" : source.startsWith("research/paired/") ? "paired" : "layers";
+    const method = north ? "layers/lada-north" :
+      /^(N10|EQ)-/.test(id) ? "paired/two-strips" :
+      source.startsWith("research/paired/") ? "paired" : "layers";
     const hit = score >= 0.65;
     const record = {
       kind:"pyramid", id, name:area+" · "+id, lat:row.lat, lon:row.lon,

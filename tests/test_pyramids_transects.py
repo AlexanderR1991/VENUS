@@ -1,36 +1,93 @@
-"""Once on this branch, reproduce the frozen real-data records before offline review."""
-import base64
-import io
-import json
-import os
+"""Offline checks for the two fixed FMAP transects, counterlooks and controls."""
 import unittest
 
-from tools.pyramid_comparison import plot
-from tools.pyramid_transects import BANDS, FOLDER, read_json, survey
+from tools.edge_trial import read_json
+from tools.pyramid_comparison import strongest
+from tools.pyramid_transects import (BANDS, FOLDER, FOUR_FACE_MIN, LIMIT, LOOKS,
+                                     SIDE_LIMIT, compare_result, fixed_pose, layout)
+from tools.planet_context import templates
 
 
-@unittest.skipUnless(os.environ.get('GITHUB_REF') == 'refs/heads/research/venus-equator-north10'
-                     and os.environ.get('GITHUB_EVENT_NAME') == 'push', 'Live reproduction')
-class LiveReproduction(unittest.TestCase):
-    def test_repeat(self):
-        mismatches = []
+class Transects(unittest.TestCase):
+    def test_registered_sections(self):
         for group in BANDS:
-            for name, result in survey(group, download=True, jobs=3).items():
-                if name.endswith('-extra.json'):
-                    for row in result['records']:
-                        print('VEN_EXTRA', group, json.dumps(row, separators=(',', ':'),
-                                                             allow_nan=False), flush=True)
-                else:
-                    if result != read_json(FOLDER / name):
-                        mismatches.append(name)
-                        for i, row in enumerate(result['records']):
-                            if row != read_json(FOLDER / name)['records'][i]:
-                                print('VEN_DIFF', name, i, json.dumps(row, separators=(',', ':'),
-                                                                      allow_nan=False), flush=True)
-        out = io.BytesIO()
-        plot().save(out, 'PNG', optimize=True)
-        raw = base64.b64encode(out.getvalue()).decode('ascii')
-        for i in range(0, len(raw), 3500):
-            print('VEN_PLOT', i, raw[i:i+3500], flush=True)
+            tiles = read_json(FOLDER / (group+'.json'))
+            records = read_json(FOLDER / (group+'-run.json'))['records']
+            self.assertEqual(layout(group), [dict(id=t['id'], window=t['window']) for t in tiles])
+            for t in tiles:
+                for look in LOOKS:
+                    self.assertRegex(t[look], r'^[0-9a-f]{64}$')
+            edges = read_json(FOLDER / 'two-strips' / (group+'-seams.json'))
+            self.assertEqual(edges['sourceWindows'], tiles)
+            self.assertEqual(edges['threshold'], LIMIT)
+            self.assertEqual([e['windows'] for e in edges['records']],
+                             [[a['id'], b['id']] for a, b in zip(tiles, tiles[1:])])
+            for edge in edges['records']:
+                self.assertGreaterEqual(edge['before_nms'], len(edge['hits']))
+                if edge['best']:
+                    p = edge['best']
+                    self.assertEqual(min(p['left'], p['right']), p['score'])
+                    self.assertEqual(p['score'] >= LIMIT, bool(edge['hits']))
+            expected = ('N10-14', .42983) if group == 'north10' else ('EQ-11', .4)
+            key, _, pose = strongest(records)
+            self.assertEqual((key, pose['score']), expected)
 
-        print("VEN_COMPARE", mismatches, flush=True)
+    def test_controls_and_secondary_seams(self):
+        for group in BANDS:
+            extra = read_json(FOLDER / 'two-strips' / (group+'-extra.json'))
+            self.assertEqual((extra['threshold'], extra['secondary']), (SIDE_LIMIT, FOUR_FACE_MIN))
+            self.assertEqual([r['id'] for r in extra['records']], [t['id'] for t in layout(group)])
+            for i, row in enumerate(extra['records'], 1):
+                for look in LOOKS:
+                    item = row[look]
+                    counts = item['counts']
+                    self.assertEqual(counts['tested']+counts['masked_or_border'], counts['proposed'])
+                    self.assertEqual(len(item['strict'])+len(item['rejected']), item['additional'])
+                    self.assertLessEqual(item['additional'], counts['retained'])
+                    for hit in item['strict'] + item['rejected']:
+                        self.assertEqual(hit['four_face'], hit in item['strict'])
+                        self.assertEqual(hit['four_face'], hit['side_seams'] >= FOUR_FACE_MIN)
+                        other = hit['opposite']
+                        if other:
+                            self.assertEqual(other['passed'], other['score'] >= SIDE_LIMIT
+                                             and other['side_seams'] >= FOUR_FACE_MIN)
+                self.assertEqual('controls' in row, i in (2, 6, 10, 14))
+                if 'controls' not in row:
+                    continue
+                controls = row['controls']
+                self.assertEqual(controls['seed'], BANDS[group][-1]+i)
+                for size in ('small', 'regular'):
+                    self.assertEqual(set(controls[size]), {'A', 'B', 'two_tone'})
+                    for trial in controls[size].values():
+                        self.assertEqual(trial['inserted'] + controls['dropped'], 12)
+                        self.assertLessEqual(trial['v1'], trial['combined_strict'])
+                        self.assertLessEqual(trial['combined_strict'], trial['combined'])
+                        self.assertLessEqual(trial['combined'], trial['inserted'])
+
+    def test_reproduction_error_names_the_field(self):
+        compare_result([dict(score=0.)], [dict(score=0)], 'run')
+        with self.assertRaisesRegex(ValueError, r'run\[0\]\.score'):
+            compare_result([dict(score=.5)], [dict(score=.51)], 'run')
+        with self.assertRaises(ValueError):
+            compare_result([dict(passed=True)], [dict(passed=1)], 'run')
+
+    def test_preserve_diagonal(self):
+        row = dict(x=55, y=57, deg=17, side_px=20)
+        self.assertEqual(fixed_pose(dict(row, split_deg=152)), (55, 57, 20, 17))
+        self.assertEqual(fixed_pose(dict(row, split_deg=62)), (55, 57, 20, 107))
+
+    def test_no_counterlook_is_not_a_zero(self):
+        records = read_json(FOLDER / 'equator-run.json')['records']
+        for r in records[:2]:
+            self.assertEqual(r['Right']['counts']['valid'], 0)
+            views = {k: r[k] for k in LOOKS}
+            point, = templates(r['id'], views, 'test')
+            self.assertIsNone(point['opposite'])
+            self.assertIsNone(point['pair'])
+            self.assertEqual(list(templates(r['id'], {'Right': views['Right']}, 'test')), [])
+
+    def test_multiple_hits_keep_their_own_ids(self):
+        row = dict(kind='pyramid', lat=11, lon_e=76, score=.7, opposite_score=0,
+                   side_km=2, deg=25)
+        views = dict(Left=dict(counts={}, hits=[row]), Right=dict(counts={}, hits=[row, row]))
+        self.assertEqual([p['id'] for p in templates('X', views, 'test')], ['X-L', 'X-R1', 'X-R2'])

@@ -6,6 +6,8 @@
 
 Die mintgrünen Linien markieren das getestete Modell. Alle Ausschnitte zeigen 80 × 80 Zellen des lokal breitenkorrigierten Rasters. Die Darstellung spreizt Grauwerte von 50 bis 195 auf Schwarz bis Weiß. Berechnet wurde mit den ursprünglichen Helligkeiten. [Messwerte für T13](T13.json) · [Prüfung im Code](../../tools/pyramid_t13.py)
 
+[Weitere Messreihe am Äquator und bei 10,5° Nord](two-strips/) · 32 zusätzliche Fenster, beide Blickrichtungen und 30 Fenstergrenzen. Die folgenden Zahlen beziehen sich auf die ursprüngliche Suche in Tellus, Artemis und den NASA-Bildern.
+
 ### Die Stelle wiederfinden
 
 **40,177° N · 88,820° O** im Fenster T13. Mittelpunkt (884,5 / 134,5), Seitenlänge der Schablone 33 Pixel oder rund 2,48 km, Drehung 80,898° im Uhrzeigersinn gegen die Bildwaagerechte. Die Nachkommastellen dienen dem Wiederfinden der Schablone. Sie sagen nichts über die Genauigkeit der Geländeposition aus.

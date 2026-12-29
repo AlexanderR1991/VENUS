@@ -1,0 +1,40 @@
+tellus-comparison {
+  --t13-mint:#84f6d5;
+  display:block;
+  width:min(100%,30rem);
+  margin-inline:auto;
+  color:#edf1f3;
+  font:400 .94rem/1.45 var(--sans,system-ui);
+  letter-spacing:normal;
+}
+.t13-sides,.t13-controls { display:flex; align-items:center; justify-content:space-between; gap:.6rem; flex-wrap:wrap }
+.t13-sides { margin-bottom:.85rem }
+.t13-sides span:last-child { text-align:right }
+.t13-sides small,.t13-controls { color:#b7c1c6; font:400 .78rem/1.55 var(--mono,monospace) }
+.t13-sides small { display:block; margin-top:.15rem }
+.t13-field { position:relative; isolation:isolate; aspect-ratio:1; background:#080e14; --split:50% }
+.t13-field>img,.t13-field>svg,.t13-field>input {
+  display:block; position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0;
+}
+.t13-field>img { image-rendering:pixelated }
+.t13-left { clip-path:inset(0 calc(100% - var(--split)) 0 0) }
+.t13-template { filter:drop-shadow(0 1px 1px #000b) }
+.t13-template[hidden] { display:none }
+.t13-rule,.t13-grip { position:absolute; transform:translateX(-50%); background:var(--warm,#ffc597); box-shadow:0 0 4px #000b }
+.t13-rule { top:0; bottom:0; width:2px; left:var(--split) }
+.t13-grip {
+  bottom:6%; left:clamp(18px,var(--split),100% - 18px); width:36px; height:36px;
+  border-radius:50%; display:grid; place-items:center; color:#080e14; font:1.35rem/1 system-ui;
+}
+.t13-field>input { opacity:0; cursor:ew-resize; touch-action:pan-y; appearance:none }
+.t13-field>input::-webkit-slider-thumb { appearance:none; width:2px; height:100% }
+.t13-field>input::-moz-range-thumb { width:2px; height:100%; border:0 }
+.t13-field:has(:focus-visible) { outline:2px solid #9edfff; outline-offset:4px }
+.t13-controls { margin-top:.35rem }
+.t13-controls a,.t13-controls button { display:inline-flex; align-items:center; min-height:44px; padding:0; color:inherit; font:inherit }
+.t13-controls button::before { content:""; width:.78em; height:.78em; border:1px solid currentColor; margin-right:.6em; transform:rotate(-9.102deg) }
+.t13-controls button[aria-pressed=true] { color:var(--t13-mint) }
+.t13-controls button[aria-pressed=true]::before { background:currentColor; box-shadow:inset 0 0 0 2px #080e14 }
+.t13-controls :is(button,a):hover { color:white }
+@media(max-width:410px) { .t13-sides small,.t13-controls { font-size:.71rem } }
+@media(forced-colors:active) { .t13-rule,.t13-grip { background:Highlight; color:HighlightText; forced-color-adjust:none } }

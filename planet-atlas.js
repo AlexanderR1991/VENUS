@@ -1,0 +1,252 @@
+/* A radar window can have separate ratings for the image, crossing and crossbars. */
+function planetAtlas(records,scale,lang,onSelect){
+  "use strict";
+  const t=(a,b)=>lang==="de"?a:b;
+  const labels={
+    radar:t("Radarbilder","Radar images"),cross:t("Kreuzungen","Crossings"),pair:t("Querlinien","Crossbars"),
+    pyramid:t("Pyramidensuche","Pyramid search"),direction:t("Richtungsfelder","Direction tests"),
+    coast:t("Küstenvergleich","Coast survey"),water:t("Modellküsten","Model shores")
+  };
+  const basics=["radar","cross","pair"];
+  const colours=new Set(),types=new Set(),muted=new Set();
+  const search=$("atlas-search"),list=$("atlas-results"),pane=$("projection"),near=$("nearby-pick");
+  const normalize=s=>s.toLocaleLowerCase(lang).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const byKey=new Map(),rows=new Map(),checkboxes=new Map();
+  let active=null,visible=[],matches=[],groupKey="";
+  function el(tag,cls,text){
+    const node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(text)node.textContent=text;
+    return node;
+  }
+  for(const record of records){
+    const {id,kind,grade}=record;
+    record.key=kind+":"+id;
+    record.rating=scale.find(g=>g.key===grade);
+    if(byKey.has(record.key)||!labels[kind]||(grade&&!record.rating))throw Error("Invalid atlas record "+record.key);
+    byKey.set(record.key,record);
+    record.name=record.name||record["name_"+lang];
+    record.search=normalize([id,record.name,labels[kind],record.keywords,record.field,
+      record.rating?.[lang],record.rating?.["title_"+lang],record.rightImage&&t("Gegenblick","Opposite look")].join(" "));
+  }
+  const rank=r=>r.rating?scale.indexOf(r.rating):scale.length;
+  records.sort((a,b)=>rank(a)-rank(b));
+  const buttons=scale.map(g=>{
+    const button=el("button");
+    button.dataset.grade=g.key;
+    button.style.setProperty("--dot",g.hex);
+    button.title=g["title_"+lang];
+    button.append(el("span","",g[lang]),el("b"));
+    button.onclick=()=>{
+      if(colours.has(g.key))colours.delete(g.key);else colours.add(g.key);
+      filter();
+    };
+    $("grade-filters").append(button);
+    return button;
+  });
+  for(const [kind,name] of Object.entries(labels)){
+    const total=records.filter(r=>r.kind===kind).length;
+    if(!total)continue;
+    const label=el("label"),box=el("input");
+    box.type="checkbox";box.value=kind;
+    box.onchange=()=>{
+      if(box.checked)types.add(kind);else types.delete(kind);
+      filter();
+    };
+    checkboxes.set(kind,box);
+    label.append(box,name,el("span","",String(total)));
+    $(basics.includes(kind)?"series":"extras").append(label);
+  }
+  function resultRow(r){
+    if(rows.has(r))return rows.get(r);
+    const row=el("div","atlas-result"),button=el("button"),box=el("input");
+    row.dataset.key=r.key;
+    row.style.setProperty("--dot",r.rating?.hex||"var(--aqua)");
+    if(r.grade)row.dataset.grade=r.grade;
+    button.append(el("span","",r.name),el("small","",labels[r.kind]+" · "+(r.rating?.[lang]||r.id)));
+    button.onclick=()=>{
+      open(r.key);
+      if($("filters")?.open)$("filters").close();
+      else if(mobile.matches){
+        $("layers").open=false;
+        $("globe-view").focus({preventScroll:true});
+        $("projection").scrollIntoView({block:"center"});
+      }
+    };
+    box.type="checkbox";
+    box.setAttribute("aria-label",t("Auf Karte zeigen","Show on map")+" · "+r.name+" · "+labels[r.kind]);
+    box.onchange=()=>{
+      if(box.checked)muted.delete(r);else muted.add(r);
+      filter();
+    };
+    row.append(button,box);
+    rows.set(r,row);
+    return row;
+  }
+  function select(r,centre=true,write=true){
+    if(active)resultRow(active).firstChild.removeAttribute("aria-current");
+    active=r||null;
+    $("no-results").hidden=!!active;
+    $("selection").hidden=$("jump-to-record").hidden=!active;
+    $("previous").disabled=$("next").disabled=visible.length<2;
+    if(active){
+      const row=resultRow(r);
+      row.firstChild.setAttribute("aria-current","true");
+      if(list.clientHeight&&centre){
+        const y=row.offsetTop;
+        if(y<list.scrollTop||y+row.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=y;
+      }
+      $("selection").dataset.key=r.key;
+      $("record-type").textContent=labels[r.kind]+" / "+r.id;
+      $("jump-to-record").textContent=r.name+" ↓";
+      $("jump-to-record").style.color=r.rating?.hex||"var(--aqua)";
+      $("jump-to-record").onclick=()=>{
+        $("selection").scrollIntoView({block:"start"});
+        $("record-name").focus({preventScroll:true});
+      };
+      $("record-name").textContent=r.name;
+      $("record-grade").style.setProperty("--dot",r.rating?.hex||"var(--aqua)");
+      $("record-grade").textContent=r.rating?r.rating[lang]+" · "+r.rating["title_"+lang]:t("Ohne Farbwertung","Unrated");
+      const degrees=x=>Math.abs(x).toLocaleString(lang,{maximumFractionDigits:5})+"°";
+      $("record-position").textContent=degrees(r.lat)+(r.lat<0?" S":" N")+" · "+degrees(r.lon)+t(" O"," E");
+    }else delete $("selection").dataset.key;
+    onSelect(active,centre,write);
+  }
+  function filter(target,centre,write=true){
+    const words=normalize(search.value.trim()).split(/\s+/);
+    const subset=records.filter(r=>types.has(r.kind)&&words.every(w=>r.search.includes(w)));
+    scale.forEach((g,i)=>{
+      const b=buttons[i],count=subset.filter(r=>r.grade===g.key).length;
+      b.lastChild.textContent=count;
+      b.setAttribute("aria-pressed",colours.has(g.key));
+      b.setAttribute("aria-label",g[lang]+" · "+g["title_"+lang]+" · "+count);
+    });
+    let extra=0;
+    for(const [kind,box] of checkboxes){
+      box.checked=types.has(kind);
+      if(box.checked&&!basics.includes(kind))extra++;
+    }
+    $("extras-count").textContent=extra?"+"+extra:"";
+    matches=subset.filter(r=>!r.rating||colours.has(r.grade));
+    visible=matches.filter(r=>!muted.has(r));
+    $("atlas-count").value=visible.length+" / "+matches.length;
+    if($("shown"))$("shown").textContent=visible.length;
+    $("atlas-count").title=t("Eingeblendet / gefiltert","Shown / matching");
+    $("show-all").disabled=matches.length===visible.length;
+    $("hide-all").disabled=!visible.length;
+    const focus=list.contains(document.activeElement)?document.activeElement:null;
+    const scroll=list.scrollTop;
+    list.replaceChildren(...matches.map(r=>{
+      const row=resultRow(r);
+      row.lastChild.checked=!muted.has(r);
+      return row;
+    }));
+    const extend=$("extend-search");
+    const other=search.value.trim()?records.filter(r=>!types.has(r.kind)&&words.every(w=>r.search.includes(w))):[];
+    extend.hidden=!other.length;
+    if(other.length){
+      extend.textContent=t("Auch in ausgeblendeten Ebenen suchen","Search hidden layers too")+" (+"+other.length+")";
+      extend.onclick=()=>{other.forEach(r=>types.add(r.kind));filter()};
+    }
+    if(!matches.length)list.append(el("p","quiet",t("Keine passenden Orte.","No matching locations.")));
+    list.scrollTop=scroll;
+    if(focus?.isConnected)focus.focus({preventScroll:true});
+    const next=target||(visible.includes(active)?active:visible[0]);
+    select(next,centre??(next!==active),write);
+  }
+  function open(key,centre=true,write=true){
+    const r=byKey.get(key);
+    if(!r)return false;
+    if(visible.includes(r)){select(r,centre,write);return true}
+    // Enable only what a direct link needs. Preserve unrelated filters.
+    if(!normalize(search.value.trim()).split(/\s+/).every(w=>r.search.includes(w)))search.value="";
+    types.add(r.kind);
+    if(r.grade)colours.add(r.grade);
+    muted.delete(r);
+    filter(r,centre,write);
+    return true;
+  }
+  function reset(){
+    types.clear();basics.forEach(k=>types.add(k));
+    scale.forEach(g=>colours.add(g.key));
+    search.value="";muted.clear();
+  }
+  reset();
+  $("clear-filters").onclick=$("restore").onclick=()=>{reset();filter()};
+  $("all-colours").onclick=()=>{scale.forEach(g=>colours.add(g.key));filter()};
+  $("no-colours").onclick=()=>{colours.clear();filter()};
+  $("show-all").onclick=()=>{matches.forEach(r=>muted.delete(r));filter()};
+  $("hide-all").onclick=()=>{matches.forEach(r=>muted.add(r));filter()};
+  search.oninput=()=>filter();
+  for(const [id,delta] of [["previous",-1],["next",1]]){
+    $(id).onclick=()=>select(visible[(visible.indexOf(active)+visible.length+delta)%visible.length]);
+  }
+  const narrow=matchMedia("(max-width: 1050px)");
+  const mobile=matchMedia("(max-width: 740px)");
+  function fit(){
+    if($("filters")){
+      $("open-filters").disabled=false;
+      $("catalogue-list").open=$("layers").open=true;
+      return;
+    }
+    $("catalogue-list").open=!narrow.matches;
+    $("layers").open=!mobile.matches;
+  }
+  fit();
+  mobile.addEventListener("change",fit);
+  narrow.addEventListener("change",fit);
+  $("catalogue").hidden=false;
+  $("atlas-fallback").hidden=true;
+  document.querySelector(".atlas-tools").hidden=false;
+
+  // Anchor each group on a real position, prioritising the selected point.
+  // Never mix far-side records into the near-side cluster.
+  const markers=new Map();
+  function projectPoints(project){
+    const groups=[],width=pane.clientWidth,height=pane.clientHeight;
+    function place(r){
+      const xy=project(r);
+      if(!xy)return;
+      const x=xy[0]*width,y=xy[1]*height;
+      const group=groups.find(g=>Math.hypot(x-g.x,y-g.y)<32);
+      if(group)group.items.push(r);
+      else groups.push({x,y,items:[r]});
+    }
+    if(active)place(active);
+    for(const r of visible)if(r!==active)place(r);
+    const current=new Set(groups.map(g=>g.items[0]));
+    for(const [r,pin] of markers)if(!current.has(r)){pin.remove();markers.delete(r)}
+    for(const {x,y,items} of groups){
+      const r=items[0],n=items.length;
+      let pin=markers.get(r);
+      if(!pin){
+        pin=el("button","atlas-pin");
+        pin.dataset.key=r.key;
+        if(r.grade)pin.dataset.grade=r.grade;
+        pin.style.setProperty("--dot",r.rating?.hex||"var(--aqua)");
+        pin.onclick=()=>select(r);
+        pane.append(pin);
+        markers.set(r,pin);
+      }
+      pin.setAttribute("aria-pressed",r===active);
+      pin.dataset.count=n;
+      // The centre reflects the selected record, the rim the colours under it.
+      const hues=[...new Set(items.map(item=>item.rating?.hex||"var(--aqua)"))];
+      const ring=hues.map((hex,i)=>hex+" "+100*i/hues.length+"% "+100*(i+1)/hues.length+"%");
+      pin.style.setProperty("--rim","conic-gradient("+ring.join(",")+")");
+      pin.textContent=n>1?n:"";
+      pin.title=[r.name,labels[r.kind],r.rating?.[lang],n>1?t(n+" in der Gruppe",n+" in group"):""].filter(Boolean).join(" · ");
+      pin.setAttribute("aria-label",pin.title);
+      pin.style.left=x+"px";pin.style.top=y+"px";
+    }
+    const group=groups.find(g=>g.items[0]===active)?.items||[];
+    $("nearby").hidden=group.length<2;
+    const signature=group.map(r=>r.key).join("|");
+    if(signature===groupKey)return;
+    groupKey=signature;
+    near.replaceChildren(...group.map(r=>new Option([r.name,labels[r.kind],r.rating?.[lang]].filter(Boolean).join(" · "),r.key)));
+    $("nearby").firstElementChild.textContent=t("Gruppe","Group")+" · "+group.length;
+  }
+  near.onchange=()=>open(near.value);
+  return {open,projectPoints,has:key=>byKey.has(key),start:()=>filter(null,false,false)};
+}

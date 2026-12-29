@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VENUS · Von Gizeh zur Venus</title>
+<meta name="description" content="Was können wir aus dem All noch erkennen, wenn von einem Bauwerk nur die Form bleibt?">
+<meta name="theme-color" content="#090e11">
+<meta property="og:title" content="VENUS · Von Gizeh zur Venus">
+<meta property="og:description" content="Was können wir aus dem All noch erkennen, wenn von einem Bauwerk nur die Form bleibt?">
+<meta property="og:image" content="https://alexanderr1991.github.io/VENUS/media/globe.webp">
+<link rel="alternate" hreflang="en" href="plateau-en.html">
+<link rel="icon" href="media/globe.webp">
+<link rel="stylesheet" href="journey.css">
+<script>
+  // Old bookmarks, including radar selections, retain the query and fragment.
+  function redirectStudy() {
+    if (location.hash && !/^#(gizeh|nil|zawyet|cheops|form|planeten|terra|welt|reise|archiv)(\/[-a-z0-9]+)?$/.test(location.hash))
+      location.replace('suche.html'+location.search+location.hash)
+  }
+  redirectStudy()
+  addEventListener('hashchange',redirectStudy)
+</script>
+<script type="module" src="journey.js"></script>
+</head>
+<body>
+<a class="skip" href="#welt">Zum Modell</a>
+<header><nav class="wrap">
+  <a class="brand" href="index.html"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M12 7c14 2 19 18 12 27M18 5c12 4 17 18 11 27M7 13c14 1 17 16 11 22"/><circle cx="30" cy="9" r="2" fill="currentColor"/></svg>VENUS</a>
+  <a href="#reise">Forschung</a>
+  <a href="index.html#radar">Venusglobus</a>
+  <a class="join" href="suche.html#mitmachen">Mitforschen ›</a>
+  <a id="language" href="plateau-en.html" hreflang="en">EN</a>
+</nav></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Von Gizeh zur Venus<i>.</i></h1>
+    <p>Was können wir aus dem All noch erkennen, wenn von einem Bauwerk nur die Form bleibt?</p>
+  </div>
+  <section id="welt" aria-label="Interaktive 3D-Welt">
+    <nav id="chapters" aria-label="3D-Ansichten">
+        <a href="#gizeh" data-scene="gizeh">Plateau</a>
+        <a href="#nil" data-scene="nil">Nildelta</a>
+        <a href="#zawyet" data-scene="zawyet">Granitwanne</a>
+        <a href="#cheops" data-scene="cheops">In Cheops</a>
+        <a href="#form" data-scene="form">Form</a>
+        <a href="#planeten" data-scene="planeten">Planeten</a>
+        <a href="#terra" data-scene="terra">Erdrelief</a>
+      <a href="index.html#radar">Venus ›</a>
+    </nav>
+    <div class="scene">
+      <div id="viewport">
+        <canvas id="model" tabindex="0" aria-label="3D-Modell. Pfeiltasten zum Drehen, Plus und Minus zum Zoomen, Pos1 zum Zurücksetzen."></canvas>
+        <div id="pins"></div>
+        <div id="legend"></div>
+        <div class="instruments"><button id="closer" aria-label="Vergrößern" title="Vergrößern">+</button><button id="further" aria-label="Verkleinern" title="Verkleinern">−</button><button id="north" aria-label="Von oben, Norden oben" title="Von oben, Norden oben">N↑</button><button id="reset" aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen">↺</button><button id="expand" aria-label="Großansicht umschalten" title="Großansicht umschalten">⛶</button></div>
+        <div class="axis"><span id="azimuth">↑</span> N</div>
+        <div id="scale"></div>
+      </div>
+      <aside>
+        <div aria-live="polite">
+          <small id="kind">GIZA 07 · 3D</small>
+          <h2 id="heading">Zwei fast gleiche Schritte</h2>
+          <p id="copy">Zwischen den Pyramidenmitten liegen jeweils rund 2,11 Grundseiten der ersten Pyramide im Paar.</p>
+        </div>
+        <div id="extras"></div>
+        <div id="sources" class="refs"><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/giza.md">Die Maße <span aria-hidden="true">›</span></a></div>
+        <label id="selectWrap"><select id="station" aria-label="Detail wählen"></select></label>
+      </aside>
+    </div>
+  </section>
+  <div class="help"><span>Ziehen zum Drehen · Umschalt + Ziehen zum Verschieben · Zwei Finger oder ± zum Zoomen</span>
+    <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/plateau/README.md">Daten und Grenzen des Modells <span aria-hidden="true">›</span></a></div>
+  <section id="reise">
+    <div class="section-title"><h2>Der Weg zur Venus</h2><a href="suche.html#geschichte">Unsere Geschichte ›</a></div>
+    <div class="stories">
+    <article id="idee">
+      <a class="photo" href="suche.html#zuhause"><img loading="lazy" src="media/zuhause.jpg" alt="Jelittos Zeichnung mit Planetenbahnen"></a>
+      <div><small>01 · Die Zeichnung</small><h3>Warum Venus?</h3>
+      <p>Hans Jelitto legte Planetenbahnen über einen Schnitt der Cheops-Pyramide. Wo er die Venus einzeichnete, begann unsere Suche.</p>
+      <div class="refs"><a href="suche.html#zuhause">Original · CC BY-NC-SA 4.0 <span aria-hidden="true">›</span></a> <a href="#planeten">Volumen vergleichen <span aria-hidden="true">›</span></a></div></div>
+    </article>
+    <article id="test">
+      <a class="photo" href="index.html#radar"><img loading="lazy" src="media/globe.webp" alt="Venus aus Magellan-Daten"></a>
+      <div><small>02 · Die Vorhersage</small><h3>Wo wäre die dritte Pyramide?</h3>
+      <p>Zwei Quadrate legen fest, wo das dritte liegen müsste. In sieben Radargebieten der Venus bestand kein Muster den Gizeh-Test.</p>
+      <div class="refs"><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/giza.md">Gizeh-Test <span aria-hidden="true">›</span></a> <a href="index.html#radar">14 Radarfenster <span aria-hidden="true">›</span></a> <a href="index.html#kreuzungen">20 Prüfstellen <span aria-hidden="true">›</span></a></div></div>
+    </article>
+    <article id="ufer">
+      <a class="photo" href="index.html#wasser"><img loading="lazy" src="media/ocean.png" alt="Modell einer Venus mit Wasser"></a>
+      <div><small>03 · Das Wasser</small><h3>Häufen sich Muster am Ufer?</h3>
+      <p>Verteilten wir eine 310 m hohe Wasserschicht auf der Venus, lägen 58,8 % des erfassten Reliefs unter Wasser. In 389 Feldern finden wir keine klare Häufung am Modellufer.</p>
+      <div class="refs"><a href="index.html#wasser">Pegel ändern <span aria-hidden="true">›</span></a> <a href="suche.html#sonne">Die junge Sonne <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/water/README.md">Küstentest <span aria-hidden="true">›</span></a></div></div>
+    </article>
+    <article id="maxwell">
+      <a class="photo" href="suche.html#messung"><img loading="lazy" src="media/a3.jpg" alt="A3 im Radarbild von Maxwell Montes"></a>
+      <div><small>04 · Maxwell Montes</small><h3>Zwei Richtungen, 87° Abstand</h3>
+      <p>In neun Ausschnitten desselben Bildes bleibt das Muster stabil. In 28 neuen Vergleichsfeldern wiederholte sich keines der beiden getesteten Richtungspaare vollständig.</p>
+      <div class="refs"><a href="suche.html#messung">A3 prüfen <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/east-west/README.md">Gegenprobe <span aria-hidden="true">›</span></a> <a href="index.html?bild=BETA-N&amp;spur=1#radar">Beta Regio <span aria-hidden="true">›</span></a></div></div>
+    </article>
+    </div>
+    <div class="next"><div><small>Die nächste Beobachtung</small>
+      <h2>Hat jemand ein Teleskop?</h2>
+      <p>Für A3 suchen wir eine unabhängige Radaraufnahme aus einer anderen Blickrichtung.</p></div>
+      <a href="suche.html#mitmachen">Mitforschen →</a>
+    </div>
+    <div class="tribute"><a href="jelitto.html">Für Hans Jelitto <small>1955 – 2026</small></a>
+      <p>Hans, danke, dass du uns auf diese Reise geschickt hast.</p>
+      <a href="jelitto.html#werk">173 Arbeiten <span aria-hidden="true">›</span></a></div>
+    <details id="archiv"><summary>Weitere Projekte und Messreihen</summary><div class="refs"><a href="index.html?kreuz=ATLA-2#kreuzungen">Querlinien in Atla ›</a> <a href="https://github.com/AlexanderR1991/GIZA">GIZA · Blender <span aria-hidden="true">›</span></a> <a href="https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#human-computer">The Human Computer <span aria-hidden="true">›</span></a> <a href="https://alexanderr1991.github.io/Vera/de/open-source-forschung/archaeologie/#sternprobe">Sternprobe <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/plateau/form.md#wiederholung">Fraktale <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/TERRA">TERRA <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/pyramids.md">Pyramidensuche <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/giza-edges/README.md">Kanten <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/compass/README.md">Nordprobe <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/lines/README.md">Mustererkennung <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/motifs/README.md">28 Streifen <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/arecibo/README.md">Arecibo <span aria-hidden="true">›</span></a> <a href="VENUS-01.html">Atlas 01 <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/README.md">Alle Messreihen <span aria-hidden="true">›</span></a></div></details>
+  </section>
+</main>
+<footer class="wrap"><a href="index.html#register">Register</a> <a href="https://github.com/AlexanderR1991/VENUS">GitHub <span aria-hidden="true">›</span></a> <a href="https://github.com/AlexanderR1991/VENUS/blob/main/site/CREDITS.md">Quellen und Lizenzen <span aria-hidden="true">›</span></a><a href="#welt">Zurück zum Plateau ↑</a></footer>
+</body>
+</html>

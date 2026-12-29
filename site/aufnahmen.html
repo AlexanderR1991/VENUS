@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radaraufnahmen · VENUS</title>
+  <meta name="description" content="Alle geprüften Magellan-Radarbilder im VENUS-Atlas. Nach Suchlauf, Ort und Prüfpriorität filtern und Blickrichtungen vergleichen.">
+  <link rel="icon" href="media/globe.webp">
+  <link rel="alternate" hreflang="en" href="images.html">
+  <link rel="stylesheet" href="radar-guide.css">
+  <link rel="stylesheet" href="radar-gallery.css">
+  <script defer src="radar-gallery.js"></script>
+</head>
+<body>
+  <header class="guide-nav">
+    <a class="brand" href="./#radar">VENUS</a>
+    <nav><a href="./#radar">Explorer</a><a href="verfahren.html">Prüfverfahren</a><a href="aufnahmen.html" aria-current="page">Aufnahmen</a></nav>
+    <a id="language" href="images.html" hreflang="en">EN</a>
+  </header>
+  <main class="guide" id="gallery">
+    <div class="opening">
+      <div>
+        <div class="kicker">Magellan &nbsp; / &nbsp; NASA · JPL · USGS</div>
+        <h1>Radaraufnahmen</h1>
+        <p class="lead">Die neuesten Suchläufe stehen oben. Öffne ein Bild, um die Stelle zu prüfen und die Blickrichtungen zu vergleichen.</p>
+      </div>
+      <dl id="totals" hidden>
+        <div><dt>Aufnahmen</dt><dd id="total-views"></dd></div>
+        <div><dt>Fenster</dt><dd id="total-cells"></dd></div>
+        <div><dt>Sichthinweise</dt><dd id="total-alerts"></dd></div>
+      </dl>
+    </div>
+    <form id="filters" hidden role="search" aria-label="Aufnahmen filtern">
+      <div class="tools">
+        <label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+          <input type="search" id="query" placeholder="Ort oder Kennung" aria-label="Ort oder Kennung" maxlength="96">
+        </label>
+        <select id="run" aria-label="Suchlauf">
+          <option value="all">Alle Suchläufe</option>
+          <option value="latest">Die letzten zwei Läufe</option>
+        </select>
+        <select id="order" aria-label="Sortierung">
+          <option value="new">Neueste zuerst</option>
+          <option value="rank">Nach Prüfpriorität</option>
+        </select>
+        <label class="alert-toggle"><input type="checkbox" id="flagged"> Nur Sichthinweise</label>
+      </div>
+      <div class="colours" role="group" aria-label="Nach Farbe filtern" id="colours"></div>
+    </form>
+    <p id="state" role="status">Die Bildliste wird geladen …</p>
+    <noscript>Für die interaktive Bildliste bitte JavaScript einschalten. <a href="https://github.com/AlexanderR1991/VENUS/tree/main/site/media/radar/views">Vorschauen im Repo</a></noscript>
+    <div class="result-head" hidden id="result-head">
+      <output id="result-count" aria-live="polite"></output>
+      <a href="verfahren.html#colours">Was bedeuten die Farben?</a>
+    </div>
+    <div id="empty" hidden><p>Keine passende Aufnahme.</p><button class="guide-button" type="button" id="reset">Alle anzeigen</button></div>
+    <ol id="pictures"></ol>
+    <footer>
+      <p>Jede verfügbare Blickrichtung bekommt eine Zeile. Die Farbe zeigt die höchste Prüfpriorität in diesem Blick. Grau umfasst auch Vergleichsbilder ohne eigene Markierung. Goldene Ringe markieren die gezählten Sichthinweise. Eine zusätzliche Sichtung steht im Bilddetail. Ihre Markierung ist türkis gestrichelt.</p>
+      <p>Magellan FMAP · Norden oben · Kontrast für die Vorschau angepasst · Schwarz kennzeichnet Datenlücken. <a href="CREDITS.md">Bildquellen</a></p>
+      <a href="#gallery">Nach oben ↑</a>
+    </footer>
+  </main>
+  <dialog id="viewer" aria-labelledby="picture-title">
+    <div class="viewer-bar">
+      <h2 id="picture-title"></h2>
+      <span id="position"></span>
+      <button type="button" id="prev" aria-label="Vorherige Aufnahme">←</button>
+      <button type="button" id="next" aria-label="Nächste Aufnahme">→</button>
+      <button type="button" id="close" aria-label="Schließen">×</button>
+    </div>
+    <div id="viewer-body">
+      <div id="frame"></div>
+      <div id="switch-image"></div>
+      <p id="image-label"></p>
+      <div id="explanation"></div>
+      <div id="related"></div>
+      <div class="viewer-foot"><a id="log" target="_blank" rel="noopener">Erstnotiz im Repo ↗</a><a href="verfahren.html#checks">So prüfen wir</a></div>
+    </div>
+  </dialog>
+</body>
+</html>

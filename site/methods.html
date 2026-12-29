@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do we test a pattern? · VENUS</title>
+<meta name="description" content="Three straight lines can trace a round crater. Compare two radar views of Venus and toggle the markings to see why.">
+<link rel="alternate" hreflang="de" href="verfahren.html">
+<link rel="icon" href="media/globe.webp">
+<link rel="stylesheet" href="radar-guide.css">
+<link rel="stylesheet" href="radar-methods.css">
+<script defer src="radar-methods.js"></script>
+</head>
+<body>
+<header class="guide-nav">
+  <a class="brand" href="en.html#radar">VENUS</a>
+  <nav><a href="en.html#radar">Explorer</a><a href="methods.html" aria-current="page">Methods</a><a href="images.html">Images</a></nav>
+  <a href="verfahren.html" hreflang="de" lang="de">DE</a>
+</header>
+<main class="guide methods">
+  <div class="method-head">
+    <div>
+      <p class="kicker">Magellan · Venus radar</p>
+      <h1>How do we test a pattern?</h1>
+      <p class="lead">Three straight lines can trace a round crater. Compare two radar views of Venus and toggle the markings to see why.</p>
+    </div>
+    <a class="guide-button" href="images.html" id="to-gallery">Browse images <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="method-pair">
+    <article data-scene="PIA00149" id="maxwell">
+      <div class="scene-name">
+        <h2><a href="en.html?bild=PIA00149#radar">Maxwell Montes <span aria-hidden="true">→</span></a></h2>
+        <span class="scene-grade" hidden></span>
+      </div>
+      <figure>
+        <div class="method-plate">
+          <div class="plate-raster">
+            <img src="media/radar/PIA00149.webp" width="1024" height="512" fetchpriority="high" alt="Light and dark undulating bands in Maxwell Montes. A3 is the third field in the upper row.">
+          </div>
+          <button type="button" aria-pressed="true" hidden>Test field A3</button>
+        </div>
+        <figcaption>The brightness pattern in A3 repeats in two directions. Both match in <strong>9 out of 9</strong> overlapping crops and in none of the crops in the seven neighbouring fields.</figcaption>
+      </figure>
+      <p>The 87° between image shifts cannot establish a crossing. A full opposite look is missing. The colour above applies to the whole scene. The <a href="en.html?punkt=direction%3APIA00149-A3#radar">individual A3 field</a> has its own rating<span id="field-grade"></span>.</p>
+    </article>
+    <article data-scene="PIA00472" id="jeanne">
+      <div class="scene-name">
+        <h2><a href="en.html?bild=PIA00472#radar">Jeanne crater <span aria-hidden="true">→</span></a></h2>
+        <span class="scene-grade" hidden></span>
+      </div>
+      <figure>
+        <div class="method-plate">
+          <div class="plate-raster">
+            <img src="media/radar/PIA00472.webp" width="1024" height="512" fetchpriority="high" alt="A bright rim surrounds a dark crater floor with a bright centre. Three short segments follow the arc on the right.">
+          </div>
+          <button type="button" aria-pressed="true" hidden>Lines and crater rim</button>
+        </div>
+        <figcaption>The detector finds three straight segments on the right, each <strong>4.5 km</strong> long. The gold lines follow the arc of the dashed circle based on the USGS crater catalogue.</figcaption>
+      </figure>
+      <p>The segments differ from the local tangents by just 2° to 5°. A crater rim fits the pattern well. Jeanne was part of the line detector’s training set.</p>
+    </article>
+  </div>
+  <dl id="method-progress" aria-label="Systematic survey progress">
+    <div><dt>of Venus surveyed</dt><dd data-count="percent">—</dd></div>
+    <div><dt>area surveyed</dt><dd data-count="areaKm2">—</dd></div>
+    <div><dt>survey windows</dt><dd data-count="windows">—</dd></div>
+    <div><dt>views inspected</dt><dd data-count="views">—</dd></div>
+  </dl>
+  <div class="method-pair method-rules">
+    <section id="checks">
+      <h2>Five questions to ask</h2>
+      <dl>
+        <div><dt>AI image review</dt><dd>Which outlines does the AI notice before seeing the markings?</dd></div>
+        <div><dt>Mathematics</dt><dd>Is the pattern stronger here than at nearby control points?</dd></div>
+        <div><dt>Spatial fit</dt><dd>Do position, size and orientation match?</dd></div>
+        <div><dt>Geology</dt><dd>Could fractures, slopes or a crater rim explain the shape?</dd></div>
+        <div><dt>Opposite look</dt><dd>Is the pattern visible at the same spot from the opposite radar direction?</dd></div>
+      </dl>
+      <p>The checks overlap, so we do not count votes. Missing data leave a question open. A measured zero is a result.</p>
+    </section>
+    <section id="colours">
+      <h2>What do we check first?</h2>
+      <dl id="method-grades">
+        <div data-grade="orange"><dt>Orange</dt><dd>All five checks support the pattern. An independent method confirms it.</dd><dd class="grade-count">—</dd></div>
+        <div data-grade="violet"><dt>Purple</dt><dd>All five checks support the pattern. Maxwell is the sole exception.</dd><dd class="grade-count">—</dd></div>
+        <div data-grade="blue"><dt>Blue</dt><dd>Measurement, position and control agree. The image review or opposite look supports the lead. The geological check finds no counterevidence.</dd><dd class="grade-count">—</dd></div>
+        <div data-grade="green"><dt>Green</dt><dd>A counterexample or a training case makes this a useful comparison.</dd><dd class="grade-count">—</dd></div>
+        <div data-grade="white"><dt>White</dt><dd>Data are missing or the evidence remains inconclusive.</dd><dd class="grade-count">—</dd></div>
+        <div data-grade="gray"><dt>Grey</dt><dd>The initial threshold was missed. The value stays as a baseline.</dd><dd class="grade-count">—</dd></div>
+      </dl>
+      <p>Colours indicate review priority. They cannot tell us how likely a built structure is. <span id="method-total"></span></p>
+    </section>
+  </div>
+  <details id="layers">
+    <summary>How do I read the map layers?</summary>
+    <p>One location can carry several colours. <strong>Radar images</strong> cover whole scenes. <strong>Visual review</strong> marks individual details. <strong>Key findings</strong> highlight selected measurements.</p>
+    <p><strong>Crossings and crossbars</strong> test individual line segments. <strong>Pyramid search</strong> compares brightness patterns with templates. <strong>Direction tests</strong> measure repetition across a wider patch.</p>
+    <p>Coast surveys and model shores use hypothetical water levels and remain ungraded. The survey counts a location only once even when two radar views cover it.</p>
+  </details>
+  <footer class="method-end">
+    <div><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/review/colours.md">Rules and sources (German) →</a>
+      <a href="media/radar/scan-progress.json">Survey data →</a>
+      <a href="media/radar/priorities.json">Priority data →</a></div>
+    <a class="guide-button" href="images.html">Compare images →</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -56,10 +56,15 @@ def update(sha, tree, previous, publish):
 
 
 def verify_live():
+    gallery = json.loads(Path('site/media/radar/gallery.json').read_text(encoding='utf-8'))
     for delay in (0, 5, 10, 15, 20, 30, 45, 60):
         time.sleep(delay)
         try:
-            for name in ('media/radar/priorities.json', 'planet-atlas.js',
+            for name in ('media/radar/gallery.json', gallery['rows'][0]['image'],
+                         'aufnahmen.html', 'images.html', 'verfahren.html', 'methods.html',
+                         'radar-guide.css', 'radar-gallery.js', 'radar-gallery.css',
+                         'radar-methods.js', 'radar-methods.css', 'planet.js', 'planet.css',
+                         'media/radar/priorities.json', 'planet-atlas.js',
                          'media/radar/context.json', 'media/radar/scan-progress.json',
                          'media/radar/footprints.json', 'index.html', 'en.html', 'planet-research.js'):
                 expected = (Path('site')/name).read_bytes()

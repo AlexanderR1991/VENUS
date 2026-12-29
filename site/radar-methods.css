@@ -1,0 +1,69 @@
+.methods{padding-block:clamp(2rem,4vw,3.8rem) 2.4rem}
+.method-head,.scene-name,.method-end,.method-end div{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.method-head{align-items:flex-end;margin-bottom:clamp(1.7rem,3vw,2.4rem)}
+.method-head h1{font-size:clamp(2.4rem,5.5vw,4.7rem);margin-block:.45rem .7rem}
+.method-head .lead{max-width:67ch}
+.methods .guide-button{flex:none}
+.method-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.6rem,3.6vw,3rem)}
+.scene-name{gap:.5rem;margin-bottom:.75rem}
+.scene-name h2{font-size:clamp(1.55rem,2.4vw,2.2rem)}
+.scene-name a{color:inherit}
+.scene-name span[aria-hidden]{color:var(--aqua);font:1rem var(--sans);vertical-align:.12em}
+.scene-grade,#method-grades dt{display:flex;align-items:center;gap:.45rem;color:var(--tone);font:500 .84rem var(--mono)}
+.scene-grade::before,#method-grades dt::before{content:"";background:currentColor;width:.58rem;height:.58rem;border-radius:50%;flex:none}
+.method-plate,.plate-raster{position:relative;overflow:hidden}
+.method-plate{aspect-ratio:2;background:#121921;border-radius:.32rem;isolation:isolate}
+.plate-raster,.plate-raster img,.plate-raster svg{position:absolute;inset:0;width:100%;height:100%}
+/* Same 2× crop with and without marks. Centre the eastern rim in the right half. */
+#jeanne .plate-raster{inset:-20% auto auto -68%;width:200%;height:200%}
+.plate-raster svg{pointer-events:none;filter:drop-shadow(0 1px 2px #000)}
+.plate-raster svg *{vector-effect:non-scaling-stroke}
+.method-plate button{position:absolute;bottom:.6rem;left:.7rem;display:flex;gap:.48rem;align-items:center;
+  min-height:40px;padding:.45rem .75rem;font:500 .82rem var(--sans);border:1px solid #ffffff5c;border-radius:.25rem;background:#08121bed}
+.method-plate button::before{content:"";width:.7rem;height:.7rem;border-radius:2px;border:1px solid currentColor}
+.method-plate button[aria-pressed=true]::before{background:#ffcf80;box-shadow:inset 0 0 0 2px #08121b}
+.method-plate button:hover{border-color:var(--gold);color:var(--gold)}
+.method-plate [hidden]{display:none}
+.methods figcaption{margin-top:.95rem;line-height:1.55;text-wrap:pretty}
+.methods strong{color:var(--ink);font-weight:600}
+.method-pair :is(article,section)>p{font-size:.91rem;line-height:1.56;margin-top:.62rem;color:var(--muted)}
+#method-progress{display:grid;grid-template-columns:1.2fr 1.3fr 1fr 1fr;gap:1.2rem 0;
+  margin:clamp(1.8rem,3.5vw,3rem) 0;padding:1.4rem 0;border-block:1px solid var(--line)}
+#method-progress div{display:flex;flex-direction:column-reverse;gap:.24rem;justify-content:flex-end}
+#method-progress div+div{padding-left:clamp(.8rem,3vw,2.5rem);border-left:1px solid var(--line)}
+#method-progress dt{font-size:.86rem;color:var(--muted)}
+#method-progress dd{font:400 clamp(1.7rem,3.4vw,2.8rem)/1.08 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--aqua)}
+.method-rules h2{font-size:clamp(1.9rem,3.3vw,2.85rem);margin-bottom:1.25rem}
+.method-rules dl>div{display:grid;align-items:baseline;gap:.8rem;padding:.7rem 0;border-top:1px solid var(--line);font-size:.91rem}
+.method-rules dl{border-bottom:1px solid var(--line)}
+.method-rules dd{color:var(--muted)}
+#checks dl>div{grid-template-columns:32% 1fr}
+#checks dt{font-weight:550}
+#method-grades div{grid-template-columns:5.1rem 1fr 2rem}
+#method-grades .grade-count{font:500 .88rem var(--mono);color:var(--tone);text-align:right}
+#layers{margin-top:2rem;padding-block:.85rem;border-block:1px solid var(--line)}
+#layers summary{padding:.55rem 0;color:var(--aqua);font-weight:550}
+#layers p{max-width:82ch;margin:.7rem 0;color:var(--muted)}
+.method-end{padding-top:1.5rem;flex-wrap:wrap}
+.method-end div{flex-wrap:wrap;justify-content:flex-start;gap:.2rem 1.2rem;font-size:.88rem}
+.method-end div a{display:flex;align-items:center;min-height:44px}
+@media(max-width:940px){
+  .method-head{flex-direction:column;align-items:flex-start}
+  #checks dl>div{grid-template-columns:1fr;gap:.15rem}
+  #method-grades div{grid-template-columns:1fr auto;gap:.15rem}
+  #method-grades dd:not(.grade-count){grid-area:2/1/3/3}
+}
+@media(max-width:740px){
+  .method-pair{grid-template-columns:minmax(0,1fr)}
+  #method-progress{grid-template-columns:1fr 1fr}
+  #method-progress div:nth-child(odd){padding-left:0;border-left:0}
+  #method-progress dt{font-size:.8rem}
+  #method-progress dd{font-size:clamp(1.35rem,6.6vw,2rem)}
+  .method-end{gap:.7rem}
+  .method-end div{gap:0 1rem}
+}
+@media(max-width:420px){
+  .method-plate button{min-height:34px;bottom:.42rem;left:.42rem;font-size:.75rem;padding:.3rem .55rem}
+  .scene-grade{font-size:.75rem}
+  .scene-name h2{font-size:1.4rem}
+}

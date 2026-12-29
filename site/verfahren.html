@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wie prüfen wir ein Muster? · VENUS</title>
+<meta name="description" content="Drei gerade Linien können zu einem runden Krater gehören. Vergleiche zwei Radaraufnahmen der Venus und schalte die Markierungen ein und aus.">
+<link rel="alternate" hreflang="en" href="methods.html">
+<link rel="icon" href="media/globe.webp">
+<link rel="stylesheet" href="radar-guide.css">
+<link rel="stylesheet" href="radar-methods.css">
+<script defer src="radar-methods.js"></script>
+</head>
+<body>
+<header class="guide-nav">
+  <a class="brand" href="./#radar">VENUS</a>
+  <nav><a href="./#radar">Explorer</a><a href="verfahren.html" aria-current="page">Prüfverfahren</a><a href="aufnahmen.html">Aufnahmen</a></nav>
+  <a href="methods.html" hreflang="en" lang="en">EN</a>
+</header>
+<main class="guide methods">
+  <div class="method-head">
+    <div>
+      <p class="kicker">Magellan · Radar der Venus</p>
+      <h1>Wie prüfen wir ein Muster?</h1>
+      <p class="lead">Drei gerade Linien können zu einem runden Krater gehören. Vergleiche zwei Radaraufnahmen der Venus und schalte die Markierungen ein und aus.</p>
+    </div>
+    <a class="guide-button" href="aufnahmen.html" id="to-gallery">Zu den Aufnahmen <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="method-pair">
+    <article data-scene="PIA00149" id="maxwell">
+      <div class="scene-name">
+        <h2><a href="./?bild=PIA00149#radar">Maxwell Montes <span aria-hidden="true">→</span></a></h2>
+        <span class="scene-grade" hidden></span>
+      </div>
+      <figure>
+        <div class="method-plate">
+          <div class="plate-raster">
+            <img src="media/radar/PIA00149.webp" width="1024" height="512" fetchpriority="high" alt="Helle und dunkle, leicht gewellte Bänder in Maxwell Montes. A3 ist das dritte Feld der oberen Reihe.">
+          </div>
+          <button type="button" aria-pressed="true" hidden>Prüffeld A3</button>
+        </div>
+        <figcaption>In A3 wiederholt sich das Helligkeitsmuster in zwei Richtungen. Beide passen in <strong>9 von 9</strong> überlappenden Ausschnitten. In jedem der sieben Nachbarfelder sind es 0 von 9.</figcaption>
+      </figure>
+      <p>Die 87° zwischen den Bildverschiebungen belegen keine Kreuzung. Ein vollständiger Gegenblick fehlt. Die Farbe oben gilt für die gesamte Szene. Das <a href="./?punkt=direction%3APIA00149-A3#radar">Einzelfeld A3</a> hat eine eigene Bewertung<span id="field-grade"></span>.</p>
+    </article>
+    <article data-scene="PIA00472" id="jeanne">
+      <div class="scene-name">
+        <h2><a href="./?bild=PIA00472#radar">Krater Jeanne <span aria-hidden="true">→</span></a></h2>
+        <span class="scene-grade" hidden></span>
+      </div>
+      <figure>
+        <div class="method-plate">
+          <div class="plate-raster">
+            <img src="media/radar/PIA00472.webp" width="1024" height="512" fetchpriority="high" alt="Heller Kraterrand um einen dunklen Boden mit hellem Kern. Rechts folgen drei kurze Strecken dem Bogen.">
+          </div>
+          <button type="button" aria-pressed="true" hidden>Linien und Kraterrand</button>
+        </div>
+        <figcaption>Der Detektor findet rechts drei Geraden von je <strong>4,5 km</strong>. Die goldenen Striche folgen der Krümmung des gestrichelten Vergleichskreises. Sein Zentrum stammt aus dem USGS-Katalog.</figcaption>
+      </figure>
+      <p>Die Striche weichen nur um 2° bis 5° von der jeweiligen Tangente ab. Ein Kraterrand erklärt das Muster gut. Jeanne gehörte zum Training des Liniendetektors.</p>
+    </article>
+  </div>
+  <dl id="method-progress" aria-label="Stand der systematischen Suche">
+    <div><dt>der Venusfläche geprüft</dt><dd data-count="percent">—</dd></div>
+    <div><dt>ausgewertete Fläche</dt><dd data-count="areaKm2">—</dd></div>
+    <div><dt>Suchfenster</dt><dd data-count="windows">—</dd></div>
+    <div><dt>geprüfte Radaransichten</dt><dd data-count="views">—</dd></div>
+  </dl>
+  <div class="method-pair method-rules">
+    <section id="checks">
+      <h2>Fünf Fragen an das Bild</h2>
+      <dl>
+        <div><dt>KI-Sichtprüfung</dt><dd>Welche Kontur erkennt die KI, bevor sie die Messmarken sieht?</dd></div>
+        <div><dt>Mathematik</dt><dd>Ist das Muster stärker als an versetzten Kontrollpunkten?</dd></div>
+        <div><dt>Räumliche Passung</dt><dd>Stimmen Ort, Größe und Ausrichtung überein?</dd></div>
+        <div><dt>Geologie</dt><dd>Erklären Brüche, Hänge oder ein Kraterrand die Form?</dd></div>
+        <div><dt>Gegenblick</dt><dd>Bleibt das Muster am selben Ort aus der anderen Radarrichtung erkennbar?</dd></div>
+      </dl>
+      <p>Die Prüfungen hängen zusammen. Wir zählen keine Stimmen. Wo Bilddaten fehlen, bleibt die Frage offen. Eine gemessene Null ist ein Ergebnis.</p>
+    </section>
+    <section id="colours">
+      <h2>Was prüfen wir zuerst?</h2>
+      <dl id="method-grades">
+        <div data-grade="orange"><dt>Orange</dt><dd>Alle fünf Prüfungen stützen das Muster. Ein unabhängiges Verfahren bestätigt es.</dd><dd class="grade-count">—</dd></div>
+        <div data-grade="violet"><dt>Lila</dt><dd>Alle fünf Prüfungen stützen das Muster. Maxwell ist die einzige Ausnahme.</dd><dd class="grade-count">—</dd></div>
+        <div data-grade="blue"><dt>Blau</dt><dd>Messung, Lage und Kontrolle passen. Sichtprüfung oder Gegenblick stützen den Hinweis. Die geologische Prüfung liefert kein Gegenargument.</dd><dd class="grade-count">—</dd></div>
+        <div data-grade="green"><dt>Grün</dt><dd>Ein Gegenargument oder ein Trainingsbeispiel macht den Vergleich lehrreich.</dd><dd class="grade-count">—</dd></div>
+        <div data-grade="white"><dt>Weiß</dt><dd>Daten fehlen oder die Hinweise bleiben uneindeutig.</dd><dd class="grade-count">—</dd></div>
+        <div data-grade="gray"><dt>Grau</dt><dd>Die erste Prüfschwelle wurde verfehlt. Der Messwert bleibt zum Vergleich.</dd><dd class="grade-count">—</dd></div>
+      </dl>
+      <p>Die Farben zeigen die Prüfpriorität. Eine Wahrscheinlichkeit für ein Bauwerk lässt sich daraus nicht ableiten. <span id="method-total"></span></p>
+    </section>
+  </div>
+  <details id="layers">
+    <summary>Wie lese ich die Kartenebenen?</summary>
+    <p>Ein Ort kann mehrere Farben tragen. <strong>Radarbilder</strong> zeigen ganze Szenen. Die <strong>Sichtprüfung</strong> markiert einzelne Details. <strong>Wichtige Befunde</strong> führen zu ausgewählten Messungen.</p>
+    <p><strong>Kreuzungen und Querlinien</strong> prüfen einzelne Strecken. Die <strong>Pyramidensuche</strong> vergleicht Helligkeitsmuster mit Schablonen. <strong>Richtungsfelder</strong> zeigen Wiederholungen in einem größeren Ausschnitt.</p>
+    <p>Der Küstenvergleich und die Modellküsten beruhen auf angenommenen Wasserständen und bleiben ohne Farbwertung. Bei der Flächenzählung zählt derselbe Ort auch mit zwei Blickrichtungen nur einmal.</p>
+  </details>
+  <footer class="method-end">
+    <div><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/review/colours.md">Prüfregeln und Quellen →</a>
+      <a href="media/radar/scan-progress.json">Suchstand →</a>
+      <a href="media/radar/priorities.json">Einstufungen →</a></div>
+    <a class="guide-button" href="aufnahmen.html">Aufnahmen vergleichen →</a>
+  </footer>
+</main>
+</body>
+</html>

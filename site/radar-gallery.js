@@ -1,0 +1,298 @@
+/* One row per available look. Priorities belong to measurements in that look. */
+(async function(){
+  "use strict";
+  const lang = document.documentElement.lang, de = lang === "de";
+  const t = (a,b) => de ? a : b;
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => {
+    const n=document.createElement(tag);
+    if(cls) n.className=cls;
+    if(text) n.textContent=text;
+    return n;
+  };
+  const title = r => r.name?.[lang] || r.window;
+  const side = r => r.side==="Left" ? t("Linksblick","Left look") : t("Rechtsblick","Right look");
+  const jobName = s => s==="legacy" ? t("Frühere Gebiete","Earlier regions") : s;
+  const fmt = n => new Intl.NumberFormat(lang).format(n);
+  const atlas = key => t("./","en.html")+"?punkt="+encodeURIComponent(key)+"#radar";
+  const query = $("query"), run = $("run"), order = $("order"), flagged = $("flagged");
+  const modal = $("viewer"), pics = $("pictures"), language = $("language");
+  const baseLanguage=language.getAttribute("href");
+  const repo = "https://github.com/AlexanderR1991/VENUS/blob/main/";
+  const initial = new URLSearchParams(location.search);
+  const words = s => s.toLocaleLowerCase(lang).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const types = {
+    visual:t("Sichtprüfung","Visual review"), finding:t("Befund","Finding"),
+    radar:t("Gesamtaufnahme","Whole scene"), direction:t("Richtungen","Directions"),
+    pyramid:t("Pyramidenform","Pyramid shape"), pair:t("Querlinien","Crossbars"), cross:t("Kreuzung","Crossing")
+  };
+  const kind = k => types[k.split(":")[0]];
+  async function get(file) {
+    const res=await fetch("media/radar/"+file+".json",{cache:"no-cache"});
+    if(!res.ok) throw Error(file);
+    return res.json();
+  }
+  try {
+    const [gallery, priorities, progress]=await Promise.all([get("gallery"),get("priorities"),get("scan-progress")]);
+    const {rows,batches,scale}=gallery, records=priorities.records;
+    const source = new Map(batches.map(b=>[b.job,b.source]));
+    const palette = new Map(scale.map(g=>[g.key,g]));
+    const peers = new Map(rows.map(r=>[r.window+"/"+r.side,r]));
+    const newest = new Set(batches.filter(b=>b.job!=="legacy").slice(0,2).map(b=>b.job));
+    const grade = r => palette.get(r.grade||"gray");
+    const rank = r => scale.indexOf(grade(r));
+    if(gallery.schema!=="venus-browse-v1" || rows.length!==progress.visual.views ||
+       rows.filter(r=>r.detail).length!==progress.visual.alerts ||
+       rows.some(r=>r.keys.some(k=>records[k]?.window!==r.window) ||
+         (r.grade&&records[r.keys[0]]?.grade!==r.grade))) throw Error("Inconsistent gallery");
+    $("total-views").textContent=fmt(rows.length);
+    $("total-alerts").textContent=fmt(progress.visual.alerts);
+    $("total-cells").textContent=fmt(progress.visual.windows);
+    $("totals").hidden=false;
+    const label = r => r.grade ? grade(r)[lang]+" · "+grade(r)["title_"+lang] :
+      t("Grau · Vergleichsbild","Grey · Comparison image");
+    const sentence = text => text.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ])/u)[0];
+    const overview = r => {
+      const first=records[r.keys[0]];
+      if(r.detail) {
+        const point = records["visual:"+r.id.slice(0,8)];
+        if(!de) return point.geo.en;
+        const observation = sentence(r.note);
+        if(point.grade==="white") return observation+" "+point.reason.de;
+        return point.geo.de.startsWith(observation) ? point.geo.de : observation+" "+sentence(point.geo.de);
+      }
+      if(!first || r.grade==="gray") return de ? sentence(r.note) : first?.reason.en ||
+        "This look has no separate alert. The opposite look can be inspected in the same window.";
+      return first.reason[lang];
+    };
+    const alt = r => title(r)+" · "+side(r);
+    const tag = r => {
+      const n=el("span","badge",label(r));
+      n.style.setProperty("--tone",grade(r).hex);
+      return n;
+    };
+    function photo(r, large=false) {
+      const frame=el("span","photo"), image=el("img");
+      image.alt=alt(r);
+      [image.height, image.width] = r.shape;
+      image.loading=large?"eager":"lazy";
+      image.decoding="async";
+      image.onerror=()=>frame.replaceChildren(el("span","unavailable",t("Vorschau fehlt","Preview unavailable")));
+      frame.append(image);
+      if(r.point) {
+        const mark=el("span","ring");
+        mark.style.left=(r.point[0]/10)+"%";
+        mark.style.top=(r.point[1]/10)+"%";
+        mark.setAttribute("aria-hidden","true");
+        frame.append(mark);
+      }
+      image.src=r.image;
+      return frame;
+    }
+    const cards=new Map(), buttons=new Map();
+    function card(r){
+      if(cards.has(r.id)) return cards.get(r.id);
+      const li=el("li","row"), open=el("button","open-view");
+      li.dataset.id=r.id;
+      li.dataset.grade=grade(r).key;
+      li.dataset.run=r.job;
+      const copy=el("span","copy");
+      const meta=[jobName(r.job),r.name?r.window:null,side(r)].filter(Boolean);
+      if(r.detail) meta.push(t("Sichthinweis","Visual alert"));
+      if(r.second) meta.push(t("Zweitsicht","Second reading"));
+      copy.append(el("span","meta",meta.join(" · ")),el("span","heading",title(r)),el("span","reason",overview(r)));
+      open.type="button";
+      open.append(photo(r),copy);
+      open.addEventListener("click",()=>inspect(r));
+      const links=el("div","row-links");
+      links.append(tag(r));
+      if(r.atlas) {
+        const a=el("a","atlas-link",r.keys.length ? t("Im Atlas öffnen →","Open in atlas →") :
+          t("Gebiet im Atlas →","Area in atlas →"));
+        a.href=atlas(r.atlas);
+        links.append(a);
+      }
+      li.append(open,links);
+      cards.set(r.id,li);
+      return li;
+    }
+    function sync(id){
+      const params=new URLSearchParams();
+      if(query.value.trim()) params.set("q",query.value.trim());
+      if(run.value!=="all") params.set("run",run.value);
+      if(order.value!=="new") params.set("sort",order.value);
+      if(flagged.checked) params.set("alerts","1");
+      if(filter!=="all") params.set("colour",filter);
+      if(id) params.set("image",id);
+      const suffix=params.size?"?"+params.toString():"";
+      history.replaceState(null,"",location.pathname+suffix);
+      language.href=baseLanguage+suffix;
+    }
+    for(const b of batches) run.add(new Option(jobName(b.job)+" · "+fmt(b.views),b.job));
+    run.options[1].disabled=!newest.size;
+    if(source.has(initial.get("run"))||initial.get("run")==="latest") run.value=initial.get("run");
+    if(initial.get("sort")==="rank") order.value="rank";
+    query.value=(initial.get("q")||"").slice(0,96);
+    flagged.checked=initial.get("alerts")==="1";
+    let filter=palette.has(initial.get("colour")) ? initial.get("colour") : "all";
+    let visible=[], position=-1;
+    for(const g of [{key:"all",de:"Alle",en:"All"},...scale]){
+      const button=el("button","colour");
+      button.type="button";
+      button.dataset.key=g.key;
+      if(g.hex) button.style.setProperty("--tone",g.hex);
+      if(g["title_"+lang]) button.title=g["title_"+lang];
+      button.append(el("span","",g[lang]),el("b"));
+      button.addEventListener("click",()=>{filter=filter===g.key?"all":g.key;render(true)});
+      buttons.set(g.key,button);
+      $("colours").append(button);
+    }
+    const searchIndex = new Map(rows.map(r=>[r.id,words([r.window, r.name?.de,r.name?.en, r.id,r.job,
+        side(r),r.note,r.second?.note,r.second?.assessment,label(r),...r.keys.map(kind),...r.keys.map(k=>records[k].geo[lang])].join(" "))]));
+    function render(scroll=false){
+      const tokens=words(query.value.trim()).split(/\s+/);
+      const pool=rows.filter(r=>(run.value==="all"||(run.value==="latest"?newest.has(r.job):r.job===run.value)) &&
+        (!flagged.checked||r.detail) && tokens.every(term=>searchIndex.get(r.id).includes(term)));
+      for(const [key,button] of buttons){
+        const n=key==="all"?pool.length:pool.filter(r=>grade(r).key===key).length;
+        button.querySelector("b").textContent=fmt(n);
+        button.setAttribute("aria-pressed",filter===key);
+      }
+      visible=pool.filter(r=>filter==="all"||grade(r).key===filter);
+      if(order.value==="rank") visible.sort((a,b)=>rank(a)-rank(b));
+      const summary=fmt(visible.length)+t(" von "," of ")+fmt(rows.length)+t(" Aufnahmen"," images");
+      const recent=run.value==="latest" ? " · "+[...newest].join(" / ") : "";
+      $("result-count").textContent=summary+recent;
+      $("empty").hidden=!!visible.length;
+      pics.replaceChildren(...visible.map(card));
+      sync();
+      if(scroll&&$("filters").getBoundingClientRect().top<=1) $("filters").scrollIntoView();
+    }
+    function inspect(r){
+      if(!r) return;
+      position=visible.indexOf(r);
+
+      $("position").textContent=fmt(position+1)+" / "+fmt(visible.length);
+      $("prev").disabled=position===0;
+      $("next").disabled=position===visible.length-1;
+      const opposite=peers.get(r.window+"/"+(r.side==="Left"?"Right":"Left"));
+      const controls=$("switch-image"), frame=$("frame"), explanation=$("explanation");
+      const [lat,lon]=r.centre;
+      const coords=Math.abs(lat).toFixed(2)+"° "+(lat<0?"S":"N")+" · "+lon.toFixed(2)+"° "+t("O","E");
+      const options=[[t("Übersicht","Overview"),r]];
+      if(opposite) options.push([t("Gegenblick","Opposite look"),opposite]);
+      if(r.detail) options.push([opposite ? t("Detailpaar","Detail pair") : t("Ausschnitt","Close-up"),null]);
+      controls.replaceChildren();
+      function describe(r){
+        $("picture-title").textContent=alt(r);
+        const note=el("p","original",r.note);
+        note.lang="de";
+        explanation.replaceChildren(tag(r));
+        if(!de) explanation.append(el("p","meta","Original observation · German"));
+        explanation.append(note);
+        if(r.second){
+          const extra=el("details","second"), more=r.second;
+          const link=el("a","atlas-link",t("Zweitprotokoll ↗","Second report ↗"));
+          link.href=repo+more.source;
+          const heading=more.point ? t("Zweitsicht mit Hinweis","Second reading with a flag") :
+            t("Zweitsicht ohne Hinweis","Second reading without a flag");
+          extra.append(el("summary","",heading),el("p","meta",
+            t("Gleiche Aufnahme · keine zusätzliche Wertung","Same image · no additional grade · notes in German")));
+          if(more.point){
+            const inset=photo({...r,point:more.point},true);
+            inset.querySelector(".ring").classList.add("secondary");
+            extra.append(inset);
+          }
+          for(const text of [more.note,more.assessment].filter(Boolean)){
+            const paragraph=el("p","",text);
+            paragraph.lang="de";
+            extra.append(paragraph);
+          }
+          extra.append(link);
+          explanation.append(extra);
+        }
+        if(!r.keys.length){
+          explanation.append(el("p","",t("Für diese Blickrichtung liegt kein eigener Prüfpunkt vor.","There is no separate marker for this look.")));
+        }
+        const related=$("related");
+        related.replaceChildren();
+        for(const [j,key] of r.keys.entries()){
+          const item=records[key], group=el("details"), summary=el("summary");
+          const g=palette.get(item.grade);
+          const text=kind(key)+(key.startsWith("direction:")?" "+key.split("-").pop():"");
+          summary.append(el("span","",text),el("span","badge",g[lang]));
+          summary.style.setProperty("--tone",g.hex);
+          group.open=j===0;
+          const link=el("a","atlas-link",t("Im Atlas öffnen →","Open in atlas →"));
+          link.href=atlas(key);
+          group.append(summary,el("p","",item.reason[lang]),el("p","",item.geo[lang]),link);
+          related.append(group);
+        }
+        if(!r.keys.length && r.atlas){
+          const a=el("a","atlas-link",t("Gebiet im Atlas →","Area in atlas →"));
+          a.href=atlas(r.atlas);
+          related.append(a);
+        }
+        $("log").href=repo+source.get(r.job);
+      }
+      function mode(i){
+        const chosen=options[i][1];
+        describe(chosen||r);
+        for(const [j,button] of [...controls.children].entries()) button.setAttribute("aria-pressed",j===i);
+        if(chosen){
+          frame.replaceChildren(photo(chosen,true));
+          $("image-label").textContent=[chosen.window,side(chosen),coords,opposite?null:t("Kein Gegenblick","No opposite look")].filter(Boolean).join(" · ");
+        }else{
+          const zoom=el("img");
+          zoom.alt=opposite ? t("Dieselbe Stelle in beiden Blickrichtungen","The same position in both looks") :
+            t("Ausschnitt links, rechts fehlen die Daten","Detail on the left, missing data on the right");
+          zoom.src=r.detail;
+          frame.replaceChildren(zoom);
+          $("image-label").textContent=side(r)+" / "+(opposite ?
+            t("Gegenblick · Schwarz zeigt Datenlücken","Opposite look · Black marks data gaps") :
+            t("Kein Gegenblick · Rechts fehlen die Daten","No opposite look · Data missing on the right"));
+        }
+      }
+      options.forEach(([text],i)=>{
+        const btn=el("button","mode",text);
+        btn.onclick=()=>mode(i);
+        controls.append(btn);
+      });
+      controls.hidden=options.length<2;
+      mode(0);
+      sync(r.id);
+      if(!modal.open) modal.showModal();
+      $("viewer-body").scrollTop=0;
+    }
+    $("prev").onclick=()=>inspect(visible[position-1]);
+    $("next").onclick=()=>inspect(visible[position+1]);
+    $("close").onclick=()=>modal.close();
+    modal.addEventListener("keydown",event=>{
+      if(!["ArrowLeft","ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      inspect(visible[position+(event.key==="ArrowLeft"?-1:1)]);
+    });
+    modal.addEventListener("close",()=>{
+      sync();
+      cards.get(visible[position]?.id)?.querySelector("button")?.focus({preventScroll:true});
+      cards.get(visible[position]?.id)?.scrollIntoView({block:"nearest"});
+    });
+    $("reset").onclick=()=>{
+      query.value="";run.value="all";order.value="new";flagged.checked=false;filter="all";render(true);
+      query.focus();
+    };
+    $("filters").onsubmit=e=>e.preventDefault();
+    query.addEventListener("input",()=>render(true));
+    for(const input of [run,flagged,order]) input.addEventListener("change",()=>render(true));
+    render();
+    $("filters").hidden=$("result-head").hidden=false;
+    $("state").hidden=true;
+    if(initial.has("image"))inspect(visible.find(r=>r.id===initial.get("image")));
+  } catch(error) {
+    console.error(error);
+    const retry=el("button","guide-button",t("Neu laden","Reload"));
+    retry.onclick=()=>location.reload();
+    $("state").hidden=false;
+    $("state").replaceChildren(t("Die Bildliste konnte nicht vollständig geladen werden. ","The image list could not be loaded in full. "),retry);
+  }
+})();

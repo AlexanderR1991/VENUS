@@ -1,0 +1,19 @@
+{
+  "schema": "venus-browse-v1",
+  "oldestFirst": [
+    "legacy",
+    "B078-168",
+    "B078-176",
+    "B078-184",
+    "B078-192",
+    "B078-200",
+    "B078-208",
+    "B078-216",
+    "B078-224"
+  ],
+  "gallery": "0a4891b1e43fa1701642742af72d457fbc2c4aabee1b6d11e08aa68d26da92ae",
+  "priorities": "8f406f2a7406e3fb16c546df64aff19ad1a1a596bbe2f2b5e136bcecd87769bb",
+  "previewHashes": "16978c612e40924d17576bdb872471e58db0adfbfb5019dcd24fbf56e57976fd",
+  "views": 266,
+  "addedAreaKm2": 0
+}

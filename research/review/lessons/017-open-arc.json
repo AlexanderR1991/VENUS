@@ -1,0 +1,10 @@
+{
+  "id": "017-open-arc",
+  "window": "V078-190",
+  "channel": "contours",
+  "source": "research/review/runs/B078-184-3361b4008074b2fa.json",
+  "control": "research/review/ring-peaks-148.csv",
+  "note": "Bei (205, 520) führt das einseitige Bogenbündel unter 110 Fenstern nach Gesamtwert mit 0,438739. Bei gleicher Gewichtung der zwölf Sektoren fällt es auf Rang 58. Nur vier Sektoren sind beidseitig positiv.",
+  "limit": "Dieser Vergleichspunkt liegt 28,3 km von 7a504ecf entfernt. Ein hoher Gesamtwert kann von einem kurzen, kontrastreichen Teilbogen stammen.",
+  "nextTest": "In einem unbenutzten Gebiet offene Bogenbündel und geschlossene Kontrollformen verdeckt mit identischer Schablone vergleichen."
+}

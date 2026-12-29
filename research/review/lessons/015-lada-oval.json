@@ -1,0 +1,10 @@
+{
+  "id": "015-lada-oval",
+  "window": "LADA-6",
+  "channel": "contours",
+  "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+  "control": "research/review/ring-peaks-148.csv",
+  "note": "Bei (184, 582) sind 11 von 12 Sektoren in beiden Blicken positiv. Der kleinere der beiden Sektormittelwerte liegt bei 0,330833. Das Oval liegt 22,2 km von der früheren Sichtmarke 60b8db05 entfernt.",
+  "limit": "Nachträglich gewähltes Maximum. Auch gebogene Rücken können ein Oval andeuten. Der alte einseitige Formtest bleibt unbestätigt.",
+  "nextTest": "Die Enden beider Bögen nach außen verfolgen und mit benachbarten offenen Bruchzügen gleicher Breite vergleichen."
+}

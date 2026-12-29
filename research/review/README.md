@@ -33,6 +33,8 @@ Die **87°** trennen zwei Verschiebungsrichtungen. Wo sich Geländelinien kreuze
 
 Die [Kontursuche](../../tools/survey_contours.py) prüft die ersten drei Fragen mit Radien von 1,2, 2,4 und 4,8 km im lokalen 75-m-Raster. Vergleiche die Werte nur innerhalb einer Musterart. Prüfe, ob eine der bis zu acht seitlich oder diagonal versetzten Kontrollen ähnlich stark ausfällt. Die Schwelle 0,65 der [Standard-Pyramidensuche](../../tools/survey_shapes.py) gilt hier nicht.
 
+**Nach der ersten Sichtung** helfen die [Gegenproben für Bögen, Streifen, Krater und Modellwasser](counterchecks.md). Sie enthalten feste Prüfpositionen und Beispiele, bei denen ein hoher Wert täuscht.
+
 ## 4 · Gleicher Ort, anderer Blick
 
 ![V078-199 im Links- und Rechtsblick mit derselben orange markierten Schablone](../survey/B078-192.png)

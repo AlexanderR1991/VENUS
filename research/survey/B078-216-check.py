@@ -1,19 +1,16 @@
 """B078-216 only. Test fixed direction pairs on other fields and StereoLook."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
-import io
 
 import cv2 as cv
 import numpy as np
-import tifffile
 
 from tools import pyramid_strip, survey_directions as dr, survey_grid as grid
 from tools.edge_trial import load_strip
-from tools.pyramid_layers import verify
+from tools.pyramid_north_stereo import check
 from tools.pyramid_survey import CACHE
 from tools.pyramid_t13 import ETAG, URL
-from tools.pyramids import prepare, square_pixels
-from tools.ranges import subset
+from tools.pyramids import square_pixels
+from tools.survey_alpha import read_crop
 
 JOB = 'B078-216'
 BASE = grid.SURVEY/'runs/B078-216-8ebeed49bc341d49.json'
@@ -28,32 +25,14 @@ def stereo(download, expected):
     x, y, w, h = WINDOW
     path = CACHE/'B078-216-stereo.raw'
     if download and not path.exists():
-        header, tag = subset(URL, 0, 8388608, ETAG)
-        with tifffile.TiffFile(io.BytesIO(header)) as f:
-            p = f.pages[0]
-            tags = p.geotiff_tags
-            if (tag != ETAG or p.rowsperstrip != 1 or p.dtype != np.uint8
-                    or p.compression != 1 or p.shape != (173307, 506928)
-                    or tuple(tags['ModelPixelScale'][:2]) != (75, 75)
-                    or tuple(tags['ModelTiepoint'][3:5]) != (-19009775.9367, 8138891.6025)):
-                raise ValueError('Different stereo raster')
-            starts = p.dataoffsets[y:y+h]
-
-        def row(start):
-            data, version = subset(URL, start+x, w, ETAG)
-            if version != ETAG or len(data) != w:
-                raise ValueError('Changed stereo row')
-            return data
-
-        with ThreadPoolExecutor(max_workers=5) as pool:
-            data = b''.join(pool.map(row, starts))
-        if expected and grid.digest(data) != expected:
+        a = read_crop(URL, ETAG, WINDOW, 173307, 8138891.6025)
+        if grid.digest(a.tobytes()) != expected:
             raise ValueError('Unexpected stereo download')
         CACHE.mkdir(parents=True, exist_ok=True)
         with path.open('xb') as f:
-            f.write(data)
+            f.write(a.tobytes())
     raw = path.read_bytes()
-    if expected and grid.digest(raw) != expected:
+    if grid.digest(raw) != expected:
         raise ValueError('Stereo checksum mismatch')
     return np.frombuffer(raw, np.uint8).reshape(h, w), grid.digest(raw)
 
@@ -64,7 +43,7 @@ def field_table(raw):
             for j, letter in enumerate('AB') for i in range(4)}
 
 
-def calculate(download, expected):
+def calculate(download=False):
     cv.setNumThreads(1)
     base, review = grid.read(BASE), grid.read(REVIEW)
     grid.validate(base, grid.version())
@@ -78,8 +57,8 @@ def calculate(download, expected):
             or shifts['records'] != [dict(id=t['id'], centre=None, offsets=[]) for t in tiles]
             or pyramid_strip.run(tiles, CACHE) != shifts['seams']):
         raise ValueError('Changed pair coverage or seam measurements')
-    strip, sha = stereo(download, expected)
-    left, coverage, hits = {}, [], []
+    strip, sha = stereo(download, 'ba5ced6cc1317dc33f6eccadb49d100cb7819d4a06d8f9e72cf1f22663967323')
+    left, pairs, hits = {}, [], []
     for i, (tile, record) in enumerate(zip(tiles, review['records'], strict=True)):
         key = tile['id']
         x, y, w, h = tile['window']
@@ -88,40 +67,48 @@ def calculate(download, expected):
             raise ValueError('Window alignment mismatch')
         raw = load_strip(CACHE/(key+'-Left.png'), dict(window=tile['window'], sha256=tile['Left']))
         view = strip[:, 2041*i:2041*(i+1)]
-        coverage.append(dict(window=key, valid_raw=int(np.count_nonzero(view)),
-                             sha256=grid.digest(view.tobytes())))
         left.update({key+'-'+k: a for k, a in field_table(raw).items()})
         fields = field_table(view)
+        pose = base['records'][i]['standard']['Left']['counts']['pyramid']['best']
+        valid = square_pixels(view, 1536)
+        control = check(square_pixels(raw, 1536), pose, 0)
+        if control['central'] != pose['score']:
+            raise ValueError('Published pose changes the left score')
+        pair = dict(id=key, valid=int(np.isfinite(valid).sum()), sha256=grid.digest(view.tobytes()),
+                    pose=pose, left=control, stereo=check(valid, pose, 0), directions=[])
+        pairs.append(pair)
         for hit in record['views']['Left']['directions']['hits']:
             f = fields[hit['field']]
+            result = dr.fixed(f, hit) if dr._valid(f) else None
+            pair['directions'].append(dict(field=hit['field'], angles=hit['angles'],
+                                           km=hit['km'], stereo=result))
             hits.append(dict(source=key+'-'+hit['field'], angles=hit['angles'], km=hit['km'],
-                             stereoValid=int(np.count_nonzero(f)),
-                             stereo=dr.fixed(f, hit) if dr._valid(f) else None))
+                             stereoValid=int(np.count_nonzero(f)), stereo=result))
     for hit in hits:
         checks = {k: dr.fixed(a, hit) if dr._valid(a) else None for k, a in left.items()}
         if checks[hit['source']]['joint'] != 9:
             raise ValueError('Original field not reproduced')
         hit['left'] = checks
-    # Secondary diagnostic only. Use the same published, rounded pose in both mosaics.
-    row = max(base['records'], key=lambda r: r['standard']['Left']['counts']['pyramid']['best']['score'])
-    pose = row['standard']['Left']['counts']['pyramid']['best']
-    tile = row['tile']
-    x = tile['window'][0]-WINDOW[0]
-    raw = load_strip(CACHE/(tile['id']+'-Left.png'), dict(window=tile['window'], sha256=tile['Left']))
-    def at(a):
-        return verify(*prepare(square_pixels(a, 1536)), pose['x'], pose['y'], pose['side_px'], pose['deg'])
-    peak = dict(window=tile['id'], pose=pose, left=at(raw), stereo=at(strip[:, x:x+2041]))
-    if peak['left']['score'] != pose['score']:
-        raise ValueError('Published pose changes the left score')
-    return dict(job=JOB, source=REVIEW.relative_to(grid.ROOT).as_posix(),
-                payload_sha256=review['payload_sha256'], url=URL, etag=ETAG, window=WINDOW,
-                sha256=sha, coverage=coverage, single=peak, directions=hits)
+    # After seeing the two failures, exchange only one variable at a time.
+    by_key = {h['source']: h for h in hits}
+    swaps = []
+    for key, other in [('V078-222-B1', 'V078-222-B3'), ('V078-222-B3', 'V078-222-B1')]:
+        for angles, km in [(key, key), (other, key), (key, other), (other, other)]:
+            pattern = dict(angles=by_key[angles]['angles'], km=by_key[km]['km'])
+            swaps.append(dict(target=key, anglesFrom=angles, distancesFrom=km,
+                              **pattern, **dr.fixed(left[key], pattern)))
+    transfer = dict(job=JOB, source=REVIEW.relative_to(grid.ROOT).as_posix(),
+                    payload_sha256=review['payload_sha256'], directions=hits, swaps=swaps)
+    evidence = dict(job=JOB, method='fixed-left-stereo-v1', url=URL, etag=ETAG, window=WINDOW,
+                    sha256=sha, survey=base['payload_sha256'], review=review['payload_sha256'],
+                    addedAreaKm2=0, records=pairs)
+    return {OUTPUT: transfer, grid.SURVEY/'B078-216-stereo.json': evidence}
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--download', action='store_true', help='Fetch missing StereoLook strip')
-    receipt = grid.read(OUTPUT)
-    if calculate(parser.parse_args().download, receipt['sha256']) != receipt:
-        raise SystemExit('Transfer test differs')
+    for path, data in calculate(parser.parse_args().download).items():
+        if data != grid.read(path):
+            raise SystemExit('Changed diagnostic in '+path.name)
     print(JOB, 'coverage, seams, StereoLook and all fixed comparisons match')

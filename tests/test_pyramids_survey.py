@@ -141,17 +141,10 @@ class ZRegisteredMeasurement(unittest.TestCase):
         run(job, 2, False, True)
         print('REACQUIRED', job, flush=True)
         helper = runpy.run_path(str(grid.ROOT/'research/survey/B078-216-check.py'))
-        result = helper['calculate'](True, None)
-        raw = (json.dumps(result, separators=(',', ':'), allow_nan=False)+'\n').encode()
-        target = helper['OUTPUT']
-        target.write_bytes(raw)
-        emit(target.relative_to(grid.ROOT).as_posix(), raw)
-        self.assertEqual(result, helper['calculate'](False, result['sha256']))
-        print('REPEATED', grid.digest(raw), flush=True)
-        for key in ('V078-219', 'V078-222'):
-            row = next(r for r in rows if r['id'] == key)
-            a = load_strip(CACHE/(key+'-Left.png'), dict(window=row['window'],
-                                                         sha256=row['views']['Left']['sha256']))
-            region = helper['field_table'](a)['B2' if key.endswith('219') else 'B3']
-            small = region.reshape(96,4,96,4).mean((1,3)).round().astype(int).tolist()
-            emit(key+'-field.json', json.dumps(small, separators=(',', ':')).encode())
+        results = helper['calculate'](True)
+        for target, result in results.items():
+            raw = (json.dumps(result, separators=(',', ':'), allow_nan=False)+'\n').encode()
+            target.write_bytes(raw)
+            emit(target.relative_to(grid.ROOT).as_posix(), raw)
+        self.assertEqual(results, helper['calculate'](False))
+        print('REPEATED', sorted(t.name for t in results), flush=True)

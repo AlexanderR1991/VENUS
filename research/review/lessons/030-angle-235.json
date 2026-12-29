@@ -1,0 +1,10 @@
+{
+  "id": "030-angle-235",
+  "window": "V078-235",
+  "channel": "pyramid",
+  "source": "research/review/runs/B078-232-3361b4008074b2fa.json",
+  "control": "research/survey/B078-232-stereo.json",
+  "note": "In V078-235 ergibt die auf 78,763° gerundete Schablone 0,39920 statt 0,39916. Der eindeutige ursprüngliche Kandidat mit 78,76275634765625° reproduziert alle fünf Werte des Linksblicks. Erst damit ist die Lage für den Stereotest bestimmt.",
+  "limit": "Die Abweichung betrifft die Wiedergabe einer Schablone. Sie ändert weder die Ausgangssuche noch die Schwelle. Ein ähnlicher Wert allein genügt nicht zur Identifikation.",
+  "nextTest": "Bei jeder weiteren Abweichung alle gespeicherten Komponenten und die Eindeutigkeit der Kandidaten prüfen. Bei Mehrdeutigkeit abbrechen und die Ausgangsparameter sichern."
+}

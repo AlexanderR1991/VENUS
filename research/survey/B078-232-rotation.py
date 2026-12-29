@@ -42,8 +42,10 @@ def calculate():
             trials.append(dict(delta=delta, **value))
         if {k:trials[0][k] for k in ('joint','full','alternate')} != hit['neighbours'][other]:
             raise ValueError('Original transfer changed')
+        swapped = sd.fixed(z, dict(angles=hit['angles'], km=hit['km'][::-1]))
         result[name] = dict(target=other, angles=hit['angles'], km=hit['km'],
-                            rotations=trials, strict=[v['delta'] for v in trials if sc.repeat(v)])
+                            swapped=swapped, rotations=trials,
+                            strict=[v['delta'] for v in trials if sc.repeat(v)])
     return dict(job=JOB, window=WINDOW, side='Left', exploratory=True, addedAreaKm2=0,
                 review=data['payload_sha256'], records=result)
 

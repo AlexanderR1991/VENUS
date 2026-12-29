@@ -1,0 +1,1352 @@
+{
+  "group": "south25",
+  "thresholds": {
+    "pyramid": 0.65,
+    "grid": 0.65
+  },
+  "records": [
+    {
+      "id": "S25-01",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 64,
+            "tested": 169,
+            "masked_or_border": 25,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 1214.5,
+              "y": 696.5,
+              "side_px": 29,
+              "deg": 62.792,
+              "via": "interior",
+              "score": 0.37931,
+              "explained": 0.49687,
+              "edge_min": 0.37931,
+              "diagonal_min": 0.6,
+              "adjacent_dn": 13.40404,
+              "lat": -25.22239,
+              "lon_e": 306.322556,
+              "side_km": 2.175,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 169,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-02",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 173,
+            "tested": 462,
+            "masked_or_border": 71,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 290.5,
+              "y": 304.5,
+              "side_px": 29,
+              "deg": 76.39,
+              "via": "interior",
+              "score": 0.51699,
+              "explained": 0.51699,
+              "edge_min": 0.51724,
+              "diagonal_min": 0.6,
+              "adjacent_dn": 11.15835,
+              "lat": -24.944007,
+              "lon_e": 306.802164,
+              "side_km": 2.175,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 462,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-03",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 150,
+            "tested": 412,
+            "masked_or_border": 53,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 270.5,
+              "y": 558.5,
+              "side_px": 20,
+              "deg": 23.189,
+              "via": "interior",
+              "score": 0.41379,
+              "explained": 0.46586,
+              "edge_min": 0.41379,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 12.20621,
+              "lat": -25.124388,
+              "lon_e": 307.990213,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 412,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-04",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 148,
+            "tested": 416,
+            "masked_or_border": 45,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 1252.5,
+              "y": 614.5,
+              "side_px": 20,
+              "deg": 89.406,
+              "via": "interior",
+              "score": 0.46303,
+              "explained": 0.46303,
+              "edge_min": 0.48276,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 10.94117,
+              "lat": -25.164157,
+              "lon_e": 309.963503,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 416,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-05",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 150,
+            "tested": 432,
+            "masked_or_border": 34,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 1274.5,
+              "y": 400.5,
+              "side_px": 20,
+              "deg": 22.348,
+              "via": "interior",
+              "score": 0.44828,
+              "explained": 0.60367,
+              "edge_min": 0.44828,
+              "diagonal_min": 0.7,
+              "adjacent_dn": 9.26599,
+              "lat": -25.012182,
+              "lon_e": 311.184467,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 432,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-06",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 371,
+            "tested": 1050,
+            "masked_or_border": 117,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 476.5,
+              "y": 492.5,
+              "side_px": 26,
+              "deg": 70.455,
+              "via": "interior",
+              "score": 0.40142,
+              "explained": 0.40142,
+              "edge_min": 0.41379,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 11.28513,
+              "lat": -25.077517,
+              "lon_e": 311.762818,
+              "side_km": 1.95,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 1050,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-07",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 431,
+            "tested": 1170,
+            "masked_or_border": 174,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 1248.5,
+              "y": 702.5,
+              "side_px": 20,
+              "deg": 45.986,
+              "via": "interior",
+              "score": 0.5,
+              "explained": 0.50774,
+              "edge_min": 0.51724,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 18.90634,
+              "lat": -25.226651,
+              "lon_e": 313.571537,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 1170,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-08",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1032836,
+          "pyramid": {
+            "contours": 0,
+            "centres": 1105,
+            "tested": 2973,
+            "masked_or_border": 572,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 234.5,
+              "y": 586.5,
+              "side_px": 26,
+              "deg": 24.794,
+              "via": "interior",
+              "score": 0.55172,
+              "explained": 0.59963,
+              "edge_min": 0.55172,
+              "diagonal_min": 0.7,
+              "adjacent_dn": 15.79603,
+              "lat": -25.144272,
+              "lon_e": 313.980614,
+              "side_km": 1.95,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 2,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": {
+              "x": 297.829,
+              "y": 580.749,
+              "width_px": 104,
+              "height_px": 48,
+              "side_px": 104,
+              "deg": 40,
+              "score": 0,
+              "min_dn": -10.086,
+              "support": 0,
+              "line_dn": 2.06,
+              "lat": -25.140188,
+              "lon_e": 314.030244,
+              "side_km": 7.8,
+              "opposite_score": null
+            },
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 2973,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-09",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 432207,
+          "pyramid": {
+            "contours": 0,
+            "centres": 125,
+            "tested": 247,
+            "masked_or_border": 149,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 1292.5,
+              "y": 284.5,
+              "side_px": 20,
+              "deg": 88.878,
+              "via": "interior",
+              "score": 0.40296,
+              "explained": 0.40296,
+              "edge_min": 0.41379,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 12.30139,
+              "lat": -24.929804,
+              "lon_e": 316.013464,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 247,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-10",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 1160,
+            "tested": 3433,
+            "masked_or_border": 268,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 754.5,
+              "y": 602.5,
+              "side_px": 20,
+              "deg": 8.237,
+              "via": "interior",
+              "score": 0.49872,
+              "explained": 0.49872,
+              "edge_min": 0.51724,
+              "diagonal_min": 0.6,
+              "adjacent_dn": 12.54593,
+              "lat": -25.155635,
+              "lon_e": 316.79557,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 3433,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-11",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 1175,
+            "tested": 3478,
+            "masked_or_border": 279,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 718.5,
+              "y": 516.5,
+              "side_px": 20,
+              "deg": 85.495,
+              "via": "interior",
+              "score": 0.49822,
+              "explained": 0.49822,
+              "edge_min": 0.51724,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 17.62599,
+              "lat": -25.094561,
+              "lon_e": 317.97108,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 3478,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-12",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 227,
+            "tested": 582,
+            "masked_or_border": 115,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 80.5,
+              "y": 554.5,
+              "side_px": 20,
+              "deg": 25.609,
+              "via": "interior",
+              "score": 0.54259,
+              "explained": 0.54259,
+              "edge_min": 0.55172,
+              "diagonal_min": 0.7,
+              "adjacent_dn": 11.02729,
+              "lat": -25.121547,
+              "lon_e": 318.674819,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 582,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-13",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179642,
+          "pyramid": {
+            "contours": 0,
+            "centres": 263,
+            "tested": 662,
+            "masked_or_border": 162,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 1472.5,
+              "y": 482.5,
+              "side_px": 29,
+              "deg": 67.669,
+              "via": "interior",
+              "score": 0.54965,
+              "explained": 0.54965,
+              "edge_min": 0.58621,
+              "diagonal_min": 0.6,
+              "adjacent_dn": 13.61685,
+              "lat": -25.070415,
+              "lon_e": 320.969416,
+              "side_km": 2.175,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 662,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-14",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 945279,
+          "pyramid": {
+            "contours": 0,
+            "centres": 347,
+            "tested": 775,
+            "masked_or_border": 314,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 432.5,
+              "y": 90.5,
+              "side_px": 20,
+              "deg": 29.832,
+              "via": "interior",
+              "score": 0.5,
+              "explained": 0.54576,
+              "edge_min": 0.51724,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 10.85537,
+              "lat": -24.792032,
+              "lon_e": 321.358118,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 1,
+            "refinements": 0,
+            "masked_or_border": 1,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 775,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-15",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 899601,
+          "pyramid": {
+            "contours": 0,
+            "centres": 255,
+            "tested": 598,
+            "masked_or_border": 213,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 1082.5,
+              "y": 48.5,
+              "side_px": 23,
+              "deg": 0.666,
+              "via": "interior",
+              "score": 0.44828,
+              "explained": 0.60259,
+              "edge_min": 0.44828,
+              "diagonal_min": 0.7,
+              "adjacent_dn": 9.27737,
+              "lat": -24.762206,
+              "lon_e": 323.071228,
+              "side_km": 1.725,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 598,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "S25-16",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1040540,
+          "pyramid": {
+            "contours": 0,
+            "centres": 358,
+            "tested": 891,
+            "masked_or_border": 246,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 154.5,
+              "y": 344.5,
+              "side_px": 20,
+              "deg": 40.694,
+              "via": "interior",
+              "score": 0.41379,
+              "explained": 0.44037,
+              "edge_min": 0.41379,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 15.87873,
+              "lat": -24.972413,
+              "lon_e": 323.547702,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 891,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    }
+  ]
+}

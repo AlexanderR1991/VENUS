@@ -9,7 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 from jelitto import check, display, results
 from jelitto_index import catalogue
 from scan_progress import OUTPUT, read, summary
-from planet_context import build as planet_context
+from planet_context import COMPARISONS, build as planet_context
 from compose_atlas import compose
 sys.path.insert(0, str(Path.cwd()))
 from tools.atlas_priority import files as priority_files
@@ -24,7 +24,8 @@ for german in (True, False):
     assert path.read_text(encoding="utf-8") == composed, "Refresh with python tools/compose_atlas.py --write"
 
 assert Path("site/media/radar/context.json").read_text(encoding="utf-8") == planet_context()
-assert Path("site/media/radar/T13.svg").read_bytes() == Path("research/paired/T13.svg").read_bytes()
+for source in map(Path, COMPARISONS):
+    assert (Path("site/media/radar") / source.name).read_bytes() == source.read_bytes()
 context = read(Path("site/media/radar/context.json"))
 review = read(Path("research/review/visual.json"))
 assert context["visual"] == review["alerts"]
@@ -39,6 +40,13 @@ assert (len(context["coast"]), len(context["direction"])) == (389, 56)
 
 coverage = summary()
 assert read(OUTPUT) == coverage, "Refresh with python tools/scan_progress.py --write"
+archive = {r["id"]:r for r in context["archive"]}
+assert len(archive) == 114 and not archive.keys() & {r["id"] for r in context["pyramid"]}
+archive_sources = {r["source"] for r in archive.values()}
+assert len(archive_sources) == 7 and not archive_sources.intersection(coverage["reports"])
+assert sum(len(read(Path(path))["records"]) for path in archive_sources) == 112
+assert {k for k,r in archive.items() if r["score"] >= .65} == {"LN04-L","LN04-R1","LN04-R2","N20-03"}
+assert archive["LN04-R1"]["opposite"] == 0 and archive["N20-03"]["opposite"] is None
 
 check(*results())
 assert json.loads(Path("site/media/jelitto.json").read_text(encoding="utf-8")) == json.loads(json.dumps(catalogue()))
@@ -87,7 +95,7 @@ ranked=sorted(by_key,key=lambda k:list(colors).index(ratings[k]["grade"]))
 default_keys=[k for k in ranked if k.split(":")[0] in ("radar","cross","pair","finding")]
 first_radar=next(k for k in default_keys if k.startswith("radar:"))
 water_keys=["water:"+str(i+1) for i in range(len(read(Path("research/water/scenarios.json"))["sites"]))]
-unrated=water_keys+["coast:"+row["id"] for row in context["coast"]]
+unrated=water_keys+["coast:"+row["id"] for row in context["coast"]]+["archive:"+k for k in archive]
 
 
 def ranked_rows(kind):
@@ -126,7 +134,8 @@ if "--live" in sys.argv:
                   "human-computer.html", "human-computer-en.html", "human-computer.css", "human-computer.js",
                   "media/edfu.jpg", "media/tl072.jpg", "media/dendera.jpg", "media/uln2003.jpg",
                   "research-desk.css", "research-desk.js", "media/giza-sirc.jpg", "media/giza-pleiades.jpg",
-                  "planet-atlas.js", "planet-research.js", "media/radar/T13.svg", "media/radar/field-comparison.svg",
+                  "planet-atlas.js", "planet-research.js", "media/radar/field-comparison.svg",
+                  *["media/radar/"+Path(path).name for path in COMPARISONS],
                   "aufnahmen.html", "images.html", "verfahren.html", "methods.html", "radar-guide.css",
                   "radar-gallery.css", "radar-gallery.js", "radar-methods.js", "radar-methods.css",
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
@@ -234,6 +243,14 @@ def check_gallery(p, w, lang):
             expect(p.locator("#explanation .original")).to_have_text(target["note"])
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
+    # Both readings refer to the same catalogue rows, including unflagged images.
+    second = read(Path("research/survey/B078-232-second.json"))
+    for rec in second["records"]:
+        note = rec["views"]["Left"]
+        row, = [r for r in rows if r["id"] == note["sha256"][:16]]
+        assert row["second"]["note"] == note["observation"]["note"]
+        assert row["second"].get("point") == ([note["observation"][k] for k in ("x", "y")]
+                                               if "followUp" in note else None)
     print("Radar methods and gallery", lang, w, len(rows), flush=True)
 
 
@@ -423,7 +440,7 @@ def check_research(p,w):
     p.locator("#flat-view").click()
     open_list(p)
     p.locator("#more-series summary").click()
-    for key in ["direction","coast","water","visual"]:
+    for key in ["direction","coast","water","visual","archive"]:
         if key == "visual" and not context["visual"]:
             continue
         p.locator(f'#extras [value={key}]').check()
@@ -432,6 +449,20 @@ def check_research(p,w):
     p.locator("#no-colours").click()
     assert total_on_map(p)==len(unrated)
     assert p.locator(".atlas-result").evaluate_all("els=>els.map(e=>e.dataset.key)")==unrated
+    choose(p,"archive:LN04-R1")
+    check_priority(p,"archive:LN04-R1")
+    position=p.locator("#record-position")
+    single=position.inner_text()
+    p.locator('#research-panel [data-pose="joint"]').click()
+    expect(position).not_to_have_text(single)
+    assert "pose=joint" in p.url
+    check_priority(p,"archive:LN04-R1")
+    p.locator('#research-panel [data-pose="single"]').click()
+    expect(position).to_have_text(single)
+    choose(p,"archive:N20-03")
+    check_priority(p,"archive:N20-03")
+    expect(p.locator('#research-panel [data-pose="joint"]')).to_have_count(0)
+    open_list(p)
     p.locator("#all-colours").click()
     choose(p,"direction:PIA00149-A3")
     check_priority(p,"direction:PIA00149-A3")
@@ -481,6 +512,8 @@ def check_crossings(p, w, lang):
         assert p.evaluate("document.documentElement.scrollWidth")<=w
     p.locator("#danu").click()
     expect(p.locator("#selection")).to_have_attribute("data-key","pair:PAIR-PIA00249")
+    expect(p.locator("#cross-panel .radar-links a").first).to_have_attribute(
+        "href", "https://github.com/AlexanderR1991/VENUS/tree/main/research/atla-pairs")
     assert p.locator("#cross-overlay line").count()==2
     assert p.locator("#cross-score").inner_text()==("12,762" if lang=="index" else "12.762")
     assert p.locator("#cross-angle").inner_text()==("10,027" if lang=="index" else "10.027")
@@ -837,26 +870,62 @@ def check_visual(p, w, de):
     assert [v == "—" for v in values] == [first[k] is None for k in ("opposite", "heightM")]
     assert p.evaluate("document.documentElement.scrollWidth") <= w
 
-    # Follow the public tour, also when the narrow layout hides the catalogue.
-    examples = read(Path("research/survey/B078-232-context.json"))["records"]
-    visited = set()
+    measurements = read(Path("research/survey/B078-224-offsets.json"))["reviews"]["registered"]["records"]
+    # The compact reader hides the catalogue. Use the same navigation as the findings tour.
+    examples = {"1af7378d": "228", "97724c2c": "230"}
+    assert set(examples) <= {r["id"] for r in rows}
     for i, row in enumerate(rows):
         if i:
             p.locator("#next").click()
-        if row["id"] not in examples:
+        code = row["id"]
+        if row["source"].endswith("/B078-232-eb38a0bf35b6cd13.json"):
+            check_priority(p, "visual:"+code)
+            extra = panel.locator("details.second-reading")
+            expect(extra).not_to_have_attribute("open", "")
+            extra.locator("summary").click()
+            number = row["window"][-3:]
+            picture = "media/radar/B078-232-detail-"+number+".svg"
+            expect(extra.locator("img")).to_have_attribute("src", picture)
+            assert extra.locator("img").evaluate(
+                "async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}") == [600, 300]
+            expect(extra.locator('a[href$="/survey/B078-232-second.json"]')).to_have_count(1)
+            assert p.evaluate("document.documentElement.scrollWidth") <= w
+            extra.locator("summary").click()
+        if code not in examples:
             continue
-        visited.add(row["id"])
-        check_priority(p,"visual:"+row["id"])
-        expect(panel.locator("img").first).to_have_attribute("src",row["image"])
-        expect(panel.locator('a[href$="/survey/B078-232.md"]')).to_have_count(1)
-        extra = examples[row["id"]]["image"]
-        expect(panel.locator("img")).to_have_count(2 if extra else 1)
-        if extra:
-            image = panel.locator("img").last
-            expect(image).to_have_attribute("src",extra.removeprefix("site/"))
-            assert image.evaluate("async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}") == [600,300]
+        number = examples[code]
+        check_priority(p, "visual:"+code)
+        source = row["image"]
+        path = f"media/radar/B078-224-{number}.svg"
+        expect(panel.locator("img")).to_have_count(2)
+        expect(panel.locator("img").first).to_have_attribute("src", source)
+        expect(panel.locator("img").last).to_have_attribute("src", path)
+        expect(panel.locator("a:has(img)").last).to_have_attribute("href", path)
+        assert panel.locator("img").last.evaluate(
+            "async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}") == [600, 300]
+        expect(panel.locator('a[href$="/survey/B078-224-registration.md"]')).to_have_count(1)
+        toggle = panel.get_by_role("button", name="Versatz anzeigen" if de else "Show offset")
+        prediction = measurements[code]["prediction"]
+        if prediction is None:
+            expect(toggle).to_have_count(0)
+        else:
+            layer = panel.locator(".stereo-window svg")
+            expect(layer).to_be_hidden()
+            toggle.click()
+            expect(toggle).to_have_attribute("aria-pressed", "true")
+            expect(layer).to_be_visible()
+            xy = layer.locator("circle").evaluate_all(
+                "els => els.map(e=>[e.cx.baseVal.value-.5,e.cy.baseVal.value-.5])")
+            x, y = measurements[code]["x"], measurements[code]["y"]
+            u, v = x-min(1236,max(0,x-150)), y-min(468,max(0,y-150))
+            assert xy == [[u,v],[300+u,v],[300+u+prediction["dx"],v+prediction["dy"]]]
+            assert layer.evaluate("""s => {
+                const a=s.getBoundingClientRect(), b=s.previousElementSibling.getBoundingClientRect();
+                return ['x','y','width','height'].every(k=>Math.abs(a[k]-b[k])<1)
+            }""")
+            toggle.click()
+            expect(layer).to_be_hidden()
         assert p.evaluate("document.documentElement.scrollWidth") <= w
-    assert visited == set(examples)
 
 
 def check_expedition(p,w,de):
@@ -920,6 +989,13 @@ def check_expedition(p,w,de):
         scores = p.locator("#research-panel .stats strong").all_text_contents()
         assert ("—" in scores) == (finding["opposite"] is None)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
+    p.locator("#open-filters").click()
+    p.locator("#atlas-search").fill("pyramid:V078-237")
+    p.locator('.atlas-result[data-key="pyramid:V078-237"] button').click()
+    field = p.locator('#research-panel img[src="media/radar/B078-232-237.svg"]')
+    assert field.evaluate("async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}") == [600, 300]
+    expect(p.locator("#research-panel")).to_contain_text("84°")
+    expect(p.locator("#research-panel")).to_contain_text("66°")
     p.locator("#open-filters").click()
     p.locator("#atlas-search").fill("pyramid:T13")
     expect(p.locator("#atlas-count")).to_have_text("1 / 1")

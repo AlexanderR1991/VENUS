@@ -1,0 +1,1356 @@
+{
+  "group": "north20",
+  "thresholds": {
+    "pyramid": 0.65,
+    "grid": 0.65
+  },
+  "records": [
+    {
+      "id": "N20-01",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 783,
+            "tested": 2294,
+            "masked_or_border": 217,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 136.5,
+              "y": 50.5,
+              "side_px": 20,
+              "deg": 45.581,
+              "via": "interior",
+              "score": 0.51724,
+              "explained": 0.60496,
+              "edge_min": 0.51724,
+              "diagonal_min": 0.7,
+              "adjacent_dn": 20.96332,
+              "lat": 20.236428,
+              "lon_e": 148.814319,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 2294,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-02",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1074501,
+          "pyramid": {
+            "contours": 0,
+            "centres": 716,
+            "tested": 1954,
+            "masked_or_border": 326,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 392.5,
+              "y": 40.5,
+              "side_px": 23,
+              "deg": 7.084,
+              "via": "interior",
+              "score": 0.51724,
+              "explained": 0.53589,
+              "edge_min": 0.51724,
+              "diagonal_min": 0.6,
+              "adjacent_dn": 18.59839,
+              "lat": 20.24353,
+              "lon_e": 150.168951,
+              "side_km": 1.725,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 1954,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-03",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [
+          {
+            "x": 48.5,
+            "y": 476.5,
+            "side_px": 20,
+            "deg": 53.903,
+            "via": "interior",
+            "score": 0.68966,
+            "explained": 0.74111,
+            "edge_min": 0.68966,
+            "diagonal_min": 0.7,
+            "adjacent_dn": 14.21705,
+            "tier": 1,
+            "kind": "pyramid",
+            "lat": 19.9339,
+            "lon_e": 151.070023,
+            "side_km": 1.5,
+            "opposite_score": null
+          }
+        ],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 843,
+            "tested": 2321,
+            "masked_or_border": 395,
+            "before_nms": 1,
+            "retained": 1,
+            "best": {
+              "x": 86.5,
+              "y": 34.5,
+              "side_px": 26,
+              "deg": 88.492,
+              "via": "interior",
+              "score": 0.58621,
+              "explained": 0.6873,
+              "edge_min": 0.58621,
+              "diagonal_min": 0.7,
+              "adjacent_dn": 11.82676,
+              "lat": 20.247791,
+              "lon_e": 151.098748,
+              "side_km": 1.95,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 2321,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-04",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1122422,
+          "pyramid": {
+            "contours": 0,
+            "centres": 761,
+            "tested": 2108,
+            "masked_or_border": 330,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 876.5,
+              "y": 322.5,
+              "side_px": 23,
+              "deg": 32.319,
+              "via": "interior",
+              "score": 0.48144,
+              "explained": 0.48144,
+              "edge_min": 0.51724,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 16.09316,
+              "lat": 20.043264,
+              "lon_e": 152.857048,
+              "side_km": 1.725,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 9,
+            "refinements": 0,
+            "masked_or_border": 9,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 2108,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-05",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 323,
+            "tested": 866,
+            "masked_or_border": 152,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 710.5,
+              "y": 110.5,
+              "side_px": 20,
+              "deg": 58.397,
+              "via": "interior",
+              "score": 0.3873,
+              "explained": 0.53995,
+              "edge_min": 0.41379,
+              "diagonal_min": 0.6,
+              "adjacent_dn": 7.7459,
+              "lat": 20.193818,
+              "lon_e": 153.892676,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 866,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-06",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 1,
+            "centres": 506,
+            "tested": 1429,
+            "masked_or_border": 172,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 484.5,
+              "y": 728.5,
+              "side_px": 20,
+              "deg": 15.239,
+              "via": "interior",
+              "score": 0.42889,
+              "explained": 0.46778,
+              "edge_min": 0.55172,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 8.57785,
+              "lat": 19.754939,
+              "lon_e": 154.882949,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 1429,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-07",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 743,
+            "tested": 2055,
+            "masked_or_border": 305,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 380.5,
+              "y": 162.5,
+              "side_px": 23,
+              "deg": 83.829,
+              "via": "interior",
+              "score": 0.5,
+              "explained": 0.5119,
+              "edge_min": 0.51724,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 10.31891,
+              "lat": 20.15689,
+              "lon_e": 155.965445,
+              "side_km": 1.725,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 2055,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-08",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 359,
+            "tested": 972,
+            "masked_or_border": 158,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 92.5,
+              "y": 726.5,
+              "side_px": 40,
+              "deg": 37.323,
+              "via": "interior",
+              "score": 0.41379,
+              "explained": 0.44188,
+              "edge_min": 0.41379,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 11.48613,
+              "lat": 19.756359,
+              "lon_e": 156.908849,
+              "side_km": 3,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 972,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-09",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 332,
+            "tested": 877,
+            "masked_or_border": 182,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 1296.5,
+              "y": 52.5,
+              "side_px": 23,
+              "deg": 87.501,
+              "via": "interior",
+              "score": 0.44828,
+              "explained": 0.47314,
+              "edge_min": 0.44828,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 16.85766,
+              "lat": 20.235008,
+              "lon_e": 158.980105,
+              "side_km": 1.725,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 877,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-10",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 571,
+            "tested": 1602,
+            "masked_or_border": 250,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 1496.5,
+              "y": 466.5,
+              "side_px": 20,
+              "deg": 61.3,
+              "via": "interior",
+              "score": 0.4661,
+              "explained": 0.4661,
+              "edge_min": 0.48276,
+              "diagonal_min": 0.7,
+              "adjacent_dn": 12.52387,
+              "lat": 19.941001,
+              "lon_e": 160.292405,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 1602,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-11",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1001414,
+          "pyramid": {
+            "contours": 0,
+            "centres": 427,
+            "tested": 1172,
+            "masked_or_border": 193,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 224.5,
+              "y": 320.5,
+              "side_px": 33,
+              "deg": 61.901,
+              "via": "interior",
+              "score": 0.43915,
+              "explained": 0.43915,
+              "edge_min": 0.44828,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 14.23004,
+              "lat": 20.044685,
+              "lon_e": 160.491971,
+              "side_km": 2.475,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 1172,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-12",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 175,
+            "tested": 502,
+            "masked_or_border": 56,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 398.5,
+              "y": 722.5,
+              "side_px": 20,
+              "deg": 2.9,
+              "via": "interior",
+              "score": 0.37931,
+              "explained": 0.45715,
+              "edge_min": 0.37931,
+              "diagonal_min": 0.4,
+              "adjacent_dn": 8.16454,
+              "lat": 19.7592,
+              "lon_e": 161.784617,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 502,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-13",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 57,
+            "tested": 164,
+            "masked_or_border": 13,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 40.5,
+              "y": 346.5,
+              "side_px": 20,
+              "deg": 32.638,
+              "via": "interior",
+              "score": 0.34483,
+              "explained": 0.51243,
+              "edge_min": 0.34483,
+              "diagonal_min": 0.6,
+              "adjacent_dn": 12.7728,
+              "lat": 20.02622,
+              "lon_e": 162.675106,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 164,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-14",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 167,
+            "tested": 458,
+            "masked_or_border": 78,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 1332.5,
+              "y": 630.5,
+              "side_px": 26,
+              "deg": 40.386,
+              "via": "interior",
+              "score": 0.41379,
+              "explained": 0.44097,
+              "edge_min": 0.41379,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 9.63379,
+              "lat": 19.824535,
+              "lon_e": 164.812884,
+              "side_km": 1.95,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 458,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-15",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 454,
+            "tested": 1311,
+            "masked_or_border": 147,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 996.5,
+              "y": 614.5,
+              "side_px": 20,
+              "deg": 31.802,
+              "via": "interior",
+              "score": 0.41379,
+              "explained": 0.56102,
+              "edge_min": 0.41379,
+              "diagonal_min": 0.5,
+              "adjacent_dn": 10.23476,
+              "lat": 19.835897,
+              "lon_e": 165.720004,
+              "side_km": 1.5,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 1311,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    },
+    {
+      "id": "N20-16",
+      "shape": [
+        768,
+        1536
+      ],
+      "shared_pixels": 0,
+      "Left": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 1179648,
+          "pyramid": {
+            "contours": 0,
+            "centres": 278,
+            "tested": 690,
+            "masked_or_border": 192,
+            "before_nms": 0,
+            "retained": 0,
+            "best": {
+              "x": 934.5,
+              "y": 634.5,
+              "side_px": 23,
+              "deg": 18.083,
+              "via": "interior",
+              "score": 0.4,
+              "explained": 0.51717,
+              "edge_min": 0.41379,
+              "diagonal_min": 0.4,
+              "adjacent_dn": 11.62966,
+              "lat": 19.821694,
+              "lon_e": 166.834249,
+              "side_km": 1.725,
+              "opposite_score": null
+            }
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 690,
+            "passed": 0,
+            "best": null
+          }
+        }
+      },
+      "Right": {
+        "hits": [],
+        "counts": {
+          "pixels": 1179648,
+          "valid": 0,
+          "pyramid": {
+            "contours": 0,
+            "centres": 0,
+            "tested": 0,
+            "masked_or_border": 0,
+            "before_nms": 0,
+            "retained": 0,
+            "best": null
+          },
+          "grid": {
+            "proposals": 0,
+            "refinements": 0,
+            "masked_or_border": 0,
+            "best": null,
+            "before_nms": 0,
+            "retained": 0
+          },
+          "paired": {
+            "tested": 0,
+            "missing": 0,
+            "passed": 0,
+            "best": null
+          }
+        }
+      }
+    }
+  ]
+}

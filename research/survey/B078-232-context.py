@@ -1,5 +1,9 @@
 """Exploratory StereoLook registration outside marked chips of B078-232."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import cv2 as cv
+from PIL import Image
 import numpy as np
 
 from tools import crater_context, survey, survey_grid as grid, survey_stereo, visual_review, visual_sheets
@@ -77,6 +81,26 @@ def diagnostic(a, b, x, y):
                 fixed=fixed, blocks=blocks, prediction=forecast)
 
 
+def second_reading(rows, numeric):
+    """Check all second notes against the same source, outside the canonical registry."""
+    spec = visual_review.method()
+    visual = grid.read(grid.SURVEY/(JOB+'-second.json'))
+    visual_review.validate(visual, rows, numeric, spec, verify_images=False)
+    views = [r['views']['Left'] for r in visual['records']]
+    notes = {v['sha256'][:8]: v['observation'] for v in views}
+    with TemporaryDirectory() as tmp:
+        measured = visual_review.measure(rows, numeric, notes, Path(tmp))
+        for row, view in zip(measured, views, strict=True):
+            if 'followUp' in view:
+                code = view['sha256'][:8]
+                with Image.open(Path(tmp)/(code+'.png')) as pair:
+                    checksum = grid.digest(visual_sheets.plate(pair).encode())
+                row['views']['Left'].update(followUp=view['followUp'], imageSHA256=checksum)
+    if measured != visual['records']:
+        raise ValueError('Different second reading or images')
+    return visual
+
+
 def calculate():
     cv.setNumThreads(1)
     proof = grid.read(grid.SURVEY/(JOB+'-stereo.json'))
@@ -87,9 +111,7 @@ def calculate():
     if proof['review'] != numeric['payload_sha256'] or proof['review'] != grid.identity(numeric['records']):
         raise ValueError('Different numeric record')
     rows = survey.batches(survey.products()[0])[JOB]
-    spec = visual_review.method()
-    visual = grid.read(visual_review.path(JOB, spec))
-    visual_review.validate(visual, rows, numeric, spec)
+    visual = second_reading(rows, numeric)
     catalogue = crater_context.catalogue()
     results, images = {}, {}
     for row, rec, v, raw in zip(rows, numeric['records'], visual['records'],
@@ -104,13 +126,14 @@ def calculate():
         alt = square_pixels(raw, 1536)
         value = diagnostic(left, alt, x, y)
         code = rec['sha256']['Left'][:8]
-        image = None
+        image = 'site/media/radar/'+JOB+'-detail-'+rec['id'][-3:]+'.svg'
+        pair = visual_sheets.pair(rec, 'Left', x, y)
         if value['fixed']['opposite'] is not None:
             u, w = region(x, y)
-            pair = visual_sheets.pair(rec, 'Left', x, y)
             pair.paste(visual_sheets.overview(alt[w:w+300, u:u+300], 1), (300, 0))
-            image = 'site/media/radar/'+JOB+'-'+rec['id'][-3:]+'.svg'
             images[image] = visual_sheets.plate(pair).replace('Sichtprüfung / Gegenblick', 'Linksblick / StereoLook')
+        else:
+            images[image] = visual_sheets.plate(pair)
         results[code] = dict(window=rec['id'], lat=lat, lon=lon, image=image,
                              lpi=crater_context.nearby(lat, lon, catalogue, extent=16), **value)
     return dict(job=JOB, exploratory=True, addedAreaKm2=0, review=proof['review'],

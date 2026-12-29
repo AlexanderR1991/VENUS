@@ -1,0 +1,10 @@
+{
+  "id": "033-centre-234",
+  "window": "V078-234",
+  "channel": "visual",
+  "source": "research/review/runs/B078-232-3361b4008074b2fa.json",
+  "control": "research/survey/B078-232-context.json",
+  "note": "Zwei Sichtungen wählen im selben Fenster V078-234 verschiedene Prüfmitten am Doppelrand. Dieselben zwölf Umgebungsblöcke sagen den Versatz (−43, +12) voraus. Die Korrelation am versetzten Ort beträgt +0,16146 am ersten Punkt und +0,47675 am zweiten. In V078-238 liefern dieselben 31 Blöcke (−32, +13). Der vorab festgelegte Randtest dort scheitert trotz besserer Korrelation an beiden Punkten.",
+  "limit": "Dieselben Ausgangsbilder und Blöcke. Die zweite Auswertung des Versatzes folgte der Sichtung. Die Korrelation hängt vom Zentrum ab und bestätigt weder eine geschlossene Form noch Bewegung. In V078-235 und V078-239 betreffen die Markierungen unterschiedliche Stellen.",
+  "nextTest": "Bei der nächsten Bogenprüfung das Zentrum und zwei zusätzliche Zwischenpunkte am Rand vor Sichtung des Stereobilds festlegen. Randkontraste getrennt von der Korrelation des gesamten Ausschnitts prüfen."
+}

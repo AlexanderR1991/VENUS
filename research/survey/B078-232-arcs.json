@@ -1,0 +1,13 @@
+{
+  "job": "B078-232",
+  "basis": "Unmarkierte Erstnotiz und Linksblick im 300er-Detail vor Sichtung der Stereo-Details. Pixel ab null ab linker oberer Ecke des Detailbilds.",
+  "order": ["Ende 1", "Ende 2", "Rand", "Innenfeld"],
+  "rule": "7 × 7 Mittelwerte, schwächster Randkontrast gegen innen positiv im Linksblick und an vorhergesagter Stelle. Aus mindestens sechs Blöcken außerhalb, mindestens zwei Drittel kohärent wie B078-224. Strikt stärker als alle acht um 32 Pixel versetzten Kontrollen im Stereobild. Fehlende Werte getrennt.",
+  "marks": {
+    "db7c0b6f": {"open": "rechts", "points": [[154,143], [161,155], [149,149], [156,150]]},
+    "cdf915e8": {"open": "rechts", "points": [[213,116], [214,185], [91,149], [164,148]]},
+    "1a00391e": {"open": "unten", "points": [[79,150], [187,171], [148,146], [138,179]]},
+    "698d1e56": {"open": "rechts", "points": [[166,101], [128,191], [126,162], [157,158]]}
+  },
+  "excluded": {"413e69e0": "Kreuzung, kein offener Bogen. Nur Versatzdiagnose."}
+}

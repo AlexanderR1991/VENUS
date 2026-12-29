@@ -8,6 +8,7 @@ import numpy as np
 from tools import survey_directions as direction
 from tools import survey_review as review
 from tools.edge_trial import load_strip
+from tools.pyramid_layers import metrics, pyramid_scan
 from tools.pyramid_north_stereo import check
 from tools.pyramid_strip import check_layout
 from tools.pyramid_survey import CACHE
@@ -55,40 +56,40 @@ def fixed_directions(raw, hits):
     return results
 
 
-def exact_pose(left, best):
-    """Recover a unique original proposal from the left look alone, before rounding."""
-    from tools.pyramid_layers import metrics, pyramid_scan
+def recover_pose(left, best):
+    """Recover a unique original proposal from the verified left look only.
 
-    found = set()
+    pyramid_scan computes all five metrics before rounding the pose for storage.
+    Match its serialization exactly. Never tune an angle against either score.
+    """
+    matches = []
 
-    def observe(poses, scores):
-        for (x, y, d, angle, via), values in zip(poses, scores, strict=True):
-            if (round(x, 3), round(y, 3), round(d, 3), round(angle, 3) % 90, via) != (
-                    best['x'], best['y'], best['side_px'], best['deg'], best['via']):
-                continue
-            if all(best[k] == v for k, v in metrics(values).items()):
-                found.add((x, y, d, angle))
+    def observe(poses, values):
+        for (x, y, d, angle, via), row in zip(poses, values, strict=True):
+            saved = dict(x=round(x, 3), y=round(y, 3), side_px=round(d, 3),
+                         deg=round(angle, 3) % 90, via=via, **metrics(row))
+            if saved.items() <= best.items():
+                matches.append(dict(x=x, y=y, side_px=d, deg=angle, via=via))
 
     _, counts = pyramid_scan(left, observe=observe)
-    replay = counts['best']
-    if (len(found) != 1 or not replay or
-            any(best[k] != v for k, v in replay.items())):
-        raise ValueError('No unique original proposal for stereo replay')
-    x, y, d, angle = found.pop()
-    return dict(x=x, y=y, side_px=d, deg=angle)
+    if len(matches) != 1 or not counts['best'] or not counts['best'].items() <= best.items():
+        raise ValueError('Recorded pose has no unique matching left maximum')
+    return matches[0]
 
 
-def fixed_pose(left, other, best):
-    """Keep earlier receipts stable and retain both results on a rounding discrepancy."""
-    rounded = check(left, best, 0)
-    if rounded['central'] == best['score']:
-        return dict(left=rounded, stereo=check(other, best, 0))
-    pose = exact_pose(left, best)
-    verified = check(left, pose, 0)
-    if verified['central'] != best['score']:
-        raise ValueError('Original pose no longer reproduces')
-    return dict(left=verified, stereo=check(other, pose, 0),
-                replay=dict(exactPose=pose, roundedLeft=rounded, roundedStereo=check(other, best, 0)))
+def fixed_pair(left, stereo, best):
+    """Preserve the published pose. Record evaluatedPose only on exact recovery."""
+    pose = best
+    result = check(left, pose, 0)
+    if result['central'] != best['score']:
+        pose = recover_pose(left, best)
+        result = check(left, pose, 0)
+        if result['central'] != best['score']:
+            raise ValueError('Recorded pose no longer reproduces')
+    pair = dict(pose=best, left=result, stereo=check(stereo, pose, 0))
+    if pose is not best:
+        pair['evaluatedPose'] = pose
+    return pair
 
 
 def run(job, download=False):
@@ -115,9 +116,8 @@ def run(job, download=False):
         best = base['records'][i]['standard']['Left']['counts']['pyramid']['best']
         stereo = a[:, i*w:(i+1)*w]
         grid = square_pixels(stereo, 1536)
-        comparison = fixed_pose(square_pixels(raw, 1536), grid, best)
         records.append(dict(id=key, valid=int(np.isfinite(grid).sum()), sha256=digest(stereo.tobytes()),
-                            pose=best, **comparison,
+                            **fixed_pair(square_pixels(raw, 1536), grid, best),
                             directions=fixed_directions(stereo, view['directions']['hits'])))
     return dict(job=job, method='fixed-left-stereo-v1', url=URL, etag=ETAG, window=extent,
                 sha256=digest(a.tobytes()), survey=base['payload_sha256'],

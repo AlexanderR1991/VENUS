@@ -58,6 +58,8 @@ Die zweite Variante mittelt innerhalb jeder Flanke und jedes Halbarmes vor der M
 
 **Nächster Versuch.** Für die kurzen Querlinien aus Atla vor der Auswertung neue Fenster, Längen, Abstände und Kontrollen festlegen. Das bereits gesichtete Atla-Bild bleibt ein Lernbeispiel. Prüfen, ob ein solches Paar in ungesehenen Fenstern häufiger auftritt als bei Spiegelung und räumlichem Versatz. Bis dahin bleibt die Herkunft offen.
 
+[Lauf 02](../atla-pairs/README.md) prüft das Paar in den 19 weiteren, bereits bekannten Fenstern. Die Schablone und ihr Spiegelbild erreichen die Schwelle in jeweils fünf Fenstern. Der Blindversuch mit neuen Bildern steht aus.
+
 ## Nachrechnen
 
 Aus dem Projektstamm mit Python 3.11 und den Paketen der [Atlas-Prüfung](../../.github/workflows/validate.yml) ausführen.

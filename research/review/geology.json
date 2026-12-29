@@ -635,69 +635,69 @@
     },
     "input": "2360af2de35af03774483b1116a1b95085fd0c95f32148eab6f21479716e708b"
   },
-  "visual:db7c0b6f": {
-    "geology": "mixed",
-    "place": "support",
-    "geo": {
-      "de": "Ein heller Kern liegt in einem unvollständigen dunklen Saum. Eine kleine Geländekuppe mit unterschiedlich beleuchteten Flanken ist plausibel. Das helle Linienbündel darunter ist räumlich getrennt.",
-      "en": "A bright core sits within a partial dark rim. A low hill with differently illuminated slopes is plausible. The bright line cluster below is separate."
-    },
-    "test": {
-      "de": "Die Kontur um den Kern in einem weiteren Blick verfolgen. Prüfen, ob der helle Fleck die Seite wechselt und die dunkle Begrenzung am selben Ort bleibt.",
-      "en": "Trace the outline around the core in a further look. Test whether the bright patch switches sides while the dark boundary stays in place."
-    },
-    "input": "77569dc5be7d3c5c2d81262d795bb239d632d04068525fc78dca33ea50f7c44e"
-  },
-  "visual:cdf915e8": {
-    "geology": "mixed",
-    "place": "mixed",
-    "geo": {
-      "de": "Am linken Ende der beiden flachen Linien biegt eine dritte Spur nach Südwesten ab. Zwei Rücken und eine einmündende Bruchlinie könnten die Form erzeugen. Das rechte Ende bleibt undeutlich. Der Versatz aus zwölf Umgebungsblöcken erklärt einen Teil des Bildunterschieds.",
-      "en": "A third trace turns southwest at the left end of the two nearly horizontal lines. Two ridges and a joining fracture could produce this shape. The right end remains indistinct. The offset from twelve surrounding blocks accounts for part of the image difference."
-    },
-    "test": {
-      "de": "Die zwei Linien bis über den rechten Rand des Detailbilds verfolgen. An beiden Enden prüfen, ob der Abstand abnimmt oder die Linien getrennt weiterlaufen.",
-      "en": "Trace both lines beyond the right edge of the crop. Check whether their spacing decreases at both ends or the traces continue separately."
-    },
-    "input": "9498e7267bf0ad65f3f7fcaa6213f93653530bf85c627c7dc57a30bcff288de3"
-  },
-  "visual:413e69e0": {
-    "geology": "mixed",
-    "place": "support",
-    "geo": {
-      "de": "Der schmale helle Strich setzt sich nach unten schwach fort. Die Krümmung am oberen Ende spricht für eine Geländekante. Auch ein Streifen im Radarbild könnte den geraden Abschnitt betonen.",
-      "en": "The bright narrow trace fades into a faint continuation below. Curvature at the upper end suggests a terrain edge. A radar stripe could accentuate the straight segment."
-    },
-    "test": {
-      "de": "Die Spaltenlage oberhalb und unterhalb des hellen Abschnitts vergleichen und in einer anders ausgerichteten Aufnahme nach demselben Bogen suchen.",
-      "en": "Compare column positions above and below the bright segment and look for the same curve in an acquisition with a different viewing geometry."
-    },
-    "input": "14bff563c350d5feb8087a99c215516a54a9c8d2b0f12a042a40e01c0782ca06"
-  },
   "visual:1a00391e": {
     "geology": "against",
     "place": "mixed",
     "geo": {
-      "de": "Der niedrige Bogen geht rechts in einen schrägen, hellen Zug über. Links nimmt der Kontrast deutlich ab. Ein abzweigender Rücken erklärt den Verlauf ohne geschlossenen Rand. Der Stereovergleich nach Lagevorhersage stützt eine wiederkehrende Kante.",
-      "en": "The shallow arc joins a bright oblique trace on the right. Contrast fades toward the left. A branching ridge accounts for the outline without a closed rim. The stereo comparison at the predicted position supports a recurring edge."
+      "de": "Der Bogen trifft auf ein längeres schräges Band. Ein gewundener Rücken kann den hellen Abschnitt erklären. Trotz besserer Bildkorrelation bleibt ein Ende dunkler als das Innenfeld.",
+      "en": "The arc joins a longer oblique band. A winding ridge could explain the bright segment. One tip is darker than the interior even as image correlation improves."
     },
     "test": {
-      "de": "Den Schnittpunkt mit dem steilen Zug und die schwache Unterseite getrennt prüfen. Ein geschlossener Rand müsste auch unterhalb des Bogens eine zusammenhängende Kontur bilden.",
-      "en": "Test the junction with the steep trace separately from the faint lower side. A closed rim should also form a continuous contour below the arc."
+      "de": "Die Flanke über beide Enden hinaus verfolgen und den Kontrast entlang des Rückens mit dem Bogen vergleichen.",
+      "en": "Trace the flank past both ends and compare contrast along the ridge and the arc."
     },
-    "input": "ceb59e61215cfee6fd3beaf59bc0af7930c24af6a53cd566a471a7dab0f64bdd"
+    "input": "8246100f2882fcbc5b25f68ecf372bf17255090c712e4fb9eb1a5072cbafee2f"
+  },
+  "visual:413e69e0": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Der fast senkrechte Zug schwingt durch die Kreuzung hindurch. Auch die flachere Linie setzt sich fort. Zwei sich überlagernde Rücken erklären die Kreuzung ohne geschlossene Ecken.",
+      "en": "The near-vertical line curves through the crossing. The shallower line continues too. Superposed ridges can explain the crossing without closed corners."
+    },
+    "test": {
+      "de": "Beide Linien bis zur nächsten Biegung verfolgen. In einem zweiten Blick prüfen, ob eine die andere versetzt oder unterbricht.",
+      "en": "Follow both lines to the next bend. In another look, test whether one offsets or interrupts the other."
+    },
+    "input": "6975169579729bdc088fa66723b87a5df2ac76f82c9e1a159d236728d885e00f"
   },
   "visual:698d1e56": {
-    "geology": "against",
+    "geology": "mixed",
     "place": "mixed",
     "geo": {
-      "de": "Am unteren Rand des dunklen Feldes verzweigt sich der Saum in mehrere schmale Züge. Die Fortsetzung über den Knick hinaus passt zu einem Netz aus Brüchen und Rücken.",
-      "en": "The margin of the dark patch splits into several narrow traces below. Continuation past the bend is consistent with a network of fractures and ridges."
+      "de": "Am dunklen Band verjüngt sich der helle Saum nach unten. Eine beleuchtete Hangflanke ist plausibel. Das Stereobild zeigt eine ähnliche Sichel, doch die Umgebung liefert keinen belastbaren Versatz.",
+      "en": "The bright rim narrows downward along a dark band. A radar-facing slope is plausible. Stereo shows a similar crescent but the surrounding terrain gives no reliable offset."
     },
     "test": {
-      "de": "Den gesamten Rand im Übersichtsbild nachzeichnen und an der Abzweigung prüfen, ob die hellen Linien aus dem dunklen Feld herausführen oder eine gemeinsame Begrenzung bilden.",
-      "en": "Trace the full edge in the overview and test whether the bright lines leave the dark patch at the fork or form a single boundary."
+      "de": "Im größeren Umfeld beidseits der Bildgrenze Anker suchen und die Lage vor dem Vergleich der Spitzen festlegen.",
+      "en": "Find anchors on both sides of the frame boundary in a wider area and fix the position before comparing tips."
     },
-    "input": "2e8d7fa65a53db71d74eadf95bebff7231fc2cba564a097a31929451ab9423be"
+    "input": "a9311944f48d84d7001cabc7f796f1b917a52991d58513ff273f2ffbf8a3bcbb"
+  },
+  "visual:cdf915e8": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Zwei helle Säume biegen links zusammen. Ein Ast zieht nach Südwesten weiter, wie an einem Fließrand. Die Umgebung sagt die Lage der drei hellen Stellen im Stereobild voraus. Die Ursache bleibt offen.",
+      "en": "Two bright rims meet on the left. A branch continues southwest as it might along a flow margin. Surrounding terrain predicts the three bright locations in stereo. Their origin remains open."
+    },
+    "test": {
+      "de": "Den Verlauf zwischen den drei Punkten ungeglättet nachzeichnen. Getrennt prüfen, ob der südwestliche Ast im Stereobild anschließt.",
+      "en": "Trace the unsmoothed edge between the three points. Separately test whether the southwest branch connects in stereo."
+    },
+    "input": "9fb8c4c7cc6475e9c380184bd607ca6f58599514f5e531f78448f3831be5ad5b"
+  },
+  "visual:db7c0b6f": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Der kurze Haken zerfällt am dunklen Einschnitt in helle Punkte. Rauheit an einer kleinen Geländekante kann das Bild erzeugen. Ein einzelner Umgebungsblock reicht für die Zuordnung im Stereobild nicht aus.",
+      "en": "The short hook breaks into bright dots at the dark notch. Roughness at a small break in slope could produce this pattern. A single surrounding block cannot locate it reliably in stereo."
+    },
+    "test": {
+      "de": "Die Lage mit weiter entfernten Vergleichsflächen vorhersagen und die Spitzen bei zwei festen Glättungsbreiten prüfen.",
+      "en": "Predict the position from more distant patches and check the tips at two fixed smoothing scales."
+    },
+    "input": "52185bd37af95666b31d2ff338bcfa5b0b51f64a35756a7cd135d743362bce30"
   }
 }

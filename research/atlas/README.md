@@ -22,6 +22,10 @@ Die beiden Mittelpunkte liegen rund 11,23 km auseinander. Die Koordinaten dienen
 
 [Messprotokoll A10](../paired/artemis-run.json) · [Auswahl der Paare](../../tools/planet_context.py) · [Atlasdaten](../../site/media/radar/context.json)
 
+## Frühere Messreihen
+
+Im Explorer lässt sich unter den weiteren Ebenen **Frühere Messreihen** zuschalten. Die 114 Messpunkte gehören zu 112 Fenstern. Im Kontrollfenster [LN04](https://alexanderr1991.github.io/VENUS/?punkt=archive%3ALN04-R1&view=1&layers=archive#radar) gibt es drei verschiedene Stellen. Alle drei scheitern im Gegenblick. Bei [N20-03](https://alexanderr1991.github.io/VENUS/?punkt=archive%3AN20-03&view=1&layers=archive#radar) fehlt der Gegenwert. Im [Lada-Streifen](../lada-north/) und den [sechs weiteren Streifen](../transects/) besteht kein Paar. Die Ebene bleibt ohne heutige Farbwertung und getrennt von Flächenbilanz und Bildliste.
+
 ## Welche Fläche lässt sich prüfen?
 
 Die 164 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 1.047.002 km² gültige Eingangsfläche. Für 136 Fenster wurden beide Richtungen angefordert. Bei V078-168 und V078-169 sowie in den 34 Fenstern von V078-206 bis V078-239 fehlen rechts sämtliche Daten. Für einzelne Prüfstellen gibt es ergänzende Stereowerte in [B078-208](../survey/B078-208.md), [B078-216](../survey/B078-216.md), [B078-224](../survey/B078-224.md) und [B078-232](../survey/B078-232.md). In den übrigen 100 Fenstern liegen rund 605.356 km² mit gültigen Messwerten in beiden Ansichten. [Suchregister](../survey/)

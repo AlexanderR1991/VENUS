@@ -1,9 +1,9 @@
 {
   "schema": "venus-priority-v1",
   "inputs": {
-    "research/review/visual.json": "56806c65d8b72cb13274288d89f5fbbfc3b20edcbc136d09ffe8a02637e4cfd5",
+    "research/review/visual.json": "5ec7be617406120d659a793ba784c742f96567071be95ebce915365ca8996edf",
     "research/review/scenes.json": "4a67e92a6786923a867339389c96089c4fa1c99efa398533ac77096834898c04",
-    "research/review/geology.json": "e8ebb335c36fab6beb19ed7a02f680b5ff9f4ad4874108c4dd6b8a30051ed519",
+    "research/review/geology.json": "a9a8339ea82f4d46c5c1ea049c7b57b0b665b2c10761f45a9b43d92f3dcdfdc8",
     "research/review/craters.json": "e7612d04dcaa1efd3104f5dd3421ac66acec4777fcd23d2cfbe646d2a9caf733",
     "tools/atlas_priority.py": "9807f905325a4b8d6081b9633535ca02009a1a9c6e459cbfb5b4594a59eee52a",
     "tools/crater_context.py": "2d4ca3071ae6e307b014e5d8a5d4053ecabef6d3638462c99420ca84694cd7a3",
@@ -24,7 +24,7 @@
     "white": 68,
     "gray": 203
   },
-  "atlas": "88c36535a48296a668bbdaf54b798ae5fa7b4e35041765d63afc9dd33b743df1",
+  "atlas": "f4b22bde08a941afa7758506fabe7473337998916360f0c66bc0be0076cb56e9",
   "grades": {
     "cross:BETA-E": "gray",
     "cross:BETA-N": "gray",
@@ -324,7 +324,7 @@
     "visual:32381c5c": "white",
     "visual:38510dae": "white",
     "visual:4132c33b": "white",
-    "visual:413e69e0": "white",
+    "visual:413e69e0": "green",
     "visual:49289dc6": "green",
     "visual:494e1629": "white",
     "visual:540e0ff8": "green",
@@ -332,7 +332,7 @@
     "visual:57ba36ec": "white",
     "visual:5bf63176": "green",
     "visual:60b8db05": "white",
-    "visual:698d1e56": "green",
+    "visual:698d1e56": "white",
     "visual:69ec752b": "white",
     "visual:701e85a2": "white",
     "visual:7a504ecf": "green",

@@ -1,75 +1,80 @@
-"""B078-232. Check rounded stereo replay and the transfer independently of a download."""
-import runpy
+"""Fixed stereo comparisons may recover a unique pre-rounding left pose only."""
 import unittest
 from unittest.mock import patch
 
 import numpy as np
 
-from tools import pyramid_layers as layers, survey_stereo as stereo
-from tools import survey_controls as controls, survey_grid as grid
+from tools import pyramid_layers, survey_stereo as stereo
+from tools.survey_grid import read, SURVEY
 
 
-class PosePrecision(unittest.TestCase):
+class StereoPrecision(unittest.TestCase):
     def setUp(self):
-        self.left = np.random.default_rng(232).uniform(10, 160, (128, 128)).astype('f')
-        self.p = (63.5, 65.5, 26, 57.25419, 'interior')
-        with patch.object(layers, 'proposals', return_value=iter([self.p])):
-            self.best = layers.pyramid_scan(self.left)[1]['best']
+        # Use the V078-235 angle on synthetic intensities, without a raster cache.
+        angle = 78.76275634765625
+        self.pose = (64.5, 64.5, 29, angle, 'interior')
+        x, y = np.meshgrid(np.arange(128)-64.5, np.arange(128)-64.5)
+        t = np.deg2rad(angle)
+        u, v = abs(x*np.cos(t)+y*np.sin(t)), abs(y*np.cos(t)-x*np.sin(t))
+        noise = np.random.default_rng(0).integers(-100, 101, x.shape)
+        self.left = (120 + 20*np.sign(u-v)*(np.maximum(u, v) <= 14.5) + noise).astype('f')
+        # Supply only the candidate. Keep the actual sampler, metrics and serialization.
+        with patch.object(pyramid_layers, 'proposals', return_value=iter([self.pose])):
+            self.best = pyramid_layers.pyramid_scan(self.left)[1]['best']
+        self.assertNotEqual(stereo.check(self.left, self.best, 0)['central'], self.best['score'])
 
-    def test_exact_geometry_requires_a_unique_original(self):
-        self.assertEqual(self.best['deg'], 57.254)
-        with patch.object(layers, 'proposals', return_value=iter([self.p])):
-            exact = stereo.exact_pose(self.left, self.best)
-        self.assertEqual(exact, dict(x=63.5, y=65.5, side_px=26, deg=self.p[3]))
-        duplicate = (*self.p[:3], self.p[3]+1e-10, self.p[4])
-        for choices in ([], [self.p, duplicate]):
-            with patch.object(layers, 'proposals', return_value=iter(choices)):
-                with self.assertRaises(ValueError):
-                    stereo.exact_pose(self.left, self.best)
+    def test_exact_pose_for_both_looks_without_changing_the_archive(self):
+        stored = self.best.copy()
+        precise = dict(stored, deg=self.pose[3])
+        with patch.object(pyramid_layers, 'proposals', return_value=iter([self.pose])) as source:
+            result = stereo.fixed_pair(self.left, self.left.copy(), self.best)
+        source.assert_called_once()
+        self.assertEqual(self.best, stored)
+        self.assertEqual(result['pose'], stored)
+        self.assertEqual(result['evaluatedPose']['deg'], self.pose[3])
+        self.assertEqual(result['left'], stereo.check(self.left, precise, 0))
+        self.assertEqual(result['stereo'], result['left'])
+        self.assertEqual(result['left']['central'], stored['score'])
 
-    def test_unchanged_scores_do_not_trigger_a_search(self):
-        other = self.left[::-1].copy()
-        pose = dict(self.best, deg=self.p[3])
-        with patch.object(stereo, 'exact_pose', side_effect=AssertionError):
-            pair = stereo.fixed_pose(self.left, other, pose)
-        self.assertEqual(pair, dict(left=stereo.check(self.left, pose, 0),
-                                    stereo=stereo.check(other, pose, 0)))
+    def test_no_recovery_when_published_pose_reproduces(self):
+        best = dict(self.best, deg=self.pose[3])
+        masked = np.full_like(self.left, np.nan)
+        with patch.object(stereo, 'pyramid_scan') as scan:
+            result = stereo.fixed_pair(self.left, masked, best)
+        scan.assert_not_called()
+        self.assertEqual(list(result), ['pose', 'left', 'stereo'])
+        self.assertIsNone(result['stereo']['central'])
 
-    def test_no_tolerance_for_changed_scores(self):
-        changed = dict(self.best, score=self.best['score']+.01)
-        with patch.object(layers, 'proposals', return_value=iter([self.p])):
-            with self.assertRaises(ValueError):
-                stereo.fixed_pose(self.left, self.left, changed)
+    def test_reject_ambiguous_or_different_proposals(self):
+        for poses in ([], [self.pose, self.pose], [(*self.pose[:-1], 'outline')]):
+            with self.subTest(poses=poses), patch.object(pyramid_layers, 'proposals', return_value=iter(poses)):
+                with self.assertRaisesRegex(ValueError, 'unique'):
+                    stereo.fixed_pair(self.left, self.left, self.best)
 
+    def test_all_five_metrics_are_required(self):
+        for key in ('score', 'explained', 'edge_min', 'diagonal_min', 'adjacent_dn'):
+            changed = dict(self.best, **{key: self.best[key] - .00001})
+            with self.subTest(key=key), patch.object(pyramid_layers, 'proposals', return_value=iter([self.pose])):
+                with self.assertRaisesRegex(ValueError, 'unique'):
+                    stereo.fixed_pair(self.left, self.left, changed)
 
-class BatchEvidence(unittest.TestCase):
-    def test_stereo_reproduces_left_before_comparing(self):
-        survey = grid.read(grid.SURVEY/'runs/B078-232-8ebeed49bc341d49.json')
-        proof = grid.read(grid.SURVEY/'B078-232-stereo.json')
-        self.assertEqual(proof['survey'], survey['payload_sha256'])
-        for record, item in zip(survey['records'], proof['records'], strict=True):
-            best = record['standard']['Left']['counts']['pyramid']['best']
-            self.assertEqual(item['pose'], best)
-            self.assertEqual(item['left']['central'], best['score'])
-            if 'replay' in item:
-                replay = item['replay']
-                self.assertNotEqual(replay['roundedLeft']['central'], best['score'])
-                for k, v in replay['exactPose'].items():
-                    self.assertEqual(round(v, 3) % 90 if k == 'deg' else round(v, 3), best[k])
-        self.assertTrue(any('replay' in item for item in proof['records']))
+    def test_failed_second_check_aborts_before_stereo(self):
+        with patch.object(stereo, 'recover_pose', return_value=self.best.copy()), \
+                patch.object(stereo, 'check', return_value={'central': None}) as check:
+            with self.assertRaisesRegex(ValueError, 'no longer reproduces'):
+                stereo.fixed_pair(self.left, self.left, self.best)
+        self.assertEqual(check.call_count, 2)
 
-    def test_frozen_transfer_and_rotation_controls(self):
-        proof = grid.read(grid.SURVEY/'B078-232-transfer.json')
-        self.assertEqual(proof['pair'], dict(angles=[120, 159], km=[5.7, 3.375]))
-        self.assertEqual(len(proof['records']), 64)
-        self.assertEqual(controls.summarise(proof['records'], proof['template']), proof['regular'])
-        summary = runpy.run_path(str(grid.SURVEY/'B078-232-check.py'))['distribution']
-        self.assertEqual(proof['byLook']['StereoLook'], summary([r['stereo'] for r in proof['records']]))
-        turns = grid.read(grid.SURVEY/'B078-232-rotation.json')
-        self.assertTrue(turns['exploratory'])
-        self.assertEqual(proof['review'], turns['review'])
-        self.assertEqual(set(turns['records']), {'A3','A4'})
-        for row in turns['records'].values():
-            self.assertEqual([v['delta'] for v in row['rotations']], list(range(0, 180, 3)))
-            self.assertEqual(row['rotations'][0]['joint'], 0)
-            self.assertEqual([v['delta'] for v in row['rotations'] if controls.repeat(v)], row['strict'])
+    def test_receipt_keeps_original_pose_and_records_exception(self):
+        data = read(SURVEY/'B078-232-stereo.json')
+        source = read(SURVEY/'runs/B078-232-8ebeed49bc341d49.json')
+        self.assertEqual(data['survey'], source['payload_sha256'])
+        for row, base in zip(data['records'], source['records'], strict=True):
+            self.assertEqual(row['pose'], base['standard']['Left']['counts']['pyramid']['best'])
+            self.assertEqual(row['left']['central'], row['pose']['score'])
+        changed, = [r for r in data['records'] if 'evaluatedPose' in r]
+        self.assertEqual(changed['id'], 'V078-235')
+        self.assertEqual(changed['pose']['deg'], 78.763)
+        self.assertEqual(changed['evaluatedPose']['deg'], self.pose[3])
+        self.assertEqual(changed['stereo']['central'], .06897)
+        self.assertEqual(max(changed['stereo']['scores']), .19411)

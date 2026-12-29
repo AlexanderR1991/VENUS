@@ -11,6 +11,8 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "site/media/radar/context.json"
+COMPARISONS = ("research/paired/T13.svg", "research/lada-north/LN04.png",
+               "research/transects/four-strips/N20-03-S45-09.png")
 
 
 def read(path):
@@ -67,13 +69,21 @@ def pyramids():
             continue
         hits = [h for h in run["hits"] if h["scene"] == scene["id"]]
         yield from templates(scene["id"], {"Left": dict(scene, hits=hits)}, path)
-    for region in ("artemis", "tellus", "tellus-north", "grid-v1", "lada-north"):
-        path = f"research/paired/{region}-run.json"
-        if region == "lada-north" and not (ROOT / path).exists():
-            continue
-        for scene in read(path)["records"]:
-            views = {look: scene[look] for look in ("Left", "Right")}
-            yield from templates(scene["id"], views, path)
+    for region in ("artemis", "tellus", "tellus-north", "grid-v1"):
+        yield from paired_templates(f"research/paired/{region}-run.json")
+
+
+def paired_templates(path):
+    for scene in read(path)["records"]:
+        views = {look: scene[look] for look in ("Left", "Right")}
+        yield from templates(scene["id"], views, path)
+
+
+def archive():
+    """Historical measurements only. No area, gallery row or priority is inferred."""
+    yield from paired_templates("research/lada-north/lada-north-run.json")
+    for name in ("equator", "north10", "north20", "north50", "south25", "south45"):
+        yield from paired_templates(f"research/transects/{name}-run.json")
 
 
 def coasts():
@@ -124,6 +134,7 @@ def build():
         "finding": atlas_findings.build(),
         "pyramid": sorted(pyramids(), key=lambda p: -p["score"]),
         "coast": sorted(coasts(), key=lambda p: -sum(p["pass"])),
+        "archive": sorted(archive(), key=lambda p: -p["score"]),
         "direction": list(directions()),
         # Keep the review order and both looks. These notes never enter the finding shortlist.
         "visual": read("research/review/visual.json")["alerts"],
@@ -145,14 +156,13 @@ if __name__ == "__main__":
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args()
     data = build()
-    for src in ("research/paired/T13.svg", "research/layers/lada-north/LN04.png"):
+    for src in COMPARISONS:
         original = ROOT / src
-        if original.is_file():
-            target = OUTPUT.with_name(original.name)
-            if args.write:
-                shutil.copyfile(original, target)
-            elif not target.exists() or original.read_bytes() != target.read_bytes():
-                raise SystemExit(f"Refresh {target.name} with python tools/planet_context.py --write")
+        target = OUTPUT.with_name(original.name)
+        if args.write:
+            shutil.copyfile(original, target)
+        elif not target.exists() or original.read_bytes() != target.read_bytes():
+            raise SystemExit(f"Refresh {target.name} with python tools/planet_context.py --write")
     if args.write:
         OUTPUT.write_text(data, encoding="utf-8")
     elif not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != data:

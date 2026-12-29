@@ -589,20 +589,32 @@ const venusTerrain=(async function(){
         $("research-panel").querySelector('[data-pose="'+r.mode+'"]')?.focus({preventScroll:true});
       };
     }
-    const findings=$("focus-findings");
-    const first=records.find(r=>r.kind==="finding");
-    if(findings&&first){
-      const params=new URLSearchParams({punkt:first.key,view:"1",layers:"finding",centre:[first.lat,+normal(first.lon).toFixed(6)].join(",")});
-      findings.href="?"+params+"#radar";
-      findings.querySelector("span").textContent=context.finding.length;
-      findings.hidden=false;
-      findings.onclick=e=>{
+    function focusLink(link,kind){
+      const first=records.find(r=>r.kind===kind);
+      if(!first)return;
+      const params=new URLSearchParams({punkt:first.key,view:"1",layers:kind,centre:[first.lat,+normal(first.lon).toFixed(6)].join(",")});
+      link.href="?"+params+"#radar";
+      const count=context[kind].length;
+      link.querySelector("span").textContent=kind==="visual"?"("+count+")":count;
+      link.hidden=false;
+      link.onclick=e=>{
         if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
         e.preventDefault();
-        history.pushState(null,"",findings.href);
-        atlas.only("finding",first.key);
+        history.pushState(null,"",link.href);
+        atlas.only(kind,first.key);
         $("radar").scrollIntoView({block:"start"});
       };
+    }
+    const findings=$("focus-findings");
+    if(findings){
+      focusLink(findings,"finding");
+      if(context.visual?.length){
+        const visual=document.createElement("a");
+        visual.id="focus-visual";
+        visual.append(t("Prüfhinweise ","Review notes "),document.createElement("span"));
+        focusLink(visual,"visual");
+        findings.after(visual);
+      }
     }
     const focusPyramid=(id,mode)=>{
       const r=records.find(item=>item.key==="pyramid:"+id);
@@ -768,7 +780,7 @@ const venusTerrain=(async function(){
   try{
     const response=await fetch("media/radar/scan-progress.json", {cache:"no-cache"});
     if(!response.ok)return;
-    const {method,percent,areaKm2,windows,review}=await response.json();
+    const {method,percent,areaKm2,windows,review,visual}=await response.json();
     if(method!=="pyramid-grid-v1"||!Number.isFinite(percent)||percent<0||percent>100||
         !Number.isSafeInteger(areaKm2)||areaKm2<0||!Number.isSafeInteger(windows)||windows<0)return;
     const locale=de?"de-DE":"en-US";
@@ -790,6 +802,12 @@ const venusTerrain=(async function(){
       line.textContent=de?
         n+" Ansichten im Nachtest. "+b+" von "+a+" stabilen Richtungspaaren halten auch im Gegenblick in allen neun Ausschnitten. Für "+missing+" fehlt der Gegenwert. Bei "+passed+" von "+pairs+" Prüfungen erreichte eine Pyramidenform in beiden Blicken die Schwelle.":
         n+" views rechecked. "+b+" of "+a+" stable direction pairs also persist in all nine opposite crops. For "+missing+", the opposite score is missing. In "+passed+" of "+pairs+" tests, a pyramid template reached the threshold in both views.";
+      if(visual){
+        const views=format(visual.views), alerts=format(visual.alerts);
+        line.textContent+=de?
+          " Bei der Sichtung von "+views+" Ansichten fielen "+alerts+" Bildmuster zur Nachprüfung auf.":
+          " Visual screening of "+views+" views flagged "+alerts+" patterns for follow-up.";
+      }
     }
   }catch(error){console.warn("Scan coverage unavailable",error)}
 })();

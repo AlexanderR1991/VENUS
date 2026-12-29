@@ -5,7 +5,8 @@ function planetAtlas(records,scale,lang,onSelect){
   const names={
     radar:["Radarbilder","Radar images"],cross:["Kreuzungen","Crossings"],pair:["Querlinien","Crossbars"],
     finding:["Wichtige Befunde","Key findings"],pyramid:["Pyramidensuche","Pyramid search"],direction:["Richtungsfelder","Direction tests"],
-    coast:["Küstenvergleich","Coast survey"],water:["Modellküsten","Model shores"]
+    coast:["Küstenvergleich","Coast survey"],water:["Modellküsten","Model shores"],
+    visual:["Sichtprüfung","Visual review"]
   };
   const labels=Object.fromEntries(Object.entries(names).map(([k,pair])=>[k,t(...pair)]));
   const basics=["radar","cross","pair","finding"];

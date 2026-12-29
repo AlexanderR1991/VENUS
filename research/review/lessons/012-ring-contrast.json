@@ -1,0 +1,10 @@
+{
+  "id": "012-ring-contrast",
+  "window": "V078-171",
+  "channel": "visual",
+  "source": "research/review/runs/B078-168-3361b4008074b2fa.json",
+  "control": "research/review/runs/visual/B078-168-eb38a0bf35b6cd13.json",
+  "note": "Bei c87d2061 ist der doppelte Bogen in beiden Blicken erkennbar, die helle Flanke wechselt die Seite. Die lokale Korrelation beträgt −0,34345. Auch e983a93a markiert den Doppelrand.",
+  "limit": "Die beiden Meldungen betreffen dieselbe Stelle. Ein negativer Helligkeitswert schließt Formähnlichkeit nicht aus. Ein gestufter Kraterrand bleibt eine plausible Erklärung.",
+  "nextTest": "Beide Ränder getrennt auf den unveränderten Bildern nachziehen. Gemeinsame Mittelpunkte und Abstände mit vorher ausgewählten Kratern vergleichen."
+}

@@ -86,6 +86,8 @@ def summary(root=ROOT):
     if review.exists():
         data = read(review)
         result['review'] = dict(epoch=data['epoch'], **data['summary'])
+        if 'visual' in data:
+            result['visual'] = data['visual']['summary']
     return result
 
 

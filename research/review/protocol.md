@@ -2,6 +2,10 @@
 
 [Auftrag](../../AGENTS.md) · [Bildkurs](README.md) · [Prüfstand](status.json) · [Einzelbelege](runs/) · [Fragen](questions.jsonl) · [Lektionen](lessons/)
 
+## Die visuelle Prüfung gehört zu jeder Messung
+
+Folge nach der numerischen Prüfung dem [Bildprotokoll](visual.md). `next` liefert bei fehlenden Bildbelegen die Aktion `visual`. Für jedes Paket verknüpft [visual.json](visual.json) die Messung mit dem Bildbeleg, den offenen Hinweisen und den Flächenmasken. Jede tatsächlich auswertbare Ansicht braucht eine konkrete Beobachtung. Die ursprüngliche Flächenzählung bleibt unverändert. `python -m tools.visual_review replay --all` prüft mit vorhandenem Bildcache alle visuellen Berechnungen. Eine Änderung der Bildmethoden oder der numerischen Version öffnet die zugehörigen Bildprüfungen erneut.
+
 ## Zwei Fragen an denselben Ort
 
 **Wo haben wir gemessen?** [Das Flächenregister](../survey/windows.jsonl) enthält das ursprüngliche FMAP-Rechteck, die Größe nach Korrektur des Längengrads, die Hashes beider Bilder und den jeweiligen damaligen Messumfang. Fläche zählt im [Flächenstand](../survey/status.json) höchstens einmal. Die [Historie](../survey/history.json) dokumentiert auch überlappende Versuche, künstliche Kontrollbilder und Auswertungen mit anderer Auflösung.
@@ -58,4 +62,4 @@ Wenn sich durch eine Beobachtung die Interpretation ändert, füge unter `lesson
 
 Der [Ablauf](../../.github/workflows/survey-pages.yml) läuft nach Übernahme eines Suchbelegs in `main`. Er überprüft Register und Website erneut. [Die Veröffentlichung](../../tools/survey_pages.py) verlangt einen zugehörigen zusammengeführten PR mit grünen Prüfungen, den aktuellen Hauptzweig und einen passenden Vorgänger der Website. Sie aktualisiert `gh-pages` ohne erzwungenes Überschreiben und vergleicht öffentliche Dateien byteweise. Bei Abweichungen den neueren Stand abgleichen und zuerst die Ursache beheben. Ein erneuter Start für denselben Stand ist möglich. Der Ablauf genehmigt und mergt keine Beiträge selbst.
 
-**English.** The area ledger answers where and when. Review receipts answer which tests, including failed fixed comparisons, were applied to each look. Use `show` for one record. `review --all --check` reruns existing evidence. `check` verifies the offline exports. Questions are generated, lessons require a source and a falsifiable follow-up. Only a green, merged survey PR can trigger the Pages release.
+**English.** The area ledger answers where and when. Review receipts answer which tests, including failed fixed comparisons, were applied to each look. Use `show` for one record. `review --all --check` reruns existing evidence. `check` verifies the offline exports. Questions are generated, lessons require a source and a falsifiable follow-up. Follow the [visual workflow](../../.agents/skills/venus-search/SKILL.md) before export. Only a green, merged survey PR can trigger the Pages release.

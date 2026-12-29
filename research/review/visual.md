@@ -1,0 +1,66 @@
+# Die Bilder selbst lesen
+
+[Suchauftrag](../../AGENTS.md) · [Arbeitsablauf für KI](../../.agents/skills/venus-search/SKILL.md) · [Prüfhinweise und Masken](visual.json) · [Einzelbelege](runs/visual/) · [Gebietswahl](priority.md)
+
+Eine KI öffnet jede auswertbare Ansicht selbst. Sie beschreibt vor der Gegenprobe ein konkretes Merkmal, auch wenn sie keinen Alarm auslöst. Wer keine Bilder ansehen kann, lässt das Paket offen und nennt die fehlende Fähigkeit. Die Software prüft die Vollständigkeit des Protokolls. Ob jemand wirklich hingesehen hat, kann sie allein anhand einer Textdatei nicht beweisen.
+
+## Was einen Alarm auslöst
+
+Achte auch außerhalb der Trefferlisten auf wiederkehrende Abstände, auffallend glatte Grenzen, unterbrochene Bögen, scharfe Richtungswechsel, einzelne Formen im Kontrast zum Umfeld und Widersprüche zwischen Form und Messung. Melde ebenso verdächtige Messstreifen. Benenne die Lage relativ zum Bild. Halte die erste Lesart vor dem Gegenblick fest. Ein Verdacht begründet eine Nachprüfung. Weder ein Modellpegel noch eine geometrische Ähnlichkeit entscheiden über die Herkunft.
+
+Die folgenden Beispiele stammen aus dem ersten visuellen Durchlauf. Links steht jeweils die gemeldete Ansicht, rechts derselbe Kartenausschnitt aus dem Gegenblick. Beide Hälften zeigen je 300 × 300 Rasterpixel, rund 22,5 km Kantenlänge. Die Graustufen sind separat gespreizt. Schwarz kennzeichnet fehlende Werte. Der Prüfpunkt liegt bei randnahen Ausschnitten außerhalb der Bildmitte.
+
+### A22 · Die Doppellinien laufen weiter
+
+![Zwei Bündel heller paralleler Linien kreuzen einander in beiden Blicken](../../site/media/radar/visual/0c45bdb2-eb38a0bf35b6cd13.svg)
+
+[Im Atlas öffnen](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A0c45bdb2&view=1&layers=visual&centre=-34.884484,153.782627#radar) · Ein Teil sieht wie ein Raster aus. Verfolge die Linien jenseits der vermeintlichen Zellen. Sie laufen weiter und wechseln ihren Abstand. Der Helligkeitsvergleich im kleinen Prüffeld ergibt +0,66548. Als Nächstes Winkel und Abstände im benachbarten Bruchfeld vergleichen. Der zweite Hinweis 5bf63176 betrifft dasselbe Fenster.
+
+### V078-171 · Ein Doppelring trotz negativer Korrelation
+
+![Zwei ineinander liegende Bögen mit kleinerem Oval und wechselnder heller Flanke](../../site/media/radar/visual/c87d2061-eb38a0bf35b6cd13.svg)
+
+[Im Atlas öffnen](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Ac87d2061&view=1&layers=visual&centre=41.237661,68.526316#radar) · Der helle Bogen wechselt die Seite. Die lokale Helligkeitskorrelation beträgt −0,34345. Die Paaransicht lässt trotzdem den Doppelrand erkennen. Auch gestuftes Kraterrelief könnte das erklären. Mit e983a93a als eine Stelle behandeln. Den Umriss unabhängig vom hellsten Pixel messen.
+
+### V078-175 · Den fehlenden Teil offenlassen
+
+![Ein dunkler Bogen trifft in der zweiten Ansicht auf einen breiten schwarzen Ausfall](../../site/media/radar/visual/2aa4c54e-eb38a0bf35b6cd13.svg)
+
+[Im Atlas öffnen](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A2aa4c54e&view=1&layers=visual&centre=41.133977,74.638303#radar) · Neben der Lücke sind Rippen zu sehen. Für den Bogen selbst fehlt der Gegenwert. `missing` und `null` erhalten die offene Frage. Keinesfalls eine Null eintragen oder die Lücke ergänzen.
+
+### A19 · Auffällige Textur ohne visuellen Alarm
+
+![Sehr viele fast parallele, leicht gebogene Züge in beiden Blicken von Artemis A19](A19-texture.svg)
+
+Beide ersten Bildnotizen beschreiben einen Fächer heller Streifen. Nach der Sichtung wählt der Texturvergleich in beiden Blicken dasselbe 384er-Feld mit Ursprung (768, 384). Es liefert mit 13,27138 und 12,88462 die beiden größten Abstände dieser Serie zum fünftnächsten Vergleichsfeld. Die Mitte des Bildpaars liegt bei (960, 576) im korrigierten Raster. Reproduzierbar mit `visual_sheets.pair(record, "Left", 960, 576)` am A19-Eintrag des [numerischen Laufs](runs/legacy-3361b4008074b2fa.json).
+
+Der alte [Viererreihen-Test](../survey/A19.md) liegt weiter östlich, ab Spalte 1389. Die Texturanomalie kann ihn nicht bestätigen. Das Beispiel zeigt, warum wir die Koordinaten der Messungen und den Ersteindruck getrennt aufbewahren. Teste als Nächstes ähnlich ausgerichtete Rippen in anderen Gebieten. Die Auswahl der stärksten Textur erfolgte erst nach Sichtung aller Werte.
+
+## Jede Messung durchläuft dieselben Stufen
+
+1. **Messen und wiederholen.** `python -m tools.survey next` und den zugeteilten Befehl für ein Paket ausführen. Die [numerischen Kanäle](protocol.md) behalten ihre Schwellen. Nach `work` im Ergebnis `remainingReviews` und `remainingVisual` beachten. JOB unten durch die Paketkennung ersetzen. Neue Systeme verwenden bei fehlendem Cache für die Bildbefehle optional `--download`.
+2. **Ohne Markierung lesen.** `python -m tools.visual_review prepare --id JOB` erzeugt nummerierte Tafeln im ausgegebenen Cacheordner. Jede Nummer öffnen, alle Bildcodes prüfen. Die Ansichten sind nach Prüfsumme sortiert, bei halber Rasterauflösung dargestellt und zwischen dem 1. und 99. Perzentil gespreizt. Eine KI kann ähnliche Ansichten wiedererkennen. Die Lesungen sind daher keine unabhängigen Gutachten. In `notes.tsv` ohne Kopfzeile fünf Spalten mit Tabulatoren trennen. Code, x, y, `normal` oder `alarm`, konkrete deutsche Beobachtung mit 40 bis 500 Zeichen. Das Bild ohne Beschriftung von links oben bis rechts unten auf 0 bis 1000 je Achse normieren. Den prägnantesten Punkt wählen, zusätzliche Details im Text notieren.
+3. **Prüfpunkt festhalten.** `python -m tools.visual_review focus --id JOB` fixiert die Notizen und schreibt `diagnostics.json` sowie pro Alarm ein Bildpaar. Bei jeder Ansicht Vollständigkeit, Textur, Modellhöhe und Kontrollwerte lesen. Die Korrelation vergleicht geglättete 65 × 65 Pixel an der festgelegten Stelle. Acht Nachbarn im Abstand von 96 Pixeln je verschobener Achse dienen je Blick als Kontrollen. Keine nachträgliche Verschiebung zum günstigsten Treffer. Lücke, Rand und zu wenig Variation führen zu `null`. Der Helligkeitsvergleich ist kein Formtest.
+4. **Jeden Alarm einzeln öffnen.** Lage, Maßstab, Flankenwechsel, Brüche, Krater, Rauschen und Bildnähte prüfen. In `follow.tsv` vier Spalten je Alarm eintragen. Code, Status, Einschätzung mit Gegenargument oder Grenze (35 bis 500 Zeichen), unterscheidender nächster Test (18 bis 500 Zeichen). `missing` gilt genau bei fehlender Korrelation, `repeat` bei sichtbarer Wiederholung, `alternative` bei plausibler Gegenerklärung, `open` bei unentschiedenem Vergleich. Auffällige offene Widersprüche im Bericht an den Auftraggeber mit Bildlink hervorheben. Auch mehrere Meldungen in einem Fenster getrennt belegen und im Bericht gemeinsam einordnen.
+5. **Belegen.** `python -m tools.visual_review seal --id JOB --reader "Name und tatsächliche Rolle"` mit eigener Angabe ausführen. Erstprüfung, numerische Messung, Bilder und Quellen müssen zusammenpassen. `python -m tools.visual_review replay --id JOB` wiederholt die Bildberechnungen mit den gespeicherten Beobachtungen. `replay --all` prüft alle Pakete. Eine erneute fachliche Sichtung braucht eigene Notizen und bei geänderter Methode eine neue Version. Frühere Belege bleiben erhalten.
+6. **Weitergeben.** Im [Lektionsverzeichnis](lessons/) neue Erkenntnisse mit Quelle, Grenze und nächstem Test ergänzen. `python -m tools.survey build` und `python -m tools.survey check` erzeugen und prüfen den gemeinsamen Stand. Bei einer fehlenden Bildprüfung bleibt der Export gesperrt. `python -m tools.survey show --id A22` liefert die Ebenen am Beispiel eines Fensters.
+
+## Was die Zusatzwerte bedeuten
+
+- [Texturvergleich](../../tools/visual_features.py) nutzt vollständige Felder mit 384 × 384 Pixeln. Das letzte Feld je Achse darf überlappen. Aus Grauwerten, Glättung, Gradienten, Kanten, Ecken und acht Richtungsanteilen entstehen 15 Merkmale. Die Standardabweichung eines festen Referenzbestands skaliert die Abstände. Ecken werden ohne Obergrenze gezählt. Merkmale ohne messbare Streuung tragen nichts zum Abstand bei. `unusual` ist der größte Abstand zum fünftnächsten Vergleichsfeld anderer Fenster. `maxwell` ist der kleinste Abstand zum Maxwell-Feld A3, ausgenommen Maxwell selbst. Die Referenz besteht aus den im Repo abgelegten Atlasbildern der ersten Nachprüfung. Dies ist eine Ähnlichkeitssuche ohne trainiertes Klassifikationsmodell. Ein ungewöhnliches Feld kann eine Datenstörung sein.
+- Die Höhen stammen aus dem gröberen GTDR-Raster. Die [Szenarien](../water/scenarios.json) beschreiben hypothetische Wassermengen. Die drei Schichtdicken sind keine gemessenen alten Meeresspiegel. Höhenlücken bleiben separat. Die [optionale Gebietswahl](priority.md) erhält Vergleichsflächen.
+- Der Globus zeigt für jedes angerechnete Fenster 24 × 12 Teilfelder. Die Zeichen 0, 1 und 2 stehen für leer, teilweise und vollständig belegt. `mask` bildet die Vereinigung ab, `paired` den gemeinsam geprüften Ausschnitt. Die Website nennt die zweite Maske `both`. Gold markiert einen Blick, Türkis beide. Feine Linien erscheinen verstärkt. Die Flächenbilanz verwendet weiterhin die gültigen Rasterpixel und die Überlappungsregeln des Registers.
+
+## Erster Durchlauf · 148 Fenster bis B078-216
+
+Drei KI-Teileinsätze teilten 43 unmarkierte Tafeln auf. Jede der 258 auswertbaren Ansichten erhielt eine erste Beobachtung. Die anschließende gemeinsame Detailprüfung umfasste alle 32 markierten Ansichten aus 27 Fenstern. 14 Mal war die Form im Gegenblick erkennbar, sechsmal blieb der Vergleich offen, zweimal lag eine Kratererklärung nahe und zehnmal fehlte ein brauchbarer Gegenwert. Diese Angaben zählen Ansichten. Sie liefern keine Zahl eigenständiger Objekte.
+
+Insgesamt waren 208 lokale Vergleiche möglich. 1.774 vollständige Texturfelder gingen ein. Zehn Ansichten enthielten kein durchgängig gültiges Feld dieser Größe. In V078-195 markiert eine Notiz einen schwarzen Ausfallstreifen. Seine Mitte bleibt ohne Messwert. Die 966.043 paarweisen Pyramidentests ergaben keine beidseitige Überschreitung der Schwelle. Durch das Nachprüfen kommen 0 km² hinzu.
+
+| Modellschicht | Anteil der gültigen Fläche auf oder über dem Pegel |
+| --- | ---: |
+| 100 m | 79,77 % |
+| 310 m | 57,87 % |
+| 500 m | 42,00 % |
+
+Im 310-m-Szenario befinden sich 17 der 32 markierten Punkte auf oder über dem Modellpegel und 15 darunter. Die Auswahl der Fenster, die unterschiedliche Radarabdeckung und Mehrfachmeldungen verhindern einen direkten Schluss auf eine Bevorzugung von Land.

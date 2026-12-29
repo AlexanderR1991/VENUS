@@ -101,7 +101,8 @@ def verify(data, mask, x, y, side, deg):
     return metrics(measure(data, [(x, y, side, deg)])[0])
 
 
-def pyramid_scan(grid):
+def pyramid_scan(grid, *, observe=None):
+    """Optionally compare complete poses before thresholding and suppression."""
     data, mask = prepare(grid)
     counts = Counter(contours=0, centres=0, tested=0, masked_or_border=0)
     hits, best = [], None
@@ -113,6 +114,8 @@ def pyramid_scan(grid):
         if not valid:
             continue
         scores = measure(data, [p[:4] for p in valid])
+        if observe is not None:
+            observe(valid, scores)
         for (x, y, d, t, path), values in zip(valid, scores):
             if values[0] < LIMIT and best and values[0] <= best['score']:
                 continue
@@ -133,7 +136,7 @@ def ranked(pyramids, grids):
             for row in sorted(rows, key=lambda p: (-p['score'], p['y'], p['x']))]
 
 
-def search(grid):
+def search(grid, *, observe=None):
     from tools.pyramid_grid import grid_scan
     if grid.ndim != 2 or not grid.size:
         raise ValueError('Expected a nonempty two-dimensional radar image')
@@ -141,7 +144,7 @@ def search(grid):
     valid = np.isfinite(grid)
     if np.any(valid & ((grid < 0) | (grid > 255))):
         raise ValueError('Expected 8-bit intensities or missing values')
-    pyramids, p = pyramid_scan(grid)
+    pyramids, p = pyramid_scan(grid, observe=observe)
     grids, g = grid_scan(grid)
     return ranked(pyramids, grids), dict(pixels=grid.size, valid=int(valid.sum()),
                                         pyramid=p, grid=g)

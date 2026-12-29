@@ -1,0 +1,354 @@
+[
+  {
+    "id": "A01",
+    "window": [
+      429051,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "e7f6816e0dd6522c9534097f17bf4049bc8cd13b8017a39aa91859bd1204d350",
+    "Right": "3d3eee444ea051e940d0cc45b816686846e07b30feecac4ec39369e4d4cdb457"
+  },
+  {
+    "id": "A02",
+    "window": [
+      430926,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "540e0ff88595769dcb2b2c71256539fcf848a9ed814aa7a8ae679f8001266bd6",
+    "Right": "60719e54601b630b66b4691a015284a21c2a09b854afee1db1ee2867d8052137"
+  },
+  {
+    "id": "A03",
+    "window": [
+      432801,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "364e5035c3fe964ae0dcad4b6858f3bea87201a07e2e4501120bda28a3aad55b",
+    "Right": "34abcb591e5c359c0c3884628c37664ef33763922b99d5d1e4ac756ef8837163"
+  },
+  {
+    "id": "A04",
+    "window": [
+      434676,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "4be9b14a766bb6bbeb78331c27c88097e259f81e522989e0abd954fd45a59014",
+    "Right": "12bf0a66146748e0bb8b88fe47211797e5650cd4af563e914a7ad3fa660f8301"
+  },
+  {
+    "id": "A05",
+    "window": [
+      436551,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "d3370f09bf4baeefe712649cc3b4eaf630e6edc1bf60f1fac42b0c010b116e30",
+    "Right": "b85c85037a50caebedd0050f257f5f88f89075140029e0137227c1cb784bc1a2"
+  },
+  {
+    "id": "A06",
+    "window": [
+      438426,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "981e178194b7f3d460576b65293de0e816464969508c35801d1eb8e3837cfc1f",
+    "Right": "1ed42e8267a608292dbf1aca4cb0bc4e3c7727d1b7b536887b8e4db62ae138d7"
+  },
+  {
+    "id": "A07",
+    "window": [
+      440301,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "810e336629ceefd2d2db92e3953ed44c0f943b711b3c31ddb651e0e547bc2b86",
+    "Right": "e4a48e77b65774d125813bed91b7ab45cad0d2885ad9aefc5eac3bcde23e5112"
+  },
+  {
+    "id": "A08",
+    "window": [
+      442176,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "2294ed93ef61b69408414966744467f83e39637ce3a1208a3293fbe31c3a819e",
+    "Right": "547bc75e980b415a3f0b4f9c3d86f8e4079b7b9941add8ec33e64916f6e31e75"
+  },
+  {
+    "id": "A09",
+    "window": [
+      444051,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "e08c2c8e3c493c3434e5042e8f75daff7c006a4c01af7ae08d8e34564027f23e",
+    "Right": "54db55f67b1ce1be0d34665e2bc51e9b715abdc01fd4f61658f1655037a96b63"
+  },
+  {
+    "id": "A10",
+    "window": [
+      445926,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "86c7b0ae7a90b6a7a36fbbb6bdcafbe410b08c4d0e29abfa3d5e5b130fe0ecbc",
+    "Right": "87b4028f9fe4730fa301ad80a9051dbc1dc3ed97c432d30bf871382d2327b874"
+  },
+  {
+    "id": "A11",
+    "window": [
+      447801,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "9cfda0ed1eb8bf79a2614b93c482b2fccc131e74b3296dcb2d2a2c252bd42518",
+    "Right": "bca608931b98a7ba17cce24b579dc0757f506aeba1ee5f8a98fc92515a4f08dc"
+  },
+  {
+    "id": "A12",
+    "window": [
+      449676,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "940b5dce544f21bf999c5c454c007c75aba817937dead6e19189bded16a298fe",
+    "Right": "d028c6234e6cd490f12e8cd137eac77c69ee5a22fe4d03b55a887b30e35302de"
+  },
+  {
+    "id": "A13",
+    "window": [
+      451551,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "af62865e2bd87293da0c29aef756589efd276eb5a3263f6eabea7ed59e936375",
+    "Right": "da48d57f2f72eab43b7b2523a06128519e3e5116fb0dddf1a099141f8b0935ef"
+  },
+  {
+    "id": "A14",
+    "window": [
+      453426,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "a454283915d2759933806ee8b1a511c37cfcc3c0c92778632cbff93d8526b6bd",
+    "Right": "236b6beabaf3b6f82a3bc582f8009fb39bbebbe61b9944ddcc18ee3bd400c796"
+  },
+  {
+    "id": "A15",
+    "window": [
+      455301,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "10a2cc8a37d89af0a7bcc3ff6e664a0b63ae125c104f881292527be88c084ddb",
+    "Right": "5a7151b4b7c2a00ea708922b9bf066815da12914b77223ace9d50082619067a8"
+  },
+  {
+    "id": "A16",
+    "window": [
+      457176,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "e2243ffbe7df8f67caf46c66ba24bba5cc0f3d214e9212a997f0902754a69ceb",
+    "Right": "3bb3b1e6a511d302e7208187833385bfc5c0f43c4479726027faf6e8ee4ff8a4"
+  },
+  {
+    "id": "A17",
+    "window": [
+      459051,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "18f9156e0ebd4417bef5d96a155a525fd25b8939d9abcb6cd5716a8ac18a81c4",
+    "Right": "2ec7df52f7264c4a31f565d2bb48cf71bb38cd2712e1d272797308edecc010fe"
+  },
+  {
+    "id": "A18",
+    "window": [
+      460926,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "8675734c4d1b19beb7e447acb96c2a6958886ff354f87814c44da06d169e8ff3",
+    "Right": "d8af433818e793f75ff70683dbbda42be6b503689984501ea7c372238822a87b"
+  },
+  {
+    "id": "A19",
+    "window": [
+      462801,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "dbced05fb784319dab80a63065638b5d023f109e3b162945068bd825fc222e3e",
+    "Right": "f1d21d5755ad8aaac15382d29ba054f2e9ef6740f7eebe61a4846b962608ad32"
+  },
+  {
+    "id": "A20",
+    "window": [
+      464676,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "6a25b309738fca0e4852204ec7b288f378b02fcdd2709b19b83071d310da65b8",
+    "Right": "d46c73e4034aa35df00faec937e6ecc47c271c8b408e4e5622de4330c7843073"
+  },
+  {
+    "id": "A21",
+    "window": [
+      466551,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "3e2b87cf7f5f48704e4116b41b014842233d6cf093d868b1208c9f92ca0e9356",
+    "Right": "c6011ca9b193c9ff2575316bdab2b2148c0bbeeaeb4fdac9136f0aeddfda6ea9"
+  },
+  {
+    "id": "A22",
+    "window": [
+      468426,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "5bf63176713379083966faef8e891fb64dc29b968cf87891f82709f3a3703433",
+    "Right": "0c45bdb2f4648c9be4e79fa3c6de34e53986d159ce97eb7c99f41fea0548dc26"
+  },
+  {
+    "id": "A23",
+    "window": [
+      470301,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "88cb9d23a87afb648b5c3a7917b575793d7336720306a0af9f946316c1837e88",
+    "Right": "295ed71f276838420a314677e767798b1a055ee99804cd4040447e4a3dc617bb"
+  },
+  {
+    "id": "A24",
+    "window": [
+      472176,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "847e669de6c6397488c13cd9d71de5b90141a8f530c84bb2aad21371cbf4c7ab",
+    "Right": "265c96d8018a528d766aa815a2c057e9c230d9840b6ae2d01c7e8bc9a293c804"
+  },
+  {
+    "id": "A25",
+    "window": [
+      474051,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "cfec14deb5a818d549965749d86566f1ff4978126304ca6555231459ba892f62",
+    "Right": "8305630033e3da83f340b5fdcd35f304921291b75fad36e1d3c816949d8f5e0e"
+  },
+  {
+    "id": "A26",
+    "window": [
+      475926,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "ff833459459d1cedff4a92b3be9cd828c21dc17b6477f1eb938300e3eefb8dfa",
+    "Right": "8c56eab369cfd58b1e3fe652a03df760fc2724456b11bce3926639b369a60ccc"
+  },
+  {
+    "id": "A27",
+    "window": [
+      477801,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "501fe88b7a44c6c4c87efa3404778f7f5fc21e37152244085e1d7f5edbd59000",
+    "Right": "c98bc0d94239d9af49b3acb4a03e89dda00f39eaa4f830c6f15bc8e781a8e002"
+  },
+  {
+    "id": "A28",
+    "window": [
+      479676,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "62b6ef472971a7e957c4001191c0c593267c3c86cc69d322871f54ea6354d4b0",
+    "Right": "3b6f19bc14fd8166aaa31168e19d30181981478da77ddf75883f6c39c8a00825"
+  },
+  {
+    "id": "A29",
+    "window": [
+      481551,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "2752c7ba6ee06b52c3b842c2c6ff5b5e5debe35c229cf469bb2aa31579d3fd2a",
+    "Right": "5d9a6d59e8eb0c2d6cd8fe2d954835e57ce5e935533daff1405443ff7c8d7ce3"
+  },
+  {
+    "id": "A30",
+    "window": [
+      483426,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "2e73e39fe0f14fd722347a226100198435c07735efaef7e76c57a26716005e23",
+    "Right": "8f26e22884c5c732eeba85cd5677750ae760ae4e7cc8253c314197f096d22ff8"
+  },
+  {
+    "id": "A31",
+    "window": [
+      485301,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "37fdcc3990a97a0b24fb056a80c76318e09f8c17a55a08969135e2175c910948",
+    "Right": "0a0afb2ab3b8d989770111257241ee1f1a864e273fad2f24a525575be4a46eea"
+  },
+  {
+    "id": "A32",
+    "window": [
+      487176,
+      167183,
+      1875,
+      768
+    ],
+    "Left": "76e79f8b1dab699d24a1f815afce7464b37d069319e066bc2dbb00f7725cedd8",
+    "Right": "5dc1dc554548efb7129f965ffe75958d5573544e89a08fed61158efa920dcc16"
+  }
+]

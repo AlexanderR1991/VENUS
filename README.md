@@ -44,7 +44,11 @@ Mit einer angenommenen globalen Wasserschicht von 310 m liegen 58,8 % des erfass
 
 ## Pyramidensuche · Radar und Höhen
 
-**[Neue Suche · Pyramiden zuerst](research/layers/)** · [Vier Radarausschnitte im Vergleich](research/layers/comparison.svg) · [Messwerte](research/layers/run.json)
+**[T13 · Drei Ansichten derselben Stelle](research/paired/)** · [Radarausschnitte mit und ohne Schablone](research/paired/T13.svg)
+
+In 56 neuen Kartenfenstern mit je zwei Blickrichtungen und neun weiteren NASA-Bildern überschreitet eine Stelle die Formschwelle. Östlich von Tellus Tessera erreicht T13 im Rechtsblick 0,661 und im Linksblick nur 0,056. Keine der 522.573 beidseitig prüfbaren Lagen erreicht in beiden Ansichten 0,65.
+
+**[Erster kombinierter Lauf · Pyramiden zuerst](research/layers/)** · [Vier Radarausschnitte im Vergleich](research/layers/comparison.svg) · [Messwerte](research/layers/run.json)
 
 Zwei Suchwege prüfen quadratische Umrisse und vier zusammenlaufende Dreiecksflächen. Danach folgen regelmäßige Liniengitter. In 20 bekannten Fenstern, acht neuen Fenstern in Lada Terra und acht weiteren NASA-Bildern bestand keine Stelle alle Formtests. Bei schwachem Kontrast erkannte die neue Kombination 57 von 84 künstlich eingesetzten Pyramidenmustern, der bisherige Filter 10. Die Suche im 75-m-Raster beginnt bei 1,5 km Seitenlänge.
 

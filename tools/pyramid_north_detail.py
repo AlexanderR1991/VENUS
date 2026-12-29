@@ -56,8 +56,11 @@ def diagnose(raws):
         tests = dict(north=evaluate(dy=-1), east=evaluate(dx=1), south=evaluate(dy=1),
                      west=evaluate(dx=-1), smaller=evaluate(ds=-1), bigger=evaluate(ds=1),
                      minus_deg=evaluate(da=-1), plus_deg=evaluate(da=1))
+        positions = [[evaluate(dx=i, dy=j) for i in range(-2, 3)] for j in range(-2, 3)]
+        scores = [[None if v is None else v['score'] for v in row] for row in positions]
         data['views'][look] = dict(sha256=digest(values), zeros=int((values == 0).sum()),
-                                   locked=evaluate(), variants=tests)
+                                   saturated=int((values == 255).sum()), locked=evaluate(),
+                                   variants=tests, scores=scores)
     return data
 
 

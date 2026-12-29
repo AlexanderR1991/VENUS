@@ -18,3 +18,12 @@ Grundlage ist [die zweistufige Suche](../README.md) in `325bab7` und das [Kandid
 5. Als Empfindlichkeitskontrolle auf Kopien der 16 neuen primären Hintergründe je zwölf künstliche Pyramiden mit 20 und 40 Graustufen einsetzen. Die Zufallsfolge ist 30261200 plus Fensternummer und für beide Kontraste gleich. Nur vollständig prüfbare Stellen in die Wiederfindungsquote aufnehmen, Ausfälle angeben. Toleranzen und eindeutige Zuordnung aus [pyramid_recovery.py](../../../tools/pyramid_recovery.py) übernehmen.
 
 Die beiden neuesten [Atla-Prüflinien](https://github.com/AlexanderR1991/VENUS/pull/14) gehören zu einer anderen Hypothese. Dieser Lauf ändert weder deren Bewertung noch die Regeln von #15.
+
+## Ergänzung nach dem ersten Lauf
+
+Während der Auswertung wurde [#16](https://github.com/AlexanderR1991/VENUS/pull/16) in `main` übernommen. Der erste Lauf und die oben genannten Auswahlregeln bleiben in [run.json](run.json) erhalten. Für die zusätzliche Prüfung nach #16 stehen die Ergebnisse des ersten Laufs bereits fest. LN04 wurde im Linksblick ausgewählt.
+
+1. Alle 16 neuen Quellenpaare erneut mit identischer Nahtmaske verwenden. Im Linksblick alle auswertbaren Vorschläge vor der Schwelle im Rechtsblick prüfen. Zusätzlich im Rechtsblick neu suchen und alle seine prüfbaren Vorschläge im Linksblick messen. Bei fehlenden Werten in einer Ansicht ist kein gemeinsamer Wert möglich. Die ersten 16 Linksbilder hierbei nicht zweimal zur Gesamtzahl addieren.
+2. Für beide Richtungen wird der jeweils kleinere Formwert verwendet. Schwelle 0,65. Die Gitterprüfung bleibt nachgeordnet. Nicht erfasste Flächen zählen nicht als Negativbefund.
+3. Diagnose für LN04 mit 25 Ortsvarianten bei unveränderter Größe und Richtung entsprechend T13. Dazu getrennt die bereits nachgerechneten Einzeländerungen um einen Grad oder eine Rasterzelle Seitenlänge. Keine nachträgliche Optimierung des Hauptwerts.
+4. Eine dritte Prüfung ist nur möglich, falls die Originalzellen im Stereomosaik liegen. Der Versatz zum Ursprung dieses Mosaiks ist wie in [T13](../../../tools/pyramid_t13.py) zu berücksichtigen.

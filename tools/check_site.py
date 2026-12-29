@@ -538,10 +538,18 @@ def check_expedition(p,w,de):
     expect(blind).to_have_attribute("data-trial","1")
     p.locator("#open-filters").click()
     for key, label in (("N10-14", "10,5° Nord" if de else "10.5° North"),
-                       ("EQ-11", "Äquator" if de else "Equator")):
+                       ("EQ-11", "Äquator" if de else "Equator"),
+                       ("N20-03", "20° Nord" if de else "20° North"),
+                       ("S25-08", "25° Süd" if de else "25° South"),
+                       ("N50-10", "50° Nord" if de else "50° North"),
+                       ("S45-09", "45° Süd" if de else "45° South")):
         p.locator("#atlas-search").fill("pyramid:" + key)
         expect(p.locator("#atlas-count")).to_have_text("1 / 1")
         expect(p.locator(f'.atlas-result[data-key="pyramid:{key}"]')).to_contain_text(label)
+    p.locator("#atlas-search").fill("pyramid:N20-03")
+    expect(p.locator("#selection")).to_have_attribute("data-key", "pyramid:N20-03")
+    expect(p.locator('img[src="media/radar/N20-03-S45-09.png"]')).to_have_count(1)
+    expect(p.locator('button[data-pose="joint"]')).to_have_count(0)
     p.locator("#atlas-search").fill("pyramid:T13")
     expect(p.locator("#atlas-count")).to_have_text("1 / 1")
     p.locator('.atlas-result[data-key="pyramid:T13"] button').click()

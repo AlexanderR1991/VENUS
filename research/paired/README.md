@@ -6,7 +6,7 @@
 
 Die mintgrünen Linien markieren das getestete Modell. Alle Ausschnitte zeigen 80 × 80 Zellen des lokal breitenkorrigierten Rasters. Die Darstellung spreizt Grauwerte von 50 bis 195 auf Schwarz bis Weiß. Berechnet wurde mit den ursprünglichen Helligkeiten. [Messwerte für T13](T13.json) · [Prüfung im Code](../../tools/pyramid_t13.py)
 
-[Weitere Messreihe am Äquator und bei 10,5° Nord](two-strips/) · 32 zusätzliche Fenster, beide Blickrichtungen und 30 Fenstergrenzen. Die folgenden Zahlen beziehen sich auf die ursprüngliche Suche in Tellus, Artemis und den NASA-Bildern.
+[Weitere Messreihe am Äquator und bei 10,5° Nord](two-strips/) · 32 zusätzliche Fenster, beide Blickrichtungen und 30 Fenstergrenzen. [Vier weitere Streifen](four-strips/) · 64 Fenster, ein Einzelbildtreffer in N20-03 und ein Vergleich mit dem besten neuen Paar in S45-09. Die folgenden Zahlen beziehen sich auf die ursprüngliche Suche in Tellus, Artemis und den NASA-Bildern.
 
 ### Die Stelle wiederfinden
 

@@ -122,6 +122,22 @@ function researchRecords(data, lang, images) {
           box.append(a);
         }
         }
+        if (id === "N20-03" || (id === "S45-09" && joint)) {
+          const note = id === "N20-03"
+            ? t("Nur eine von 25 Positionen erreicht im Linksblick 0,65. Im Stereomosaik fehlen für alle 25 vollständige Daten. Die Form bleibt unbestätigt.",
+                "Only one of 25 positions reaches 0.65 in the left look. All 25 lack complete stereo coverage. The shape remains unconfirmed.")
+            : t("An 25 leicht versetzten Positionen erreicht das Paar höchstens 0,40. An 16 Vergleichsstellen im Umfeld liegt das Maximum bei 0,10.",
+                "Across 25 nearby positions the pair scores at most 0.40. The maximum at 16 surrounding control positions is 0.10.");
+          box.append(node("p", note, "quiet"));
+          const a = node("a"), image = node("img");
+          a.href = image.src = "media/radar/N20-03-S45-09.png";
+          image.alt = t("Oben N20-03 zweimal im Linksblick, unten S45-09 von links und rechts. Zum Vergrößern öffnen.",
+            "Top row shows the same left look at N20-03 twice. Below are both views of S45-09. Open to enlarge (German labels).");
+          image.width = 1140;
+          image.height = 1150;
+          a.append(image);
+          box.append(a);
+        }
         box.append(links([method + "/README.md", t("Methode und Gegenproben", "Method and checks")],
           [source.slice("research/".length), t("Messwerte", "Measurements")]));
       }

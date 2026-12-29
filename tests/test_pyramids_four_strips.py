@@ -1,5 +1,4 @@
 """Verify the additional four strips and keep offset controls out of the survey totals."""
-import os
 import unittest
 
 import numpy as np
@@ -32,6 +31,26 @@ class FourStrips(unittest.TestCase):
                     values = (p['left'], p['right'])
                     self.assertEqual(p['score'], None if None in values else min(values))
 
+    def test_n20_unconfirmed_and_s45_pair(self):
+        record, = read_json(REPORTS / 'north20-offsets.json')
+        self.assertEqual((record['id'], record['selection']), ('N20-03', 'single'))
+        self.assertEqual(record['pose']['score'], .68966)
+        self.assertIsNone(record['pose']['opposite_score'])
+        self.assertEqual(sum(r['left'] >= .65 for r in record['local']), 1)
+        self.assertTrue(all(r['right'] is None for r in record['local']))
+        stereo = read_json(REPORTS / 'N20-03-stereo.json')
+        self.assertEqual(stereo['hit'], record['pose'])
+        self.assertEqual(stereo['window'], [466138, 80368, 1635, 160])
+        self.assertGreater(stereo['valid'], 0)
+        self.assertIsNone(stereo['central'])
+        self.assertEqual(len(stereo['shifts']), 25)
+        self.assertTrue(all(p['score'] is None for p in stereo['shifts']))
+        self.assertEqual(stereo['tested'], 0)
+        pair, = read_json(REPORTS / 'south45-offsets.json')
+        self.assertEqual((pair['id'], pair['selection']), ('S45-09', 'pair'))
+        self.assertEqual(max(r['score'] for r in pair['local']), .4)
+        self.assertEqual(max(r['score'] for r in pair['surroundings']), .1)
+
     def test_mask_is_not_zero(self):
         left = np.full((256, 256), 100, dtype='f')
         right = left.copy()
@@ -42,39 +61,3 @@ class FourStrips(unittest.TestCase):
         self.assertIsNone(centre['right'])
         self.assertIsNone(centre['score'])
         self.assertEqual(sum(p['score'] == 0 for p in result['surroundings']), 8)
-
-
-
-@unittest.skipUnless(os.environ.get('GITHUB_REF') == 'refs/heads/research/venus-equator-north10'
-                     and os.environ.get('GITHUB_EVENT_NAME') == 'push', 'Selected windows')
-class RepeatSelected(unittest.TestCase):
-    def test_followup(self):
-        import base64
-        import io
-        import json
-        from tools.pyramid_comparison import plot
-        from tools.pyramid_n20 import check_stereo
-        from tools.pyramid_pairs import compare
-        from tools.pyramid_survey import CACHE, fetch_band
-        from tools.pyramid_transects import compare_result, neighbourhoods
-        CACHE.mkdir(parents=True, exist_ok=True)
-
-        def emit(key, data):
-            for i in range(0, len(data), 4000):
-                print('VENUS_FIELD', key, i, data[i:i+4000], flush=True)
-
-        with self.subTest(stage='stereo'):
-            emit('four-strips/N20-03-stereo.json', json.dumps(check_stereo(True), separators=(',', ':'), allow_nan=False))
-        for group, key in [('north20', 'N20-03'), ('south45', 'S45-09')]:
-            with self.subTest(stage=key):
-                tile = next(t for t in read_json(FOLDER / (group+'.json')) if t['id'] == key)
-                for k in LOOKS:
-                    fetch_band(k, [tile])
-                row = compare(tile)
-                reference = next(r for r in read_json(FOLDER / (group+'-run.json'))['records'] if r['id'] == key)
-                compare_result(row, reference, key)
-                around = neighbourhoods([tile], [row])
-                compare_result(around, read_json(REPORTS / (group+'-offsets.json')), key+' shifts')
-        target = io.BytesIO()
-        plot(('north20', 'south45')).save(target, 'PNG', optimize=True)
-        emit('comparison.png', base64.b64encode(target.getvalue()).decode('ascii'))

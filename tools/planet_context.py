@@ -115,7 +115,8 @@ if __name__ == "__main__":
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args()
     data = build()
-    for src in ("research/paired/T13.svg", "research/layers/lada-north/LN04.png"):
+    for src in ("research/paired/T13.svg", "research/layers/lada-north/LN04.png",
+                "research/paired/four-strips/N20-03-S45-09.png"):
         original = ROOT / src
         if original.is_file():
             target = OUTPUT.with_name(original.name)

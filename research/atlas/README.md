@@ -24,16 +24,16 @@ Die beiden Mittelpunkte liegen rund 11,23 km auseinander. Die Koordinaten dienen
 
 ## Welche Fläche lässt sich prüfen?
 
-Die 148 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 941.230 km² gültige Eingangsfläche. Für 120 Fenster wurden beide Richtungen angefordert. Bei V078-168 und V078-169 sowie in den 18 Fenstern von V078-206 bis V078-223 fehlen rechts sämtliche Daten. Für einzelne Prüfstellen gibt es ergänzende Stereowerte in [B078-208](../survey/B078-208.md) und [B078-216](../survey/B078-216.md). In den übrigen 100 Fenstern liegen rund 605.356 km² mit gültigen Messwerten in beiden Ansichten. [Suchregister](../survey/)
+Die 164 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 1.047.002 km² gültige Eingangsfläche. Für 136 Fenster wurden beide Richtungen angefordert. Bei V078-168 und V078-169 sowie in den 34 Fenstern von V078-206 bis V078-239 fehlen rechts sämtliche Daten. Für einzelne Prüfstellen gibt es ergänzende Stereowerte in [B078-208](../survey/B078-208.md), [B078-216](../survey/B078-216.md), [B078-224](../survey/B078-224.md) und [B078-232](../survey/B078-232.md). In den übrigen 100 Fenstern liegen rund 605.356 km² mit gültigen Messwerten in beiden Ansichten. [Suchregister](../survey/)
 
 Die Pyramidensuche braucht einen vollständigen Rand um den Mittelpunkt. Für eine Schablone mit Seitenlänge `d` in Pixeln verlangt die [Prüfung](../../tools/pyramid_layers.py) einen Radius von `0,93 × d + 2` Pixeln. Für ganzzahlige Pixelzentren runden wir den Radius auf und ziehen diesen Rand an jeder Seite ab.
 
 | Seite | Rand je Seite | Mögliche Zentren, höchstens | Davon beidseitig, höchstens |
 | ---: | ---: | ---: | ---: |
-| 1,5 km | 21 px | 865.833 km² | 572.119 km² |
-| 3 km | 40 px | 798.968 km² | 536.113 km² |
-| 6 km | 77 px | 675.610 km² | 464.194 km² |
-| 12 km | 151 px | 454.616 km² | 319.571 km² |
+| 1,5 km | 21 px | 963.451 km² | 572.119 km² |
+| 3 km | 40 px | 889.124 km² | 536.113 km² |
+| 6 km | 77 px | 751.979 km² | 464.194 km² |
+| 12 km | 151 px | 506.370 km² | 319.571 km² |
 
 Die Werte sind geometrische Obergrenzen für Rasterzentren bei getrennter Auswertung der Fenster. Pro Fenster nehmen wir die kleinere Anzahl aus verbleibenden inneren Zellen und gültigen Zellen. Für beide Richtungen zählen nur gemeinsam gültige Zellen. Jede Zelle steht näherungsweise für 75 × 75 Meter. Die Lage interner Datenlücken ist in den Zählern unbekannt. Auch ihre Umgebung kann für die Prüfung entfallen. Der Detektor schlägt nur einen Teil aller denkbaren Positionen vor. Die Tabelle gibt weder die tatsächlich getestete Fläche noch eine Entdeckungsrate an.
 

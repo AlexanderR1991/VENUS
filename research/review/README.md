@@ -77,6 +77,12 @@ Die [Tafel](../../tools/survey_examples.py) zeigt registrierte Messraster mit ei
 
 **Tausche nur eine Größe.** Die Felder B1 und B3 in V078-222 haben fast dieselben Winkel. Lass in jedem Feld beide Abstände unverändert und vertausche die zweiten Winkel 129° und 132°. Welche Vorhersage machst du vor dem Blick auf die [Messwerte](../survey/B078-216.md)? Der [Gegenversuch](lessons/010-lags-222.json) trennt die Empfindlichkeit gegenüber dem Winkel von der gegenüber den Abständen.
 
+## Zwei gleiche Abstände in benachbarten Feldern
+
+![A3 und A4 nebeneinander im Linksblick von V078-237](../../site/media/radar/B078-232-237.svg)
+
+In beiden Feldern wiederholen sich Helligkeitsmuster bei 3,900 und 5,475 km. Links gehören dazu 153° und 57°, rechts 81° und 15°. Vergleiche zuerst die kleineren Zwischenwinkel. Welche Größe bleibt erhalten, wenn du ein Paar als Ganzes drehst? Vergleiche deine Vermutung mit den [120 Drehversuchen](../survey/B078-232.md) und mit den [festen Verschiebungen aus V078-227](lessons/028-transfer-232.json).
+
 ## Ein neues Muster erproben
 
 Vermutest du etwa zwei konzentrische Bögen? Lege Mittelpunktstoleranz und Radienverhältnis vorab fest. Vergleiche mit versetzten Mittelpunkten. Prüfe an einem unberührten Ort, ob der zweite Bogen dort liegt, wo der erste ihn vorhersagt. Teste bekannte Beispiele, Täuschungen und Lücken. Dokumentiere Quelle, Version, Lage, alle getesteten Varianten und gescheiterte Übertragungen. Trenne im Bericht **sichtbares Merkmal**, **Messwert**, **mögliche Erklärung** und **nächste Gegenprobe**. Ein hoher Bildwert allein klärt die Herkunft nicht.

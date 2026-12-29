@@ -71,3 +71,7 @@ Im 310-m-Szenario befinden sich 17 der 32 markierten Punkte auf oder über dem M
 ## B078-224 · Zwei ähnliche Sicheln
 
 Acht weitere [Linksbilder](runs/visual/B078-224-eb38a0bf35b6cd13.json) ergänzen die erste Sichtung. Vier Stellen blieben nach der Detailprüfung offen. Der Rechtsblick fehlt durchgehend. Im [Vergleich von V078-228](../survey/B078-224.md) ist eine ähnliche Sichel im Stereomosaik versetzt zu sehen. Bei der zweiten Sichel in V078-231 fehlt das Stereobild am markierten Ort. Die beiden Stellen bleiben getrennt. Das [Register](visual.json) umfasst nun 266 Ansichten und 36 Hinweise in 31 Fenstern.
+
+## B078-232 · Ein Knick im Stereomosaik
+
+Die [acht Ansichten](runs/visual/B078-232-eb38a0bf35b6cd13.json) ergänzen fünf Hinweise. Rechts fehlen durchgehend die Daten. In [V078-234](../../site/media/radar/B078-232-234.svg) lässt sich die Lage einer gebogenen Kante aus zwölf außerhalb des Bildpaars liegenden Blöcken vorhersagen. Die [Auswertung](../survey/B078-232.md) zeigt auch drei Stellen, an denen die Daten für diesen Vergleich nicht ausreichen. Das Register enthält 274 Ansichten und 41 Hinweise in 36 von 164 Fenstern.

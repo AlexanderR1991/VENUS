@@ -269,6 +269,22 @@ function researchRecords(data, lang, images) {
           box.append(a);
         }
         }
+        if (/^V078-23[2-9](?:-|$)/.test(id)) {
+          if (id === "V078-237") {
+            const link = node("a"), image = node("img");
+            link.href = image.src = "media/radar/B078-232-237.svg";
+            image.alt = t("V078-237 · Benachbarte Felder A3 und A4 im Linksblick",
+              "V078-237 · Adjacent fields A3 and A4 in the left look");
+            image.width = 600;
+            image.height = 300;
+            link.append(image);
+            box.append(link, node("p", t(
+              "Zwei benachbarte Felder derselben Aufnahme. In beiden wiederholen sich Helligkeitsmuster bei 3,900 und 5,475 km. Die Winkel zwischen den beiden Richtungen betragen 84° und 66°.",
+              "Two adjacent fields from the same look. Both show recurring brightness patterns at 3.900 and 5.475 km. The angles between the two directions are 84° and 66°."), "quiet"));
+          }
+          box.append(links(["survey/B078-232.md", t("Bericht zum Streifen", "Survey report (German)")],
+            ["survey/B078-232-transfer.json", t("Fester Vergleich mit V078-227", "Fixed comparison with V078-227")]));
+        }
         if (/^V078-(22[4-9]|23[01])(?:-|$)/.test(id)) {
           box.append(links(["survey/B078-224.md", t("Bericht zu den acht Fenstern", "Survey report (German)")],
             ["survey/B078-224-transfer.json", t("Winkelprobe ±3°", "Angle test ±3°")]));
@@ -400,12 +416,14 @@ function researchRecords(data, lang, images) {
         box.append(line);
       }
       const refs = [[row.source, t("Prüfprotokoll", "Review log")+" · "+row.id]];
-      if (row.source === "review/runs/visual/B078-224-eb38a0bf35b6cd13.json") {
-        refs.push(["survey/B078-224.md", t("Bericht zum Streifen", "Survey report (German)")]);
-        const stereo = {"1af7378d": "228", "97724c2c": "230"}[row.id];
+      const batch = /^review\/runs\/visual\/(B078-224|B078-232)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      if (batch) {
+        refs.push(["survey/"+batch+".md", t("Bericht zum Streifen", "Survey report (German)")]);
+        const stereo = (batch === "B078-224" ? {"1af7378d": "228", "97724c2c": "230"} :
+          {"db7c0b6f": "232", "cdf915e8": "234", "1a00391e": "238"})[row.id];
         if (stereo) {
           const link = node("a"), image = node("img");
-          link.href = image.src = "media/radar/B078-224-"+stereo+".svg";
+          link.href = image.src = "media/radar/"+batch+"-"+stereo+".svg";
           image.width = 600;
           image.height = 300;
           image.alt = title+t(" · Linksblick und Stereomosaik", " · Left look and stereo mosaic");
@@ -413,7 +431,7 @@ function researchRecords(data, lang, images) {
           box.append(link, node("p", t(
             "Zusatzvergleich am selben Ort. Links der Linksblick, rechts das Stereomosaik. Beide Bilder zeigen 22,5 km Breite. Der Rechtsblick fehlt weiterhin.",
             "Additional comparison at the same location. Left look on the left, stereo mosaic on the right. Each image spans 22.5 km. The right look is still missing."), "quiet"));
-          refs.push(["survey/B078-224-context.json", t("Stereo-Messwerte", "Stereo measurements")]);
+          refs.push(["survey/"+batch+"-context.json", t("Stereo-Messwerte", "Stereo measurements")]);
         }
       }
       box.append(links(...refs));

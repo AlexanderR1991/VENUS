@@ -1,0 +1,441 @@
+{
+  "method": "pyramid-paired-seams-v1",
+  "halo": 384,
+  "threshold": 0.65,
+  "sourceWindows": [
+    {
+      "id": "S45-01",
+      "window": [
+        313535,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "04bd203299881307eba6285f50408013746e7dda267408d1d929e6461229a34b",
+      "Right": "16094f9c3e2ed485bbbe73b78be51ea2d1cface204ded055c6d61a9c76ff8804"
+    },
+    {
+      "id": "S45-02",
+      "window": [
+        315707,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "73f250d5fad64cd4de964dcf9b7d2fc90a43c440f59ccf18dd5302a04816fc4e",
+      "Right": "16094f9c3e2ed485bbbe73b78be51ea2d1cface204ded055c6d61a9c76ff8804"
+    },
+    {
+      "id": "S45-03",
+      "window": [
+        317879,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "320e2ecf2d9c4f610517b7587ab36d18046c08bf65e00d72788f0c3245038ee0",
+      "Right": "16094f9c3e2ed485bbbe73b78be51ea2d1cface204ded055c6d61a9c76ff8804"
+    },
+    {
+      "id": "S45-04",
+      "window": [
+        320051,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "1944856a4a03b8f4ae33b5effa1436306462461b3d158fe76a51f0735444a2f9",
+      "Right": "16094f9c3e2ed485bbbe73b78be51ea2d1cface204ded055c6d61a9c76ff8804"
+    },
+    {
+      "id": "S45-05",
+      "window": [
+        322223,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "417f514eb63cd8fa5463e96ecf0118e2e75193f5dfe5c8ccc1f74edbb3ce96a2",
+      "Right": "16094f9c3e2ed485bbbe73b78be51ea2d1cface204ded055c6d61a9c76ff8804"
+    },
+    {
+      "id": "S45-06",
+      "window": [
+        324395,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "bdfa82a0a5b15d2a88a101c26a4e92753e14b165658e3e012de6efd38ef1e5ed",
+      "Right": "16094f9c3e2ed485bbbe73b78be51ea2d1cface204ded055c6d61a9c76ff8804"
+    },
+    {
+      "id": "S45-07",
+      "window": [
+        326567,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "e07e3ac5313bca6b3b1af196916430cded09b2b061f55d21a3981322a6dd402a",
+      "Right": "92568121034f54f67876c90bf1373f91451ad47bd7036b27c62f0ffcfd5ce47a"
+    },
+    {
+      "id": "S45-08",
+      "window": [
+        328739,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "287a3034e60b3dbf3a8b5da2f27ac3038daf43c64a68dfd40a14735d4f8c936f",
+      "Right": "1ad2e9fb73f0e7d4807b9efdd5d4304e9fb34d730ea07f0472725fa1e715243c"
+    },
+    {
+      "id": "S45-09",
+      "window": [
+        330911,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "65cffb5e3a3add6d6ce96dcf1b291d5d97818e8ce9e7fbe18b2049631a58c660",
+      "Right": "f92b010507b51aadff5c40fcceb1cb9f835baa02e10178e16ba8a035d17aed8b"
+    },
+    {
+      "id": "S45-10",
+      "window": [
+        333083,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "b4f12c6452962758690b634d0a70c0180378429f45fe5730806263aa1b5fb998",
+      "Right": "fd8908afde33c3f882fc57b1fd579150a5187338c15967c8387957a4b39f042e"
+    },
+    {
+      "id": "S45-11",
+      "window": [
+        335255,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "c7cdca52a35e9775e473166bdc5eb2eef7a9eb3934e24e094b7f02c67403d0b2",
+      "Right": "0f799f994e9d582a31eed8c7d8392cc64d14fe0ad1fc9747cd58fa9cbd3f3c76"
+    },
+    {
+      "id": "S45-12",
+      "window": [
+        337427,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "07b4cfd5120af9c8991c25785adb515440e231e5bc2d32e52ad0b0e3a0862fd5",
+      "Right": "a2daf5148d41aa5b4117c9a86b6a7c19cc33a976f262c6453eedfbb5bcd2647d"
+    },
+    {
+      "id": "S45-13",
+      "window": [
+        339599,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "96ec116031874a29dc0d4e105e3c9a2bf008d5d638af2a896eb59099038e370b",
+      "Right": "3c8222481961d82eeeb62219f744b032b6a129a94803f47e080af20056b496a2"
+    },
+    {
+      "id": "S45-14",
+      "window": [
+        341771,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "73a315ca136d769a136d3f6e410688851d1812cd0cd0a98c52a27d2877839b6a",
+      "Right": "e59634fe749691e632d2b51639a247c33c93c9181831b7794fcb97a00501a214"
+    },
+    {
+      "id": "S45-15",
+      "window": [
+        343943,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "cc79f95eb0ad72be71f10fffd438c20488864ee6a5796cbb40be298f684a4aef",
+      "Right": "a1cddfe8d056798e6f35bfc0b181f548baff926e5962ad700506a501a605e07f"
+    },
+    {
+      "id": "S45-16",
+      "window": [
+        346115,
+        181264,
+        2172,
+        768
+      ],
+      "Left": "95f1529c3e64b862e1e69f59e3b864934943a9de7eb11a6d72d47bf085096c7c",
+      "Right": "ec096c5e35dd2046b5674f014dd9bbd6fdcef7fdee43a4a3689865fe0fc89f4f"
+    }
+  ],
+  "records": [
+    {
+      "windows": [
+        "S45-01",
+        "S45-02"
+      ],
+      "tested": 0,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": null
+    },
+    {
+      "windows": [
+        "S45-02",
+        "S45-03"
+      ],
+      "tested": 0,
+      "missing": 17,
+      "before_nms": 0,
+      "hits": [],
+      "best": null
+    },
+    {
+      "windows": [
+        "S45-03",
+        "S45-04"
+      ],
+      "tested": 0,
+      "missing": 59,
+      "before_nms": 0,
+      "hits": [],
+      "best": null
+    },
+    {
+      "windows": [
+        "S45-04",
+        "S45-05"
+      ],
+      "tested": 0,
+      "missing": 88,
+      "before_nms": 0,
+      "hits": [],
+      "best": null
+    },
+    {
+      "windows": [
+        "S45-05",
+        "S45-06"
+      ],
+      "tested": 0,
+      "missing": 25,
+      "before_nms": 0,
+      "hits": [],
+      "best": null
+    },
+    {
+      "windows": [
+        "S45-06",
+        "S45-07"
+      ],
+      "tested": 0,
+      "missing": 1,
+      "before_nms": 0,
+      "hits": [],
+      "best": null
+    },
+    {
+      "windows": [
+        "S45-07",
+        "S45-08"
+      ],
+      "tested": 57,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 404.5,
+        "y": 640.5,
+        "side_px": 23,
+        "deg": 61.163,
+        "left": 0.10783,
+        "right": 0.1,
+        "look": "Right",
+        "score": 0.1,
+        "owner": "S45-08",
+        "lat": -45.182172,
+        "lon_e": 53.478676,
+        "side_km": 1.725
+      }
+    },
+    {
+      "windows": [
+        "S45-08",
+        "S45-09"
+      ],
+      "tested": 300,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 394.5,
+        "y": 668.5,
+        "side_px": 23,
+        "deg": 30.217,
+        "left": 0.24138,
+        "right": 0.2,
+        "look": "Left",
+        "score": 0.2,
+        "owner": "S45-09",
+        "lat": -45.202056,
+        "lon_e": 55.011104,
+        "side_km": 1.725
+      }
+    },
+    {
+      "windows": [
+        "S45-09",
+        "S45-10"
+      ],
+      "tested": 559,
+      "missing": 21,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 382.5,
+        "y": 666.5,
+        "side_px": 23,
+        "deg": 48.906,
+        "left": 0.3,
+        "right": 0.41379,
+        "look": "Right",
+        "score": 0.3,
+        "owner": "S45-09",
+        "lat": -45.200636,
+        "lon_e": 56.541522,
+        "side_km": 1.725
+      }
+    },
+    {
+      "windows": [
+        "S45-10",
+        "S45-11"
+      ],
+      "tested": 3,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 378.5,
+        "y": 250.5,
+        "side_px": 20,
+        "deg": 63.627,
+        "left": 0.06897,
+        "right": 0,
+        "look": "Left",
+        "score": 0,
+        "owner": "S45-10",
+        "lat": -44.905209,
+        "lon_e": 58.079975,
+        "side_km": 1.5
+      }
+    },
+    {
+      "windows": [
+        "S45-11",
+        "S45-12"
+      ],
+      "tested": 0,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": null
+    },
+    {
+      "windows": [
+        "S45-12",
+        "S45-13"
+      ],
+      "tested": 5,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 382.5,
+        "y": 636.5,
+        "side_px": 20,
+        "deg": 5.401,
+        "left": 0.17241,
+        "right": 0.17241,
+        "look": "Right",
+        "score": 0.17241,
+        "owner": "S45-12",
+        "lat": -45.179331,
+        "lon_e": 61.168931,
+        "side_km": 1.5
+      }
+    },
+    {
+      "windows": [
+        "S45-13",
+        "S45-14"
+      ],
+      "tested": 0,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": null
+    },
+    {
+      "windows": [
+        "S45-14",
+        "S45-15"
+      ],
+      "tested": 20,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 358.5,
+        "y": 706.5,
+        "side_px": 33,
+        "deg": 67.537,
+        "left": 0.1,
+        "right": 0.1,
+        "look": "Right",
+        "score": 0.1,
+        "owner": "S45-14",
+        "lat": -45.229042,
+        "lon_e": 64.229768,
+        "side_km": 2.475
+      }
+    },
+    {
+      "windows": [
+        "S45-15",
+        "S45-16"
+      ],
+      "tested": 587,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 394.5,
+        "y": 30.5,
+        "side_px": 23,
+        "deg": 29.453,
+        "left": 0.27586,
+        "right": 0.28476,
+        "look": "Left",
+        "score": 0.27586,
+        "owner": "S45-16",
+        "lat": -44.748973,
+        "lon_e": 65.80839,
+        "side_km": 1.725
+      }
+    }
+  ]
+}

@@ -634,5 +634,70 @@
       "en": "Trace the ridge independently in both images. Compare the spacing of the strokes along it with that on adjacent slopes."
     },
     "input": "2360af2de35af03774483b1116a1b95085fd0c95f32148eab6f21479716e708b"
+  },
+  "visual:1a00391e": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der Bogen trifft auf ein längeres schräges Band. Ein gewundener Rücken kann den hellen Abschnitt erklären. Trotz besserer Bildkorrelation bleibt ein Ende dunkler als das Innenfeld.",
+      "en": "The arc joins a longer oblique band. A winding ridge could explain the bright segment. One tip is darker than the interior even as image correlation improves."
+    },
+    "test": {
+      "de": "Die Flanke über beide Enden hinaus verfolgen und den Kontrast entlang des Rückens mit dem Bogen vergleichen.",
+      "en": "Trace the flank past both ends and compare contrast along the ridge and the arc."
+    },
+    "input": "8246100f2882fcbc5b25f68ecf372bf17255090c712e4fb9eb1a5072cbafee2f"
+  },
+  "visual:413e69e0": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Der fast senkrechte Zug schwingt durch die Kreuzung hindurch. Auch die flachere Linie setzt sich fort. Zwei sich überlagernde Rücken erklären die Kreuzung ohne geschlossene Ecken.",
+      "en": "The near-vertical line curves through the crossing. The shallower line continues too. Superposed ridges can explain the crossing without closed corners."
+    },
+    "test": {
+      "de": "Beide Linien bis zur nächsten Biegung verfolgen. In einem zweiten Blick prüfen, ob eine die andere versetzt oder unterbricht.",
+      "en": "Follow both lines to the next bend. In another look, test whether one offsets or interrupts the other."
+    },
+    "input": "6975169579729bdc088fa66723b87a5df2ac76f82c9e1a159d236728d885e00f"
+  },
+  "visual:698d1e56": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Am dunklen Band verjüngt sich der helle Saum nach unten. Eine beleuchtete Hangflanke ist plausibel. Das Stereobild zeigt eine ähnliche Sichel, doch die Umgebung liefert keinen belastbaren Versatz.",
+      "en": "The bright rim narrows downward along a dark band. A radar-facing slope is plausible. Stereo shows a similar crescent but the surrounding terrain gives no reliable offset."
+    },
+    "test": {
+      "de": "Im größeren Umfeld beidseits der Bildgrenze Anker suchen und die Lage vor dem Vergleich der Spitzen festlegen.",
+      "en": "Find anchors on both sides of the frame boundary in a wider area and fix the position before comparing tips."
+    },
+    "input": "a9311944f48d84d7001cabc7f796f1b917a52991d58513ff273f2ffbf8a3bcbb"
+  },
+  "visual:cdf915e8": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Zwei helle Säume biegen links zusammen. Ein Ast zieht nach Südwesten weiter, wie an einem Fließrand. Die Umgebung sagt die Lage der drei hellen Stellen im Stereobild voraus. Die Ursache bleibt offen.",
+      "en": "Two bright rims meet on the left. A branch continues southwest as it might along a flow margin. Surrounding terrain predicts the three bright locations in stereo. Their origin remains open."
+    },
+    "test": {
+      "de": "Den Verlauf zwischen den drei Punkten ungeglättet nachzeichnen. Getrennt prüfen, ob der südwestliche Ast im Stereobild anschließt.",
+      "en": "Trace the unsmoothed edge between the three points. Separately test whether the southwest branch connects in stereo."
+    },
+    "input": "9fb8c4c7cc6475e9c380184bd607ca6f58599514f5e531f78448f3831be5ad5b"
+  },
+  "visual:db7c0b6f": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Der kurze Haken zerfällt am dunklen Einschnitt in helle Punkte. Rauheit an einer kleinen Geländekante kann das Bild erzeugen. Ein einzelner Umgebungsblock reicht für die Zuordnung im Stereobild nicht aus.",
+      "en": "The short hook breaks into bright dots at the dark notch. Roughness at a small break in slope could produce this pattern. A single surrounding block cannot locate it reliably in stereo."
+    },
+    "test": {
+      "de": "Die Lage mit weiter entfernten Vergleichsflächen vorhersagen und die Spitzen bei zwei festen Glättungsbreiten prüfen.",
+      "en": "Predict the position from more distant patches and check the tips at two fixed smoothing scales."
+    },
+    "input": "52185bd37af95666b31d2ff338bcfa5b0b51f64a35756a7cd135d743362bce30"
   }
 }

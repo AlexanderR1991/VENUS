@@ -549,7 +549,7 @@ const venusTerrain=(async function(){
     catch(error){console.warn("Research index unavailable",error)}
 
     function select(site,centre,write){
-      const changed=current!==site||site?.kind==="pyramid";
+      const changed=current!==site||!!site?.setMode;
       $("share-status").hidden=true;
       current=site;
       const kind=site?.kind;
@@ -565,7 +565,7 @@ const venusTerrain=(async function(){
             crossRight=false;crossMarked=true;crossZoom=true;
             ({threshold,controls}=kind==="pair"?pairs:checks);
             document.querySelector("#cross-panel .radar-links a").href=kind==="pair"&&!site.example?
-              "https://github.com/AlexanderR1991/VENUS/tree/68c1ca798c3ce12728c3ab0389d10384a22ba7e8/research/atla-pairs":
+              "https://github.com/AlexanderR1991/VENUS/tree/main/research/atla-pairs":
               "https://github.com/AlexanderR1991/VENUS/tree/main/research/crossings";
             drawCross();
           }
@@ -614,15 +614,18 @@ const venusTerrain=(async function(){
         findings.after(visual);
       }
     }
+    // Older survey links used the pyramid layer for archived measurements too.
+    const formKey=id=>!atlas.has("pyramid:"+id)&&atlas.has("archive:"+id)?"archive:"+id:"pyramid:"+id;
     const focusPyramid=(id,mode)=>{
-      const r=records.find(item=>item.key==="pyramid:"+id);
+      const key=formKey(id);
+      const r=records.find(item=>item.key===key);
       if(!r)return;
       r.setMode(mode);
-      atlas.only("pyramid",r.key);
+      atlas.only(r.kind,r.key);
     };
     for(const link of document.querySelectorAll("[data-pyramid]")){
       link.addEventListener("click",event=>{
-        if(event.ctrlKey||event.metaKey||event.shiftKey||!atlas.has("pyramid:"+link.dataset.pyramid))return;
+        if(event.ctrlKey||event.metaKey||event.shiftKey||!atlas.has(formKey(link.dataset.pyramid)))return;
         event.preventDefault();
         history.pushState(null,"",link.href);
         focusPyramid(link.dataset.pyramid,link.dataset.pose);
@@ -750,6 +753,12 @@ const venusTerrain=(async function(){
         const id=p.get("kreuz")||records.find(r=>r.kind==="cross")?.id;
         key=((id===checks.example?.id||id?.startsWith("PAIR-"))?"pair:":"cross:")+id;
       }else if(!key||key.startsWith("water:"))key="radar:"+(p.get("bild")||records.find(r=>r.kind==="radar")?.id);
+      if(key.startsWith("pyramid:")){
+        key=formKey(key.slice("pyramid:".length));
+        if(key.startsWith("archive:")&&p.has("layers")){
+          p.set("layers",p.get("layers").split(",").map(k=>k==="pyramid"?"archive":k).join(","));
+        }
+      }
       records.find(r=>r.key===key)?.setMode?.(p.get("pose"));
       if(p.get("view")==="1"&&atlas.has(key))return restoreView(p,key);
       if(!atlas.open(key,waterLink||crossLink||!!p.get("bild")||!!p.get("punkt"),false))atlas.start();
@@ -761,7 +770,7 @@ const venusTerrain=(async function(){
     window.addEventListener("hashchange",()=>followLink(false));
     window.addEventListener("resize",queue);
     followLink(true);
-    if(!data.sites||!checks.sites||!pairs.sites||!context.pyramid||atlas.missingPriorities){
+    if(!data.sites||!checks.sites||!pairs.sites||!context.pyramid||!context.archive||atlas.missingPriorities){
       $("atlas-fallback").hidden=false;
       $("atlas-fallback").firstChild.textContent=atlas.missingPriorities?
         t("Prüfprioritäten sind nur unvollständig verfügbar. ","Some review priorities are unavailable. "):

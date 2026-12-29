@@ -8,6 +8,7 @@ import numpy as np
 from tools import survey_directions as direction
 from tools import survey_review as review
 from tools.edge_trial import load_strip
+from tools.pyramid_layers import metrics, pyramid_scan
 from tools.pyramid_north_stereo import check
 from tools.pyramid_strip import check_layout
 from tools.pyramid_survey import CACHE
@@ -55,6 +56,42 @@ def fixed_directions(raw, hits):
     return results
 
 
+def recover_pose(left, best):
+    """Recover a unique original proposal from the verified left look only.
+
+    pyramid_scan computes all five metrics before rounding the pose for storage.
+    Match its serialization exactly. Never tune an angle against either score.
+    """
+    matches = []
+
+    def observe(poses, values):
+        for (x, y, d, angle, via), row in zip(poses, values, strict=True):
+            saved = dict(x=round(x, 3), y=round(y, 3), side_px=round(d, 3),
+                         deg=round(angle, 3) % 90, via=via, **metrics(row))
+            if saved.items() <= best.items():
+                matches.append(dict(x=x, y=y, side_px=d, deg=angle, via=via))
+
+    _, counts = pyramid_scan(left, observe=observe)
+    if len(matches) != 1 or not counts['best'] or not counts['best'].items() <= best.items():
+        raise ValueError('Recorded pose has no unique matching left maximum')
+    return matches[0]
+
+
+def fixed_pair(left, stereo, best):
+    """Preserve the published pose. Record evaluatedPose only on exact recovery."""
+    pose = best
+    result = check(left, pose, 0)
+    if result['central'] != best['score']:
+        pose = recover_pose(left, best)
+        result = check(left, pose, 0)
+        if result['central'] != best['score']:
+            raise ValueError('Recorded pose no longer reproduces')
+    pair = dict(pose=best, left=result, stereo=check(stereo, pose, 0))
+    if pose is not best:
+        pair['evaluatedPose'] = pose
+    return pair
+
+
 def run(job, download=False):
     cv.setNumThreads(1)
     spec = version()
@@ -79,11 +116,8 @@ def run(job, download=False):
         best = base['records'][i]['standard']['Left']['counts']['pyramid']['best']
         stereo = a[:, i*w:(i+1)*w]
         grid = square_pixels(stereo, 1536)
-        left = check(square_pixels(raw, 1536), best, 0)
-        if left['central'] != best['score']:
-            raise ValueError('Recorded pose no longer reproduces')
         records.append(dict(id=key, valid=int(np.isfinite(grid).sum()), sha256=digest(stereo.tobytes()),
-                            pose=best, left=left, stereo=check(grid, best, 0),
+                            **fixed_pair(square_pixels(raw, 1536), grid, best),
                             directions=fixed_directions(stereo, view['directions']['hits'])))
     return dict(job=job, method='fixed-left-stereo-v1', url=URL, etag=ETAG, window=extent,
                 sha256=digest(a.tobytes()), survey=base['payload_sha256'],

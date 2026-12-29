@@ -25,7 +25,7 @@ def contrast(image, points, dx, dy):
         if not np.isfinite(patch).all():
             return None
         means.append(round(float(patch.mean()), 4))
-    return dict(means=means, minimum=round(min(means[:3]) - means[3], 4))
+    return dict(means=means, minimum=round(min(means[:-1]) - means[-1], 4))
 
 
 def compare(left, alt, origin, mark, forecast):

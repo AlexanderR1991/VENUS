@@ -834,6 +834,25 @@ def check_opening(p,w,de):
     p.locator('.mast a[href="#radar"]').click()
 
 
+def check_samples(panel, points, size, angle=0):
+    layer = panel.locator(".stereo-window svg")
+    photo = panel.locator(".stereo-window img")
+    assert photo.evaluate("async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}") == [600, 300]
+    switch = panel.locator(".radar-tools button")
+    expect(layer).to_be_hidden()
+    switch.click()
+    expect(layer).to_be_visible()
+    expect(switch).to_have_attribute("aria-pressed", "true")
+    frames = layer.locator("rect").evaluate_all("""rr=>rr.map(r=>[
+        r.x.baseVal.value+r.width.baseVal.value/2, r.y.baseVal.value+r.height.baseVal.value/2,
+        r.width.baseVal.value, r.height.baseVal.value, r.transform.baseVal.getItem(0).angle])""")
+    assert len(frames) == len(points)
+    for (x, y), r in zip(points, frames):
+        assert all(abs(a-b) < .001 for a,b in zip([x+.5, y+.5, size, size, angle], r))
+    switch.click()
+    expect(layer).to_be_hidden()
+
+
 def check_visual(p, w, de):
     switch = p.locator("#survey-visible")
     overlay = p.locator("#survey-overlay")
@@ -878,6 +897,21 @@ def check_visual(p, w, de):
         if i:
             p.locator("#next").click()
         code = row["id"]
+        if row["source"].endswith("/B078-240-eb38a0bf35b6cd13.json"):
+            mark = read(Path("research/survey/B078-240-arcs.json"))["marks"].get(code)
+            proof = read(Path("research/survey/B078-240-offsets.json"))["records"][code]
+            expect(panel.locator('a[href$="/survey/B078-240-offsets.json"]')).to_have_count(1)
+            expect(panel.locator("img")).to_have_count(1+int("image" in proof))
+            if mark:
+                check_samples(panel, mark["points"], 7)
+                for variant in ("three", "five"):
+                    value = str(proof["arc"][variant]["left"]["minimum"])
+                    expect(panel).to_contain_text(value.replace(".", ",") if de else value)
+            if "image" in proof:
+                expect(panel.locator(".stereo-window img")).to_have_attribute("src", proof["image"])
+                assert proof["stereo65"]["missing"] == 1
+                check_samples(panel, [[150,150], [450,150]], 65)
+            assert p.evaluate("document.documentElement.scrollWidth") <= w
         if row["source"].endswith("/B078-232-eb38a0bf35b6cd13.json"):
             check_priority(p, "visual:"+code)
             extra = panel.locator("details.second-reading")
@@ -989,6 +1023,17 @@ def check_expedition(p,w,de):
         scores = p.locator("#research-panel .stats strong").all_text_contents()
         assert ("—" in scores) == (finding["opposite"] is None)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
+    p.locator("#open-filters").click()
+    p.locator("#atlas-search").fill("pyramid:V078-242")
+    p.locator('.atlas-result[data-key="pyramid:V078-242"] button').click()
+    refinement = read(Path("research/survey/B078-240-refine.json"))
+    best = refinement["best"]
+    u, v = refinement["origin"]
+    panel = p.locator("#research-panel")
+    expect(panel.locator(".stereo-window img")).to_have_attribute("src", refinement["image"])
+    expect(panel.locator('a[href$="/survey/B078-240-refine.json"]')).to_have_count(1)
+    check_samples(panel, [(best["x"]-u+dx, best["y"]-v) for dx in (0, 300)], best["side_px"], best["deg"])
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     p.locator("#open-filters").click()
     p.locator("#atlas-search").fill("pyramid:V078-237")
     p.locator('.atlas-result[data-key="pyramid:V078-237"] button').click()

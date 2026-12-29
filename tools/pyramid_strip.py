@@ -70,21 +70,29 @@ def seam(left, right):
                 best=max(rows, key=lambda p: p["score"], default=None))
 
 
-def check_layout(tiles):
+def check_layout(tiles, *, variable_width=False):
     if len(tiles) < 2 or len({t["id"] for t in tiles}) != len(tiles):
         raise ValueError("Expected at least two unique adjacent windows")
     x, y, w, h = tiles[0]["window"]
-    if min(x, y) < 0 or min(w, h) <= 0 or any(
-            t["window"] != [x+i*w, y, w, h] for i, t in enumerate(tiles)):
-        raise ValueError("Only contiguous, equal-size FMAP windows in row order are supported")
+    for tile in tiles:
+        width = tile["window"][2]
+        if (min(x, y) < 0 or min(width, h) <= 0 or (not variable_width and width != w)
+                or tile["window"] != [x, y, width, h]):
+            raise ValueError("Expected adjacent FMAP windows in row order and matching geometry")
+        x += width
 
 
-def run(tiles, cache):
-    check_layout(tiles)
-    rect = tiles[0]["window"]
+def corrected_width(rect):
     geo = bounds(rect)
-    width = round(rect[2]*math.cos(math.radians((geo["north"]+geo["south"])/2)))
-    if width < HALO or width % 16:
+    return round(rect[2]*math.cos(math.radians((geo["north"]+geo["south"])/2)))
+
+
+def run(tiles, cache, *, variable_width=False):
+    check_layout(tiles, variable_width=variable_width)
+    widths = [corrected_width(tile["window"]) for tile in tiles]
+    # Only a window with a following seam must end on a 16-pixel boundary.
+    # The final window contributes its western halo from column zero.
+    if min(widths) < HALO or any(w % 16 for w in widths[:-1]):
         raise ValueError("Expected corrected widths of at least one aligned halo")
     previous = None
     records = []
@@ -93,7 +101,7 @@ def run(tiles, cache):
         for look in ("Left", "Right"):
             raw = load_strip(cache / (tile["id"]+"-"+look+".png"),
                              dict(window=tile["window"], sha256=tile[look]))
-            pair.append(square_pixels(raw, width))
+            pair.append(square_pixels(raw, widths[idx]))
         if previous is not None:
             result = seam(*(np.hstack((a[:, -HALO:], b[:, :HALO]))
                             for a, b in zip(previous, pair)))
@@ -101,9 +109,11 @@ def run(tiles, cache):
             for p in result["hits"] + ([result["best"]] if result["best"] else []):
                 # Pixel centres are integers. The seam lies at HALO - 0.5.
                 side = int(p["x"] >= HALO-.5)
+                owner = idx-1+side
+                rect, width = tiles[owner]["window"], widths[owner]
                 local = dict(p, x=p["x"]-HALO+(0 if side else width))
                 p["owner"] = ids[side]
-                p.update(point(local, bounds(tiles[idx-1+side]["window"]), (rect[3], width)))
+                p.update(point(local, bounds(rect), (rect[3], width)))
             records.append(dict(windows=ids, **result))
         previous = pair
     return dict(method="pyramid-paired-seams-v1", halo=HALO, threshold=LIMIT,

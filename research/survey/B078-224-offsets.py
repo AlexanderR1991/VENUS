@@ -11,8 +11,8 @@ JOB = 'B078-224'
 OUTPUT = grid.SURVEY/(JOB+'-offsets.json')
 
 
-def region(x, y):
-    return max(0, min(1536-300, x-150)), max(0, min(768-300, y-150))
+def region(x, y, width=1536):
+    return max(0, min(width-300, x-150)), max(0, min(768-300, y-150))
 
 
 def band(a):
@@ -21,11 +21,11 @@ def band(a):
 
 def outside(left, stereo, x, y):
     """Exclude the entire displayed region even from the widest Gaussian support."""
-    u, v = region(x, y)
+    u, v = region(x, y, left.shape[1])
     a, b = band(left), band(stereo)
     blocks = []
     for j in range(128, 641, 128):
-        for i in range(160, 1377, 128):
+        for i in range(160, left.shape[1]-159, 128):
             # Half-widths include 64 for the patch, 80/40 for search and 18 for blur.
             if i+162 > u and i-162 < u+300 and j+122 > v and j-122 < v+300:
                 continue
@@ -70,7 +70,7 @@ def diagnostic(a, b, x, y):
                     for i in (-32, 0, 32) for j in (-32, 0, 32) if i or j]
         forecast = dict(dx=dx, dy=dy, nearby=count, coherent=3*count >= 2*len(blocks),
                         score=value, controls=controls)
-    u, v = region(x, y)
+    u, v = region(x, y, a.shape[1])
     return dict(x=x, y=y, valid=int(np.isfinite(b[v:v+300, u:u+300]).sum()),
                 fixed=fixed, blocks=blocks, prediction=forecast)
 

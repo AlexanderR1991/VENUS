@@ -46,7 +46,7 @@
 <script defer src="planet-atlas.js?v=68daf44d"></script>
 <script defer src="atlas-view.js?v=4324cd13"></script>
 <script defer src="planet.js?v=fac7e62d"></script>
-<script type="module" src="expedition.js?v=e44f28e5"></script>
+<script type="module" src="expedition.js?v=b3390b5a"></script>
 <script type="module" src="book.js?v=4e63b63d"></script>
 <script type="module" src="research-desk.js?v=e056e06d"></script>
 <script type="module" src="tellus.js"></script>
@@ -413,8 +413,70 @@
     <div class="folio">05 &nbsp; / &nbsp; Back to Venus</div>
     <h2>Where would the third pyramid be?</h2>
     <p>From Khufu to Khafre the distance is about 2.11 times the width of Khufu’s pyramid. From Khafre to Menkaure it is about 2.11 times Khafre’s width. With the angle at Giza, two matching squares let us predict where to look for a third. No arrangement in seven regions on Venus passed the test. <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/giza.md">Experiment log ↗</a></p>
-    <nav class="trials-nav" aria-label="Choose an experiment"><a href="#gegenblick">Other view</a><a href="#massstab">Giza</a><a href="#pixel">Resolution</a><a href="#blindtest">Blind test</a><a href="#licht">Light</a><a href="#meere">Water</a></nav>
+    <nav class="trials-nav" aria-label="Choose an experiment"><a href="#meere">Water</a><a href="#gegenblick">Other view</a><a href="#massstab">Giza</a><a href="#pixel">Resolution</a><a href="#blindtest">Blind test</a><a href="#licht">Light</a></nav>
     <div class="panels">
+    <section id="meere" class="chapter spread">
+    <div class="copy">
+      <div class="folio">Thought experiment</div>
+      <h2>Where would the coast be?</h2>
+      <p>A different question might narrow the search. Where would you build? Take the present terrain of Venus and add enough water for a uniform layer 310 metres deep. Water collects in the lowlands. In this model, 58.8% of the mapped surface lies underwater.</p>
+      <p>Near a coast? We compared 389 radar fields. Along the model shore 10 out of 102 fields resembled our templates, against 3 out of 32 inland. The coast barely stands out. Whether Venus ever had such oceans remains open.</p>
+      <p>We track three low, flat sites near the model coast at 310 metres. Move the slider from 340 to 360 metres. How many stay dry?</p>
+      <div class="routes"><a id="shore" href="?punkt=water%3A1#wasser">Try 310 metres in the atlas ↑</a><a href="#sonne">Time lapse of the young Sun →</a></div>
+    </div>
+    <figure class="sea">
+      <div><img loading="lazy" id="sea-image" src="media/ocean.png" width="520" height="520" alt="Venus in the water model"><canvas id="sea-past" width="760" height="760" hidden></canvas></div>
+      <div class="meter"><label for="sea-level">Water layer</label><output id="sea-share" for="sea-level">310 m</output></div>
+      <input type="range" id="sea-level" min="0" max="700" step="10" value="310" disabled>
+      <div class="dry-places" aria-live="polite"><span id="dry-total"></span><span id="dry-sites"></span></div>
+      <div class="scale-actions"><button data-sea="310">310 m</button><button data-sea="340">340 m</button><button data-sea="350">350 m</button><button data-sea="360">360 m</button></div>
+      <figcaption>Model based on present terrain · Magellan GTDR</figcaption>
+    </figure>
+<!-- solar -->
+<section id="sonne" class="solar solar-static" aria-label="A thought experiment about early Venus">
+          <div class="solar-band">
+            <div class="solar-scene" aria-hidden="true">
+              <canvas id="solar-sky" width="800" height="480"></canvas>
+              <canvas id="solar-sun" width="480" height="960"></canvas>
+              <canvas id="solar-venus" width="320" height="320"></canvas>
+            </div>
+            <div class="solar-readings">
+              <div class="solar-heading">
+                <h4>Thought experiment</h4>
+                <output id="solar-date" for="solar-time" aria-live="off">3 billion years ago</output>
+              </div>
+              <dl class="solar-values">
+                <div><dt>Luminosity</dt><dd id="solar-light">79.5%</dd></div>
+                <div><dt>Model sea cover</dt><dd id="solar-wet">58.8%</dd></div>
+              </dl>
+            </div>
+            <div class="solar-transport">
+              <button type="button" id="solar-play" disabled>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2L16 9 4 16Z"/><path d="M3 2h4v14H3zm8 0h4v14h-4z"/></svg>
+                <span>Play</span>
+              </button>
+              <input type="range" min="0" max="300" step="1" value="0" id="solar-time" disabled aria-label="Time from three billion years ago to today" aria-describedby="solar-note">
+            </div>
+          </div>
+          <details>
+            <summary>Facts</summary>
+            <p id="solar-note">The Sun grows larger and brighter. In this thought experiment the seas dry up and the green fades. Whether Venus ever had oceans is still open. There is no evidence for plants.</p>
+            <dl class="solar-values">
+              <div><dt>Solar radius</dt><dd id="solar-radius">636,000 km</dd></div>
+              <div><dt>Flux at Venus’s orbit</dt><dd id="solar-flux">2,069 W/m²</dd></div>
+            </dl>
+            <p class="solar-key">Luminosity is relative to today. The dashed line marks the Sun’s edge today. Sizes and distance are not to scale.</p>
+            <p class="solar-fact"><strong>Venus today</strong> · The surface is about 467&nbsp;°C. The dense CO₂ atmosphere traps heat. The pressure is about 93 times that at sea level on Earth.</p>
+            <h5>Where could the water go?</h5>
+            <p>As an ocean warms, more water evaporates. Water vapour traps more heat. High in the atmosphere, ultraviolet light can split water molecules and hydrogen can escape into space. <a href="https://www.esa.int/articles/about-us/directorates/science/venus-express/was-venus-once-a-habitable-planet">Venus Express ↗</a> observed this escape. The amount of water Venus once had remains unknown.</p>
+            <p>Even three billion years ago, the model puts the sunlight per unit area at Venus’s orbit about 52% above what reaches Earth’s orbit today. We interpolate solar radius and luminosity from <a href="https://www.sns.ias.edu/~jnb/Papers/Preprints/BP2000/paper.pdf#page=4">Bahcall et al., Tables 1 and 2 ↗</a>. Over these three billion years the Sun’s radius grew by about 9% and its luminosity by about 26%. The Sun will become a <a href="https://science.nasa.gov/missions/tess/caught-in-the-act-astronomers-detect-a-star-devouring-a-planet/">red giant ↗</a> in about five billion years.</p>
+            <p>We calculate irradiance normal to the sunlight above the atmosphere as 1,361 W/m² × relative luminosity ÷ 0.72333566². We hold orbital distance constant. Clouds and the atmosphere affect how much energy reaches the ground. <a href="https://arxiv.org/pdf/1510.07674#page=3">IAU ↗</a> · <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL ↗</a> · <a href="https://science.nasa.gov/venus/venus-facts/">NASA ↗</a></p>
+            <p>We start with a <a href="#wasser">310 m global layer</a> on today’s Magellan terrain. We chose the pace of water loss. Halfway through, a quarter of the water remains. We use measured elevations to calculate the area under water. Grey marks data gaps. The greenery is imaginary. The timeline is illustrative and does not simulate climate.</p>
+            <p><a href="https://www.giss.nasa.gov/pubs/abs/wa06600o.html">Way et al. ↗</a> studied a Venus with an ocean. In simulations by <a href="https://arxiv.org/abs/2110.08801">Turbet et al. ↗</a>, water vapour stayed too hot for oceans to form in the first place.</p>
+          </details>
+        </section>
+<!-- /solar -->
+  </section>
     <section id="gegenblick" class="chapter spread">
     <div class="copy">
       <div class="folio">Second look · T13</div>
@@ -486,68 +548,6 @@
       <div id="face-counts" aria-live="polite"></div>
       <figcaption>Schematic patterns · Amplitude 40 grey levels · Data gaps excluded</figcaption>
     </figure>
-  </section>
-    <section id="meere" class="chapter spread">
-    <div class="copy">
-      <div class="folio">Thought experiment</div>
-      <h2>Where would the coast be?</h2>
-      <p>A different question might narrow the search. Where would you build? Take the present terrain of Venus and add enough water for a uniform layer 310 metres deep. Water collects in the lowlands. In this model, 58.8% of the mapped surface lies underwater.</p>
-      <p>Near a coast? We compared 389 radar fields. Along the model shore 10 out of 102 fields resembled our templates, against 3 out of 32 inland. The coast barely stands out. Whether Venus ever had such oceans remains open.</p>
-      <p>We track three low, flat sites near the model coast at 310 metres. Move the slider from 340 to 360 metres. How many stay dry?</p>
-      <div class="routes"><a id="shore" href="?punkt=water%3A1#wasser">Try 310 metres in the atlas ↑</a><a href="#sonne">Time lapse of the young Sun →</a></div>
-    </div>
-    <figure class="sea">
-      <div><img loading="lazy" id="sea-image" src="media/ocean.png" width="520" height="520" alt="Venus in the water model"><canvas id="sea-past" width="760" height="760" hidden></canvas></div>
-      <div class="meter"><label for="sea-level">Water layer</label><output id="sea-share" for="sea-level">310 m</output></div>
-      <input type="range" id="sea-level" min="0" max="700" step="10" value="310" disabled>
-      <div class="dry-places" aria-live="polite"><span id="dry-total"></span><span id="dry-sites"></span></div>
-      <div class="scale-actions"><button data-sea="310">310 m</button><button data-sea="340">340 m</button><button data-sea="350">350 m</button><button data-sea="360">360 m</button></div>
-      <figcaption>Model based on present terrain · Magellan GTDR</figcaption>
-    </figure>
-<!-- solar -->
-<section id="sonne" class="solar solar-static" aria-label="A thought experiment about early Venus">
-          <div class="solar-band">
-            <div class="solar-scene" aria-hidden="true">
-              <canvas id="solar-sky" width="800" height="480"></canvas>
-              <canvas id="solar-sun" width="480" height="960"></canvas>
-              <canvas id="solar-venus" width="320" height="320"></canvas>
-            </div>
-            <div class="solar-readings">
-              <div class="solar-heading">
-                <h4>Thought experiment</h4>
-                <output id="solar-date" for="solar-time" aria-live="off">3 billion years ago</output>
-              </div>
-              <dl class="solar-values">
-                <div><dt>Luminosity</dt><dd id="solar-light">79.5%</dd></div>
-                <div><dt>Model sea cover</dt><dd id="solar-wet">58.8%</dd></div>
-              </dl>
-            </div>
-            <div class="solar-transport">
-              <button type="button" id="solar-play" disabled>
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2L16 9 4 16Z"/><path d="M3 2h4v14H3zm8 0h4v14h-4z"/></svg>
-                <span>Play</span>
-              </button>
-              <input type="range" min="0" max="300" step="1" value="0" id="solar-time" disabled aria-label="Time from three billion years ago to today" aria-describedby="solar-note">
-            </div>
-          </div>
-          <details>
-            <summary>Facts</summary>
-            <p id="solar-note">The Sun grows larger and brighter. In this thought experiment the seas dry up and the green fades. Whether Venus ever had oceans is still open. There is no evidence for plants.</p>
-            <dl class="solar-values">
-              <div><dt>Solar radius</dt><dd id="solar-radius">636,000 km</dd></div>
-              <div><dt>Flux at Venus’s orbit</dt><dd id="solar-flux">2,069 W/m²</dd></div>
-            </dl>
-            <p class="solar-key">Luminosity is relative to today. The dashed line marks the Sun’s edge today. Sizes and distance are not to scale.</p>
-            <p class="solar-fact"><strong>Venus today</strong> · The surface is about 467&nbsp;°C. The dense CO₂ atmosphere traps heat. The pressure is about 93 times that at sea level on Earth.</p>
-            <h5>Where could the water go?</h5>
-            <p>As an ocean warms, more water evaporates. Water vapour traps more heat. High in the atmosphere, ultraviolet light can split water molecules and hydrogen can escape into space. <a href="https://www.esa.int/articles/about-us/directorates/science/venus-express/was-venus-once-a-habitable-planet">Venus Express ↗</a> observed this escape. The amount of water Venus once had remains unknown.</p>
-            <p>Even three billion years ago, the model puts the sunlight per unit area at Venus’s orbit about 52% above what reaches Earth’s orbit today. We interpolate solar radius and luminosity from <a href="https://www.sns.ias.edu/~jnb/Papers/Preprints/BP2000/paper.pdf#page=4">Bahcall et al., Tables 1 and 2 ↗</a>. Over these three billion years the Sun’s radius grew by about 9% and its luminosity by about 26%. The Sun will become a <a href="https://science.nasa.gov/missions/tess/caught-in-the-act-astronomers-detect-a-star-devouring-a-planet/">red giant ↗</a> in about five billion years.</p>
-            <p>We calculate irradiance normal to the sunlight above the atmosphere as 1,361 W/m² × relative luminosity ÷ 0.72333566². We hold orbital distance constant. Clouds and the atmosphere affect how much energy reaches the ground. <a href="https://arxiv.org/pdf/1510.07674#page=3">IAU ↗</a> · <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL ↗</a> · <a href="https://science.nasa.gov/venus/venus-facts/">NASA ↗</a></p>
-            <p>We start with a <a href="#wasser">310 m global layer</a> on today’s Magellan terrain. We chose the pace of water loss. Halfway through, a quarter of the water remains. We use measured elevations to calculate the area under water. Grey marks data gaps. The greenery is imaginary. The timeline is illustrative and does not simulate climate.</p>
-            <p><a href="https://www.giss.nasa.gov/pubs/abs/wa06600o.html">Way et al. ↗</a> studied a Venus with an ocean. In simulations by <a href="https://arxiv.org/abs/2110.08801">Turbet et al. ↗</a>, water vapour stayed too hot for oceans to form in the first place.</p>
-          </details>
-        </section>
-<!-- /solar -->
   </section>
     </div>
   </section>

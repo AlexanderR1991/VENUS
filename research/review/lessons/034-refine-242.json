@@ -1,0 +1,10 @@
+{
+  "id": "034-refine-242",
+  "window": "V078-242",
+  "channel": "pyramid",
+  "source": "research/review/runs/B078-240-3361b4008074b2fa.json",
+  "control": "research/survey/B078-240-refine.json",
+  "note": "In V078-242 steigt der Wert einer 1,95 km breiten Schablone von 0,41379 auf 0,65517, wenn ihr Mittelpunkt um 1,04 Pixel nach Norden rückt. Nur eine von 81 Varianten erreicht 0,65. Die Feinsuche verlangt mindestens drei an zwei Zentren.",
+  "limit": "Das Maximum wurde nach Durchsicht der Werte gewählt. Es liegt außerhalb des visuell markierten Hakens. Rechtsblick und vollständiger Stereovergleich fehlen.",
+  "nextTest": "Die identische Lage ohne erneute Anpassung in einer zweiten vollständigen Aufnahme prüfen und die Empfindlichkeit gegenüber kleinen Verschiebungen an benachbarten Rippen vergleichen."
+}

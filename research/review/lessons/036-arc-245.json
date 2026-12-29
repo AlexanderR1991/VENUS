@@ -1,0 +1,10 @@
+{
+  "id": "036-arc-245",
+  "window": "V078-245",
+  "channel": "visual",
+  "source": "research/review/runs/B078-240-3361b4008074b2fa.json",
+  "control": "research/survey/B078-240-offsets.json",
+  "note": "Zwei zusätzliche Randstellen senken den kleinsten Helligkeitsunterschied zum Innenfeld in V078-245 von 3,6478 auf 2,4679 DN. Bei V078-242 bleibt das zweite Ende mit 19,6781 DN die schwächste Stelle. In V078-241 fehlt für die getrennte Korrelationsprobe genau ein Pixel von 4.225.",
+  "limit": "Die Randpunkte sind im Linksblick gewählt. Für beide Bögen fehlen die Stereo-Details vollständig. Weder die Kontinuität eines Randes noch seine Ursache ist damit geklärt.",
+  "nextTest": "Beide Bögen in einer weiteren Aufnahme mit voller Abdeckung und denselben Punkten prüfen. Für V078-241 den fehlenden Eckwert offenlassen und das ursprüngliche Feld beibehalten."
+}

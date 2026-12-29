@@ -1,4 +1,4 @@
-"""Additional, fixed transfer and seam controls for adjacent equal-size FMAP batches.
+"""Additional, fixed transfer and seam controls for adjacent FMAP batches.
 
 No network reads. Does not select new directions or add to the surface ledger.
 """
@@ -56,39 +56,47 @@ def tiles(key):
     if data['job'] != key:
         raise ValueError('Wrong batch')
     for record in data['records']:
-        if record['standard']['shape'] != [768, 1536]:
-            raise ValueError('This control needs a 2 by 4 array of full fields')
+        h, w = record['standard']['shape']
+        if h != 2 * direction.N or w < direction.N:
+            raise ValueError('This control needs two rows of full fields')
         yield record['tile']
+
+
+def field_width(tile):
+    """Same local metric correction and historic BOX rounding as direction.scan."""
+    w = pyramid_strip.corrected_width(tile['window'])
+    return 1536 if abs(w-1536) <= 1 else w
 
 
 def fields(tile, templates):
     grids = {}
+    width = field_width(tile)
     for look in LOOKS:
         raw = load_strip(CACHE/(tile['id']+'-'+look+'.png'),
                          dict(window=tile['window'], sha256=tile[look]))
-        grids[look] = direction._resize(raw, 1536)
+        grids[look] = direction._resize(raw, width)
     n = direction.N
-    for j in range(2):
-        for i in range(4):
+    for j in range(tile['window'][3]//n):
+        for i in range(width//n):
             views = {}
             for look in LOOKS:
                 z = grids[look][j*n:(j+1)*n, i*n:(i+1)*n]
                 views[look] = ({name: direction.fixed(z, hit) for name, hit in templates.items()}
                                if direction._valid(z) else None)
-            yield dict(id=tile['id'], field='AB'[j]+str(i+1), views=views)
+            yield dict(id=tile['id'], field=chr(65+j)+str(i+1), views=views)
 
 
 def run(job, previous):
     cv.setNumThreads(1)
     target = list(tiles(job))
     strip = [list(tiles(previous))[-1], *target]
-    pyramid_strip.check_layout(strip)
+    pyramid_strip.check_layout(strip, variable_width=True)
     frozen = patterns()
     records = [r for tile in target for r in fields(tile, frozen)]
     return dict(method='fixed-directions-and-seams-v1', job=job, previous=previous,
                 epoch=identity(version()), reference=REFERENCE, templates=frozen,
                 summary={key: summarise(records, key) for key in frozen},
-                records=records, seams=pyramid_strip.run(strip, CACHE))
+                records=records, seams=pyramid_strip.run(strip, CACHE, variable_width=True))
 
 
 if __name__ == '__main__':

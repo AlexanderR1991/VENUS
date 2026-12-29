@@ -77,3 +77,11 @@ Acht weitere [Linksbilder](runs/visual/B078-224-eb38a0bf35b6cd13.json) ergänzen
 ![Zwei Ausschnitte von V078-238 mit einem hellen Bogen zwischen schrägen Bändern](../../site/media/radar/B078-232-238.svg)
 
 Vergleiche zuerst die Enden mit dem Innenfeld. In [V078-238](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A1a00391e#radar) stimmen die Bildausschnitte nach der Verschiebung besser überein. Dennoch ist eine Spitze dunkler als die Mitte. Öffne anschließend [V078-234](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Acdf915e8#radar) und schalte **Versatz anzeigen** ein. Dort sind beide Spitzen und der Rand heller als die Mitte. Die [vier vorab markierten Bögen](../survey/B078-232.md) zeigen, warum wir die Gegenprobe auf das beschriebene Merkmal zuschneiden und fehlende Vergleichsdaten getrennt zählen.
+
+## B078-240 · Was fehlt im Bild?
+
+![Helle Flecken im Linksblick und ein teilweise erfasster Stereo-Ausschnitt](../../site/media/radar/B078-240-241.svg)
+
+[Prüffeld in V078-241 einblenden](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A5437d651&view=1&layers=visual&centre=41.077874,169.677485#radar) · Die Sichtmarke ist in Stereo gültig. Von den 4.225 Zellen rundherum fehlt nur die obere rechte Ecke. Das genügt, damit der feste Vergleich offenbleibt. Das Vorschaubild allein zeigt die Lage der Datenmaske nicht pixelgenau. [Maske am Prüffeld](../survey/B078-240-offsets.json)
+
+Bei [V078-242](../survey/B078-240.md) liegen Erstmarke, Standardmaximum und Maximum der Feinsuche an drei verschiedenen Stellen. Die hellen Zwischenpunkte am Haken gehören zur Sichtprüfung. Die 81 Varianten der Schablone betreffen eine andere Linienkreuzung. Beide am jeweiligen Ort nachprüfen.

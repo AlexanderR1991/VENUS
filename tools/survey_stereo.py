@@ -16,20 +16,31 @@ from tools.pyramid_t13 import ETAG, URL
 from tools.pyramids import square_pixels
 from tools.survey import batches, products
 from tools.survey_alpha import read_crop
-from tools.survey_grid import ROOT, SURVEY, digest, read, receipt, validate, version
+from tools.survey_grid import ROOT, SURVEY, WIDTH, digest, read, receipt, validate, version
 from tools.survey_worker import publish_local
 
 
 def stereo_extent(tiles):
-    check_layout(tiles)
-    x, y, w, h = tiles[0]['window']
+    check_layout(tiles, variable_width=True)
+    x, y, _, h = tiles[0]['window']
+    w = sum(t['window'][2] for t in tiles)
     source = read(ROOT/'atlas/sources.json')['Left']['transform']
     if source[:6] != [75, 0, -19009775.9367, 0, -75, 8871191.6025]:
         raise ValueError('Check FMAP registration')
     shift = (source[5]-8138891.6025)/75
-    if abs(shift-9764) > 1e-8 or y < 9764 or y-9764+h > 173307:
+    if abs(shift-9764) > 1e-8 or y < 9764 or y-9764+h > 173307 or x+w > WIDTH:
         raise ValueError('Outside the stereo product')
-    return [x, y-9764, w*len(tiles), h]
+    return [x, y-9764, w, h]
+
+
+def stereo_tiles(raw, tiles):
+    """Keep the original column boundaries before correcting each tile separately."""
+    origin, _, width, height = stereo_extent(tiles)
+    if raw.shape != (height, width) or raw.dtype != np.uint8:
+        raise ValueError('Unexpected stereo strip')
+    for tile in tiles:
+        x, _, w, _ = tile['window']
+        yield raw[:, x-origin:x-origin+w]
 
 
 def stereolook(job, extent, download):
@@ -44,13 +55,18 @@ def stereolook(job, extent, download):
     return np.frombuffer(path.read_bytes(), np.uint8).reshape(extent[3], extent[2])
 
 
-def fixed_directions(raw, hits):
-    grid = direction._resize(raw, 1536)
+def fixed_directions(raw, hits, width=1536):
+    # Match the historical 1536 ± 1 pixel rule in survey_directions.scan.
+    width = 1536 if abs(width-1536) <= 1 else width
+    grid = direction._resize(raw, width)
+    n = direction.N
     results = []
     for hit in hits:
         name = hit['field']
-        x, y = (int(name[1])-1)*384, (ord(name[0])-65)*384
-        z = grid[y:y+384, x:x+384]
+        x, y = (int(name[1:])-1)*n, (ord(name[0])-65)*n
+        if x < 0 or y < 0 or x+n > width or y+n > len(grid):
+            raise ValueError('Direction field outside the corrected grid')
+        z = grid[y:y+n, x:x+n]
         results.append(dict(field=name, angles=hit['angles'], km=hit['km'],
                             stereo=direction.fixed(z, hit) if direction._valid(z) else None))
     return results
@@ -92,6 +108,17 @@ def fixed_pair(left, stereo, best):
     return pair
 
 
+def compare_tile(raw, stereo, row, best, hits):
+    """Apply the registered metric grid to both looks, including any partial field."""
+    if raw.shape != stereo.shape or list(raw.shape[::-1]) != row['window'][2:]:
+        raise ValueError('Mismatched stereo tile')
+    width = row['shape'][1]
+    grid = square_pixels(stereo, width)
+    return dict(id=row['id'], valid=int(np.isfinite(grid).sum()), sha256=digest(stereo.tobytes()),
+                **fixed_pair(square_pixels(raw, width), grid, best),
+                directions=fixed_directions(stereo, hits, width))
+
+
 def run(job, download=False):
     cv.setNumThreads(1)
     spec = version()
@@ -101,24 +128,23 @@ def run(job, download=False):
     method = review.method()
     follow = read(review.path_for(job, method))
     review.validate(follow, job, rows, method)
-    if any(r['shape'] != [768, 1536] or r['views']['Right']['state'] != 'no_data'
+    if any(r['shape'][0] != 768 or r['views']['Right']['state'] != 'no_data'
            for r in rows):
-        raise ValueError('Expected left-only views on the standard 1536 by 768 grid')
+        raise ValueError('Expected left-only views in a full-height survey band')
     tiles = [r['tile'] for r in base['records']]
     extent = stereo_extent(tiles)
     a = stereolook(job, extent, download)
-    w = tiles[0]['window'][2]
     records = []
-    for i, t in enumerate(tiles):
+    for row, source, measured, stereo in zip(rows, base['records'], follow['records'],
+                                             stereo_tiles(a, tiles), strict=True):
+        t = source['tile']
         key = t['id']
+        if row['id'] != key or row['window'] != t['window'] or row['shape'] != source['standard']['shape']:
+            raise ValueError('Mismatched registered geometry')
         raw = load_strip(CACHE/(key+'-Left.png'), dict(window=t['window'], sha256=t['Left']))
-        view = follow['records'][i]['views']['Left']
-        best = base['records'][i]['standard']['Left']['counts']['pyramid']['best']
-        stereo = a[:, i*w:(i+1)*w]
-        grid = square_pixels(stereo, 1536)
-        records.append(dict(id=key, valid=int(np.isfinite(grid).sum()), sha256=digest(stereo.tobytes()),
-                            **fixed_pair(square_pixels(raw, 1536), grid, best),
-                            directions=fixed_directions(stereo, view['directions']['hits'])))
+        view = measured['views']['Left']
+        best = source['standard']['Left']['counts']['pyramid']['best']
+        records.append(compare_tile(raw, stereo, row, best, view['directions']['hits']))
     return dict(job=job, method='fixed-left-stereo-v1', url=URL, etag=ETAG, window=extent,
                 sha256=digest(a.tobytes()), survey=base['payload_sha256'],
                 review=follow['payload_sha256'], addedAreaKm2=0, records=records)

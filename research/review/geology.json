@@ -699,5 +699,57 @@
       "en": "Predict the position from more distant patches and check the tips at two fixed smoothing scales."
     },
     "input": "52185bd37af95666b31d2ff338bcfa5b0b51f64a35756a7cd135d743362bce30"
+  },
+  "visual:31cba070": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Der helle Haken liegt am unteren Saum des dunklen Bandes. Eine gekrümmte Hangkante passt dazu. Alle fünf Randstellen sind heller als das Innenfeld. Der Bogen liegt deutlich unterhalb der Erstmarke und außerhalb der Stereoabdeckung.",
+      "en": "The bright hook follows the lower edge of the dark band. A curved slope break is plausible. All five rim patches are brighter than the interior. The arc sits well below the initial mark and outside stereo coverage."
+    },
+    "test": {
+      "de": "Den Haken in einer weiteren Aufnahme an beiden Enden verankern und den schwächeren Ast nach oben verfolgen.",
+      "en": "Anchor both tips in another acquisition and trace the weaker branch upwards."
+    },
+    "input": "9ac9a8de3166ccec5161930723428706ca101fc70b032e2bba9e12b67743bfbf"
+  },
+  "visual:48deed31": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die linke Linie knickt mehrfach ab und geht in einen flachen, unterbrochenen Saum über. Gestaffelte Brüche können den Eindruck eines U erzeugen. Ein Zwischenpunkt rechts verringert den kleinsten Kontrast. Stereo fehlt hier.",
+      "en": "The line on the left bends several times into a shallow broken rim. Stepped fractures could give the impression of a U. A point between the right tip and the bend reduces the minimum contrast. Stereo is missing here."
+    },
+    "test": {
+      "de": "Den rechten Ast getrennt verfolgen und mit gleich langen Abschnitten benachbarter Bruchlinien vergleichen.",
+      "en": "Trace the right branch separately and compare it with equal lengths of nearby fractures."
+    },
+    "input": "a097bf18c7f2096b0470777435cbc5d4c65560bf58bc44de9447634a98cd3c8b"
+  },
+  "visual:5437d651": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Der helle Keil und sein blasser Nachbar liegen direkt an der Markierung. Beleuchtete Rücken könnten beide Flecken erklären. In Stereo ist ein helles Paar zu erahnen, doch rechts oben fehlt genau ein Pixel im 65er-Feld.",
+      "en": "The bright wedge and its fainter neighbour sit at the mark. Radar-facing ridges could explain both spots. A pair of bright patches is faintly visible in stereo, but the upper right pixel of the 65-pixel square is missing."
+    },
+    "test": {
+      "de": "Mit einer lückenfreien Aufnahme den Abstand der Flanken und den dunklen Zwischenraum an der festen Stelle prüfen.",
+      "en": "Use complete coverage to check the spacing of the flanks and the dark gap at the fixed location."
+    },
+    "input": "482f2d6553cfe598e9f0f72beef1f6828d7d7b11536bd3b3f321b2dc0fca16db"
+  },
+  "visual:d164691e": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die markierten Stränge laufen durch die dunkle Zunge. An den Gabelungen wechseln Abstände und Richtung. Ein natürliches Bruchsystem passt zu diesem Verlauf. Das Stereomosaik deckt die Stelle nicht ab.",
+      "en": "The marked strands cross the dark tongue. Spacing and direction change at forks, consistent with a natural fracture system. The stereo mosaic does not cover this spot."
+    },
+    "test": {
+      "de": "Aus einem Querprofil die nächsten Schnittpunkte vorhersagen und die Abweichungen vor und hinter den Gabeln messen.",
+      "en": "Predict the next crossings from one transect and measure deviations on either side of the forks."
+    },
+    "input": "7e2e95916daee6c5d01b8b76f1f99f3aece26a80ce795ba955fc265dc7d2bcfe"
   }
 }

@@ -13,7 +13,7 @@
 <link rel="icon" href="media/globe.webp">
 <link rel="preload" as="image" href="media/gtdr.png">
 <link rel="stylesheet" href="venus.css">
-<link rel="stylesheet" href="planet.css?v=936f0609">
+<link rel="stylesheet" href="planet.css?v=dfb86850">
 <link rel="stylesheet" href="atlas-view.css?v=6ce399fd">
 <link rel="stylesheet" href="tellus.css">
 <link rel="stylesheet" href="book.css">
@@ -42,10 +42,10 @@
 </script>
 <script defer src="water-model.js"></script>
 <script defer src="solar.js"></script>
-<script defer src="planet-research.js?v=a4809d52"></script>
-<script defer src="planet-atlas.js?v=9cb8997f"></script>
+<script defer src="planet-research.js?v=fcfd9671"></script>
+<script defer src="planet-atlas.js?v=de1e8a60"></script>
 <script defer src="atlas-view.js?v=9ebf2f64"></script>
-<script defer src="planet.js?v=27eaa321"></script>
+<script defer src="planet.js?v=1bbede50"></script>
 <script type="module" src="expedition.js?v=b3390b5a"></script>
 <script type="module" src="book.js?v=4e63b63d"></script>
 <script type="module" src="research-desk.js?v=e056e06d"></script>
@@ -121,10 +121,25 @@
     <span id="kreuzungen"></span>
     <div class="invitation">
       <h2 id="hydro-title">Die Venus im Radar</h2>
+      <!-- intro -->
+<div class="atlas-intro">
+            <p>Wir suchen in den Radarbildern der Sonde Magellan nach Pyramidenformen, Gittern und regelmäßigen Abständen.</p>
+            <div class="atlas-links">
+              <a href="verfahren.html">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M10 5Q6 2 1.5 4v12q4.5-2 8.5 1 4-3 8.5-1V4Q14 2 10 5v12"/></svg>
+                Prüfverfahren
+              </a>
+              <a href="aufnahmen.html">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>
+                Alle Aufnahmen <span id="gallery-count"></span>
+              </a>
+            </div>
+          </div>
+<!-- /intro -->
       <div class="start-routes">
-        <a href="?punkt=pyramid%3AT13#radar" data-pyramid="T13">Pyramiden suchen <span aria-hidden="true">→</span></a>
+        <a href="?punkt=pyramid%3AT13#radar" data-pyramid="T13">Pyramidensuche <span aria-hidden="true">→</span></a>
         <a id="focus-findings" hidden href="#radar">Befunde <span></span></a>
-        <a href="#blindtest">Selbst testen <span>↓</span></a>
+        <a href="#blindtest">Blindtest <span>↓</span></a>
       </div>
     </div>
     <div class="world">
@@ -210,6 +225,13 @@
           </div>
           <p id="atlas-fallback">Die Karte wird geladen. <a href="VENUS-01.html">Offline-Atlas öffnen ↗</a></p>
         <div class="console" id="radar-panel" hidden>
+          <div id="radar-plot">
+            <img id="radar-image" alt="" src="media/radar/PIA00149.webp" loading="lazy">
+            <span id="radar-field" aria-hidden="true" hidden></span>
+            <svg id="radar-lines" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
+            <svg id="beta-trace" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
+            <span id="radar-tag" aria-hidden="true" hidden></span>
+          </div>
           <div class="radar-tools">
             <button type="button" id="radar-fmap" aria-pressed="true">Messbild</button>
             <button type="button" id="radar-jpl" aria-pressed="false">JPL-Ansicht</button>
@@ -218,13 +240,6 @@
           <div id="beta-row" hidden>
             <button type="button" id="beta-toggle" aria-pressed="false" aria-controls="beta-trace">113°-Test</button>
             <div id="beta-nav"></div>
-          </div>
-          <div id="radar-plot">
-            <img id="radar-image" alt="" src="media/radar/PIA00149.webp" loading="lazy">
-            <span id="radar-field" aria-hidden="true" hidden></span>
-            <svg id="radar-lines" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
-            <svg id="beta-trace" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
-            <span id="radar-tag" aria-hidden="true" hidden></span>
           </div>
           <p id="beta-note" class="quiet" hidden><b>Gold gestrichelt</b> zeigt die gerade Verlängerung, <strong>Türkis</strong> die lokal nachverfolgten Stücke. <span id="beta-count"></span> <a class="beta-figure" href="media/beta-verlauf.png" target="_blank" rel="noopener">Beide Bilder zusammen ansehen ↗</a></p>
           <div id="radar-values" hidden>

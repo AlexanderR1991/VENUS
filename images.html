@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar images · VENUS</title>
+  <meta name="description" content="Browse all reviewed Magellan radar images. Filter by survey run, location and review priority and compare viewing directions.">
+  <link rel="icon" href="media/globe.webp">
+  <link rel="alternate" hreflang="de" href="aufnahmen.html">
+  <link rel="stylesheet" href="radar-guide.css">
+  <link rel="stylesheet" href="radar-gallery.css">
+  <script defer src="radar-gallery.js"></script>
+</head>
+<body>
+  <header class="guide-nav">
+    <a class="brand" href="en.html#radar">VENUS</a>
+    <nav><a href="en.html#radar">Explorer</a><a href="methods.html">Methods</a><a href="images.html" aria-current="page">Images</a></nav>
+    <a id="language" href="aufnahmen.html" hreflang="de">DE</a>
+  </header>
+  <main class="guide" id="gallery">
+    <div class="opening">
+      <div>
+        <div class="kicker">Magellan &nbsp; / &nbsp; NASA · JPL · USGS</div>
+        <h1>Radar images</h1>
+        <p class="lead">The latest runs appear first. Open an image to inspect the site and compare viewing directions.</p>
+      </div>
+      <dl id="totals" hidden>
+        <div><dt>Images</dt><dd id="total-views"></dd></div>
+        <div><dt>Windows</dt><dd id="total-cells"></dd></div>
+        <div><dt>Visual alerts</dt><dd id="total-alerts"></dd></div>
+      </dl>
+    </div>
+    <form id="filters" hidden role="search" aria-label="Filter images">
+      <div class="tools">
+        <label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+          <input type="search" id="query" placeholder="Place or ID" aria-label="Place or ID" maxlength="96">
+        </label>
+        <select id="run" aria-label="Run">
+          <option value="all">All runs</option>
+          <option value="latest">Last two runs</option>
+        </select>
+        <select id="order" aria-label="Sort by">
+          <option value="new">Newest first</option>
+          <option value="rank">By review priority</option>
+        </select>
+        <label class="alert-toggle"><input type="checkbox" id="flagged"> Visual alerts only</label>
+      </div>
+      <div class="colours" role="group" aria-label="Filter by colour" id="colours"></div>
+    </form>
+    <p id="state" role="status">Loading images …</p>
+    <noscript>Enable JavaScript for the interactive list. <a href="https://github.com/AlexanderR1991/VENUS/tree/main/site/media/radar/views">Previews in the repository</a></noscript>
+    <div class="result-head" hidden id="result-head">
+      <output id="result-count" aria-live="polite"></output>
+      <a href="methods.html#colours">How do the colours work?</a>
+    </div>
+    <div id="empty" hidden><p>No matching images.</p><button class="guide-button" type="button" id="reset">Show all</button></div>
+    <ol id="pictures"></ol>
+    <footer>
+      <p>Each available look gets its own row. The colour shows the highest review priority in that look. Grey also includes comparison images without a marker. Gold rings mark counted visual alerts. Open the image to see any additional reading. Its marker is a dashed turquoise ring.</p>
+      <p>Magellan FMAP · North up · Contrast adjusted for browsing · Black marks data gaps. <a href="CREDITS.md">Credits</a></p>
+      <a href="#gallery">Back to top ↑</a>
+    </footer>
+  </main>
+  <dialog id="viewer" aria-labelledby="picture-title">
+    <div class="viewer-bar">
+      <h2 id="picture-title"></h2>
+      <span id="position"></span>
+      <button type="button" id="prev" aria-label="Previous image">←</button>
+      <button type="button" id="next" aria-label="Next image">→</button>
+      <button type="button" id="close" aria-label="Close">×</button>
+    </div>
+    <div id="viewer-body">
+      <div id="frame"></div>
+      <div id="switch-image"></div>
+      <p id="image-label"></p>
+      <div id="explanation"></div>
+      <div id="related"></div>
+      <div class="viewer-foot"><a id="log" target="_blank" rel="noopener">Original review in the repository ↗</a><a href="methods.html#checks">How we check</a></div>
+    </div>
+  </dialog>
+</body>
+</html>

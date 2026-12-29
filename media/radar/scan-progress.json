@@ -1,0 +1,13 @@
+{
+  "method": "pyramid-grid-v1",
+  "windows": 84,
+  "validPixels": 92060820,
+  "areaKm2": 517842,
+  "surfaceKm2": 460112646,
+  "percent": 0.11254681,
+  "reports": [
+    "research/layers/run.json",
+    "research/paired/artemis-run.json",
+    "research/paired/tellus-run.json"
+  ]
+}

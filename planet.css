@@ -214,3 +214,36 @@
 #cross-panel .radar-tools{justify-content:space-between}
 #cross-panel .radar-tools button{flex:auto}
 @media(max-width:385px){.layer-links a{font-size:.75rem}}
+
+/* Planet-wide coverage. The marker is centred on the true value, even below one pixel. */
+#scan-progress{width:min(96%,31rem);margin:0 auto 1.05rem;text-align:left}
+.hydro:not(.radar-active,.cross-active) #scan-progress{display:none}
+.scan-heading,#scan-progress summary,#scan-zoom{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.scan-heading{font-size:.92rem;font-weight:500}
+#scan-percent{font:1.07rem var(--mono);color:var(--warm)}
+#scan-track,#scan-zoom>div{height:5px;border-radius:4px;background:#434542;margin-top:.7rem}
+#scan-track>span,#scan-zoom>div>span{display:block;position:relative;height:100%;border-radius:inherit;background:var(--warm);width:var(--coverage)}
+#scan-track:not([aria-valuenow="0"])>span:after{content:"";position:absolute;top:50%;right:0;transform:translate(50%,-50%);width:3px;height:11px;background:var(--warm);border-radius:1.5px;box-shadow:0 0 10px #ffbd80a8}
+#scan-progress details{border:none;margin:0;padding:0}
+#scan-progress summary,#scan-zoom{font:400 .78rem/1.45 var(--mono);color:var(--muted)}
+#scan-progress summary{list-style:none;min-height:40px;padding:.45rem 0}
+#scan-progress summary::-webkit-details-marker{display:none}
+.scan-more{color:var(--warm);white-space:nowrap;margin-left:auto}
+.scan-more:after{content:" +"}
+#scan-progress details[open] .scan-more:after{content:" −"}
+#scan-progress summary:hover .scan-more{text-decoration:underline}
+#scan-zoom{margin:.4rem 0 1.1rem;gap:.4rem}
+#scan-zoom>div{width:100%;margin:0}
+#scan-zoom>div>span{width:calc(100 * var(--coverage))}
+#scan-progress p{font-size:.87rem;line-height:1.55;color:var(--muted);margin:.55rem 0}
+#scan-progress b{font-weight:550;color:var(--ink)}
+@media(max-width:410px){
+  #scan-progress{width:100%;margin-bottom:.55rem}
+  .scan-heading{font-size:.8rem}
+  #scan-percent{font-size:.94rem}
+  #scan-progress summary,#scan-zoom{font-size:.71rem}
+}
+@media(forced-colors:active){
+  #scan-track,#scan-zoom>div{outline:1px solid CanvasText}
+  #scan-track>span,#scan-zoom>div>span,#scan-track>span:after{forced-color-adjust:none;background:Highlight}
+}

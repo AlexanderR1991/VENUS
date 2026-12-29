@@ -1,6 +1,8 @@
-# VENUS · Atlas 01
+# VENUS · Von Gizeh zur Venus
 
-[**Hat jemand ein Teleskop?**](https://alexanderr1991.github.io/VENUS/) · [Unsere Geschichte](https://alexanderr1991.github.io/VENUS/#geschichte) · [Zuhause 🏠](https://alexanderr1991.github.io/VENUS/#zuhause) · [English](https://alexanderr1991.github.io/VENUS/en.html)
+[**Das Plateau in 3D**](https://alexanderr1991.github.io/VENUS/) · [Nildelta](https://alexanderr1991.github.io/VENUS/#nil) · [Granitwanne](https://alexanderr1991.github.io/VENUS/#zawyet/vessel) · [Cheops im Schnitt](https://alexanderr1991.github.io/VENUS/#cheops) · [Planetenvergleich](https://alexanderr1991.github.io/VENUS/#planeten) · [Alle Modelle und Quellen](research/plateau/)
+
+[**Hat jemand ein Teleskop?**](https://alexanderr1991.github.io/VENUS/suche.html) · [Unsere Geschichte](https://alexanderr1991.github.io/VENUS/#geschichte) · [Zuhause 🏠](https://alexanderr1991.github.io/VENUS/#zuhause) · [English](https://alexanderr1991.github.io/VENUS/en.html)
 
 [**Für Hans Jelitto · 1955–2026**](https://alexanderr1991.github.io/VENUS/jelitto.html) · [Seine Arbeiten](research/jelitto/) · [Drei Rechnungen](research/jelitto/rechnung.md)
 
@@ -13,6 +15,12 @@ Wir suchen eine zweite Radaransicht von Maxwell Montes A3. Die [öffentliche Sei
 **Die Farben zeigen, welche Aufnahmen Vera besonders spannend findet.** Orange bleibt einem möglichen Durchbruch vorbehalten. Lila markiert die beiden außergewöhnlichsten Aufnahmen, Blau weitere auffällige Formen. Grün steht für lehrreiche Bilder, an denen wir die Erkennung prüfen können. Weiß steht für offene Fragen und Grau für Vergleichsbilder. Die Begründung erscheint beim Auswählen eines Punkts. [Alle Bewertungen](site/media/radar/ratings.json)
 
 Die Linien im Radarbild lassen sich ein- und ausblenden. Wähle eine Linie aus, um ihre Länge und Richtung zu sehen. Die Vorschläge beruhen auf Bildkontrast. Der Detektor markiert 46 gerade Stücke in elf der 14 Fenster. Alle drei neuen Fenster sind benachbarte Ausschnitte desselben Radarmosaiks.
+
+### Wo kreuzen sich die Linien?
+
+[**Mustersuche auf dem Globus**](https://alexanderr1991.github.io/VENUS/?kreuz=PIA00147-B3-external#kreuzungen) · [Zwei kurze Querlinien in Atla](https://alexanderr1991.github.io/VENUS/?kreuz=ATLA-2#kreuzungen) · [Messverfahren, Gegenproben und Grenzen](research/crossings/)
+
+Der Reiter **Mustersuche** zeigt pro Radarfenster die stärkste geprüfte Stelle. In 14 bekannten und sechs benachbarten Fenstern erreicht keine Kreuzung die gewählte Schwelle. Südlich von Alpha Regio bleibt eine offene Frage (weiß), 19 Punkte dienen zum Vergleich (grau). Der grüne Punkt in Atla ist ein getrenntes, von Hand markiertes Lernbeispiel. Bei Adivar und Maat Mons lässt sich dieselbe Schablone im Gegenblick prüfen. Die ursprünglichen Bildfarben, 46 Linien und der Offline-Atlas bleiben unverändert.
 
 ### Wo geht die helle Linie weiter?
 

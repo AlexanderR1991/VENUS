@@ -19,6 +19,13 @@ assert Path("site/media/maxwell-montes.png").read_bytes()==Path("atlas/tiles/PIA
 assert Path("site/media/gtdr.png").read_bytes()==Path("atlas/gtdr.png").read_bytes()
 assert Path("site/VENUS-01.html").read_bytes()==Path("VENUS-01.html").read_bytes()
 radar=json.loads(Path("site/media/radar/ratings.json").read_text())
+crossings=json.loads(Path("site/media/radar/crossings.json").read_text(encoding="utf-8"))
+cross_points=crossings["sites"]+[crossings["example"]]
+assert len(crossings["sites"])==20 and len({r["id"] for r in cross_points})==21
+for r in cross_points:
+    for key in ("image","rightImage"):
+        if key in r:
+            assert Path("site",r[key]).is_file()
 lines=json.loads(Path("site/media/radar/lines.json").read_text())
 lines.update(json.loads(Path("site/media/radar/beta-lines.json").read_text()))
 traces=json.loads(Path("site/media/radar/beta-trace.json").read_text())
@@ -46,14 +53,19 @@ assert survey["counts"]["310"]["all"]["coast"][:2]==[102,10]
 assert survey["counts"]["310"]["all"]["inland"][:2]==[32,3]
 
 if "--live" in sys.argv:
-    for asset in ["index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
+    for asset in [*["zawyet/"+f.name for f in sorted(Path("site/zawyet").iterdir()) if f.is_file()],
+                  "suche.html", "search.html", "journey.css", "journey.js", "stations.js",
+                  "plateau-data.js", "plateau.js", "cheops.js", "zawyet.js", "nile.js", "software.js",
+                  "vendor/three.module.min.js", "vendor/three-LICENSE.txt", "index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
                   "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
                   "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
                   "jelitto.css", "jelitto.js", "media/hamburg.svg", "media/jelitto.json",
                   "VENUS-01.html", "media/radar/ratings.json", "media/radar/lines.json",
                   "media/beta-verlauf.png", "media/radar/beta-lines.json","media/radar/beta-trace.json",
-                  "media/radar/BETA-N.webp","media/radar/BETA-E.webp","media/radar/BETA-SE.webp"]:
+                  "media/radar/BETA-N.webp","media/radar/BETA-E.webp","media/radar/BETA-SE.webp",
+                  "media/radar/crossings.json", "media/radar/crossings/PIA00147-B3-external.png",
+                  "media/radar/PIA00201.png", "media/radar/crossings/PIA00083-Right.png"]:
         expected = Path("site", asset).read_bytes()
         with urlopen(base + asset, timeout=20) as response:
             assert response.status == 200 and response.read(len(expected) + 1) == expected, asset
@@ -79,6 +91,50 @@ def check_radar_water(p, lang):
     p.locator("#default-view").click()
     expect(water).to_have_value("0")
     water.fill("340")
+
+def check_crossings(p, w, lang):
+    p.locator("#cross-mode").click()
+    p.locator("#cross-panel").wait_for()
+    assert p.locator("#radar-panel").is_hidden()
+    assert p.locator("#cross-key span").count()==6
+    assert p.locator(".cross-pin").evaluate_all(
+        "(els)=>els.map(e=>[e.dataset.id,e.dataset.grade,e.style.getPropertyValue('--dot')])"
+    )==[[r["id"],r["grade"],colors[r["grade"]]] for r in cross_points]
+    p.locator("#flat-view").click()
+    assert p.locator(".cross-pin:visible").count()==len(cross_points)
+    p.locator('.cross-pin[data-id="PIA00147-B3-external"]').click()
+    p.locator("#cross-overlay").wait_for()
+    assert p.locator("#cross-overlay line").count()==4
+    assert p.locator("#cross-score").inner_text()=="7"
+    assert p.locator("#cross-angle").inner_text()=="78°"
+    assert "kreuz=PIA00147-B3-external#kreuzungen" in p.url
+    assert p.locator("#cross-right").is_hidden()
+    p.locator("#cross-mark").click()
+    assert p.locator("#cross-overlay").is_hidden()
+    p.locator("#cross-mark").click()
+    p.locator("#cross-zoom").click()
+    assert p.locator("#cross-overlay").get_attribute("viewBox").endswith("1535 384")
+    p.locator("#atla-example").click()
+    p.locator("#cross-overlay").wait_for()
+    assert "kreuz=ATLA-2#kreuzungen" in p.url
+    assert p.locator("#cross-overlay line").count()==2
+    assert p.locator("#cross-overlay").get_attribute("viewBox").endswith("160 160")
+    assert p.locator("#cross-score").inner_text()==("2,7 km" if lang=="index" else "2.7 km")
+    assert p.locator("#cross-image").get_attribute("src").endswith("PIA00201.png")
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+    for key in ["PIA00106","PIA00083"]:
+        p.select_option("#cross-place",key)
+        p.locator("#cross-right").click()
+        p.locator("#cross-image").evaluate("img=>img.decode()")
+        assert p.locator("#cross-image").get_attribute("src").endswith(key+"-Right.png")
+        assert p.locator("#cross-score").inner_text()=="0"
+        assert p.evaluate("document.documentElement.scrollWidth")<=w
+    p.locator("#radar-mode").click()
+    p.locator("#radar-panel").wait_for()
+    assert p.locator("#cross-panel").is_hidden() and "kreuz=" not in p.url
+    assert p.locator(".cross-pin:visible").count()==0
+    print("Mustersuche · 20 points, two looks and Atla",w,lang)
+
 
 def check_solar(p, w, lang):
     strip=p.locator("#sonne")
@@ -157,6 +213,87 @@ def check_jelitto(p, w, lang):
     assert p.evaluate("document.documentElement.scrollWidth") <= w
     print('Jelitto · sky, catalogue and Venus ratios', w, lang)
 
+def check_world(p,w,lang):
+    de=lang=="index"
+    home=base+("" if de else "en.html")
+    study="suche.html" if de else "search.html"
+    assert p.goto(home).ok
+    model=p.locator("#model")
+    expect(model).to_have_attribute("data-scene","gizeh",timeout=20000)
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+    assert p.locator("#pins [data-pin^=p]:visible").count()==3
+    assert p.locator("#welt a[data-scene]").count()==7
+    assert p.locator("#reise article").count()==4
+    assert p.locator("#reise .tribute a").first.get_attribute("href")==("jelitto.html" if de else "jelitto-en.html")
+    expect(p.locator("#extras")).to_contain_text("0,224" if de else "0.224")
+    assert p.locator("header a[href$='#radar']").get_attribute("href")==study+"#radar"
+    # Test the actual 3D math against the historical inputs, independently of display copy.
+    a,b,c=p.evaluate("""async () => {
+      const {forms}=await import('./plateau-data.js')
+      const {difference}=await import('./plateau.js')
+      return [Math.hypot(forms[1].x,forms[1].z),difference(1),difference(2)]
+    }""")
+    assert abs(a-486.8775)<.001 and abs(b-.084151)<.00001 and abs(c+39.696026)<.00001
+    if w in (1366,390,1280,320):
+        def switch(scene):
+            p.locator('a[data-scene="'+scene+'"]').click()
+            expect(model).to_have_attribute("data-scene",scene)
+            assert p.evaluate("document.documentElement.scrollWidth")<=w
+        angle=p.locator("#azimuth").get_attribute("style")
+        model.press("ArrowRight")
+        expect(p.locator("#azimuth")).not_to_have_attribute("style",angle)
+        p.locator('#sources [href="#gizeh/spiegel"]').click()
+        expect(p.locator("#extras")).to_contain_text("0,297" if de else "0.297")
+        switch("nil")
+        p.locator("[data-pin=fork]").click()
+        expect(p.locator("#sources a").first).to_have_attribute("href","https://www.nature.com/articles/s43247-024-01379-7")
+        p.locator("[data-pin=zawyet]").click()
+        expect(model).to_have_attribute("data-scene","zawyet")
+        p.locator("#extras a").click()
+        p.locator("#lid").click()
+        expect(p.locator("#lid")).to_have_attribute("aria-pressed","true")
+        p.locator("#lid").click()
+        expect(p.locator("#lid")).to_have_attribute("aria-pressed","false")
+        switch("cheops")
+        p.select_option("#station","cheops/king")
+        expect(p.locator("#language")).to_have_js_property("href",base+("en.html" if de else "index.html")+"#cheops/king")
+        assert p.locator("#sources a").first.get_attribute("href").endswith("cheops.md#kammer")
+        switch("form")
+        expect(p.locator("#remaining")).to_contain_text("87,5" if de else "87.5")
+        p.locator("#cut").fill("0")
+        expect(p.locator("#remaining")).to_contain_text("100")
+        p.locator("#cut").fill("100")
+        expect(p.locator("#remaining")).to_have_text("0 % Volumen übrig" if de else "0% of volume left")
+        switch("planeten")
+        expect(p.locator("#extras")).to_contain_text("-39,696" if de else "-39.696")
+        switch("terra")
+        assert p.locator("[data-pin^=r]:visible").count()==3
+        p.locator("#north").click()
+        p.locator("#expand").click()
+        p.keyboard.press("Escape")
+        expect(p.locator("#expand")).to_have_attribute("aria-pressed","false")
+        switch("gizeh")
+        assert p.evaluate("document.documentElement.scrollWidth")<=w
+    print("3D ·",w,lang,model.get_attribute("data-renderer"))
+    if w in (1366,1280):
+        p.goto(home+"#zawyet/vessel")
+        p.locator('#sources a[href^="zawyet/"]').click()
+        expect(p.locator(".bottom nav button")).to_have_count(6,timeout=20000)
+        expect(p.locator(".bottom")).to_be_visible(timeout=20000)
+        assert p.locator("html").get_attribute("lang")==("de" if de else "en")
+        assert p.locator("#back").evaluate("a=>a.hash")=="#zawyet/vessel"
+        p.locator("#inf").click()
+        expect(p.locator("#about")).to_be_visible()
+        p.keyboard.press("Escape")
+        p.goto(home+"?kreuz=ATLA-2#kreuzungen",wait_until="commit")
+        p.wait_for_url(base+study+"?kreuz=ATLA-2#kreuzungen")
+        expect(p.locator("#cross-place")).to_have_value("ATLA-2")
+        p.goto(home+"?bild=BETA-N&spur=1#radar",wait_until="commit")
+        p.wait_for_url(base+study+"?bild=BETA-N&spur=1#radar")
+        expect(p.locator("#radar-place")).to_have_value("BETA-N")
+        p.locator("#beta-trace").wait_for()
+
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
     for w,h,lang in [(1366,820,"index"),(390,850,"index"),(320,800,"index"),(1280,790,"en"),(768,900,"en"),(940,810,"index")]:
@@ -164,7 +301,8 @@ with sync_playwright() as pw:
         p.set_default_timeout(15000)
         errors=[]
         p.on("pageerror",lambda e: errors.append(str(e)))
-        assert p.goto(base+("en.html" if lang=="en" else "")).ok
+        check_world(p,w,lang)
+        assert p.goto(base+("search.html" if lang=="en" else "suche.html")).ok
         p.locator("#radar-place option").first.wait_for(state="attached")
         p.locator("main img").evaluate_all("(els)=>Promise.all(els.map(e=>{e.loading='eager';return e.decode()}))")
         print("TESTED",w,lang,p.title(),p.evaluate("document.documentElement.scrollWidth"))
@@ -242,6 +380,7 @@ with sync_playwright() as pw:
         p.locator("#radar-field").wait_for()
         assert p.locator("#radar-field").inner_text()=="B3" and p.locator("#radar-lines").is_hidden()
         check_radar_water(p,lang)
+        check_crossings(p,w,lang)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
         p.locator(".planet-link").click()
         assert p.url.endswith("#wasser")

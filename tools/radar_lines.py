@@ -246,9 +246,10 @@ def output(line, shape):
 
 
 def matched(lines, point, unit):
-    """Require a substantial part of a 144 px injection at the right angle."""
+    """Check that the detected segment covers the injected midpoint within tolerance."""
     for p, u, size, _ in lines:
-        offset = (p-point)/unit
+        # Along and across the detected segment, whose endpoints bound the match.
+        offset = (point-p)/u
         if (abs((u/unit).imag) <= np.sin(np.deg2rad(3)) + 1e-10
                 and abs(offset.imag) <= 3 and abs(offset.real) <= size/2 and size >= 72):
             return True

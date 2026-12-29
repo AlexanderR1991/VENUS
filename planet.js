@@ -96,9 +96,9 @@ const venusTerrain=(async function(){
     const {z,model,sites}=await venusTerrain;
     const render=waterView(z);
     let lat=8,lon=-35,flat=false,chosen=-1,drag,frame,timer;
-    let water=model.flood(310),radar=false,waterEdited=false;
-    const radarPins=[],places=$("radar-place"),lang=de?"de":"en";
-    let images=[],selected=0;
+    let water=model.flood(310),layer="water",waterEdited=false;
+    const radarPins=[],crossPins=[],places=$("radar-place"),lang=de?"de":"en";
+    let images=[],selected=0,crossings=[],crossIndex=0;
     const waterPose={lat,lon,flat};
     const fingers=t("Ziehen oder Pfeiltasten zum Drehen","Drag or use arrow keys to rotate");
     function paint(canvas,w,h,a,b,style){
@@ -116,7 +116,7 @@ const venusTerrain=(async function(){
       toggle($("globe-view"),!flat);
       toggle($("flat-view"),flat);
       const hint=flat?t("Norden oben · 0° in der Mitte","North up · 0° at centre"):fingers;
-      $("move").textContent=hint+(radar&&water.level===null?t(" · Höhenmodell mit Datenlücken"," · Elevation model with gaps"):t(" · Farben simuliert"," · Simulated colours"));
+      $("move").textContent=hint+(layer!=="water"&&water.level===null?t(" · Höhenmodell mit Datenlücken"," · Elevation model with gaps"):t(" · Farben simuliert"," · Simulated colours"));
       cx.setAttribute("aria-label",flat?t("Weltkarte · Norden oben","Global map · north up"):fingers);
       function project(site){
         const a=site.lat*rad,d=(site.lon-lon)*rad,ca=Math.cos(a),sa=Math.sin(a);
@@ -125,15 +125,16 @@ const venusTerrain=(async function(){
         if(!flat&&s*sa+c*ca*Math.cos(d)<0)return null;
         return [(1+x)/2,(1-y)/2];
       }
-      if(radar){
+      if(layer!=="water"){
+        const [points,buttons,active]=layer==="cross"?[crossings,crossPins,crossIndex]:[images,radarPins,selected];
         const w=cx.clientWidth,h=cx.clientHeight,placed=[];
         // Keep the selected point on its coordinates. Leader lines connect
         // neighbouring markers to their true position, also on a small map.
-        const order=[selected,...images.keys()].filter((id,i)=>!i||id!==selected);
+        const order=[active,...points.keys()].filter((id,i)=>!i||id!==active);
         for(const i of order){
-          const pin=radarPins[i],point=project(images[i]);
+          const pin=buttons[i],point=project(points[i]);
           pin.hidden=!point;
-          toggle(pin,i===selected);
+          toggle(pin,i===active);
           if(!point)continue;
           const x=point[0]*w,y=point[1]*h;
           let px=x,py=y;
@@ -164,9 +165,8 @@ const venusTerrain=(async function(){
       timer=setTimeout(()=>{cancelAnimationFrame(frame);draw()},140);
     }
     function refreshWater(){
-      // Keep the radar view dry and the coast example at 310 m initially.
-      // Once a value is chosen, it follows the user between both tabs.
-      if(!waterEdited)slider.value=radar?0:310;
+      // Both radar layers start dry. An edited level follows the user between tabs.
+      if(!waterEdited)slider.value=layer==="water"?310:0;
       water=model.flood(Number(slider.value));
       $("depth").value=water.gel+" m";
       const share=fmt.format(water.wet);
@@ -176,7 +176,7 @@ const venusTerrain=(async function(){
       slider.style.setProperty("--filled",water.gel/Number(slider.max)*100+"%");
       $("level").textContent=water.level===null?"—":signed(water.level);
       presets.forEach(x=>toggle(x,Number(x.dataset.gel)===water.gel));
-      if(!radar)plots.forEach((el,i)=>{
+      if(layer==="water")plots.forEach((el,i)=>{
         const r=sites[i],b=el.querySelector("b");
         paint(el.querySelector("canvas"),144,96,r.lat,r.lon,"local");
         b.textContent=water.level===null?t("trocken","dry"):signed(r.alt-water.level);
@@ -206,17 +206,18 @@ const venusTerrain=(async function(){
     function reset(){
       waterEdited=false;
       refreshWater();
-      if(radar)showImage(0,true);
+      if(layer==="cross"){crossZoom=false;crossMarked=true;crossRight=false;showCross(0)}
+      else if(layer==="radar")showImage(0,true);
       else centre(-1);
     }
     $("default-view").onclick=reset;
     slider.value=310;slider.disabled=false;
     slider.oninput=()=>change(true);
     function rotate(a,b){
-      lat=Math.max(-90,Math.min(90,a));lon=normal(b);if(!radar)chosen=-1;queue();
+      lat=Math.max(-90,Math.min(90,a));lon=normal(b);if(layer==="water")chosen=-1;queue();
     }
     cx.onkeydown=e=>{
-      if(e.key==="Home"){e.preventDefault();if(radar)reset();else centre(-1);return}
+      if(e.key==="Home"){e.preventDefault();if(layer!=="water")reset();else centre(-1);return}
       const move={ArrowUp:[10,0],ArrowDown:[-10,0],ArrowLeft:[0,-10],ArrowRight:[0,10]}[e.key];
       if(move&&!flat){e.preventDefault();rotate(lat+move[0],lon+move[1])}
     };
@@ -267,6 +268,7 @@ const venusTerrain=(async function(){
     function updateLink(){
       if(location.protocol==="file:")return;
       const link=new URL(location.href);
+      link.searchParams.delete("kreuz");
       link.searchParams.set("bild",images[selected].id);
       if(compare()&&marked&&fmap)link.searchParams.set("spur","1");
       else link.searchParams.delete("spur");
@@ -382,61 +384,196 @@ const venusTerrain=(async function(){
       prepareTrace(site.id);
       setPreview(fmap);
       $("radar-atlas").href="VENUS-01.html#"+site.id;
-      if(updateUrl&&radar)updateLink();
+      if(updateUrl&&layer==="radar")updateLink();
       $("radar-source").href=site.source;
       $("radar-source").textContent="NASA/JPL · "+(site.context||site.id)+" ↗";
       lat=overview?26:site.lat;lon=overview?14:normal(site.lon);
       flat=false;draw();
     }
+    const crossPlace=$("cross-place"),crossImage=$("cross-image"),crossPlot=$("cross-plot");
+    const crossOverlay=$("cross-overlay"),rightButton=$("cross-right"),markButton=$("cross-mark"),zoomButton=$("cross-zoom");
+    let crossZoom=true,crossMarked=true,crossRight=false,threshold,controls;
+    function crossVisibility(){
+      const loaded=crossImage.complete&&crossImage.naturalWidth>0;
+      crossOverlay.toggleAttribute("hidden",!loaded||!crossMarked);
+      $("cross-error").hidden=!crossImage.complete||loaded;
+    }
+    crossImage.onload=crossImage.onerror=crossVisibility;
+    function drawCross(){
+      const site=crossings[crossIndex],{width,height,axes}=site;
+      const x=site.x*width,y=site.y*height;
+      // Crop in corrected pixels. Clamp at the edges instead of moving the test point.
+      const w=crossZoom?Math.min(160,width):width,h=crossZoom?Math.min(160,height):height;
+      const left=Math.max(0,Math.min(x-w/2,width-w)),top=Math.max(0,Math.min(y-h/2,height-h));
+      crossPlot.style.aspectRatio=w+" / "+h;
+      Object.assign(crossImage.style,{left:-100*left/w+"%",top:-100*top/h+"%",width:100*width/w+"%",height:100*height/h+"%"});
+      const src=crossRight?site.rightImage:site.image;
+      if(crossImage.getAttribute("src")!==src)crossImage.src=src;
+      crossImage.loading="eager";
+      const look=crossRight?t("Gegenblick","Opposite look"):t("Linksblick","Left look");
+      crossImage.alt=site["name_"+lang]+" · Magellan FMAP · "+look;
+      crossOverlay.setAttribute("viewBox",[left,top,w,h].join(" "));
+      crossOverlay.replaceChildren();
+      for(const b of site.bars||[])addMark(crossOverlay,{
+        x1:b.x1*width,y1:b.y1*height,x2:b.x2*width,y2:b.y2*height
+      },"bar");
+      for(const axis of axes||[]){
+        // Bearings run clockwise from north. SVG y increases southwards.
+        const dx=Math.sin(axis*rad),dy=-Math.cos(axis*rad);
+        for(const sign of [-1,1])addMark(crossOverlay,{
+          x1:x+sign*8*dx,y1:y+sign*8*dy,x2:x+sign*29*dx,y2:y+sign*29*dy
+        });
+      }
+      crossVisibility();
+      toggle(markButton,crossMarked);toggle(zoomButton,crossZoom);toggle(crossPlot,crossZoom);
+      rightButton.hidden=!site.rightImage;
+      toggle(rightButton,crossRight);
+      const degrees=a=>a.toLocaleString(lang)+"°",size=w+" × "+h+" px";
+      $("cross-explain").hidden=!!site.bars;
+      $("bars-explain").hidden=!site.bars;
+      $("score-label").textContent=site.bars?t("obere Linie","upper line"):t("Graustufen","grey levels");
+      $("angle-label").textContent=site.bars?t("untere Linie","lower line"):t("Schnittwinkel","crossing angle");
+      if(site.bars){
+        const [upper,lower]=site.bars;
+        const km=b=>b.km.toLocaleString(lang,{maximumFractionDigits:1})+" km";
+        $("cross-score").textContent=km(upper);
+        $("cross-angle").textContent=km(lower);
+        $("cross-caption").textContent=look+" · "+size+t(" · Kontrast verstärkt · Von Hand markiert"," · Enhanced contrast · Marked by hand");
+        $("cross-result").textContent=t("Beide Linien sind kürzer als 4,5 km. Erst bei dieser Länge setzt die automatische Suche nach einzelnen Geraden ein.",
+          "Both lines are shorter than 4.5 km, the minimum length in the automatic search for individual straight lines.");
+        $("cross-control").textContent=t("Grün · Lernbeispiel aus Atla Regio, separat ausgewählt. Schon zwei Pixel seitlicher Versatz können den Kontrast umkehren.",
+          "Green · A separately selected example from Atla Regio. A sideways shift of just two pixels can reverse the contrast.");
+        return;
+      }
+      $("cross-caption").textContent=look+" · "+size+t(" · Kontrast verstärkt · Achsen "," · Enhanced contrast · Axes ")+
+        axes.map(degrees).join(" / ")+t(" ab Nord"," from north");
+      $("cross-angle").textContent=degrees(site.angle);
+      const score=crossRight?site.rightScore:site.score;
+      $("cross-score").textContent=score==null?"—":score.toLocaleString(lang);
+      const result=score==null?t("Datenlücke am Prüfpunkt.","Data gap at the test point."):
+        score>=threshold?t("Der schwächste Abschnitt erreicht die Schwelle von "+threshold+" Graustufen.",
+          "The weakest section meets the threshold of "+threshold+" grey levels."):
+          t("Der schwächste Abschnitt bleibt unter der Schwelle von "+threshold+" Graustufen.",
+            "The weakest section falls below the threshold of "+threshold+" grey levels.");
+      $("cross-result").textContent=(crossRight?
+        t("Prüfschablone im Gegenblick. Ort und Achsen bleiben gleich. ","Opposite look with the same test point and axes. "):"")+result;
+      const grade=site.rating[lang],n=site.exceed;
+      const contrast=site.score>=threshold?t("Schwelle erreicht","threshold met"):t("unter der Schwelle","below threshold");
+      const comparison=n?t(n+" von "+controls+" räumlich versetzten Prüfungen waren mindestens ebenso stark.",
+        n+" of "+controls+" shifted tests scored at least as high."):
+        t("Alle "+controls+" räumlich versetzten Prüfungen waren schwächer.","All "+controls+" shifted tests scored lower.");
+      $("cross-control").textContent=grade+t(" im Linksblick · "," in the left look · ")+contrast+". "+comparison+
+        t(" Kein Signifikanztest."," This is not a significance test.");
+    }
+    function showCross(i){
+      if(i!==crossIndex)crossRight=false;
+      crossIndex=i;
+      const site=crossings[i],grade=site.rating;
+      crossPlace.value=site.id;
+      $("cross-current").textContent=site["name_"+lang]+" · "+grade[lang]+" ↓";
+      $("cross-current").style.color=grade.hex;
+      $("cross-grade").style.setProperty("--dot",grade.hex);
+      $("cross-grade").textContent=grade[lang]+" · "+(site.bars?t("Lernbeispiel","Example"):
+        site.grade==="white"?t("Offene Frage","Open question"):
+        site.score>=threshold?t("Schwelle erreicht","Threshold met"):t("Vergleichsstelle","Reference point"));
+      const degrees=x=>Math.abs(x).toLocaleString(lang,{maximumFractionDigits:5})+"°";
+      $("cross-position").textContent=degrees(site.lat)+(site.lat<0?" S":" N")+" · "+degrees(site.lon)+t(" O"," E");
+      drawCross();
+      lat=site.lat;lon=normal(site.lon);flat=false;draw();
+      if(location.protocol==="file:")return;
+      const link=new URL(location.href);
+      for(const key of ["bild","spur"])link.searchParams.delete(key);
+      link.searchParams.set("kreuz",site.id);
+      link.hash="kreuzungen";
+      history.replaceState(history.state,"",link);
+      document.querySelector(".lang").search="?kreuz="+encodeURIComponent(site.id);
+    }
+    crossPlace.onchange=()=>showCross(crossPlace.selectedIndex);
+    $("atla-example").onclick=()=>{
+      const i=crossings.findIndex(row=>row.bars);
+      if(i<0)return;
+      crossZoom=true;crossMarked=true;showCross(i);
+      crossPlace.focus({preventScroll:true});
+      $("cross-panel").scrollIntoView({block:"nearest"});
+    };
+    markButton.onclick=()=>{crossMarked=!crossMarked;toggle(markButton,crossMarked);crossVisibility()};
+    crossPlot.onclick=zoomButton.onclick=()=>{crossZoom=!crossZoom;drawCross()};
+    rightButton.onclick=()=>{crossRight=!crossRight;drawCross()};
+    $("cross-current").onclick=e=>{
+      if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();crossPlace.focus();$("cross-panel").scrollIntoView()}
+    };
+
     function syncLayer(){
-      const next=!["#wasser","#kueste"].includes(location.hash);
-      if(radar&&!next)({lat,lon,flat}=waterPose);
-      if(!radar&&next)Object.assign(waterPose,{lat,lon,flat});
-      radar=next;
+      const next=["#wasser","#kueste"].includes(location.hash)?"water":
+        crossings.length&&["#kreuzungen","#cross-panel"].includes(location.hash)?"cross":"radar";
+      if(layer!=="water"&&next==="water")({lat,lon,flat}=waterPose);
+      if(layer==="water"&&next!=="water")Object.assign(waterPose,{lat,lon,flat});
+      layer=next;
       refreshWater();
       const section=$("wasser");
-      section.classList.toggle("radar-active",radar);
-      section.setAttribute("aria-labelledby",radar?"radar-title":"hydro-title");
-      section.querySelectorAll("[data-water]").forEach(el=>el.hidden=radar);
-      section.querySelectorAll("[data-radar]").forEach(el=>el.hidden=!radar);
-      $("radar-mode").setAttribute("aria-current",String(radar));
-      $("water-mode").setAttribute("aria-current",String(!radar));
-      if(radar){
-        pins.forEach(pin=>pin.hidden=true);
-        showImage(selected,selected===0,false);
-      }else{
-        radarPins.forEach(pin=>pin.hidden=true);
-        draw();
+      section.classList.toggle("radar-active",layer==="radar");
+      section.classList.toggle("cross-active",layer==="cross");
+      section.setAttribute("aria-labelledby",layer==="water"?"hydro-title":layer+"-title");
+      for(const [name,buttons] of [["water",pins],["radar",radarPins],["cross",crossPins]]){
+        const active=layer===name;
+        section.querySelectorAll("[data-"+name+"]").forEach(el=>el.hidden=!active);
+        $(name+"-mode").setAttribute("aria-current",String(active));
+        if(!active)buttons.forEach(pin=>pin.hidden=true);
       }
+      const link=new URL(location.href);
+      if(layer==="cross"){
+        const i=crossings.findIndex(s=>s.id===link.searchParams.get("kreuz"));
+        showCross(i<0?crossIndex:i);
+        return;
+      }
+      if(link.searchParams.has("kreuz")&&location.protocol!=="file:"){
+        link.searchParams.delete("kreuz");
+        history.replaceState(history.state,"",link);
+      }
+      document.querySelector(".lang").search="";
+      if(layer==="radar")showImage(selected,selected===0,false);
+      else draw();
     }
-    try{
-      const [response,lines,beta,traces]=await Promise.all(
-        ["ratings","lines","beta-lines","beta-trace"].map(name=>
-          fetch("media/radar/"+name+".json").then(r=>r.ok?r.json():{}).catch(()=>({}))));
-      lineIndex={...lines,...beta};
-      traceIndex=traces;
-      const data=response;
-      images=data.sites.map(site=>({...site,rating:data.scale.find(g=>g.key===site.grade)}));
-      if(!images.length||images.some(site=>!site.rating))throw Error("Radar rating");
-      for(const grade of data.scale){
+    function installPoints(name,rows,scale,buttons,choose){
+      const points=rows.map(site=>({...site,rating:scale.find(g=>g.key===site.grade)}));
+      if(!points.length||points.some(site=>!site.rating))throw Error("Invalid ratings: "+name);
+      for(const grade of scale){
         const label=document.createElement("span");
         label.style.setProperty("--dot",grade.hex);
         label.dataset.grade=grade.key;
-        label.title=grade["title_"+lang];
-        label.textContent=grade[lang]+" · "+images.filter(site=>site.grade===grade.key).length;
-        $("radar-key").append(label);
+        if(name==="radar")label.title=grade["title_"+lang];
+        label.textContent=grade[lang]+" · "+points.filter(site=>site.grade===grade.key).length;
+        $(name+"-key").append(label);
       }
-      images.forEach((site,i)=>{
+      points.forEach((site,i)=>{
         const pin=document.createElement("button"),grade=site.rating;
-        pin.type="button";pin.className="radar-pin";pin.hidden=true;
+        pin.type="button";pin.className=name+"-pin";pin.hidden=true;
         pin.dataset.id=site.id;pin.dataset.grade=site.grade;
         pin.style.setProperty("--dot",grade.hex);
         pin.title=site["name_"+lang]+" · "+grade[lang];
         pin.setAttribute("aria-label",pin.title);
-        pin.onclick=()=>showImage(i);
-        radarPins.push(pin);pane.append(pin);
-        places.add(new Option(grade[lang]+" · "+site["name_"+lang],site.id));
+        pin.onclick=()=>choose(i);
+        buttons.push(pin);pane.append(pin);
+        $(name+"-place").add(new Option(grade[lang]+" · "+site["name_"+lang],site.id));
       });
+      return points;
+    }
+    try{
+      const [data,lines,beta,traces,checks]=await Promise.all(
+        ["ratings","lines","beta-lines","beta-trace","crossings"].map(name=>
+          fetch("media/radar/"+name+".json").then(r=>r.ok?r.json():{}).catch(()=>({}))));
+      lineIndex={...lines,...beta};
+      traceIndex=traces;
+      images=installPoints("radar",data.sites,data.scale,radarPins,showImage);
+      if(checks.sites?.length){
+        try{
+          ({threshold,controls}=checks);
+          $("atla-example").hidden=!checks.example;
+          const rows=checks.example?[...checks.sites,checks.example]:checks.sites;
+          crossings=installPoints("cross",rows,data.scale,crossPins,showCross);
+          $("cross-mode").hidden=false;
+        }catch(error){console.warn("Crossing index unavailable",error)}
+      }
       for(const [id,label] of [["BETA-N",t("Nord","North")],["PIA00205",t("Start","Start")],
                                ["BETA-E",t("Ost","East")],["BETA-SE",t("Südost","SE")]]){
         const i=images.findIndex(s=>s.id===id);
@@ -451,9 +588,9 @@ const venusTerrain=(async function(){
       places.onchange=()=>showImage(places.selectedIndex);
       document.querySelector(".layer-links").hidden=false;
       window.addEventListener("hashchange",()=>{
-        if(["#radar","#wasser","#kueste",""].includes(location.hash))syncLayer();
+        if(["#radar","#kreuzungen","#cross-panel","#wasser","#kueste",""].includes(location.hash))syncLayer();
       });
-      window.addEventListener("resize",()=>{if(radar)queue()});
+      window.addEventListener("resize",()=>{if(layer!=="water")queue()});
       syncLayer();
     }catch(error){
       document.querySelector(".radar-link").href="VENUS-01.html";

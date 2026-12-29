@@ -43,8 +43,21 @@ The original embedded JPEG is unchanged. “Home” is our own name for the star
 - All four trace previews share the reference latitude of the starting window. Each uses 768 × 512 samples for display with a 1% contrast stretch at each end. The [113° projection and local sections](../research/beta/results.json) are distinct from the [trained detector's proposals](media/radar/beta-lines.json). New GTDR heights use the original 4,641 m elevation grid at each centre. The offline atlas uses lossless WebP and a compact Base85 text representation for measurement grids.
 - [Joined radar view](media/beta-verlauf.png) · NASA/JPL Magellan and USGS FMAP, left look. The lower half of BETA-N sits above the upper half of the PIA00205 measurement window. Both full widths represent about 57.6 km. Coloured lines use the normalized coordinates from [the trace results](../research/beta/results.json). The dotted seam is a guide.
 
+## Mustersuche / Pattern search
+
+Magellan, NASA/JPL und USGS Astrogeology · [Linksblick](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m) und [Gegenblick](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_right_look_global_mosaic_75m). Die Ansicht verwendet 20 originale Radarfenster und zwei zusätzliche Blickrichtungen. In `media/radar/crossings/` liegen unveränderte PNG-Kopien für die Website. Der Browser passt Seitenverhältnis und Kontrast für die Anzeige an. [Datenquellen und Prüfsummen](../research/crossings/run.json).
+
+The map uses 20 registered FMAP windows and two opposite looks. The PNG copies retain the original samples. Aspect correction, enhanced contrast and coloured overlays are for display. The Atla pair was selected visually and is separate from the automated test. [Method](../research/crossings/).
+
 ## Für Hans Jelitto / For Hans Jelitto
 
 `media/hamburg.svg` · Die Himmelskarte ist eine eigene Berechnung für Hamburg am 19. März 2026 um 19:30 MEZ, eine frei gewählte Abendstunde. / Original chart for Hamburg at an illustrative time, 19 March 2026, 18:30 UTC. Planet positions via PyEphem 4.2. Stellar coordinates from the Yale Bright Star Catalogue via [Bretton Wade’s JSON conversion](https://github.com/brettonw/YaleBrightStarCatalog/tree/abffb3b7223ae37e879b0a3ff5b49ad06aed5576), © 2016 Bretton Wade, [MIT](https://github.com/AlexanderR1991/VENUS/blob/main/research/jelitto/LICENSE-bsc5.txt). [Berechnung / method](https://github.com/AlexanderR1991/VENUS/tree/main/research/jelitto#hamburg).
 
 `media/jelitto.json` · Bearbeitung von [Hans Jelittos Publikationsliste](https://pyramiden-jelitto.de/Publication-list%2BCV-Hans-Jelitto.pdf), Januar 2026. Neue Ordnung, Kurzbeschreibungen und zusätzliche Verweise von VENUS. / VENUS adapted Hans Jelitto’s January 2026 list with new descriptions, grouping and additional links. Original list and adapted index under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). External publications retain their own terms.
+
+## 3D-Welt · 3D world
+
+- [GIZA 07, TERRA, SRTM über CNES/CARS und Rechenweg](../research/plateau/README.md). Idealised solids on a locally blended modern elevation grid. [Cheops survey](../research/plateau/cheops.md), [Barsanti and the Zawyet excavation](../research/plateau/wanne.md), [pyramid geometry](../research/plateau/form.md).
+- [Nile Delta sources and attribution](../research/plateau/nil.md). Natural Earth, Mapzen Terrain Tiles, ETOPO1 (NOAA), SRTM and GMTED2010 (USGS). The relief is exaggerated 20×. The branch lines indicate modern geography.
+- [Three.js 0.160.1](https://www.npmjs.com/package/three/v/0.160.1) · [MIT licence](vendor/three-LICENSE.txt). Unmodified build served locally. The software renderer in `software.js` uses the same scene data.
+- [Detailed excavation viewer from Vera](https://github.com/AlexanderR1991/Vera/tree/bd0b523febe7e534dd1c1f30cfd86ea595f6b7c7/public/research/zawyet) · AlexanderR1991. Geometry, renderings, textures and six viewpoints at the cited revision. VENUS adds return navigation. This separate view loads on demand.

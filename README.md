@@ -1,6 +1,8 @@
-# VENUS · Atlas 01
+# VENUS · Von Gizeh zur Venus
 
-[**Hat jemand ein Teleskop?**](https://alexanderr1991.github.io/VENUS/) · [Unsere Geschichte](https://alexanderr1991.github.io/VENUS/#geschichte) · [Zuhause 🏠](https://alexanderr1991.github.io/VENUS/#zuhause) · [English](https://alexanderr1991.github.io/VENUS/en.html)
+[**Das Plateau in 3D**](https://alexanderr1991.github.io/VENUS/) · [Nildelta](https://alexanderr1991.github.io/VENUS/#nil) · [Granitwanne](https://alexanderr1991.github.io/VENUS/#zawyet/vessel) · [Cheops im Schnitt](https://alexanderr1991.github.io/VENUS/#cheops) · [Planetenvergleich](https://alexanderr1991.github.io/VENUS/#planeten) · [Alle Modelle und Quellen](research/plateau/)
+
+[**Hat jemand ein Teleskop?**](https://alexanderr1991.github.io/VENUS/suche.html) · [Unsere Geschichte](https://alexanderr1991.github.io/VENUS/#geschichte) · [Zuhause 🏠](https://alexanderr1991.github.io/VENUS/#zuhause) · [English](https://alexanderr1991.github.io/VENUS/en.html)
 
 [**Für Hans Jelitto · 1955–2026**](https://alexanderr1991.github.io/VENUS/jelitto.html) · [Seine Arbeiten](research/jelitto/) · [Drei Rechnungen](research/jelitto/rechnung.md)
 

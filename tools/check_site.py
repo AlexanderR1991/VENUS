@@ -46,7 +46,9 @@ assert survey["counts"]["310"]["all"]["coast"][:2]==[102,10]
 assert survey["counts"]["310"]["all"]["inland"][:2]==[32,3]
 
 if "--live" in sys.argv:
-    for asset in ["index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
+    for asset in ["suche.html", "search.html", "journey.css", "journey.js", "stations.js",
+                  "plateau-data.js", "plateau.js", "cheops.js", "zawyet.js", "nile.js", "software.js",
+                  "vendor/three.module.min.js", "vendor/three-LICENSE.txt", "index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
                   "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
                   "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
@@ -157,6 +159,75 @@ def check_jelitto(p, w, lang):
     assert p.evaluate("document.documentElement.scrollWidth") <= w
     print('Jelitto · sky, catalogue and Venus ratios', w, lang)
 
+def check_world(p,w,lang):
+    de=lang=="index"
+    home=base+("" if de else "en.html")
+    study="suche.html" if de else "search.html"
+    assert p.goto(home).ok
+    model=p.locator("#model")
+    expect(model).to_have_attribute("data-scene","gizeh",timeout=20000)
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+    assert p.locator("#pins [data-pin^=p]:visible").count()==3
+    assert p.locator("#welt a[data-scene]").count()==7
+    assert p.locator("#reise article").count()==4
+    assert p.locator("#reise .tribute a").first.get_attribute("href")==("jelitto.html" if de else "jelitto-en.html")
+    expect(p.locator("#extras")).to_contain_text("0,224" if de else "0.224")
+    assert p.locator("header a[href$='#radar']").get_attribute("href")==study+"#radar"
+    # Test the actual 3D math against the historical inputs, independently of display copy.
+    a,b,c=p.evaluate("""async () => {
+      const {forms}=await import('./plateau-data.js')
+      const {difference}=await import('./plateau.js')
+      return [Math.hypot(forms[1].x,forms[1].z),difference(1),difference(2)]
+    }""")
+    assert abs(a-486.8775)<.001 and abs(b-.084151)<.00001 and abs(c+39.696026)<.00001
+    if w in (1366,390,1280,320):
+        def switch(scene):
+            p.locator('a[data-scene="'+scene+'"]').click()
+            expect(model).to_have_attribute("data-scene",scene)
+            assert p.evaluate("document.documentElement.scrollWidth")<=w
+        angle=p.locator("#azimuth").get_attribute("style")
+        model.press("ArrowRight")
+        expect(p.locator("#azimuth")).not_to_have_attribute("style",angle)
+        p.locator('#sources [href="#gizeh/spiegel"]').click()
+        expect(p.locator("#extras")).to_contain_text("0,297" if de else "0.297")
+        switch("nil")
+        p.locator("[data-pin=fork]").click()
+        expect(p.locator("#sources a").first).to_have_attribute("href","https://www.nature.com/articles/s43247-024-01379-7")
+        p.locator("[data-pin=zawyet]").click()
+        expect(model).to_have_attribute("data-scene","zawyet")
+        p.locator("#extras a").click()
+        p.locator("#lid").click()
+        expect(p.locator("#lid")).to_have_attribute("aria-pressed","true")
+        p.locator("#lid").click()
+        expect(p.locator("#lid")).to_have_attribute("aria-pressed","false")
+        switch("cheops")
+        p.select_option("#station","cheops/king")
+        expect(p.locator("#language")).to_have_js_property("href",base+("en.html" if de else "index.html")+"#cheops/king")
+        assert p.locator("#sources a").first.get_attribute("href").endswith("cheops.md#kammer")
+        switch("form")
+        expect(p.locator("#remaining")).to_contain_text("87,5" if de else "87.5")
+        p.locator("#cut").fill("0")
+        expect(p.locator("#remaining")).to_contain_text("100")
+        p.locator("#cut").fill("100")
+        expect(p.locator("#remaining")).to_have_text("0 % Volumen übrig" if de else "0% of volume left")
+        switch("planeten")
+        expect(p.locator("#extras")).to_contain_text("-39,696" if de else "-39.696")
+        switch("terra")
+        assert p.locator("[data-pin^=r]:visible").count()==3
+        p.locator("#north").click()
+        p.locator("#expand").click()
+        p.keyboard.press("Escape")
+        expect(p.locator("#expand")).to_have_attribute("aria-pressed","false")
+        switch("gizeh")
+        assert p.evaluate("document.documentElement.scrollWidth")<=w
+    print("3D ·",w,lang,model.get_attribute("data-renderer"))
+    if w in (1366,1280):
+        p.goto(home+"?bild=BETA-N&spur=1#radar",wait_until="commit")
+        p.wait_for_url(base+study+"?bild=BETA-N&spur=1#radar")
+        expect(p.locator("#radar-place")).to_have_value("BETA-N")
+        p.locator("#beta-trace").wait_for()
+
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
     for w,h,lang in [(1366,820,"index"),(390,850,"index"),(320,800,"index"),(1280,790,"en"),(768,900,"en"),(940,810,"index")]:
@@ -164,7 +235,8 @@ with sync_playwright() as pw:
         p.set_default_timeout(15000)
         errors=[]
         p.on("pageerror",lambda e: errors.append(str(e)))
-        assert p.goto(base+("en.html" if lang=="en" else "")).ok
+        check_world(p,w,lang)
+        assert p.goto(base+("search.html" if lang=="en" else "suche.html")).ok
         p.locator("#radar-place option").first.wait_for(state="attached")
         p.locator("main img").evaluate_all("(els)=>Promise.all(els.map(e=>{e.loading='eager';return e.decode()}))")
         print("TESTED",w,lang,p.title(),p.evaluate("document.documentElement.scrollWidth"))

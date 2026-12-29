@@ -1,0 +1,243 @@
+{
+  "schema": "venus-survey-v1",
+  "grid": "fmap75-band-v1",
+  "epoch": "8ebeed49bc341d4932e2356798ac260d6375090e8650dcf59d71e68d9d353bfc",
+  "version": {
+    "grid": "fmap75-band-v1",
+    "source": "25a2813076a1a37f4aa0dc5436022be7a744a4bdab085177381a570fc24c4143",
+    "algorithms": {
+      "pyramid-grid-v1": "88ebba9c0eb755e8a12c34f9bbc97e4e4702ae6fb3ac8f470562beef10f5f6f8",
+      "refine-v1-paired": "cfb09ea69e8d1c06b1def4109ca3a645047c1a8015b16d9d9dac109c127203e0",
+      "module-rows-3": "0a795e146171dc8f786fa70a8def6f1866b67309e0a73c807f72a9721a874717"
+    }
+  },
+  "source": "atlas/sources.json",
+  "shape": [
+    230948,
+    506928
+  ],
+  "rowHeight": 768,
+  "batchSize": 8,
+  "algorithms": [
+    "pyramid-grid-v1",
+    "refine-v1-paired",
+    "module-rows-3",
+    "refine-v1-single"
+  ],
+  "commands": {
+    "status": "python -m tools.survey status",
+    "view": "python -m tools.survey show --id A19",
+    "next": "python -m tools.survey next",
+    "workOne": "python -m tools.survey work --download --jobs 2",
+    "rebuild": "python -m tools.survey build",
+    "validate": "python -m tools.survey check"
+  },
+  "catalogueLayout": "[x, y, width, height] in source pixels from upper left, half-open",
+  "limits": {
+    "pyramid": 0.65,
+    "grid": 0.65,
+    "moduleCorrelation": 0.82,
+    "moduleMargin": 0.18
+  },
+  "legacyEpoch": null,
+  "legacySemantics": "Named method, no backdated build fingerprint",
+  "ledger": "research/survey/windows.jsonl",
+  "history": "research/survey/history.json",
+  "historicalEntries": 42,
+  "standardArea": {
+    "windows": 116,
+    "viewStates": {
+      "complete": 163,
+      "not_scanned": 18,
+      "fixed_only": 10,
+      "partial": 39,
+      "no_data": 2
+    },
+    "pairsWithSharedPixels": 86,
+    "attemptedPairs": 88,
+    "validPixels": 129689266,
+    "areaKm2": 729502,
+    "pairedAreaKm2": 535401,
+    "pairedTests": 839914,
+    "pairPass": 0,
+    "gridHits": 0,
+    "standardHits": 3,
+    "refineHits": 7,
+    "refineConfirmed": 0,
+    "moduleTests": 35488849,
+    "moduleHits": 1,
+    "moduleConfirmed": 0,
+    "percent": 0.15854859
+  },
+  "legacy": {
+    "windows": 92,
+    "viewStates": {
+      "complete": 129,
+      "not_scanned": 18,
+      "fixed_only": 10,
+      "partial": 27
+    },
+    "pairsWithSharedPixels": 64,
+    "attemptedPairs": 64,
+    "validPixels": 101481413,
+    "areaKm2": 570833,
+    "pairedAreaKm2": 403986,
+    "pairedTests": 622065,
+    "pairPass": 0,
+    "gridHits": 0,
+    "standardHits": 3,
+    "refineHits": 7,
+    "refineConfirmed": 0,
+    "moduleTests": 26203013,
+    "moduleHits": 1,
+    "moduleConfirmed": 0
+  },
+  "canonical": {
+    "windows": 24,
+    "viewStates": {
+      "complete": 34,
+      "no_data": 2,
+      "partial": 12
+    },
+    "pairsWithSharedPixels": 22,
+    "attemptedPairs": 24,
+    "validPixels": 28207853,
+    "areaKm2": 158669,
+    "pairedAreaKm2": 131415,
+    "pairedTests": 217849,
+    "pairPass": 0,
+    "gridHits": 0,
+    "standardHits": 0,
+    "refineHits": 0,
+    "refineConfirmed": 0,
+    "moduleTests": 9285836,
+    "moduleHits": 0,
+    "moduleConfirmed": 0
+  },
+  "excludedFromArea": [],
+  "previousEpochs": [],
+  "canonicalPlan": {
+    "jobs": 8713,
+    "completedJobs": 3,
+    "pendingJobs": 8710,
+    "tiles": 68627,
+    "completedTiles": 24,
+    "remainingTiles": 68603,
+    "completed": [
+      "B078-168",
+      "B078-176",
+      "B078-184"
+    ],
+    "next": {
+      "job": "B078-192",
+      "epoch": "8ebeed49bc341d4932e2356798ac260d6375090e8650dcf59d71e68d9d353bfc",
+      "windows": [
+        {
+          "id": "V078-192",
+          "window": [
+            391872,
+            59904,
+            2041,
+            768
+          ]
+        },
+        {
+          "id": "V078-193",
+          "window": [
+            393913,
+            59904,
+            2041,
+            768
+          ]
+        },
+        {
+          "id": "V078-194",
+          "window": [
+            395954,
+            59904,
+            2041,
+            768
+          ]
+        },
+        {
+          "id": "V078-195",
+          "window": [
+            397995,
+            59904,
+            2041,
+            768
+          ]
+        },
+        {
+          "id": "V078-196",
+          "window": [
+            400036,
+            59904,
+            2041,
+            768
+          ]
+        },
+        {
+          "id": "V078-197",
+          "window": [
+            402077,
+            59904,
+            2041,
+            768
+          ]
+        },
+        {
+          "id": "V078-198",
+          "window": [
+            404118,
+            59904,
+            2041,
+            768
+          ]
+        },
+        {
+          "id": "V078-199",
+          "window": [
+            406159,
+            59904,
+            2041,
+            768
+          ]
+        }
+      ],
+      "run": "python -m tools.survey_worker B078-192 --download --jobs 2",
+      "check": "python -m tools.survey_worker B078-192 --check --jobs 2"
+    }
+  },
+  "evidenceSHA256": {
+    "atlas/sources.json": "99f91c08f59a798d95a2cc4cd3883eaf1fa1a3ed93e30d9b56ada3a2ccf73c12",
+    "research/layers/run.json": "460e24fd28acc5e1509856b095686cd7e625530e3bb1a8dd8a5a02ecce882859",
+    "research/paired/T13.json": "1a02f6bb92feaf05f61e4cd0cdbfbc72aa769e4ee5b8abfdd1606d258b90b157",
+    "research/paired/artemis-run.json": "ac15c0f04818d05fd0e78e48b5599ab4027f28ca77bed800530f6baeb90a193a",
+    "research/paired/artemis.json": "ce0b6bb1a3289c6462729b4c60969ba133eba9cc6eb0cb6ff33f05dfd8ac56e3",
+    "research/paired/tellus-north-run.json": "de8e0a09408602ec38aa8be8af93feb79d25ca4f4b023d58270f041e3461dcb3",
+    "research/paired/tellus-north.json": "a009b47369f8c3b1920e4efbe155394bad26a9d835b6afe2f10397e3053a05c1",
+    "research/paired/tellus-run.json": "16fcc3e16af4bc60eb0313d443facf9b5394f30f097ad0e590b7fd84aac2feb1",
+    "research/paired/tellus.json": "98f2340e10d432ee16ad491ed10dcb8484cdf4c1147b844e37cb3e2b57ca12d2",
+    "research/refine/paired.json": "a72bc9def63ce02f01df89ed53f44a897a772ddc56769c550fda0317cd6b1382",
+    "research/structure/modules.json": "291b7c4cd5e76e57e17bea591561cf84f740346a86896b5c5d50dea14be9b2a2",
+    "research/structure/north-results.json": "c546ad7b9e4c08bfa44130b656f6545aebf9b039f17c275d1e192a88647f014e",
+    "research/structure/stereo.json": "f87e98ae2244c54aef5f1efc91432563b6e9c5ea9137a7bc816847e691e9b9ac",
+    "research/survey/A19.md": "25d2f8897afa9654965ac63d5c214680c343dda0ff6ed3e3802fdfeb2ad3de06",
+    "research/survey/alpha.json": "5b658a476f1081c3560b25fcd5d56c48afdc17c160e4a4a51c3a33848551af79",
+    "research/survey/band-seams.json": "c1ed6a08a267dc265e4ac29600f9bae7cc90c064f0905aeb1b00ede2d9c53ab1",
+    "research/survey/history.json": "fd4af399abfe750ff0fa5e67eef5fd6215e319fba99466822d02d8adb7729aca",
+    "research/survey/module-replay.json": "1a4f842206094e1d139f9613942b2c3249e0d07e34d2ddabe19159aa864470e1",
+    "research/survey/runs/B078-168-8ebeed49bc341d49.json": "bc548c5b1737bfc939f3c880623284f81e45296346e4bbbcd03b645093e95548",
+    "research/survey/runs/B078-176-8ebeed49bc341d49.json": "d0357eaa284b97c7bd65d91091a427fe88f9d3d23b3c5485b98df1d35e23f724",
+    "research/survey/runs/B078-184-8ebeed49bc341d49.json": "476218f7cb5e6012f1e945b1b682d41afc14ee8fa72b795237386fa375909c57",
+    "research/survey/single-replay.json": "07c6a5e2f77ff3ef47acf40cc897ba6f67493063871aa17c44dfd08848e1bc3c"
+  },
+  "ledgerSHA256": "238c4e0b2bd2aa9b06fd410c38f5cbeec4e18f0636840886408b82599abc9198",
+  "limitations": [
+    "Grid jobs tile the Left/Right FMAP product only. The poles extend beyond it.",
+    "Completion records an attempted input, not full detection at every scale.",
+    "Legacy rectangles do not close canonical jobs. Overlaps await union masks.",
+    "An absent view is not a negative result. Do not sum historical tests or areas."
+  ]
+}

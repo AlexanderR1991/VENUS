@@ -1,0 +1,90 @@
+[
+  {
+    "id": "TN01",
+    "window": [
+      369359,
+      60805,
+      2021,
+      768
+    ],
+    "Left": "5027f1fc6277c21c35b9dd51125fa2e2a224bea1d92b741c0f3485e025df54cf",
+    "Right": "050af4fb2f03e8cc4b6bd3d4f21bad38bece987824b7dbb4ff4345d9778543f9"
+  },
+  {
+    "id": "TN02",
+    "window": [
+      371380,
+      60805,
+      2021,
+      768
+    ],
+    "Left": "514c686bfd6d0d8f50a48ff6089524be0b6cbe048e0e7f7bf315364d14dcb25d",
+    "Right": "d6f3fcfd951252cc196c52a9ff1a8d5025bdee8d3e67332fa9cbe5d06d96bd01"
+  },
+  {
+    "id": "TN03",
+    "window": [
+      373401,
+      60805,
+      2021,
+      768
+    ],
+    "Left": "4d3f54f5b2003058f0a9827a059960af4107378171f2ee6b8f8804c1a6a43857",
+    "Right": "63c555dfed00d9562f1ef2379f6e2d43a29d038514f4918f33bc7c41ba4c24af"
+  },
+  {
+    "id": "TN04",
+    "window": [
+      375422,
+      60805,
+      2021,
+      768
+    ],
+    "Left": "243ad37181cb972e92b5c1f93e45a61ce2f392af528fe6220963b71eae23209b",
+    "Right": "9c7097c564784f2ae92d32ce25bfeda74f73dbf7021e56e973c62a8dd27101ea"
+  },
+  {
+    "id": "TN05",
+    "window": [
+      377443,
+      60805,
+      2021,
+      768
+    ],
+    "Left": "04154a3555221b5c44739ce16a870df3b76fbea3add4507e6a52eb8737ec9021",
+    "Right": "ca9582df98e3f580f3c35b4d1182d20787ea2c5c8549b8255a3f9390a752b595"
+  },
+  {
+    "id": "TN06",
+    "window": [
+      379464,
+      60805,
+      2021,
+      768
+    ],
+    "Left": "5d3c4e611c0eb3444bb0c5a66d81af1cbb80c84a4a183ef6aa0e4cb133c908de",
+    "Right": "101059ddb0014dcc29755dd5ac8dc1855e0289c60bdb346fc93b255e35d868aa"
+  },
+  {
+    "id": "TN07",
+    "window": [
+      381485,
+      60805,
+      2021,
+      768
+    ],
+    "Left": "1f2c85f796d163c1f1e1ba12fc20d14026176beb9d73df1977b2499aec0b1d0d",
+    "Right": "8a60124b505d34d5804433b3482f65a005b3a273a6ae2af50bab9b8508d5aede"
+  },
+  {
+    "id": "TN08",
+    "window": [
+      383506,
+      60805,
+      2021,
+      768
+    ],
+    "Left": "a4c6a36fb05acbdcf6c7883c245b25d9a14b6157205578eb2ada29ce04714c51",
+    "Right": "75fe4be0d333841a0100aa85666369cc9ff78f378d67eaeb7713321e02c8c128"
+  }
+]

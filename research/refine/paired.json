@@ -1,0 +1,4955 @@
+{
+  "method": "refine-v1-paired",
+  "seed_min": 0.4,
+  "limit": 0.65,
+  "offset": 0.04,
+  "stretch": 0.075,
+  "turn": 4,
+  "min_pass": 3,
+  "min_centres": 2,
+  "numpy": "2.2.6",
+  "opencv": "4.12.0",
+  "pillow": "11.3.0",
+  "pattern": "A",
+  "amplitude": 20,
+  "totals": {
+    "original": {
+      "windows": 56,
+      "proposals": 541840,
+      "seeds": 14213,
+      "neighbourhoods": 10844,
+      "poses": 769143,
+      "single_pass": 11,
+      "stable": 2,
+      "missing": 0,
+      "baseline_reports": 1,
+      "baseline_passed": 0,
+      "baseline_windows": 1,
+      "baseline_fixed": 0,
+      "refined_reports": 3,
+      "refined_passed": 0,
+      "refined_windows": 3,
+      "refined_fixed": 0
+    },
+    "injected": {
+      "windows": 56,
+      "proposals": 546013,
+      "seeds": 14500,
+      "neighbourhoods": 10921,
+      "poses": 775137,
+      "single_pass": 25,
+      "stable": 12,
+      "missing": 0,
+      "baseline_reports": 74,
+      "baseline_passed": 53,
+      "baseline_looks": 73,
+      "baseline_both_detected": 28,
+      "baseline_either": 45,
+      "baseline_fixed": 28,
+      "baseline_unmatched": 1,
+      "refined_reports": 86,
+      "refined_passed": 56,
+      "refined_looks": 83,
+      "refined_both_detected": 34,
+      "refined_either": 49,
+      "refined_fixed": 30,
+      "refined_unmatched": 3
+    }
+  },
+  "tellus": {
+    "original": {
+      "windows": 24,
+      "proposals": 253194,
+      "seeds": 8740,
+      "neighbourhoods": 6503,
+      "poses": 461934,
+      "single_pass": 8,
+      "stable": 1,
+      "missing": 0,
+      "baseline_reports": 1,
+      "baseline_passed": 0,
+      "baseline_windows": 1,
+      "baseline_fixed": 0,
+      "refined_reports": 2,
+      "refined_passed": 0,
+      "refined_windows": 2,
+      "refined_fixed": 0
+    },
+    "injected": {
+      "windows": 24,
+      "proposals": 254819,
+      "seeds": 8899,
+      "neighbourhoods": 6547,
+      "poses": 465363,
+      "single_pass": 17,
+      "stable": 7,
+      "missing": 0,
+      "baseline_reports": 26,
+      "baseline_passed": 14,
+      "baseline_looks": 25,
+      "baseline_both_detected": 8,
+      "baseline_either": 17,
+      "baseline_fixed": 8,
+      "baseline_unmatched": 1,
+      "refined_reports": 33,
+      "refined_passed": 16,
+      "refined_looks": 31,
+      "refined_both_detected": 13,
+      "refined_either": 18,
+      "refined_fixed": 9,
+      "refined_unmatched": 2
+    }
+  },
+  "artemis": {
+    "original": {
+      "windows": 32,
+      "proposals": 288646,
+      "seeds": 5473,
+      "neighbourhoods": 4341,
+      "poses": 307209,
+      "single_pass": 3,
+      "stable": 1,
+      "missing": 0,
+      "baseline_reports": 0,
+      "baseline_passed": 0,
+      "baseline_windows": 0,
+      "baseline_fixed": 0,
+      "refined_reports": 1,
+      "refined_passed": 0,
+      "refined_windows": 1,
+      "refined_fixed": 0
+    },
+    "injected": {
+      "windows": 32,
+      "proposals": 291194,
+      "seeds": 5601,
+      "neighbourhoods": 4374,
+      "poses": 309774,
+      "single_pass": 8,
+      "stable": 5,
+      "missing": 0,
+      "baseline_reports": 48,
+      "baseline_passed": 39,
+      "baseline_looks": 48,
+      "baseline_both_detected": 20,
+      "baseline_either": 28,
+      "baseline_fixed": 20,
+      "baseline_unmatched": 0,
+      "refined_reports": 53,
+      "refined_passed": 40,
+      "refined_looks": 52,
+      "refined_both_detected": 21,
+      "refined_either": 31,
+      "refined_fixed": 21,
+      "refined_unmatched": 1
+    }
+  },
+  "records": [
+    {
+      "id": "T01",
+      "seed": 427107,
+      "target": [
+        1098,
+        302,
+        44,
+        23.082752803973992
+      ],
+      "original": {
+        "counts": {
+          "proposals": 13151,
+          "seeds": 300,
+          "neighbourhoods": 247,
+          "poses": 17505,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 13193,
+          "seeds": 305,
+          "neighbourhoods": 249,
+          "poses": 17613,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1097.5,
+              "y": 301.5,
+              "side_px": 46,
+              "deg": 26.792,
+              "via": "interior",
+              "score": 0.7,
+              "lat": 40.058438,
+              "lon_e": 71.931189,
+              "side_km": 3.45,
+              "primary": 0.7,
+              "opposite": 0.44828,
+              "joint": 0.44828
+            }
+          ],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "T02",
+      "seed": 427108,
+      "target": [
+        268,
+        614,
+        44,
+        52.044956853511565
+      ],
+      "original": {
+        "counts": {
+          "proposals": 10750,
+          "seeds": 280,
+          "neighbourhoods": 219,
+          "poses": 15885,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 10821,
+          "seeds": 286,
+          "neighbourhoods": 222,
+          "poses": 16101,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 268.5,
+              "y": 614.5,
+              "side_px": 40,
+              "deg": 51.692,
+              "via": "interior",
+              "score": 0.88384,
+              "lat": 39.836158,
+              "lon_e": 72.586578,
+              "side_km": 3.0,
+              "primary": 0.88383,
+              "opposite": 0.34483,
+              "joint": 0.34483
+            }
+          ],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "seed": 427109,
+      "target": [
+        517,
+        175,
+        50,
+        32.00809645619615
+      ],
+      "original": {
+        "counts": {
+          "proposals": 11751,
+          "seeds": 366,
+          "neighbourhoods": 284,
+          "poses": 19869,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 11817,
+          "seeds": 381,
+          "neighbourhoods": 288,
+          "poses": 20112,
+          "single_pass": 1,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 0,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 515.42,
+              "y": 175.42,
+              "side_px": 48.1,
+              "deg": 36.227,
+              "via": "refine",
+              "score": 0.7,
+              "lat": 40.147976,
+              "lon_e": 74.239345,
+              "side_km": 3.6075,
+              "primary": 0.7,
+              "opposite": 0.62069,
+              "joint": 0.62069
+            }
+          ],
+          "Right": [
+            {
+              "x": 517.5,
+              "y": 177.5,
+              "side_px": 52,
+              "deg": 29.538,
+              "via": "interior",
+              "score": 0.74376,
+              "lat": 40.146498,
+              "lon_e": 74.241273,
+              "side_km": 3.9,
+              "primary": 0.74376,
+              "opposite": 0.51724,
+              "joint": 0.51724
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "seed": 427110,
+      "target": [
+        1115,
+        432,
+        60,
+        56.10692567630732
+      ],
+      "original": {
+        "counts": {
+          "proposals": 17145,
+          "seeds": 745,
+          "neighbourhoods": 564,
+          "poses": 39879,
+          "single_pass": 1,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 17209,
+          "seeds": 768,
+          "neighbourhoods": 575,
+          "poses": 40743,
+          "single_pass": 1,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_looks": 0,
+          "baseline_both_detected": 0,
+          "baseline_either": 0,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_looks": 0,
+          "refined_both_detected": 0,
+          "refined_either": 0,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "T05",
+      "seed": 427111,
+      "target": [
+        695,
+        402,
+        48,
+        21.532732175270777
+      ],
+      "original": {
+        "counts": {
+          "proposals": 13688,
+          "seeds": 419,
+          "neighbourhoods": 323,
+          "poses": 23328,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 13748,
+          "seeds": 430,
+          "neighbourhoods": 328,
+          "poses": 23733,
+          "single_pass": 1,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_looks": 0,
+          "baseline_both_detected": 0,
+          "baseline_either": 0,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_looks": 0,
+          "refined_both_detected": 0,
+          "refined_either": 0,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "T06",
+      "seed": 427112,
+      "target": [
+        200,
+        129,
+        34,
+        8.80204124621804
+      ],
+      "original": {
+        "counts": {
+          "proposals": 14761,
+          "seeds": 598,
+          "neighbourhoods": 411,
+          "poses": 29412,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 14815,
+          "seeds": 606,
+          "neighbourhoods": 413,
+          "poses": 29574,
+          "single_pass": 1,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 1,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 200.5,
+              "y": 128.5,
+              "side_px": 33,
+              "deg": 3.541,
+              "via": "interior",
+              "score": 0.68966,
+              "lat": 40.181296,
+              "lon_e": 78.219032,
+              "side_km": 2.475,
+              "primary": 0.68966,
+              "opposite": 0.51724,
+              "joint": 0.51724
+            }
+          ],
+          "Right": [
+            {
+              "x": 199.18,
+              "y": 129.82,
+              "side_px": 33.0,
+              "deg": 12.863,
+              "via": "refine",
+              "score": 0.75862,
+              "lat": 40.180359,
+              "lon_e": 78.217808,
+              "side_km": 2.475,
+              "primary": 0.75862,
+              "opposite": 0.72888,
+              "joint": 0.72888
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T07",
+      "seed": 427113,
+      "target": [
+        650,
+        436,
+        40,
+        18.13189512071147
+      ],
+      "original": {
+        "counts": {
+          "proposals": 15505,
+          "seeds": 530,
+          "neighbourhoods": 392,
+          "poses": 27540,
+          "single_pass": 2,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_windows": 1,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": [
+            {
+              "x": 583.3,
+              "y": 315.3,
+              "side_px": 21.5,
+              "deg": 87.691,
+              "via": "refine",
+              "score": 0.66448,
+              "lat": 40.048638,
+              "lon_e": 79.99776,
+              "side_km": 1.6125,
+              "primary": 0.66449,
+              "opposite": 0.0,
+              "joint": 0.0
+            }
+          ]
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 15556,
+          "seeds": 532,
+          "neighbourhoods": 394,
+          "poses": 27702,
+          "single_pass": 2,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_looks": 0,
+          "baseline_both_detected": 0,
+          "baseline_either": 0,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 0,
+          "refined_both_detected": 0,
+          "refined_either": 0,
+          "refined_fixed": 0,
+          "refined_unmatched": 1
+        },
+        "reports": {
+          "Left": [],
+          "Right": [
+            {
+              "x": 583.3,
+              "y": 315.3,
+              "side_px": 21.5,
+              "deg": 87.691,
+              "via": "refine",
+              "score": 0.66448,
+              "lat": 40.048638,
+              "lon_e": 79.99776,
+              "side_km": 1.6125,
+              "primary": 0.66449,
+              "opposite": 0.0,
+              "joint": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T08",
+      "seed": 427114,
+      "target": [
+        1164,
+        305,
+        74,
+        67.61458275997205
+      ],
+      "original": {
+        "counts": {
+          "proposals": 13600,
+          "seeds": 564,
+          "neighbourhoods": 432,
+          "poses": 30915,
+          "single_pass": 2,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 13631,
+          "seeds": 574,
+          "neighbourhoods": 433,
+          "poses": 30969,
+          "single_pass": 2,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_looks": 0,
+          "baseline_both_detected": 0,
+          "baseline_either": 0,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_looks": 0,
+          "refined_both_detected": 0,
+          "refined_either": 0,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "T09",
+      "seed": 427115,
+      "target": [
+        789,
+        474,
+        104,
+        28.398621832272134
+      ],
+      "original": {
+        "counts": {
+          "proposals": 14126,
+          "seeds": 639,
+          "neighbourhoods": 464,
+          "poses": 32484,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 14197,
+          "seeds": 652,
+          "neighbourhoods": 464,
+          "poses": 32538,
+          "single_pass": 1,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_looks": 0,
+          "baseline_both_detected": 0,
+          "baseline_either": 0,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_looks": 0,
+          "refined_both_detected": 0,
+          "refined_either": 0,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "T10",
+      "seed": 427116,
+      "target": [
+        349,
+        381,
+        54,
+        32.52626883194223
+      ],
+      "original": {
+        "counts": {
+          "proposals": 13904,
+          "seeds": 621,
+          "neighbourhoods": 447,
+          "poses": 31824,
+          "single_pass": 1,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 13975,
+          "seeds": 625,
+          "neighbourhoods": 448,
+          "poses": 31905,
+          "single_pass": 2,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_looks": 0,
+          "baseline_both_detected": 0,
+          "baseline_either": 0,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": [
+            {
+              "x": 349.5,
+              "y": 381.5,
+              "side_px": 55.9,
+              "deg": 29.467,
+              "via": "refine",
+              "score": 0.75862,
+              "lat": 40.001626,
+              "lon_e": 84.052645,
+              "side_km": 4.1925,
+              "primary": 0.75862,
+              "opposite": 0.40317,
+              "joint": 0.40317
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T11",
+      "seed": 427117,
+      "target": [
+        318,
+        643,
+        38,
+        22.763041449619152
+      ],
+      "original": {
+        "counts": {
+          "proposals": 16688,
+          "seeds": 577,
+          "neighbourhoods": 429,
+          "poses": 30915,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 16714,
+          "seeds": 584,
+          "neighbourhoods": 430,
+          "poses": 30996,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 0,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 0,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 318.5,
+              "y": 644.5,
+              "side_px": 40,
+              "deg": 28.837,
+              "via": "interior",
+              "score": 0.72414,
+              "lat": 39.814853,
+              "lon_e": 85.447781,
+              "side_km": 3.0,
+              "primary": 0.72414,
+              "opposite": 0.24138,
+              "joint": 0.24138
+            }
+          ],
+          "Right": [
+            {
+              "x": 318.5,
+              "y": 642.5,
+              "side_px": 37,
+              "deg": 23.717,
+              "via": "interior",
+              "score": 0.72414,
+              "lat": 39.816274,
+              "lon_e": 85.447781,
+              "side_km": 2.775,
+              "primary": 0.72414,
+              "opposite": 0.62069,
+              "joint": 0.62069
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T12",
+      "seed": 427118,
+      "target": [
+        182,
+        431,
+        92,
+        40.988336634247766
+      ],
+      "original": {
+        "counts": {
+          "proposals": 16373,
+          "seeds": 623,
+          "neighbourhoods": 470,
+          "poses": 33957,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 16470,
+          "seeds": 632,
+          "neighbourhoods": 472,
+          "poses": 34119,
+          "single_pass": 1,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 0,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 179.5,
+              "y": 435.5,
+              "side_px": 104,
+              "deg": 40.433,
+              "via": "interior",
+              "score": 0.72414,
+              "lat": 39.963277,
+              "lon_e": 86.7428,
+              "side_km": 7.8,
+              "primary": 0.72414,
+              "opposite": 0.17241,
+              "joint": 0.17241
+            }
+          ],
+          "Right": [
+            {
+              "x": 177.5,
+              "y": 432.7,
+              "side_px": 86.0,
+              "deg": 43.532,
+              "via": "refine",
+              "score": 0.76665,
+              "lat": 39.965265,
+              "lon_e": 86.740946,
+              "side_km": 6.45,
+              "primary": 0.76667,
+              "opposite": 0.4,
+              "joint": 0.4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T13",
+      "seed": 427119,
+      "target": [
+        749,
+        327,
+        54,
+        45.07728474687608
+      ],
+      "original": {
+        "counts": {
+          "proposals": 13779,
+          "seeds": 617,
+          "neighbourhoods": 434,
+          "poses": 30951,
+          "single_pass": 1,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_windows": 1,
+          "baseline_fixed": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_windows": 1,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": [
+            {
+              "x": 884.5,
+              "y": 134.5,
+              "side_px": 33,
+              "deg": 80.898,
+              "via": "interior",
+              "score": 0.66067,
+              "lat": 40.177035,
+              "lon_e": 88.820208,
+              "side_km": 2.475,
+              "primary": 0.66067,
+              "opposite": 0.05555,
+              "joint": 0.05555
+            }
+          ]
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 13808,
+          "seeds": 620,
+          "neighbourhoods": 434,
+          "poses": 30924,
+          "single_pass": 1,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 1,
+          "refined_reports": 2,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 1
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 749.5,
+              "y": 325.5,
+              "side_px": 58,
+              "deg": 47.751,
+              "via": "interior",
+              "score": 0.72414,
+              "lat": 40.041395,
+              "lon_e": 88.695063,
+              "side_km": 4.35,
+              "primary": 0.72414,
+              "opposite": 0.46411,
+              "joint": 0.46411
+            }
+          ],
+          "Right": [
+            {
+              "x": 884.5,
+              "y": 134.5,
+              "side_px": 33,
+              "deg": 80.898,
+              "via": "interior",
+              "score": 0.66067,
+              "lat": 40.177035,
+              "lon_e": 88.820208,
+              "side_km": 2.475,
+              "primary": 0.66067,
+              "opposite": 0.05555,
+              "joint": 0.05555
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T14",
+      "seed": 427120,
+      "target": [
+        570,
+        357,
+        52,
+        65.51215606050931
+      ],
+      "original": {
+        "counts": {
+          "proposals": 17308,
+          "seeds": 1171,
+          "neighbourhoods": 805,
+          "poses": 56583,
+          "single_pass": 1,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 17372,
+          "seeds": 1183,
+          "neighbourhoods": 809,
+          "poses": 56907,
+          "single_pass": 2,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_looks": 0,
+          "baseline_both_detected": 0,
+          "baseline_either": 0,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_looks": 0,
+          "refined_both_detected": 0,
+          "refined_either": 0,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "T15",
+      "seed": 427121,
+      "target": [
+        508,
+        406,
+        68,
+        4.933282083174212
+      ],
+      "original": {
+        "counts": {
+          "proposals": 12744,
+          "seeds": 393,
+          "neighbourhoods": 310,
+          "poses": 22068,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 12783,
+          "seeds": 402,
+          "neighbourhoods": 312,
+          "poses": 22230,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 509.5,
+              "y": 405.5,
+              "side_px": 66,
+              "deg": 6.4,
+              "via": "interior",
+              "score": 0.72414,
+              "lat": 39.984582,
+              "lon_e": 91.320328,
+              "side_km": 4.95,
+              "primary": 0.72414,
+              "opposite": 0.55172,
+              "joint": 0.55172
+            }
+          ],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "T16",
+      "seed": 427122,
+      "target": [
+        1181,
+        261,
+        64,
+        8.582205663055813
+      ],
+      "original": {
+        "counts": {
+          "proposals": 8621,
+          "seeds": 130,
+          "neighbourhoods": 125,
+          "poses": 8739,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 8696,
+          "seeds": 131,
+          "neighbourhoods": 125,
+          "poses": 8739,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 1,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 1,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1181.5,
+              "y": 261.5,
+              "side_px": 66,
+              "deg": 8.078,
+              "via": "interior",
+              "score": 0.92979,
+              "lat": 40.086845,
+              "lon_e": 93.367145,
+              "side_km": 4.95,
+              "primary": 0.92979,
+              "opposite": 0.75862,
+              "joint": 0.75862
+            }
+          ],
+          "Right": [
+            {
+              "x": 1181.5,
+              "y": 261.5,
+              "side_px": 58,
+              "deg": 9.489,
+              "via": "interior",
+              "score": 0.75862,
+              "lat": 40.086845,
+              "lon_e": 93.367145,
+              "side_km": 4.35,
+              "primary": 0.75862,
+              "opposite": 0.62069,
+              "joint": 0.62069
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T17",
+      "seed": 427123,
+      "target": [
+        830,
+        355,
+        56,
+        14.629547965126049
+      ],
+      "original": {
+        "counts": {
+          "proposals": 6238,
+          "seeds": 47,
+          "neighbourhoods": 40,
+          "poses": 2754,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 6315,
+          "seeds": 51,
+          "neighbourhoods": 41,
+          "poses": 2835,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 829.5,
+              "y": 357.5,
+              "side_px": 58,
+              "deg": 15.69,
+              "via": "interior",
+              "score": 0.81301,
+              "lat": 40.018669,
+              "lon_e": 94.464713,
+              "side_km": 4.35,
+              "primary": 0.81301,
+              "opposite": 0.72414,
+              "joint": 0.72414
+            }
+          ],
+          "Right": [
+            {
+              "x": 829.5,
+              "y": 353.5,
+              "side_px": 58,
+              "deg": 16.194,
+              "via": "interior",
+              "score": 0.82759,
+              "lat": 40.02151,
+              "lon_e": 94.464713,
+              "side_km": 4.35,
+              "primary": 0.82759,
+              "opposite": 0.82694,
+              "joint": 0.82694
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T18",
+      "seed": 427124,
+      "target": [
+        659,
+        492,
+        84,
+        75.458019859062
+      ],
+      "original": {
+        "counts": {
+          "proposals": 5006,
+          "seeds": 18,
+          "neighbourhoods": 17,
+          "poses": 1134,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 5104,
+          "seeds": 22,
+          "neighbourhoods": 18,
+          "poses": 1242,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 657.5,
+              "y": 493.5,
+              "side_px": 80,
+              "deg": 73.466,
+              "via": "interior",
+              "score": 0.65517,
+              "lat": 39.922088,
+              "lon_e": 95.729142,
+              "side_km": 6.0,
+              "primary": 0.65517,
+              "opposite": 0.75862,
+              "joint": 0.65517
+            }
+          ],
+          "Right": [
+            {
+              "x": 657.5,
+              "y": 493.5,
+              "side_px": 80,
+              "deg": 78.021,
+              "via": "interior",
+              "score": 0.72414,
+              "lat": 39.922088,
+              "lon_e": 95.729142,
+              "side_km": 6.0,
+              "primary": 0.72414,
+              "opposite": 0.68966,
+              "joint": 0.68966
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T19",
+      "seed": 427125,
+      "target": [
+        1333,
+        491,
+        56,
+        60.52783786997887
+      ],
+      "original": {
+        "counts": {
+          "proposals": 1227,
+          "seeds": 0,
+          "neighbourhoods": 0,
+          "poses": 0,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 1311,
+          "seeds": 2,
+          "neighbourhoods": 1,
+          "poses": 81,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1333.5,
+              "y": 489.5,
+              "side_px": 58,
+              "deg": 58.691,
+              "via": "interior",
+              "score": 0.87873,
+              "lat": 39.924928,
+              "lon_e": 97.779667,
+              "side_km": 4.35,
+              "primary": 0.87872,
+              "opposite": 0.82759,
+              "joint": 0.82759
+            }
+          ],
+          "Right": [
+            {
+              "x": 1333.5,
+              "y": 489.5,
+              "side_px": 52,
+              "deg": 59.735,
+              "via": "interior",
+              "score": 0.75862,
+              "lat": 39.924928,
+              "lon_e": 97.779667,
+              "side_km": 3.9,
+              "primary": 0.75862,
+              "opposite": 0.82759,
+              "joint": 0.75862
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T20",
+      "seed": 427126,
+      "target": [
+        1092,
+        384,
+        56,
+        20.984762718393213
+      ],
+      "original": {
+        "counts": {
+          "proposals": 1934,
+          "seeds": 6,
+          "neighbourhoods": 6,
+          "poses": 405,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 2011,
+          "seeds": 9,
+          "neighbourhoods": 7,
+          "poses": 486,
+          "single_pass": 1,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 0,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1093.5,
+              "y": 385.5,
+              "side_px": 58,
+              "deg": 20.274,
+              "via": "interior",
+              "score": 0.7931,
+              "lat": 39.998785,
+              "lon_e": 98.981059,
+              "side_km": 4.35,
+              "primary": 0.7931,
+              "opposite": 0.58621,
+              "joint": 0.58621
+            }
+          ],
+          "Right": [
+            {
+              "x": 1093.5,
+              "y": 383.18,
+              "side_px": 58.0,
+              "deg": 22.779,
+              "via": "refine",
+              "score": 0.7931,
+              "lat": 40.000433,
+              "lon_e": 98.981059,
+              "side_km": 4.35,
+              "primary": 0.7931,
+              "opposite": 0.48276,
+              "joint": 0.48276
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T21",
+      "seed": 427127,
+      "target": [
+        568,
+        395,
+        72,
+        63.59074386528462
+      ],
+      "original": {
+        "counts": {
+          "proposals": 5531,
+          "seeds": 23,
+          "neighbourhoods": 21,
+          "poses": 1539,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 5619,
+          "seeds": 26,
+          "neighbourhoods": 21,
+          "poses": 1539,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 565.5,
+              "y": 393.5,
+              "side_px": 66,
+              "deg": 62.642,
+              "via": "interior",
+              "score": 0.86207,
+              "lat": 39.993104,
+              "lon_e": 99.915476,
+              "side_km": 4.95,
+              "primary": 0.86207,
+              "opposite": 0.65517,
+              "joint": 0.65517
+            }
+          ],
+          "Right": [
+            {
+              "x": 569.5,
+              "y": 397.5,
+              "side_px": 74,
+              "deg": 61.504,
+              "via": "interior",
+              "score": 0.88908,
+              "lat": 39.990263,
+              "lon_e": 99.919184,
+              "side_km": 5.55,
+              "primary": 0.8891,
+              "opposite": 0.7931,
+              "joint": 0.7931
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T22",
+      "seed": 427128,
+      "target": [
+        440,
+        559,
+        68,
+        0.029730835951576884
+      ],
+      "original": {
+        "counts": {
+          "proposals": 2153,
+          "seeds": 9,
+          "neighbourhoods": 9,
+          "poses": 594,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 2238,
+          "seeds": 11,
+          "neighbourhoods": 9,
+          "poses": 621,
+          "single_pass": 1,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 1,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 440.46,
+              "y": 557.5,
+              "side_px": 74.0,
+              "deg": 0.441,
+              "via": "refine",
+              "score": 0.88916,
+              "lat": 39.876637,
+              "lon_e": 101.223436,
+              "side_km": 5.55,
+              "primary": 0.88916,
+              "opposite": 0.86207,
+              "joint": 0.86207
+            }
+          ],
+          "Right": [
+            {
+              "x": 441.5,
+              "y": 561.5,
+              "side_px": 66,
+              "deg": 85.971,
+              "via": "interior",
+              "score": 0.72414,
+              "lat": 39.873797,
+              "lon_e": 101.2244,
+              "side_km": 4.95,
+              "primary": 0.72414,
+              "opposite": 0.82533,
+              "joint": 0.72414
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T23",
+      "seed": 427129,
+      "target": [
+        470,
+        372,
+        56,
+        0.2420421999333744
+      ],
+      "original": {
+        "counts": {
+          "proposals": 2668,
+          "seeds": 25,
+          "neighbourhoods": 22,
+          "poses": 1539,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 2764,
+          "seeds": 26,
+          "neighbourhoods": 22,
+          "poses": 1539,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 469.5,
+              "y": 373.5,
+              "side_px": 58,
+              "deg": 0.237,
+              "via": "interior",
+              "score": 0.82759,
+              "lat": 40.007307,
+              "lon_e": 102.674229,
+              "side_km": 4.35,
+              "primary": 0.82759,
+              "opposite": 0.87276,
+              "joint": 0.82759
+            }
+          ],
+          "Right": [
+            {
+              "x": 469.5,
+              "y": 369.5,
+              "side_px": 58,
+              "deg": 3.077,
+              "via": "interior",
+              "score": 0.72414,
+              "lat": 40.010148,
+              "lon_e": 102.674229,
+              "side_km": 4.35,
+              "primary": 0.72414,
+              "opposite": 0.86207,
+              "joint": 0.72414
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T24",
+      "seed": 427130,
+      "target": [
+        278,
+        213,
+        102,
+        63.69493158992561
+      ],
+      "original": {
+        "counts": {
+          "proposals": 4543,
+          "seeds": 39,
+          "neighbourhoods": 32,
+          "poses": 2115,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 4652,
+          "seeds": 41,
+          "neighbourhoods": 32,
+          "poses": 2115,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 275.5,
+              "y": 211.5,
+              "side_px": 104,
+              "deg": 63.348,
+              "via": "interior",
+              "score": 0.89655,
+              "lat": 40.122353,
+              "lon_e": 103.918263,
+              "side_km": 7.8,
+              "primary": 0.89655,
+              "opposite": 0.89655,
+              "joint": 0.89655
+            }
+          ],
+          "Right": [
+            {
+              "x": 275.5,
+              "y": 211.5,
+              "side_px": 104,
+              "deg": 61.945,
+              "via": "interior",
+              "score": 0.94671,
+              "lat": 40.122353,
+              "lon_e": 103.918263,
+              "side_km": 7.8,
+              "primary": 0.94673,
+              "opposite": 0.94323,
+              "joint": 0.94323
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A01",
+      "seed": 427131,
+      "target": [
+        1124,
+        578,
+        68,
+        50.553943757448096
+      ],
+      "original": {
+        "counts": {
+          "proposals": 17275,
+          "seeds": 455,
+          "neighbourhoods": 355,
+          "poses": 25074,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 17348,
+          "seeds": 466,
+          "neighbourhoods": 359,
+          "poses": 25344,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1121.5,
+              "y": 577.5,
+              "side_px": 66,
+              "deg": 50.459,
+              "via": "interior",
+              "score": 0.75862,
+              "lat": -35.137656,
+              "lon_e": 125.667903,
+              "side_km": 4.95,
+              "primary": 0.75862,
+              "opposite": 0.55172,
+              "joint": 0.55172
+            }
+          ],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "A02",
+      "seed": 427132,
+      "target": [
+        679,
+        458,
+        64,
+        19.355606623184926
+      ],
+      "original": {
+        "counts": {
+          "proposals": 17129,
+          "seeds": 488,
+          "neighbourhoods": 371,
+          "poses": 26685,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 17177,
+          "seeds": 494,
+          "neighbourhoods": 373,
+          "poses": 26820,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 677.5,
+              "y": 457.5,
+              "side_px": 58,
+              "deg": 13.514,
+              "via": "interior",
+              "score": 0.67528,
+              "lat": -35.052437,
+              "lon_e": 126.614553,
+              "side_km": 4.35,
+              "primary": 0.67526,
+              "opposite": 0.0,
+              "joint": 0.0
+            }
+          ],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "A03",
+      "seed": 427133,
+      "target": [
+        901,
+        562,
+        68,
+        2.1425368725138094
+      ],
+      "original": {
+        "counts": {
+          "proposals": 9417,
+          "seeds": 176,
+          "neighbourhoods": 142,
+          "poses": 9702,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 9527,
+          "seeds": 182,
+          "neighbourhoods": 145,
+          "poses": 9918,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 901.5,
+              "y": 561.5,
+              "side_px": 66,
+              "deg": 89.769,
+              "via": "interior",
+              "score": 0.77615,
+              "lat": -35.126294,
+              "lon_e": 128.140289,
+              "side_km": 4.95,
+              "primary": 0.77617,
+              "opposite": 0.75862,
+              "joint": 0.75862
+            }
+          ],
+          "Right": [
+            {
+              "x": 901.5,
+              "y": 561.5,
+              "side_px": 66,
+              "deg": 1.317,
+              "via": "interior",
+              "score": 0.75862,
+              "lat": -35.126294,
+              "lon_e": 128.140289,
+              "side_km": 4.95,
+              "primary": 0.75862,
+              "opposite": 0.77908,
+              "joint": 0.75862
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A04",
+      "seed": 427134,
+      "target": [
+        1332,
+        142,
+        38,
+        62.254066127672786
+      ],
+      "original": {
+        "counts": {
+          "proposals": 16557,
+          "seeds": 567,
+          "neighbourhoods": 411,
+          "poses": 28650,
+          "single_pass": 2,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_windows": 1,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": [
+            {
+              "x": 1348.5,
+              "y": 350.5,
+              "side_px": 26.825,
+              "deg": 29.872,
+              "via": "refine",
+              "score": 0.68966,
+              "lat": -34.97645,
+              "lon_e": 129.859343,
+              "side_km": 2.0119,
+              "primary": 0.68966,
+              "opposite": 0.0,
+              "joint": 0.0
+            }
+          ]
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 16623,
+          "seeds": 569,
+          "neighbourhoods": 412,
+          "poses": 28731,
+          "single_pass": 2,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 3,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 1
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1332.5,
+              "y": 142.5,
+              "side_px": 37,
+              "deg": 62.789,
+              "via": "interior",
+              "score": 0.91331,
+              "lat": -34.828736,
+              "lon_e": 129.845472,
+              "side_km": 2.775,
+              "primary": 0.91331,
+              "opposite": 0.68966,
+              "joint": 0.68966
+            }
+          ],
+          "Right": [
+            {
+              "x": 1332.5,
+              "y": 142.5,
+              "side_px": 40,
+              "deg": 63.002,
+              "via": "interior",
+              "score": 0.72414,
+              "lat": -34.828736,
+              "lon_e": 129.845472,
+              "side_km": 3.0,
+              "primary": 0.72414,
+              "opposite": 0.75862,
+              "joint": 0.72414
+            },
+            {
+              "x": 1348.5,
+              "y": 350.5,
+              "side_px": 26.825,
+              "deg": 29.872,
+              "via": "refine",
+              "score": 0.68966,
+              "lat": -34.97645,
+              "lon_e": 129.859343,
+              "side_km": 2.0119,
+              "primary": 0.68966,
+              "opposite": 0.0,
+              "joint": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A05",
+      "seed": 427135,
+      "target": [
+        577,
+        530,
+        64,
+        3.7248206273726114
+      ],
+      "original": {
+        "counts": {
+          "proposals": 15325,
+          "seeds": 523,
+          "neighbourhoods": 382,
+          "poses": 26928,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 15425,
+          "seeds": 525,
+          "neighbourhoods": 381,
+          "poses": 26847,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 1,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 1,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 573.5,
+              "y": 529.5,
+              "side_px": 66,
+              "deg": 8.14,
+              "via": "interior",
+              "score": 0.7132,
+              "lat": -35.103568,
+              "lon_e": 130.51905,
+              "side_km": 4.95,
+              "primary": 0.71303,
+              "opposite": 0.8,
+              "joint": 0.71303
+            }
+          ],
+          "Right": [
+            {
+              "x": 577.5,
+              "y": 529.5,
+              "side_px": 66,
+              "deg": 3.373,
+              "via": "interior",
+              "score": 0.91324,
+              "lat": -35.103568,
+              "lon_e": 130.522518,
+              "side_km": 4.95,
+              "primary": 0.91324,
+              "opposite": 0.44828,
+              "joint": 0.44828
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A06",
+      "seed": 427136,
+      "target": [
+        450,
+        112,
+        50,
+        71.67982438961572
+      ],
+      "original": {
+        "counts": {
+          "proposals": 19539,
+          "seeds": 441,
+          "neighbourhoods": 335,
+          "poses": 24471,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 19546,
+          "seeds": 443,
+          "neighbourhoods": 334,
+          "poses": 24417,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 449.5,
+              "y": 113.5,
+              "side_px": 46,
+              "deg": 71.116,
+              "via": "interior",
+              "score": 0.65517,
+              "lat": -34.808141,
+              "lon_e": 131.743107,
+              "side_km": 3.45,
+              "primary": 0.65517,
+              "opposite": 0.37931,
+              "joint": 0.37931
+            }
+          ],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "A07",
+      "seed": 427137,
+      "target": [
+        822,
+        182,
+        50,
+        75.33418870067607
+      ],
+      "original": {
+        "counts": {
+          "proposals": 14983,
+          "seeds": 288,
+          "neighbourhoods": 234,
+          "poses": 16470,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 15052,
+          "seeds": 292,
+          "neighbourhoods": 235,
+          "poses": 16551,
+          "single_pass": 1,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 821.5,
+              "y": 181.5,
+              "side_px": 52,
+              "deg": 71.761,
+              "via": "interior",
+              "score": 0.7931,
+              "lat": -34.856432,
+              "lon_e": 133.397144,
+              "side_km": 3.9,
+              "primary": 0.7931,
+              "opposite": 0.48276,
+              "joint": 0.48276
+            }
+          ],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "A08",
+      "seed": 427138,
+      "target": [
+        887,
+        428,
+        64,
+        89.24235031258138
+      ],
+      "original": {
+        "counts": {
+          "proposals": 14285,
+          "seeds": 343,
+          "neighbourhoods": 276,
+          "poses": 19215,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 14299,
+          "seeds": 353,
+          "neighbourhoods": 280,
+          "poses": 19458,
+          "single_pass": 1,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_looks": 0,
+          "baseline_both_detected": 0,
+          "baseline_either": 0,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 885.5,
+              "y": 428.14,
+              "side_px": 61.05,
+              "deg": 0.5030000000000001,
+              "via": "refine",
+              "score": 0.72414,
+              "lat": -35.031586,
+              "lon_e": 134.784177,
+              "side_km": 4.5787,
+              "primary": 0.72414,
+              "opposite": 0.62069,
+              "joint": 0.62069
+            }
+          ],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "A09",
+      "seed": 427139,
+      "target": [
+        1267,
+        562,
+        88,
+        55.02383127579001
+      ],
+      "original": {
+        "counts": {
+          "proposals": 18553,
+          "seeds": 472,
+          "neighbourhoods": 383,
+          "poses": 27072,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 18616,
+          "seeds": 481,
+          "neighbourhoods": 387,
+          "poses": 27396,
+          "single_pass": 1,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_looks": 0,
+          "baseline_both_detected": 0,
+          "baseline_either": 0,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1264.3,
+              "y": 560.3,
+              "side_px": 86.0,
+              "deg": 50.009,
+              "via": "refine",
+              "score": 0.68966,
+              "lat": -35.125441,
+              "lon_e": 136.444108,
+              "side_km": 6.45,
+              "primary": 0.68966,
+              "opposite": 0.41379,
+              "joint": 0.41379
+            }
+          ],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "A10",
+      "seed": 427140,
+      "target": [
+        520,
+        494,
+        56,
+        55.54753441432588
+      ],
+      "original": {
+        "counts": {
+          "proposals": 16465,
+          "seeds": 423,
+          "neighbourhoods": 333,
+          "poses": 24075,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 16513,
+          "seeds": 425,
+          "neighbourhoods": 336,
+          "poses": 24318,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 521.5,
+              "y": 493.5,
+              "side_px": 58,
+              "deg": 58.754,
+              "via": "interior",
+              "score": 0.72414,
+              "lat": -35.078003,
+              "lon_e": 137.13173,
+              "side_km": 4.35,
+              "primary": 0.72414,
+              "opposite": 0.58621,
+              "joint": 0.58621
+            }
+          ],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "A11",
+      "seed": 427141,
+      "target": [
+        971,
+        320,
+        74,
+        89.35730126670802
+      ],
+      "original": {
+        "counts": {
+          "proposals": 8954,
+          "seeds": 42,
+          "neighbourhoods": 42,
+          "poses": 2862,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 9061,
+          "seeds": 47,
+          "neighbourhoods": 42,
+          "poses": 2862,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 969.5,
+              "y": 317.5,
+              "side_px": 74,
+              "deg": 0.595,
+              "via": "interior",
+              "score": 0.82759,
+              "lat": -34.953014,
+              "lon_e": 138.851651,
+              "side_km": 5.55,
+              "primary": 0.82759,
+              "opposite": 0.72414,
+              "joint": 0.72414
+            }
+          ],
+          "Right": [
+            {
+              "x": 972.272,
+              "y": 320.598,
+              "side_px": 73.886,
+              "deg": 3.18,
+              "via": "outline",
+              "score": 0.7931,
+              "lat": -34.955214,
+              "lon_e": 138.854054,
+              "side_km": 5.5414,
+              "primary": 0.7931,
+              "opposite": 0.7931,
+              "joint": 0.7931
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A12",
+      "seed": 427142,
+      "target": [
+        1109,
+        109,
+        62,
+        60.641710648864056
+      ],
+      "original": {
+        "counts": {
+          "proposals": 5925,
+          "seeds": 15,
+          "neighbourhoods": 15,
+          "poses": 1044,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 5993,
+          "seeds": 15,
+          "neighbourhoods": 15,
+          "poses": 1044,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1109.5,
+              "y": 109.5,
+              "side_px": 66,
+              "deg": 61.354,
+              "via": "interior",
+              "score": 0.96413,
+              "lat": -34.805301,
+              "lon_e": 140.304568,
+              "side_km": 4.95,
+              "primary": 0.96414,
+              "opposite": 0.86207,
+              "joint": 0.86207
+            }
+          ],
+          "Right": [
+            {
+              "x": 1109.5,
+              "y": 109.5,
+              "side_px": 58,
+              "deg": 60.886,
+              "via": "interior",
+              "score": 0.95098,
+              "lat": -34.805301,
+              "lon_e": 140.304568,
+              "side_km": 4.35,
+              "primary": 0.95097,
+              "opposite": 0.89655,
+              "joint": 0.89655
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A13",
+      "seed": 427143,
+      "target": [
+        1127,
+        280,
+        52,
+        39.73745388772113
+      ],
+      "original": {
+        "counts": {
+          "proposals": 3716,
+          "seeds": 4,
+          "neighbourhoods": 4,
+          "poses": 297,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 3827,
+          "seeds": 7,
+          "neighbourhoods": 4,
+          "poses": 297,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1125.5,
+              "y": 281.5,
+              "side_px": 52,
+              "deg": 36.714,
+              "via": "interior",
+              "score": 0.80998,
+              "lat": -34.927448,
+              "lon_e": 141.64999,
+              "side_km": 3.9,
+              "primary": 0.80998,
+              "opposite": 0.90245,
+              "joint": 0.80998
+            }
+          ],
+          "Right": [
+            {
+              "x": 1125.5,
+              "y": 281.5,
+              "side_px": 52,
+              "deg": 35.234,
+              "via": "interior",
+              "score": 0.88709,
+              "lat": -34.927448,
+              "lon_e": 141.64999,
+              "side_km": 3.9,
+              "primary": 0.88709,
+              "opposite": 0.78991,
+              "joint": 0.78991
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A14",
+      "seed": 427144,
+      "target": [
+        1360,
+        372,
+        78,
+        30.88703265087519
+      ],
+      "original": {
+        "counts": {
+          "proposals": 12433,
+          "seeds": 212,
+          "neighbourhoods": 171,
+          "poses": 12159,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 12506,
+          "seeds": 221,
+          "neighbourhoods": 173,
+          "poses": 12321,
+          "single_pass": 1,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_looks": 0,
+          "baseline_both_detected": 0,
+          "baseline_either": 0,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1360.7,
+              "y": 373.5,
+              "side_px": 74.0,
+              "deg": 36.668,
+              "via": "refine",
+              "score": 0.72414,
+              "lat": -34.992783,
+              "lon_e": 143.185435,
+              "side_km": 5.55,
+              "primary": 0.72414,
+              "opposite": 0.4,
+              "joint": 0.4
+            }
+          ],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "A15",
+      "seed": 427145,
+      "target": [
+        911,
+        199,
+        86,
+        55.41845172662458
+      ],
+      "original": {
+        "counts": {
+          "proposals": 19353,
+          "seeds": 286,
+          "neighbourhoods": 245,
+          "poses": 17460,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 19434,
+          "seeds": 300,
+          "neighbourhoods": 251,
+          "poses": 17919,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 909.5,
+              "y": 197.5,
+              "side_px": 80,
+              "deg": 50.46,
+              "via": "interior",
+              "score": 0.65517,
+              "lat": -34.867795,
+              "lon_e": 144.125844,
+              "side_km": 6.0,
+              "primary": 0.65517,
+              "opposite": 0.41379,
+              "joint": 0.41379
+            }
+          ],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "A16",
+      "seed": 427146,
+      "target": [
+        476,
+        347,
+        86,
+        7.891723032344063
+      ],
+      "original": {
+        "counts": {
+          "proposals": 3039,
+          "seeds": 4,
+          "neighbourhoods": 4,
+          "poses": 243,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 3175,
+          "seeds": 5,
+          "neighbourhoods": 4,
+          "poses": 243,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 475.5,
+              "y": 347.5,
+              "side_px": 80,
+              "deg": 5.933,
+              "via": "interior",
+              "score": 0.68966,
+              "lat": -34.974319,
+              "lon_e": 145.081163,
+              "side_km": 6.0,
+              "primary": 0.68966,
+              "opposite": 0.82759,
+              "joint": 0.68966
+            }
+          ],
+          "Right": [
+            {
+              "x": 475.5,
+              "y": 347.5,
+              "side_px": 80,
+              "deg": 7.818,
+              "via": "interior",
+              "score": 0.86207,
+              "lat": -34.974319,
+              "lon_e": 145.081163,
+              "side_km": 6.0,
+              "primary": 0.86207,
+              "opposite": 0.68966,
+              "joint": 0.68966
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A17",
+      "seed": 427147,
+      "target": [
+        1378,
+        274,
+        34,
+        57.437851308602326
+      ],
+      "original": {
+        "counts": {
+          "proposals": 1238,
+          "seeds": 2,
+          "neighbourhoods": 2,
+          "poses": 108,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 1307,
+          "seeds": 5,
+          "neighbourhoods": 2,
+          "poses": 108,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1378.5,
+              "y": 274.5,
+              "side_px": 33,
+              "deg": 57.064,
+              "via": "interior",
+              "score": 0.7931,
+              "lat": -34.922477,
+              "lon_e": 147.195521,
+              "side_km": 2.475,
+              "primary": 0.7931,
+              "opposite": 0.90895,
+              "joint": 0.7931
+            }
+          ],
+          "Right": [
+            {
+              "x": 1378.5,
+              "y": 272.5,
+              "side_px": 33,
+              "deg": 58.608,
+              "via": "interior",
+              "score": 0.86207,
+              "lat": -34.921057,
+              "lon_e": 147.195521,
+              "side_km": 2.475,
+              "primary": 0.86207,
+              "opposite": 0.72414,
+              "joint": 0.72414
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A18",
+      "seed": 427148,
+      "target": [
+        734,
+        249,
+        62,
+        86.50710662855596
+      ],
+      "original": {
+        "counts": {
+          "proposals": 2101,
+          "seeds": 1,
+          "neighbourhoods": 1,
+          "poses": 54,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 2177,
+          "seeds": 4,
+          "neighbourhoods": 1,
+          "poses": 54,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 733.5,
+              "y": 249.5,
+              "side_px": 66,
+              "deg": 87.271,
+              "via": "interior",
+              "score": 0.89655,
+              "lat": -34.904723,
+              "lon_e": 147.967925,
+              "side_km": 4.95,
+              "primary": 0.89655,
+              "opposite": 0.93103,
+              "joint": 0.89655
+            }
+          ],
+          "Right": [
+            {
+              "x": 733.5,
+              "y": 249.5,
+              "side_px": 58,
+              "deg": 86.205,
+              "via": "interior",
+              "score": 0.93103,
+              "lat": -34.904723,
+              "lon_e": 147.967925,
+              "side_km": 4.35,
+              "primary": 0.93103,
+              "opposite": 0.89655,
+              "joint": 0.89655
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A19",
+      "seed": 427149,
+      "target": [
+        1238,
+        402,
+        62,
+        24.440838872834956
+      ],
+      "original": {
+        "counts": {
+          "proposals": 10490,
+          "seeds": 104,
+          "neighbourhoods": 90,
+          "poses": 6264,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 10565,
+          "seeds": 113,
+          "neighbourhoods": 94,
+          "poses": 6588,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 1,
+          "refined_passed": 0,
+          "refined_looks": 1,
+          "refined_both_detected": 0,
+          "refined_either": 1,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": [
+            {
+              "x": 1237.5,
+              "y": 405.5,
+              "side_px": 66,
+              "deg": 30.185,
+              "via": "interior",
+              "score": 0.68966,
+              "lat": -35.015508,
+              "lon_e": 149.736392,
+              "side_km": 4.95,
+              "primary": 0.68966,
+              "opposite": 0.4,
+              "joint": 0.4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A20",
+      "seed": 427150,
+      "target": [
+        1407,
+        318,
+        34,
+        87.23107907587506
+      ],
+      "original": {
+        "counts": {
+          "proposals": 21909,
+          "seeds": 479,
+          "neighbourhoods": 404,
+          "poses": 28539,
+          "single_pass": 1,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 21905,
+          "seeds": 480,
+          "neighbourhoods": 404,
+          "poses": 28620,
+          "single_pass": 1,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_looks": 0,
+          "baseline_both_detected": 0,
+          "baseline_either": 0,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_looks": 0,
+          "refined_both_detected": 0,
+          "refined_either": 0,
+          "refined_fixed": 0,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      }
+    },
+    {
+      "id": "A21",
+      "seed": 427151,
+      "target": [
+        1356,
+        436,
+        94,
+        1.5404940831019687
+      ],
+      "original": {
+        "counts": {
+          "proposals": 8467,
+          "seeds": 85,
+          "neighbourhoods": 79,
+          "poses": 5616,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 8573,
+          "seeds": 88,
+          "neighbourhoods": 79,
+          "poses": 5616,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1355.5,
+              "y": 435.5,
+              "side_px": 92,
+              "deg": 2.598,
+              "via": "interior",
+              "score": 0.93103,
+              "lat": -35.036813,
+              "lon_e": 152.501789,
+              "side_km": 6.9,
+              "primary": 0.93103,
+              "opposite": 0.94634,
+              "joint": 0.93103
+            }
+          ],
+          "Right": [
+            {
+              "x": 1355.5,
+              "y": 435.5,
+              "side_px": 92,
+              "deg": 89.48,
+              "via": "interior",
+              "score": 0.94663,
+              "lat": -35.036813,
+              "lon_e": 152.501789,
+              "side_km": 6.9,
+              "primary": 0.94663,
+              "opposite": 0.93103,
+              "joint": 0.93103
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A22",
+      "seed": 427152,
+      "target": [
+        1230,
+        175,
+        42,
+        29.44017800451382
+      ],
+      "original": {
+        "counts": {
+          "proposals": 3514,
+          "seeds": 20,
+          "neighbourhoods": 20,
+          "poses": 1269,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 3588,
+          "seeds": 24,
+          "neighbourhoods": 20,
+          "poses": 1269,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1230.5,
+              "y": 174.5,
+              "side_px": 40,
+              "deg": 29.603,
+              "via": "interior",
+              "score": 0.68966,
+              "lat": -34.851461,
+              "lon_e": 153.724979,
+              "side_km": 3.0,
+              "primary": 0.68966,
+              "opposite": 0.75862,
+              "joint": 0.68966
+            }
+          ],
+          "Right": [
+            {
+              "x": 1230.5,
+              "y": 174.5,
+              "side_px": 40,
+              "deg": 28.396,
+              "via": "interior",
+              "score": 0.7931,
+              "lat": -34.851461,
+              "lon_e": 153.724979,
+              "side_km": 3.0,
+              "primary": 0.7931,
+              "opposite": 0.75862,
+              "joint": 0.75862
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A23",
+      "seed": 427153,
+      "target": [
+        787,
+        206,
+        80,
+        66.00628445530756
+      ],
+      "original": {
+        "counts": {
+          "proposals": 3316,
+          "seeds": 11,
+          "neighbourhoods": 10,
+          "poses": 648,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 3411,
+          "seeds": 14,
+          "neighbourhoods": 10,
+          "poses": 648,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 785.5,
+              "y": 205.5,
+              "side_px": 80,
+              "deg": 62.765,
+              "via": "interior",
+              "score": 0.75862,
+              "lat": -34.873476,
+              "lon_e": 154.670762,
+              "side_km": 6.0,
+              "primary": 0.75862,
+              "opposite": 0.92932,
+              "joint": 0.75862
+            }
+          ],
+          "Right": [
+            {
+              "x": 785.5,
+              "y": 205.5,
+              "side_px": 74,
+              "deg": 66.363,
+              "via": "interior",
+              "score": 0.93103,
+              "lat": -34.873476,
+              "lon_e": 154.670762,
+              "side_km": 5.55,
+              "primary": 0.93103,
+              "opposite": 0.75862,
+              "joint": 0.75862
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A24",
+      "seed": 427154,
+      "target": [
+        428,
+        628,
+        88,
+        7.017134529639815
+      ],
+      "original": {
+        "counts": {
+          "proposals": 6368,
+          "seeds": 14,
+          "neighbourhoods": 14,
+          "poses": 1026,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 6497,
+          "seeds": 17,
+          "neighbourhoods": 14,
+          "poses": 1026,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 425.5,
+              "y": 629.5,
+              "side_px": 80,
+              "deg": 5.811,
+              "via": "interior",
+              "score": 0.68966,
+              "lat": -35.174584,
+              "lon_e": 155.690231,
+              "side_km": 6.0,
+              "primary": 0.68966,
+              "opposite": 0.89655,
+              "joint": 0.68966
+            }
+          ],
+          "Right": [
+            {
+              "x": 427.284,
+              "y": 625.051,
+              "side_px": 85.267,
+              "deg": 7.943,
+              "via": "outline",
+              "score": 0.89655,
+              "lat": -35.171425,
+              "lon_e": 155.691778,
+              "side_km": 6.395,
+              "primary": 0.89655,
+              "opposite": 0.72414,
+              "joint": 0.72414
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A25",
+      "seed": 427155,
+      "target": [
+        162,
+        163,
+        52,
+        82.34405460347567
+      ],
+      "original": {
+        "counts": {
+          "proposals": 8370,
+          "seeds": 13,
+          "neighbourhoods": 13,
+          "poses": 900,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 8462,
+          "seeds": 14,
+          "neighbourhoods": 13,
+          "poses": 900,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 161.5,
+              "y": 161.5,
+              "side_px": 52,
+              "deg": 78.989,
+              "via": "interior",
+              "score": 0.88587,
+              "lat": -34.842229,
+              "lon_e": 156.792922,
+              "side_km": 3.9,
+              "primary": 0.88587,
+              "opposite": 0.86207,
+              "joint": 0.86207
+            }
+          ],
+          "Right": [
+            {
+              "x": 161.5,
+              "y": 161.5,
+              "side_px": 52,
+              "deg": 81.54,
+              "via": "interior",
+              "score": 0.89655,
+              "lat": -34.842229,
+              "lon_e": 156.792922,
+              "side_km": 3.9,
+              "primary": 0.89655,
+              "opposite": 0.9131,
+              "joint": 0.89655
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A26",
+      "seed": 427156,
+      "target": [
+        984,
+        253,
+        56,
+        38.181554638033674
+      ],
+      "original": {
+        "counts": {
+          "proposals": 4638,
+          "seeds": 4,
+          "neighbourhoods": 4,
+          "poses": 297,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 4740,
+          "seeds": 4,
+          "neighbourhoods": 4,
+          "poses": 297,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 981.5,
+              "y": 253.5,
+              "side_px": 52,
+              "deg": 38.673,
+              "via": "interior",
+              "score": 0.89655,
+              "lat": -34.907564,
+              "lon_e": 158.835328,
+              "side_km": 3.9,
+              "primary": 0.89655,
+              "opposite": 0.86207,
+              "joint": 0.86207
+            }
+          ],
+          "Right": [
+            {
+              "x": 985.5,
+              "y": 253.5,
+              "side_px": 58,
+              "deg": 39.089,
+              "via": "interior",
+              "score": 0.94931,
+              "lat": -34.907564,
+              "lon_e": 158.838796,
+              "side_km": 4.35,
+              "primary": 0.94931,
+              "opposite": 0.86207,
+              "joint": 0.86207
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A27",
+      "seed": 427157,
+      "target": [
+        618,
+        361,
+        98,
+        78.2760625193293
+      ],
+      "original": {
+        "counts": {
+          "proposals": 3153,
+          "seeds": 0,
+          "neighbourhoods": 0,
+          "poses": 0,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 3265,
+          "seeds": 4,
+          "neighbourhoods": 1,
+          "poses": 81,
+          "single_pass": 1,
+          "stable": 1,
+          "missing": 0,
+          "baseline_reports": 1,
+          "baseline_passed": 0,
+          "baseline_looks": 1,
+          "baseline_both_detected": 0,
+          "baseline_either": 1,
+          "baseline_fixed": 0,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 1,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 619.5,
+              "y": 359.66,
+              "side_px": 104.0,
+              "deg": 79.477,
+              "via": "refine",
+              "score": 0.72414,
+              "lat": -34.982955,
+              "lon_e": 159.853064,
+              "side_km": 7.8,
+              "primary": 0.72414,
+              "opposite": 0.7931,
+              "joint": 0.72414
+            }
+          ],
+          "Right": [
+            {
+              "x": 619.5,
+              "y": 355.5,
+              "side_px": 92,
+              "deg": 83.591,
+              "via": "interior",
+              "score": 0.68966,
+              "lat": -34.98,
+              "lon_e": 159.853064,
+              "side_km": 6.9,
+              "primary": 0.68966,
+              "opposite": 0.55172,
+              "joint": 0.55172
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A28",
+      "seed": 427158,
+      "target": [
+        153,
+        640,
+        64,
+        59.854677045850096
+      ],
+      "original": {
+        "counts": {
+          "proposals": 193,
+          "seeds": 0,
+          "neighbourhoods": 0,
+          "poses": 0,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 314,
+          "seeds": 2,
+          "neighbourhoods": 0,
+          "poses": 0,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 153.5,
+              "y": 641.5,
+              "side_px": 66,
+              "deg": 58.845,
+              "via": "interior",
+              "score": 0.93103,
+              "lat": -35.183106,
+              "lon_e": 160.780642,
+              "side_km": 4.95,
+              "primary": 0.93103,
+              "opposite": 0.93956,
+              "joint": 0.93103
+            }
+          ],
+          "Right": [
+            {
+              "x": 153.5,
+              "y": 641.5,
+              "side_px": 66,
+              "deg": 57.705,
+              "via": "interior",
+              "score": 0.93377,
+              "lat": -35.183106,
+              "lon_e": 160.780642,
+              "side_km": 4.95,
+              "primary": 0.93377,
+              "opposite": 0.89655,
+              "joint": 0.89655
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A29",
+      "seed": 427159,
+      "target": [
+        1054,
+        157,
+        44,
+        39.9464400495915
+      ],
+      "original": {
+        "counts": {
+          "proposals": 209,
+          "seeds": 0,
+          "neighbourhoods": 0,
+          "poses": 0,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 279,
+          "seeds": 2,
+          "neighbourhoods": 0,
+          "poses": 0,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1053.5,
+              "y": 157.5,
+              "side_px": 46,
+              "deg": 37.537,
+              "via": "interior",
+              "score": 0.93103,
+              "lat": -34.839389,
+              "lon_e": 162.8924,
+              "side_km": 3.45,
+              "primary": 0.93103,
+              "opposite": 0.93103,
+              "joint": 0.93103
+            }
+          ],
+          "Right": [
+            {
+              "x": 1053.5,
+              "y": 157.5,
+              "side_px": 40,
+              "deg": 40.853,
+              "via": "interior",
+              "score": 0.92845,
+              "lat": -34.839389,
+              "lon_e": 162.8924,
+              "side_km": 3.0,
+              "primary": 0.92846,
+              "opposite": 0.86207,
+              "joint": 0.86207
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A30",
+      "seed": 427160,
+      "target": [
+        380,
+        635,
+        56,
+        18.79380533655103
+      ],
+      "original": {
+        "counts": {
+          "proposals": 466,
+          "seeds": 0,
+          "neighbourhoods": 0,
+          "poses": 0,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 540,
+          "seeds": 2,
+          "neighbourhoods": 0,
+          "poses": 0,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 377.5,
+              "y": 633.5,
+              "side_px": 58,
+              "deg": 20.873,
+              "via": "interior",
+              "score": 0.88775,
+              "lat": -35.177425,
+              "lon_e": 163.63793,
+              "side_km": 4.35,
+              "primary": 0.88775,
+              "opposite": 0.7931,
+              "joint": 0.7931
+            }
+          ],
+          "Right": [
+            {
+              "x": 377.5,
+              "y": 633.5,
+              "side_px": 58,
+              "deg": 19.911,
+              "via": "interior",
+              "score": 0.75862,
+              "lat": -35.177425,
+              "lon_e": 163.63793,
+              "side_km": 4.35,
+              "primary": 0.75862,
+              "opposite": 0.89031,
+              "joint": 0.75862
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A31",
+      "seed": 427161,
+      "target": [
+        145,
+        508,
+        96,
+        5.81334498922499
+      ],
+      "original": {
+        "counts": {
+          "proposals": 621,
+          "seeds": 0,
+          "neighbourhoods": 0,
+          "poses": 0,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 737,
+          "seeds": 2,
+          "neighbourhoods": 0,
+          "poses": 0,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 147.5,
+              "y": 507.5,
+              "side_px": 92,
+              "deg": 6.915,
+              "via": "interior",
+              "score": 0.93103,
+              "lat": -35.087945,
+              "lon_e": 164.770096,
+              "side_km": 6.9,
+              "primary": 0.93103,
+              "opposite": 0.82759,
+              "joint": 0.82759
+            }
+          ],
+          "Right": [
+            {
+              "x": 147.5,
+              "y": 507.5,
+              "side_px": 104,
+              "deg": 7.789,
+              "via": "interior",
+              "score": 0.89655,
+              "lat": -35.087945,
+              "lon_e": 164.770096,
+              "side_km": 7.8,
+              "primary": 0.89655,
+              "opposite": 0.89655,
+              "joint": 0.89655
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "A32",
+      "seed": 427162,
+      "target": [
+        1245,
+        397,
+        58,
+        20.251402208429447
+      ],
+      "original": {
+        "counts": {
+          "proposals": 645,
+          "seeds": 1,
+          "neighbourhoods": 1,
+          "poses": 81,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 0,
+          "baseline_passed": 0,
+          "baseline_windows": 0,
+          "baseline_fixed": 0,
+          "refined_reports": 0,
+          "refined_passed": 0,
+          "refined_windows": 0,
+          "refined_fixed": 0
+        },
+        "reports": {
+          "Left": [],
+          "Right": []
+        }
+      },
+      "injected": {
+        "counts": {
+          "proposals": 712,
+          "seeds": 1,
+          "neighbourhoods": 1,
+          "poses": 81,
+          "single_pass": 0,
+          "stable": 0,
+          "missing": 0,
+          "baseline_reports": 2,
+          "baseline_passed": 2,
+          "baseline_looks": 2,
+          "baseline_both_detected": 1,
+          "baseline_either": 1,
+          "baseline_fixed": 1,
+          "baseline_unmatched": 0,
+          "refined_reports": 2,
+          "refined_passed": 2,
+          "refined_looks": 2,
+          "refined_both_detected": 1,
+          "refined_either": 1,
+          "refined_fixed": 1,
+          "refined_unmatched": 0
+        },
+        "reports": {
+          "Left": [
+            {
+              "x": 1245.5,
+              "y": 397.5,
+              "side_px": 58,
+              "deg": 19.151,
+              "via": "interior",
+              "score": 0.9651,
+              "lat": -35.009827,
+              "lon_e": 167.053499,
+              "side_km": 4.35,
+              "primary": 0.96511,
+              "opposite": 0.9588,
+              "joint": 0.9588
+            }
+          ],
+          "Right": [
+            {
+              "x": 1245.5,
+              "y": 397.5,
+              "side_px": 58,
+              "deg": 20.146,
+              "via": "interior",
+              "score": 0.96019,
+              "lat": -35.009827,
+              "lon_e": 167.053499,
+              "side_km": 4.35,
+              "primary": 0.96019,
+              "opposite": 0.93103,
+              "joint": 0.93103
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

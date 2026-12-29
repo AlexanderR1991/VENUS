@@ -5,7 +5,6 @@ const paper = path => file('research/' + path)
 const lab = lang => 'https://alexanderr1991.github.io/Vera/' + lang + '/open-source-forschung/archaeologie/'
 const route = (de, en) => (suffix = '') => [de + suffix, en + suffix]
 const atlas = route('index.html', 'en.html')
-const story = route('suche.html', 'search.html')
 const plateau = route('plateau.html', 'plateau-en.html')
 const hans = route('jelitto.html', 'jelitto-en.html')
 const vera = route(lab('de'), lab('en'))
@@ -36,8 +35,10 @@ export const shelves = [
   },
   {
     de: 'Hans Jelitto und die Planeten', en: 'Hans Jelitto and the planets', items: [
-      ['Wie die Suche begann', 'How the search began', ...story('#geschichte')],
-      ['Das Wort „Venus“ im Schnitt der Cheops-Pyramide', 'The word “Venus” inside Khufu’s pyramid', ...story('#zuhause')],
+      ['Wie die Suche begann', 'How the search began', ...atlas('#aufbruch')],
+      ['Das Wort „Venus“ im Schnitt der Cheops-Pyramide', 'The word “Venus” inside Khufu’s pyramid', ...atlas('#zuhause')],
+      ['Zwei Sonnen im Grundriss', 'Two suns in plan view', ...atlas('#jelitto')],
+      ['1.246 Merkur-Umläufe nachrechnen', 'Reproduce the 1,246 Mercury orbits', paper('silizium/README.md')],
       ['Für Hans Jelitto', 'In memory of Hans Jelitto', ...hans()],
       ['Sternkarte über Hamburg am 19. März 2026', 'The sky over Hamburg on 19 March 2026', 'media/hamburg.svg'],
       ['Jelittos Werkverzeichnis durchsuchen', 'Search Jelitto’s catalogue', ...hans('#werk')],
@@ -60,13 +61,15 @@ export const shelves = [
       ['Fraktale und wiederkehrende Formen', 'Fractals and recurring shapes', paper('plateau/form.md#wiederholung')],
       ['Gizeh im Höhenraster der Erde', 'Giza in Earth’s elevation grid', ...plateau('#terra')],
       ['Sterne und Schachtwinkel in Gizeh', 'Stars and shaft angles at Giza', ...vera('#sternprobe')],
-      ['The Human Computer · ein Gedankenexperiment', 'The Human Computer · a thought experiment', ...vera('#human-computer')],
+      ['The Human Computer · ein Gedankenexperiment', 'The Human Computer · a thought experiment', ...atlas('#human-computer')],
+      ['Silizium, Rosette und Voyager', 'Silicon, Rosetta and Voyager', ...atlas('#silizium')],
+      ['Nechebus Inschrift und die Opferformel', 'Nekhebu’s inscription and offering formula', ...atlas('#inschrift')],
       ['Maßstäbe, Quellen und Lücken der Modelle', 'Model scales, sources and limitations', paper('plateau/README.md')]
     ]
   },
   {
     de: 'Linien, Abstände und Gegenblicke', en: 'Lines, spacing and opposite views', items: [
-      ['Maxwell Montes · die Markierung in A3 prüfen', 'Maxwell Montes · inspect the A3 mark', ...story('#messung')],
+      ['Maxwell Montes · die Markierung in A3 prüfen', 'Maxwell Montes · inspect the A3 mark', ...atlas('#ausblick')],
       ['Erster Versuch mit verschobenen Bildern', 'The first test with shifted images', paper('README.md')],
       ['Was zeigen die Nachbarfelder im Westen und Osten?', 'What do the fields to the west and east show?', paper('east-west/README.md')],
       ['Maxwell Montes · drei Ausschnitte im Vergleich', 'Maxwell Montes · three crops compared', paper('maxwell-scale/README.md')],
@@ -95,7 +98,7 @@ export const shelves = [
   {
     de: 'Wasser, Küsten und Sonne', en: 'Water, coastlines and the Sun', items: [
       ['Eine Venus mit Wasser modellieren', 'Model a Venus with water', ...atlas('#wasser')],
-      ['Wie sich die Sonne verändert', 'How the Sun changes over time', ...story('#sonne')],
+      ['Wie sich die Sonne verändert', 'How the Sun changes over time', ...atlas('#sonne')],
       ['Küsten und Inland in 389 Radarfeldern', 'Coast and inland across 389 radar fields', paper('water/README.md')],
       ['Dunkle Streifen und unterbrochene Bögen', 'Dark bands and broken arcs', ...atlas('?punkt=coast%3A3-3-2-2#radar')],
       ['Zwei Vorlagen im Gegenblick prüfen', 'Check two templates in the opposite view', paper('water/recheck.md')],
@@ -120,7 +123,7 @@ export const shelves = [
   },
   {
     de: 'Mitforschen, Code und Quellen', en: 'Contribute, code and sources', items: [
-      ['Eine Beobachtung oder Gegenprobe beitragen', 'Contribute an observation or independent check', ...story('#mitmachen')],
+      ['Eine Beobachtung oder Gegenprobe beitragen', 'Contribute an observation or independent check', ...atlas('#ausblick')],
       ['Eigene Radaraufnahmen auswerten', 'Analyse your own radar images', paper('pyramids.md#eigene-szenen')],
       ['VENUS · das vollständige Projekt', 'VENUS · the complete project', repo],
       ['Suchverfahren und Werkzeuge in Python', 'Search methods and Python tools', repo + '/tree/main/tools'],

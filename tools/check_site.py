@@ -83,6 +83,8 @@ if "--live" in sys.argv:
                   "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png",
                   "atlas-view.js", "atlas-view.css", "giza-scale.js", "giza-scale.css", "blind.js", "blind.css",
                   "media/radar/blind.json", "media/radar/sensitivity.json", "media/radar/footprints.json",
+                  "sun-model.css", "sun-model.js", "expedition.css", "expedition.js",
+                  "research-desk.css", "research-desk.js", "media/giza-sirc.jpg", "media/giza-pleiades.jpg",
                   "planet-atlas.js", "planet-research.js", "media/radar/T13.svg",
                   "media/radar/context.json", "media/radar/atla-pairs.json",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
@@ -354,12 +356,159 @@ def check_jelitto(p, w, lang):
     assert p.evaluate("document.documentElement.scrollWidth") <= w
     print('Jelitto · sky, catalogue and Venus ratios', w, lang)
 
+def select_trial(p, section):
+    link=p.locator(f'.trials-nav a[href="#{section}"]')
+    link.click()
+    expect(link).to_have_attribute("aria-current","true")
+    expect(p.locator("#"+section)).to_be_visible()
+    # Every active chapter should give the entire width to one experiment.
+    assert p.locator(".trials-nav a").evaluate_all(
+        """links => links.map(a=>document.getElementById(a.hash.slice(1)))
+        .filter(el=>el && el.getClientRects().length).map(el=>el.id)""")==[section]
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def check_readings(p,de):
+    sun=p.locator("sun-model")
+    def local(value):
+        return value.replace(".",",") if de else value
+    expect(sun.locator("[data-distance]")).to_have_text(local("6.3 cm"))
+    original=sun.locator("[data-span]").get_attribute("d")
+    sun.locator("input").fill("45")
+    expect(sun.locator("[data-distance]")).to_have_text(local("8.13 m"))
+    expect(sun.locator("[data-span]")).not_to_have_attribute("d",original)
+    sun.locator('[data-view="90"]').click()
+    expect(sun.locator("input")).to_have_value("90")
+    expect(sun.locator("[data-distance]")).to_have_text(local("11.44 m"))
+    sun.locator('[data-view="0"]').click()
+    expect(sun.locator("[data-span]")).to_have_attribute("d",original)
+    sun.locator("summary").click()
+    for i, miss, angle in [(0,"0.45","92.9"),(1,"2.18","94.2"),(2,"14.40","89.2")]:
+        sun.locator(f'[data-point="{i}"]').click()
+        expect(sun.locator("[data-miss]")).to_have_text(local(miss+" m"))
+        expect(sun.locator("[data-site]")).to_contain_text(local(angle+"°"))
+        expect(sun.locator("[data-sky]")).to_contain_text(local("12.1°"))
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    sun.locator("summary").click()
+    doors=p.locator('[data-doors="2"]')
+    doors.click()
+    expect(p.locator("#door-result")).to_contain_text("2 direkte Wege" if de else "2 direct routes")
+    expect(p.locator("#paths")).to_be_visible()
+    expect(p.locator("#sealed")).to_be_hidden()
+    p.locator('[data-doors="0"]').click()
+    expect(doors).to_have_attribute("aria-pressed","false")
+    expect(p.locator("#door-result")).to_contain_text("0 direkte Wege" if de else "0 direct routes")
+    expect(p.locator("#paths")).to_be_hidden()
+    # A horizontal SVG segment has a zero-height bounding box even when drawn.
+    assert p.locator("#sealed").evaluate("el=>getComputedStyle(el).display!='none'")
+    ratio=p.locator("#ratio")
+    assert ratio.evaluate("r=>[r.min,r.max,r.value]")==["50","150","60"]
+    expect(p.locator("#decoded")).to_have_text("60% · Ellipse")
+    ratio.fill("100")
+    assert float(p.locator("#receive").get_attribute("rx"))==34
+    expect(p.locator("#decoded")).to_have_text("100% · Kreis" if de else "100% · Circle")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def check_desk(p,w,de):
+    # Opening an embedded study must keep the original atlas page and focus.
+    previous=p.url
+    desk=p.locator("#research-desk")
+    child=p.frame_locator("#research-desk iframe:not([aria-busy])")
+    def launch(link):
+        link.click()
+        expect(desk).to_be_visible()
+        expect(desk.locator("iframe")).to_have_count(1)
+        expect(desk.locator("iframe:not([aria-busy])")).to_be_visible(timeout=20000)
+        expect(desk.locator("[data-desk-page]")).to_have_js_property("href",link.evaluate("a=>a.href"))
+        assert p.url==previous
+        assert desk.evaluate("""d => {
+            const r=d.getBoundingClientRect();
+            return r.x>=0 && r.y>=0 && r.right<=innerWidth+.5 && r.bottom<=innerHeight+.5 &&
+                d.scrollWidth<=d.clientWidth && d.scrollHeight<=d.clientHeight+1;
+        }""")
+        expect(child.locator("html")).to_have_attribute("lang","de" if de else "en")
+        assert child.locator("html").evaluate("el=>el.scrollWidth<=el.clientWidth")
+        expect(child.locator("header")).to_be_hidden()
+        expect(child.locator("iframe")).to_have_count(0)
+    def returned(link):
+        expect(desk).to_be_hidden()
+        expect(desk.locator("iframe")).to_have_count(0)
+        expect(link).to_be_focused()
+        assert p.url==previous
+    plateau="plateau.html" if de else "plateau-en.html"
+    entry=p.locator(f'#aufbruch a[href="{plateau}#gizeh"]').first
+    launch(entry)
+    model=child.locator("#model")
+    expect(model).to_have_attribute("data-scene","gizeh",timeout=20000)
+    expect(child.locator("#reise")).to_be_hidden()
+    expect(child.locator("#chapters a[data-scene]")).to_have_count(7)
+    child.locator('a[data-scene="nil"]').click()
+    expect(model).to_have_attribute("data-scene","nil")
+    expect(desk.locator("[data-desk-page]")).to_have_js_property("href",base+plateau+"#nil")
+    # Exercise Escape while focus is inside the frame.
+    p.keyboard.press("Escape")
+    returned(entry)
+
+    entry=p.locator('#jelitto a[href$="#werk"]').first
+    launch(entry)
+    expect(child.locator("#hits")).to_contain_text("173")
+    child.locator("#query").fill("#37")
+    expect(child.locator("#entries article")).to_have_count(1)
+    child.locator('.desk-chapters a[href="#probe"]').click()
+    expect(child.locator("#werk")).to_be_hidden()
+    expect(child.locator("#probe")).to_be_visible()
+    assert child.locator("html").evaluate("el=>el.scrollWidth<=el.clientWidth")
+    desk.locator("[data-desk-close]").click()
+    returned(entry)
+    if w==320:
+        # Register entries are generated by book.js and include deep links.
+        p.locator("#find").fill("Jelitto")
+        entry=p.locator('#shelves a[href$="#probe"]')
+        launch(entry)
+        expect(child.locator("#probe")).to_be_visible()
+        desk.locator("[data-desk-close]").click()
+        returned(entry)
+        p.locator("#find").clear()
+    print("Embedded model and catalogue",w,"de" if de else "en")
+
+
+def check_opening(p,w):
+    expect(p.locator("#botschaft h1")).to_be_in_viewport()
+    expect(p.locator("#botschaft a[data-plate]")).to_have_count(3)
+    box=p.locator("#lightbox")
+    for plate in ("light","echo","mons"):
+        link=p.locator(f'#botschaft a[data-plate="{plate}"]')
+        link.locator("img").evaluate("img=>img.decode()")
+        link.click()
+        expect(box).to_be_visible()
+        expect(box.locator("#original")).to_have_js_property("href",link.evaluate("a=>a.href"))
+        expect(box.locator("#picture img")).to_be_visible()
+        if plate=="light":
+            box.locator("#reframe").click()
+            expect(box.locator("#picture.zoom > img")).to_be_visible()
+            box.locator("#reframe").click()
+            expect(box.locator("#picture.zoom")).to_have_count(0)
+        else:
+            expect(box.locator("#picture .film")).to_be_visible()
+            box.locator("#reframe").click()
+            expect(box.locator("#picture > img")).to_be_visible()
+        assert box.evaluate("d=>d.matches(':modal') && d.scrollWidth<=d.clientWidth")
+        p.keyboard.press("Escape")
+        expect(box).to_be_hidden()
+        expect(link).to_be_focused()
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+    p.locator('.mast a[href="#radar"]').click()
+
+
 def check_expedition(p,w,de):
+    select_trial(p,"massstab")
     earth=p.locator("giza-scale")
     earth.locator('[data-step="300"]').click()
     expect(earth.locator("output")).to_contain_text("99,2" if de else "99.2")
     earth.locator("[data-centres]").uncheck()
     expect(earth.locator("[data-centres]")).not_to_be_checked()
+    select_trial(p,"licht")
     for trial, count in (("B",53),("two_tone",2),("A",82)):
         p.locator(f'[data-face="{trial}"]').click()
         expect(p.locator("#face-counts div").last).to_contain_text(f"{count} / 84")
@@ -367,10 +516,15 @@ def check_expedition(p,w,de):
     for group, value in (("strips","21 / 50"),("reverse","13 / 23"),("pilot","53 / 84")):
         p.locator("#face-source").select_option(group)
         expect(p.locator("#face-counts div").last).to_contain_text(value)
+    select_trial(p,"meere")
+    check_solar(p,w,"index" if de else "en")
+    expect(p.locator("#sea-level")).to_have_value("390")
     for sea, left in ((340,3),(350,1),(360,0)):
         p.locator(f'[data-sea="{sea}"]').click()
         expect(p.locator("#dry-total")).to_contain_text(f"{left} "+("von" if de else "of")+" 3")
+    select_trial(p,"blindtest")
     blind=p.locator("#blindtest")
+    blind.scroll_into_view_if_needed()
     for i in range(7):
         expect(blind).to_have_attribute("data-trial",str(i+1))
         blind.locator('[data-choice="yes"]').click()
@@ -388,6 +542,7 @@ def check_expedition(p,w,de):
     p.locator('.atlas-result[data-key="pyramid:T13"] button').click()
     selection=p.locator("#selection")
     expect(selection).to_have_attribute("data-key","pyramid:T13")
+    select_trial(p,"gegenblick")
     p.locator('[data-pyramid="A10"]').click()
     expect(selection).to_have_attribute("data-key","pyramid:A10")
     single=p.locator('button[data-pose="single"]')
@@ -424,12 +579,15 @@ def check_book(p,w,lang,home):
     de=lang=="index"
     assert p.goto(home).ok
     assert p.locator("html").get_attribute("lang")==("de" if de else "en")
-    assert p.locator("header .giza").get_attribute("href")==("plateau.html" if de else "plateau-en.html")
-    chapters=["atlas","aufbruch","massstab","blindtest","gegenblick","meere","ausblick","register"]
-    assert p.locator(".spine a").evaluate_all("links=>links.map(a=>a.hash.slice(1))")==chapters
+    expect(p.locator('.mast a[href="#aufbruch"]')).to_have_count(1)
+    chapters=["aufbruch","jelitto","human-computer","silizium","versuche","ausblick","register"]
+    assert p.locator(", ".join("#"+c for c in chapters)).evaluate_all("els=>els.map(el=>el.id)")==chapters
+    assert p.locator(".spine a").evaluate_all("links=>links.map(a=>a.hash.slice(1))")==[
+        "radar","aufbruch","jelitto","human-computer","versuche"]
     assert p.evaluate("""[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))""")
     selection=p.locator("#selection")
     expect(selection).to_have_attribute("data-key","radar:PIA00149",timeout=20000)
+    check_opening(p,w)
     expect(p.locator("#ocean")).to_be_in_viewport()
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     check_scan_progress(p,w,lang)
@@ -447,10 +605,17 @@ def check_book(p,w,lang,home):
     expect(selection).to_have_attribute("data-key","radar:PIA00242")
     p.locator(".launch").click()
     expect(p).to_have_url(p.url.split("#")[0]+"#aufbruch")
+    if w in (1366,320,1280):
+        check_desk(p,w,de)
+    check_readings(p,de)
+    expect(p.locator(".trials-nav a")).to_have_count(6)
+    expect(p.locator("#gegenblick")).to_be_visible()
+    select_trial(p,"pixel")
     p.locator('[data-side="1500"]').click()
     expect(p.locator("#side")).to_have_value("1500")
     expect(p.locator("#size")).to_contain_text("20 px")
 
+    select_trial(p,"gegenblick")
     comparison=p.locator("tellus-comparison")
     comparison.locator("input").fill("75")
     expect(comparison.locator(".t13-field img")).to_have_count(2)
@@ -460,6 +625,7 @@ def check_book(p,w,lang,home):
     comparison.locator("button").click()
     expect(comparison.locator(".t13-template")).to_be_hidden()
 
+    select_trial(p,"meere")
     level=p.locator("#sea-level")
     level.scroll_into_view_if_needed()
     expect(level).to_be_enabled(timeout=20000)

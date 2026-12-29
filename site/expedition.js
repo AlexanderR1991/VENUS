@@ -1,0 +1,101 @@
+const t = (de,en) => document.documentElement.lang === "de" ? de : en;
+const byId = id => document.getElementById(id);
+
+// Keep all six experiments mounted. Switching preserves the trial, globe and sliders.
+const trials = [...document.querySelectorAll(".trials-nav a")];
+function activate(link) {
+  for (const tab of trials) {
+    byId(tab.hash.slice(1)).hidden = tab !== link;
+    if (tab === link) tab.setAttribute("aria-current","true");
+    else tab.removeAttribute("aria-current");
+  }
+}
+function route(initial = false) {
+  const solar = location.hash === "#sonne";
+  const match = trials.find(tab => tab.hash === (solar ? "#meere" : location.hash));
+  if (match || initial) activate(match || trials[0]);
+  const target = byId(location.hash.slice(1));
+  if (target?.matches(".source-note")) target.open = true;
+  if (!initial && match) (solar ? target : match.closest("nav")).scrollIntoView({block:"start"});
+}
+route(true);
+addEventListener("hashchange",() => route());
+// An already selected fragment does not emit another hashchange.
+for (const tab of trials) tab.addEventListener("click",event => {
+  if (tab.hash !== location.hash || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  route();
+});
+
+const doors = [...document.querySelectorAll("[data-doors]")];
+function setDoors(button) {
+  const open = button.dataset.doors === "2";
+  for (const option of doors) option.setAttribute("aria-pressed",String(button === option));
+  byId("sealed").style.display = open ? "none" : "";
+  byId("paths").style.display = open ? "" : "none";
+  byId("door-result").value = open ?
+    t("2 direkte Wege durch die Mauer.","2 direct routes through the wall.") :
+    t("0 direkte Wege an dieser Stelle. Andere Zugänge bleiben möglich.","0 direct routes here. Other entrances are possible.");
+}
+for (const door of doors) door.onclick = () => setDoors(door);
+setDoors(doors[0]);
+
+const ratio = byId("ratio");
+function decode() {
+  const width = ratio.valueAsNumber;
+  const shape = width === 100 ? t("Kreis","Circle") : t("Ellipse","Ellipse");
+  byId("receive").setAttribute("rx",34*width/100);
+  byId("decoded").value = width+"% · "+shape;
+}
+ratio.oninput = decode;
+decode();
+
+const plates = {
+  light:[t("Gizeh","Giza")+" · Pléiades", t("Die Schatten lassen die Höhe der drei Bauwerke erahnen. Die Aufnahme entstand am 3. November 2021.",
+    "Shadows give a sense of the height of the three buildings. Acquired on 3 November 2021.")+
+    " © CNES (2021), Distribution AIRBUS DS [2021], contains Pleiades data processed by Sentinel Hub · CC BY 2.0"],
+  echo:[t("Gizeh","Giza")+" · SIR-C/X-SAR", t("Zwei benachbarte Seiten jeder Pyramide werfen das Radarsignal stark zurück. Deshalb erscheinen die drei Pyramiden als helle Dreiecke. Das ganze Bild zeigt die Lage westlich des Nils.",
+    "Two adjoining faces of each pyramid reflect the radar signal strongly. This makes the three pyramids appear as bright triangles. The full frame shows their location west of the Nile.")+
+    " NASA/JPL · 1994 · PIA01793"],
+  mons:["Maxwell Montes · A3", t("Der Kreis zeigt, wo uns eine Form aufgefallen ist. Die Linien im Gesamtbild zeigen die getesteten Verschiebungen des ganzen Feldes. Weder eine Spitze noch die Höhe sind daraus ablesbar.",
+    "The circle marks a shape that caught our eye. Lines in the full frame show the shifts tested across the entire tile. We cannot read off an apex or a height.")+
+    " Magellan · NASA/JPL · USGS · PIA00149-A3"],
+  sketch:["Hans Jelitto · P5", t("Die obere Zeichnung zeigt den Schnitt, die untere den Grundriss. Suche in beiden die zwei Sonnenpunkte.",
+    "The section is above, the plan below. Look for the two locations of the Sun in each.")+
+    " © Hans Jelitto · CC BY-NC-SA 4.0"]
+};
+const box = byId("lightbox"), picture = byId("picture"), reframe = byId("reframe");
+let trigger;
+function present() {
+  const key = trigger.dataset.plate;
+  const film = trigger.querySelector(".film");
+  const frame = picture.classList.contains("detail") && film ? film : trigger.querySelector("img");
+  const copy = frame.cloneNode(true);
+  if (copy.tagName === "IMG") copy.loading = "eager";
+  picture.replaceChildren(copy);
+  picture.scrollTop = picture.scrollLeft = 0;
+  reframe.hidden = false;
+  reframe.textContent = key === "echo" || key === "mons" ?
+    (frame === film ? t("Gesamtbild","Full image") : t("Ausschnitt","Detail")) :
+    (picture.classList.contains("zoom") ? t("Einpassen","Fit") : t("Vergrößern","Enlarge"));
+}
+for (const link of document.querySelectorAll("a[data-plate]")) {
+  link.addEventListener("click",event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || !box.showModal) return;
+    event.preventDefault();
+    trigger = link;
+    const key = link.dataset.plate;
+    const [title,note] = plates[key === "full" ? "mons" : key];
+    byId("picture-title").textContent = title;
+    byId("picture-note").textContent = note;
+    byId("original").href = link.href;
+    picture.className = key === "echo" || key === "mons" ? "detail" : "";
+    present();
+    box.showModal();
+  });
+}
+reframe.onclick = () => {
+  picture.classList.toggle(["echo","mons"].includes(trigger.dataset.plate) ? "detail" : "zoom");
+  present();
+};
+box.onclose = () => picture.replaceChildren();

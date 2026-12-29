@@ -6,14 +6,19 @@ Könnten wir auf einem fremden Planeten die Form von Gizeh erkennen? Wir suchen 
 
 ## Die Expedition
 
+[Kann eine Form eine Botschaft sein?](https://alexanderr1991.github.io/VENUS/#botschaft) Das Plateau von Gizeh im Tageslicht, im Radar und daneben die markierte Form bei Maxwell Montes. [Nechebus Inschrift](https://www.gizapyramids.org/pdf_library/dunham_jea_24_1938.pdf#page=6) hält die ausdrückliche Bitte um Weitergabe von Worten fest. Für eine Nachricht in der Form der Pyramiden fehlt ein vergleichbarer Beleg. [Bildquellen](site/CREDITS.md)
+
 | Kapitel | Selbst ausprobieren | Messberichte und Quellen |
 | --- | --- | --- |
-| [01 · Die Frage](https://alexanderr1991.github.io/VENUS/#aufbruch) | Wie führt eine Zeichnung von Gizeh zur Venus? | [Hans Jelitto](research/jelitto/) · [Das Plateau](research/plateau/) · [Das dritte Quadrat](research/giza.md) |
-| [02 · Maßstab](https://alexanderr1991.github.io/VENUS/#massstab) | Vergleiche [Gizeh im Höhenraster](research/earth/) mit der kleinsten Schablone im Radarbild. | [Pyramiden und Gitter](research/layers/) · [Kontrollbilder](research/lines/) · [Kanten](research/giza-edges/) |
+| [01 · Zuhause](https://alexanderr1991.github.io/VENUS/#aufbruch) | Wie führt eine Zeichnung von Gizeh zur Venus? | [Hans Jelitto](research/jelitto/) · [Das Plateau](research/plateau/) · [Das dritte Quadrat](research/giza.md) |
+| [02 · Jelitto](https://alexanderr1991.github.io/VENUS/#jelitto) | Drehe zwei berechnete Sonnenpunkte vom Schnitt in den Grundriss. | [Modell und 1.246 Paare von Merkurstellungen](research/silizium/) |
+| [03 · The Human Computer](https://alexanderr1991.github.io/VENUS/#human-computer) | Wie verändert sich der Weg durch die Siedlung in Gizeh, wenn zwei Durchgänge entfallen? | [Heit el-Ghurab, Mauer 7419](https://austriaca.at/0xc1aa5572%200x0023894d.pdf#page=36) · [Dienstplan aus Abusir](https://www.ucl.ac.uk/museums-static/digitalegypt/abughurab/abusirtranslation1.html) |
+| [04 · Silizium](https://alexanderr1991.github.io/VENUS/#silizium) | Woran könnte ein Empfänger das richtige Bildformat erkennen? | [Stein von Rosette](https://www.britishmuseum.org/collection/object/Y_EA24) · [Voyager](https://science.nasa.gov/mission/voyager/golden-record-cover/) |
+| [05 · Maßstab](https://alexanderr1991.github.io/VENUS/#massstab) | Vergleiche [Gizeh im Höhenraster](research/earth/) mit der kleinsten Schablone im Radarbild. | [Pyramiden und Gitter](research/layers/) · [Kontrollbilder](research/lines/) · [Kanten](research/giza-edges/) |
 | [Blindtest](https://alexanderr1991.github.io/VENUS/#blindtest) | Entscheide selbst, welche Bilder wir verändert haben. | [Sieben Bilder](research/blind/) · [Drei Filter im Vergleich](research/sidelook/) |
-| [03 · Gegenblick](https://alexanderr1991.github.io/VENUS/#gegenblick) | Verschiebe die Trennlinie über Tellus T13 und wechsle in [Artemis A10](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AA10&pose=joint#radar) zwischen Einzelbild und Paar. | [Beide Blickrichtungen](research/paired/) · [Kreuzungen](research/crossings/) · [Beta Regio](research/beta/) |
-| [04 · Wasser](https://alexanderr1991.github.io/VENUS/#meere) | Flute die Senken im heutigen Höhenmodell. | [Die Modellküste](research/water/) · [Die junge Sonne](https://alexanderr1991.github.io/VENUS/suche.html#sonne) |
-| [05 · Mitforschen](https://alexanderr1991.github.io/VENUS/#ausblick) | Prüfe den Winkel bei Maxwell Montes A3. | [Erste Messung](research/README.md) · [Nachbarstreifen](research/east-west/) · [Weitere Radarkarten](research/arecibo/) |
+| [Gegenblick](https://alexanderr1991.github.io/VENUS/#gegenblick) | Verschiebe die Trennlinie über Tellus T13 und wechsle in [Artemis A10](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AA10&pose=joint#radar) zwischen Einzelbild und Paar. | [Beide Blickrichtungen](research/paired/) · [Kreuzungen](research/crossings/) · [Beta Regio](research/beta/) |
+| [Wasser](https://alexanderr1991.github.io/VENUS/#meere) | Flute die Senken im heutigen Höhenmodell. | [Die Modellküste](research/water/) · [Die junge Sonne](https://alexanderr1991.github.io/VENUS/#sonne) |
+| [06 · Mitforschen](https://alexanderr1991.github.io/VENUS/#ausblick) | Prüfe den Winkel bei Maxwell Montes A3. | [Erste Messung](research/README.md) · [Nachbarstreifen](research/east-west/) · [Weitere Radarkarten](research/arecibo/) |
 
 ### Welche Spuren würden uns verraten?
 
@@ -25,7 +30,7 @@ Eine vierseitige Form kann im Radar ganz unterschiedlich aussehen. Beim Vertausc
 
 [**Das Plateau in 3D**](https://alexanderr1991.github.io/VENUS/plateau.html) · [Nildelta](https://alexanderr1991.github.io/VENUS/plateau.html#nil) · [Granitwanne](https://alexanderr1991.github.io/VENUS/plateau.html#zawyet/vessel) · [Cheops im Schnitt](https://alexanderr1991.github.io/VENUS/plateau.html#cheops) · [Planetenvergleich](https://alexanderr1991.github.io/VENUS/plateau.html#planeten) · [Alle Modelle und Quellen](research/plateau/)
 
-[**Hat jemand ein Teleskop?**](https://alexanderr1991.github.io/VENUS/suche.html) · [Unsere Geschichte](https://alexanderr1991.github.io/VENUS/suche.html#geschichte) · [Zuhause 🏠](https://alexanderr1991.github.io/VENUS/suche.html#zuhause) · [English](https://alexanderr1991.github.io/VENUS/en.html)
+[**Hat jemand ein Teleskop?**](https://alexanderr1991.github.io/VENUS/suche.html) · [Unsere Geschichte](https://alexanderr1991.github.io/VENUS/#aufbruch) · [Zuhause 🏠](https://alexanderr1991.github.io/VENUS/#zuhause) · [English](https://alexanderr1991.github.io/VENUS/en.html)
 
 [**Für Hans Jelitto · 1955–2026**](https://alexanderr1991.github.io/VENUS/jelitto.html) · [Seine Arbeiten](research/jelitto/) · [Drei Rechnungen](research/jelitto/rechnung.md)
 

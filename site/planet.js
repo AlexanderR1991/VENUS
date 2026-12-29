@@ -601,7 +601,7 @@ const venusTerrain=(async function(){
         event.preventDefault();
         history.pushState(null,"",link.href);
         focusPyramid(link.dataset.pyramid,link.dataset.pose);
-        if(!link.closest(".flight"))$("atlas").scrollIntoView();
+        if(!link.closest(".flight"))$(book?"radar":"atlas").scrollIntoView();
         if(matchMedia("(max-width:740px)").matches)$("selection").scrollIntoView({block:"start"});
       });
     }
@@ -625,7 +625,7 @@ const venusTerrain=(async function(){
         if(id==="tellus"&&book)focusPyramid("T13","single");
         else atlas.open(key);
         if(id==="trace-link"){traceMode=true;marked=true;setPreview(true);updateLink()}
-        if(book)$("atlas").scrollIntoView({block:"start"});
+        if(book)$("radar").scrollIntoView({block:"start"});
         else $("selection").scrollIntoView({block:"start"});
       };
     }

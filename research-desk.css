@@ -1,0 +1,70 @@
+/* Only the modal and its same-origin documents use these rules. */
+#research-desk{
+  margin:auto;padding:0;width:min(95vw,86rem);height:92dvh;max-height:100dvh;
+  max-width:100vw;background:#090e11;color:var(--ink);border:1px solid #536571;
+  overflow:hidden;border-radius:.65rem;box-shadow:0 2rem 8rem #000a;
+}
+#research-desk[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#research-desk::backdrop{background:#010609cd;backdrop-filter:blur(6px)}
+#research-desk .desk-top{display:flex;align-items:center;gap:.8rem;background:#0c141b;padding:.45rem 1rem;border-bottom:1px solid #33434d}
+#research-desk h2{flex:1;min-width:0;font:400 clamp(1.35rem,2.7vw,2rem)/1.1 var(--serif);letter-spacing:-.03em}
+#research-desk button,#research-desk a{color:var(--warm);min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+#research-desk button{font:400 1.65rem/1 var(--sans);border-radius:50%;border:1px solid var(--line);padding:0}
+#research-desk button[hidden]{display:none}
+#research-desk a{font-size:.92rem}
+#research-desk a:hover,#research-desk button:hover{color:var(--aqua);border-color:var(--aqua)}
+#research-desk .desk-pane{position:relative;min-width:0;min-height:0}
+#research-desk .desk-pane p{position:absolute;inset:30% 1rem auto;text-align:center;color:var(--muted);pointer-events:none}
+#research-desk iframe{border:0;width:100%;height:100%;display:block}
+#research-desk iframe[aria-busy]{visibility:hidden}
+@media(max-width:700px),(max-height:500px){
+  #research-desk{width:100%;height:100dvh;border:0;border-radius:0}
+  #research-desk .desk-top{gap:.3rem;padding:.35rem .7rem}
+  #research-desk a{font-size:1.28rem}
+  #research-desk a span{display:none}
+}
+/* Loaded into the viewer after its own styles. Standalone pages stay unchanged. */
+:is([data-desk-panel="plateau"],[data-desk-panel="jelitto"]) > :is(header,.skip),
+[data-desk-panel="plateau"] :is(.intro,#reise,footer),
+[data-desk-panel="jelitto"] :is(footer .links,section[hidden]){display:none}
+body[data-desk-panel]{overscroll-behavior:contain}
+[data-desk-panel="plateau"] .wrap{width:100%}
+[data-desk-panel="plateau"] #welt{border:0;border-radius:0;scroll-margin:0}
+[data-desk-panel="plateau"] .help{margin:0;padding:.75rem 1rem}
+[data-desk-panel="plateau"] aside{overflow-wrap:anywhere}
+@media(min-width:841px){
+  [data-desk-panel="plateau"] .scene{min-height:max(380px,calc(100dvh - 7rem))}
+  [data-desk-panel="plateau"] .instruments #expand{display:none}
+}
+@media(max-width:840px){
+  [data-desk-panel="plateau"] #chapters{grid-template-columns:repeat(4,minmax(0,1fr))}
+  [data-desk-panel="plateau"] #chapters a{align-content:center;overflow-wrap:anywhere;min-height:40px;padding:.45rem .1rem}
+  [data-desk-panel="plateau"]:not(.big) #viewport{height:clamp(265px,49dvh,475px)}
+  [data-desk-panel="plateau"] aside{padding:1rem;gap:.75rem}
+  [data-desk-panel="plateau"] aside h2{font-size:1.5rem}
+}
+[data-desk-panel="jelitto"] .wrap{width:min(91%,53rem);overflow-wrap:anywhere}
+[data-desk-panel="jelitto"] .desk-chapters{
+  position:sticky;z-index:2;top:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  min-height:46px;background:#090e11;gap:0;padding:0;border-bottom:1px solid var(--line);
+}
+[data-desk-panel="jelitto"] .desk-chapters::after{display:none}
+[data-desk-panel="jelitto"] .desk-chapters a{justify-content:center;order:0;min-height:46px;color:var(--muted);font-size:clamp(.76rem,2.8vw,.94rem)}
+[data-desk-panel="jelitto"] .desk-chapters a[aria-current]{color:var(--warm);box-shadow:inset 0 -2px var(--warm)}
+[data-desk-panel="jelitto"] .chapter{display:block;border:0;padding:1.5rem 0}
+[data-desk-panel="jelitto"] .chapter h2{margin:.5rem 0 1rem;font-size:clamp(2rem,4.7vw,3rem)}
+[data-desk-panel="jelitto"] .chapter .eyebrow{padding-top:0}
+[data-desk-panel="jelitto"] .night{padding-top:1.5rem}
+[data-desk-panel="jelitto"] .night h1{font-size:clamp(3rem,6vw,4.5rem)}
+[data-desk-panel="jelitto"] #werk>div:last-child{display:flex;flex-direction:column;align-items:stretch}
+[data-desk-panel="jelitto"] #werk .links{order:1}
+[data-desk-panel="jelitto"] #finder{margin-top:1rem}
+[data-desk-panel="jelitto"] footer{display:block;padding:1rem 0;font-size:.81rem}
+@media(max-width:540px){
+  [data-desk-panel="jelitto"] .wrap{width:93%}
+  [data-desk-panel="jelitto"] .night{grid-template-columns:minmax(0,1fr)}
+  [data-desk-panel="jelitto"] .inputs label{min-width:0}
+  [data-desk-panel="jelitto"] .ratios{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  [data-desk-panel="jelitto"] .ratios strong{font-size:1.7rem}
+  [data-desk-panel="jelitto"] #werk article{grid-template-columns:2.55rem minmax(0,1fr)}
+}

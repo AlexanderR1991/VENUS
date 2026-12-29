@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VENUS · Explore the planet</title>
-<meta name="description" content="Turn Venus, explore Magellan radar images and see how a possible pyramid shape holds up from another angle.">
+<title>VENUS · Can a shape carry a message?</title>
+<meta name="description" content="From the pyramids at Giza to radar images of Venus. Explore the planet, turn Hans Jelitto’s model and test our observations.">
 <meta name="theme-color" content="#070c11">
-<meta property="og:title" content="VENUS · Explore the planet">
-<meta property="og:description" content="Turn Venus, explore Magellan radar images and see how a possible pyramid shape holds up from another angle.">
+<meta property="og:title" content="VENUS · Can a shape carry a message?">
+<meta property="og:description" content="From the pyramids at Giza to radar images of Venus. Explore the planet, turn Hans Jelitto’s model and test our observations.">
 <meta property="og:image" content="https://alexanderr1991.github.io/VENUS/media/globe.webp">
 <link rel="alternate" hreflang="de" href="index.html">
 <link rel="icon" href="media/globe.webp">
@@ -19,6 +19,10 @@
 <link rel="stylesheet" href="book.css">
 <link rel="stylesheet" href="giza-scale.css">
 <link rel="stylesheet" href="blind.css">
+<link rel="stylesheet" href="sun-model.css">
+<link rel="stylesheet" href="research-desk.css">
+<link rel="stylesheet" href="solar.css">
+<link rel="stylesheet" href="expedition.css">
 <script type="module" src="giza-scale.js"></script>
 <script defer src="blind.js"></script>
 <script>
@@ -38,11 +42,15 @@
   addEventListener("hashchange",followBookmark);
 </script>
 <script defer src="water-model.js"></script>
+<script defer src="solar.js"></script>
 <script defer src="planet-research.js"></script>
 <script defer src="planet-atlas.js"></script>
 <script defer src="atlas-view.js"></script>
 <script defer src="planet.js"></script>
+<script type="module" src="expedition.js"></script>
+<script type="module" src="sun-model.js"></script>
 <script type="module" src="book.js"></script>
+<script type="module" src="research-desk.js"></script>
 <script type="module" src="tellus.js"></script>
 </head>
 <body class="book" id="atlas">
@@ -50,21 +58,48 @@
 <header class="mast">
   <nav class="horizon" aria-label="Main navigation">
     <a class="brand" href="#atlas"><svg width="37" height="37" viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="21" cy="21" r="13.8"/><path d="M17 8q18 5 10 25M9 29q-5 5-6 2C-1 24 40 4 39 11c0 3-7 9-16 13S10 30 9 29"/><circle cx="33" cy="12" r="2" fill="currentColor"/></svg>VENUS</a>
-    <a href="#aufbruch">Expedition</a><a href="plateau-en.html" class="giza">Giza in 3D</a>
-    <a href="#register">Index</a><a href="https://github.com/AlexanderR1991/VENUS" class="repo">GitHub</a>
+    <a href="#radar">Atlas</a><a href="#aufbruch">Giza</a>
+    <a href="#versuche">Tests</a><a class="repo" href="#register">Sources</a>
     <a class="lang" href="index.html" hreflang="de" lang="de" aria-label="Auf Deutsch lesen">DE</a>
   </nav>
 </header>
 <main>
+<section class="horizon" id="botschaft" aria-labelledby="question">
+  <div class="opening">
+    <h1 id="question">Can a shape <i>carry a message?</i></h1>
+    <div>
+      <p>At Giza, Nekhebu asked priests to pass an offering formula on to their children. We can still read his request today. What would remain if all we could see was the shape of the stone?</p>
+      <details class="source-note" id="inschrift"><summary>What the inscription tells us</summary>
+        <p>The text comes from Nekhebu’s tomb in Giza’s Western Cemetery. It records an intention to pass words down the generations. It cannot tell us whether the children did so, or what a pyramid shape meant.</p>
+        <a href="https://www.gizapyramids.org/pdf_library/dunham_jea_24_1938.pdf#page=6">Read the translation · Dunham 1938, 5–6 ↗</a>
+        <p>A shape with a known message is travelling on the Voyager probes. <a href="#silizium">Try the circle ↓</a></p>
+      </details>
+    </div>
+  </div>
+  <figure>
+    <div class="contact-sheet">
+      <a class="exposure" href="media/giza-pleiades.jpg" data-plate="light">
+        <span class="film light"><img fetchpriority="high" src="media/giza-pleiades.jpg" width="2048" height="1350" alt="Three pyramids and their shadows at the edge of the city"></span>
+        <span class="film-label"><b>Giza</b><span>Pléiades · Daylight</span><i aria-hidden="true">⤢</i></span>
+      </a>
+      <a class="exposure" href="media/giza-sirc.jpg" data-plate="echo">
+        <span class="film echo"><img fetchpriority="high" src="media/giza-sirc.jpg" width="1000" height="795" alt="Bright triangles in radar on the Giza Plateau"></span>
+        <span class="film-label"><b>Giza</b><span>SIR-C · Radar</span><i aria-hidden="true">⤢</i></span>
+      </a>
+      <a class="exposure" href="media/a3.jpg" data-plate="mons">
+        <span class="film mons"><img fetchpriority="high" src="media/a3.jpg" width="1410" height="785" alt="Red circle around the shape in question in tile A3 on Venus"><svg viewBox="0 0 384 384" aria-hidden="true"><ellipse cx="244" cy="211" rx="55" ry="53" fill="none" stroke="#461615" stroke-width="4"/><ellipse cx="244" cy="211" rx="55" ry="53" fill="none" stroke="#ff514c" stroke-width="2.8"/></svg></span>
+        <span class="film-label"><b>Maxwell Montes</b><span>Magellan · A3</span><i aria-hidden="true">⤢</i></span>
+      </a>
+    </div>
+    <figcaption>The same three pyramids on the left and in the middle. An open question on Venus on the right. <a href="#bildquellen">Image credits ↓</a></figcaption>
+  </figure>
+</section>
 <section class="hydro" id="wasser" aria-labelledby="hydro-title">
   <canvas aria-hidden="true" id="stars"></canvas>
   <div class="horizon" id="radar">
     <span id="kreuzungen"></span>
     <div class="invitation">
-      <div>
-        <span class="folio">Magellan · Venus radar atlas</span>
-        <h1 id="hydro-title">What traces would give us away?</h1>
-      </div>
+      <h2 id="hydro-title">Venus in radar</h2>
       <div class="start-routes">
         <a href="?punkt=pyramid%3AT13#radar" data-pyramid="T13">Explore pyramid shapes <span aria-hidden="true">→</span></a>
         <a href="#blindtest">Try the blind test <span>↓</span></a>
@@ -224,7 +259,7 @@
           <div class="console" id="research-panel" hidden></div>
         </div>
 <!-- /inspector -->
-      <a class="launch" href="#aufbruch">Why we are looking here <span>↓</span></a>
+      <a class="launch" href="#aufbruch">How it started at Giza <span>↓</span></a>
       </div>
     </div>
     <dialog id="filters" aria-labelledby="filter-title">
@@ -274,33 +309,107 @@
   </div>
 </section>
 <nav class="spine" aria-label="Chapters">
-  <a href="#atlas" aria-label="Back to Venus">↑ <b>VENUS</b></a><a href="#aufbruch"><span>01</span> The question</a><a href="#massstab"><span>02</span> Scale</a><a class="try-link" href="#blindtest">Blind test</a><a href="#gegenblick"><span>03</span> Second look</a><a href="#meere"><span>04</span> Water</a><a href="#ausblick"><span>05</span> Take part</a><a href="#register">Index</a>
+  <a href="#radar">↑ Atlas</a><a href="#aufbruch">Giza</a><a href="#jelitto">Jelitto</a><a href="#human-computer">People</a><a href="#versuche">Tests</a>
 </nav>
 <div class="pages">
-  <section class="chapter dawn" id="aufbruch">
-    <div class="prologue">
-      <div class="folio">01 &nbsp; / &nbsp; The question</div>
-      <h2>Could you recognise Giza without a map?</h2>
-      <p>Imagine seeing Earth for the first time. Your radar picks up bright patches, dark bands and sharp edges. Which of them would you attribute to people?</p>
-      <p>We ask the same question on Venus, looking for geometric patterns in radar images from the Magellan spacecraft. So far, none of the traces we have checked establishes the presence of a building.</p>
+  <section class="chapter spread" id="aufbruch">
+    <div class="copy" id="zuhause">
+      <div class="folio">01 &nbsp; / &nbsp; Giza</div>
+      <h2>Home.</h2>
+      <p>We wanted to rebuild the Great Pyramid stone by stone. Looking at the passages and chambers, we wondered if we could read the plan like a circuit board.</p>
+      <p>Then we came across a drawing by the physicist Hans Jelitto. One word beside the Queen’s Chamber caught our eye. Venus.</p>
+      <blockquote>“And what on earth is on Venus?”</blockquote>
+      <p>That question took us to another planet. Our first experiment starts here on Earth. Would we recognise the pyramids at Giza in radar if we’d never seen them before?</p>
+      <div class="routes"><a href="plateau-en.html#gizeh">Enter the plateau in 3D →</a><a href="plateau-en.html#cheops">Inside the Great Pyramid →</a></div>
     </div>
-    <div class="spread">
-      <figure class="drawing">
-        <a href="search.html#zuhause"><img loading="lazy" src="media/zuhause.jpg" width="2016" height="3020" alt="Section through the Great Pyramid with planetary orbits"></a>
+    <figure class="drawing">
+        <a href="media/zuhause.jpg" data-plate="sketch"><img loading="lazy" src="media/zuhause.jpg" width="2016" height="3020" alt="Section through the Great Pyramid with planetary orbits"></a>
         <figcaption>© Hans Jelitto · <a href="https://pyramiden-jelitto.de/p5-manual-08-2022.pdf#page=107">P5 · Fig. 23</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
       </figure>
-      <div class="copy">
-        <div class="folio">Giza · The beginning</div>
-        <h3>One word in a drawing.</h3>
-        <p>Hans Jelitto drew planetary orbits across a section through the Great Pyramid. One name caught our eye. Venus.</p>
-        <p>The drawing gave us the idea. Distances on the plateau gave us a test. If two squares match Giza, we should be able to predict the position of a third. No arrangement passed that test in seven regions of Venus. But how big would a pyramid have to be for us to see it at all?</p>
-        <div class="routes"><a href="plateau-en.html#gizeh">Explore the plateau in 3D →</a><a href="jelitto-en.html">Hans Jelitto and his work ↗</a></div>
-      </div>
+  </section>
+  <section id="jelitto" class="chapter spread">
+    <div class="copy">
+      <div class="folio">02 &nbsp; / &nbsp; Hans Jelitto · 1955–2026</div>
+      <h2>One sun or two?</h2>
+      <p>Jelitto laid planetary orbits for the year 3088 over a section of the pyramid. He matched Mercury to the underground chamber, Venus to the Queen’s Chamber and Earth to the King’s Chamber.</p>
+      <p>Where would that put the Sun? Measuring from the room centres or the centres of their east walls gives two locations. In section they almost coincide. Turn the drawing to the plan view.</p>
+      <details class="source-note"><summary>What about the age of the pyramids?</summary>
+        <p>In a separate calculation we tested 1,246 pairs of Mercury positions between about 2700 and 2400 BCE. The best joint fit leaves gaps of 0.83 m inside and 26.27 m on the plateau. Each triangle could rotate independently. This cannot date the building.</p>
+        <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/silizium">Method and limits ↗</a> · <a href="https://egymonuments.gov.eg/en/monuments/the-great-pyramid/">Khufu’s tomb ↗</a>
+      </details>
+      <div class="routes"><a href="jelitto-en.html#werk">Explore 173 catalogue entries →</a><a href="jelitto-en.html">Remembering Hans →</a></div>
+    </div>
+    <sun-model></sun-model>
+  </section>
+  <section id="human-computer" class="chapter spread">
+    <div class="copy">
+      <div class="folio">03 &nbsp; / &nbsp; The Human Computer</div>
+      <h2>What if people were the computer?</h2>
+      <p>On day eight of a duty roster from Abusir, a red stroke appears where we would expect Izy’s name. Egyptologists at UCL read it as a sign of an unfinished task.</p>
+      <p>Charge flows through a chip. People, goods and messages move through a settlement. In our thought experiment the roster acts as memory. One person notices a change and another can respond later.</p>
+      <div class="routes"><a href="https://www.ucl.ac.uk/museums-static/digitalegypt/abughurab/abusirtranslation1.html">Izy’s roster · UC32366 D ↗</a><a href="plateau-en.html#nil">From the Nile to the plateau in 3D →</a></div>
+    </div>
+    <figure class="doors">
+      <h3>Two doors disappear.</h3>
+      <p>At Heit el-Ghurab in Giza, two doors connected South Street to a passage leading to storerooms. What changed when they were bricked up?</p>
+      <svg viewBox="0 0 360 170" aria-hidden="true">
+        <text x="180" y="23">Passage to storerooms</text>
+        <text x="180" y="157">South Street</text>
+        <path stroke="#789097" stroke-width="1" d="M12 43H348M12 127H348"/>
+        <path stroke="#dda577" stroke-width="14" d="M12 85H95M125 85H235M265 85H348"/>
+        <path id="sealed" stroke="#dda577" stroke-width="14" d="M94 85H126M234 85H266"/>
+        <path id="paths" stroke="#8ce4e0" fill="none" stroke-width="2" d="M110 127V43m-6 7 6-7 6 7 M250 127V43m-6 7 6-7 6 7"/>
+      </svg>
+      <div class="switch-row"><button type="button" data-doors="2" aria-pressed="true">Earlier</button><button type="button" data-doors="0" aria-pressed="false">Later</button></div>
+      <output id="door-result" aria-live="polite"></output>
+      <figcaption>Diagram · Only the two openings in wall 7419 · <a href="https://austriaca.at/0xc1aa5572%200x0023894d.pdf#page=36">Excavation report ↗</a></figcaption>
+    </figure>
+  </section>
+  <section id="silizium" class="chapter">
+    <div class="folio">04 &nbsp; / &nbsp; Silicon</div>
+    <h2>How do we know we’re reading it right?</h2>
+    <div class="readings">
+      <article>
+        <h3>The shape</h3>
+        <p>Tiny pyramids in the silicon of a solar cell help capture more light. The same geometry can serve very different purposes. An outline alone cannot tell us which one was intended.</p>
+        <a href="https://www.ise.fraunhofer.de/de/presse-und-medien/news/2024/skalierbare-perowskit-silizium-solarzelle-mit-31-komma-6-prozent-wirkungsgrad-entwickelt.html">Fraunhofer ISE ↗</a>
+      </article>
+      <article>
+        <h3>The key</h3>
+        <p>The Rosetta Stone carries one decree in three scripts. Readers of Greek had a starting point for the other two. What could play that role for a map made of stone?</p>
+        <a href="https://www.britishmuseum.org/collection/object/Y_EA24">British Museum · EA24 ↗</a>
+      </article>
+      <article>
+        <h3>The check</h3>
+        <p>The first picture on the Voyager record should show a circle. Adjust the width until it looks round. You now have the aspect ratio for the other pictures.</p>
+        <div class="decoder">
+          <svg viewBox="0 0 116 84" aria-hidden="true"><ellipse id="receive" cx="58" cy="42" rx="20.4" ry="34"/></svg>
+          <label>Width<input type="range" min="50" max="150" value="60" id="ratio"><output for="ratio" id="decoded"></output></label>
+        </div>
+        <a href="https://science.nasa.gov/mission/voyager/golden-record-cover/">NASA · Golden Record ↗</a>
+      </article>
     </div>
   </section>
-  <section id="massstab" class="chapter spread">
+  <section class="chapter" id="versuche">
+    <div class="folio">05 &nbsp; / &nbsp; Back to Venus</div>
+    <h2>Where would the third pyramid be?</h2>
+    <p>From Khufu to Khafre the distance is about 2.11 times the width of Khufu’s pyramid. From Khafre to Menkaure it is about 2.11 times Khafre’s width. With the angle at Giza, two matching squares let us predict where to look for a third. No arrangement in seven regions on Venus passed the test. <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/giza.md">Experiment log ↗</a></p>
+    <nav class="trials-nav" aria-label="Choose an experiment"><a href="#gegenblick">Other view</a><a href="#massstab">Giza</a><a href="#pixel">Resolution</a><a href="#blindtest">Blind test</a><a href="#licht">Light</a><a href="#meere">Water</a></nav>
+    <div class="panels">
+    <section id="gegenblick" class="chapter spread">
     <div class="copy">
-      <div class="folio">02 &nbsp; / &nbsp; Scale · Earth</div>
+      <div class="folio">Second look · T13</div>
+      <h2>A square disappears.</h2>
+      <p>East of Tellus Tessera one shape narrowly clears our threshold of 0.65. Its base would span 2.48 kilometres. What do you see when the radar looks from the other side?</p>
+      <p>Slide the divider across the same spot. The score falls from 0.66067 in the right look to 0.05555 in the left. A slope can look bright or dark depending on the viewing direction. The second look fails to confirm the shape.</p>
+      <p>Across 522,573 comparisons, no template met the threshold in both views. The strongest agreement was in Artemis A10. There you can switch between the strongest single look and the strongest pair.</p>
+      <div class="routes"><a href="?punkt=pyramid%3AT13#radar" id="tellus">Find T13 on Venus ↑</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/paired/README.md">All checks ↗</a><a href="?punkt=pyramid%3AA10&amp;pose=joint#radar" data-pyramid="A10" data-pose="joint">Compare Artemis A10 ↑</a></div>
+    </div>
+    <tellus-comparison><a href="media/radar/T13.svg">T13 · Three radar views ↗</a></tellus-comparison>
+  </section>
+    <section id="massstab" class="chapter spread">
+    <div class="copy">
+      <div class="folio">Scale · Earth</div>
       <h2>When does a pyramid disappear?</h2>
       <p>Start where we know the answer. Hide the three markers and increase the cell size from 30 to 300 metres. Where would you look for Khafre now?</p>
       <p>The white diamond marks the cell with the highest mean elevation. It jumps west even though no stone has moved. Each cell averages present-day elevations at Giza.</p>
@@ -308,7 +417,7 @@
     </div>
     <giza-scale></giza-scale>
   </section>
-  <section id="pixel" class="chapter spread">
+    <section id="pixel" class="chapter spread">
     <div class="copy">
       <div class="folio">Scale · Venus</div>
       <h2>Three pixels for Khufu.</h2>
@@ -330,8 +439,8 @@
       <figcaption>Scale comparison · idealised shape, no simulated radar signal</figcaption>
     </figure>
   </section>
-  <section id="blindtest" aria-label="Blind test"></section>
-  <section class="chapter spread" id="licht">
+    <section id="blindtest" aria-label="Blind test"></section>
+    <section class="chapter spread" id="licht">
     <div class="copy">
       <div class="folio">Control test · Brightness</div>
       <h2>What does the filter miss?</h2>
@@ -359,25 +468,14 @@
       <figcaption>Schematic patterns · Amplitude 40 grey levels · Data gaps excluded</figcaption>
     </figure>
   </section>
-  <section id="gegenblick" class="chapter spread">
+    <section id="meere" class="chapter spread">
     <div class="copy">
-      <div class="folio">03 &nbsp; / &nbsp; Second look · T13</div>
-      <h2>A square disappears.</h2>
-      <p>East of Tellus Tessera one shape narrowly clears our threshold of 0.65. Its base would span 2.48 kilometres. What do you see when the radar looks from the other side?</p>
-      <p>Slide the divider across the same spot. The score falls from 0.66067 in the right look to 0.05555 in the left. A slope can look bright or dark depending on the viewing direction. The second look fails to confirm the shape.</p>
-      <p>Across 522,573 comparisons, no template met the threshold in both views. The strongest agreement was in Artemis A10. There you can switch between the strongest single look and the strongest pair.</p>
-      <div class="routes"><a href="?punkt=pyramid%3AT13#radar" id="tellus">Find T13 on Venus ↑</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/paired/README.md">All checks ↗</a><a href="?punkt=pyramid%3AA10&amp;pose=joint#radar" data-pyramid="A10" data-pose="joint">Compare Artemis A10 ↑</a></div>
-    </div>
-    <tellus-comparison><a href="media/radar/T13.svg">T13 · Three radar views ↗</a></tellus-comparison>
-  </section>
-  <section id="meere" class="chapter spread">
-    <div class="copy">
-      <div class="folio">04 &nbsp; / &nbsp; Thought experiment</div>
+      <div class="folio">Thought experiment</div>
       <h2>Where would the coast be?</h2>
       <p>A different question might narrow the search. Where would you build? Take the present terrain of Venus and add enough water for a uniform layer 310 metres deep. Water collects in the lowlands. In this model, 58.8% of the mapped surface lies underwater.</p>
       <p>Near a coast? We compared 389 radar fields. Along the model shore 10 out of 102 fields resembled our templates, against 3 out of 32 inland. The coast barely stands out. Whether Venus ever had such oceans remains open.</p>
       <p>We track three low, flat sites near the model coast at 310 metres. Move the slider from 340 to 360 metres. How many stay dry?</p>
-      <div class="routes"><a id="shore" href="?punkt=water%3A1#wasser">Try 310 metres in the atlas ↑</a><a href="search.html#sonne">Time lapse of the young Sun →</a></div>
+      <div class="routes"><a id="shore" href="?punkt=water%3A1#wasser">Try 310 metres in the atlas ↑</a><a href="#sonne">Time lapse of the young Sun →</a></div>
     </div>
     <figure class="sea">
       <div><img loading="lazy" id="sea-image" src="media/ocean.png" width="520" height="520" alt="Venus in the water model"><canvas id="sea-past" width="760" height="760" hidden></canvas></div>
@@ -387,16 +485,62 @@
       <div class="scale-actions"><button data-sea="310">310 m</button><button data-sea="340">340 m</button><button data-sea="350">350 m</button><button data-sea="360">360 m</button></div>
       <figcaption>Model based on present terrain · Magellan GTDR</figcaption>
     </figure>
+<!-- solar -->
+<section id="sonne" class="solar solar-static" aria-label="A thought experiment about early Venus">
+          <div class="solar-band">
+            <div class="solar-scene" aria-hidden="true">
+              <canvas id="solar-sky" width="800" height="480"></canvas>
+              <canvas id="solar-sun" width="480" height="960"></canvas>
+              <canvas id="solar-venus" width="320" height="320"></canvas>
+            </div>
+            <div class="solar-readings">
+              <div class="solar-heading">
+                <h4>Thought experiment</h4>
+                <output id="solar-date" for="solar-time" aria-live="off">3 billion years ago</output>
+              </div>
+              <dl class="solar-values">
+                <div><dt>Luminosity</dt><dd id="solar-light">79.5%</dd></div>
+                <div><dt>Model sea cover</dt><dd id="solar-wet">58.8%</dd></div>
+              </dl>
+            </div>
+            <div class="solar-transport">
+              <button type="button" id="solar-play" disabled>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2L16 9 4 16Z"/><path d="M3 2h4v14H3zm8 0h4v14h-4z"/></svg>
+                <span>Play</span>
+              </button>
+              <input type="range" min="0" max="300" step="1" value="0" id="solar-time" disabled aria-label="Time from three billion years ago to today" aria-describedby="solar-note">
+            </div>
+          </div>
+          <details>
+            <summary>Facts</summary>
+            <p id="solar-note">The Sun grows larger and brighter. In this thought experiment the seas dry up and the green fades. Whether Venus ever had oceans is still open. There is no evidence for plants.</p>
+            <dl class="solar-values">
+              <div><dt>Solar radius</dt><dd id="solar-radius">636,000 km</dd></div>
+              <div><dt>Flux at Venus’s orbit</dt><dd id="solar-flux">2,069 W/m²</dd></div>
+            </dl>
+            <p class="solar-key">Luminosity is relative to today. The dashed line marks the Sun’s edge today. Sizes and distance are not to scale.</p>
+            <p class="solar-fact"><strong>Venus today</strong> · The surface is about 467&nbsp;°C. The dense CO₂ atmosphere traps heat. The pressure is about 93 times that at sea level on Earth.</p>
+            <h5>Where could the water go?</h5>
+            <p>As an ocean warms, more water evaporates. Water vapour traps more heat. High in the atmosphere, ultraviolet light can split water molecules and hydrogen can escape into space. <a href="https://www.esa.int/articles/about-us/directorates/science/venus-express/was-venus-once-a-habitable-planet">Venus Express ↗</a> observed this escape. The amount of water Venus once had remains unknown.</p>
+            <p>Even three billion years ago, the model puts the sunlight per unit area at Venus’s orbit about 52% above what reaches Earth’s orbit today. We interpolate solar radius and luminosity from <a href="https://www.sns.ias.edu/~jnb/Papers/Preprints/BP2000/paper.pdf#page=4">Bahcall et al., Tables 1 and 2 ↗</a>. Over these three billion years the Sun’s radius grew by about 9% and its luminosity by about 26%. The Sun will become a <a href="https://science.nasa.gov/missions/tess/caught-in-the-act-astronomers-detect-a-star-devouring-a-planet/">red giant ↗</a> in about five billion years.</p>
+            <p>We calculate irradiance normal to the sunlight above the atmosphere as 1,361 W/m² × relative luminosity ÷ 0.72333566². We hold orbital distance constant. Clouds and the atmosphere affect how much energy reaches the ground. <a href="https://arxiv.org/pdf/1510.07674#page=3">IAU ↗</a> · <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL ↗</a> · <a href="https://science.nasa.gov/venus/venus-facts/">NASA ↗</a></p>
+            <p>We start with a <a href="#wasser">310 m global layer</a> on today’s Magellan terrain. We chose the pace of water loss. Halfway through, a quarter of the water remains. We use measured elevations to calculate the area under water. Grey marks data gaps. The greenery is imaginary. The timeline is illustrative and does not simulate climate.</p>
+            <p><a href="https://www.giss.nasa.gov/pubs/abs/wa06600o.html">Way et al. ↗</a> studied a Venus with an ocean. In simulations by <a href="https://arxiv.org/abs/2110.08801">Turbet et al. ↗</a>, water vapour stayed too hot for oceans to form in the first place.</p>
+          </details>
+        </section>
+<!-- /solar -->
+  </section>
+    </div>
   </section>
   <section id="ausblick" class="chapter spread">
     <div class="copy">
-      <div class="folio">05 &nbsp; / &nbsp; Maxwell Montes · A3</div>
-      <h2>Do the 87 degrees hold up?</h2>
-      <p>At Maxwell Montes we find two directions almost at right angles. They recur in nine overlapping crops of one image. The trail disappears in the neighbouring strip.</p>
-      <p>Five Arecibo maps cover the area at coarser resolution. We need a second, sufficiently detailed radar image of field A3 or help aligning the maps. A check that finds nothing helps too.</p>
-      <div class="routes"><a href="search.html#mitmachen">Contribute an observation →</a><a href="search.html#messung">Check the 87° angle ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/arecibo">Compare five Arecibo maps ↗</a></div>
+      <div class="folio">06 &nbsp; / &nbsp; Maxwell Montes · A3</div>
+      <h2>Anyone have a telescope?</h2>
+      <p>Back to the red circle. We placed it by hand. Our method compares the whole tile with a shifted copy. Two directions stand out, 87° apart. That tells us little about the shape inside the circle.</p>
+      <p>Nine overlapping crops come from the same observation. We need a second radar image of comparable detail for an independent test. So far our data provide no evidence for buildings on Venus.</p>
+      <div class="routes"><a href="?punkt=direction%3APIA00149-A3#radar">Inspect A3 in the atlas ↑</a><a href="https://github.com/AlexanderR1991/VENUS/issues/new?title=Maxwell%20Montes%20A3%20%C2%B7%20Observation%20or%20independent%20check&amp;body=What%20I%20can%20contribute%0A%0AData%20type%20(radar%2C%20optical%2C%20geological%20map%20or%20analysis)%0A%0ASource%2C%20time%20in%20UTC%2C%20instrument%20and%20viewing%20direction%20if%20known%0A%0AResolution%2C%20processing%20and%20limitations%0A%0AWhat%20could%20disprove%20our%20interpretation%3F%0A%0AShare%20only%20public%20sources%20or%20your%20own%20images.%20Leave%20out%20personal%20location%20details.">Contribute a check ↗</a></div>
     </div>
-    <figure class="signal"><a href="?punkt=direction%3APIA00149-A3#radar"><img width="1410" height="785" loading="lazy" src="media/a3.jpg" alt="Original A3 radar crop in Maxwell Montes"></a>
+    <figure class="signal"><a href="media/a3.jpg" data-plate="full"><img width="1410" height="785" loading="lazy" src="media/a3.jpg" alt="A3 radar image and the two displacement directions"></a>
       <figcaption>Magellan · NASA/JPL · USGS &nbsp; / &nbsp; PIA00149-A3</figcaption></figure>
   </section>
 </div>
@@ -406,10 +550,23 @@
     <h2>Index</h2>
     <div class="lookup"><input id="find" type="search" aria-label="Search the index" placeholder="Find a topic or place"><output for="find" id="found" aria-live="polite"></output></div>
     <div id="shelves"></div>
+    <details class="source-note" id="bildquellen">
+      <summary>Expedition image credits</summary>
+      <p><a href="https://www.flickr.com/photos/sentinelhub/51672229979/">The Great Pyramids of Giza, Egypt · Sentinel Hub · 03.11.2021 · True Color Script by Sabina Dolenc · © CNES (2021), Distribution AIRBUS DS [2021], contains Pleiades data processed by Sentinel Hub</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
+      <p><a href="https://www.jpl.nasa.gov/images/pia01793-space-radar-image-of-giza-egypt-with-enlargement/">Giza · NASA/JPL · Endeavour · SIR-C/X-SAR · 19.04.1994 · PIA01793</a> · Detail of an enlargement</p>
+      <p><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/PIA00149-A3.jpg">Maxwell Montes · Magellan · NASA/JPL · USGS · PIA00149-A3</a> · Crop and red marker by VENUS</p>
+    </details>
     <p id="empty-index" hidden>No results. Try “Giza” or “radar”.</p>
     <noscript><a href="https://github.com/AlexanderR1991/VENUS">All reports and sources ↗</a></noscript>
   </div>
 </section>
 </main>
+<dialog id="lightbox" aria-labelledby="picture-title">
+  <form method="dialog"><h2 id="picture-title"></h2><button autofocus aria-label="Close">×</button></form>
+  <div id="picture"></div>
+  <div class="caption"><p id="picture-note"></p>
+    <button type="button" id="reframe"></button><a id="original">Image file ↗</a>
+  </div>
+</dialog>
 <footer class="horizon"><a href="#atlas">↑ Back to Venus</a><a href="jelitto-en.html">For Hans Jelitto</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/site/CREDITS.md">Credits</a><a href="https://github.com/AlexanderR1991/VENUS">GitHub</a></footer>
 </body></html>

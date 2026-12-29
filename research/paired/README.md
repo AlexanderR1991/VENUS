@@ -1,5 +1,7 @@
 # T13 · Hält die Form einem zweiten Blick stand?
 
+[Fortsetzung in Tellus Nord · acht neue Fenster und eine dritte Ansicht](../structure/)
+
 **Nur im Rechtsblick.** Östlich von Tellus Tessera überschreitet eine Stelle knapp die Schwelle für eine quadratische Form mit vier dreieckigen Flächen. Am selben Ort im Linksblick verschwindet der Kontrast zwischen den Dreiecken fast vollständig. Die Aufnahme liefert keinen belastbaren Hinweis auf eine Pyramide oder auf eine frühere Zivilisation.
 
 ![T13 in drei Radaransichten ohne und mit Prüfschablone. Die rechte Spalte hat eine Datenlücke.](T13.svg)

@@ -604,7 +604,10 @@ def check_expedition(p,w,de):
     expect(position).to_have_text(centre)
     p.locator("#show-survey").click()
     p.locator("#survey-size").select_option("12")
-    expect(p.locator("#survey-all")).to_contain_text("247.600" if de else "247,600")
+    large = next(row for row in scan_footprints()["sizes"] if row["side"] == 12)
+    for selector, key in [("#survey-all", "areaKm2"), ("#survey-double", "pairedAreaKm2")]:
+        expected = f"{large[key]:,}"
+        expect(p.locator(selector)).to_contain_text(expected.replace(",", ".") if de else expected)
     p.locator("#water-depth").fill("350")
     p.locator("#flat-view").click()
     p.locator("#share-view").click()

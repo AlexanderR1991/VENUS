@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VENUS · Musterlabor</title>
+<style>
+:root{color-scheme:dark;--base:#0a1116;--ink:#f2f5f4;--dim:#aabcc6;--line:#293942;--a:#9af0d2;--b:#ffbd80}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1140px,92%);margin:auto}header,.row,nav,.switch,.choices{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:15px;letter-spacing:.33em;font-weight:650;display:flex;align-items:center;gap:16px}
+.logo{width:26px;height:26px;display:inline-block;border:1.2px solid var(--a);border-radius:50%;position:relative;transform:rotate(-30deg)}
+.logo:after{content:"";position:absolute;inset:8px -7px;border:1px solid var(--a);border-radius:50%}
+.date,.meta,.stat,small,.tag{font:12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.055em;color:var(--dim)}
+nav{gap:26px}button{background:none;color:var(--dim);font:inherit;cursor:pointer;padding:7px 13px;border:1px solid var(--line);border-radius:7px}
+button:hover,button:focus-visible{color:white;border-color:var(--a)}button[aria-pressed=true]{color:var(--a);border-color:#5a9c8b;background:#16332e}
+nav button,nav button[aria-pressed=true]{border:0;background:transparent;padding:5px 0;border-radius:0}
+nav button[aria-pressed=true]{box-shadow:0 2px var(--a)}
+h1{font-size:clamp(29px,4.2vw,52px);font-weight:490;line-height:1.1;letter-spacing:-.043em;margin:8px 0 12px}
+h2{font-weight:530;font-size:23px;margin:6px 0 12px;line-height:1.25;letter-spacing:-.02em}
+#lead{max-width:740px;font-size:17px;margin:0;color:#beccd4}.intro{margin:29px 0 24px}.tag{color:var(--a);text-transform:uppercase;letter-spacing:.13em}
+.row{margin:0 0 15px}.switch,.choices{gap:8px;font-size:14px}label{cursor:pointer;display:flex;align-items:center;gap:7px;color:var(--dim)}
+input{accent-color:var(--a);cursor:pointer}input[type=checkbox]{width:17px;height:17px}
+#display{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px}
+figure,.detail{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#101b22;min-width:0}
+figure{display:flex;flex-direction:column}canvas{width:100%;display:block;background:#0f151c}
+figcaption{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.num{font:500 17px ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}.mint{color:var(--a)}.hot{color:var(--b)}
+.track{margin:0 15px 19px;height:4px;background:#34424b;position:relative}.track:after{content:"";width:1px;height:12px;background:white;left:65%;top:-4px;position:absolute}.track i{display:block;height:100%;background:currentColor}
+.meta{margin:12px 0 0;letter-spacing:0}.detail{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;justify-content:center}
+p{margin:6px 0 12px}p,summary{color:#c0d0d6}
+.measure{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.measure b{font-weight:520;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:23px 0 25px;border-top:1px solid var(--line);padding-top:20px}
+footer{padding:20px 0 34px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+footer p{max-width:860px}summary{cursor:pointer}a{color:var(--a)}.detail label{margin:14px 0;flex-wrap:wrap}
+#display.split{grid-template-columns:1fr 1.15fr}.split figure{align-self:start}.split canvas{max-height:520px;object-fit:contain}
+@media(min-width:821px){#display.two{grid-template-columns:repeat(2,minmax(0,390px));justify-content:center}}
+@media(max-width:820px){header{gap:16px}.date{display:none}nav{gap:14px}.choices{gap:5px}button{padding:6px 9px}.foot{gap:18px}figcaption{padding:11px}.track{margin:0 11px 15px}.num{font-size:15px}#display.split{grid-template-columns:1fr 1fr}.split canvas{max-height:none}}
+@media(max-width:640px){header{padding:16px 0;gap:12px}.brand{font-size:13px}nav{font-size:14px;width:100%;justify-content:space-between}.foot,#display.split{grid-template-columns:1fr}#display{grid-template-columns:1fr 1fr;gap:8px}#display:not(.split) figure:nth-child(3){grid-column:1/3;max-width:calc((100% - 8px)/2);justify-self:center}figcaption{font-size:13px;flex-direction:column;align-items:start}.track{margin:0 10px 12px}.intro{margin:21px 0 17px}.meta{font-size:11px}.row{gap:12px}#lead{font-size:15px}}
+</style>
+<main>
+<header><div class="brand"><i class="logo"></i> VENUS</div><nav aria-label="Messreihe">
+<button data-page="radar">01 Radar</button><button data-page="modules">02 Wiederholung</button><button data-page="earth">03 Erdrelief</button></nav>
+<span class="date">MUSTERLABOR · 29.12.2026</span></header>
+<section class="intro"><div class="tag" id="tag"></div><h1 id="title"></h1><p id="lead"></p></section>
+<div class="row"><div id="options" class="choices"></div><div class="switch"><label><input type="checkbox" id="overlay" checked> <span id="ol"></span></label></div></div>
+<div id="display"></div><div id="info" class="meta"></div>
+<div class="foot" id="notes" aria-live="polite"></div>
+<footer><details><summary>Daten, Verfahren und Grenzen</summary>
+<p>VENUS · Auswertung vom 29. Dezember 2026. Diese Datei enthält lokale Messwerte. Die Bedienelemente ändern die Darstellung und den Zuordnungsradius. Sie starten keine neue Messung.</p>
+<p>Radar von <a href="https://astrogeology.usgs.gov/search?target=Venus">NASA / JPL / USGS, Magellan</a>. Die Radarwerte sind für die Anzeige nach der Breitenkorrektur auf ganze Grauwerte gerundet. Schwarz bis Weiß entspricht 50 bis 195. Fehlende Messwerte sind dunkelblau. Nord ist oben. Bei den Schablonen wird auch der Randbereich auf fehlende Werte geprüft.</p>
+<p>Höhen aus <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Skadi, USGS</a> und SRTM über <a href="https://github.com/CNES/cars">CNES / CARS</a>. Ortsmarken aus VENUS, Pleiades und © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>. Geländefarben und Schummerung sind berechnet. Die Messungen beruhen auf den Höhenwerten.</p>
+<p>Die Messprotokolle im zugehörigen Patch liegen unter research/structure, research/refine und research/earth-blind. Die identischen Schablonen, verwendeten Koordinaten und bekannten Grenzen sind dort beschrieben. <a href="https://github.com/AlexanderR1991/VENUS">VENUS auf GitHub</a></p>
+</details></footer></main>
+<script>
+const data=__DATA__;
+const $=s=>document.getElementById(s), fmt=(v,n=2)=>v.toFixed(n).replace('.',',');
+const M='#9af0d2',O='#ffbd80',W='#ffffff';
+let page='radar', selected={radar:'T13',earth:'Dahschur',modules:'BETA-N · 1'}, radius=60;
+const labels={radar:['Magellan  /  6 einseitige Meldungen','Bleibt die Form beim Gegenblick?','Vergleiche dieselbe Stelle aus mehreren Richtungen. Die Schablone bleibt an ihrem Ort. Der weiße Strich unter jedem Bild markiert die Schwelle von 0,65.','Schablone'],
+modules:['Mustersuche  /  4 Originale + 2 Kontrollen','Wo müsste das vierte Motiv liegen?','Drei ähnliche Ausschnitte geben Richtung und Abstand vor. Die entscheidende Frage ist, ob sich die Zwischenräume von den vier Motiven unterscheiden.','Prüfstellen'],
+earth:['Höhenmodell  /  Ägypten','Wie nah kommt der Filter?','Der Filter sucht Erhebungen im Gelände. Erst nach der Suche vergleichen wir die Rangliste mit den Kartenpunkten bekannter Pyramiden.','Markierungen']};
+function note(a,b,c,d){$('notes').innerHTML='<div><div class="tag">'+a+'</div><p>'+b+'</p></div><div><div class="tag">'+c+'</div><p>'+d+'</p></div>'}
+function pair(label,value){return '<div class="measure"><span>'+label+'</span><b>'+value+'</b></div>'}
+function plot(raw,n,caption,aspect=1,dem=false){
+ const el=document.createElement('figure'),v=document.createElement('canvas'),s=document.createElement('canvas');
+ s.width=s.height=n;v.width=900;v.height=Math.round(900/aspect);v.setAttribute('aria-label',caption.replace(/<[^>]+>/g,' '));v.setAttribute('role','img');
+ const t=s.getContext('2d'),img=t.createImageData(n,n),d=img.data,g=atob(raw),val=i=>g.charCodeAt(i);
+ for(let i=0;i<g.length;i++){
+  const z=val(i),x=i%n,y=Math.floor(i/n),k=i*4;
+  if(dem){const h=z/dem,dx=val(i+(x<n-1?1:0))-val(i-(x?1:0)),dy=val(i+(y<n-1?n:0))-val(i-(y?n:0));
+   const light= Math.max(-65,Math.min(90,3.8*(dx+dy)));
+   d[k]=25+171*h+light;d[k+1]=52+112*h+light;d[k+2]=68+54*h+light;
+  }else if(z===0){d[k]=15;d[k+1]=37;d[k+2]=60}
+  else d[k]=d[k+1]=d[k+2]=(z-50)*255/145;
+  d[k+3]=255;
+ }
+ t.putImageData(img,0,0);const ctx=v.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(s,0,0,v.width,v.height);
+ el.append(v);el.insertAdjacentHTML('beforeend',caption);$('display').append(el);
+ ctx.scale(v.width/n,v.height/n);ctx.shadowColor='#030a0c';ctx.shadowBlur=5;ctx.lineWidth=n/190;return ctx
+}
+function line(c,a,b,x,y,color){c.strokeStyle=color;c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke()}
+function ring(c,x,y,r,color,aspect=1){c.beginPath();c.strokeStyle=color;c.ellipse(x,y,r,r*aspect,0,0,Math.PI*2);c.stroke()}
+function ruler(c,n,units,text){
+ c.save();c.fillStyle='#061018bb';c.fillRect(0,n*.888,n*.31,n*.112);c.fillStyle=W;c.font=n*.041+'px monospace';c.fillText(text,n*.036,n*.947);
+ line(c,n*.037,n*.968,n*.037+units,n*.968,W);c.restore();
+}
+function radar(key,r,show){
+ $('display').style.setProperty('--n',r.layers.length);$('display').className=r.layers.length===2?'two':'';
+ for(const l of r.layers){
+ const ok=l.score!=null,cls=ok&&l.score>=.65?'hot':'mint';
+ const c=plot(l.z,96,'<figcaption><span>'+l.label+'</span><span class="num '+(ok?cls:'')+'">'+(ok?fmt(l.score,5):'Datenlücke')+'</span></figcaption><div class="track"><i class="'+cls+'" style="width:'+(l.score||0)*100+'%"></i></div>');
+ if(show){c.save();c.translate(r.x,r.y);c.rotate(r.angle*Math.PI/180);let a=r.side/2;c.strokeStyle=M;c.strokeRect(-a,-a,a*2,a*2);c.setLineDash([1.3,1]);c.lineWidth=.32;line(c,-a,-a,a,a,M);line(c,-a,a,a,-a,M);c.restore()}
+ ruler(c,96,1000/75,'1 km')
+ }
+ $('info').textContent=key+'   /   '+fmt(Math.abs(r.lat),3)+'° '+(r.lat<0?'S':'N')+' · '+fmt(r.lon,3)+'° O   /   Seite '+fmt(r.side*.075)+' km · '+fmt(r.angle,1)+'°   /   '+(r.refined?'Feinsuche':'Standardsuche')+'   /   75 m je Zelle';
+ const text=key==='TN02'?'Im Linksblick fehlen Daten. Das dritte Bild liefert einen Formwert von 0,10345. Auch bei einer Verschiebung um bis zu zwei Zellen erreicht keine der 25 Lagen die Schwelle.':key==='T13'?'Der ausgeprägte Kontrast im Rechtsblick verschwindet im Linksblick fast vollständig. Im Stereomosaik fehlen Werte am Rand der Schablone. Bei TN02 liefert erst die dritte Ansicht den Vergleich.':'Im Gegenblick erreicht das Muster nur '+fmt(Math.min(r.layers[0].score,r.layers[1].score),5)+'. '+(r.refined?'Erst die Feinsuche brachte es über die Schwelle in einem Bild.':'Die dritte Aufnahme hat hier eine Datenlücke.');
+ note('Befund  /  '+key,text,'Was die Feinsuche bringt','Auf 56 Bildpaaren erkannte sie 30 statt 28 künstliche Muster in beiden Ansichten. In den acht neuen Fenstern und den 56 älteren blieb jede Meldung auf den Originalen einseitig.')
+}
+function modules(key,r,show){
+ const c=plot(r.z,256,'<figcaption><span>'+key+'</span><span class="stat">'+(r.artificial?'KÜNSTLICH EINGESETZT':'MAGELLAN · ORIGINAL')+'</span></figcaption>');
+ if(show){const x=r.x+.5,y=r.y+.5; c.setLineDash([2,3]);line(c,x,y,x+3*r.dx,y+3*r.dy,W);c.setLineDash([]);
+ for(let k=0;k<=3;k++){ring(c,x+r.dx*k,y+r.dy*k,10,k===3?O:M);if(k<3)ring(c,x+r.dx*(k+.5),y+r.dy*(k+.5),3.7,W)}
+ }
+ ruler(c,256,2000/75,'2 km');
+ const status=r.passed?'Die Reihe hält.':r.before_gap?'Die Zwischenräume passen zu gut.':'Das vierte Motiv fehlt am Sollort.';
+ $('display').insertAdjacentHTML('beforeend','<section class="detail"><div class="tag">'+(r.passed?'Positivkontrolle':'Aussortiert')+'</div><h2>'+status+'</h2><p>'+(r.artificial?(r.shifted?'Das vierte Testmotiv wurde um 28 Pixel nach unten versetzt.':'Vier identische, an einer Seite offene Höfe wurden in ein echtes Radarbild eingesetzt.'):'Die vier Punkte ähneln sich. Stellen auf halbem Weg passen aber mindestens ebenso gut zu einem der Motive. Das spricht gegen vier klar getrennte Einheiten.')+'</p>'+pair('Erste drei · Minimum',fmt(r.first_three,3))+pair('Viertes Motiv · Minimum',fmt(r.fourth,3))+pair('Zwischenraum · Maximum',fmt(r.gap,3))+pair('Vorsprung beider Enden',fmt(Math.min(r.start,r.fourth)-r.gap,3))+'<p>Für eine Meldung müssen beide Enden mindestens 0,18 vor den Zwischenräumen liegen. Auch der seitliche Vergleich und der Kontrast zählen.</p></section>');
+ $('info').innerHTML='<span class="mint">◯ Erste drei</span>  ·  <span class="hot">◯ Vorhersage</span>  ·  ○ Zwischenräume  /  Abstand '+fmt(Math.hypot(r.dx,r.dy)*.075)+' km';
+ note('Gedanke  /  Chip und Grundriss','Eine wiederholte Form liefert eine überprüfbare Vorhersage. Die seitlichen Kontrollen schützen beide Enden. Im Original scheiterten vier auffällige Reihen an der Prüfung der Lücken.','Kontrolle  /  19 Bildausschnitte','53 von 57 künstlichen Viererreihen erkannt, 76 Meldungen insgesamt. In den beiden Kontrollserien mit je 57 unvollständigen oder versetzten Reihen gab es keine Meldungen.')
+}
+function earth(key,r,show){
+ const [dx,dy]=r.spacing_m,a=dx/dy,c=plot(r.z,180,'<figcaption><span>'+key+'</span><span class="stat">'+r.lo+' bis '+r.hi+' m · '+fmt(180*dx/1000,1)+' × '+fmt(180*dy/1000,1)+' km</span></figcaption>',a,r.hi-r.lo);
+ const matches=r.marks.map(([name,x,y])=>{
+  const [dist,rank]=r.hits.map((p,i)=>[Math.hypot((p.col-x)*dx,(p.row-y)*dy),i+1]).sort((a,b)=>a[0]-b[0])[0];
+  return {name,x:x+.5,y:y+.5,dist,rank}
+ });
+ $('display').insertAdjacentHTML('beforeend','<section class="detail"><div class="tag">'+r.hits.length+' Erhebungen  /  '+(key==='Sakkara'?'Übertragung':'Entwicklung')+'</div><h2 id="count"></h2><div id="marks"></div><label>Suchradius <input type="range" min="10" max="120" step="1" id="scale" value="'+radius+'"><output id="out"></output></label><button id="reset">Zurück auf 60 m</button><p>'+(key==='Sakkara'?'Die Parameter waren bereits festgelegt. Die Djoser-Markierung liegt knapp innerhalb von 60 Metern um den ungefähren Kartenpunkt.':key==='Dahschur'?'Hier wurde die neue Regel entwickelt. Die erste Suche nach quadratischen Umrissen verfehlte beide Marken.':'Chephren liegt trotz des höchsten Geländerangs außerhalb der festgelegten 60 Meter. Für Mykerinos ist die nächste Markierung mehr als 450 Meter entfernt.')+'</p></section>');
+ const img=c.getImageData(0,0,c.canvas.width,c.canvas.height);
+ function update(){
+  c.putImageData(img,0,0);$('count').textContent=matches.filter(m=>m.dist<=radius).length+' von '+matches.length+' im Radius';
+  $('marks').innerHTML=matches.map(m=>pair(m.name,'<span class="'+(m.dist<=radius?'mint':'hot')+'">#'+m.rank+' · '+fmt(m.dist,1)+' m</span>')).join('');
+  $('out').textContent=radius+' m';
+  if(show){
+    c.lineWidth=.65;for(const m of matches)ring(c,m.x,m.y,radius/dx,W,a);
+    r.hits.forEach((p,i)=>{const x=p.col+.5,y=p.row+.5;line(c,x-1.6,y,x+1.6,y,M);line(c,x,y-1.4,x,y+1.4,M);c.fillStyle=W;c.font='bold 4.7px monospace';c.fillText(i+1,x+2.4,y-2.4)});
+  }
+  ruler(c,180,1000/dx,'1 km')
+ }
+ $('scale').oninput=e=>{radius=+e.target.value;update()};$('reset').onclick=()=>{radius=60;$('scale').value=60;update()};update();
+ $('info').innerHTML='<span class="mint">+ Rang des Höhenfilters</span>  ·  ○ Kartenpunkt mit aktuellem Radius  /  Helle Töne zeigen höhere Lagen';
+ note('Zwei Ringe  /  acht Richtungen','In 120–180 und 210–270 Metern Entfernung muss das Gelände in jeweils sieben von acht Sektoren mindestens zehn Meter abfallen. Auch ein natürlicher Hügel kann das erfüllen.','Die Grenze bleibt sichtbar','Für die Auswertung gelten 60 Meter. Der Regler zeigt, was eine andere Entscheidung ändern würde. Bei der flachen Anlage Aguada Fénix in Mexiko blieb eine separate Suche nach länglichen Plattformen ohne Treffer.')
+}
+function render(){
+ const key=selected[page],a=labels[page];['tag','title','lead','ol'].forEach((k,i)=>$(k).textContent=a[i]);
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===page)));
+ const opt=$('options');opt.replaceChildren();
+ for(const k of Object.keys(data[page])){
+  const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',String(k===key));b.onclick=()=>{selected[page]=k;render();[...opt.children].find(q=>q.textContent===k).focus({preventScroll:true})};opt.append(b)
+ }
+ $('display').replaceChildren();$('display').className='split';
+ ({radar,modules,earth})[page](key,data[page][key],$('overlay').checked)
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
+$('overlay').onchange=render;render()
+</script></html>

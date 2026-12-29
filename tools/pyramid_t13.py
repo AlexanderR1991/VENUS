@@ -21,8 +21,13 @@ STEREO_WINDOW = [377379, 51866, 2005, 156]
 
 
 def stereo(download=False):
-    path = CACHE/'T13-stereo.raw'
-    x, y, w, h = STEREO_WINDOW
+    return stereo_window(STEREO_WINDOW, DIGEST, 'T13-stereo.raw', download)
+
+
+def stereo_window(window, digest, filename, download=False):
+    """Read a pinned crop corresponding to a 1536-column FMAP window."""
+    path = CACHE/filename
+    x, y, w, h = window
     if download and not path.exists():
         header, tag = subset(URL, 0, 8388608, ETAG)
         with tifffile.TiffFile(io.BytesIO(header)) as f:
@@ -43,12 +48,12 @@ def stereo(download=False):
 
         with ThreadPoolExecutor(max_workers=5) as pool:
             data = b''.join(pool.map(read_row, starts))
-        if hashlib.sha256(data).hexdigest() != DIGEST:
+        if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError('Stereo download mismatch')
         CACHE.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     data = path.read_bytes()
-    if hashlib.sha256(data).hexdigest() != DIGEST:
+    if hashlib.sha256(data).hexdigest() != digest:
         raise ValueError('Stereo checksum mismatch')
     return square_pixels(np.frombuffer(data, np.uint8).reshape(h, w), 1536)
 

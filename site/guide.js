@@ -92,6 +92,8 @@ export const shelves = [
       ['Gizeh 03 · die Nordprobe', 'Giza 03 · the north alignment test', paper('compass/README.md')],
       ['Gizeh 04 · drei Fenster bei Beta Regio', 'Giza 04 · three windows near Beta Regio', paper('beta/giza.md')],
       ['Lada Terra · Konturen, Flächen und Gitter', 'Lada Terra · outlines, faces and grids', paper('layers/README.md')],
+      ['Suchregister · Fortschritt und Aufgaben', 'Survey register · progress and jobs', paper('survey/README.md')],
+      ['Tellus Nord · Muster und Gegenproben', 'Tellus North · patterns and controls', paper('structure/README.md')],
       ['Tellus und Artemis · die Gegenprobe für T13', 'Tellus and Artemis · checking T13', paper('paired/README.md')]
     ]
   },

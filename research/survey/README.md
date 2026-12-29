@@ -1,0 +1,88 @@
+# VENUS · Was wurde wo untersucht?
+
+Am 29. Dezember 2026 umfasst die kombinierte Suche **729.502 km² gültige Eingangsfläche**. Das entspricht **0,15855 % der Venusoberfläche**. Davon lassen sich auf 535.401 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
+
+[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [Drei neue Messpakete](runs/)
+
+| Stand der Suche | Fenster mit Daten | Gültige Fläche | Vergleiche an gleicher Stelle |
+| --- | ---: | ---: | ---: |
+| [Früherer Hauptzweig](https://github.com/AlexanderR1991/VENUS/blob/0e91e7273095e8015ab075347a0c15ce44486125/site/media/radar/scan-progress.json) | 84 | 517.842 km² | 522.573 |
+| [Mit Tellus Nord](../structure/) | 92 | 570.833 km² | 622.065 |
+| [Mit dem ersten Rasterstreifen](../paired/grid-v1-run.json) | 116 | 729.502 km² | 839.914 |
+
+Die Zeilen sind aufeinanderfolgende Gesamtstände. Eine Stelle kann viele Schablonen, Drehungen und Größen erzeugen. Das stärkste Paar der Standardsuche bleibt [Artemis A10](../atlas/) mit 0,44828 bei einer Schwelle von 0,65. Die Formwerte sind keine Wahrscheinlichkeiten.
+
+## Was die neuen Werkzeuge verändert haben
+
+* **24 neue Fenster.** Die drei Pakete B078-168, B078-176 und B078-184 erstrecken sich nördlich des bisherigen Tellus-Streifens. Von 48 Ansichten sind 34 vollständig und zwölf teilweise belegt. Bei V078-168 und V078-169 fehlt der Rechtsblick vollständig. Die gültige Eingangsfläche nimmt um 158.669 km² zu. 217.849 beidseitige Schablonenprüfungen, die Feinsuche und die Modulprüfung liefern hier keine Meldung. Die [23 inneren Nähte](band-seams.json) ergeben weitere 9.109 Paarprüfungen und 1.184 fehlende Vergleiche. Diese Zusatzprobe erhöht weder die Fläche noch den Standardzähler.
+* **[Alpha Regio](alpha.json).** Auf 28 früheren Einzelbildern brachte die [Feinsuche](single-replay.json) eine weitere Stelle über die Schwelle. Bei 25,3978° S und 3,9623° O stieg der Wert von 0,64432 auf 0,69870. Die 1,50 km breite Schablone liegt an der unteren Suchgrenze. Bei festem Winkel und fester Größe besteht nur eine von 25 Positionen. Im Rechtsblick und im Stereomosaik liegen jeweils 81.600 ungültige Rohpixel im nachgeladenen Streifen. Diese Stelle bleibt offen. Eine neue Datenquelle oder ein unabhängiger Blick mit ausreichender Auflösung wäre hier nützlicher als weitere Anpassungen derselben Schablone.
+* **[Artemis A19](A19.md).** Die [erneute Modulsuche in 128 Ansichten](module-replay.json) meldete eine Reihe. Links halten 21 von 25 leicht verschobenen Lagen, rechts keine. Drei der vier Stellen haben rechts zu wenig Kontrast. Die Abstände sind durch die Suchregel vorgegeben.
+
+![Vergleich der sechs Korrelationen und der 25 Nachbarlagen](A19.svg)
+
+In allen 116 Fenstern zusammen melden die Standardsuche drei und die Feinsuche einschließlich dieser drei sieben einseitige Pyramidenformen. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
+
+## Welches Register beantwortet welche Frage?
+
+| Datei | Inhalt |
+| --- | --- |
+| [status.json](status.json) | Messstand, aktueller Software- und Quellenfingerabdruck, Vollständigkeit des Rasters und nächster Auftrag |
+| [windows.jsonl](windows.jsonl) | Eine Zeile pro Fenster mit Quelle, Rastergrenzen, Blickrichtung, Bildprüfsumme, Qualitätsstatus, Zählern und Verweisen auf die Messung |
+| [history.json](history.json) | Historische Verfahren und Versuche mit Einheit, ursprünglicher Version soweit dokumentiert, Beleg und SHA-256 |
+| [runs/](runs/) | Unveränderliche Einzelbelege des neuen Rasters mit exakten Messwerten, Quellen- und Methodenkennung |
+| [scan-progress.json](../../site/media/radar/scan-progress.json) | Für den Atlas angerechnete Fläche. Ein physischer Bereich wird nur einmal gewertet. |
+
+In der Fensterliste bezeichnet `window` das halboffene Rechteck aus Spalte, Zeile, Breite und Höhe im [ursprünglichen Raster](../../atlas/sources.json). `shape` beschreibt das lokal breitenkorrigierte Bild als Höhe und Breite. Die Längenangaben laufen nach Osten und können über den Nullmeridian hinweg 360° überschreiten. `complete` und `partial` bezeichnen die Verfügbarkeit gültiger Eingangszellen. `no_data` steht für ein leeres Raster, `fixed_only` für gezieltes Nachmessen, `not_scanned` für keine flächige Prüfung dieser Richtung. `shared` zählt gemeinsame Zellen bei zwei systematisch angeforderten Blicken. Null bedeutet keine gemeinsamen Zellen. Ein fehlender Wert bezeichnet eine Einzelbildsuche. [Randverluste](../atlas/) und Datenlücken begrenzen die tatsächlich prüfbaren Mittelpunkte.
+
+### Alter oder neuer Algorithmus?
+
+Die [Standardsuche](../layers/) prüft Pyramiden und Gitter. Die [Feinsuche](../refine/) vergleicht Varianten von Schablonen nahe der Schwelle. Die [Modulsuche](../structure/modules.md) prüft Wiederholungen und die Zwischenräume. In den 92 bisherigen Fenstern wurden die neuen Verfahren nachgetragen. Die Bilanz trennt 28 Hauptansichten und 64 Paare. Die älteren Berichte erhalten keinen nachträglich erfundenen Versionsfingerabdruck. Wenn die ursprüngliche Version unbekannt ist, steht dort `null`. Die Prüfsumme hält den ausgewerteten Bericht fest.
+
+Bei den neuen Paketen gehören Rasterkennung, Prüfsummen der beiden Mosaikbeschreibungen, Softwaremodule und Anforderungsversionen zur Kennung `epoch`. Eine Änderung dieser Kennung öffnet die systematischen Pakete für eine erneute Messung. Die früheren Belege bleiben unter `previousEpochs` erhalten. Derzeit wird das komplette Paket erneut eingeplant, auch wenn nur ein Teilverfahren geändert wurde. Ein Wechsel der Rastergeometrie erfordert eine neue Rasterkennung. Referenzdaten, Testbilder und die grobe globale Höhenanalyse werden nicht zur Radarfläche addiert.
+
+## Wie die Arbeit verteilt wird
+
+Der [Plan](../../tools/survey_grid.py) zerlegt die 506.928 × 230.948 Originalpixel in 301 Breitenstreifen und **68.627 Fenster**. Die Fensterbreite wächst zu den Polen. Bis zu acht benachbarte Fenster bilden ein Arbeitspaket. Alle 8.713 Pakete werden durch die Rasterregel bestimmt. Drei sind mit der aktuellen Version verarbeitet. Die 92 historischen Fenster liegen außerhalb dieser Zählung. Damit bleiben **8.710 Pakete** im systematischen Raster. Die aktuelle Warteschlange entscheidet, welches frei ist.
+
+```bash
+python -m pip install -r requirements-scan.txt
+python -m tools.survey status
+python -m tools.survey show --id A19
+python -m tools.survey next
+```
+
+Drei getrennte KI-Systeme können mit derselben Aufteilung und unterschiedlichen Nummern arbeiten. Die Zuteilung bleibt bei Fortschritt stabil. Ohne `--download` liefert `next` nur die Planung.
+
+```bash
+python -m tools.survey next --workers 3 --slot 0
+python -m tools.survey next --workers 3 --slot 1
+python -m tools.survey next --workers 3 --slot 2
+```
+
+Für den ersten Teilnehmer startet der folgende Befehl einen begrenzten Lauf mit zwei lokalen Rechenprozessen. Die Autorisierung zur Publikation ist davon getrennt.
+
+```bash
+python -m tools.survey work --workers 3 --slot 0 --download --jobs 2
+```
+
+Im selben Arbeitsverzeichnis verhindert eine SQLite-Reservierung konkurrierende Arbeit für zwei Stunden. Bei Beendigung wird sie freigegeben. Getrennte Kopien sehen diese Reservierung nicht. Dafür sind feste Teilnehmernummern und der Abgleich mit offenen Beiträgen vorgesehen. Ein Beleg entsteht erst nach vollständiger Messung und Prüfung. Der Schreibvorgang ersetzt keine vorhandenen Ergebnisse. Das Repository stellt keinen ständig laufenden Rechner bereit.
+
+Ein bereits gemessenes Paket lässt sich anhand seiner Kennung kontrollieren. Ohne `--download` liest die Kontrolle den lokalen Cache. `check` prüft das Register, die Ergebnisstruktur und die Atlasdateien. Es führt keinen erneuten Satellitenabruf durch.
+
+```bash
+python -m tools.survey_worker B078-168 --check --download --jobs 2
+python -m tools.survey build
+python -m tools.survey check
+python -m unittest discover -s tests -p 'test_pyramids*.py'
+```
+
+Die Auswertung von Alpha ist mit `python -m tools.survey_alpha --download --check` reproduzierbar. Die 64 früheren Paare lassen sich mit `python -m tools.replay_modules --jobs 2 --check` und die 28 Einzelbilder mit `python -m tools.replay_single --check` nachprüfen. Dafür werden die archivierten Eingabefenster aus dem [Paarlauf](../paired/) und aus [Lada](../layers/) benötigt.
+
+## Wann ist die Venus vollständig untersucht?
+
+Für die beiden gewählten Mosaike wäre ein erster Durchgang abgeschlossen, wenn alle Pakete der aktuellen Version einen gültigen Beleg haben. Das sagt noch nichts über die Güte der Abdeckung an jedem Ort aus.
+
+* Das Raster reicht ungefähr von 84° N bis 80° S. Für Polgebiete und innere Lücken braucht es andere geeignete Messungen.
+* Neue Fenster, die frühere Ausschnitte schneiden, bleiben im Raster verzeichnet. Der Flächenexport hält sie bis zur gemeinsamen Maskenauswertung vollständig zurück. Das ergibt bei Überschneidungen eine konservative Untergrenze.
+* Die Schablonen haben Größen- und Randeffekte. Nähte zwischen Paketen, horizontale Grenzen und kleinere Strukturen brauchen eigene Prüfungen. Die bisherigen Nahtberichte gelten nur für die genannten Ausschnitte.
+* Die Rohbelege sind nach Paket getrennt. Bei stark wachsendem Bestand sollten auch die abgeleiteten Atlasdateien und das Fensterregister nach Breitenstreifen aufgeteilt werden.

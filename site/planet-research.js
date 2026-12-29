@@ -41,11 +41,14 @@ function researchRecords(data, lang, images) {
   for (const row of data.pyramid || []) {
     const {id, look, score, opposite, side, source} = row;
     const north = id.startsWith("LN");
-    const area = north ? t("Lada Nord", "Lada North") :
+    const tellusNorth = id.startsWith("TN");
+    const survey = /^V\d{3}-\d{3}/.test(id);
+    const area = survey ? t("Suchraster", "Survey grid") : tellusNorth ? t("Tellus Nord", "Tellus North") :
+      north ? t("Lada Nord", "Lada North") :
       id.startsWith("LADA-") ? "Lada Terra" :
       /^T\d/.test(id) ? "Tellus" : /^A\d/.test(id) ? "Artemis" :
       regions.get(id) || regions.get(id.split("-")[0]) || "FMAP";
-    const method = north ? "layers/lada-north" : source.startsWith("research/paired/") ? "paired" : "layers";
+    const method = survey ? "survey" : tellusNorth ? "structure" : north ? "layers/lada-north" : source.startsWith("research/paired/") ? "paired" : "layers";
     const hit = score >= 0.65;
     const record = {
       kind:"pyramid", id, name:area+" · "+id, lat:row.lat, lon:row.lon,
@@ -96,6 +99,10 @@ function researchRecords(data, lang, images) {
               "The opposite look also misses the threshold at all 25 nearby test positions.") : "";
           box.append(node("p", t("Der Gegenblick bestätigt die Form nicht. ",
             "The opposite look does not confirm the shape. ") + note, "quiet"));
+        }
+        if (id === "TN02") {
+          box.append(node("p", t("Die dritte Ansicht im Stereomosaik erreicht hier 0,10345. Alle 25 getesteten Positionen bleiben unter der Schwelle.",
+            "The stereo mosaic scores 0.10345 here. All 25 tested positions remain below the threshold."), "quiet"));
         }
         if (id.startsWith("LN04-")) {
           const a = node("a"), image = node("img");

@@ -1,0 +1,786 @@
+{
+  "method": "pyramid-paired-seams-v1",
+  "halo": 384,
+  "threshold": 0.65,
+  "sourceWindows": [
+    {
+      "id": "V078-168",
+      "window": [
+        342888,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "49dd5607def15d285791a9edf1adc887a303304123efa193a2c3d6ef11b03d0e",
+      "Right": "18b9db6d4dab33057d0fa39a84754a37fd5512a698e9f517ffc229ab4fcb4bfa"
+    },
+    {
+      "id": "V078-169",
+      "window": [
+        344929,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "8ad945aaf1f406621d73d503df5f5a6355b9fddd85eb8061e7ab7c723a4306b0",
+      "Right": "18b9db6d4dab33057d0fa39a84754a37fd5512a698e9f517ffc229ab4fcb4bfa"
+    },
+    {
+      "id": "V078-170",
+      "window": [
+        346970,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "e201b6669c0f01a723c4993be42c257ada071c9d0207692bc67f5646e4764078",
+      "Right": "17ccfb9c9dc3bb3ea18067f51ea6a2282540ac35785566041fdf652dfc4c8efb"
+    },
+    {
+      "id": "V078-171",
+      "window": [
+        349011,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "e983a93a3bf73492629cb9aba25ba8991524c24121447f5142809a0293f763f1",
+      "Right": "c87d2061565264588595f9df080f27d0e47d8224d171633e89193463da35b1a4"
+    },
+    {
+      "id": "V078-172",
+      "window": [
+        351052,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "d886832bc55912d73cd3cb608a40a032326362ad32cd404c4f4e0ed99ba6f0ef",
+      "Right": "69705859c32d7c415679e9501d88b99eb3db26cd2dc2f591b0bbc61353edb53e"
+    },
+    {
+      "id": "V078-173",
+      "window": [
+        353093,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "15cbfb5ee505d4a94b87996afefceb6c39d6abd726d517ed13a65f5aab93ecd6",
+      "Right": "3ed6d45d7c364487b1931ef0a1c46027fcd403ce99ef3b538b6b309856ee31b2"
+    },
+    {
+      "id": "V078-174",
+      "window": [
+        355134,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "f65a8138c5f2da0b329bd1e5b7cf6fd585e495ffdccf4c633b540b1a9cf2420b",
+      "Right": "50dd02b8e403f318df885565d8c6688d753914558018cea82de7345e5d23838d"
+    },
+    {
+      "id": "V078-175",
+      "window": [
+        357175,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "2aa4c54e5825a7468297df3b66a353ba7f8bccfcd2f020f17d662dd266c59368",
+      "Right": "44417bfa5c0d3467d96a2a033dd3bed25369bf1d91451db83e68efcef384ad19"
+    },
+    {
+      "id": "V078-176",
+      "window": [
+        359216,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "c3d558e2fcd18cd2e0c083c95b0dfb18877a25ca04a2b3a1ea7f35eab5a07d7f",
+      "Right": "c87fc2a37d488b5656c57d62f30442e1925063132356bf99af9168669fe838a9"
+    },
+    {
+      "id": "V078-177",
+      "window": [
+        361257,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "737bc5561e6c87cad47350b451077f9e29a9dc76044a3489d3429e0ef6681f8b",
+      "Right": "f534c478cdbcb9b5c84cf69eb3e9ea01685e7b7d57ed1b4131880d9fa12a08d6"
+    },
+    {
+      "id": "V078-178",
+      "window": [
+        363298,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "a34113e245184ac0f782ddfb9d0346f1b0af3f9c53513409d26e8c5458e9caab",
+      "Right": "679919ea0a8b97d5658f0e2c9194fe1800db139cf6457fd88b64b852f1d85800"
+    },
+    {
+      "id": "V078-179",
+      "window": [
+        365339,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "d0c89946011317f2281173d05939b7c1f99c969949ab8fc5cdf5b201f9e79d83",
+      "Right": "a4d21aeaf938a891d78e76a06128f746bd456381020a4c20f0527c3b13732061"
+    },
+    {
+      "id": "V078-180",
+      "window": [
+        367380,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "579384f13a26096023b04c8e8494c90ca1c9de1ef9204c433f818f08442db218",
+      "Right": "092b8c9ff556d6ff4d715e8ff52fc018a0d6d8c6857fde8cac43cf2b3be287ab"
+    },
+    {
+      "id": "V078-181",
+      "window": [
+        369421,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "844b1e4bfdb24306893e79028a1b03aa68db12930aea3dfd91b65c3ee83b631c",
+      "Right": "49bbb0f099b7c084e0d039d95adf6a375b1018efe112dd322bfb5a9dc761b2d3"
+    },
+    {
+      "id": "V078-182",
+      "window": [
+        371462,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "f6b2dc937f6b34ae0c07297a9f66fd78af72d8e39052e7a99c3a428484cde801",
+      "Right": "20c9377893191d6506c764370295743e55f1de2d77390e2ab2da8ccbca998a80"
+    },
+    {
+      "id": "V078-183",
+      "window": [
+        373503,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "19805589a9ddaf41380aaea20790405d22e46357cbe4d4c7027c0ebb2e89195a",
+      "Right": "50bfca05dfb0d797ef811587963d26ff7e6d4260ba52f3d3148f487d046980f9"
+    },
+    {
+      "id": "V078-184",
+      "window": [
+        375544,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "02be580c6cf1338fd38446f5cdf868cccab382b44670c20fb83ffb743d0ab349",
+      "Right": "835cd80714f4c738900df015490d83e0a8818d615bb600e7c8d99c04a1d57bba"
+    },
+    {
+      "id": "V078-185",
+      "window": [
+        377585,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "31fe1fb05cce387140ee95b6deb2df2ccd9d68b91c56a00f054dae7619eeeb19",
+      "Right": "0500fc7d77374b790a3ef0d5a084fc2b1a2be635b70aa1498aad43bc8a0b4faf"
+    },
+    {
+      "id": "V078-186",
+      "window": [
+        379626,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "03084f40f67a0d20f860210948231f7b4574b2c431337fc4ac56ce19eecf9ea9",
+      "Right": "2bf50597c486ea5807983765e9c20019f28845a329871ed08d9ea1b6bbcd65e3"
+    },
+    {
+      "id": "V078-187",
+      "window": [
+        381667,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "211db75c4f7a6331abd9417c5e4a5d69356fe042e0e06e9c246c1403276f6d80",
+      "Right": "56d55ff83bce2c6c03659b7bf2f843eb6af4fb4cb1a11174166139d0a168b22d"
+    },
+    {
+      "id": "V078-188",
+      "window": [
+        383708,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "79dd08cba2f1e911cea28fbe331c739046e49c7bc0ae1ccf012a36a635d6c834",
+      "Right": "7c533e4e3287b4ef6404619787a67fe9569f5845d1f3d0046015dcccf416edd8"
+    },
+    {
+      "id": "V078-189",
+      "window": [
+        385749,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "37f254cb6c59c38f7abb380e853a99fa08be934a57086d70e9467275f61cc2e7",
+      "Right": "414fd03ced9769b4c948d572e282a5c0489262bec8fc38e749de25591dc2f8ce"
+    },
+    {
+      "id": "V078-190",
+      "window": [
+        387790,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "7a504ecfccb40ab6bc617b423672832406a16d9df87c0fd27439ac0a50e45313",
+      "Right": "e24b40427122195be0051a4f7a89fad271ab92142db0d0ebd2680bd2b494f833"
+    },
+    {
+      "id": "V078-191",
+      "window": [
+        389831,
+        59904,
+        2041,
+        768
+      ],
+      "Left": "725871c598d119e8193dedefef62a434366d206f1c6f6345ed51ee22b0f6053d",
+      "Right": "82c0c35850ca8e00201d08e5a19e42423547c8fd62e14608bc5653891842c0a3"
+    }
+  ],
+  "records": [
+    {
+      "windows": [
+        "V078-168",
+        "V078-169"
+      ],
+      "tested": 0,
+      "missing": 160,
+      "before_nms": 0,
+      "hits": [],
+      "best": null
+    },
+    {
+      "windows": [
+        "V078-169",
+        "V078-170"
+      ],
+      "tested": 0,
+      "missing": 194,
+      "before_nms": 0,
+      "hits": [],
+      "best": null
+    },
+    {
+      "windows": [
+        "V078-170",
+        "V078-171"
+      ],
+      "tested": 171,
+      "missing": 4,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 441.5,
+        "y": 217.5,
+        "side_px": 74,
+        "deg": 48.413,
+        "left": 0.34483,
+        "right": 0.24138,
+        "look": "Right",
+        "score": 0.24138,
+        "owner": "V078-171",
+        "lat": 41.303351,
+        "lon_e": 67.908701,
+        "side_km": 5.55
+      }
+    },
+    {
+      "windows": [
+        "V078-171",
+        "V078-172"
+      ],
+      "tested": 529,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 394.5,
+        "y": 440.5,
+        "side_px": 20,
+        "deg": 39.661,
+        "left": 0.24138,
+        "right": 0.34483,
+        "look": "Right",
+        "score": 0.24138,
+        "owner": "V078-172",
+        "lat": 41.144985,
+        "lon_e": 69.313788,
+        "side_km": 1.5
+      }
+    },
+    {
+      "windows": [
+        "V078-172",
+        "V078-173"
+      ],
+      "tested": 710,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 394.5,
+        "y": 266.5,
+        "side_px": 23,
+        "deg": 59.923,
+        "left": 0.3,
+        "right": 0.27586,
+        "look": "Left",
+        "score": 0.27586,
+        "owner": "V078-173",
+        "lat": 41.268553,
+        "lon_e": 70.763226,
+        "side_km": 1.725
+      }
+    },
+    {
+      "windows": [
+        "V078-173",
+        "V078-174"
+      ],
+      "tested": 164,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 404.5,
+        "y": 658.5,
+        "side_px": 23,
+        "deg": 43.859,
+        "left": 0.4744,
+        "right": 0.2,
+        "look": "Left",
+        "score": 0.2,
+        "owner": "V078-174",
+        "lat": 40.99017,
+        "lon_e": 72.222101,
+        "side_km": 1.725
+      }
+    },
+    {
+      "windows": [
+        "V078-174",
+        "V078-175"
+      ],
+      "tested": 0,
+      "missing": 595,
+      "before_nms": 0,
+      "hits": [],
+      "best": null
+    },
+    {
+      "windows": [
+        "V078-175",
+        "V078-176"
+      ],
+      "tested": 716,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 360.5,
+        "y": 368.5,
+        "side_px": 37,
+        "deg": 66.629,
+        "left": 0.27586,
+        "right": 0.26964,
+        "look": "Left",
+        "score": 0.26964,
+        "owner": "V078-175",
+        "lat": 41.196116,
+        "lon_e": 75.079457,
+        "side_km": 2.775
+      }
+    },
+    {
+      "windows": [
+        "V078-176",
+        "V078-177"
+      ],
+      "tested": 712,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 386.5,
+        "y": 678.5,
+        "side_px": 20,
+        "deg": 16.905,
+        "left": 0.31034,
+        "right": 0.31034,
+        "look": "Left",
+        "score": 0.31034,
+        "owner": "V078-177",
+        "lat": 40.975966,
+        "lon_e": 76.55343,
+        "side_km": 1.5
+      }
+    },
+    {
+      "windows": [
+        "V078-177",
+        "V078-178"
+      ],
+      "tested": 126,
+      "missing": 231,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 437.5,
+        "y": 317.5,
+        "side_px": 66,
+        "deg": 54.643,
+        "left": 0.2,
+        "right": 0.27586,
+        "look": "Right",
+        "score": 0.2,
+        "owner": "V078-178",
+        "lat": 41.232334,
+        "lon_e": 78.050994,
+        "side_km": 4.95
+      }
+    },
+    {
+      "windows": [
+        "V078-178",
+        "V078-179"
+      ],
+      "tested": 514,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 398.5,
+        "y": 602.5,
+        "side_px": 23,
+        "deg": 79.932,
+        "left": 0.35257,
+        "right": 0.48276,
+        "look": "Right",
+        "score": 0.35257,
+        "owner": "V078-179",
+        "lat": 41.029939,
+        "lon_e": 79.463631,
+        "side_km": 1.725
+      }
+    },
+    {
+      "windows": [
+        "V078-179",
+        "V078-180"
+      ],
+      "tested": 701,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 378.5,
+        "y": 178.5,
+        "side_px": 20,
+        "deg": 27.577,
+        "left": 0.4,
+        "right": 0.37965,
+        "look": "Left",
+        "score": 0.37965,
+        "owner": "V078-179",
+        "lat": 41.331047,
+        "lon_e": 80.894196,
+        "side_km": 1.5
+      }
+    },
+    {
+      "windows": [
+        "V078-180",
+        "V078-181"
+      ],
+      "tested": 409,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 362.5,
+        "y": 424.5,
+        "side_px": 26,
+        "deg": 30.677,
+        "left": 0.31492,
+        "right": 0.37931,
+        "look": "Right",
+        "score": 0.31492,
+        "owner": "V078-180",
+        "lat": 41.156347,
+        "lon_e": 82.328536,
+        "side_km": 1.95
+      }
+    },
+    {
+      "windows": [
+        "V078-181",
+        "V078-182"
+      ],
+      "tested": 530,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 370.5,
+        "y": 42.5,
+        "side_px": 20,
+        "deg": 59.958,
+        "left": 0.31034,
+        "right": 0.27108,
+        "look": "Left",
+        "score": 0.27108,
+        "owner": "V078-181",
+        "lat": 41.427629,
+        "lon_e": 83.785524,
+        "side_km": 1.5
+      }
+    },
+    {
+      "windows": [
+        "V078-182",
+        "V078-183"
+      ],
+      "tested": 545,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 376.5,
+        "y": 144.5,
+        "side_px": 40,
+        "deg": 23.11,
+        "left": 0.31034,
+        "right": 0.3,
+        "look": "Right",
+        "score": 0.3,
+        "owner": "V078-182",
+        "lat": 41.355192,
+        "lon_e": 85.240624,
+        "side_km": 3.0
+      }
+    },
+    {
+      "windows": [
+        "V078-183",
+        "V078-184"
+      ],
+      "tested": 643,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 400.5,
+        "y": 600.5,
+        "side_px": 29,
+        "deg": 76.763,
+        "left": 0.3,
+        "right": 0.27586,
+        "look": "Right",
+        "score": 0.27586,
+        "owner": "V078-184",
+        "lat": 41.031359,
+        "lon_e": 86.71271,
+        "side_km": 2.175
+      }
+    },
+    {
+      "windows": [
+        "V078-184",
+        "V078-185"
+      ],
+      "tested": 794,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 388.5,
+        "y": 344.5,
+        "side_px": 20,
+        "deg": 77.186,
+        "left": 0.34483,
+        "right": 0.4,
+        "look": "Right",
+        "score": 0.34483,
+        "owner": "V078-185",
+        "lat": 41.21316,
+        "lon_e": 88.150824,
+        "side_km": 1.5
+      }
+    },
+    {
+      "windows": [
+        "V078-185",
+        "V078-186"
+      ],
+      "tested": 197,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 385.5,
+        "y": 233.5,
+        "side_px": 52,
+        "deg": 34.076,
+        "left": 0.17241,
+        "right": 0.2,
+        "look": "Left",
+        "score": 0.17241,
+        "owner": "V078-186",
+        "lat": 41.291988,
+        "lon_e": 89.597432,
+        "side_km": 3.9
+      }
+    },
+    {
+      "windows": [
+        "V078-186",
+        "V078-187"
+      ],
+      "tested": 375,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 397.5,
+        "y": 605.5,
+        "side_px": 40,
+        "deg": 34.573,
+        "left": 0.44828,
+        "right": 0.28666,
+        "look": "Left",
+        "score": 0.28666,
+        "owner": "V078-187",
+        "lat": 41.027808,
+        "lon_e": 91.058194,
+        "side_km": 3.0
+      }
+    },
+    {
+      "windows": [
+        "V078-187",
+        "V078-188"
+      ],
+      "tested": 532,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 361.5,
+        "y": 189.5,
+        "side_px": 40,
+        "deg": 79.325,
+        "left": 0.3,
+        "right": 0.34483,
+        "look": "Right",
+        "score": 0.3,
+        "owner": "V078-187",
+        "lat": 41.323235,
+        "lon_e": 92.473661,
+        "side_km": 3.0
+      }
+    },
+    {
+      "windows": [
+        "V078-188",
+        "V078-189"
+      ],
+      "tested": 99,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 392.5,
+        "y": 348.5,
+        "side_px": 23,
+        "deg": 73.85,
+        "left": 0.16873,
+        "right": 0.3,
+        "look": "Right",
+        "score": 0.16873,
+        "owner": "V078-189",
+        "lat": 41.210319,
+        "lon_e": 93.952352,
+        "side_km": 1.725
+      }
+    },
+    {
+      "windows": [
+        "V078-189",
+        "V078-190"
+      ],
+      "tested": 488,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 362.5,
+        "y": 620.5,
+        "side_px": 23,
+        "deg": 76.067,
+        "left": 0.34483,
+        "right": 0.30373,
+        "look": "Left",
+        "score": 0.30373,
+        "owner": "V078-189",
+        "lat": 41.017156,
+        "lon_e": 95.373481,
+        "side_km": 1.725
+      }
+    },
+    {
+      "windows": [
+        "V078-190",
+        "V078-191"
+      ],
+      "tested": 154,
+      "missing": 0,
+      "before_nms": 0,
+      "hits": [],
+      "best": {
+        "x": 382.5,
+        "y": 512.5,
+        "side_px": 37,
+        "deg": 14.093,
+        "left": 0.13793,
+        "right": 0.2,
+        "look": "Left",
+        "score": 0.13793,
+        "owner": "V078-190",
+        "lat": 41.093853,
+        "lon_e": 96.841792,
+        "side_km": 2.775
+      }
+    }
+  ]
+}

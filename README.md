@@ -4,6 +4,22 @@
 
 Könnten wir auf einem fremden Planeten die Form von Gizeh erkennen? Wir suchen in den Radardaten der Raumsonde Magellan nach Pyramidenformen, Gittern und regelmäßigen Abständen. Was aus einer Richtung auffällt, prüfen wir in benachbarten Feldern und aus anderen Blickwinkeln. Bisher liefert die Suche keinen belastbaren Hinweis auf Bauwerke oder eine frühere Zivilisation.
 
+## [Suchregister · Wo forschen wir weiter?](research/survey/)
+
+**116 Fenster · 729.502 km² gültige Eingangsfläche · 0,15855 % der Venus.** Wir können bisher keine künstliche Struktur bestätigen. Die [Viererreihe in Artemis A19](research/survey/A19.md) verschwindet im zweiten Blick. In [Alpha Regio](research/survey/alpha.json) fehlen beide zusätzlichen Messungen.
+
+[Für KI-Systeme starten](AGENTS.md) · [Maschinenlesbarer Stand](research/survey/status.json) · [Messungen je Fenster](research/survey/windows.jsonl) · [Frühere Methoden](research/survey/history.json)
+
+## Musterlabor · Welche Form hält der Gegenprobe stand?
+
+Auf die [acht Fenster nördlich von Tellus](research/structure/) folgten 24 weitere im [weltweiten Raster](research/survey/). In 839.914 beidseitigen Vergleichen der Standardsuche erreicht keine Schablone auf beiden Seiten die Schwelle. Auf der Erde prüfen wir die Werkzeuge an bekannten Orten.
+
+* [Eigene GeoTIFFs prüfen und das Musterlabor öffnen](research/structure/README.md#eigene-ausschnitte-untersuchen) · Zwei Ansichten direkt vergleichen oder Erhebungen im eigenen Höhenraster suchen.
+* [Pyramiden nachmessen](research/refine/paired.md) · Bei schwachen Testmustern stieg die Erkennung in beiden Blicken von 28 auf 30 von 56. Zugleich gab es mehr einseitige Meldungen im Original.
+* [Wiederholte Module prüfen](research/structure/modules.md) · Aus drei ähnlichen Bildausschnitten den vierten vorhersagen und die Zwischenräume mitprüfen.
+* [Gizeh, Dahschur, Sakkara](research/earth-blind/rings.md) · Welche bekannten Bauwerke fallen schon im Höhenraster auf? [Aguada Fénix](research/earth-blind/SITES.md) zeigt eine Grenze bei flachen Plattformen.
+* [Eine Fuge in Cheops nachmessen](research/earth-blind/field-notes.md) · Was fehlt für eine unabhängige Prüfung der historischen Maße?
+
 ## Die Expedition
 
 [Was würden wir bauen, damit eine fremde Intelligenz in 100.000 Jahren erkennt, dass es uns gab?](https://alexanderr1991.github.io/VENUS/#botschaft) [Halbiere im Modell die Höhe einer Pyramide](https://alexanderr1991.github.io/VENUS/plateau.html#form). Sieben Achtel ihres Volumens bleiben, und die Seitenflächen verraten, wo die Spitze war. Vergleiche Gizeh im Tageslicht und im Radar mit der markierten Stelle auf der Venus. [Nechebus Inschrift](https://alexanderr1991.github.io/VENUS/#inschrift) zeigt, welche Worte er weitergeben wollte. Ob die Pyramiden selbst eine Botschaft tragen sollten, ist offen. [Bildquellen](site/CREDITS.md)
@@ -46,7 +62,7 @@ Der [Scanfortschritt](research/scan-progress.md) bezieht sich auf den Anteil der
 
 Der Globus und die Weltkarte teilen sich eine Ergebnisliste. 14 Radaraufnahmen, 20 Kreuzungen, das manuell markierte Atla-Paar und 19 [Vergleiche der Querlinien](https://github.com/AlexanderR1991/VENUS/tree/68c1ca798c3ce12728c3ab0389d10384a22ba7e8/research/atla-pairs) ergeben **54 Bewertungen**. Dasselbe Bild kann in mehreren Prüfungen vorkommen. Eine Zahl im Punkt zählt die benachbarten Ergebnisse auf dem Bildschirm. Der farbige Rand zeigt die enthaltenen Bewertungen. Über die Gruppe im Bildbericht kannst du sie einzeln öffnen.
 
-Wähle Farben und Messreihen oder suche nach einem Ort oder einer Bildnummer. Die Häkchen neben den Einträgen schalten einzelne Markierungen aus und ein. **Pyramidensuche** steht ganz oben. Die Eingabe von T13 öffnet die passende Ebene. Für 56 Fenster gibt es eine getrennte Auswertung des [stärksten Paars](research/atlas/). **Teilen** erzeugt einen Link mit Auswahl, Filtern, Suchbegriff, Wasserstand und Kartenansicht. **Flächen** zeigt, wie viel Platz je nach Größe der Schablone höchstens für Mittelpunkte bleibt. **Weitere Messreihen** ergänzt 56 Richtungsfelder, den Küstenvergleich mit 389 Feldern und drei Modellküsten. Rauten stehen für Daten ohne Farbwertung. Die Höhe der gewählten Rasterzelle bezieht sich bei 0 m auf die Referenzkugel, sonst auf den Modellpegel. Die Küstenzonen sind nur für 100, 310 und 500 m ausgewertet.
+Wähle Farben und Messreihen oder suche nach einem Ort oder einer Bildnummer. Die Häkchen neben den Einträgen schalten einzelne Markierungen aus und ein. **Pyramidensuche** steht ganz oben. Die Eingabe von T13 öffnet die passende Ebene. Für 86 Fenster gibt es eine getrennte Auswertung des [stärksten Paars](research/atlas/). **Teilen** erzeugt einen Link mit Auswahl, Filtern, Suchbegriff, Wasserstand und Kartenansicht. **Flächen** zeigt, wie viel Platz je nach Größe der Schablone höchstens für Mittelpunkte bleibt. **Weitere Messreihen** ergänzt 56 Richtungsfelder, den Küstenvergleich mit 389 Feldern und drei Modellküsten. Rauten stehen für Daten ohne Farbwertung. Die Höhe der gewählten Rasterzelle bezieht sich bei 0 m auf die Referenzkugel, sonst auf den Modellpegel. Die Küstenzonen sind nur für 100, 310 und 500 m ausgewertet.
 
 Nach Änderungen an den Messberichten aktualisiert `python tools/planet_context.py --write` die zusätzlichen Messpunkte und Abbildungen. Mit `python tools/planet_context.py --check` lässt sich der Export prüfen. Die Messwerte stammen aus den jeweiligen Originalrastern. Unverortete Fotos bleiben im Messbericht.
 

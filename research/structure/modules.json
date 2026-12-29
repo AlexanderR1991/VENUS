@@ -1,0 +1,1691 @@
+{
+  "method": "module-rows-3",
+  "limit": 0.82,
+  "margin": 0.18,
+  "pitch_px": [
+    32,
+    48,
+    64,
+    80
+  ],
+  "total": {
+    "pairs": 2680520,
+    "similar_pairs": 4473,
+    "triples": 107,
+    "incomplete": 30,
+    "raw_passes": 0,
+    "rejected": 4,
+    "rows": 0
+  },
+  "controls": {
+    "n": 57,
+    "four": {
+      "matched": 53,
+      "reports": 76
+    },
+    "three": {
+      "matched": 0,
+      "reports": 0
+    },
+    "offset": {
+      "matched": 0,
+      "reports": 0
+    }
+  },
+  "windows": [
+    {
+      "id": "PIA00149",
+      "sha256": "68c56e152c6399af7982cb1d4536a2d4553ec6fba8cb03e2439b1c3860e6d485",
+      "reverse": false,
+      "anchors": 2426,
+      "pairs": 199330,
+      "similar_pairs": 612,
+      "triples": 20,
+      "incomplete": 6,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [
+        {
+          "x": 186,
+          "y": 244,
+          "dx": -16,
+          "dy": -28,
+          "first_three": 0.8571,
+          "fourth": 0.8543,
+          "start": 0.86338,
+          "start_control": 0.25297,
+          "control": -0.09405,
+          "two_axis": 0.13693,
+          "gap": 0.92408,
+          "before_gap": true,
+          "passed": false
+        }
+      ],
+      "best_triple": {
+        "x": 327,
+        "y": 546,
+        "dx": -16,
+        "dy": -28,
+        "first_three": 0.92075,
+        "fourth": 0.2606,
+        "start": 0.27567,
+        "start_control": 0.56874,
+        "control": 0.5584,
+        "two_axis": 0.18513,
+        "gap": 0.9268,
+        "before_gap": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "PIA00249",
+      "sha256": "701e85a26cfd9a790f1fbf8a25f94dbb0b187703b6f221d8f353dbc1a59a548b",
+      "reverse": false,
+      "anchors": 1504,
+      "pairs": 123745,
+      "similar_pairs": 186,
+      "triples": 2,
+      "incomplete": 1,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": {
+        "x": 56,
+        "y": 577,
+        "dx": 23,
+        "dy": 23,
+        "first_three": 0.841,
+        "fourth": 0.6075,
+        "start": 0.72416,
+        "start_control": 0.39054,
+        "control": 0.79213,
+        "two_axis": 0.16403,
+        "gap": 0.89903,
+        "before_gap": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "PIA00084",
+      "sha256": "4d5372715362b5dd72281d07a040488e18ff3c334d945dc51bd89a1d32fb4cff",
+      "reverse": false,
+      "anchors": 1164,
+      "pairs": 91956,
+      "similar_pairs": 62,
+      "triples": 4,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": {
+        "x": 1155,
+        "y": 215,
+        "dx": 16,
+        "dy": -28,
+        "first_three": 0.85483,
+        "fourth": 0.66571,
+        "start": 0.67712,
+        "start_control": 0.28562,
+        "control": 0.11867,
+        "two_axis": 0.17017,
+        "gap": 0.93262,
+        "before_gap": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "PIA00472",
+      "sha256": "81cf806cfbc656e29badc6a00dfc272584c78fb0b165c70258f52e99c4f4fe0c",
+      "reverse": false,
+      "anchors": 963,
+      "pairs": 86533,
+      "similar_pairs": 32,
+      "triples": 0,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": null
+    },
+    {
+      "id": "PIA00083",
+      "sha256": "b5c6f03f7d3df8e63e211a2f191473362524d46211efc5d0eb1b3cef64b5d614",
+      "reverse": true,
+      "anchors": 1680,
+      "pairs": 148676,
+      "similar_pairs": 175,
+      "triples": 0,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": null
+    },
+    {
+      "id": "PIA00106",
+      "sha256": "21cb28d12d37e163c90b9aaecbf31e45ccf154e0c9f7b1174c6af6765e09ccbb",
+      "reverse": true,
+      "anchors": 1690,
+      "pairs": 139753,
+      "similar_pairs": 78,
+      "triples": 0,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": null
+    },
+    {
+      "id": "PIA00147",
+      "sha256": "c787d847a118769c785b1fb7fd0f7ef5110ae9410dad9ff9dec892cb4431334d",
+      "reverse": false,
+      "anchors": 3305,
+      "pairs": 273064,
+      "similar_pairs": 147,
+      "triples": 0,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": null
+    },
+    {
+      "id": "PIA00242",
+      "sha256": "c15b9d8bca3f846f0c92aa020ffd3230e2bee6f6526e8045abb64287767f6679",
+      "reverse": false,
+      "anchors": 584,
+      "pairs": 43630,
+      "similar_pairs": 13,
+      "triples": 0,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": null
+    },
+    {
+      "id": "PIA00218",
+      "sha256": "891527c42043cc2a6b1369f82baf52d593911b1b5b107a6b51a2681fa478cb20",
+      "reverse": false,
+      "anchors": 1801,
+      "pairs": 132416,
+      "similar_pairs": 121,
+      "triples": 2,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": {
+        "x": 317,
+        "y": 65,
+        "dx": 32,
+        "dy": 55,
+        "first_three": 0.82566,
+        "fourth": 0.58228,
+        "start": 0.70931,
+        "start_control": 0.0957,
+        "control": 0.4347,
+        "two_axis": 0.17357,
+        "gap": 0.80869,
+        "before_gap": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "PIA00205",
+      "sha256": "e3cf793ef1c7305b3048aae9bdd9eb2edcb3be1ccb53d5a81d3e96c666e17fbf",
+      "reverse": false,
+      "anchors": 158,
+      "pairs": 11007,
+      "similar_pairs": 11,
+      "triples": 0,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": null
+    },
+    {
+      "id": "PIA00201",
+      "sha256": "b8be9dd046af32adad299f0875ebd691eea1d3e988d5b18c5eab89e9714d629c",
+      "reverse": false,
+      "anchors": 1262,
+      "pairs": 94575,
+      "similar_pairs": 142,
+      "triples": 0,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": null
+    },
+    {
+      "id": "BETA-N",
+      "sha256": "c85d7231cffb20d0e6beafe06d59161bc68feb799386d6feb13b4022301b8979",
+      "reverse": false,
+      "anchors": 254,
+      "pairs": 19867,
+      "similar_pairs": 122,
+      "triples": 32,
+      "incomplete": 5,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [
+        {
+          "x": 172,
+          "y": 395,
+          "dx": -28,
+          "dy": -16,
+          "first_three": 0.89408,
+          "fourth": 0.82119,
+          "start": 0.82119,
+          "start_control": 0.05658,
+          "control": 0.03257,
+          "two_axis": 0.17597,
+          "gap": 0.92931,
+          "before_gap": true,
+          "passed": false
+        },
+        {
+          "x": 271,
+          "y": 454,
+          "dx": -55,
+          "dy": -32,
+          "first_three": 0.83227,
+          "fourth": 0.85721,
+          "start": 0.84798,
+          "start_control": -0.01715,
+          "control": -0.4539,
+          "two_axis": 0.15834,
+          "gap": 0.88116,
+          "before_gap": true,
+          "passed": false
+        }
+      ],
+      "best_triple": {
+        "x": 108,
+        "y": 365,
+        "dx": 55,
+        "dy": 32,
+        "first_three": 0.89888,
+        "fourth": 0.75137,
+        "start": 0.82809,
+        "start_control": -0.16099,
+        "control": 0.31572,
+        "two_axis": 0.24318,
+        "gap": 0.91406,
+        "before_gap": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "BETA-E",
+      "sha256": "24aaffefb29259632286368401aefaf5094a629dd8a34b61ce4b20416449ae96",
+      "reverse": false,
+      "anchors": 69,
+      "pairs": 5226,
+      "similar_pairs": 0,
+      "triples": 0,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": null
+    },
+    {
+      "id": "BETA-SE",
+      "sha256": "d6ac757e5a1a4aed86a5f137f4e3826f59fd3851d52383d7739c0c2df0221aed",
+      "reverse": false,
+      "anchors": 16,
+      "pairs": 1117,
+      "similar_pairs": 0,
+      "triples": 0,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": null
+    },
+    {
+      "id": "PIA00149-A3-W",
+      "sha256": "d70905f84ce16fc8e659448bdf49eaf2bdad8d8c409874c804aeaf6a7749caa8",
+      "reverse": false,
+      "anchors": 3120,
+      "pairs": 239416,
+      "similar_pairs": 980,
+      "triples": 16,
+      "incomplete": 5,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": {
+        "x": 735,
+        "y": 427,
+        "dx": -24,
+        "dy": -42,
+        "first_three": 0.86276,
+        "fourth": 0.07571,
+        "start": 0.30011,
+        "start_control": -0.15522,
+        "control": 0.53185,
+        "two_axis": 0.09553,
+        "gap": 0.86687,
+        "before_gap": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "PIA00149-A3-E",
+      "sha256": "6d5f939ed490865d3e1b324a5967e407441e89f1f1edd1b648d8495de5df31a3",
+      "reverse": false,
+      "anchors": 2570,
+      "pairs": 214729,
+      "similar_pairs": 1198,
+      "triples": 28,
+      "incomplete": 11,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [
+        {
+          "x": 1064,
+          "y": 278,
+          "dx": -8,
+          "dy": -31,
+          "first_three": 0.83992,
+          "fourth": 0.87737,
+          "start": 0.83992,
+          "start_control": 0.57569,
+          "control": 0.33836,
+          "two_axis": 0.1175,
+          "gap": 0.97298,
+          "before_gap": true,
+          "passed": false
+        }
+      ],
+      "best_triple": {
+        "x": 1062,
+        "y": 264,
+        "dx": -12,
+        "dy": -46,
+        "first_three": 0.92464,
+        "fourth": 0.76836,
+        "start": 0.81387,
+        "start_control": -0.11713,
+        "control": 0.6523,
+        "two_axis": 0.09702,
+        "gap": 0.94865,
+        "before_gap": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "PIA00147-B3-W",
+      "sha256": "85a79957eefa86d76fd63ee12e7c154adc1c46d24dd31e31bb90eef4153d8353",
+      "reverse": false,
+      "anchors": 3281,
+      "pairs": 269860,
+      "similar_pairs": 105,
+      "triples": 0,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": null
+    },
+    {
+      "id": "PIA00147-B3-E",
+      "sha256": "90f070827128cd143eb1c846d044ba2876a44f9d3dc62139d0deda03ae79911a",
+      "reverse": false,
+      "anchors": 3213,
+      "pairs": 262386,
+      "similar_pairs": 121,
+      "triples": 0,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": null
+    },
+    {
+      "id": "PIA00149-A3-external",
+      "sha256": "94c5cd9d3896e555744ec080286f594eef44f29c9298da4cc24629b40aa79715",
+      "reverse": false,
+      "anchors": 1474,
+      "pairs": 107402,
+      "similar_pairs": 124,
+      "triples": 2,
+      "incomplete": 2,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": null
+    },
+    {
+      "id": "PIA00147-B3-external",
+      "sha256": "cffb03e4a30ce03ecfab7c236ccc17bde5e2d128fa4b24c7f67b4de6a091ba84",
+      "reverse": false,
+      "anchors": 2950,
+      "pairs": 215832,
+      "similar_pairs": 244,
+      "triples": 1,
+      "incomplete": 0,
+      "raw_passes": 0,
+      "hits": [],
+      "rejected": [],
+      "best_triple": {
+        "x": 187,
+        "y": 332,
+        "dx": 0,
+        "dy": -32,
+        "first_three": 0.82596,
+        "fourth": 0.43254,
+        "start": 0.54115,
+        "start_control": 0.64573,
+        "control": 0.7296,
+        "two_axis": 0.08177,
+        "gap": 0.8809,
+        "before_gap": false,
+        "passed": false
+      }
+    }
+  ],
+  "trials": [
+    {
+      "id": "PIA00149",
+      "target": {
+        "x": 88,
+        "y": 128,
+        "dx": 48,
+        "dy": 0
+      },
+      "four": {
+        "found": false,
+        "reports": 0
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00149",
+      "target": {
+        "x": 124,
+        "y": 65,
+        "dx": 24,
+        "dy": 42
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00149",
+      "target": {
+        "x": 196,
+        "y": 65,
+        "dx": -24,
+        "dy": 42
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00249",
+      "target": {
+        "x": 91,
+        "y": 110,
+        "dx": 46,
+        "dy": 12
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00249",
+      "target": {
+        "x": 142,
+        "y": 59,
+        "dx": 12,
+        "dy": 46
+      },
+      "four": {
+        "found": true,
+        "reports": 3
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00249",
+      "target": {
+        "x": 211,
+        "y": 77,
+        "dx": -34,
+        "dy": 34
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00084",
+      "target": {
+        "x": 97,
+        "y": 92,
+        "dx": 42,
+        "dy": 24
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00084",
+      "target": {
+        "x": 160,
+        "y": 56,
+        "dx": 0,
+        "dy": 48
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00084",
+      "target": {
+        "x": 223,
+        "y": 92,
+        "dx": -42,
+        "dy": 24
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00472",
+      "target": {
+        "x": 109,
+        "y": 77,
+        "dx": 34,
+        "dy": 34
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00472",
+      "target": {
+        "x": 178,
+        "y": 59,
+        "dx": -12,
+        "dy": 46
+      },
+      "four": {
+        "found": true,
+        "reports": 3
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00472",
+      "target": {
+        "x": 229,
+        "y": 110,
+        "dx": -46,
+        "dy": 12
+      },
+      "four": {
+        "found": true,
+        "reports": 3
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00083",
+      "target": {
+        "x": 124,
+        "y": 65,
+        "dx": 24,
+        "dy": 42
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00083",
+      "target": {
+        "x": 196,
+        "y": 65,
+        "dx": -24,
+        "dy": 42
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00083",
+      "target": {
+        "x": 88,
+        "y": 128,
+        "dx": 48,
+        "dy": 0
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00106",
+      "target": {
+        "x": 142,
+        "y": 59,
+        "dx": 12,
+        "dy": 46
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00106",
+      "target": {
+        "x": 211,
+        "y": 77,
+        "dx": -34,
+        "dy": 34
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00106",
+      "target": {
+        "x": 91,
+        "y": 110,
+        "dx": 46,
+        "dy": 12
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00147",
+      "target": {
+        "x": 160,
+        "y": 56,
+        "dx": 0,
+        "dy": 48
+      },
+      "four": {
+        "found": false,
+        "reports": 0
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00147",
+      "target": {
+        "x": 223,
+        "y": 92,
+        "dx": -42,
+        "dy": 24
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00147",
+      "target": {
+        "x": 97,
+        "y": 92,
+        "dx": 42,
+        "dy": 24
+      },
+      "four": {
+        "found": false,
+        "reports": 0
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00242",
+      "target": {
+        "x": 178,
+        "y": 59,
+        "dx": -12,
+        "dy": 46
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00242",
+      "target": {
+        "x": 229,
+        "y": 110,
+        "dx": -46,
+        "dy": 12
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00242",
+      "target": {
+        "x": 109,
+        "y": 77,
+        "dx": 34,
+        "dy": 34
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00218",
+      "target": {
+        "x": 196,
+        "y": 65,
+        "dx": -24,
+        "dy": 42
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00218",
+      "target": {
+        "x": 88,
+        "y": 128,
+        "dx": 48,
+        "dy": 0
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00218",
+      "target": {
+        "x": 124,
+        "y": 65,
+        "dx": 24,
+        "dy": 42
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00205",
+      "target": {
+        "x": 211,
+        "y": 77,
+        "dx": -34,
+        "dy": 34
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00205",
+      "target": {
+        "x": 91,
+        "y": 110,
+        "dx": 46,
+        "dy": 12
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00205",
+      "target": {
+        "x": 142,
+        "y": 59,
+        "dx": 12,
+        "dy": 46
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00201",
+      "target": {
+        "x": 223,
+        "y": 92,
+        "dx": -42,
+        "dy": 24
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00201",
+      "target": {
+        "x": 97,
+        "y": 92,
+        "dx": 42,
+        "dy": 24
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00201",
+      "target": {
+        "x": 160,
+        "y": 56,
+        "dx": 0,
+        "dy": 48
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "BETA-N",
+      "target": {
+        "x": 229,
+        "y": 110,
+        "dx": -46,
+        "dy": 12
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "BETA-N",
+      "target": {
+        "x": 109,
+        "y": 77,
+        "dx": 34,
+        "dy": 34
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "BETA-N",
+      "target": {
+        "x": 178,
+        "y": 59,
+        "dx": -12,
+        "dy": 46
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "BETA-E",
+      "target": {
+        "x": 88,
+        "y": 128,
+        "dx": 48,
+        "dy": 0
+      },
+      "four": {
+        "found": true,
+        "reports": 3
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "BETA-E",
+      "target": {
+        "x": 124,
+        "y": 65,
+        "dx": 24,
+        "dy": 42
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "BETA-E",
+      "target": {
+        "x": 196,
+        "y": 65,
+        "dx": -24,
+        "dy": 42
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "BETA-SE",
+      "target": {
+        "x": 91,
+        "y": 110,
+        "dx": 46,
+        "dy": 12
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "BETA-SE",
+      "target": {
+        "x": 142,
+        "y": 59,
+        "dx": 12,
+        "dy": 46
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "BETA-SE",
+      "target": {
+        "x": 211,
+        "y": 77,
+        "dx": -34,
+        "dy": 34
+      },
+      "four": {
+        "found": true,
+        "reports": 2
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00149-A3-E",
+      "target": {
+        "x": 109,
+        "y": 77,
+        "dx": 34,
+        "dy": 34
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00149-A3-E",
+      "target": {
+        "x": 178,
+        "y": 59,
+        "dx": -12,
+        "dy": 46
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00149-A3-E",
+      "target": {
+        "x": 229,
+        "y": 110,
+        "dx": -46,
+        "dy": 12
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00147-B3-W",
+      "target": {
+        "x": 124,
+        "y": 65,
+        "dx": 24,
+        "dy": 42
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00147-B3-W",
+      "target": {
+        "x": 196,
+        "y": 65,
+        "dx": -24,
+        "dy": 42
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00147-B3-W",
+      "target": {
+        "x": 88,
+        "y": 128,
+        "dx": 48,
+        "dy": 0
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00147-B3-E",
+      "target": {
+        "x": 142,
+        "y": 59,
+        "dx": 12,
+        "dy": 46
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00147-B3-E",
+      "target": {
+        "x": 211,
+        "y": 77,
+        "dx": -34,
+        "dy": 34
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00147-B3-E",
+      "target": {
+        "x": 91,
+        "y": 110,
+        "dx": 46,
+        "dy": 12
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00149-A3-external",
+      "target": {
+        "x": 160,
+        "y": 56,
+        "dx": 0,
+        "dy": 48
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00149-A3-external",
+      "target": {
+        "x": 223,
+        "y": 92,
+        "dx": -42,
+        "dy": 24
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00149-A3-external",
+      "target": {
+        "x": 97,
+        "y": 92,
+        "dx": 42,
+        "dy": 24
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00147-B3-external",
+      "target": {
+        "x": 178,
+        "y": 59,
+        "dx": -12,
+        "dy": 46
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00147-B3-external",
+      "target": {
+        "x": 229,
+        "y": 110,
+        "dx": -46,
+        "dy": 12
+      },
+      "four": {
+        "found": true,
+        "reports": 1
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    },
+    {
+      "id": "PIA00147-B3-external",
+      "target": {
+        "x": 109,
+        "y": 77,
+        "dx": 34,
+        "dy": 34
+      },
+      "four": {
+        "found": false,
+        "reports": 0
+      },
+      "three": {
+        "found": false,
+        "reports": 0
+      },
+      "offset": {
+        "found": false,
+        "reports": 0
+      }
+    }
+  ]
+}

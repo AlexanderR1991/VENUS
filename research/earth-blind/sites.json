@@ -1,0 +1,202 @@
+{
+  "dahshur": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N29/N29E031.hgt.gz",
+    "hgt_sha256": "5e2d265021687ec4eb108230219b4de2ed03f393da57dd7bf61e5a7773f07fd0",
+    "arcseconds": 1,
+    "window_pixels": 180,
+    "lengths_m": [
+      100,
+      150,
+      200,
+      250,
+      300,
+      360,
+      450,
+      600,
+      750,
+      900
+    ],
+    "aspect": 1,
+    "radius_m": 60,
+    "comparison": {
+      "target": {
+        "northwest_sample": [
+          29.825,
+          31.185
+        ],
+        "centres_km2": 25.6145,
+        "marks": 41,
+        "marks_per_km2": 1.6007,
+        "windows": 253532,
+        "locations": {
+          "bent": {
+            "lat": 29.7902357,
+            "lon": 31.20946815,
+            "within_radius": false,
+            "nearest": {
+              "rank": 3,
+              "offset_m": 62.0,
+              "length_m": 100,
+              "r": 0.922204,
+              "angle_deg": 15
+            }
+          },
+          "red": {
+            "lat": 29.8085513,
+            "lon": 31.20624445,
+            "within_radius": false,
+            "nearest": {
+              "rank": 7,
+              "offset_m": 367.1,
+              "length_m": 100,
+              "r": 0.884645,
+              "angle_deg": 15
+            }
+          }
+        }
+      },
+      "west": {
+        "northwest_sample": [
+          29.825,
+          31.125
+        ],
+        "centres_km2": 25.6145,
+        "marks": 28,
+        "marks_per_km2": 1.0931,
+        "windows": 253532,
+        "locations": {
+          "bent": {
+            "lat": 29.7902357,
+            "lon": 31.14946815,
+            "within_radius": false,
+            "nearest": {
+              "rank": 24,
+              "offset_m": 410.8,
+              "length_m": 150,
+              "r": 0.780628,
+              "angle_deg": 0
+            }
+          },
+          "red": {
+            "lat": 29.8085513,
+            "lon": 31.14624445,
+            "within_radius": false,
+            "nearest": {
+              "rank": 21,
+              "offset_m": 271.9,
+              "length_m": 100,
+              "r": 0.785722,
+              "angle_deg": 60
+            }
+          }
+        }
+      },
+      "east": {
+        "northwest_sample": [
+          29.825,
+          31.245
+        ],
+        "centres_km2": 25.6145,
+        "marks": 16,
+        "marks_per_km2": 0.6246,
+        "windows": 253532,
+        "locations": {
+          "bent": {
+            "lat": 29.7902357,
+            "lon": 31.26946815,
+            "within_radius": false,
+            "nearest": {
+              "rank": 1,
+              "offset_m": 377.7,
+              "length_m": 150,
+              "r": 0.874251,
+              "angle_deg": 0
+            }
+          },
+          "red": {
+            "lat": 29.8085513,
+            "lon": 31.26624445,
+            "within_radius": false,
+            "nearest": {
+              "rank": 9,
+              "offset_m": 659.7,
+              "length_m": 200,
+              "r": 0.777184,
+              "angle_deg": 45
+            }
+          }
+        }
+      }
+    }
+  },
+  "aguada_fenix": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N17/N17W092.hgt.gz",
+    "hgt_sha256": "f1c77bea06f363051fea560c183f40ef2a7deb5cfc914e86c06b40a1b7e0306c",
+    "arcseconds": 1,
+    "window_pixels": 180,
+    "lengths_m": [
+      1000,
+      1200,
+      1400,
+      1600
+    ],
+    "aspect": 3.5,
+    "radius_m": 250,
+    "comparison": {
+      "target": {
+        "northwest_sample": [
+          17.835,
+          -91.165
+        ],
+        "centres_km2": 14.6021,
+        "marks": 0,
+        "marks_per_km2": 0.0,
+        "windows": 50260,
+        "locations": {
+          "approximate_site": {
+            "lat": 17.80532,
+            "lon": -91.14111,
+            "within_radius": false,
+            "nearest": null
+          }
+        }
+      },
+      "west": {
+        "northwest_sample": [
+          17.835,
+          -91.225
+        ],
+        "centres_km2": 14.6021,
+        "marks": 0,
+        "marks_per_km2": 0.0,
+        "windows": 50260,
+        "locations": {
+          "approximate_site": {
+            "lat": 17.80532,
+            "lon": -91.20111,
+            "within_radius": false,
+            "nearest": null
+          }
+        }
+      },
+      "east": {
+        "northwest_sample": [
+          17.835,
+          -91.105
+        ],
+        "centres_km2": 14.6021,
+        "marks": 0,
+        "marks_per_km2": 0.0,
+        "windows": 50260,
+        "locations": {
+          "approximate_site": {
+            "lat": 17.80532,
+            "lon": -91.08111,
+            "within_radius": false,
+            "nearest": null
+          }
+        }
+      }
+    }
+  }
+}

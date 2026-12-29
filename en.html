@@ -13,7 +13,7 @@
 <link rel="icon" href="media/globe.webp">
 <link rel="preload" as="image" href="media/gtdr.png">
 <link rel="stylesheet" href="venus.css">
-<link rel="stylesheet" href="planet.css?v=4447ccf9">
+<link rel="stylesheet" href="planet.css?v=936f0609">
 <link rel="stylesheet" href="atlas-view.css?v=6ce399fd">
 <link rel="stylesheet" href="tellus.css">
 <link rel="stylesheet" href="book.css">
@@ -42,10 +42,10 @@
 </script>
 <script defer src="water-model.js"></script>
 <script defer src="solar.js"></script>
-<script defer src="planet-research.js?v=5cf61094"></script>
-<script defer src="planet-atlas.js?v=07b78f56"></script>
+<script defer src="planet-research.js?v=a4809d52"></script>
+<script defer src="planet-atlas.js?v=9cb8997f"></script>
 <script defer src="atlas-view.js?v=9ebf2f64"></script>
-<script defer src="planet.js?v=1282085f"></script>
+<script defer src="planet.js?v=27eaa321"></script>
 <script type="module" src="expedition.js?v=b3390b5a"></script>
 <script type="module" src="book.js?v=4e63b63d"></script>
 <script type="module" src="research-desk.js?v=e056e06d"></script>
@@ -233,7 +233,6 @@
           </div>
           <p id="radar-field-note" class="quiet" hidden></p>
           <p id="radar-method" class="quiet"></p>
-          <p id="radar-why"></p>
           <div class="radar-links">
             <a id="radar-atlas" href="VENUS-01.html">Open in 3D atlas ↗</a>
             <a class="quiet" id="radar-source" href="https://science.nasa.gov/photojournal/">NASA/JPL ↗</a>
@@ -262,7 +261,7 @@
           <details class="method"><summary>How was this tested?</summary>
             <p id="cross-explain">Cyan and gold show the two directions we tested. We measured 8 to 29 pixels from the centre, leaving a gap in the middle. Select “Detail” to compare the four arms with and without marks.</p>
             <p id="bars-explain" hidden>Hide the marks and look at the gap between the bright lines. Both run about 82° from north. Their endpoints were chosen by eye. This does not establish a closed shape.</p>
-            <p id="pairs-explain" hidden>The Atla template reaches 12 grey levels in 5 of 19 windows, as does its mirror image. Blue marks a pair that also beats every control, green one with at least one equally strong control. This search is exploratory.</p>
+            <p id="pairs-explain" hidden>The Atla template reaches 12 grey levels in 5 of 19 windows, as does its mirror image. We also check stability at one-pixel offsets. This search is exploratory.</p>
           </details>
           <div class="radar-links"><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/crossings">Method and measurements ↗</a></div>
         </div>
@@ -295,7 +294,7 @@
           <button type="button" id="no-colours">None</button>
         </div>
         <div class="legend-line">
-          <span>Colours show which patterns Vera finds most intriguing. Their origin remains open.</span>
+          <span>Colours show what to check first. They do not indicate probabilities.</span>
           <button type="button" id="clear-filters">Reset filters</button>
         </div>
       </div>
@@ -313,7 +312,7 @@
             <div id="series" role="group" aria-label="Measurements"></div>
             <details id="more-series">
               <summary>Other datasets <span id="extras-count"></span></summary>
-              <p class="quiet">Unrated · separate map symbols</p>
+              <p class="quiet">Coast surveys and model shores are ungraded.</p>
               <div id="extras"></div>
             </details>
             <details id="catalogue-list" open>

@@ -122,7 +122,6 @@
 #radar-tag{position:absolute;pointer-events:none;transform:translate(-50%,-50%);background:#100f0ce6;color:#8df8ff;font:600 .75rem/1.5rem var(--mono);min-width:1.5rem;text-align:center;border-radius:50%;box-shadow:0 0 0 1px #8df8ff}
 #radar-values{margin-top:.65rem;font:.8rem var(--mono);color:#8df8ff}
 #radar-segment{min-height:44px;background:#12181b;border:1px solid #52616b;font:.9rem var(--sans);border-radius:5px;color:#8df8ff;padding:.5rem}
-#radar-why{margin-top:.85rem}
 .radar-links{justify-content:space-between;margin-top:.55rem;font-size:.92rem}
 .radar-links a{display:inline-flex;align-items:center;color:var(--aqua);min-height:44px}
 #radar-source{margin:0;color:var(--muted)}
@@ -274,6 +273,20 @@
 #inspector h3{margin:.65rem 0 .85rem;font-size:clamp(2rem,2.7vw,2.85rem);overflow-wrap:anywhere}
 #record-grade{color:var(--dot)}
 #record-grade:before{margin-right:.45rem}
+#record-grade:not([data-grade]):before{display:none}
+#priority{margin-bottom:.75rem;overflow-wrap:anywhere}
+#priority-status{font:500 .84rem/1.45 var(--sans);color:var(--aqua);margin-bottom:.3rem}
+#priority-reason{font:.95rem/1.5 var(--sans);color:#e1e6e9}
+#priority-details{margin:.12rem 0 0;padding:0;border:0;border-bottom:1px solid var(--line)}
+#priority-details summary{font:500 .88rem/1.45 var(--sans);color:var(--aqua);padding:.68rem 0;min-height:44px}
+#priority-details summary:hover{color:white}
+#priority-details dl,#priority-details dd{margin:0}
+#priority-evidence>div{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:.65rem;align-items:baseline;padding:.38rem 0;border-top:1px solid var(--line);font:.86rem/1.4 var(--sans)}
+#priority-evidence dt,#priority-evidence [data-state=missing] dd{color:var(--muted)}
+#priority-evidence dd{text-align:right}
+#priority-notes{font:.93rem/1.5 var(--sans)}
+#priority-notes dt{margin:.72rem 0 .14rem;color:var(--aqua);font-weight:550}
+#priority-details p{font-size:.82rem;line-height:1.45;color:var(--muted);margin:.7rem 0 .9rem}
 #selection{scroll-margin:1rem}
 #selection .plate-head{gap:.4rem;flex-wrap:wrap}
 #nearby{font:.78rem var(--mono);color:var(--muted);margin:.4rem 0 .9rem}
@@ -399,8 +412,7 @@
 .atlas-pin.has-finding{outline:1.5px dashed var(--aqua);outline-offset:1px}
 .atlas-pin.has-finding:focus-visible{outline:2px solid white;outline-offset:3px}
 #series label:has([value=finding]),.start-routes :is(#focus-findings,#focus-visual) span{color:var(--aqua)}
-#selection[data-key^="visual:"] #record-grade:before{display:none}
-#selection[data-key^="visual:"] #research-panel img{cursor:zoom-in}
+#selection[data-key^="visual:"] ~ #research-panel img{cursor:zoom-in}
 #focus-findings[hidden]{display:none}
 .start-routes:has(#focus-findings){flex-wrap:wrap;row-gap:0;max-width:100%}
 .book .invitation:has(#focus-visual){flex-wrap:wrap}

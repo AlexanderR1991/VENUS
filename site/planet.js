@@ -601,3 +601,25 @@ const venusTerrain=(async function(){
     console.error(error);
   }
 })();
+
+// A missing research summary must never delay or disable the globe.
+(async function showScanProgress(){
+  try{
+    const response=await fetch("media/radar/scan-progress.json");
+    if(!response.ok)return;
+    const {method,percent,areaKm2,windows}=await response.json();
+    if(method!=="pyramid-grid-v1"||!Number.isFinite(percent)||percent<0||percent>100||
+        !Number.isSafeInteger(areaKm2)||areaKm2<0||!Number.isSafeInteger(windows)||windows<0)return;
+    const locale=de?"de-DE":"en-US";
+    const text=percent.toLocaleString(locale,{minimumFractionDigits:4,maximumFractionDigits:4})+(de?" %":"%");
+    $("scan-percent").textContent=text;
+    $("scan-count").textContent=windows.toLocaleString(locale);
+    $("scan-area").textContent="≈ "+areaKm2.toLocaleString(locale)+" km²";
+    $("scan-track").setAttribute("aria-valuenow",percent);
+    $("scan-track").setAttribute("aria-valuetext",text);
+    $("scan-zoom").hidden=percent>=1;
+    const panel=$("scan-progress");
+    panel.style.setProperty("--coverage",percent+"%");
+    panel.hidden=false;
+  }catch(error){console.warn("Scan coverage unavailable",error)}
+})();

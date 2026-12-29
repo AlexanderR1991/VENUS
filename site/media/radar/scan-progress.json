@@ -1,0 +1,15 @@
+{
+  "method": "pyramid-grid-v1",
+  "windows": 100,
+  "validPixels": 110934828,
+  "areaKm2": 624008,
+  "surfaceKm2": 460112646,
+  "percent": 0.13562079,
+  "reports": [
+    "research/layers/lada-north/run.json",
+    "research/layers/run.json",
+    "research/paired/artemis-run.json",
+    "research/paired/lada-north-run.json",
+    "research/paired/tellus-run.json"
+  ]
+}

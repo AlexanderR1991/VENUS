@@ -133,3 +133,5 @@
 {"id":"9401f30be71298dec2ec","window":"V078-240","look":"Left","channel":"directions","x":575.5,"y":191.5,"result":"missing","nextTest":"seek-coverage","source":"research/review/runs/B078-240-3361b4008074b2fa.json"}
 {"id":"5a58177fdd8d73b6f09e","window":"V078-245","look":"Left","channel":"directions","x":959.5,"y":575.5,"result":"missing","nextTest":"seek-coverage","source":"research/review/runs/B078-240-3361b4008074b2fa.json"}
 {"id":"68c8a661ffc13b731b23","window":"V078-247","look":"Left","channel":"directions","x":959.5,"y":575.5,"result":"missing","nextTest":"seek-coverage","source":"research/review/runs/B078-240-3361b4008074b2fa.json"}
+{"id":"4f03b5b3a391b8509c0e","window":"V079-005","look":"Left","channel":"directions","x":575.5,"y":191.5,"result":"missing","nextTest":"seek-coverage","source":"research/review/runs/B079-000-3361b4008074b2fa.json"}
+{"id":"11f39712c1c5f4003d2e","window":"V079-007","look":"Left","channel":"directions","x":191.5,"y":191.5,"result":"missing","nextTest":"seek-coverage","source":"research/review/runs/B079-000-3361b4008074b2fa.json"}

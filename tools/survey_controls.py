@@ -86,10 +86,19 @@ def fields(tile, templates):
             yield dict(id=tile['id'], field=chr(65+j)+str(i+1), views=views)
 
 
-def run(job, previous):
+def run(job, previous=None):
     cv.setNumThreads(1)
     target = list(tiles(job))
-    strip = [list(tiles(previous))[-1], *target]
+    # The preceding job in scan order can belong to a different latitude band.
+    # Never join the western map edge to the previous row's easternmost tile.
+    if target[0]['window'][0] == 0:
+        if previous is not None:
+            raise ValueError('Omit --previous at the western map edge')
+        strip = target
+    else:
+        if previous is None:
+            raise ValueError('Provide --previous for a batch starting inside a row')
+        strip = [list(tiles(previous))[-1], *target]
     pyramid_strip.check_layout(strip, variable_width=True)
     frozen = patterns()
     records = [r for tile in target for r in fields(tile, frozen)]
@@ -102,7 +111,7 @@ def run(job, previous):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('job')
-    parser.add_argument('--previous', required=True)
+    parser.add_argument('--previous', help='Adjacent batch to the west. Omit only at source column zero.')
     parser.add_argument('--write', action='store_true', help='Create a new result. Default checks the saved one.')
     opts = parser.parse_args()
     data = run(opts.job, opts.previous)

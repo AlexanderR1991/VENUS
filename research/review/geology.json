@@ -751,5 +751,57 @@
       "en": "Predict the next crossings from one transect and measure deviations on either side of the forks."
     },
     "input": "7e2e95916daee6c5d01b8b76f1f99f3aece26a80ce795ba955fc265dc7d2bcfe"
+  },
+  "visual:2ffcfa08": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die dunkle Zunge endet zwischen hellen Rippen. Diese laufen über beide Ränder weiter. Eine durch Brüche gegliederte Flanke passt zum Verlauf. Die stärkste Feinsuche liegt weiter östlich im selben Fenster.",
+      "en": "The dark tongue ends between bright ridges that continue beyond both margins. A fractured flank fits the pattern. The highest refinement score lies farther east in this window."
+    },
+    "test": {
+      "de": "Die Rippen beiderseits der Spitze getrennt verfolgen. An einer weiteren Aufnahme prüfen, welche Linien den dunklen Bereich durchqueren.",
+      "en": "Trace the ridges on both sides of the tip. Use another acquisition to check which lines cross the dark area."
+    },
+    "input": "7eb99570bf3e8c4de5d193e5205a808a9c77fb0334c7000902c9c942f8f91e27"
+  },
+  "visual:c7f37e9f": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Der untere helle Saum teilt sich. Der obere ist mehrfach unterbrochen. Gestaffelte Geländestufen erklären zwei annähernd parallele Säume. Ihre Enden liegen außerhalb des Ausschnitts.",
+      "en": "The lower bright rim forks while the upper rim has several gaps. Stepped terrain could explain the roughly parallel margins. Their ends lie outside the crop."
+    },
+    "test": {
+      "de": "Den Abstand entlang mehrerer Querprofile vergleichen und beide Enden außerhalb des Ausschnitts suchen.",
+      "en": "Measure spacing along several transects and look for the ends beyond the crop."
+    },
+    "input": "21c27f80ed7cbb67b1cfc72abdf176c79221008e33b760000cfee07044a496e9"
+  },
+  "visual:cf238a89": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Der helle Saum um den dunklen Kern hebt sich in allen zwölf Abschnitten ab. Kleine Krater oder vulkanische Vertiefungen sind mögliche Erklärungen. Im Katalog gibt es hier keinen passenden Eintrag. Der zweite Blick fehlt.",
+      "en": "A bright rim surrounds the dark core in all twelve sectors. A small crater or volcanic depression could explain it. There is no matching catalogue entry here. A second look is missing."
+    },
+    "test": {
+      "de": "In einem weiteren Blick den Umriss und die Lage des dunklen Kerns unabhängig markieren und die Ost- und Westflanke vergleichen.",
+      "en": "Independently mark the outline and core in another look and compare the eastern and western flanks."
+    },
+    "input": "befdce3e96be3e05ac2659025acce758f72e0dfe175e86bb03ed5472baaeed00"
+  },
+  "visual:d34e958b": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Im Detail wirkt der Kern wie eine Kerbe zwischen zwei ungleichen hellen Flanken. Trotzdem sind je nach Drehung zehn oder elf Randabschnitte heller als innen und außen. Einzelne helle Flecken können einen Ring vortäuschen.",
+      "en": "In close-up the core looks like a notch between unequal bright flanks. Yet ten or eleven rim sectors are brighter than the core and the outer band. Isolated patches can mimic a ring."
+    },
+    "test": {
+      "de": "Bei gleicher Geometrie die Mittelwerte durch Mediane ersetzen und prüfen, ob der Saum auch ohne einzelne helle Pixel bestehen bleibt.",
+      "en": "Keep the geometry fixed and replace means with medians to test whether a few bright pixels drive the rim signal."
+    },
+    "input": "cbb763f12ec5cb081d0c8862c9f37db2099a33883125bc1e574430197049271e"
   }
 }

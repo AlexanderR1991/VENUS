@@ -301,6 +301,15 @@
 #research-panel .stereo-window svg{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-width:2.4;filter:drop-shadow(0 1px 2px #000)}
 #research-panel .stereo-window.show-offset svg{display:block}
 #research-panel .radar-tools{margin-top:.7rem}
+#research-panel .rim-sample{margin:1rem 0 0;max-width:486px}
+#research-panel .rim-sample>div:first-of-type{position:relative;margin-top:.7rem}
+#research-panel .rim-sample img{display:block;width:100%;height:auto;margin:0}
+#research-panel .rim-sample svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:white;filter:drop-shadow(0 1px 2px #111)}
+.rim-sample circle{stroke-width:.35;stroke-dasharray:1.2 1;opacity:.85}
+.rim-sample .bright{stroke:var(--aqua);stroke-width:1.35}
+.rim-sample .weak{stroke-width:.8;stroke-dasharray:.8 .6}
+.rim-sample figcaption{font-size:.92rem;line-height:1.5}
+#research-panel .rim-sample button{min-width:4rem;min-height:44px}
 #research-panel .second-reading{margin-top:1rem;border-block-start:1px solid currentColor}
 #research-panel .second-reading summary{cursor:pointer;padding:.8rem 0;color:var(--aqua);min-height:44px}
 #research-panel .second-reading summary:hover{color:white}

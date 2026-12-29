@@ -1,0 +1,10 @@
+{
+  "id": "037-sectors-000",
+  "window": "V079-000",
+  "channel": "visual",
+  "source": "research/review/runs/B079-000-3361b4008074b2fa.json",
+  "control": "research/survey/B079-000-offsets.json",
+  "note": "Das kleine Oval in V079-000 erreicht in beiden Winkellagen 12 von 12 hellen Sektoren. Die stärkste von acht versetzten Kontrollen erreicht im schwächeren Durchgang 6. Entgegen der Vorhersage besteht auch die vermeintliche Kerbe in V079-006 mit 11 und 10 von 12 gegenüber höchstens 7 in den Kontrollen.",
+  "limit": "Die beiden Stellen und die Radien sind aus demselben Linksblick gewählt. Zwei Winkellagen teilen dieselben Pixel. Der Test misst die Helligkeit in Abschnitten und lässt Lücken innerhalb eines Abschnitts zu. Rechtsblick und Stereo fehlen.",
+  "nextTest": "An unveränderten Mittelpunkten Mittelwerte und Mediane vergleichen. Zusätzlich einzelne helle Flanken und offene Bögen in einem neuen Gebiet als Negativkontrollen vorab markieren."
+}

@@ -85,3 +85,9 @@ Vergleiche zuerst die Enden mit dem Innenfeld. In [V078-238](https://alexanderr1
 [Prüffeld in V078-241 einblenden](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A5437d651&view=1&layers=visual&centre=41.077874,169.677485#radar) · Die Sichtmarke ist in Stereo gültig. Von den 4.225 Zellen rundherum fehlt nur die obere rechte Ecke. Das genügt, damit der feste Vergleich offenbleibt. Das Vorschaubild allein zeigt die Lage der Datenmaske nicht pixelgenau. [Maske am Prüffeld](../survey/B078-240-offsets.json)
 
 Bei [V078-242](../survey/B078-240.md) liegen Erstmarke, Standardmaximum und Maximum der Feinsuche an drei verschiedenen Stellen. Die hellen Zwischenpunkte am Haken gehören zur Sichtprüfung. Die 81 Varianten der Schablone betreffen eine andere Linienkreuzung. Beide am jeweiligen Ort nachprüfen.
+
+## B079-000 · Reichen zwölf helle Abschnitte für einen Ring?
+
+Öffne das [Oval in V079-000](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Acf238a89&view=1&layers=visual&centre=40.463585,-179.081516#radar) und die [Kerbe in V079-006](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Ad34e958b&view=1&layers=visual&centre=40.581472,-170.397432#radar). Folge bei **Bild** dem hellen Saum mit dem Auge. Wo würdest du eine Lücke markieren? Vergleiche dann **0°** mit **15°**. Beim Oval zählen beide Einteilungen zwölf helle Abschnitte. Bei der Kerbe wechselt die Zahl von elf auf zehn. Auch ein türkiser Abschnitt kann dunkle Pixel enthalten. Schon eine helle Flanke kann seinen Mittelwert anheben.
+
+Der [Sektorvergleich](../survey/B079-000.md) misst den Kontrast. Ob ein Saum durchgehend geschlossen ist, bleibt offen. Lege die Prüfmitte vor der Messung fest und bewahre die ursprüngliche Sichtmarke getrennt auf. Die [Verschiebungsprobe](../survey/B079-000-context.json) zeigt, wie stark wenige Pixel das Ergebnis verändern können.

@@ -242,7 +242,11 @@ def products():
                              protocol='research/review/visual.md', required=True),
                  review=dict(status='research/review/status.json', epoch=identity(review.method()),
                              protocol='research/review/protocol.md', examples='research/review/README.md'),
-                 commands=dict(replay='python -m tools.survey review --all --check --jobs 2',
+                 priority=dict(status='site/media/radar/priorities.json',
+                               protocol='research/review/colours.md', required=True),
+                 commands=dict(stage='python -m tools.survey stage',
+                               pending='python -m tools.atlas_priority --pending',
+                               replay='python -m tools.survey review --all --check --jobs 2',
                                status='python -m tools.survey status',
                                view='python -m tools.survey show --id A19',
                                next='python -m tools.survey next',
@@ -332,8 +336,8 @@ def progress(key, groups):
     return result
 
 
-def refresh(write=False):
-    from tools import planet_context, scan_footprints, scan_progress
+def refresh(write=False, stage=False):
+    from tools import atlas_priority, planet_context, scan_footprints, scan_progress
     files, state = products()
     files.update(review.index(batches(files)))
     for path, content in files.items():
@@ -341,6 +345,8 @@ def refresh(write=False):
             path.write_text(content, encoding='utf-8')
         elif not path.exists() or path.read_text(encoding='utf-8') != content:
             raise ValueError(f'Stale index {path.name}. Run python -m tools.survey build')
+    if stage:
+        return state
     summary = scan_progress.summary()
     fp = scan_footprints.build()
     for k in ['windows', 'percent', 'areaKm2', 'validPixels']:
@@ -351,17 +357,19 @@ def refresh(write=False):
     atlas = {scan_progress.OUTPUT: json.dumps(summary, indent=2)+'\n',
              scan_footprints.OUTPUT: json.dumps(fp, separators=(',', ':'))+'\n',
              planet_context.OUTPUT: planet_context.build()}
+    atlas.update(atlas_priority.files(json.loads(atlas[planet_context.OUTPUT])))
     for path, text in atlas.items():
         if write:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding='utf-8')
-        elif path.read_text(encoding='utf-8') != text:
+        elif not path.is_file() or path.read_text(encoding='utf-8') != text:
             raise ValueError('Stale atlas export: '+path.name)
     return state
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['status','next','work','review','show','build','check'])
+    parser.add_argument('action', choices=['status','next','work','review','show','stage','build','check'])
     parser.add_argument('--id', help='Window for show, batch for work/review, or legacy')
     parser.add_argument('--all', action='store_true', help='Explicitly review all registered windows')
     parser.add_argument('--check', action='store_true', help='Review existing receipts without writing')
@@ -432,6 +440,10 @@ def main():
                 result['visual'] = next(r for r in read(image)['records'] if r['id'] == opt.id)
             else:
                 result['prepare'] = prepare(key)
+        grades = ATLAS/'priorities.json'
+        if grades.is_file():
+            result['lastBuiltPriorities'] = {k:v for k,v in read(grades)['records'].items()
+                                             if v['window'] == opt.id}
     elif opt.action == 'status':
         files, state = products()
         groups = batches(files)
@@ -445,8 +457,9 @@ def main():
         else:
             refresh()
             result['visual'] = read(review.STATUS)['visual']
+            result['priorityCounts'] = read(ATLAS/'priorities.json')['counts']
     else:
-        state = refresh(opt.action == 'build')
+        state = refresh(opt.action in ('stage','build'), stage=opt.action == 'stage')
         result = {k:state[k] for k in ('epoch', 'standardArea', 'canonicalPlan')}
     print(json.dumps(result, indent=2))
 

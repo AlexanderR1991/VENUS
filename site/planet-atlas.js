@@ -1,5 +1,5 @@
-/* A radar window can have separate ratings for the image, crossing and crossbars. */
-function planetAtlas(records,scale,lang,onSelect){
+/* Each review has its own priority, even when several share one radar window. */
+function planetAtlas(records,priorities,lang,onSelect,legacyScale){
   "use strict";
   const t=(a,b)=>lang==="de"?a:b;
   const names={
@@ -14,6 +14,13 @@ function planetAtlas(records,scale,lang,onSelect){
   const search=$("atlas-search"),list=$("atlas-results"),pane=$("projection"),near=$("nearby-pick");
   const normalize=s=>s.toLocaleLowerCase(lang).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   const byKey=new Map(),rows=new Map(),checkboxes=new Map();
+  const scale=Array.isArray(priorities?.scale)?priorities.scale:[];
+  // Shared links encode hidden points by position in the original colour order.
+  // Keep that order for the bit mask only, independent of revised priorities.
+  const legacyRank=r=>r.grade?legacyScale.findIndex(g=>g.key===r.grade):legacyScale.length;
+  const linkOrder=[...records].sort((a,b)=>legacyRank(a)-legacyRank(b));
+  const showPriority=planetPriorityPanel(lang);
+  let missingPriorities=false;
   let active=null,visible=[],matches=[],groupKey="";
   function el(tag,cls,text){
     const node=document.createElement(tag);
@@ -22,10 +29,17 @@ function planetAtlas(records,scale,lang,onSelect){
     return node;
   }
   for(const record of records){
-    const {id,kind,grade}=record;
+    const {id,kind}=record;
     record.key=kind+":"+id;
-    record.rating=scale.find(g=>g.key===grade);
-    if(byKey.has(record.key)||!labels[kind]||(grade&&!record.rating))throw Error("Invalid atlas record "+record.key);
+    if(byKey.has(record.key)||!labels[kind])throw Error("Invalid atlas record "+record.key);
+    const measured=kind!=="water"&&kind!=="coast";
+    const entry=measured&&priorities?.records?.[record.key];
+    if(entry?.evidence&&["reason","geo","test"].every(k=>typeof entry[k]?.[lang]==="string")){
+      record.rating=scale.find(g=>g.key===entry.grade);
+      if(record.rating)record.priority=entry;
+    }
+    record.grade=record.rating?.key;
+    if(measured&&!record.priority)missingPriorities=true;
     byKey.set(record.key,record);
     record.name=record.name||record["name_"+lang];
     record.search=normalize([id,record.key,record.name,record.name_de,record.name_en,...names[kind],
@@ -49,8 +63,9 @@ function planetAtlas(records,scale,lang,onSelect){
     return button;
   });
   for(const [kind,name] of Object.entries(labels)){
-    const total=records.filter(r=>r.kind===kind).length;
+    const group=records.filter(r=>r.kind===kind),total=group.length;
     if(!total)continue;
+    group.forEach((r,i)=>{if(r.numberedLabel)r.label=r.numberedLabel(i+1)});
     const label=el("label"),box=el("input");
     box.type="checkbox";box.value=kind;
     box.onchange=()=>{
@@ -68,7 +83,8 @@ function planetAtlas(records,scale,lang,onSelect){
     row.dataset.key=r.key;
     row.style.setProperty("--dot",r.rating?.hex||"var(--aqua)");
     if(r.grade)row.dataset.grade=r.grade;
-    button.append(el("span","",r.name),el("small","",labels[r.kind]+" · "+(r.verdict||r.rating?.[lang]||r.id)));
+    const summary=[labels[r.kind],r.rating?.[lang]||r.id,r.verdict].filter(Boolean).join(" · ");
+    button.append(el("span","",r.name),el("small","",summary));
     button.onclick=()=>{
       open(r.key);
       if($("filters")?.open)$("filters").close();
@@ -110,8 +126,13 @@ function planetAtlas(records,scale,lang,onSelect){
         $("record-name").focus({preventScroll:true});
       };
       $("record-name").textContent=r.headline||r.name;
-      $("record-grade").style.setProperty("--dot",r.rating?.hex||"var(--aqua)");
-      $("record-grade").textContent=r.rating?"Vera · "+r.rating[lang]+" · "+r.rating["title_"+lang]:r.verdict||t("Ohne Farbwertung","Unrated");
+      const grade=$("record-grade");
+      grade.style.setProperty("--dot",r.rating?.hex||"var(--aqua)");
+      if(r.grade)grade.dataset.grade=r.grade;
+      else delete grade.dataset.grade;
+      grade.textContent=r.rating?t("Prüfpriorität","Review priority")+" · "+r.rating[lang]+" · "+r.rating["title_"+lang]:
+        r.verdict||t("Ohne Farbwertung","Unrated");
+      showPriority(r.priority,r.verdict);
       const degrees=x=>Math.abs(x).toLocaleString(lang,{maximumFractionDigits:5})+"°";
       $("record-position").textContent=degrees(r.lat)+(r.lat<0?" S":" N")+" · "+degrees(r.lon)+t(" O"," E");
     }else delete $("selection").dataset.key;
@@ -208,7 +229,7 @@ function planetAtlas(records,scale,lang,onSelect){
     if(search.value)p.set("query",search.value);
     if(muted.size){
       const data=new Uint8Array(Math.ceil(records.length/8));
-      records.forEach((r,i)=>{if(muted.has(r))data[i>>3]|=1<<(i%8)});
+      linkOrder.forEach((r,i)=>{if(muted.has(r))data[i>>3]|=1<<(i%8)});
       p.set("hide",records.length+"."+btoa(String.fromCharCode(...data)));
     }
   }
@@ -229,7 +250,7 @@ function planetAtlas(records,scale,lang,onSelect){
         try{
           const bytes=atob(bits);
           if(bytes.length===Math.ceil(records.length/8))
-            records.forEach((r,i)=>{if(bytes.charCodeAt(i>>3)&(1<<(i%8)))muted.add(r)});
+            linkOrder.forEach((r,i)=>{if(bytes.charCodeAt(i>>3)&(1<<(i%8)))muted.add(r)});
         }catch{/* Invalid link. The other filters still work. */}
       }
     }
@@ -300,7 +321,7 @@ function planetAtlas(records,scale,lang,onSelect){
       const ring=hues.map((hex,i)=>hex+" "+100*i/hues.length+"% "+100*(i+1)/hues.length+"%");
       pin.style.setProperty("--rim","conic-gradient("+ring.join(",")+")");
       pin.textContent=n>1?n:"";
-      pin.title=[r.name,labels[r.kind],r.verdict||r.rating?.[lang],hasFinding&&r.kind!=="finding"&&labels.finding,n>1?t(n+" in der Gruppe",n+" in group"):""].filter(Boolean).join(" · ");
+      pin.title=[r.name,labels[r.kind],r.rating?.[lang],r.verdict,hasFinding&&r.kind!=="finding"&&labels.finding,n>1?t(n+" in der Gruppe",n+" in group"):""].filter(Boolean).join(" · ");
       pin.setAttribute("aria-label",pin.title);
       pin.style.left=x+"px";pin.style.top=y+"px";
     }
@@ -313,5 +334,5 @@ function planetAtlas(records,scale,lang,onSelect){
     $("nearby").firstElementChild.textContent=t("Gruppe","Group")+" · "+group.length;
   }
   near.onchange=()=>open(near.value);
-  return {open,only,snapshot,restore,projectPoints,has:key=>byKey.has(key),start:()=>filter(null,false,false)};
+  return {open,only,snapshot,restore,projectPoints,missingPriorities,has:key=>byKey.has(key),start:()=>filter(null,false,false)};
 }

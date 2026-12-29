@@ -36,7 +36,14 @@
     "protocol": "research/review/protocol.md",
     "examples": "research/review/README.md"
   },
+  "priority": {
+    "status": "site/media/radar/priorities.json",
+    "protocol": "research/review/colours.md",
+    "required": true
+  },
   "commands": {
+    "stage": "python -m tools.survey stage",
+    "pending": "python -m tools.atlas_priority --pending",
     "replay": "python -m tools.survey review --all --check --jobs 2",
     "status": "python -m tools.survey status",
     "view": "python -m tools.survey show --id A19",

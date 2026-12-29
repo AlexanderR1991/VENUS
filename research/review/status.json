@@ -754,6 +754,26 @@
       "note": "Der von Herrick und Hensley beschriebene Schlot bei 1,363° N und 194,641° O liegt rund 20,1 km nördlich des Bildrands und 56,6 km von der Sichtmarke 21cb28d1 entfernt.",
       "limit": "Die alte Markierung und der Schlot sind verschiedene Orte. Beide Ansichten eines Geländes können schon durch den Blickwinkel verschieden aussehen.",
       "nextTest": "Bei einer künftigen Messung des Schlotgebiets Aufnahmezeit und Blickwinkel prüfen und vorab unveränderte Nachbarformen als Kontrolle wählen."
+    },
+    {
+      "id": "022-jeanne-tangents",
+      "window": "PIA00472",
+      "channel": "geology",
+      "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+      "control": "tools/crater_context.py",
+      "note": "Die drei 4,5 km langen Abschnitte weichen an ihrem Mittelpunkt etwa 6°, 7° und 12° von Tangenten an den LPI-Modellkreis von Jeanne ab. Am USGS-Zentrum sind es rund 3°, 2° und 5°.",
+      "limit": "Jeanne war im Training der Linienerkennung. Die Katalogzentren weichen voneinander ab. Benachbarte Linien auf demselben Bogen sind abhängig.",
+      "nextTest": "Den Rand in einem verdeckten Bild unabhängig digitalisieren und den Richtungsfehler an nicht zum Training verwendeten Kratern vergleichen."
+    },
+    {
+      "id": "023-ridge-bearing",
+      "window": "A27",
+      "channel": "directions",
+      "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+      "control": "research/review/ridge-bearing.json",
+      "note": "Für A27-B3 liegt die Streifenlösung 108° nahe an der Bildrichtung beider Blicke (113–118°). Für Maxwell A3 liegen beide Einperiodenlösungen 35° und 124° abseits der schwach ausgeprägten Bildrichtung (152–168°).",
+      "limit": "Zwei nachträglich ausgewählte Felder. Mehrere Scharen, höhere Harmonische, Kontrastwechsel und Relief bleiben möglich. Der Richtungstest erkennt keine Kreuzung.",
+      "nextTest": "Vor weiteren Messungen Streifenmodell und Skalen festlegen. Rücken in einem Blick nachzeichnen und das Signal nach Ausblendung im ungezeigten Gegenblick prüfen."
     }
   ],
   "visual": {

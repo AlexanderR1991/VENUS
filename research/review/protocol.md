@@ -46,9 +46,16 @@ python -m tools.survey review --all --jobs 4 --check
 python -m tools.survey check
 ```
 
-- `review` nutzt den Cache. Mit `--download` holt es fehlende registrierte Streifen nach. Die Quelle und SHA-256 der dekodierten Werte müssen übereinstimmen. Fehlende versionierte Atlasdateien aus Git wiederherstellen. Mit `--check` werden vorhandene Messungen neu berechnet und exakt verglichen. Ohne diese Option entstehen bei neuer Version zusätzliche Belege. Die Registrierung erfolgt erst mit `python -m tools.survey build`.
-- `work` übernimmt einen Auftrag, reserviert seine Kennung lokal und kontrolliert sowohl Grundmessung als auch Nachtest durch Wiederholung. Eine Unterbrechung kann schon einen Grundbeleg hinterlassen. `next` priorisiert offene Nachtests vor neuen Flächen. Sind alle Belege vorhanden und nur die Exporte veraltet, genügen `build` und `check`. Die Offlineprüfung vergleicht Eingaben, Kennungen, Zählungen, Quellen, Register und Kartenexport. Sie wiederholt keine teuren Pixelberechnungen.
+- `review` nutzt den Cache. Mit `--download` holt es fehlende registrierte Streifen nach. Die Quelle und SHA-256 der dekodierten Werte müssen übereinstimmen. Fehlende versionierte Atlasdateien aus Git wiederherstellen. Mit `--check` werden vorhandene Messungen neu berechnet und exakt verglichen. Ohne diese Option entstehen bei neuer Version zusätzliche Belege.
+- `work` übernimmt einen Auftrag, reserviert seine Kennung lokal und kontrolliert sowohl Grundmessung als auch Nachtest durch Wiederholung. Eine Unterbrechung kann schon einen Grundbeleg hinterlassen. `next` priorisiert offene Nachtests vor neuen Flächen. Die Offlineprüfung vergleicht Eingaben, Kennungen, Zählungen, Quellen, Register und Kartenexport. Sie wiederholt keine teuren Pixelberechnungen.
 - Die Kennung der Grundmessung stammt aus [survey_grid.py](../../tools/survey_grid.py). Die [Nachprüfung](../../tools/survey_review.py) bindet unabhängig davon die zusätzlichen Messmodule ein. Ergänze bei neuen Modulen die Liste in `method()`. Änderungen dort öffnen die Nachtests erneut. Vorige Versionen bleiben als Belege erhalten. Frühere Versuche mit anderen Methoden werden nie stillschweigend umbenannt.
+
+## Prüfprioritäten vor dem Export
+
+1. Nach numerischer Wiederholung und [Bildprüfung](visual.md) mit `python -m tools.survey stage` nur die Grundregister erstellen. `python -m tools.atlas_priority --pending` liefert für neue oder geänderte Einträge vom Typ `visual` und `finding` jeweils den Schlüssel und die SHA-256-Prüfsumme.
+2. Jeden Punkt einzeln am Bild prüfen. Passen Ort, Maßstab und Form zusammen? Welche geologische Erklärung passt zum Umfeld? In [geology.json](geology.json) unter genau diesem Schlüssel `place` und `geology` eintragen. Bei `finding` die Messstelle gezielt öffnen und zusätzlich `vision` beurteilen. Die ursprüngliche Bildnotiz bleibt erhalten. Mögliche Werte sind `support`, `mixed`, `against` und `missing`. Bei `geology` steht `against` für eine gut passende natürliche Erklärung.
+3. Die Einordnung `geo` und den unterscheidenden Folgetest `test` jeweils auf Deutsch und Englisch (`de`, `en`) formulieren. Erst nach dieser Prüfung die gemeldete Prüfsumme als `input` übernehmen. Ganze Radaraufnahmen separat in [scenes.json](scenes.json) unter der Bildkennung ohne Präfix beurteilen. Die Priorität einer Szene gilt nur für die Gesamtansicht.
+4. Sobald `--pending` das leere Objekt `{}` ausgibt, `python -m tools.survey build` und `python -m tools.survey check` ausführen. Die [Prioritäten im Atlas](../../site/media/radar/priorities.json) folgen den [Farbregeln](colours.md). Frühere Bewertungen bleiben als historische Daten erhalten. Keine Wiederholung desselben Materials liefert eine unabhängige Bestätigung.
 
 ## Wie das Gedächtnis wächst
 

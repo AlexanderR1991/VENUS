@@ -85,7 +85,7 @@ def detections(window, source, limits):
                 passed = hit["joint"] is not None and hit["joint"] >= limits["pyramid"]
                 yield marker(window, "pyramid", look, path, hit["lat"], hit["lon_e"],
                              hit["score"], hit["opposite"], passed, side=hit["side_km"],
-                             threshold=limits["pyramid"], refined=hit["via"] == "refine")
+                             deg=hit.get("deg"), threshold=limits["pyramid"], refined=hit["via"] == "refine")
         if view.get("gridHits") or view.get("pairPass"):
             path = paths["pyramid-grid-v1"]
             record = source(path)[key]
@@ -104,7 +104,7 @@ def detections(window, source, limits):
                     raise ValueError("Pair count without a passing fixed pose")
                 yield marker(window, "pyramid", look, path, hit["lat"], hit["lon_e"],
                              hit["primary"]["score"], hit["opposite"]["score"], True,
-                             side=hit["side_km"], threshold=limits["pyramid"], refined=False)
+                             side=hit["side_km"], deg=hit.get("deg"), threshold=limits["pyramid"], refined=False)
         if view.get("moduleHits"):
             path = paths["module-rows-3"]
             record = source(path)[key]

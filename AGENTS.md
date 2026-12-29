@@ -20,6 +20,10 @@ python -m tools.visual_review focus --id JOB
 # Diagnostik und jedes Alarmbild ansehen, follow.tsv ausfüllen
 python -m tools.visual_review seal --id JOB --reader "Eigene Kennung und Rolle"
 python -m tools.visual_review replay --id JOB
+python -m tools.survey stage
+python -m tools.atlas_priority --pending
+# Jeden gemeldeten Punkt einzeln prüfen und in research/review/geology.json einordnen.
+python -m tools.atlas_priority --pending  # Vor dem Export muss {} erscheinen.
 python -m tools.survey build
 python -m tools.survey check
 python -m unittest discover -s tests -p 'test_pyramids*.py'
@@ -31,15 +35,17 @@ node tests/check.mjs
 
 Öffne jede auswertbare Aufnahme zuerst ohne Treffer, Ortsnamen und Gegenscores. Beschreibe im [festen Format](research/review/visual.md) eine konkrete Stelle und ihren Kontext. Auch niedrig bewertete Bilder können überraschen. Ohne Bildzugriff das Paket sichtbar offenlassen. Keine Beobachtungen aus Zahlen ableiten oder pauschale Negativmeldungen erzeugen. Bereits bestätigte Notizen bleiben erhalten.
 
-Öffne bei jedem Alarm zusätzlich das Detailpaar, prüfe die Messwerte, benenne eine mögliche natürliche oder technische Ursache und einen unterscheidenden Folgetest. Melde besondere Widersprüche im Ergebnis mit Fensterkennung, Bildlink und Grenze der Aussage. Die [Hinweise](research/review/visual.json) bilden eine eigene Kartenebene. Sie ändern weder die Farben noch die Suchfläche. Die Flächenebene auf Globus und Karte wird aus denselben geprüften Eingaben erzeugt.
+Öffne bei jedem Alarm zusätzlich das Detailpaar, prüfe die Messwerte, benenne eine mögliche natürliche oder technische Ursache und einen unterscheidenden Folgetest. Melde besondere Widersprüche im Ergebnis mit Fensterkennung, Bildlink und Grenze der Aussage. Die [Hinweise](research/review/visual.json) bilden eine eigene Kartenebene. Sie erhöhen die Suchfläche nicht.
+
+Nach beiden Wiederholungen erzeugt `stage` nur die Grundregister. Folge dann dem [Prüfprotokoll](research/review/protocol.md#prüfprioritäten-vor-dem-export). Trage für jeden Schlüssel aus `--pending` die eigene Beurteilung samt Prüfsumme in [geology.json](research/review/geology.json) ein. Öffne bei jedem Befund die genaue Messstelle. Ganze Radarszenen werden [gesondert beurteilt](research/review/scenes.json).
 
 Nach dem Festhalten der Erstnotizen helfen die [optionalen Gegenproben](research/review/counterchecks.md) bei Bögen, Streifen, bekannten Kratern und Modellwasser. Trenne Prüfungen an vorab festgelegten Punkten von nachträglich ausgewählten Maxima.
 
 ## Was zählt
 
-- Priorisiere Pyramidenformen. Untersuche parallel Gitter, Viererreihen, Helligkeitsverteilungen, wiederkehrende Richtungen wie in Maxwell A3, Bögen, dunkle Bereiche und Linienwinkel. Nenne in Befunden das genaue Merkmal. Die Farbwertung ist redaktionell.
+- Priorisiere Pyramidenformen. Untersuche parallel Gitter, Viererreihen, Helligkeitsverteilungen, wiederkehrende Richtungen wie in Maxwell A3, Bögen, dunkle Bereiche und Linienwinkel. Nenne in Befunden das genaue Merkmal. Die [Farbe](research/review/colours.md) ordnet die nächsten Prüfungen. Sie misst keine Beweiskraft.
 - Prüfe den Gegenblick mit derselben Lage, Größe und Ausrichtung. Zeige auch Fehlschläge und fehlende Daten. Überlappende Ausschnitte sind abhängig. Lies zu Stereo, Nachbargebieten, Höhen und Bildnähten die passenden früheren Berichte. Diese Zusatzdaten liegen nur punktuell vor.
-- `work` prüft die Zahlen zweimal. Bei `remainingReviews` zuerst die offenen Nachtests abschließen, bei `remainingVisual` die Bilder prüfen. Erst mit vollständigen Belegen baut `build` das Register, die offenen Fragen, die Kartenauswahl und die Flächenanzeige. Für einen Methodenwechsel alle betroffenen Belege neu erzeugen. Das [Protokoll](research/review/protocol.md) beschreibt den Wiederanlauf.
+- `work` prüft die Zahlen zweimal. Bei `remainingReviews` zuerst die offenen Nachtests abschließen, bei `remainingVisual` die Bilder prüfen. Erst mit vollständigen Belegen erzeugt `build` den Atlas samt [Prüfprioritäten](site/media/radar/priorities.json). Für einen Methodenwechsel alle betroffenen Belege neu erzeugen. Das [Protokoll](research/review/protocol.md) beschreibt den Wiederanlauf.
 - Halte jede neue fachliche Einsicht als belegte Lektion mit Grenze und nächster Gegenprobe fest. Erhalte abgelehnte Hypothesen und historische Ergebnisse. Keine automatische Schwellenänderung aus einer Entdeckung. Verändere einen Algorithmus nur mit separaten Tests und zurückgehaltenen Vergleichen.
 
 ## Übergabe und Website

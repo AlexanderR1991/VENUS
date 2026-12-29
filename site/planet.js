@@ -396,7 +396,6 @@ const venusTerrain=(async function(){
     traceButton.onclick=()=>{traceMode=!traceMode;marked=true;setPreview(true);updateLink()};
 
     function showImage(site){
-      $("radar-why").textContent=site["why_"+lang];
       prepareSegments(site.id);
       prepareTrace(site.id);
       setPreview(fmap);
@@ -418,8 +417,8 @@ const venusTerrain=(async function(){
       if(crossRight){
         $("cross-result").textContent=(score==null?t("Datenlücke im Gegenblick. ","Data gap in the opposite look. "):
           t("Gegenblick mit unveränderter Schablone am selben Ort. ","Opposite look with the same template in the same position. "))+
-          t("Für die Farbe zählt der Linksblick mit "+site.score.toLocaleString(lang)+" Graustufen.",
-            "The colour is based on the left look at "+site.score.toLocaleString(lang)+" grey levels.");
+          t("Im Linksblick beträgt der Kontrast "+site.score.toLocaleString(lang)+" Graustufen.",
+            "The left look shows a contrast of "+site.score.toLocaleString(lang)+" grey levels.");
       }else{
         let result=t("Wir messen die mittleren 60 % beider Prüfstrecken. Der schwächste Kontrast zu den Seiten zählt.",
           "We measure the middle 60% of each test line. The weakest contrast against either side counts.");
@@ -491,8 +490,8 @@ const venusTerrain=(async function(){
         $("cross-caption").textContent=look+" · "+size+t(" · Kontrast verstärkt · Von Hand markiert"," · Enhanced contrast · Marked by hand");
         $("cross-result").textContent=t("Beide Linien sind kürzer als 4,5 km. Erst bei dieser Länge setzt die automatische Suche nach einzelnen Geraden ein.",
           "Both lines are shorter than 4.5 km, the minimum length in the automatic search for individual straight lines.");
-        $("cross-control").textContent=t("Grün · Lernbeispiel aus Atla Regio, separat ausgewählt. Schon zwei Pixel seitlicher Versatz können den Kontrast umkehren.",
-          "Green · A separately selected example from Atla Regio. A sideways shift of just two pixels can reverse the contrast.");
+        $("cross-control").textContent=t("Lernbeispiel aus Atla Regio, separat ausgewählt. Schon zwei Pixel seitlicher Versatz können den Kontrast umkehren.",
+          "A separately selected example from Atla Regio. A sideways shift of just two pixels can reverse the contrast.");
         return;
       }
       $("cross-caption").textContent=look+" · "+size+t(" · Kontrast verstärkt · Achsen "," · Enhanced contrast · Axes ")+
@@ -507,12 +506,12 @@ const venusTerrain=(async function(){
             "The weakest section falls below the threshold of "+threshold+" grey levels.");
       $("cross-result").textContent=(crossRight?
         t("Prüfschablone im Gegenblick. Ort und Achsen bleiben gleich. ","Opposite look with the same test point and axes. "):"")+result;
-      const grade=site.rating[lang],n=site.exceed;
+      const n=site.exceed;
       const contrast=site.score>=threshold?t("Schwelle erreicht","threshold met"):t("unter der Schwelle","below threshold");
       const comparison=n?t(n+" von "+controls+" räumlich versetzten Prüfungen waren mindestens ebenso stark.",
         n+" of "+controls+" shifted tests scored at least as high."):
         t("Alle "+controls+" räumlich versetzten Prüfungen waren schwächer.","All "+controls+" shifted tests scored lower.");
-      $("cross-control").textContent=grade+t(" im Linksblick · "," in the left look · ")+contrast+". "+comparison+
+      $("cross-control").textContent=t("Linksblick · ","Left look · ")+contrast+". "+comparison+
         t(" Kein Signifikanztest."," This is not a significance test.");
     }
     markButton.onclick=()=>{crossMarked=!crossMarked;toggle(markButton,crossMarked);crossVisibility()};
@@ -520,25 +519,24 @@ const venusTerrain=(async function(){
     rightButton.onclick=()=>{crossRight=!crossRight;drawCross()};
     const read=async name=>{
       try{
-        const response=await fetch("media/radar/"+name+".json",name==="context"?{cache:"no-cache"}:{});
+        const response=await fetch("media/radar/"+name+".json",["context","priorities"].includes(name)?{cache:"no-cache"}:{});
         if(response.ok)return await response.json();
       }catch(error){console.warn(name,error)}
       return {};
     };
-    const [data,lines,beta,traces,checks,pairs,context]=await Promise.all(
-      ["ratings","lines","beta-lines","beta-trace","crossings","atla-pairs","context"].map(read));
+    const [data,lines,beta,traces,checks,pairs,context,priorities]=await Promise.all(
+      ["ratings","lines","beta-lines","beta-trace","crossings","atla-pairs","context","priorities"].map(read));
     lineIndex={...lines,...beta};
     traceIndex=traces;
     const records=sites.map((site,index)=>({...site,kind:"water",index,id:String(index+1),
       name:t("Modellküste ","Model shore ")+(index+1),aliases:"Modellküste Model shore"}));
     for(const [kind,rows] of [["radar",data.sites],["cross",checks.sites],["pair",pairs.sites]]){
-      if(!data.scale||!Array.isArray(rows))continue;
+      if(!Array.isArray(rows))continue;
       for(const r of rows){
-        if(!data.scale.some(g=>g.key===r.grade))continue;
         records.push({...r,kind,keywords:kind==="radar"&&traces[r.id]?"113° Beta":""});
       }
     }
-    if(data.scale&&checks.example)records.push({...checks.example,kind:"pair",example:true});
+    if(checks.example)records.push({...checks.example,kind:"pair",example:true});
     try{
       const localized=researchRecords(context,lang,data.sites);
       const alternate=researchRecords(context,lang==="de"?"en":"de",data.sites);
@@ -581,7 +579,7 @@ const venusTerrain=(async function(){
       if(site&&centre)moveTo(site,write);
       else {cancelAnimationFrame(flight);draw()}
     }
-    atlas=planetAtlas(records,data.scale||[],lang,select);
+    atlas=planetAtlas(records,priorities,lang,select,data.scale||[]);
     for(const r of records)if(r.setMode){
       r.switchPose=mode=>{
         r.setMode(mode);
@@ -749,9 +747,9 @@ const venusTerrain=(async function(){
       const waterLink=h==="#wasser"||h==="#kueste",crossLink=h==="#kreuzungen"||h==="#cross-panel";
       if(waterLink)key=key?.startsWith("water:")?key:"water:1";
       else if(crossLink||(!waterLink&&p.has("kreuz")&&p.get("view")==="1")){
-        const id=p.get("kreuz")||checks.sites?.[0]?.id;
+        const id=p.get("kreuz")||records.find(r=>r.kind==="cross")?.id;
         key=((id===checks.example?.id||id?.startsWith("PAIR-"))?"pair:":"cross:")+id;
-      }else if(!key||key.startsWith("water:"))key="radar:"+(p.get("bild")||data.sites?.[0]?.id);
+      }else if(!key||key.startsWith("water:"))key="radar:"+(p.get("bild")||records.find(r=>r.kind==="radar")?.id);
       records.find(r=>r.key===key)?.setMode?.(p.get("pose"));
       if(p.get("view")==="1"&&atlas.has(key))return restoreView(p,key);
       if(!atlas.open(key,waterLink||crossLink||!!p.get("bild")||!!p.get("punkt"),false))atlas.start();
@@ -763,9 +761,11 @@ const venusTerrain=(async function(){
     window.addEventListener("hashchange",()=>followLink(false));
     window.addEventListener("resize",queue);
     followLink(true);
-    if(!data.scale||!checks.sites||!pairs.sites||!context.pyramid){
+    if(!data.sites||!checks.sites||!pairs.sites||!context.pyramid||atlas.missingPriorities){
       $("atlas-fallback").hidden=false;
-      $("atlas-fallback").firstChild.textContent=t("Einige Messreihen fehlen. ","Some datasets are unavailable. ");
+      $("atlas-fallback").firstChild.textContent=atlas.missingPriorities?
+        t("Prüfprioritäten sind nur unvollständig verfügbar. ","Some review priorities are unavailable. "):
+        t("Einige Messreihen fehlen. ","Some datasets are unavailable. ");
     }
   }catch(error){
     $("atlas-fallback").hidden=false;

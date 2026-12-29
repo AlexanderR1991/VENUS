@@ -1,0 +1,296 @@
+{
+  "PIA00149": {
+    "evidence": {
+      "vision": "support",
+      "math": "support",
+      "place": "mixed",
+      "geology": "mixed",
+      "reverse": "missing"
+    },
+    "reason": {
+      "de": "Dunkle Streifen, Bögen und ein rund 3,5 km langer dunkler Keil fallen auf. Beide Verschiebungen (81° bei 4,95 km und 168° bei 4,80 km) passen in A3 in 9/9 überlappenden Ausschnitten, in den sieben übrigen Feldern in je 0/9.",
+      "en": "Dark bands, arcs and a dark wedge about 3.5 km long stand out. Both shifts (81° at 4.95 km and 168° at 4.80 km) match in all nine overlapping crops of A3 and in none of the nine crops in each of the other seven fields."
+    },
+    "geo": {
+      "de": "Die 87° zwischen den Verschiebungen lokalisieren keine Kreuzung. Der Keil liegt östlich von A3, die an R/X erinnernden Striche südlich davon. Hanglage und Rauheit beeinflussen den Kontrast. Ein Radarschatten ist unbelegt. Auch einfache parallele Streifen bestehen den Richtungstest. Ihre berechneten Ausrichtungen weichen von der dominanten Kantenrichtung in A3 ab.",
+      "en": "The 87° between shifts cannot locate a crossing. The wedge lies east of A3 and the strokes reminiscent of R/X lie to its south. Slope and roughness can shape contrast. Radar shadow remains unproven. Simple parallel stripes can pass both shifts. Their predicted bearings differ from the dominant edge direction in A3."
+    },
+    "test": {
+      "de": "Ein vollständiger Gegenblick fehlt. Ändert sich die Korrelation stärker, wenn wir die dunklen Streifen in A3 ausblenden oder gleich große Kontrollflächen?",
+      "en": "A full opposite look is unavailable. Does masking the dark bands in A3 change the correlation more than masking equally sized control areas?"
+    }
+  },
+  "PIA00242": {
+    "evidence": {
+      "vision": "support",
+      "math": "mixed",
+      "place": "mixed",
+      "geology": "against",
+      "reverse": "missing"
+    },
+    "reason": {
+      "de": "Links unten treffen zwei helle Striche auf den Rand eines dunklen Felds. Der Detektor markiert zwei je 4,5 km lange Abschnitte. Der stärkste Vierarmtest im Fenster erreicht nur 3,5 von geforderten 12 Graustufen.",
+      "en": "Two bright strokes meet the edge of a dark patch at lower left. The detector marks two 4.5 km segments. The strongest four-arm test in the window reaches only 3.5 grey levels against a threshold of 12."
+    },
+    "geo": {
+      "de": "Am Nordrand von Ovda schneiden Dehnungsbrüche die Bergrücken annähernd rechtwinklig. Das erklärt den Eindruck eines Gitters im Übersichtsbild.",
+      "en": "At Ovda’s northern margin, extensional fractures cross ridges at nearly right angles. This accounts for the grid-like appearance in the wider view."
+    },
+    "test": {
+      "de": "Die beiden Abschnitte bis zu ihren Enden verfolgen und prüfen, ob sich jenseits der dunklen Fläche dieselben Linien fortsetzen.",
+      "en": "Trace both segments to their ends and test whether the same lines continue beyond the dark patch."
+    }
+  },
+  "PIA00147": {
+    "evidence": {
+      "vision": "support",
+      "math": "support",
+      "place": "mixed",
+      "geology": "against",
+      "reverse": "missing"
+    },
+    "reason": {
+      "de": "Eine helle Querlinie schneidet mehrere Bänder. Zwei von Hand gewählte Punkte liegen rund 4,1 km auseinander. In B3 halten die Verschiebungen bei 51° und 114° gemeinsam in 8 von 9 Ausschnitten.",
+      "en": "A bright transverse line cuts across several bands. Two manually selected points are about 4.1 km apart. In B3 the 51° and 114° shifts both hold in eight of nine crops."
+    },
+    "geo": {
+      "de": "Kreuzende Rücken und Gräben können die eckige Figur erzeugen. Oben und unten bleibt sie offen. Der Feldtest ordnet die Verschiebungen keiner bestimmten Kante zu.",
+      "en": "Intersecting ridges and troughs can produce this angular figure. Its top and bottom remain open. The field test cannot assign the shifts to any particular edge."
+    },
+    "test": {
+      "de": "Die beiden offenen Seiten vorab einzeichnen. Den Kontrast dort mit gleich langen, parallel versetzten Strecken vergleichen.",
+      "en": "Specify the two missing sides in advance. Compare their contrast with parallel offsets of the same length."
+    }
+  },
+  "PIA00218": {
+    "evidence": {
+      "vision": "support",
+      "math": "mixed",
+      "place": "mixed",
+      "geology": "against",
+      "reverse": "missing"
+    },
+    "reason": {
+      "de": "Oben rechts umfasst ein dunkler Bogen ein geripptes Feld. Die Suche markiert sieben kurze Geraden. Das stärkste Quadratpaar erreicht gedreht 0,485 und nach Norden 0,399 bei einer Schwelle von 0,70.",
+      "en": "A dark arc wraps around a ribbed patch at upper right. The search marks seven short straight segments. The best square pair scores 0.485 when rotated and 0.399 facing north, below the 0.70 threshold."
+    },
+    "geo": {
+      "de": "Im Inneren von Ovda schneiden jüngere Brüche ältere Rücken und Täler. Solche Überlagerungen erzeugen auch lokal gerade Ränder.",
+      "en": "In Ovda’s interior younger fractures cut older ridges and valleys. Superposition can also produce locally straight edges."
+    },
+    "test": {
+      "de": "An jedem Schnittpunkt prüfen, welches Linienbündel unterbrochen ist. Dieselbe Regel auf benachbarte Täler anwenden.",
+      "en": "Check which set of lines breaks at each intersection. Apply the same rule to neighbouring valleys."
+    }
+  },
+  "PIA00084": {
+    "evidence": {
+      "vision": "support",
+      "math": "mixed",
+      "place": "support",
+      "geology": "against",
+      "reverse": "missing"
+    },
+    "reason": {
+      "de": "Links unten folgen zwei je 4,5 km lange Abschnitte dem gebogenen Rand. Die Richtungen wechseln von 165° auf 11°. Das separate Richtungspaar in A4 hält in 8 von 9 Ausschnitten.",
+      "en": "At lower left two 4.5 km segments follow the curved edge. Their bearings change from 165° to 11°. A separate shift pair in A4 holds in eight of nine crops."
+    },
+    "geo": {
+      "de": "Die weiten Rundungen passen zu den flachen Lavadomen der Region. A4 liegt rechts oben, weit vom markierten Rand entfernt.",
+      "en": "The broad curves fit the region’s flat lava domes. A4 is at upper right, far from the marked edge."
+    },
+    "test": {
+      "de": "Aus einem Randstück einen Kreisbogen vorhersagen und die Abweichung am zweiten Stück mit einer geraden Verlängerung vergleichen.",
+      "en": "Predict a circular arc from one segment and compare its error on the second segment with that of a straight extension."
+    }
+  },
+  "PIA00106": {
+    "evidence": {
+      "vision": "support",
+      "math": "mixed",
+      "place": "mixed",
+      "geology": "mixed",
+      "reverse": "mixed"
+    },
+    "reason": {
+      "de": "Unten rechts liegt ein heller Ring in einer größeren Rundung. Das Richtungssignal stammt aus A1 links oben. Bei 57° und 5,7 km passt die Vorzeichenfolge links in 9 von 9 Ausschnitten, rechts in 2 von 9.",
+      "en": "A bright ring sits inside a larger curve at lower right. The directional signal comes from A1 at upper left. At 57° and 5.7 km the sign pattern holds in nine of nine left-look crops and two of nine right-look crops."
+    },
+    "geo": {
+      "de": "Am Vulkan ist Relief als Ursache plausibel. Im Gegenblick bleibt ein heller Bogen neben einem störenden Bildstreifen sichtbar. Die größere Rundung ist dort schwer abzugrenzen.",
+      "en": "Relief near the volcano is a plausible cause. A bright arc remains visible beside an image stripe in the opposite look. The larger curve is hard to trace there."
+    },
+    "test": {
+      "de": "Den gestörten Streifen maskieren und die Bogenlage in beiden Blicken separat bestimmen. Den A1-Test davon getrennt halten.",
+      "en": "Mask the affected stripe and locate the arc independently in each look. Keep the A1 test separate."
+    }
+  },
+  "PIA00472": {
+    "evidence": {
+      "vision": "support",
+      "math": "mixed",
+      "place": "support",
+      "geology": "against",
+      "reverse": "missing"
+    },
+    "reason": {
+      "de": "Ein mehrfacher heller Rand umgibt einen dunklen Boden mit hellem Zentrum. Drei je 4,5 km lange Geraden liegen an verschiedenen Stellen desselben Bogens.",
+      "en": "Multiple bright rims surround a dark floor with a bright centre. Three 4.5 km straight segments lie along different parts of the same arc."
+    },
+    "geo": {
+      "de": "Die drei Linien folgen einem Bogen. Der helle Rand und der dreieckige Auswurffächer passen zum Einschlagkrater Jeanne. Für den Rand fehlt der Gegenblick.",
+      "en": "The three lines follow an arc. A bright rim and a triangular ejecta fan fit Jeanne impact crater. The opposite look at the rim is missing."
+    },
+    "test": {
+      "de": "Die Richtungen der drei Abschnitte mit den Tangenten eines unabhängig nachgezeichneten Kraterrandes vergleichen.",
+      "en": "Compare the three segment directions with tangents to an independently traced crater rim."
+    }
+  },
+  "BETA-N": {
+    "evidence": {
+      "vision": "support",
+      "math": "mixed",
+      "place": "support",
+      "geology": "against",
+      "reverse": "missing"
+    },
+    "reason": {
+      "de": "Links unten folgt ein 14,4 km langes Stück dem hellen Band bei 120°. Die aus dem Ausgangsbild übertragene Gerade bei 113° verfehlt es in allen sechs Prüfblöcken.",
+      "en": "At lower left a 14.4 km segment follows the bright band at 120°. The straight 113° extension from the source image misses it in all six test blocks."
+    },
+    "geo": {
+      "de": "Ein Richtungswechsel entlang einer Bruchzone passt zum Bild. Die nachträglich bewegliche Suche folgt dem Band über etwa 30,3 km im selben Radarblick.",
+      "en": "A change of direction along a fracture zone fits the image. A later flexible search follows the band for about 30.3 km in the same radar look."
+    },
+    "test": {
+      "de": "Den nordwestlichen Verlauf bei 120° vorab verlängern und die nächste Bildfläche mit denselben sechs parallelen Kontrollen prüfen.",
+      "en": "Extend the 120° line northwest in advance and test the next area with the same six parallel controls."
+    }
+  },
+  "PIA00205": {
+    "evidence": {
+      "vision": "support",
+      "math": "support",
+      "place": "support",
+      "geology": "against",
+      "reverse": "missing"
+    },
+    "reason": {
+      "de": "Am oberen Rand folgen zwei Markierungen demselben hellen Streifen. Das längere Stück misst 10,8 km bei 113°. Auf dieser Achse sind 5 von 6 Blöcken hell, auf jeder der sechs Parallelen keiner.",
+      "en": "Two marks follow the same bright streak at the top. The longer segment measures 10.8 km at 113°. Five of six blocks are bright along this axis, none on any of the six parallel controls."
+    },
+    "geo": {
+      "de": "Eine Störung ist in diesem Gebiet beschrieben. Die Richtung wurde hier ausgewählt. In den drei Nachbarfenstern verfehlt die starre Fortsetzung alle 43 Prüfblöcke.",
+      "en": "A fault has been described in this area. The direction was selected here. The fixed extension misses all 43 test blocks across three neighbouring windows."
+    },
+    "test": {
+      "de": "Am gemeinsamen Nordrand den Verlauf mit einer gekrümmten Linie vorhersagen und an zurückgehaltenen Zeilen mit der Geraden vergleichen.",
+      "en": "At the shared northern edge, predict a curved path and compare it with the straight line on held-out rows."
+    }
+  },
+  "BETA-E": {
+    "evidence": {
+      "vision": "mixed",
+      "math": "against",
+      "place": "against",
+      "geology": "mixed",
+      "reverse": "missing"
+    },
+    "reason": {
+      "de": "Am linken Rand ist ein schwacher Streifen zu erahnen. Auf der vorab verlängerten Linie bei 113° erreicht keiner von 18 Blöcken die Helligkeitsschwelle. Auch die bewegliche Suche findet keinen Abschnitt.",
+      "en": "A faint streak is discernible at the left edge. None of 18 blocks along the predicted 113° extension meets the brightness threshold. The flexible search finds no segment either."
+    },
+    "geo": {
+      "de": "Ein auslaufender Bruch, ein Richtungswechsel und abnehmender Radarkontrast bleiben mögliche Erklärungen. Der unmittelbare Rand fehlt im Blockvergleich.",
+      "en": "A fading fracture, a change in direction and lower radar contrast remain possible explanations. The block comparison excludes the immediate edge."
+    },
+    "test": {
+      "de": "Das Ausgangsbild und das Ostfenster an der gemeinsamen Grenze zusammenfügen. Die ersten Kilometer der Prognose ohne erneute Richtungswahl prüfen.",
+      "en": "Join the source and eastern images at their shared edge. Check the first few kilometres of the prediction without refitting its direction."
+    }
+  },
+  "PIA00083": {
+    "evidence": {
+      "vision": "support",
+      "math": "mixed",
+      "place": "support",
+      "geology": "against",
+      "reverse": "support"
+    },
+    "reason": {
+      "de": "Beide Radarblicke zeigen den gezackten Außenrand und das Zentrum des Kraters. Der Boden wechselt deutlich die Helligkeit. Das schwache B3-Signal liegt bei 6 km am Rand des Suchbereichs.",
+      "en": "Both radar looks show the lobed outer rim and the crater centre. The floor changes markedly in brightness. The weak B3 signal lies at the 6 km search limit."
+    },
+    "geo": {
+      "de": "Der etwa 30 km breite Einschlagkrater Adivar erklärt Ring und Ausläufer. Die wiedererkennbare Gestalt stützt keine regelmäßige Wiederholung im Kraterboden.",
+      "en": "The roughly 30 km Adivar impact crater accounts for the ring and lobes. Recognising the same shape does not establish periodicity on the crater floor."
+    },
+    "test": {
+      "de": "Den Rand in beiden Blicken getrennt nachzeichnen und Mittelpunkte sowie Radien mit denen ähnlich großer Krater vergleichen.",
+      "en": "Trace the rim separately in both looks and compare centres and radii with those of similarly sized craters."
+    }
+  },
+  "BETA-SE": {
+    "evidence": {
+      "vision": "against",
+      "math": "against",
+      "place": "against",
+      "geology": "mixed",
+      "reverse": "missing"
+    },
+    "reason": {
+      "de": "In der körnigen Fläche fehlen zusammenhängende helle Abschnitte an der vorhergesagten Stelle. Die feste Gerade erreicht 0 von 19 Prüfblöcken. Auch eine seitliche Verschiebung liefert keine zusammenhängende Spur.",
+      "en": "There are no connected bright segments at the predicted position in this grainy field. The fixed line passes zero of 19 test blocks. Allowing lateral shifts also yields no continuous trace."
+    },
+    "geo": {
+      "de": "Die Daten sprechen gegen eine gleich helle, gerade Fortsetzung. Wo eine mögliche Bruchzone endet oder abbiegt, bleibt offen.",
+      "en": "The data weigh against an equally bright, straight continuation. Where a possible fracture zone ends or turns remains open."
+    },
+    "test": {
+      "de": "Schwächere und gekrümmte Testlinien in Kopien dieses Bildes einsetzen und messen, welche Kontraste die Suche noch erkennt.",
+      "en": "Insert fainter and curved test lines into copies of this image and measure which contrasts the search can still detect."
+    }
+  },
+  "PIA00201": {
+    "evidence": {
+      "vision": "support",
+      "math": "mixed",
+      "place": "support",
+      "geology": "mixed",
+      "reverse": "missing"
+    },
+    "reason": {
+      "de": "Rechts der Mitte verlaufen zwei kurze Querstriche bei rund 82°. Die von Hand gewählten Strecken messen etwa 2,7 und 1,6 km. Bereits zwei Pixel seitlicher Versatz können ihren Kontrast umkehren.",
+      "en": "Right of centre two short crossbars run at about 82°. The manually selected segments measure about 2.7 and 1.6 km. A sideways shift of just two pixels can reverse their contrast."
+    },
+    "geo": {
+      "de": "Überlagerte Lavaflächen und Brüche können kurze Querlinien erzeugen. Zwischen den beiden Strichen lässt sich kein geschlossener Umriss verfolgen.",
+      "en": "Overlapping lava surfaces and fractures can produce short crossbars. No closed outline can be traced between the two strokes."
+    },
+    "test": {
+      "de": "Eine zweite Person wählt die Endpunkte im unmarkierten Bild. Wie stark ändern sich Winkel, Abstand und Kontrast?",
+      "en": "Have a second reader select endpoints on the unmarked image. Compare angle, spacing and contrast with the first measurement."
+    }
+  },
+  "PIA00249": {
+    "evidence": {
+      "vision": "support",
+      "math": "support",
+      "place": "mixed",
+      "geology": "mixed",
+      "reverse": "missing"
+    },
+    "reason": {
+      "de": "Rechts unten knickt eine lange helle Kante scharf ab. Der Detektor folgt ihr über 10,8 km bei 154°. Ein nahes Querlinienpaar übertrifft alle 24 Versatzkontrollen, fällt aber bei einem Pixel Verschiebung unter die Schwelle.",
+      "en": "A long bright edge bends sharply at lower right. The detector follows it for 10.8 km at 154°. A nearby pair of crossbars beats all 24 offset controls but drops below threshold after a one-pixel shift."
+    },
+    "geo": {
+      "de": "Schräg verlaufende Gräben können im seitlichen Radarbild gezackt wirken. Die kurzen Querstriche und der Knick liegen nahe beieinander. Eine Verbindung ist offen.",
+      "en": "Oblique troughs can appear jagged in side-looking radar. The short crossbars and bend lie close together. Their connection remains uncertain."
+    },
+    "test": {
+      "de": "Die Kante über den unteren Bildrand hinaus verfolgen. In einem weiteren Blick prüfen, ob der Knick und beide Querstriche ihre relative Lage behalten.",
+      "en": "Trace the edge beyond the bottom of the image. In another look test whether the bend and both crossbars retain their relative positions."
+    }
+  }
+}

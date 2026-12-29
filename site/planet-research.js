@@ -1,4 +1,4 @@
-/* Measurements without a Vera rating. Only the focused record creates DOM nodes. */
+/* Measurements and review notes. Only the focused record creates DOM nodes. */
 function researchRecords(data, lang, images) {
   "use strict";
   const t = (de, en) => lang === "de" ? de : en;
@@ -78,7 +78,7 @@ function researchRecords(data, lang, images) {
         "We ranked pairs by the lower of their two scores. This pair ranks first for this pattern. The pin marks the test centre. A maximum does not establish an object."), "quiet"));
     }
   }
-  for (const [i, row] of (data.finding || []).entries()) {
+  for (const row of data.finding || []) {
     const {window:id, family, look, primary, opposite, status, followUp} = row;
     const test = comparisons[family] || (family === "row" ? t("Viererreihe", "Row of four") :
       family === "grid" ? t("Gitter", "Grid") : t("Pyramidenform", "Pyramid shape"));
@@ -141,7 +141,7 @@ function researchRecords(data, lang, images) {
     const finding = result[result.length-1];
     finding.headline = place;
     finding.verdict = verdict;
-    finding.label = t("Befund ", "Finding ")+(i+1)+" / "+data.finding.length+" · "+test;
+    finding.numberedLabel = n => t("Befund ", "Finding ")+n+" / "+data.finding.length+" · "+test;
   }
 
   for (const row of data.pyramid || []) {
@@ -352,14 +352,14 @@ function researchRecords(data, lang, images) {
       box.append(links(["README.md", t("Richtungstest", "Direction test")], ["results.json", t("Messwerte", "Measurements")]));
     });
   }
-  // Visual leads are separate from the curated findings and carry no colour grade.
+  // Visual leads stay separate from the curated findings, even at the same location.
   const reviewStatus = {
     open:t("Prüfung offen", "Review pending"),
     alternative:t("Mögliche andere Erklärung", "Possible alternative explanation"),
     repeat:t("Wiederholung", "Repeat observation"),
     missing:t("Gegenprobe nicht verfügbar", "Cross-check unavailable")
   };
-  for (const [i, row] of (data.visual || []).entries()) {
+  for (const row of data.visual || []) {
     const look = row.look === "Right" ? t("Rechtsblick", "Right look") : t("Linksblick", "Left look");
     const status = reviewStatus[row.status] || reviewStatus.open;
     const title = row.window+" · "+look;
@@ -398,10 +398,78 @@ function researchRecords(data, lang, images) {
       box.append(links([row.source, t("Prüfprotokoll", "Review log")+" · "+row.id]));
     });
     const visual = result[result.length-1];
-    visual.label = t("Prüfhinweis ", "Review note ")+(i+1)+" / "+data.visual.length+" · "+row.id;
+    visual.numberedLabel = n => t("Prüfhinweis ", "Review note ")+n+" / "+data.visual.length+" · "+row.id;
     visual.verdict = status;
   }
   return result;
+}
+
+// A single disclosure serves all measurement types, including both radar looks.
+function planetPriorityPanel(lang) {
+  const t = (de, en) => lang === "de" ? de : en;
+  const node = (tag, id, text) => {
+    const element = document.createElement(tag);
+    if (id) element.id = id;
+    if (text) element.textContent = text;
+    return element;
+  };
+  const panel = node("div", "priority");
+  const status = node("p", "priority-status");
+  const reason = node("p", "priority-reason");
+  const details = node("details", "priority-details");
+  const evidence = node("dl", "priority-evidence");
+  const geo = node("dd", "priority-geo"), test = node("dd", "priority-test");
+  const notes = node("dl", "priority-notes");
+  notes.append(node("dt", "", t("Geologische Einordnung", "Geological context")), geo,
+    node("dt", "", t("Nächste Prüfung", "Next check")), test);
+  details.append(node("summary", "", t("Warum diese Farbe?", "Why this colour?")), evidence, notes,
+    node("p", "", t("Die Farbe zeigt die Prüfpriorität. Sie gibt keine Wahrscheinlichkeit für einen künstlichen Ursprung an.",
+      "The colour shows review priority. It gives no probability of an artificial origin.")));
+  const rules = node("a", "", t("Farbregeln und Quellen ↗", "Colour rules and sources ↗"));
+  rules.href = "https://github.com/AlexanderR1991/VENUS/blob/main/research/review/colours.md";
+  details.append(rules);
+  panel.append(status, reason, details);
+  $("nearby").before(panel);
+
+  function dimension(key, label, support, mixed, against, missing) {
+    const row = node("div"), value = node("dd");
+    const phrases = {support, mixed, against, missing};
+    row.dataset.dimension = key;
+    row.append(node("dt", "", label), value);
+    evidence.append(row);
+    return states => {
+      const state = Object.hasOwn(phrases, states[key]) ? states[key] : "missing";
+      row.dataset.state = state;
+      value.textContent = phrases[state];
+    };
+  }
+  const dimensions = [
+    dimension("vision", t("KI-Sichtprüfung", "AI image review"),
+      t("Muster fällt auf", "Distinct pattern"), t("Uneindeutig", "Ambiguous"),
+      t("Muster unauffällig", "No distinctive pattern"), t("Kein lokaler Bildbeleg", "No local visual match")),
+    dimension("math", t("Mathematik", "Mathematics"),
+      t("Messung stützt das Muster", "Measurement supports the pattern"), t("Gemischte Ergebnisse", "Mixed results"),
+      t("Messung spricht dagegen", "Measurement weighs against it"), t("Kein Messwert", "No measurement")),
+    dimension("place", t("Räumliche Passung", "Spatial fit"),
+      t("Lage passt", "Positions match"), t("Passung unsicher", "Uncertain fit"),
+      t("Lage weicht ab", "Positions differ"), t("Kein Vergleich", "No comparison")),
+    dimension("geology", t("Geologie", "Geology"),
+      t("Geologisch ungewöhnlich", "Geologically unusual"), t("Natürliche Erklärung offen", "Natural explanation still possible"),
+      t("Natürliche Erklärung passt", "Natural explanation fits"), t("Keine Einordnung", "Not assessed")),
+    dimension("reverse", t("Gegenblick", "Opposite look"),
+      t("Stützt das Muster", "Supports the pattern"), t("Uneindeutig", "Inconclusive"),
+      t("Spricht dagegen", "Weighs against it"), t("Nicht auswertbar", "Unavailable"))
+  ];
+  return (priority, verdict) => {
+    panel.hidden = !priority;
+    if (!priority) return;
+    status.hidden = !verdict;
+    status.textContent = verdict || "";
+    reason.textContent = priority.reason[lang];
+    geo.textContent = priority.geo[lang];
+    test.textContent = priority.test[lang];
+    dimensions.forEach(show => show(priority.evidence));
+  };
 }
 
 // Both metric outlines use the same local tangent plane and scale.

@@ -14,15 +14,15 @@
 <link rel="alternate" hreflang="en" href="search.html">
 <link rel="icon" href="media/globe.webp">
 <link rel="stylesheet" href="venus.css">
-<link rel="stylesheet" href="planet.css?v=4447ccf9">
+<link rel="stylesheet" href="planet.css?v=936f0609">
 <link rel="stylesheet" href="atlas-view.css?v=6ce399fd">
 <link rel="stylesheet" href="solar.css">
 <script defer src="venus.js"></script>
 <script defer src="water-model.js"></script>
-<script defer src="planet-research.js?v=5cf61094"></script>
-<script defer src="planet-atlas.js?v=07b78f56"></script>
+<script defer src="planet-research.js?v=a4809d52"></script>
+<script defer src="planet-atlas.js?v=9cb8997f"></script>
 <script defer src="atlas-view.js?v=9ebf2f64"></script>
-<script defer src="planet.js?v=1282085f"></script>
+<script defer src="planet.js?v=27eaa321"></script>
 <script defer src="solar.js"></script>
 </head>
 <body>
@@ -128,7 +128,7 @@
           <button type="button" id="no-colours">Keine</button>
         </div>
         <div class="legend-line">
-          <span>Die Farben zeigen, welche Muster Vera besonders spannend findet. Der Ursprung bleibt offen.</span>
+          <span>Die Farben zeigen, was wir zuerst prüfen. Sie geben keine Wahrscheinlichkeit an.</span>
           <button type="button" id="clear-filters">Filter zurücksetzen</button>
         </div>
       </div>
@@ -145,7 +145,7 @@
             <div id="series" role="group" aria-label="Messreihen"></div>
             <details id="more-series">
               <summary>Weitere Messreihen <span id="extras-count"></span></summary>
-              <p class="quiet">Ohne Farbwertung · eigene Kartensymbole</p>
+              <p class="quiet">Küstenvergleich und Modellküsten bleiben ohne Farbwertung.</p>
               <div id="extras"></div>
             </details>
             <details id="catalogue-list" open>
@@ -234,7 +234,6 @@
           </div>
           <p id="radar-field-note" class="quiet" hidden></p>
           <p id="radar-method" class="quiet"></p>
-          <p id="radar-why"></p>
           <div class="radar-links">
             <a id="radar-atlas" href="VENUS-01.html">Im 3D-Atlas öffnen ↗</a>
             <a class="quiet" id="radar-source" href="https://science.nasa.gov/photojournal/">NASA/JPL ↗</a>
@@ -263,7 +262,7 @@
           <details class="method"><summary>Wie wurde geprüft?</summary>
             <p id="cross-explain">Die türkisfarbenen und goldenen Striche zeigen die zwei geprüften Richtungen. Wir messen 8 bis 29 Pixel vom Mittelpunkt entfernt. Die Lücke in der Mitte bleibt ungeprüft. Wähle „Detail“, um die vier Arme mit und ohne Markierungen zu vergleichen.</p>
             <p id="bars-explain" hidden>Blende die Markierungen aus und achte auf den Abstand zwischen den hellen Linien. Beide verlaufen ungefähr 82° ab Nord. Die Endpunkte wurden im Bild von Hand gewählt. Eine geschlossene Form ist hier nicht belegt.</p>
-            <p id="pairs-explain" hidden>Die Atla-Schablone erreicht in 5 von 19 Fenstern die Schwelle von 12 Graustufen. Ihr Spiegelbild erreicht sie ebenso oft. Blau kennzeichnet ein Paar, das auch alle Kontrollen übertrifft, Grün ein Paar mit mindestens einer ebenso starken Kontrolle. Die Suche ist explorativ.</p>
+            <p id="pairs-explain" hidden>Die Atla-Schablone erreicht in 5 von 19 Fenstern die Schwelle von 12 Graustufen. Ihr Spiegelbild erreicht sie ebenso oft. Wir prüfen zusätzlich die Stabilität bei einem Pixel Versatz. Die Suche ist explorativ.</p>
           </details>
           <div class="radar-links"><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/crossings">Prüfverfahren und Messwerte ↗</a></div>
         </div>
@@ -296,7 +295,7 @@
           <summary>Was die Messreihen zeigen</summary>
           <div class="note-grid">
             <div><h3>Linien im Radarbild</h3>
-              <p>Der Detektor markiert 46 gerade Stücke in 11 von 14 Fenstern. An keiner der 20 geprüften Kreuzungen erreichen alle vier Arme die Kontrastschwelle. Das grüne Atla-Beispiel wurde von Hand markiert.</p>
+              <p>Der Detektor markiert 46 gerade Stücke in 11 von 14 Fenstern. An keiner der 20 geprüften Kreuzungen erreichen alle vier Arme die Kontrastschwelle. Das Atla-Beispiel wurde von Hand markiert.</p>
               <div class="radar-links"><a href="#messung">Maxwell Montes · A3 ↑</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/lines">Training ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/arecibo">Arecibo ↗</a></div>
             </div>
             <div><h3>Formen und Gegenproben</h3>

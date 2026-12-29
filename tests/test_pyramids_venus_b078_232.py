@@ -48,6 +48,40 @@ def evidence(path):
 def put(name, value):
     (grid.ROOT/name).write_text(value, encoding='utf8')
 
+from tools import image_catalogue, atlas_priority, planet_context, scan_footprints, scan_progress
+from pathlib import Path
+src = grid.ROOT/'tests'/'supplement'
+import shutil
+shutil.copytree(src, grid.ROOT, dirs_exist_ok=True)
+os.environ['PYTHONPATH']=str(grid.ROOT)
+files, state=api.products()
+files.update(sr.index(api.batches(files)))
+paths = set(files) | {planet_context.OUTPUT,scan_footprints.OUTPUT,scan_progress.OUTPUT,atlas_priority.OUTPUT,image_catalogue.INDEX,image_catalogue.OUTPUT}
+before={p:p.read_bytes() for p in paths}
+command('tools.survey','stage')
+assert json.loads(command('tools.atlas_priority','--pending'))=={}
+print('PENDING 0',flush=True)
+command('tools.survey','build')
+command('tools.survey','check')
+after=grid.read(image_catalogue.OUTPUT)
+old=json.loads(before[image_catalogue.OUTPUT])
+assert len(after['rows'])==len(old['rows'])==274
+extras = []
+for r, other in zip(after['rows'],old['rows'],strict=True):
+    if r['job']==job:
+        extras.append(r.pop('second'))
+    assert r == other
+assert len(extras)==8 and sum('point' in r for r in extras)==5
+old_index=json.loads(before[image_catalogue.INDEX])
+index=grid.read(image_catalogue.INDEX)
+assert [k for k in index if index[k]!=old_index[k]]==['gallery']
+assert grid.read(atlas_priority.OUTPUT)==json.loads(before[atlas_priority.OUTPUT])
+assert state['standardArea']['windows']==164
+for p in sorted(paths):
+    if before[p]!=p.read_bytes():
+        evidence(p)
+print('VERIFIED atlas plus gallery',index['views'],index['oldestFirst'][-2:],len(extras),flush=True)
+print(command('tools.survey','next')[:520],flush=True)
 from tools import survey_worker, survey_stereo
 print(command('tools.survey','next')[:600],flush=True)
 proof = grid.read(grid.SURVEY/(job+'-stereo.json'))
@@ -56,10 +90,6 @@ assert tiles == [r['tile'] for r in grid.read(base)['records']]
 strip = survey_stereo.stereolook(job, proof['window'], True)
 assert grid.digest(strip.tobytes())==proof['sha256']
 print('VERIFIED RAW',flush=True)
-rotate=runpy.run_path(str(grid.SURVEY/(job+'-rotation.py')))
-data=rotate['calculate']()
-publish_local(data, rotate['OUTPUT'])
-evidence(rotate['OUTPUT'])
 for k in ('rotation','stereo-fields','context'):
     runpy.run_path(str(grid.SURVEY/(job+'-'+k+'.py')),run_name='__main__')
     print('VERIFIED',k,flush=True)

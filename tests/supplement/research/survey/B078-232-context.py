@@ -84,7 +84,7 @@ def diagnostic(a, b, x, y):
 def second_reading(rows, numeric):
     """Check all second notes against the same source, outside the canonical registry."""
     spec = visual_review.method()
-    visual = grid.read(grid.SURVEY/(JOB+'-reading.json'))
+    visual = grid.read(grid.SURVEY/(JOB+'-second.json'))
     visual_review.validate(visual, rows, numeric, spec, verify_images=False)
     views = [r['views']['Left'] for r in visual['records']]
     notes = {v['sha256'][:8]: v['observation'] for v in views}
@@ -126,13 +126,14 @@ def calculate():
         alt = square_pixels(raw, 1536)
         value = diagnostic(left, alt, x, y)
         code = rec['sha256']['Left'][:8]
-        image = None
+        image = 'site/media/radar/'+JOB+'-detail-'+rec['id'][-3:]+'.svg'
+        pair = visual_sheets.pair(rec, 'Left', x, y)
         if value['fixed']['opposite'] is not None:
             u, w = region(x, y)
-            pair = visual_sheets.pair(rec, 'Left', x, y)
             pair.paste(visual_sheets.overview(alt[w:w+300, u:u+300], 1), (300, 0))
-            image = 'site/media/radar/'+JOB+'-detail-'+rec['id'][-3:]+'.svg'
             images[image] = visual_sheets.plate(pair).replace('Sichtprüfung / Gegenblick', 'Linksblick / StereoLook')
+        else:
+            images[image] = visual_sheets.plate(pair)
         results[code] = dict(window=rec['id'], lat=lat, lon=lon, image=image,
                              lpi=crater_context.nearby(lat, lon, catalogue, extent=16), **value)
     return dict(job=JOB, exploratory=True, addedAreaKm2=0, review=proof['review'],

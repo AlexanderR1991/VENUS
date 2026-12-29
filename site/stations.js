@@ -1,3 +1,4 @@
+import {vatViewer} from './zawyet.js'
 import {forms} from './plateau-data.js'
 import {difference,volume} from './plateau.js'
 
@@ -43,7 +44,7 @@ export const chapters={
     text:t('21 Meter unter dem Grubenrand fand Alessandro Barsanti eine Wanne aus Rosengranit. Der Deckel war mit Gips versiegelt. Darunter fand er nur eine dunkle Spur.',
       'Alessandro Barsanti found a pink granite vat 21 metres below the rim of the pit. Its lid was sealed with plaster. Inside he saw only a dark mark.'),
     action:['#zawyet/vessel',t('Zur Wanne →','Inspect the vat →')],
-    links:[study('wanne',t('Grabungsbericht und Maße','Report and dimensions')),['#nil',t('Lage am Nil','Location on the Nile')]]
+    links:[[vatViewer(en),t('Grube vermessen','Measure the pit')],study('wanne',t('Grabungsbericht und Maße','Report and dimensions')),['#nil',t('Lage am Nil','Location on the Nile')]]
   },
   cheops:{
     label:t('Cheops · Messpunkte und Schnitt','Khufu · Survey points and section'),
@@ -90,7 +91,7 @@ export function detail(mode,pin) {
   }
   if(!pin) return page
   if(pin.text) return {...pin,links:[[pin.source,pin.sourceLabel],...(mode==='zawyet' && pin.id==='vessel'?
-    [['https://commons.wikimedia.org/wiki/File:Photo-cuve-grande-excavation.jpg',t('Grabungsfoto','Excavation photo')]]:[])]}
+    [[vatViewer(en)+'#wanne',t('Wanne vermessen','Measure the vat')],['https://commons.wikimedia.org/wiki/File:Photo-cuve-grande-excavation.jpg',t('Grabungsfoto','Excavation photo')]]:[])]}
   if(mode==='terra') return {title:pin.label, text:t('Vom höchsten Rasterpunkt im Umkreis von 110 m bis mindestens 300 m vom Marker entfernt. Die Zahl misst den kleinsten nötigen Abstieg. Die ursprüngliche Höhe bleibt offen.',
     'Start at the highest sample within 110 m and travel at least 300 m from the marker. The value is the smallest necessary drop. Original height remains unknown.'),links:[terra]}
   const i=pin.index,p=forms[i]

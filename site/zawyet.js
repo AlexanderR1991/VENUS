@@ -1,3 +1,4 @@
+export const vatViewer = en => 'zawyet/viewer.html'+(en?'?lang=en':'')
 // Zawyet el-Aryan. Local metres, y = 0 on the paving, north = -z.
 // The south face is cut away. Dimensions and assumptions in research/plateau/wanne.md.
 export function zawyet(THREE, en) {
@@ -221,7 +222,7 @@ export function zawyet(THREE, en) {
        title:t('21 Meter bis zum Pflaster','21 metres down to the paving'),
        text:t('Die Grube misst am Boden 25 × 11,70 m. Im Schnitt sieht man unter dem Pflaster weitere 4,50 m Fundament. Die Südwand ist ausgeblendet.',
               'The pit measures 25 × 11.70 m at floor level. Beneath the paving lies another 4.50 m of masonry. The south wall is cut away.'),
-       source:'https://alexanderr1991.github.io/Vera/research/zawyet/viewer.html'+(en?'?lang=en':''),sourceLabel:t('Vera · Grube vermessen','Vera · Measure the pit')},
+       source:vatViewer(en),sourceLabel:t('Vera · Grube vermessen','Vera · Measure the pit')},
       {id:'ramp',at:[3.4,3.4,-28],label:t('Nordrampe','North ramp'),
        title:t('Zwei Treppen, eine Bahn','Two stairways, one slide'),
        text:t('Die Rampe mündet 3,40 m östlich der Grubenmitte. Der Ausschnitt zeigt den unteren Abschnitt. Über die glatte Bahn könnten Arbeiter Steine abgesenkt haben.',

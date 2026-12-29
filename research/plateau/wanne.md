@@ -2,7 +2,7 @@
 
 Was hat jemand in dieser Wanne so sorgfältig verschlossen? Am 12. März 1905 stieß Alessandro Barsanti im westlichen Teil der Grube auf ein Oval aus poliertem Rosengranit. Die Handwerker hatten es direkt in einen Stein des Bodenpflasters geschnitten und den Deckel mit Gips abgedichtet. Darüber lagen Kalk, Ton und Kalksteinblöcke. Als Barsanti den Deckel hob, fand er die Wanne leer vor. An der Innenwand sah er einen dunklen Streifen von etwa zehn Zentimetern Höhe.
 
-[Grabungsfoto von 1905](https://commons.wikimedia.org/wiki/File:Photo-cuve-grande-excavation.jpg) · [Barsantis Bericht, S. 283–286](https://archive.org/details/annalesduservice07egypuoft/page/283/mode/2up) · [In Vera frei vermessen](https://alexanderr1991.github.io/Vera/research/zawyet/viewer.html)
+[Grabungsfoto von 1905](https://commons.wikimedia.org/wiki/File:Photo-cuve-grande-excavation.jpg) · [Barsantis Bericht, S. 283–286](https://archive.org/details/annalesduservice07egypuoft/page/283/mode/2up) · [Im übernommenen Vera-Modell vermessen](https://alexanderr1991.github.io/VENUS/zawyet/viewer.html#wanne)
 
 ## Drei Dinge, drei Maßstäbe
 

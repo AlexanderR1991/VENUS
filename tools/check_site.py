@@ -53,7 +53,8 @@ assert survey["counts"]["310"]["all"]["coast"][:2]==[102,10]
 assert survey["counts"]["310"]["all"]["inland"][:2]==[32,3]
 
 if "--live" in sys.argv:
-    for asset in ["suche.html", "search.html", "journey.css", "journey.js", "stations.js",
+    for asset in [*["zawyet/"+f.name for f in sorted(Path("site/zawyet").iterdir()) if f.is_file()],
+                  "suche.html", "search.html", "journey.css", "journey.js", "stations.js",
                   "plateau-data.js", "plateau.js", "cheops.js", "zawyet.js", "nile.js", "software.js",
                   "vendor/three.module.min.js", "vendor/three-LICENSE.txt", "index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
                   "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png",
@@ -275,6 +276,15 @@ def check_world(p,w,lang):
         assert p.evaluate("document.documentElement.scrollWidth")<=w
     print("3D ·",w,lang,model.get_attribute("data-renderer"))
     if w in (1366,1280):
+        p.goto(home+"#zawyet/vessel")
+        p.locator('#sources a[href^="zawyet/"]').click()
+        expect(p.locator(".bottom nav button")).to_have_count(6,timeout=20000)
+        expect(p.locator(".bottom")).to_be_visible(timeout=20000)
+        assert p.locator("html").get_attribute("lang")==("de" if de else "en")
+        assert p.locator("#back").evaluate("a=>a.hash")=="#zawyet/vessel"
+        p.locator("#inf").click()
+        expect(p.locator("#about")).to_be_visible()
+        p.keyboard.press("Escape")
         p.goto(home+"?kreuz=ATLA-2#kreuzungen",wait_until="commit")
         p.wait_for_url(base+study+"?kreuz=ATLA-2#kreuzungen")
         expect(p.locator("#cross-place")).to_have_value("ATLA-2")

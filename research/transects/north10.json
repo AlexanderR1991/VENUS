@@ -1,0 +1,178 @@
+[
+  {
+    "id": "N10-01",
+    "window": [
+      347986,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "f60f9a65fd5379baa02bbb0b3e349603a2243c0f277e9fba07b9918f0f770ca8",
+    "Right": "b7663ead2db893b0a2a7262e7e0846ddfb15f07e8a874f5c61e1f4be93c01f3d"
+  },
+  {
+    "id": "N10-02",
+    "window": [
+      349548,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "bdefde1d185167e492951ab3d483ea87072a9037400b29968a924c3c1f20b86b",
+    "Right": "0e61396dd6af28215e9502c8d7494784bbe9cc46dd1cad28270d96f9ceb95dfe"
+  },
+  {
+    "id": "N10-03",
+    "window": [
+      351110,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "910e9796ea6cda81c577296c8f87bcda2e81a36270e85141159abecb1dbafed0",
+    "Right": "549e7d37033c7ab77bdc9de1ee84fbec239bad1755d3534d639fcc5988df6d02"
+  },
+  {
+    "id": "N10-04",
+    "window": [
+      352672,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "3107673483a1adf426eaec36f3919046f9d0ebac6786a55a8e2161c039a567bf",
+    "Right": "540733cfffbf96b123b4ccd19d779517f864f76df1840e0a42981e5ad1f621aa"
+  },
+  {
+    "id": "N10-05",
+    "window": [
+      354234,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "46a1ad9e1f14ad0064e23d030cd989d3119d5103fe2e05e3b98c066a6cf49dbd",
+    "Right": "a5765f55f5cf857d15e1c1d0024b3ef5d546d2252e6fa5cd20d96328456c3408"
+  },
+  {
+    "id": "N10-06",
+    "window": [
+      355796,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "539a9806bae1d88688326894bd9fefadb1deac5b4dd1a9fda2ad99ac2460b9f2",
+    "Right": "597ea7104bd002e547080cb65843336965384c9d08584ee38567601be847041c"
+  },
+  {
+    "id": "N10-07",
+    "window": [
+      357358,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "850f46427db485f9de5a36539805962a1154563f4903b96d6955c51234709f77",
+    "Right": "308ec795d060541c09f2144382e86fdd9b88faed3c663bf24743d56fb9f219f0"
+  },
+  {
+    "id": "N10-08",
+    "window": [
+      358920,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "80546c2051a7f5f6ec594de76a9b0fd82afd233d3bfc98390f9d459cf818a6ce",
+    "Right": "79f2e1e4a28eeae869d9b3a095be3916cf1dfb898c48785be5d0bc51943d9c00"
+  },
+  {
+    "id": "N10-09",
+    "window": [
+      360482,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "509ad4b78805579ccfba4b0fe833e37c0f962a2863512974bfc7e1d079545aa6",
+    "Right": "c631e8146505d9c39a7e8c093a23bc509e1b3ebc18be2b117e912d7e0a1fa4a4"
+  },
+  {
+    "id": "N10-10",
+    "window": [
+      362044,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "5ad82f9be0f28bde78c3158a36b7296ea2fff10a0d64ce7ab3841802078f817c",
+    "Right": "e8f86bcd2e29d35d3ad165b64d5f334ae17262d573bf5e913b2e62e456bcfdfa"
+  },
+  {
+    "id": "N10-11",
+    "window": [
+      363606,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "e2fb42ffc7c4afdc8198f1b9eadfb74269af8d731902e3f5aedb71d16b508f86",
+    "Right": "4cdf23ecd327c58bdf2533a4b73f3e5781bcfe62ec87240c745972d03e0a7319"
+  },
+  {
+    "id": "N10-12",
+    "window": [
+      365168,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "a18a1ac15c0b0c5435b82ae6e8ebb21663f67475445785f51be99a8c90afea45",
+    "Right": "d44b25dcb4cc1158b550cce0e5bd70400567630a62d331427181e05c8d2b78ac"
+  },
+  {
+    "id": "N10-13",
+    "window": [
+      366730,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "5f4b1486c519ba652cd9a2fc34f21a8fa5533d388dc1cc7dd62ee75fe0c39276",
+    "Right": "69b0fe69f6d726fca9b02863358d790c52c726758975c37163b3194bc7e862a2"
+  },
+  {
+    "id": "N10-14",
+    "window": [
+      368292,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "11dc9b235024ca818f406fc12b35e3643c99d85d6a846ba777ebc0a5ca348dff",
+    "Right": "e8890c8c4b2b11679a19829db09fce0c22329ca5f71451aa674ea9ff0935190d"
+  },
+  {
+    "id": "N10-15",
+    "window": [
+      369854,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "fd2305daf76939bd5fe2fd730c87e3f7249652aa600e834126f9b0780a3c31ea",
+    "Right": "1444d260b2de1df69dae0ef85ddade7fc767fe088fdab520953c980bd4e32ff9"
+  },
+  {
+    "id": "N10-16",
+    "window": [
+      371416,
+      103113,
+      1562,
+      768
+    ],
+    "Left": "10369974ac0cbe1f7d7ffdd1fbe684226cf530363d28cf67a369aa3adef89254",
+    "Right": "7b51c600637c5cf6e45b323edd9e19577a26371360991b395ed97c1f09b67515"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "id": "029-arc-234",
+  "window": "V078-234",
+  "channel": "visual",
+  "source": "research/review/runs/B078-232-3361b4008074b2fa.json",
+  "control": "research/survey/B078-232-offsets.json",
+  "note": "Vier offene Bögen wurden vor Sichtung der Stereo-Details markiert. In V078-234 sagen zwölf Umgebungsblöcke den Versatz vorher. Dort übertrifft der kleinste Randkontrast mit 6,9462 DN alle acht versetzten Kontrollen bis 0,6640 DN. In V078-238 steigt die Korrelation stärker, doch der Randtest scheitert. In V078-232 und V078-239 fehlt die Vorhersage.",
+  "limit": "Das Ergebnis betrifft drei helle Punkte relativ zum Innenfeld. Es belegt weder einen durchgehenden Bogen noch seine Entstehung. Die Markierungen sind von Hand gewählt. Die acht Kontrollstellen sind abhängig. Stereo ersetzt keinen Rechtsblick.",
+  "nextTest": "In einer weiteren Serie den Verlauf zwischen Spitze und Rand vorab markieren. Diese zusätzlichen Stellen getrennt von den drei getesteten Punkten auswerten. Auch Kontrollbögen auf durchlaufenden Rücken einbeziehen."
+}

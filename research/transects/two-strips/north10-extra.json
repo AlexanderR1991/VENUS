@@ -1,0 +1,785 @@
+{
+  "group": "north10",
+  "threshold": 0.65,
+  "secondary": 0.75,
+  "records": [
+    {
+      "id": "N10-01",
+      "Left": {
+        "counts": {
+          "proposed": 41,
+          "tested": 35,
+          "masked_or_border": 6,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 121,
+          "tested": 111,
+          "masked_or_border": 10,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      }
+    },
+    {
+      "id": "N10-02",
+      "Left": {
+        "counts": {
+          "proposed": 52,
+          "tested": 49,
+          "masked_or_border": 3,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 380,
+          "tested": 56,
+          "masked_or_border": 324,
+          "before_nms": 1,
+          "retained": 1
+        },
+        "additional": 1,
+        "strict": [],
+        "rejected": [
+          {
+            "x": 685.816,
+            "y": 705.184,
+            "side_px": 28.86,
+            "deg": 54,
+            "split_deg": 99,
+            "via": "sidelook",
+            "score": 0.65517,
+            "explained": 0.76338,
+            "edge_min": 0.65517,
+            "diagonal_min": 1,
+            "split_dn": 29.65455,
+            "corr": 0.74949,
+            "side_seams": 0.25,
+            "four_face": false,
+            "lat": 10.271675,
+            "lon_e": 68.73097,
+            "side_km": 2.1645,
+            "opposite": {
+              "score": 0,
+              "side_seams": 0.33333,
+              "passed": false
+            }
+          }
+        ]
+      },
+      "controls": {
+        "seed": 914202,
+        "dropped": 0,
+        "regular": {
+          "A": {
+            "inserted": 12,
+            "v1": 12,
+            "v1_unmatched": 0,
+            "sidelook": 0,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 12,
+            "combined_strict_unmatched": 0
+          },
+          "B": {
+            "inserted": 12,
+            "v1": 1,
+            "v1_unmatched": 0,
+            "sidelook": 12,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 5,
+            "combined_strict_unmatched": 0
+          },
+          "two_tone": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 12,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 1,
+            "combined_strict_unmatched": 0
+          }
+        },
+        "small": {
+          "A": {
+            "inserted": 12,
+            "v1": 11,
+            "v1_unmatched": 1,
+            "sidelook": 0,
+            "sidelook_unmatched": 0,
+            "combined": 11,
+            "combined_unmatched": 1,
+            "combined_strict": 11,
+            "combined_strict_unmatched": 1
+          },
+          "B": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 10,
+            "sidelook_unmatched": 0,
+            "combined": 10,
+            "combined_unmatched": 0,
+            "combined_strict": 5,
+            "combined_strict_unmatched": 0
+          },
+          "two_tone": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 11,
+            "sidelook_unmatched": 0,
+            "combined": 11,
+            "combined_unmatched": 0,
+            "combined_strict": 2,
+            "combined_strict_unmatched": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "N10-03",
+      "Left": {
+        "counts": {
+          "proposed": 48,
+          "tested": 42,
+          "masked_or_border": 6,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 118,
+          "tested": 3,
+          "masked_or_border": 115,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      }
+    },
+    {
+      "id": "N10-04",
+      "Left": {
+        "counts": {
+          "proposed": 57,
+          "tested": 51,
+          "masked_or_border": 6,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 165,
+          "tested": 59,
+          "masked_or_border": 106,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      }
+    },
+    {
+      "id": "N10-05",
+      "Left": {
+        "counts": {
+          "proposed": 34,
+          "tested": 29,
+          "masked_or_border": 5,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 299,
+          "tested": 241,
+          "masked_or_border": 58,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      }
+    },
+    {
+      "id": "N10-06",
+      "Left": {
+        "counts": {
+          "proposed": 39,
+          "tested": 34,
+          "masked_or_border": 5,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 120,
+          "tested": 113,
+          "masked_or_border": 7,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "controls": {
+        "seed": 914206,
+        "dropped": 0,
+        "regular": {
+          "A": {
+            "inserted": 12,
+            "v1": 11,
+            "v1_unmatched": 0,
+            "sidelook": 0,
+            "sidelook_unmatched": 0,
+            "combined": 11,
+            "combined_unmatched": 0,
+            "combined_strict": 11,
+            "combined_strict_unmatched": 0
+          },
+          "B": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 12,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 10,
+            "combined_strict_unmatched": 0
+          },
+          "two_tone": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 12,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 1,
+            "combined_strict_unmatched": 0
+          }
+        },
+        "small": {
+          "A": {
+            "inserted": 12,
+            "v1": 12,
+            "v1_unmatched": 0,
+            "sidelook": 0,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 12,
+            "combined_strict_unmatched": 0
+          },
+          "B": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 11,
+            "sidelook_unmatched": 0,
+            "combined": 11,
+            "combined_unmatched": 0,
+            "combined_strict": 4,
+            "combined_strict_unmatched": 0
+          },
+          "two_tone": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 12,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 1,
+            "combined_strict_unmatched": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "N10-07",
+      "Left": {
+        "counts": {
+          "proposed": 136,
+          "tested": 3,
+          "masked_or_border": 133,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 15,
+          "tested": 15,
+          "masked_or_border": 0,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      }
+    },
+    {
+      "id": "N10-08",
+      "Left": {
+        "counts": {
+          "proposed": 131,
+          "tested": 17,
+          "masked_or_border": 114,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 18,
+          "tested": 16,
+          "masked_or_border": 2,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      }
+    },
+    {
+      "id": "N10-09",
+      "Left": {
+        "counts": {
+          "proposed": 22,
+          "tested": 18,
+          "masked_or_border": 4,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 237,
+          "tested": 180,
+          "masked_or_border": 57,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      }
+    },
+    {
+      "id": "N10-10",
+      "Left": {
+        "counts": {
+          "proposed": 10,
+          "tested": 6,
+          "masked_or_border": 4,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 5,
+          "tested": 2,
+          "masked_or_border": 3,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "controls": {
+        "seed": 914210,
+        "dropped": 0,
+        "regular": {
+          "A": {
+            "inserted": 12,
+            "v1": 12,
+            "v1_unmatched": 0,
+            "sidelook": 0,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 12,
+            "combined_strict_unmatched": 0
+          },
+          "B": {
+            "inserted": 12,
+            "v1": 1,
+            "v1_unmatched": 0,
+            "sidelook": 12,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 11,
+            "combined_strict_unmatched": 0
+          },
+          "two_tone": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 12,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 0,
+            "combined_strict_unmatched": 0
+          }
+        },
+        "small": {
+          "A": {
+            "inserted": 12,
+            "v1": 12,
+            "v1_unmatched": 0,
+            "sidelook": 0,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 12,
+            "combined_strict_unmatched": 0
+          },
+          "B": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 12,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 7,
+            "combined_strict_unmatched": 0
+          },
+          "two_tone": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 12,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 0,
+            "combined_strict_unmatched": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "N10-11",
+      "Left": {
+        "counts": {
+          "proposed": 3,
+          "tested": 3,
+          "masked_or_border": 0,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 1,
+          "tested": 1,
+          "masked_or_border": 0,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      }
+    },
+    {
+      "id": "N10-12",
+      "Left": {
+        "counts": {
+          "proposed": 2,
+          "tested": 2,
+          "masked_or_border": 0,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 6,
+          "tested": 5,
+          "masked_or_border": 1,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      }
+    },
+    {
+      "id": "N10-13",
+      "Left": {
+        "counts": {
+          "proposed": 229,
+          "tested": 200,
+          "masked_or_border": 29,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 225,
+          "tested": 199,
+          "masked_or_border": 26,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      }
+    },
+    {
+      "id": "N10-14",
+      "Left": {
+        "counts": {
+          "proposed": 389,
+          "tested": 348,
+          "masked_or_border": 41,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 654,
+          "tested": 579,
+          "masked_or_border": 75,
+          "before_nms": 1,
+          "retained": 1
+        },
+        "additional": 1,
+        "strict": [],
+        "rejected": [
+          {
+            "x": 1358.092,
+            "y": 200.633,
+            "side_px": 20.884,
+            "deg": 15,
+            "split_deg": 60,
+            "via": "sidelook",
+            "score": 0.65041,
+            "explained": 0.73902,
+            "edge_min": 0.82759,
+            "diagonal_min": 1,
+            "split_dn": 25.18808,
+            "corr": 0.72268,
+            "side_seams": 0.66667,
+            "four_face": false,
+            "lat": 10.629987,
+            "lon_e": 82.527731,
+            "side_km": 1.5663,
+            "opposite": {
+              "score": 0,
+              "side_seams": 0.5,
+              "passed": false
+            }
+          }
+        ]
+      },
+      "controls": {
+        "seed": 914214,
+        "dropped": 0,
+        "regular": {
+          "A": {
+            "inserted": 12,
+            "v1": 11,
+            "v1_unmatched": 0,
+            "sidelook": 0,
+            "sidelook_unmatched": 0,
+            "combined": 11,
+            "combined_unmatched": 0,
+            "combined_strict": 11,
+            "combined_strict_unmatched": 0
+          },
+          "B": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 8,
+            "sidelook_unmatched": 0,
+            "combined": 8,
+            "combined_unmatched": 0,
+            "combined_strict": 4,
+            "combined_strict_unmatched": 0
+          },
+          "two_tone": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 12,
+            "sidelook_unmatched": 0,
+            "combined": 12,
+            "combined_unmatched": 0,
+            "combined_strict": 3,
+            "combined_strict_unmatched": 0
+          }
+        },
+        "small": {
+          "A": {
+            "inserted": 12,
+            "v1": 7,
+            "v1_unmatched": 0,
+            "sidelook": 0,
+            "sidelook_unmatched": 0,
+            "combined": 7,
+            "combined_unmatched": 0,
+            "combined_strict": 7,
+            "combined_strict_unmatched": 0
+          },
+          "B": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 7,
+            "sidelook_unmatched": 0,
+            "combined": 7,
+            "combined_unmatched": 0,
+            "combined_strict": 3,
+            "combined_strict_unmatched": 0
+          },
+          "two_tone": {
+            "inserted": 12,
+            "v1": 0,
+            "v1_unmatched": 0,
+            "sidelook": 11,
+            "sidelook_unmatched": 0,
+            "combined": 11,
+            "combined_unmatched": 0,
+            "combined_strict": 4,
+            "combined_strict_unmatched": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "N10-15",
+      "Left": {
+        "counts": {
+          "proposed": 171,
+          "tested": 157,
+          "masked_or_border": 14,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 188,
+          "tested": 129,
+          "masked_or_border": 59,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      }
+    },
+    {
+      "id": "N10-16",
+      "Left": {
+        "counts": {
+          "proposed": 257,
+          "tested": 7,
+          "masked_or_border": 250,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      },
+      "Right": {
+        "counts": {
+          "proposed": 8,
+          "tested": 6,
+          "masked_or_border": 2,
+          "before_nms": 0,
+          "retained": 0
+        },
+        "additional": 0,
+        "strict": [],
+        "rejected": []
+      }
+    }
+  ]
+}

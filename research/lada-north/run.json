@@ -1,0 +1,1815 @@
+{
+  "sources": {
+    "Left": {
+      "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Venus_Magellan_LeftLook_mosaic_global_75m.tif",
+      "etag": "\"f242b14ace35ace3f9c81422c9c1a2ee-6979\"",
+      "transform": [
+        75,
+        0,
+        -19009775.9367,
+        0,
+        -75,
+        8871191.6025,
+        0,
+        0,
+        1
+      ]
+    },
+    "Right": {
+      "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Venus_Magellan_RightLook_mosaic_global_75m.tif",
+      "etag": "\"d2976c39160f255d1ac9f19b64d5a492-6979\"",
+      "transform": [
+        75,
+        0,
+        -19009775.9367,
+        0,
+        -75,
+        8871191.6025,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "thresholds": {
+    "pyramid": 0.65,
+    "grid": 0.65
+  },
+  "summary": {
+    "search": {
+      "fields": 8,
+      "valid": 9437184,
+      "tested": 44939,
+      "proposals": 11,
+      "hits": 0,
+      "untestable": 0,
+      "repeated": 0
+    },
+    "control": {
+      "fields": 8,
+      "valid": 9424128,
+      "tested": 51524,
+      "proposals": 15,
+      "hits": 1,
+      "untestable": 0,
+      "repeated": 0
+    },
+    "known": {
+      "fields": 2,
+      "valid": 2360055,
+      "tested": 3366,
+      "proposals": 12,
+      "hits": 0,
+      "untestable": 0,
+      "repeated": 0
+    }
+  },
+  "hits": [
+    {
+      "scene": "LN04",
+      "x": 156.5,
+      "y": 568.5,
+      "side_px": 23,
+      "deg": 47.947,
+      "via": "interior",
+      "score": 0.65517,
+      "explained": 0.66973,
+      "edge_min": 0.65517,
+      "diagonal_min": 0.9,
+      "adjacent_dn": 16.36527,
+      "tier": 1,
+      "kind": "pyramid",
+      "lat": -50.403984,
+      "lon_e": 12.533587,
+      "side_km": 1.725,
+      "opposite_score": 0
+    }
+  ],
+  "scenes": [
+    {
+      "id": "PIA00083",
+      "group": "known",
+      "window": [
+        359703,
+        105225,
+        1556,
+        768
+      ],
+      "shape": [
+        768,
+        1537
+      ],
+      "looks": [
+        "Right",
+        "Left"
+      ],
+      "sha256": [
+        "49289dc646d6d15eeb5e7a9474586608b5e0daadd906026eb768149b3ba94a2a",
+        "b5c6f03f7d3df8e63e211a2f191473362524d46211efc5d0eb1b3cef64b5d614"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 7,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 1180416,
+      "counts": {
+        "pixels": 1180416,
+        "valid": 1180409,
+        "pyramid": {
+          "contours": 0,
+          "centres": 701,
+          "tested": 2059,
+          "masked_or_border": 157,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1336.5,
+            "y": 392.5,
+            "side_px": 20,
+            "deg": 23.727,
+            "via": "interior",
+            "score": 0.55172,
+            "explained": 0.62732,
+            "edge_min": 0.55172,
+            "diagonal_min": 0.8,
+            "adjacent_dn": 18.3143,
+            "lat": 8.993871,
+            "lon_e": 76.408232,
+            "side_km": 1.5,
+            "opposite_score": 0.0928
+          }
+        },
+        "grid": {
+          "proposals": 2,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": {
+            "x": 1136.033,
+            "y": 268.049,
+            "width_px": 128,
+            "height_px": 144,
+            "side_px": 144,
+            "deg": 30,
+            "score": 0,
+            "min_dn": -11.45,
+            "support": 0,
+            "line_dn": -2.988,
+            "lat": 9.082251,
+            "lon_e": 76.264108,
+            "side_km": 10.8,
+            "opposite_score": 0
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": []
+    },
+    {
+      "id": "PIA00106",
+      "group": "known",
+      "window": [
+        19649,
+        116631,
+        1536,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Right",
+        "Left"
+      ],
+      "sha256": [
+        "02c60b072ef2bd77186d4394c41f12f9a236ac8bf6a098a0a48420a4133c1a19",
+        "21cb28d12d37e163c90b9aaecbf31e45ccf154e0c9f7b1174c6af6765e09ccbb"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 2,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 1179648,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179646,
+        "pyramid": {
+          "contours": 0,
+          "centres": 552,
+          "tested": 1307,
+          "masked_or_border": 424,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 446.5,
+            "y": 120.5,
+            "side_px": 23,
+            "deg": 31.489,
+            "via": "interior",
+            "score": 0.51146,
+            "explained": 0.51146,
+            "edge_min": 0.51724,
+            "diagonal_min": 0.7,
+            "adjacent_dn": 13.65401,
+            "lat": 1.08694,
+            "lon_e": 194.271404,
+            "side_km": 1.725,
+            "opposite_score": 0
+          }
+        },
+        "grid": {
+          "proposals": 10,
+          "refinements": 0,
+          "masked_or_border": 1,
+          "best": {
+            "x": 1162.5,
+            "y": 452.5,
+            "width_px": 148,
+            "height_px": 68,
+            "side_px": 148,
+            "deg": 0,
+            "score": 0,
+            "min_dn": -5.105,
+            "support": 0.07692,
+            "line_dn": 1.679,
+            "lat": 0.851167,
+            "lon_e": 194.77988,
+            "side_km": 11.1,
+            "opposite_score": 0
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": []
+    },
+    {
+      "id": "LN01",
+      "group": "search",
+      "window": [
+        263658,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "e990d18ae80eb5b78fe0900b7cdbd527d9b4d8eec86e34d8b5ddc6bca3c0da70",
+        "237dcf8c97466cd8ffb43dbee6e6452bf502edcbf5903e42d24f358c4a6d9ab0"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 414404,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 765244,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 1052,
+          "tested": 2950,
+          "masked_or_border": 528,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1466.5,
+            "y": 426.5,
+            "side_px": 20,
+            "deg": 24.479,
+            "via": "interior",
+            "score": 0.58687,
+            "explained": 0.58687,
+            "edge_min": 0.65517,
+            "diagonal_min": 0.7,
+            "adjacent_dn": 22.53775,
+            "lat": -50.303142,
+            "lon_e": 8.869464,
+            "side_km": 1.5,
+            "opposite_score": 0
+          }
+        },
+        "grid": {
+          "proposals": 2,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": {
+            "x": 1469.655,
+            "y": 417.386,
+            "width_px": 68,
+            "height_px": 36,
+            "side_px": 68,
+            "deg": 15,
+            "score": 0,
+            "min_dn": -12.104,
+            "support": 0,
+            "line_dn": 2.067,
+            "lat": -50.296669,
+            "lon_e": 8.87297,
+            "side_km": 5.1,
+            "opposite_score": 0
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 10,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 12,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN02",
+      "group": "control",
+      "window": [
+        266061,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "bc32154d4d31a7d485f13a4869100b6b7e0db6a01390867e2c778f06bbd52cf9",
+        "5054321891c0307f523d2dad09f08f79d6a15446db9b4c2fb6095e4c21008782"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 1233,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 1178415,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 3109,
+          "tested": 8951,
+          "masked_or_border": 1159,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 580.5,
+            "y": 550.5,
+            "side_px": 20,
+            "deg": 31.181,
+            "via": "interior",
+            "score": 0.55172,
+            "explained": 0.58814,
+            "edge_min": 0.55172,
+            "diagonal_min": 0.6,
+            "adjacent_dn": 11.62126,
+            "lat": -50.391202,
+            "lon_e": 9.591623,
+            "side_km": 1.5,
+            "opposite_score": 0
+          }
+        },
+        "grid": {
+          "proposals": 0,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": null,
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 6,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 12,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN03",
+      "group": "search",
+      "window": [
+        268464,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "087677d9f40616b725e3b8025fa39c463b1631a04cc40da49e30dc506e8b0068",
+        "3a9b8179666af102c7b6f2873911ef758987b48bde34b1ac1016a58b8866aeef"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 8235,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 1171413,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 1,
+          "centres": 3626,
+          "tested": 10343,
+          "masked_or_border": 1539,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 822.5,
+            "y": 572.5,
+            "side_px": 23,
+            "deg": 58.65,
+            "via": "interior",
+            "score": 0.57155,
+            "explained": 0.57155,
+            "edge_min": 0.58621,
+            "diagonal_min": 0.7,
+            "adjacent_dn": 17.90995,
+            "lat": -50.406825,
+            "lon_e": 11.567005,
+            "side_km": 1.725,
+            "opposite_score": 0.08679
+          }
+        },
+        "grid": {
+          "proposals": 4,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": {
+            "x": 1251.162,
+            "y": 349.895,
+            "width_px": 160,
+            "height_px": 44,
+            "side_px": 160,
+            "deg": 20,
+            "score": 0,
+            "min_dn": -15.512,
+            "support": 0,
+            "line_dn": -1.19,
+            "lat": -50.24874,
+            "lon_e": 12.043254,
+            "side_km": 12,
+            "opposite_score": 0
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 6,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 11,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN04",
+      "group": "control",
+      "window": [
+        270867,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "fb76622760cc651db7829d61e95cb94bd394916936df44cad2bd428bd5b42a10",
+        "2cfe7f13e31e4e5f3e3f83a14241d27fdaca5c60be6960f11844a04c5e773711"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 2070,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 1177578,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 4343,
+          "tested": 12251,
+          "masked_or_border": 1817,
+          "before_nms": 1,
+          "retained": 1,
+          "best": {
+            "x": 210.5,
+            "y": 484.5,
+            "side_px": 23,
+            "deg": 55.458,
+            "via": "interior",
+            "score": 0.62069,
+            "explained": 0.66381,
+            "edge_min": 0.62069,
+            "diagonal_min": 0.8,
+            "adjacent_dn": 26.92271,
+            "lat": -50.344331,
+            "lon_e": 12.593581,
+            "side_km": 1.725,
+            "opposite_score": 0
+          }
+        },
+        "grid": {
+          "proposals": 14,
+          "refinements": 0,
+          "masked_or_border": 3,
+          "best": {
+            "x": 176.319,
+            "y": 425.6,
+            "width_px": 112,
+            "height_px": 152,
+            "side_px": 152,
+            "deg": 25,
+            "score": 0,
+            "min_dn": -8.197,
+            "support": 0,
+            "line_dn": -0.205,
+            "lat": -50.302502,
+            "lon_e": 12.555606,
+            "side_km": 11.4,
+            "opposite_score": 0
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [
+        {
+          "x": 156.5,
+          "y": 568.5,
+          "side_px": 23,
+          "deg": 47.947,
+          "via": "interior",
+          "score": 0.65517,
+          "explained": 0.66973,
+          "edge_min": 0.65517,
+          "diagonal_min": 0.9,
+          "adjacent_dn": 16.36527,
+          "tier": 1,
+          "kind": "pyramid",
+          "lat": -50.403984,
+          "lon_e": 12.533587,
+          "side_km": 1.725,
+          "opposite_score": 0
+        }
+      ],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 6,
+          "unmatched": 1
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 10,
+          "unmatched": 1
+        }
+      ]
+    },
+    {
+      "id": "LN05",
+      "group": "search",
+      "window": [
+        273270,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "b5706b9cc924b66ed92cdfa8094c70865be149c13b1e8bcb45b798fdc318eee7",
+        "f6bd35e8dcc7108527c89f7c7ba53414b2ad41d2dc09d997905647e240f06323"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 12470,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 1167178,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 1,
+          "centres": 4627,
+          "tested": 13151,
+          "masked_or_border": 1844,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1412.5,
+            "y": 602.5,
+            "side_px": 20,
+            "deg": 13.706,
+            "via": "interior",
+            "score": 0.59219,
+            "explained": 0.59219,
+            "edge_min": 0.65517,
+            "diagonal_min": 0.6,
+            "adjacent_dn": 13.95494,
+            "lat": -50.42813,
+            "lon_e": 15.635536,
+            "side_km": 1.5,
+            "opposite_score": 0.1
+          }
+        },
+        "grid": {
+          "proposals": 5,
+          "refinements": 0,
+          "masked_or_border": 4,
+          "best": {
+            "x": 1197.421,
+            "y": 284.505,
+            "width_px": 72,
+            "height_px": 36,
+            "side_px": 72,
+            "deg": 45,
+            "score": 0,
+            "min_dn": -1.735,
+            "support": 0.07692,
+            "line_dn": 1.013,
+            "lat": -50.202302,
+            "lon_e": 15.39658,
+            "side_km": 5.4,
+            "opposite_score": 0
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 5,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 11,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN06",
+      "group": "control",
+      "window": [
+        275673,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "95dd6cae5e20c4ce4547e1fca36543683d532f54c447d69def1b077ec59a75b9",
+        "1a2d903bb09e6aabfb3cbab6345402d0b706bbe03d0eb11db0ed522b0765c8a8"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 4465,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 1175183,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 1399,
+          "tested": 3917,
+          "masked_or_border": 715,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 24.5,
+            "y": 404.5,
+            "side_px": 20,
+            "deg": 83.139,
+            "via": "interior",
+            "score": 0.48276,
+            "explained": 0.50632,
+            "edge_min": 0.48276,
+            "diagonal_min": 0.5,
+            "adjacent_dn": 9.81037,
+            "lat": -50.287518,
+            "lon_e": 15.799966,
+            "side_km": 1.5,
+            "opposite_score": 0.07252
+          }
+        },
+        "grid": {
+          "proposals": 0,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": null,
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 10,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 10,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN07",
+      "group": "search",
+      "window": [
+        278076,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "38d093d4c4fc78ab0fbc36f8854f55c065d01e9664a353bb1cccd3220f435987",
+        "84e95b405dab7c4365cfa0ff4c0259a45626a4e0ac8e470daaef11f8c908479b"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 4982,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 1174666,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 2097,
+          "tested": 6124,
+          "masked_or_border": 775,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1348.5,
+            "y": 728.5,
+            "side_px": 20,
+            "deg": 54.068,
+            "via": "interior",
+            "score": 0.48406,
+            "explained": 0.48406,
+            "edge_min": 0.58621,
+            "diagonal_min": 0.6,
+            "adjacent_dn": 10.61305,
+            "lat": -50.51761,
+            "lon_e": 18.977464,
+            "side_km": 1.5,
+            "opposite_score": 0
+          }
+        },
+        "grid": {
+          "proposals": 0,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": null,
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 8,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 12,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN08",
+      "group": "control",
+      "window": [
+        280479,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "30f760e254c546b0398bcaf71899cb268a277dea8c12989c70f8a15790ca2dd7",
+        "0c23fb1f9580e610e528eba6ffc2bbffda4ab229633375082ad7ca57229cfb73"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 5205,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 1174443,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 1969,
+          "tested": 5663,
+          "masked_or_border": 744,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 366.5,
+            "y": 470.5,
+            "side_px": 26,
+            "deg": 66.451,
+            "via": "interior",
+            "score": 0.5,
+            "explained": 0.51534,
+            "edge_min": 0.55172,
+            "diagonal_min": 0.5,
+            "adjacent_dn": 10.26233,
+            "lat": -50.334389,
+            "lon_e": 19.592966,
+            "side_km": 1.95,
+            "opposite_score": 0
+          }
+        },
+        "grid": {
+          "proposals": 0,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": null,
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 10,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 12,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN09",
+      "group": "search",
+      "window": [
+        282882,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "19456dbf0b6dac84fdc6a7d00e7ba22402d90ca42baea746dac8ae0a04e0694b",
+        "66876ec37b385d707c459acd9443e42ce7910cc2526bd700448a831eb687b037"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 5802,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 1173846,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 1660,
+          "tested": 4873,
+          "masked_or_border": 462,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1190.5,
+            "y": 206.5,
+            "side_px": 20,
+            "deg": 34.602,
+            "via": "interior",
+            "score": 0.55172,
+            "explained": 0.62089,
+            "edge_min": 0.55172,
+            "diagonal_min": 1,
+            "adjacent_dn": 17.26302,
+            "lat": -50.146906,
+            "lon_e": 22.214957,
+            "side_km": 1.5,
+            "opposite_score": 0.00228
+          }
+        },
+        "grid": {
+          "proposals": 0,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": null,
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 7,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 11,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN10",
+      "group": "control",
+      "window": [
+        285285,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "39f706bcb070fb1216425b28d4ecde4fe65467006e5db9d24ad6f5cdbdcb84d8",
+        "7c1b616bead7ad3211cf6cc13a6cb00b4d7c79d6c05894b70abde402fddcb1e5"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 3344,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 1176304,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 1698,
+          "tested": 4782,
+          "masked_or_border": 723,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 78.5,
+            "y": 316.5,
+            "side_px": 26,
+            "deg": 24.179,
+            "via": "interior",
+            "score": 0.5,
+            "explained": 0.51666,
+            "edge_min": 0.58621,
+            "diagonal_min": 0.5,
+            "adjacent_dn": 20.36437,
+            "lat": -50.225024,
+            "lon_e": 22.686027,
+            "side_km": 1.95,
+            "opposite_score": 0
+          }
+        },
+        "grid": {
+          "proposals": 0,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": null,
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 10,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 12,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN11",
+      "group": "search",
+      "window": [
+        287688,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "fdf12861cbf06e579a195139f45d756f78ec70593328716044b29433f92a1248",
+        "9274c12b7dda476e458f597ce12b5dcc8832d440a4f979b25e172425a0a3b9f1"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 12403,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 1167245,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 207,
+          "tested": 578,
+          "masked_or_border": 105,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 216.5,
+            "y": 368.5,
+            "side_px": 20,
+            "deg": 33.443,
+            "via": "interior",
+            "score": 0.4,
+            "explained": 0.49767,
+            "edge_min": 0.48276,
+            "diagonal_min": 0.4,
+            "adjacent_dn": 16.8171,
+            "lat": -50.261952,
+            "lon_e": 24.545864,
+            "side_km": 1.5,
+            "opposite_score": 0.0109
+          }
+        },
+        "grid": {
+          "proposals": 0,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": null,
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 12,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 12,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN12",
+      "group": "control",
+      "window": [
+        290091,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "efe206c19d2dd775908c4120168528684c77fbaac3085c684d642bc031858ba7",
+        "b8198b0eff697c917fcb828b18842fd4da7da2cee86b3e18fdaded394fb1481e"
+      ],
+      "masks": [
+        {
+          "cols": [
+            753,
+            754,
+            806
+          ],
+          "rows": [],
+          "void": 0,
+          "excluded": 13056
+        },
+        {
+          "cols": [
+            848,
+            1301,
+            1302,
+            1303,
+            1310,
+            1311,
+            1312,
+            1313
+          ],
+          "rows": [],
+          "void": 11760,
+          "excluded": 21504
+        }
+      ],
+      "opposite_valid": 1146384,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1166592,
+        "pyramid": {
+          "contours": 0,
+          "centres": 1662,
+          "tested": 3802,
+          "masked_or_border": 1619,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1376.5,
+            "y": 674.5,
+            "side_px": 20,
+            "deg": 88.341,
+            "via": "interior",
+            "score": 0.48989,
+            "explained": 0.48989,
+            "edge_min": 0.55172,
+            "diagonal_min": 0.5,
+            "adjacent_dn": 28.19249,
+            "lat": -50.479261,
+            "lon_e": 27.541156,
+            "side_km": 1.5,
+            "opposite_score": 0.06408
+          }
+        },
+        "grid": {
+          "proposals": 0,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": null,
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 6,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 12,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN13",
+      "group": "search",
+      "window": [
+        292494,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "7d03356f6b661a103f069edb3b35e3caa412d6f4829676f2b6585729e49a02aa",
+        "e41ab1d49abc4a72dbffb4f8ee7dfeb54be48350454cdcce1d47aa59b0f394a2"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 922099,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 257549,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 276,
+          "tested": 789,
+          "masked_or_border": 101,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1204.5,
+            "y": 526.5,
+            "side_px": 23,
+            "deg": 67.121,
+            "via": "interior",
+            "score": 0.4,
+            "explained": 0.52297,
+            "edge_min": 0.48276,
+            "diagonal_min": 0.4,
+            "adjacent_dn": 10.48978,
+            "lat": -50.374158,
+            "lon_e": 29.056578,
+            "side_km": 1.725,
+            "opposite_score": null
+          }
+        },
+        "grid": {
+          "proposals": 0,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": null,
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 11,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 12,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN14",
+      "group": "control",
+      "window": [
+        294897,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "555f7b2187c1673e0c396e72972d0d8f69386f96376d630f1022d3a80c13deaf",
+        "5ead41ab677abae1cbcf9f6abdbafc8732969d0d416cf845a8be964cceff37a2"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 1179648,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 0,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 2225,
+          "tested": 6331,
+          "masked_or_border": 811,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 488.5,
+            "y": 640.5,
+            "side_px": 23,
+            "deg": 20.537,
+            "via": "interior",
+            "score": 0.6,
+            "explained": 0.66644,
+            "edge_min": 0.62069,
+            "diagonal_min": 0.6,
+            "adjacent_dn": 22.80591,
+            "lat": -50.455116,
+            "lon_e": 29.967609,
+            "side_km": 1.725,
+            "opposite_score": null
+          }
+        },
+        "grid": {
+          "proposals": 1,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": {
+            "x": 1055.657,
+            "y": 434.397,
+            "width_px": 36,
+            "height_px": 52,
+            "side_px": 52,
+            "deg": 30,
+            "score": 0,
+            "min_dn": -9.339,
+            "support": 0,
+            "line_dn": 5.683,
+            "lat": -50.30875,
+            "lon_e": 30.597728,
+            "side_km": 3.9,
+            "opposite_score": null
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 7,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 12,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN15",
+      "group": "search",
+      "window": [
+        297300,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "8a9494762ef14db54bc73d7772530ceaf210d8ca9f76c933d91a67ed7069253c",
+        "5ead41ab677abae1cbcf9f6abdbafc8732969d0d416cf845a8be964cceff37a2"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 1179648,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 0,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 2126,
+          "tested": 6131,
+          "masked_or_border": 632,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 138.5,
+            "y": 338.5,
+            "side_px": 40,
+            "deg": 49.474,
+            "via": "interior",
+            "score": 0.48944,
+            "explained": 0.48944,
+            "edge_min": 0.51724,
+            "diagonal_min": 0.5,
+            "adjacent_dn": 14.9712,
+            "lat": -50.240647,
+            "lon_e": 31.285271,
+            "side_km": 3,
+            "opposite_score": null
+          }
+        },
+        "grid": {
+          "proposals": 0,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": null,
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 7,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 12,
+          "unmatched": 0
+        }
+      ]
+    },
+    {
+      "id": "LN16",
+      "group": "control",
+      "window": [
+        299703,
+        188689,
+        2403,
+        768
+      ],
+      "shape": [
+        768,
+        1536
+      ],
+      "looks": [
+        "Left",
+        "Right"
+      ],
+      "sha256": [
+        "b3c0815db48b2b218824cddf1b6bd3021b11a9564d082cb1a0b0c1606fc2343e",
+        "5ead41ab677abae1cbcf9f6abdbafc8732969d0d416cf845a8be964cceff37a2"
+      ],
+      "masks": [
+        {
+          "cols": [],
+          "rows": [],
+          "void": 0,
+          "excluded": 0
+        },
+        {
+          "cols": [],
+          "rows": [],
+          "void": 1179648,
+          "excluded": 0
+        }
+      ],
+      "opposite_valid": 0,
+      "counts": {
+        "pixels": 1179648,
+        "valid": 1179648,
+        "pyramid": {
+          "contours": 0,
+          "centres": 2099,
+          "tested": 5827,
+          "masked_or_border": 865,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1450.5,
+            "y": 318.5,
+            "side_px": 26,
+            "deg": 44.338,
+            "via": "interior",
+            "score": 0.5,
+            "explained": 0.63642,
+            "edge_min": 0.51724,
+            "diagonal_min": 0.5,
+            "adjacent_dn": 17.95659,
+            "lat": -50.226444,
+            "lon_e": 34.449437,
+            "side_km": 1.95,
+            "opposite_score": null
+          }
+        },
+        "grid": {
+          "proposals": 0,
+          "refinements": 0,
+          "masked_or_border": 0,
+          "best": null,
+          "before_nms": 0,
+          "retained": 0
+        }
+      },
+      "hits": [],
+      "injections": [
+        {
+          "dn": 20,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 10,
+          "unmatched": 0
+        },
+        {
+          "dn": 40,
+          "attempted": 12,
+          "valid": 12,
+          "matched": 12,
+          "unmatched": 0
+        }
+      ]
+    }
+  ]
+}

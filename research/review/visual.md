@@ -71,3 +71,9 @@ Im 310-m-Szenario befinden sich 17 der 32 markierten Punkte auf oder über dem M
 ## B078-224 · Zwei ähnliche Sicheln
 
 Acht weitere [Linksbilder](runs/visual/B078-224-eb38a0bf35b6cd13.json) ergänzen die erste Sichtung. Vier Stellen blieben nach der Detailprüfung offen. Der Rechtsblick fehlt durchgehend. Im [Vergleich von V078-228](../survey/B078-224.md) ist eine ähnliche Sichel im Stereomosaik versetzt zu sehen. Bei der zweiten Sichel in V078-231 fehlt das Stereobild am markierten Ort. Die beiden Stellen bleiben getrennt. Das [Register](visual.json) umfasst nun 266 Ansichten und 36 Hinweise in 31 Fenstern.
+
+## B078-232 · Ist der Bogen noch da?
+
+![Zwei Ausschnitte von V078-238 mit einem hellen Bogen zwischen schrägen Bändern](../../site/media/radar/B078-232-238.svg)
+
+Vergleiche zuerst die Enden mit dem Innenfeld. In [V078-238](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A1a00391e#radar) stimmen die Bildausschnitte nach der Verschiebung besser überein. Dennoch ist eine Spitze dunkler als die Mitte. Öffne anschließend [V078-234](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Acdf915e8#radar) und schalte **Versatz anzeigen** ein. Dort sind beide Spitzen und der Rand heller als die Mitte. Die [vier vorab markierten Bögen](../survey/B078-232.md) zeigen, warum wir die Gegenprobe auf das beschriebene Merkmal zuschneiden und fehlende Vergleichsdaten getrennt zählen.

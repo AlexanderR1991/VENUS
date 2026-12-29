@@ -1,0 +1,159 @@
+{
+  "id": "N20-03",
+  "window": [
+    466138,
+    80368,
+    1635,
+    160
+  ],
+  "sha256": "8f5e45aac79e8ee4edc66f137d472e949dd9c29a8dc374617c11ad0d6618cce4",
+  "hit": {
+    "x": 48.5,
+    "y": 476.5,
+    "side_px": 20,
+    "deg": 53.903,
+    "via": "interior",
+    "score": 0.68966,
+    "explained": 0.74111,
+    "edge_min": 0.68966,
+    "diagonal_min": 0.7,
+    "adjacent_dn": 14.21705,
+    "tier": 1,
+    "kind": "pyramid",
+    "lat": 19.9339,
+    "lon_e": 151.070023,
+    "side_km": 1.5,
+    "opposite_score": null
+  },
+  "valid": 228846,
+  "central": null,
+  "tested": 0,
+  "passed": 0,
+  "shifts": [
+    {
+      "dx": -2,
+      "dy": -2,
+      "score": null
+    },
+    {
+      "dx": -1,
+      "dy": -2,
+      "score": null
+    },
+    {
+      "dx": 0,
+      "dy": -2,
+      "score": null
+    },
+    {
+      "dx": 1,
+      "dy": -2,
+      "score": null
+    },
+    {
+      "dx": 2,
+      "dy": -2,
+      "score": null
+    },
+    {
+      "dx": -2,
+      "dy": -1,
+      "score": null
+    },
+    {
+      "dx": -1,
+      "dy": -1,
+      "score": null
+    },
+    {
+      "dx": 0,
+      "dy": -1,
+      "score": null
+    },
+    {
+      "dx": 1,
+      "dy": -1,
+      "score": null
+    },
+    {
+      "dx": 2,
+      "dy": -1,
+      "score": null
+    },
+    {
+      "dx": -2,
+      "dy": 0,
+      "score": null
+    },
+    {
+      "dx": -1,
+      "dy": 0,
+      "score": null
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "score": null
+    },
+    {
+      "dx": 1,
+      "dy": 0,
+      "score": null
+    },
+    {
+      "dx": 2,
+      "dy": 0,
+      "score": null
+    },
+    {
+      "dx": -2,
+      "dy": 1,
+      "score": null
+    },
+    {
+      "dx": -1,
+      "dy": 1,
+      "score": null
+    },
+    {
+      "dx": 0,
+      "dy": 1,
+      "score": null
+    },
+    {
+      "dx": 1,
+      "dy": 1,
+      "score": null
+    },
+    {
+      "dx": 2,
+      "dy": 1,
+      "score": null
+    },
+    {
+      "dx": -2,
+      "dy": 2,
+      "score": null
+    },
+    {
+      "dx": -1,
+      "dy": 2,
+      "score": null
+    },
+    {
+      "dx": 0,
+      "dy": 2,
+      "score": null
+    },
+    {
+      "dx": 1,
+      "dy": 2,
+      "score": null
+    },
+    {
+      "dx": 2,
+      "dy": 2,
+      "score": null
+    }
+  ]
+}

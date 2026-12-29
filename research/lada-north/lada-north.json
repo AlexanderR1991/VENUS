@@ -1,0 +1,178 @@
+[
+  {
+    "id": "LN01",
+    "window": [
+      263658,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "e990d18ae80eb5b78fe0900b7cdbd527d9b4d8eec86e34d8b5ddc6bca3c0da70",
+    "Right": "237dcf8c97466cd8ffb43dbee6e6452bf502edcbf5903e42d24f358c4a6d9ab0"
+  },
+  {
+    "id": "LN02",
+    "window": [
+      266061,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "bc32154d4d31a7d485f13a4869100b6b7e0db6a01390867e2c778f06bbd52cf9",
+    "Right": "5054321891c0307f523d2dad09f08f79d6a15446db9b4c2fb6095e4c21008782"
+  },
+  {
+    "id": "LN03",
+    "window": [
+      268464,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "087677d9f40616b725e3b8025fa39c463b1631a04cc40da49e30dc506e8b0068",
+    "Right": "3a9b8179666af102c7b6f2873911ef758987b48bde34b1ac1016a58b8866aeef"
+  },
+  {
+    "id": "LN04",
+    "window": [
+      270867,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "fb76622760cc651db7829d61e95cb94bd394916936df44cad2bd428bd5b42a10",
+    "Right": "2cfe7f13e31e4e5f3e3f83a14241d27fdaca5c60be6960f11844a04c5e773711"
+  },
+  {
+    "id": "LN05",
+    "window": [
+      273270,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "b5706b9cc924b66ed92cdfa8094c70865be149c13b1e8bcb45b798fdc318eee7",
+    "Right": "f6bd35e8dcc7108527c89f7c7ba53414b2ad41d2dc09d997905647e240f06323"
+  },
+  {
+    "id": "LN06",
+    "window": [
+      275673,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "95dd6cae5e20c4ce4547e1fca36543683d532f54c447d69def1b077ec59a75b9",
+    "Right": "1a2d903bb09e6aabfb3cbab6345402d0b706bbe03d0eb11db0ed522b0765c8a8"
+  },
+  {
+    "id": "LN07",
+    "window": [
+      278076,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "38d093d4c4fc78ab0fbc36f8854f55c065d01e9664a353bb1cccd3220f435987",
+    "Right": "84e95b405dab7c4365cfa0ff4c0259a45626a4e0ac8e470daaef11f8c908479b"
+  },
+  {
+    "id": "LN08",
+    "window": [
+      280479,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "30f760e254c546b0398bcaf71899cb268a277dea8c12989c70f8a15790ca2dd7",
+    "Right": "0c23fb1f9580e610e528eba6ffc2bbffda4ab229633375082ad7ca57229cfb73"
+  },
+  {
+    "id": "LN09",
+    "window": [
+      282882,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "19456dbf0b6dac84fdc6a7d00e7ba22402d90ca42baea746dac8ae0a04e0694b",
+    "Right": "66876ec37b385d707c459acd9443e42ce7910cc2526bd700448a831eb687b037"
+  },
+  {
+    "id": "LN10",
+    "window": [
+      285285,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "39f706bcb070fb1216425b28d4ecde4fe65467006e5db9d24ad6f5cdbdcb84d8",
+    "Right": "7c1b616bead7ad3211cf6cc13a6cb00b4d7c79d6c05894b70abde402fddcb1e5"
+  },
+  {
+    "id": "LN11",
+    "window": [
+      287688,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "fdf12861cbf06e579a195139f45d756f78ec70593328716044b29433f92a1248",
+    "Right": "9274c12b7dda476e458f597ce12b5dcc8832d440a4f979b25e172425a0a3b9f1"
+  },
+  {
+    "id": "LN12",
+    "window": [
+      290091,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "efe206c19d2dd775908c4120168528684c77fbaac3085c684d642bc031858ba7",
+    "Right": "b8198b0eff697c917fcb828b18842fd4da7da2cee86b3e18fdaded394fb1481e"
+  },
+  {
+    "id": "LN13",
+    "window": [
+      292494,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "7d03356f6b661a103f069edb3b35e3caa412d6f4829676f2b6585729e49a02aa",
+    "Right": "e41ab1d49abc4a72dbffb4f8ee7dfeb54be48350454cdcce1d47aa59b0f394a2"
+  },
+  {
+    "id": "LN14",
+    "window": [
+      294897,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "555f7b2187c1673e0c396e72972d0d8f69386f96376d630f1022d3a80c13deaf",
+    "Right": "5ead41ab677abae1cbcf9f6abdbafc8732969d0d416cf845a8be964cceff37a2"
+  },
+  {
+    "id": "LN15",
+    "window": [
+      297300,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "8a9494762ef14db54bc73d7772530ceaf210d8ca9f76c933d91a67ed7069253c",
+    "Right": "5ead41ab677abae1cbcf9f6abdbafc8732969d0d416cf845a8be964cceff37a2"
+  },
+  {
+    "id": "LN16",
+    "window": [
+      299703,
+      188689,
+      2403,
+      768
+    ],
+    "Left": "b3c0815db48b2b218824cddf1b6bd3021b11a9564d082cb1a0b0c1606fc2343e",
+    "Right": "5ead41ab677abae1cbcf9f6abdbafc8732969d0d416cf845a8be964cceff37a2"
+  }
+]

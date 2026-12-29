@@ -4,6 +4,11 @@ import json
 import shutil
 from pathlib import Path
 
+if __package__:
+    from . import atlas_findings
+else:
+    import atlas_findings
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "site/media/radar/context.json"
 
@@ -94,12 +99,13 @@ def directions():
 
 def build():
     layers = {
+        "finding": atlas_findings.build(),
         "pyramid": sorted(pyramids(), key=lambda p: -p["score"]),
         "coast": sorted(coasts(), key=lambda p: -sum(p["pass"])),
         "direction": list(directions()),
     }
     for kind, points in layers.items():
-        if not points or len({p["id"] for p in points}) != len(points):
+        if (not points and kind != "finding") or len({p["id"] for p in points}) != len(points):
             raise ValueError(f"Empty layer or duplicate IDs in {kind}")
         for p in points:
             if not (-90 <= p["lat"] <= 90 and 0 <= p["lon"] < 360):

@@ -520,7 +520,7 @@ const venusTerrain=(async function(){
     rightButton.onclick=()=>{crossRight=!crossRight;drawCross()};
     const read=async name=>{
       try{
-        const response=await fetch("media/radar/"+name+".json");
+        const response=await fetch("media/radar/"+name+".json",name==="context"?{cache:"no-cache"}:{});
         if(response.ok)return await response.json();
       }catch(error){console.warn(name,error)}
       return {};
@@ -587,6 +587,21 @@ const venusTerrain=(async function(){
         r.setMode(mode);
         atlas.open(r.key);
         $("research-panel").querySelector('[data-pose="'+r.mode+'"]')?.focus({preventScroll:true});
+      };
+    }
+    const findings=$("focus-findings");
+    const first=records.find(r=>r.kind==="finding");
+    if(findings&&first){
+      const params=new URLSearchParams({punkt:first.key,view:"1",layers:"finding",centre:[first.lat,+normal(first.lon).toFixed(6)].join(",")});
+      findings.href="?"+params+"#radar";
+      findings.querySelector("span").textContent=context.finding.length;
+      findings.hidden=false;
+      findings.onclick=e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();
+        history.pushState(null,"",findings.href);
+        atlas.only("finding",first.key);
+        $("radar").scrollIntoView({block:"start"});
       };
     }
     const focusPyramid=(id,mode)=>{
@@ -751,7 +766,7 @@ const venusTerrain=(async function(){
 // A missing research summary must never delay or disable the globe.
 (async function showScanProgress(){
   try{
-    const response=await fetch("media/radar/scan-progress.json");
+    const response=await fetch("media/radar/scan-progress.json", {cache:"no-cache"});
     if(!response.ok)return;
     const {method,percent,areaKm2,windows}=await response.json();
     if(method!=="pyramid-grid-v1"||!Number.isFinite(percent)||percent<0||percent>100||

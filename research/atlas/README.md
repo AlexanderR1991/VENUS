@@ -5,6 +5,8 @@ Ein Radarfenster umfasst viele mögliche Orte, Winkel und Größen. Die Auswahl 
 * **Stärkstes Einzelbild.** Welche Schablone fällt in einer Ansicht am meisten auf? Der Gegenwert stammt von derselben Stelle, mit gleicher Seitenlänge und gleichem Winkel. Bei mehreren Treffern über der Schwelle bleiben alle erhalten.
 * **Stärkstes Paar.** Wo stimmen beide Ansichten am besten überein? Für jeden beidseitig prüfbaren Vorschlag zählt der kleinere der beiden Werte. Gewonnen hat die Position mit dem größten dieser Mindestwerte. Beim Umschalten können Ort, Winkel und Größe wechseln.
 
+Die Ebene **Wichtige Befunde** ist anfangs sichtbar. Der [Kartenexport](../../tools/atlas_findings.py) zeigt pro Fenster und Musterart höchstens eine Meldung. Die geraden Reihen, Gitter und Pyramidenformen werden jeweils mit ihrem eigenen Prüfverfahren bewertet. [Auswahl und Nachprüfungen](../survey/#wichtige-befunde-im-atlas)
+
 Eine Null ist ein Messwert. Ein fehlender Gegenwert bleibt offen. Eine punktuelle Nachprüfung eines Einzelbilds erlaubt keine Rangliste aller Paare.
 
 Den bisher höchsten Paarwert der Standardsuche erreicht [V078-199](../survey/B078-192.md) mit 0,47785. Die Schwelle liegt bei 0,65. Im folgenden Beispiel A10 lässt sich gut sehen, wie sich die Lage beim Wechsel vom Einzelbild zum Paar verändert.
@@ -22,16 +24,16 @@ Die beiden Mittelpunkte liegen rund 11,23 km auseinander. Die Koordinaten dienen
 
 ## Welche Fläche lässt sich prüfen?
 
-Die 124 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 782.499 km² gültige Eingangsfläche. Für 96 Fenster wurden beide Richtungen angefordert. Bei zwei davon fehlen rechts sämtliche Daten. In den übrigen 94 Fenstern liegen rund 578.903 km² mit gültigen Messwerten in beiden Ansichten. [Suchregister](../survey/)
+Die 132 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 835.061 km² gültige Eingangsfläche. Für 104 Fenster wurden beide Richtungen angefordert. Bei V078-168, V078-169, V078-206 und V078-207 fehlen rechts sämtliche Daten. In den übrigen 100 Fenstern liegen rund 605.356 km² mit gültigen Messwerten in beiden Ansichten. [Suchregister](../survey/)
 
 Die Pyramidensuche braucht einen vollständigen Rand um den Mittelpunkt. Für eine Schablone mit Seitenlänge `d` in Pixeln verlangt die [Prüfung](../../tools/pyramid_layers.py) einen Radius von `0,93 × d + 2` Pixeln. Für ganzzahlige Pixelzentren runden wir den Radius auf und ziehen diesen Rand an jeder Seite ab.
 
 | Seite | Rand je Seite | Mögliche Zentren, höchstens | Davon beidseitig, höchstens |
 | ---: | ---: | ---: | ---: |
-| 1,5 km | 21 px | 719.406 km² | 545.685 km² |
-| 3 km | 40 px | 663.735 km² | 510.145 km² |
-| 6 km | 77 px | 561.056 km² | 440.052 km² |
-| 12 km | 151 px | 376.985 km² | 301.662 km² |
+| 1,5 km | 21 px | 768.215 km² | 572.119 km² |
+| 3 km | 40 px | 708.813 km² | 536.113 km² |
+| 6 km | 77 px | 599.241 km² | 464.194 km² |
+| 12 km | 151 px | 402.862 km² | 319.571 km² |
 
 Die Werte sind geometrische Obergrenzen für Rasterzentren bei getrennter Auswertung der Fenster. Pro Fenster nehmen wir die kleinere Anzahl aus verbleibenden inneren Zellen und gültigen Zellen. Für beide Richtungen zählen nur gemeinsam gültige Zellen. Jede Zelle steht näherungsweise für 75 × 75 Meter. Die Lage interner Datenlücken ist in den Zählern unbekannt. Auch ihre Umgebung kann für die Prüfung entfallen. Der Detektor schlägt nur einen Teil aller denkbaren Positionen vor. Die Tabelle gibt weder die tatsächlich getestete Fläche noch eine Entdeckungsrate an.
 

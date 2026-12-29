@@ -4,11 +4,11 @@ function planetAtlas(records,scale,lang,onSelect){
   const t=(a,b)=>lang==="de"?a:b;
   const names={
     radar:["Radarbilder","Radar images"],cross:["Kreuzungen","Crossings"],pair:["Querlinien","Crossbars"],
-    pyramid:["Pyramidensuche","Pyramid search"],direction:["Richtungsfelder","Direction tests"],
+    finding:["Wichtige Befunde","Key findings"],pyramid:["Pyramidensuche","Pyramid search"],direction:["Richtungsfelder","Direction tests"],
     coast:["Küstenvergleich","Coast survey"],water:["Modellküsten","Model shores"]
   };
   const labels=Object.fromEntries(Object.entries(names).map(([k,pair])=>[k,t(...pair)]));
-  const basics=["radar","cross","pair"];
+  const basics=["radar","cross","pair","finding"];
   const colours=new Set(),types=new Set(),muted=new Set();
   const search=$("atlas-search"),list=$("atlas-results"),pane=$("projection"),near=$("nearby-pick");
   const normalize=s=>s.toLocaleLowerCase(lang).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
@@ -67,7 +67,7 @@ function planetAtlas(records,scale,lang,onSelect){
     row.dataset.key=r.key;
     row.style.setProperty("--dot",r.rating?.hex||"var(--aqua)");
     if(r.grade)row.dataset.grade=r.grade;
-    button.append(el("span","",r.name),el("small","",labels[r.kind]+" · "+(r.rating?.[lang]||r.id)));
+    button.append(el("span","",r.name),el("small","",labels[r.kind]+" · "+(r.verdict||r.rating?.[lang]||r.id)));
     button.onclick=()=>{
       open(r.key);
       if($("filters")?.open)$("filters").close();
@@ -101,16 +101,16 @@ function planetAtlas(records,scale,lang,onSelect){
         if(y<list.scrollTop||y+row.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=y;
       }
       $("selection").dataset.key=r.key;
-      $("record-type").textContent=labels[r.kind]+" / "+r.id;
+      $("record-type").textContent=r.label||labels[r.kind]+" / "+r.id;
       $("jump-to-record").textContent=r.name+" ↓";
       $("jump-to-record").style.color=r.rating?.hex||"var(--aqua)";
       $("jump-to-record").onclick=()=>{
         $("selection").scrollIntoView({block:"start"});
         $("record-name").focus({preventScroll:true});
       };
-      $("record-name").textContent=r.name;
+      $("record-name").textContent=r.headline||r.name;
       $("record-grade").style.setProperty("--dot",r.rating?.hex||"var(--aqua)");
-      $("record-grade").textContent=r.rating?"Vera · "+r.rating[lang]+" · "+r.rating["title_"+lang]:t("Ohne Farbwertung","Unrated");
+      $("record-grade").textContent=r.rating?"Vera · "+r.rating[lang]+" · "+r.rating["title_"+lang]:r.verdict||t("Ohne Farbwertung","Unrated");
       const degrees=x=>Math.abs(x).toLocaleString(lang,{maximumFractionDigits:5})+"°";
       $("record-position").textContent=degrees(r.lat)+(r.lat<0?" S":" N")+" · "+degrees(r.lon)+t(" O"," E");
     }else delete $("selection").dataset.key;
@@ -292,12 +292,14 @@ function planetAtlas(records,scale,lang,onSelect){
       }
       pin.setAttribute("aria-pressed",r===active);
       pin.dataset.count=n;
+      const hasFinding=items.some(item=>item.kind==="finding");
+      pin.classList.toggle("has-finding",hasFinding);
       // The centre reflects the selected record, the rim the colours under it.
       const hues=[...new Set(items.map(item=>item.rating?.hex||"var(--aqua)"))];
       const ring=hues.map((hex,i)=>hex+" "+100*i/hues.length+"% "+100*(i+1)/hues.length+"%");
       pin.style.setProperty("--rim","conic-gradient("+ring.join(",")+")");
       pin.textContent=n>1?n:"";
-      pin.title=[r.name,labels[r.kind],r.rating?.[lang],n>1?t(n+" in der Gruppe",n+" in group"):""].filter(Boolean).join(" · ");
+      pin.title=[r.name,labels[r.kind],r.verdict||r.rating?.[lang],hasFinding&&r.kind!=="finding"&&labels.finding,n>1?t(n+" in der Gruppe",n+" in group"):""].filter(Boolean).join(" · ");
       pin.setAttribute("aria-label",pin.title);
       pin.style.left=x+"px";pin.style.top=y+"px";
     }

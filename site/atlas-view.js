@@ -76,7 +76,7 @@ function scanView(lang, redraw) {
     if (pending) return;
     pending = true;
     try {
-      const response = await fetch("media/radar/footprints.json");
+      const response = await fetch("media/radar/footprints.json", {cache:"no-cache"});
       if (!response.ok) throw Error("FMAP "+response.status);
       const result = await response.json();
       if (!result.windows?.length || !values.slice(1).every(v => result.sizes?.some(s => s.side === +v))) {

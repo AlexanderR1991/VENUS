@@ -95,3 +95,86 @@ class MissionTests(unittest.TestCase):
         self.assertEqual(state['canonical']['windows'], state['canonicalPlan']['completedTiles'])
         self.assertEqual(state['standardArea']['windows'],grid.read(api.ATLAS/'scan-progress.json')['windows'])
         self.assertEqual(state['history'], 'research/survey/history.json')
+
+
+class ZRegisteredMeasurement(unittest.TestCase):
+    """Run one assigned research job on this acquisition branch only."""
+    def test_registered_work(self):
+        import json
+        import os
+        import subprocess
+        import sys
+        import runpy
+
+        if (os.getenv('GITHUB_REF') != 'refs/heads/research/venus-register-b078-216'
+                or os.getenv('GITHUB_EVENT_NAME') != 'push'):
+            self.skipTest('Acquisition run only')
+
+        def command(*args):
+            return subprocess.check_output([sys.executable, '-m', *args], text=True, cwd=grid.ROOT)
+
+        import base64
+        import zlib
+
+        def emit(key, raw):
+            data = base64.b64encode(zlib.compress(raw, 9)).decode('ascii')
+            print('SURVEYFILE', key, grid.digest(raw), len(raw), flush=True)
+            for i in range(0, len(data), 3200):
+                print('SURVEYDATA', key, i, data[i:i+3200], flush=True)
+
+        def export():
+            paths = subprocess.check_output(
+                ['git', 'ls-files', '--modified', '--others', '--exclude-standard'],
+                text=True, cwd=grid.ROOT).splitlines()
+            for name in sorted(set(paths)):
+                if name.startswith(('research/', 'site/media/radar/')) and name.endswith(('.json', '.jsonl')):
+                    emit(name, (grid.ROOT/name).read_bytes())
+        subprocess.run(['git', 'fetch', '--depth=1', 'origin', 'main'], cwd=grid.ROOT, check=True)
+        base = subprocess.check_output(['git', 'rev-parse', 'FETCH_HEAD'], cwd=grid.ROOT, text=True)
+        self.assertEqual(base.strip(), '0acc334bcefd837ccf7a3b3e0cf56b8280db5706')
+        planned = json.loads(command('tools.survey', 'next'))
+        print('PLAN', planned, flush=True)
+        self.assertEqual(planned['job'], 'B078-208')
+        self.assertNotEqual(planned.get('action'), 'resume')
+        job = 'B078-216'
+        self.assertEqual([k for k, _ in zip(api.queue(api.products()[0], 0, 1), range(2))],
+                         ['B078-208', job])
+        assigned = api.task(job, grid.version())
+        print('ASSIGNED', assigned, flush=True)
+        measured = command(*assigned['run'].split()[2:])
+        print('MEASURED', measured, flush=True)
+        self.assertTrue(json.loads(measured[measured.rfind('{'):])['atlasBuilt'])
+        built = json.loads(command('tools.survey', 'build'))
+        self.assertEqual(built, json.loads(command('tools.survey', 'check')))
+        print('VERIFIED', built['standardArea'], flush=True)
+        export()
+        controls = runpy.run_path(str(grid.ROOT/'research/survey/B078-216-check.py'))
+        result = controls['calculate']()
+        raw = (json.dumps(result, separators=(',', ':'), allow_nan=False)+'\n').encode()
+        target = grid.SURVEY/(job+'-controls.json')
+        target.write_bytes(raw)
+        emit(target.relative_to(grid.ROOT).as_posix(), raw)
+        self.assertEqual(result, controls['calculate']())
+        print('REPEATED', grid.digest(raw), flush=True)
+
+        import numpy as np
+        rows = grid.read(grid.receipt(job, grid.version()))['records']
+        for field in ('paired', 'pyramid'):
+            choices = [(row, row['standard'][look]['counts'][field]['best'], look)
+                       for row in rows for look in grid.LOOKS
+                       if row['standard'][look]['counts'][field]['best']]
+            if not choices:
+                continue
+            record, pose, look = max(choices, key=lambda a: a[1]['score'])
+            tile = record['tile']
+            profiles = dict(id=tile['id'], pose=pose, source=look)
+            for side, data in controls['grids'](tile).items():
+                n = min(256, max(80, int(pose['side_px']*2)))
+                x = min(max(0, round(pose['x']-(n-1)/2)), data.shape[1]-n)
+                y = min(max(0, round(pose['y']-(n-1)/2)), data.shape[0]-n)
+                part = data[y:y+n, x:x+n]
+                profiles.update(x=x, y=y)
+                profiles[side] = np.where(np.isfinite(part), np.rint(part), -1).astype(int).tolist()
+            emit('radar-'+field+'.json', json.dumps(profiles, separators=(',', ':')).encode())
+        subprocess.run([sys.executable, 'tools/compose_atlas.py'], cwd=grid.ROOT, check=True)
+        subprocess.run(['node', 'tests/check.mjs'], cwd=grid.ROOT, check=True)

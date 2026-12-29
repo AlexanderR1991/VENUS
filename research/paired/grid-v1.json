@@ -438,5 +438,93 @@
     ],
     "Left": "b58c72d49dbee46e8894ee67fde86f2eea721466758aabb3aea5cffc9c44d5d1",
     "Right": "18b9db6d4dab33057d0fa39a84754a37fd5512a698e9f517ffc229ab4fcb4bfa"
+  },
+  {
+    "id": "V078-216",
+    "window": [
+      440856,
+      59904,
+      2041,
+      768
+    ],
+    "Left": "57ba36ec8776e7fc1bebeb699336479d132592dee7e430fd6fe316479b81f50b",
+    "Right": "18b9db6d4dab33057d0fa39a84754a37fd5512a698e9f517ffc229ab4fcb4bfa"
+  },
+  {
+    "id": "V078-217",
+    "window": [
+      442897,
+      59904,
+      2041,
+      768
+    ],
+    "Left": "ef81408e5cc79d0fddb2f588e1556791f612e746b95326b3b9e4ae71cc2accef",
+    "Right": "18b9db6d4dab33057d0fa39a84754a37fd5512a698e9f517ffc229ab4fcb4bfa"
+  },
+  {
+    "id": "V078-218",
+    "window": [
+      444938,
+      59904,
+      2041,
+      768
+    ],
+    "Left": "6945905dead00583afab9090ca3c1c9237153b3e5005ceeb67ff24ecbee9b5fd",
+    "Right": "18b9db6d4dab33057d0fa39a84754a37fd5512a698e9f517ffc229ab4fcb4bfa"
+  },
+  {
+    "id": "V078-219",
+    "window": [
+      446979,
+      59904,
+      2041,
+      768
+    ],
+    "Left": "11c2c130475da8b728bd816b9fcc2d34d0593e41abba565d69ff377dd6028477",
+    "Right": "18b9db6d4dab33057d0fa39a84754a37fd5512a698e9f517ffc229ab4fcb4bfa"
+  },
+  {
+    "id": "V078-220",
+    "window": [
+      449020,
+      59904,
+      2041,
+      768
+    ],
+    "Left": "b41a294c87e8af065994e48250e13ccf8a4b1e90e1a38c20511fb8147d8eb477",
+    "Right": "18b9db6d4dab33057d0fa39a84754a37fd5512a698e9f517ffc229ab4fcb4bfa"
+  },
+  {
+    "id": "V078-221",
+    "window": [
+      451061,
+      59904,
+      2041,
+      768
+    ],
+    "Left": "ff737c70e8e916dbabad390c5d1212218639253cc0dbc50f0c4279ff454553b3",
+    "Right": "18b9db6d4dab33057d0fa39a84754a37fd5512a698e9f517ffc229ab4fcb4bfa"
+  },
+  {
+    "id": "V078-222",
+    "window": [
+      453102,
+      59904,
+      2041,
+      768
+    ],
+    "Left": "3d4c9a5c919c3662903bc994709d0b3657cb9f6e86e2d0e8088509bd91aa5442",
+    "Right": "18b9db6d4dab33057d0fa39a84754a37fd5512a698e9f517ffc229ab4fcb4bfa"
+  },
+  {
+    "id": "V078-223",
+    "window": [
+      455143,
+      59904,
+      2041,
+      768
+    ],
+    "Left": "c00a84a49d6a0ff21c56fd7049da71f734ca8ba80ea3e8141a83bfecca3dd138",
+    "Right": "18b9db6d4dab33057d0fa39a84754a37fd5512a698e9f517ffc229ab4fcb4bfa"
   }
 ]

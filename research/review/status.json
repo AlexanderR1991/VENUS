@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 116,
-  "questionsSHA256": "2cf151a1f482e310e6ec296cb67ce1c6c15f68659e5957c6c6a556ecbe96a799",
+  "questionCount": 123,
+  "questionsSHA256": "ba0730c0f36096bae677eec4288b8f3a61e7a7ef146399c26bb54bfbc0161fd4",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 132,
-    "views": 242,
+    "windows": 140,
+    "views": 250,
     "pairedTests": 966043,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 98,
+    "nine": 105,
     "reverseNine": 6,
-    "reverseMissing": 16,
+    "reverseMissing": 23,
     "localRepeat": 1,
-    "standardTests": 1093844,
+    "standardTests": 1097343,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 40109643,
+    "moduleTests": 40268686,
     "moduleHits": 1,
-    "localPoses": 1592268,
-    "sideTests": 50958,
-    "fields": 1885,
-    "valid": 1615,
-    "eligible": 697,
+    "localPoses": 1592700,
+    "sideTests": 51135,
+    "fields": 1949,
+    "valid": 1679,
+    "eligible": 729,
     "reverseJoint0to9": [
       50,
       11,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 8421568,
+        "tested": 8724160,
         "available": 208,
         "positive": 0
       },
       "dark": {
-        "tested": 8421568,
+        "tested": 8724160,
         "available": 211,
         "positive": 11
       },
       "junction": {
-        "tested": 8421568,
+        "tested": 8724160,
         "available": 205,
         "positive": 0
       }
@@ -426,6 +426,64 @@
           "junction": {
             "tested": 422285,
             "available": 11,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
+    },
+    {
+      "job": "B078-216",
+      "source": "research/review/runs/B078-216-3361b4008074b2fa.json",
+      "digest": "a875ddddcfa3ae25462629a73d1c98ecb0d93263eda78ea27b3d42b65070a943",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 7,
+        "reverseNine": 0,
+        "reverseMissing": 7,
+        "localRepeat": 0,
+        "standardTests": 3499,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 159043,
+        "moduleHits": 0,
+        "localPoses": 432,
+        "sideTests": 177,
+        "fields": 64,
+        "valid": 64,
+        "eligible": 32,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 302592,
+            "available": 0,
             "positive": 0
           }
         },

@@ -1,10 +1,10 @@
 {
   "method": "pyramid-grid-v1",
-  "windows": 132,
-  "validPixels": 148455347,
-  "areaKm2": 835061,
+  "windows": 140,
+  "validPixels": 157892531,
+  "areaKm2": 888145,
   "surfaceKm2": 460112646,
-  "percent": 0.18149063,
+  "percent": 0.19302784,
   "reports": [
     "research/layers/run.json",
     "research/paired/artemis-run.json",
@@ -14,27 +14,27 @@
   ],
   "review": {
     "epoch": "3361b4008074b2facb30072c3f5c57ddfa1c616cd9ed5ff925f79f3d5e9a4d68",
-    "windows": 132,
-    "views": 242,
+    "windows": 140,
+    "views": 250,
     "pairedTests": 966043,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 98,
+    "nine": 105,
     "reverseNine": 6,
-    "reverseMissing": 16,
+    "reverseMissing": 23,
     "localRepeat": 1,
-    "standardTests": 1093844,
+    "standardTests": 1097343,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 40109643,
+    "moduleTests": 40268686,
     "moduleHits": 1,
-    "localPoses": 1592268,
-    "sideTests": 50958,
-    "fields": 1885,
-    "valid": 1615,
-    "eligible": 697,
+    "localPoses": 1592700,
+    "sideTests": 51135,
+    "fields": 1949,
+    "valid": 1679,
+    "eligible": 729,
     "reverseJoint0to9": [
       50,
       11,
@@ -49,17 +49,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 8421568,
+        "tested": 8724160,
         "available": 208,
         "positive": 0
       },
       "dark": {
-        "tested": 8421568,
+        "tested": 8724160,
         "available": 211,
         "positive": 11
       },
       "junction": {
-        "tested": 8421568,
+        "tested": 8724160,
         "available": 205,
         "positive": 0
       }

@@ -1,0 +1,10 @@
+{
+  "id": "014-artemis-texture",
+  "window": "A19",
+  "channel": "texture",
+  "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+  "control": "research/review/runs/visual/legacy-eb38a0bf35b6cd13.json",
+  "note": "Die höchsten beiden Texturabstände des Durchlaufs bis B078-216 liegen in beiden Blicken im selben Feld ab (768, 384). Sichtbar sind viele eng gestaffelte helle Streifen. Die ältere Viererreihe beginnt erst bei Spalte 1389.",
+  "limit": "Nachträglich ausgewähltes Extrem eines beschränkten Referenzbestands. Die beiden Blicke desselben Geländes sind abhängig. Eine bei 500 gekappte Eckenzahl sättigte alle Referenzfelder im Vorversuch. Der veröffentlichte Vergleich zählt ohne diese Grenze.",
+  "nextTest": "Dasselbe Merkmal in weiteren Fächern natürlicher Rippen prüfen. Den Referenzbestand vor der Auswertung festlegen und den Abstand mit und ohne Richtungsanteile vergleichen."
+}

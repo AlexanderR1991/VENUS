@@ -68,6 +68,15 @@ class VisualTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 visual.validate(doc, self.groups['legacy'], self.numeric, self.spec)
 
+    def test_reference_corner_count_does_not_saturate_or_dominate(self):
+        import numpy as np
+        from tools.visual_features import reference
+        _, bank, scale, _ = reference()
+        self.assertTrue(np.isfinite(scale).all())
+        self.assertGreater(scale[6], 1)
+        self.assertGreater(np.max(bank[:, 6]*scale[6]), 500)
+        self.assertAlmostEqual(bank[:, 6].std(), 1)
+
     def test_unmarked_sheet_and_controls_from_tracked_image(self):
         from tools.visual_sheets import sheets
         from tools.visual_features import evaluate

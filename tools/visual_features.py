@@ -59,7 +59,8 @@ def descriptor(p):
     gx, gy = (cv.Sobel(blur, cv.CV_32F, i, 1-i) for i in [1, 0])
     mag = cv.magnitude(gx, gy)
     edges = cv.Canny(np.clip(blur, 0, 255).astype('uint8'), 18, 38)
-    corners = cv.goodFeaturesToTrack(blur, 500, .03, 9)
+    # No truncation. A cap of 500 saturated every reference patch.
+    corners = cv.goodFeaturesToTrack(blur, 0, .03, 9)
     bins = np.histogram(np.arctan2(gy, gx) % np.pi, 8, range=(0, np.pi), weights=mag)[0]
     return np.round([p.mean(), p.std(), blur.std(), mag.mean(), mag.std(),
                      np.mean(edges > 0), 0 if corners is None else len(corners),
@@ -89,7 +90,9 @@ def reference():
                     keys.append((r['id'], k, x, y))
                     values.append(v)
     data = np.array(values)
-    scale = np.maximum(1e-6, data.std(axis=0))
+    scale = data.std(axis=0)
+    # A constant reference component carries no calibrated distance.
+    scale[scale < 1e-6] = np.inf
     return keys, data/scale, scale, keys.index(('PIA00149', 'Left', 768, 0))
 
 

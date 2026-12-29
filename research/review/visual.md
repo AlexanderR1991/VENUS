@@ -12,21 +12,29 @@ Die folgenden Beispiele stammen aus dem ersten visuellen Durchlauf. Links steht 
 
 ### A22 · Die Doppellinien laufen weiter
 
-![Zwei Bündel heller paralleler Linien kreuzen einander in beiden Blicken](../../site/media/radar/visual/0c45bdb2-39be079e343db0e9.svg)
+![Zwei Bündel heller paralleler Linien kreuzen einander in beiden Blicken](../../site/media/radar/visual/0c45bdb2-eb38a0bf35b6cd13.svg)
 
-[Im Atlas öffnen](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A0c45bdb2&view=1&layers=visual#radar) · Ein Teil sieht wie ein Raster aus. Verfolge die Linien jenseits der vermeintlichen Zellen. Sie laufen weiter und wechseln ihren Abstand. Der Helligkeitsvergleich im kleinen Prüffeld ergibt +0,66548. Als Nächstes Winkel und Abstände im benachbarten Bruchfeld vergleichen. Der zweite Hinweis 5bf63176 betrifft dasselbe Fenster.
+[Im Atlas öffnen](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A0c45bdb2&view=1&layers=visual&centre=-34.884484,153.782627#radar) · Ein Teil sieht wie ein Raster aus. Verfolge die Linien jenseits der vermeintlichen Zellen. Sie laufen weiter und wechseln ihren Abstand. Der Helligkeitsvergleich im kleinen Prüffeld ergibt +0,66548. Als Nächstes Winkel und Abstände im benachbarten Bruchfeld vergleichen. Der zweite Hinweis 5bf63176 betrifft dasselbe Fenster.
 
 ### V078-171 · Ein Doppelring trotz negativer Korrelation
 
-![Zwei ineinander liegende Bögen mit kleinerem Oval und wechselnder heller Flanke](../../site/media/radar/visual/c87d2061-39be079e343db0e9.svg)
+![Zwei ineinander liegende Bögen mit kleinerem Oval und wechselnder heller Flanke](../../site/media/radar/visual/c87d2061-eb38a0bf35b6cd13.svg)
 
-[Im Atlas öffnen](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Ac87d2061&view=1&layers=visual#radar) · Der helle Bogen wechselt die Seite. Die lokale Helligkeitskorrelation beträgt −0,34345. Die Paaransicht lässt trotzdem den Doppelrand erkennen. Auch gestuftes Kraterrelief könnte das erklären. Mit e983a93a als eine Stelle behandeln. Den Umriss unabhängig vom hellsten Pixel messen.
+[Im Atlas öffnen](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Ac87d2061&view=1&layers=visual&centre=41.237661,68.526316#radar) · Der helle Bogen wechselt die Seite. Die lokale Helligkeitskorrelation beträgt −0,34345. Die Paaransicht lässt trotzdem den Doppelrand erkennen. Auch gestuftes Kraterrelief könnte das erklären. Mit e983a93a als eine Stelle behandeln. Den Umriss unabhängig vom hellsten Pixel messen.
 
 ### V078-175 · Den fehlenden Teil offenlassen
 
-![Ein dunkler Bogen trifft in der zweiten Ansicht auf einen breiten schwarzen Ausfall](../../site/media/radar/visual/2aa4c54e-39be079e343db0e9.svg)
+![Ein dunkler Bogen trifft in der zweiten Ansicht auf einen breiten schwarzen Ausfall](../../site/media/radar/visual/2aa4c54e-eb38a0bf35b6cd13.svg)
 
-[Im Atlas öffnen](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A2aa4c54e&view=1&layers=visual#radar) · Neben der Lücke sind Rippen zu sehen. Für den Bogen selbst fehlt der Gegenwert. `missing` und `null` erhalten die offene Frage. Keinesfalls eine Null eintragen oder die Lücke ergänzen.
+[Im Atlas öffnen](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A2aa4c54e&view=1&layers=visual&centre=41.133977,74.638303#radar) · Neben der Lücke sind Rippen zu sehen. Für den Bogen selbst fehlt der Gegenwert. `missing` und `null` erhalten die offene Frage. Keinesfalls eine Null eintragen oder die Lücke ergänzen.
+
+### A19 · Auffällige Textur ohne visuellen Alarm
+
+![Sehr viele fast parallele, leicht gebogene Züge in beiden Blicken von Artemis A19](A19-texture.svg)
+
+Beide ersten Bildnotizen beschreiben einen Fächer heller Streifen. Nach der Sichtung wählt der Texturvergleich in beiden Blicken dasselbe 384er-Feld mit Ursprung (768, 384). Es liefert mit 13,27138 und 12,88462 die beiden größten Abstände dieser Serie zum fünftnächsten Vergleichsfeld. Die Mitte des Bildpaars liegt bei (960, 576) im korrigierten Raster. Reproduzierbar mit `visual_sheets.pair(record, "Left", 960, 576)` am A19-Eintrag des [numerischen Laufs](runs/legacy-3361b4008074b2fa.json).
+
+Der alte [Viererreihen-Test](../survey/A19.md) liegt weiter östlich, ab Spalte 1389. Die Texturanomalie kann ihn nicht bestätigen. Das Beispiel zeigt, warum wir die Koordinaten der Messungen und den Ersteindruck getrennt aufbewahren. Teste als Nächstes ähnlich ausgerichtete Rippen in anderen Gebieten. Die Auswahl der stärksten Textur erfolgte erst nach Sichtung aller Werte.
 
 ## Jede Messung durchläuft dieselben Stufen
 
@@ -39,7 +47,7 @@ Die folgenden Beispiele stammen aus dem ersten visuellen Durchlauf. Links steht 
 
 ## Was die Zusatzwerte bedeuten
 
-- [Texturvergleich](../../tools/visual_features.py) nutzt vollständige Felder mit 384 × 384 Pixeln. Das letzte Feld je Achse darf überlappen. Aus Grauwerten, Glättung, Gradienten, Kanten, Ecken und acht Richtungsanteilen entstehen 15 Merkmale. Die Standardabweichung eines festen Referenzbestands skaliert die Abstände. `unusual` ist der größte Abstand zum fünftnächsten Vergleichsfeld anderer Fenster. `maxwell` ist der kleinste Abstand zum Maxwell-Feld A3, ausgenommen Maxwell selbst. Die Referenz besteht aus den im Repo abgelegten Atlasbildern der ersten Nachprüfung. Dies ist eine Ähnlichkeitssuche ohne trainiertes Klassifikationsmodell. Ein ungewöhnliches Feld kann eine Datenstörung sein.
+- [Texturvergleich](../../tools/visual_features.py) nutzt vollständige Felder mit 384 × 384 Pixeln. Das letzte Feld je Achse darf überlappen. Aus Grauwerten, Glättung, Gradienten, Kanten, Ecken und acht Richtungsanteilen entstehen 15 Merkmale. Die Standardabweichung eines festen Referenzbestands skaliert die Abstände. Ecken werden ohne Obergrenze gezählt. Merkmale ohne messbare Streuung tragen nichts zum Abstand bei. `unusual` ist der größte Abstand zum fünftnächsten Vergleichsfeld anderer Fenster. `maxwell` ist der kleinste Abstand zum Maxwell-Feld A3, ausgenommen Maxwell selbst. Die Referenz besteht aus den im Repo abgelegten Atlasbildern der ersten Nachprüfung. Dies ist eine Ähnlichkeitssuche ohne trainiertes Klassifikationsmodell. Ein ungewöhnliches Feld kann eine Datenstörung sein.
 - Die Höhen stammen aus dem gröberen GTDR-Raster. Die [Szenarien](../water/scenarios.json) beschreiben hypothetische Wassermengen. Die drei Schichtdicken sind keine gemessenen alten Meeresspiegel. Höhenlücken bleiben separat. Die [optionale Gebietswahl](priority.md) erhält Vergleichsflächen.
 - Der Globus zeigt für jedes angerechnete Fenster 24 × 12 Teilfelder. Die Zeichen 0, 1 und 2 stehen für leer, teilweise und vollständig belegt. `mask` bildet die Vereinigung ab, `paired` den gemeinsam geprüften Ausschnitt. Die Website nennt die zweite Maske `both`. Gold markiert einen Blick, Türkis beide. Feine Linien erscheinen verstärkt. Die Flächenbilanz verwendet weiterhin die gültigen Rasterpixel und die Überlappungsregeln des Registers.
 

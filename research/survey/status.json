@@ -24,7 +24,14 @@
     "module-rows-3",
     "refine-v1-single"
   ],
+  "review": {
+    "status": "research/review/status.json",
+    "epoch": "3361b4008074b2facb30072c3f5c57ddfa1c616cd9ed5ff925f79f3d5e9a4d68",
+    "protocol": "research/review/protocol.md",
+    "examples": "research/review/README.md"
+  },
   "commands": {
+    "replay": "python -m tools.survey review --all --check --jobs 2",
     "status": "python -m tools.survey status",
     "view": "python -m tools.survey show --id A19",
     "next": "python -m tools.survey next",
@@ -207,8 +214,11 @@
           ]
         }
       ],
-      "run": "python -m tools.survey_worker B078-208 --download --jobs 2",
-      "check": "python -m tools.survey_worker B078-208 --check --jobs 2"
+      "reviewEpoch": "3361b4008074b2facb30072c3f5c57ddfa1c616cd9ed5ff925f79f3d5e9a4d68",
+      "rules": "AGENTS.md",
+      "run": "python -m tools.survey work --id B078-208 --download --jobs 2",
+      "check": "python -m tools.survey review --id B078-208 --check --jobs 2",
+      "validate": "python -m tools.survey check"
     }
   },
   "evidenceSHA256": {

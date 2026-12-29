@@ -1,0 +1,9 @@
+{
+  "id": "003-lada",
+  "window": "LADA-6",
+  "channel": "sidelook",
+  "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+  "note": "Der strenge Helligkeitstest meldet rechts 0,66379 mit inneren Kanten von 0,83333. Links fällt der Formwert auf 0.",
+  "limit": "Einseitige Meldung trotz bestandener Zusatzregel. Keine Bestätigung.",
+  "nextTest": "Geometrie unverändert an weiteren Blicken prüfen und an Hängen mit ähnlichem Kontrast testen."
+}

@@ -7,6 +7,7 @@ import sqlite3
 import time
 import uuid
 
+from tools import survey_review as review
 from tools.survey_grid import (GRID, GROUP, HEIGHT, LOOKS, METHODS, ROOT, ROW, SURVEY, WIDTH,
                                digest, identity, jobs, read, receipt, status, validate,
                                version, windows)
@@ -67,8 +68,10 @@ def next_jobs(done, slot=0, total=1):
 
 def task(key, ver):
     return dict(job=key, epoch=identity(ver), windows=windows(key),
-                run=f'python -m tools.survey_worker {key} --download --jobs 2',
-                check=f'python -m tools.survey_worker {key} --check --jobs 2')
+                reviewEpoch=identity(review.method()), rules='AGENTS.md',
+                run=f'python -m tools.survey work --id {key} --download --jobs 2',
+                check=f'python -m tools.survey review --id {key} --check --jobs 2',
+                validate='python -m tools.survey check')
 
 
 def reserve(keys, epoch, db=LOCKS, ttl=7200):
@@ -230,7 +233,10 @@ def products():
     state = dict(schema='venus-survey-v1', grid=GRID, epoch=identity(ver), version=ver,
                  source='atlas/sources.json', shape=[HEIGHT, WIDTH], rowHeight=ROW, batchSize=GROUP,
                  algorithms=[*METHODS,'refine-v1-single'],
-                 commands=dict(status='python -m tools.survey status',
+                 review=dict(status='research/review/status.json', epoch=identity(review.method()),
+                             protocol='research/review/protocol.md', examples='research/review/README.md'),
+                 commands=dict(replay='python -m tools.survey review --all --check --jobs 2',
+                               status='python -m tools.survey status',
                                view='python -m tools.survey show --id A19',
                                next='python -m tools.survey next',
                                workOne='python -m tools.survey work --download --jobs 2',
@@ -259,9 +265,26 @@ def products():
             PAIRED/(PREFIX+'-run.json'): json.dumps(grouped, separators=(',', ':'))+'\n'}, state
 
 
+def batches(files):
+    return review.groups(map(json.loads, files[MATRIX].splitlines()))
+
+
+def queue(files, slot, workers):
+    spec = review.method()
+    done = batches(files)
+    # An interrupted full run takes precedence over a fresh download.
+    if not review.path_for('legacy', spec).exists():
+        yield 'legacy'
+    for key in next_jobs({}, slot, workers):
+        if key in done and not review.path_for(key, spec).exists():
+            yield key
+    yield from next_jobs(done, slot, workers)
+
+
 def refresh(write=False):
     from tools import planet_context, scan_footprints, scan_progress
     files, state = products()
+    files.update(review.index(batches(files)))
     for path, content in files.items():
         if write:
             path.write_text(content, encoding='utf-8')
@@ -287,33 +310,64 @@ def refresh(write=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['status','next','work','show','build','check'])
-    parser.add_argument('--id', help='Window ID for show')
+    parser.add_argument('action', choices=['status','next','work','review','show','build','check'])
+    parser.add_argument('--id', help='Window for show, batch for work/review, or legacy')
+    parser.add_argument('--all', action='store_true', help='Explicitly review all registered windows')
+    parser.add_argument('--check', action='store_true', help='Review existing receipts without writing')
     parser.add_argument('--slot', type=int, default=0, help='Permanent worker number from zero')
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('--jobs', choices=range(1,5), type=int, default=1, help='Local CPU processes')
     parser.add_argument('--download', action='store_true')
     opt = parser.parse_args()
+    if (opt.check or opt.all) and opt.action != 'review':
+        parser.error('--all and --check apply only to review')
+    if opt.action == 'review':
+        groups = batches(products()[0])
+        if opt.all == bool(opt.id) or (opt.id and opt.id not in groups):
+            parser.error('Choose --all or one registered --id JOB')
+        review.replay(groups if opt.all else {opt.id: groups[opt.id]}, opt.jobs, opt.download, opt.check)
+        return
     if opt.action in ('next', 'work'):
         ver = version()
-        done, _ = payloads(ver)
-        pending = next_jobs(done, opt.slot, opt.workers)
+        files, _ = products()
+        groups = batches(files)
+        pending = queue(files, opt.slot, opt.workers)
         if opt.action == 'next':
             key = next(pending, None)
-            result = task(key, ver) if key else dict(job=None)
+            if key in groups:
+                result = dict(job=key, action='resume', reviewEpoch=identity(review.method()),
+                              run=f'python -m tools.survey work --id {key} --download --jobs 2')
+            else:
+                result = task(key, ver) if key else dict(job=None)
         else:
             if not opt.download:
                 parser.error('One network job requires --download')
             from tools.survey_worker import run
+            if opt.id:
+                if opt.id not in pending:
+                    parser.error('Job already complete or outside worker partition')
+                pending = iter([opt.id])
             claim = reserve(pending, identity(ver))
             if not claim:
                 print('{"job":null}')
                 return
             key, token = claim
             try:
-                if not receipt(key, ver).exists():
-                    run(key, opt.jobs, True, False)
-                result = dict(job=key, next='Review the receipt, then run python -m tools.survey build')
+                if key != 'legacy':
+                    if key not in groups:
+                        run(key, opt.jobs, True, False)
+                        groups = batches(products()[0])
+                    else:
+                        review.restore(groups[key], True)
+                    run(key, opt.jobs, False, True)
+                review.replay({key: groups[key]}, opt.jobs, True)
+                review.replay({key: groups[key]}, opt.jobs, False, check=True)
+                remaining = [j for j in groups if not review.path_for(j, review.method()).exists()]
+                if not remaining:
+                    refresh(write=True)
+                    refresh()
+                result = dict(job=key, remainingReviews=remaining, atlasBuilt=not remaining,
+                              next='python -m tools.survey next' if remaining else 'Check tests and review the diff')
             finally:
                 release(key, token, identity(ver))
     elif opt.action == 'show':
@@ -321,6 +375,10 @@ def main():
         result = unique(records).get(opt.id)
         if not result:
             parser.error('Supply a known --id, e.g. A19')
+        path = review.path_for(result['job'] or 'legacy', review.method())
+        if path.exists():
+            result['review'] = next(r for r in read(path)['records'] if r['id'] == opt.id)
+            result['lessons'] = [r for r in review.lessons() if r['window'] == opt.id]
     else:
         state = refresh(opt.action == 'build')
         result = {k:state[k] for k in ('epoch', 'standardArea', 'canonicalPlan')}

@@ -26,12 +26,16 @@ Die Zeilen sind aufeinanderfolgende Gesamtstände. Eine Stelle kann viele Schabl
 
 In allen 132 Fenstern zusammen melden die Standardsuche drei und die Feinsuche einschließlich dieser drei sieben einseitige Pyramidenformen. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
 
+## Erweiterte Nachprüfung
+
+Die [neue Suchanleitung](../../AGENTS.md) verbindet den Flächennachweis mit einem [zweiten Register](../review/status.json). Das erste Register bewahrt die damaligen Messbedingungen. Das zweite prüft auch die zehn früher nur zur Kontrolle verwendeten Ansichten als eigene Suchbilder. Darum können die Vergleichszahlen voneinander abweichen. Wiederholungen erhöhen die Fläche um 0 km². [Bildbeispiele](../review/README.md) und [Messprotokoll](../review/protocol.md) erklären die Unterschiede.
+
 ## Wichtige Befunde im Atlas
 
 `python -m tools.survey build` liest die im Register verknüpften Messbelege und erzeugt die Liste `finding` in [context.json](../../site/media/radar/context.json). Der [Export](../../tools/atlas_findings.py) nutzt die angerechneten Fenster aus dem historischen Bestand und der aktuellen Version. `python -m tools.survey check` prüft auch diese Liste. Die Website zeigt den Stand nach der Veröffentlichung des geprüften Verzeichnisses `site/`.
 
 * Die Pyramidenmeldungen der Feinsuche enthalten die Standardmeldungen. Auch ein beidseitig bestandenes Paar, eine akzeptierte Gitterform oder eine vollständige Viererreihe kann auf die Karte kommen. Ein abgelehnter Höchstwert, eine eingesetzte Testform oder eine Nahtprobe genügt dafür nicht.
-* Pro Fenster und Musterart bleibt eine Markierung. Zuerst kommen beidseitig bestandene Tests, dann offene Gegenblicke, dann gescheiterte Gegenproben. Innerhalb jeder Gruppe folgen Pyramidenformen, Gitter und Reihen. Nur innerhalb derselben Gruppe und Art entscheidet der Messwert, bei bestandenen Paaren der kleinere Wert. Die Karte zeigt die ersten zwölf. Das Register enthält weiterhin alle Meldungen.
+* Pro Fenster und Musterart bleibt eine Markierung. Zuerst kommen beidseitig bestandene Tests, dann offene Gegenblicke, dann gescheiterte Gegenproben. Innerhalb jeder Gruppe folgen Pyramidenformen, Gitter und Reihen. Nur innerhalb derselben Gruppe und Art entscheidet der Messwert, bei bestandenen Paaren der kleinere Wert. Die Karte zeigt aus dieser Gruppe höchstens zwölf. Dazu kommen bis zu sieben [Referenzfelder, weitere Meldungen und explorative Vergleiche](../review/protocol.md). Das Register enthält weiterhin alle Meldungen.
 * Ein gestrichelter Ring kennzeichnet auch eine Gruppe mit Befund. In **Befunde** führen die Pfeile von Ort zu Ort. Die Markierung einer Reihe liegt am ersten Prüfpunkt. Die beiden Werte zeigen dort die kleinste Korrelation unter den sechs Paaren je Ansicht. Der vollständige Test berücksichtigt auch die Kontrollstellen. Eine zusätzliche Stereomessung ist als Nachprüfung verlinkt.
 * Die Farben von Vera bleiben redaktionelle Einschätzungen. Ein bestandener Bildtest erlaubt keine Aussage über den Ursprung der Struktur.
 
@@ -55,7 +59,7 @@ Bei den neuen Paketen gehören Rasterkennung, Prüfsummen der beiden Mosaikbesch
 
 ## Wie die Arbeit verteilt wird
 
-Der [Plan](../../tools/survey_grid.py) zerlegt die 506.928 × 230.948 Originalpixel in 301 Breitenstreifen und **68.627 Fenster**. Die Fensterbreite wächst zu den Polen. Bis zu acht benachbarte Fenster bilden ein Arbeitspaket. Alle 8.713 Pakete werden durch die Rasterregel bestimmt. Fünf sind mit der aktuellen Version verarbeitet. Die 92 historischen Fenster liegen außerhalb dieser Zählung. Damit bleiben **8.708 Pakete** im systematischen Raster. Die aktuelle Warteschlange entscheidet, welches frei ist.
+Der [Plan](../../tools/survey_grid.py) zerlegt die 506.928 × 230.948 Originalpixel in 301 Breitenstreifen und **68.627 Fenster**. Die Fensterbreite wächst zu den Polen. Bis zu acht benachbarte Fenster bilden ein Arbeitspaket. Alle 8.713 Pakete werden durch die Rasterregel bestimmt. Fünf waren beim ersten Nachtest verarbeitet. Die 92 historischen Fenster liegen außerhalb dieser Zählung. Damals blieben **8.708 Pakete** im systematischen Raster. Die aktuelle Warteschlange entscheidet, welches frei ist.
 
 ```bash
 python -m pip install -r requirements-scan.txt
@@ -84,6 +88,7 @@ Ein bereits gemessenes Paket lässt sich anhand seiner Kennung kontrollieren. Oh
 
 ```bash
 python -m tools.survey_worker B078-168 --check --download --jobs 2
+python -m tools.survey review --id B078-168 --check --jobs 2
 python -m tools.survey build
 python -m tools.survey check
 python -m unittest discover -s tests -p 'test_pyramids*.py'

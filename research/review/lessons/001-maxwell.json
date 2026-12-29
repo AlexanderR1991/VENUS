@@ -1,0 +1,9 @@
+{
+  "id": "001-maxwell",
+  "window": "PIA00149",
+  "channel": "directions",
+  "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+  "note": "A3 · 81° und 168° halten in 9/9 Ausschnitten. Die sieben weiteren Felder erreichen jeweils 0/9.",
+  "limit": "Kein vollständiger Gegenblick. Die Verschiebungen lokalisieren die dunkle Form im Ausschnitt nicht.",
+  "nextTest": "Den markierten Bereich und gleich große versetzte Kontrollbereiche maskieren. Alle Parameter unverändert lassen."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "004-lada-dark",
+  "window": "LADA-7",
+  "channel": "dark",
+  "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+  "note": "Beide getrennten Suchen wählen dieselbe Mitte bei x=485,5 und y=521,5 und denselben Radius von 32 Pixeln. Links 0,298532 und rechts 0,267897.",
+  "limit": "Zwei Rangwerte einer explorativen Suche. Dunkelheit allein liefert weder Höhe noch Ursache.",
+  "nextTest": "Gleich große Vergleichsflächen mit ähnlicher Rauheit auswählen und prüfen, ob der Rand unter geänderter Blickrichtung wandert."
+}

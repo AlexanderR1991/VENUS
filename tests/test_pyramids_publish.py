@@ -37,4 +37,3 @@ class SurveyRelease(unittest.TestCase):
         self.assertEqual(pages.update('merged', 'site1', 'site0', True), 'published')
         self.assertEqual(api.call_args, call('git/refs/heads/gh-pages',
                                              dict(sha='new', force=False), 'PATCH'))
-

@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import sys
 from urllib.request import urlopen
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 base="https://alexanderr1991.github.io/VENUS/" if "--live" in sys.argv else "http://127.0.0.1:8000/VENUS/"
 assert hashlib.sha256(Path("site/media/zuhause.jpg").read_bytes()).hexdigest()=="4ce1830ffd4c74c5675d05fbd5588dee809dced9e92c3a0d822f83caa1677911"
@@ -44,6 +44,7 @@ if "--live" in sys.argv:
     for asset in ["index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
                   "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
+                  "solar.js", "solar.css",
                   "VENUS-01.html", "media/radar/ratings.json", "media/radar/lines.json",
                   "media/beta-verlauf.png", "media/radar/beta-lines.json","media/radar/beta-trace.json",
                   "media/radar/BETA-N.webp","media/radar/BETA-E.webp","media/radar/BETA-SE.webp"]:
@@ -51,6 +52,69 @@ if "--live" in sys.argv:
         with urlopen(base + asset, timeout=20) as response:
             assert response.status == 200 and response.read(len(expected) + 1) == expected, asset
         print("Verified", asset, len(expected))
+
+def check_radar_water(p, lang):
+    water=p.locator(".orbital #water-depth")
+    assert water.is_visible() and water.is_enabled()
+    assert water.evaluate("e=>[e.type,e.min,e.max,e.step,e.value]")==["range","0","700","10","0"]
+    water.fill("310")
+    expect(p.locator("#depth")).to_have_text("310 m")
+    expect(p.locator("#water-cover")).to_contain_text("58,8" if lang=="index" else "58.8")
+    # Check that the canvas itself flooded, not just its numeric readout.
+    p.wait_for_function("""() => {
+        const c=document.querySelector('#ocean');
+        const data=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+        let blue=0;
+        for(let i=0;i<data.length;i+=64) if(data[i+2]>data[i]+40) blue++;
+        return blue>0.05*data.length/64;
+    }""")
+    assert p.locator(".radar-pin[aria-pressed=true]:visible").get_attribute("data-id")=="PIA00083"
+    assert p.locator("#radar-image").get_attribute("src").endswith("PIA00083.webp")
+    p.locator("#default-view").click()
+    expect(water).to_have_value("0")
+    water.fill("340")
+
+def check_solar(p, w, lang):
+    strip=p.locator("#sonne")
+    slider=strip.locator("#solar-time")
+    play=strip.locator("#solar-play")
+    details=strip.locator("details")
+    strip.scroll_into_view_if_needed()
+    expect(slider).to_be_enabled()
+    assert slider.is_visible() and play.is_visible() and strip.locator("canvas#solar-venus").is_visible()
+    assert slider.evaluate("e=>[e.type,e.min,e.max,e.value]")==["range","0","300","0"]
+    assert not details.evaluate("e=>e.open")
+    assert strip.bounding_box()["height"]<=(225 if w>850 else 275)
+    def state():
+        return p.locator("#water-depth").input_value(),p.locator("#radar-place").input_value()
+
+    original=state()
+    start=strip.locator("#solar-date").text_content()
+    assert start and slider.get_attribute("aria-valuetext")
+    details.locator("summary").click()
+    assert details.evaluate("e=>e.open") and p.evaluate("document.documentElement.scrollWidth")<=w
+
+    def readings(radius, flux, wet):
+        for field,value in [("radius",radius),("flux",flux)]:
+            text=strip.locator("#solar-"+field).text_content()
+            assert int("".join(c for c in text if c.isdecimal()))==value,(field,text)
+        share=strip.locator("#solar-wet").text_content()
+        assert float(share.split("%")[0].replace(",","."))==wet,share
+
+    readings(636000,2069,58.8)
+    slider.fill("150")
+    readings(662800,2307,25)
+    slider.press("End")
+    readings(695700,2601,0)
+    assert strip.locator("#solar-date").text_content()==("Heute" if lang=="index" else "Today")
+    details.locator("summary").click()
+    if w==1366:
+        play.click()
+        p.wait_for_function("() => document.querySelector('#solar-time').valueAsNumber < 300")
+        play.click()
+    slider.press("Home")
+    expect(strip.locator("#solar-date")).to_have_text(start)
+    assert state()==original and p.evaluate("document.documentElement.scrollWidth")<=w
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
@@ -136,10 +200,14 @@ with sync_playwright() as pw:
         assert p.locator("#beta-row").is_hidden()
         p.locator("#radar-field").wait_for()
         assert p.locator("#radar-field").inner_text()=="B3" and p.locator("#radar-lines").is_hidden()
+        check_radar_water(p,lang)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
         p.locator(".planet-link").click()
         assert p.url.endswith("#wasser")
         p.locator("#ocean").wait_for()
+        p.locator("#radar-panel").wait_for(state="hidden")
+        expect(p.locator("#depth")).to_have_text("340 m")
+        p.locator("[data-gel='310']").click()
         assert p.locator("#fraction").inner_text().startswith("58,8" if lang=="index" else "58.8")
         assert p.locator("#level").inner_text()=="+832 m"
         assert p.locator(".place b").all_inner_texts()==["+52 m","+67 m","+57 m"]
@@ -168,6 +236,7 @@ with sync_playwright() as pw:
         p.locator("#zoom").click()
         assert p.locator("#large").evaluate("e=>e.offsetWidth===2016")
         p.locator("#close").click()
+        check_solar(p,w,lang)
         assert not errors,errors
         p.locator("nav a[href='#mitmachen']").click()
         assert p.url.endswith("#mitmachen")

@@ -15,9 +15,11 @@
 <link rel="icon" href="media/globe.webp">
 <link rel="stylesheet" href="venus.css">
 <link rel="stylesheet" href="planet.css">
+<link rel="stylesheet" href="solar.css">
 <script defer src="venus.js"></script>
 <script defer src="water-model.js"></script>
 <script defer src="planet.js"></script>
+<script defer src="solar.js"></script>
 </head>
 <body>
 <a href="#jetzt" class="skip">Zum Inhalt</a>
@@ -103,8 +105,21 @@
           <div class="eyebrow">MAGELLAN &nbsp; / &nbsp; Gedankenexperiment</div>
           <h2 id="hydro-title">Venus mit Wasser.</h2>
           <p>Wo lägen die Küsten, wenn wir die heutigen Tiefebenen der Venus mit Wasser füllen? Ob es hier je Meere gab, ist offen.</p>
+          <a class="solar-link" href="#sonne">Sonne und Meere im Zeitraffer ↓</a>
         </div>
         <figure class="orbital">
+          <div class="tide" hidden>
+            <div class="readout">
+              <label for="water-depth">Wasser im Modell</label>
+              <output id="depth" for="water-depth">310 m</output>
+              <span id="water-cover">58,8 % Meer</span>
+            </div>
+            <div class="tide-track">
+              <button type="button" data-gel="0" aria-label="Wasser entfernen">0 m</button>
+              <input id="water-depth" type="range" min="0" max="700" step="10" value="310" disabled aria-describedby="gel" aria-controls="ocean">
+              <button type="button" data-gel="700" aria-label="700 Meter Wasserschicht">700 m</button>
+            </div>
+          </div>
           <div class="sphere">
             <div id="projection">
               <img src="media/ocean.png" id="still" width="520" height="520" alt="Modell der Venus mit 310 m globaler Wasserschicht. Helle Küsten umgeben die braunen Hochländer.">
@@ -160,9 +175,7 @@
           </div>
         </div>
         <div class="console" data-water>
-          <div class="readout"><label for="water-depth">Globale Wasserschicht</label><output id="depth" for="water-depth">310 m</output></div>
-          <input id="water-depth" type="range" min="0" max="700" step="10" value="310" disabled aria-describedby="gel">
-          <div class="notches"><button disabled data-gel="0" aria-pressed="false">0 m</button><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button><button disabled data-gel="700" aria-pressed="false">700 m</button></div>
+          <div class="notches"><span>Vorgaben</span><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button></div>
           <div class="stats" aria-live="polite">
             <div><strong id="fraction">58,8 %</strong>der Fläche unter Wasser</div>
             <div><strong id="level">+832 m</strong>Pegel zur Referenzhöhe</div>
@@ -228,7 +241,50 @@
       <li><div class="step">Die große Frage</div>
         <div><h3>„Könnten wir von dort kommen?“</h3>
         <p>Wir stellten uns vor, eine Zivilisation müsste von Planet zu Planet ziehen. Erst Venus, dann Erde, irgendwann Mars. Ein großes Gedankenspiel. Was davon könnten wir überhaupt prüfen? Vielleicht würden wir auf Radarbildern noch eine Form erkennen, die lange überdauert.</p>
-        <p>Für eine Herkunft des Menschen von der Venus haben wir keinen Beleg. Eine geometrische Ähnlichkeit könnte das auch für sich allein nie zeigen.</p></div>
+        <p>Für eine Herkunft des Menschen von der Venus haben wir keinen Beleg. Eine geometrische Ähnlichkeit könnte das auch für sich allein nie zeigen.</p>
+        <section id="sonne" class="solar solar-static" aria-label="Gedankenspiel zur jungen Venus">
+          <div class="solar-band">
+            <div class="solar-scene" aria-hidden="true">
+              <canvas id="solar-sky" width="800" height="480"></canvas>
+              <canvas id="solar-sun" width="480" height="960"></canvas>
+              <canvas id="solar-venus" width="320" height="320"></canvas>
+            </div>
+            <div class="solar-readings">
+              <div class="solar-heading">
+                <h4>Gedankenspiel</h4>
+                <output id="solar-date" for="solar-time" aria-live="off">Vor 3 Mrd. Jahren</output>
+              </div>
+              <dl class="solar-values">
+                <div><dt>Leuchtkraft</dt><dd id="solar-light">79,5 %</dd></div>
+                <div><dt>Meer im Modell</dt><dd id="solar-wet">58,8 %</dd></div>
+              </dl>
+            </div>
+            <div class="solar-transport">
+              <button type="button" id="solar-play" disabled>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2L16 9 4 16Z"/><path d="M3 2h4v14H3zm8 0h4v14h-4z"/></svg>
+                <span>Abspielen</span>
+              </button>
+              <input type="range" min="0" max="300" step="1" value="0" id="solar-time" disabled aria-label="Zeit von vor drei Milliarden Jahren bis heute" aria-describedby="solar-note">
+            </div>
+          </div>
+          <details>
+            <summary>Fakten</summary>
+            <p id="solar-note">Die Sonne wird größer und heller. In diesem Gedankenspiel trocknen die Meere aus und das Grün verblasst. Ob die Venus je Ozeane hatte, ist offen. Für Pflanzen gibt es keinen Beleg.</p>
+            <dl class="solar-values">
+              <div><dt>Sonnenradius</dt><dd id="solar-radius">636.000 km</dd></div>
+              <div><dt>An der Venusbahn</dt><dd id="solar-flux">2.069 W/m²</dd></div>
+            </dl>
+            <p class="solar-key">Die Leuchtkraft bezieht sich auf heute. Die gestrichelte Linie zeigt den heutigen Sonnenrand. Größen und Abstand sind schematisch.</p>
+            <p class="solar-fact"><strong>Venus heute</strong> · Die dichte CO₂-Atmosphäre hält Wärme zurück. Am Boden sind es rund 467&nbsp;°C. Der Luftdruck ist etwa 93-mal so hoch wie auf der Erde auf Meereshöhe.</p>
+            <h5>Wohin könnte das Wasser verschwinden?</h5>
+            <p>Wenn sich ein Meer erwärmt, verdunstet mehr Wasser. Wasserdampf hält weitere Wärme zurück. Gelangt er hoch genug in die Atmosphäre, kann UV-Licht die Moleküle spalten. Wasserstoff kann dann ins All entweichen. <a href="https://www.esa.int/articles/about-us/directorates/science/venus-express/was-venus-once-a-habitable-planet">Venus Express ↗</a> hat diesen Verlust beobachtet. Wie viel Wasser die Venus einmal hatte, bleibt offen.</p>
+            <p>Schon vor drei Milliarden Jahren traf an der Venusbahn im Modell rund 52 % mehr Strahlung pro Fläche ein als heute an der Erdbahn. Wir interpolieren Sonnenradius und Leuchtkraft aus <a href="https://www.sns.ias.edu/~jnb/Papers/Preprints/BP2000/paper.pdf#page=4">Bahcall et al., Tabellen 1 und 2 ↗</a>. In diesen drei Milliarden Jahren nahm der Radius um rund 9&nbsp;% zu, die Leuchtkraft um rund 26&nbsp;%. Zum <a href="https://science.nasa.gov/missions/tess/caught-in-the-act-astronomers-detect-a-star-devouring-a-planet/">Roten Riesen ↗</a> wird die Sonne erst in etwa fünf Milliarden Jahren.</p>
+            <p>Für eine Fläche oberhalb der Atmosphäre, die direkt zur Sonne zeigt, berechnen wir die Einstrahlung mit 1.361 W/m² × relativer Leuchtkraft ÷ 0,72333566². Der angenommene Sonnenabstand bleibt konstant. Wolken und Atmosphäre bestimmen mit, wie viel Energie den Boden erreicht. <a href="https://arxiv.org/pdf/1510.07674#page=3">IAU ↗</a> · <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL ↗</a> · <a href="https://science.nasa.gov/venus/venus-facts/">NASA ↗</a></p>
+            <p>Wir starten mit der <a href="#wasser">310-m-Wasserschicht</a> auf dem heutigen Magellan-Relief. Wie schnell das Wasser verschwindet, haben wir frei gewählt. Nach der halben Zeit bleibt ein Viertel der Wassermenge übrig. Wie viel Fläche unter Wasser liegt, berechnen wir aus den gemessenen Höhen. Grau markiert Datenlücken. Das Grün ist erfunden. Der Zeitverlauf ist keine Klimaberechnung.</p>
+            <p><a href="https://www.giss.nasa.gov/pubs/abs/wa06600o.html">Way et al. ↗</a> untersuchten eine Venus mit Ozean. In den Modellen von <a href="https://arxiv.org/abs/2110.08801">Turbet et al. ↗</a> blieb der Wasserdampf von Anfang an zu heiß, um ein Meer zu bilden.</p>
+          </details>
+        </section>
+        </div>
       </li>
       <li><div class="step">Die erste Suche</div>
         <div><h3>„Können wir die Bilder auf den Planeten kleben?“</h3>

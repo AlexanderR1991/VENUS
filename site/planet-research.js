@@ -144,20 +144,26 @@ function researchRecords(data, lang, images) {
     finding.numberedLabel = n => t("Befund ", "Finding ")+n+" / "+data.finding.length+" · "+test;
   }
 
-  for (const row of data.pyramid || []) {
+  function addTemplate(row, kind) {
     const {id, look, score, opposite, side, source} = row;
     const north = id.startsWith("LN");
     const tellusNorth = id.startsWith("TN");
     const survey = /^V\d{3}-\d{3}/.test(id);
-    const area = survey ? t("Suchraster", "Survey grid") : tellusNorth ? t("Tellus Nord", "Tellus North") :
+    const archived = kind === "archive";
+    const band = /^(N20|S25|N50|S45)-/.exec(id)?.[1];
+    const area = band ? band.slice(1) + "° " + (band[0] === "N" ? t("Nord","North") : t("Süd","South")) :
+      id.startsWith("N10-") ? t("10,5° Nord", "10.5° North") :
+      id.startsWith("EQ-") ? t("Äquator", "Equator") :
+      survey ? t("Suchraster", "Survey grid") : tellusNorth ? t("Tellus Nord", "Tellus North") :
       north ? t("Lada Nord", "Lada North") :
       id.startsWith("LADA-") ? "Lada Terra" :
       /^T\d/.test(id) ? "Tellus" : /^A\d/.test(id) ? "Artemis" :
       regions.get(id) || regions.get(id.split("-")[0]) || "FMAP";
-    const method = survey ? "survey" : tellusNorth ? "structure" : north ? "layers/lada-north" : source.startsWith("research/paired/") ? "paired" : "layers";
+    const method = north ? "lada-north" : band ? "transects/four-strips" : archived ? "transects/two-strips" :
+      survey ? "survey" : tellusNorth ? "structure" : source.startsWith("research/paired/") ? "paired" : "layers";
     const hit = score >= 0.65;
     const record = {
-      kind:"pyramid", id, name:area+" · "+id, lat:row.lat, lon:row.lon,
+      kind, id, name:area+" · "+id, lat:row.lat, lon:row.lon,
       keywords:t("Pyramidensuche Schablone ", "Pyramid search template ") + (hit ? t("Schwelle", "threshold") : ""),
       mode:"single",
       setMode(mode) {
@@ -167,6 +173,9 @@ function researchRecords(data, lang, images) {
       },
       render(box) {
         box.replaceChildren();
+        if (archived) box.append(node("p", t(
+          "Frühere Messreihe. Die heutige Sichtprüfung steht aus. Diese Werte zählen separat, ohne Farbwertung oder Flächenzuwachs.",
+          "Earlier survey awaiting visual review under the current rules. These records have no priority colour and add no area."), "quiet"));
         const joint = this.mode==="joint", pair=row.pair;
         const left = t("Linksblick", "Left look"), right = t("Rechtsblick", "Right look");
         const values = [fmt(score), opposite == null ? "—" : fmt(opposite)];
@@ -269,6 +278,26 @@ function researchRecords(data, lang, images) {
           box.append(a);
         }
         }
+        if (id === "N20-03" || (id === "S45-09" && joint)) {
+          const note = id === "N20-03"
+            ? t("Nur eine von 25 Positionen erreicht im Linksblick 0,65. Im Stereomosaik fehlen für alle 25 vollständige Daten. Die Form bleibt unbestätigt.",
+                "Only one of 25 positions reaches 0.65 in the left look. All 25 lack complete stereo coverage. The shape remains unconfirmed.")
+            : t("An 25 leicht versetzten Positionen erreicht das Paar höchstens 0,40. An 16 Vergleichsstellen im Umfeld liegt das Maximum bei 0,10.",
+                "Across 25 nearby positions the pair scores at most 0.40. The maximum at 16 surrounding control positions is 0.10.");
+          box.append(node("p", note, "quiet"));
+          const a = node("a"), image = node("img");
+          a.href = image.src = "media/radar/N20-03-S45-09.png";
+          image.alt = t("Oben N20-03 zweimal im Linksblick, unten S45-09 von links und rechts. Zum Vergrößern öffnen.",
+            "Top row shows the same left look at N20-03 twice. Below are both views of S45-09. Open to enlarge (German labels).");
+          image.width = 1140;
+          image.height = 1150;
+          a.append(image);
+          box.append(a);
+        }
+        if (/^V078-23[2-9](?:-|$)/.test(id)) {
+          box.append(links(["survey/B078-232.md", t("Bericht zu den acht Fenstern", "Survey report (German)")],
+            ["survey/B078-232-transfer.json", t("Übertragung und Winkelprobe", "Transfer and angle test")]));
+        }
         if (/^V078-(22[4-9]|23[01])(?:-|$)/.test(id)) {
           box.append(links(["survey/B078-224.md", t("Bericht zu den acht Fenstern", "Survey report (German)")],
             ["survey/B078-224-transfer.json", t("Winkelprobe ±3°", "Angle test ±3°")]));
@@ -279,6 +308,8 @@ function researchRecords(data, lang, images) {
     };
     result.push(record);
   }
+
+  for (const row of data.pyramid || []) addTemplate(row, "pyramid");
 
   const zones = {water: t("überflutet", "submerged"), coast: t("Küste", "coast"),
     inland: t("Inland", "inland"), buffer: t("Zwischenzone", "intermediate zone")};
@@ -357,12 +388,43 @@ function researchRecords(data, lang, images) {
     });
   }
   // Visual leads stay separate from the curated findings, even at the same location.
+  for (const row of data.archive || []) addTemplate(row, "archive");
+
   const reviewStatus = {
     open:t("Prüfung offen", "Review pending"),
     alternative:t("Mögliche andere Erklärung", "Possible alternative explanation"),
     repeat:t("Wiederholung", "Repeat observation"),
     missing:t("Gegenprobe nicht verfügbar", "Cross-check unavailable")
   };
+  // Coordinates are source pixel centres in the left half of a fixed pair of 300 px crops.
+  function showOffset(box, link, x, y, dx, dy, radius, note) {
+    const svg = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
+    const overlay = svg("svg"), controls = node("div", "", "radar-tools");
+    const toggle = node("button", t("Versatz anzeigen", "Show offset"));
+    link.className = "stereo-window";
+    overlay.setAttribute("viewBox", "0 0 600 300");
+    overlay.setAttribute("aria-hidden", "true");
+    for (const [u, v, predicted] of [[x, y, false], [300+x, y, false], [300+x+dx, y+dy, true]]) {
+      const ring = svg("circle");
+      ring.setAttribute("cx", u + .5);
+      ring.setAttribute("cy", v + .5);
+      ring.setAttribute("r", radius);
+      ring.setAttribute("stroke", predicted ? "var(--aqua)" : "white");
+      if (!predicted) ring.setAttribute("stroke-dasharray", "4 3");
+      overlay.append(ring);
+    }
+    toggle.type = "button";
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.onclick = () => {
+      const active = link.classList.toggle("show-offset");
+      toggle.setAttribute("aria-pressed", String(active));
+    };
+    link.append(overlay);
+    controls.append(toggle, node("span", -dx+t(" px nach links · ", " px left · ")+dy+t(" px nach unten", " px down")));
+    box.append(controls, node("p", t(
+      "Gestrichelt siehst du denselben Kartenpunkt, durchgezogen die Vorhersage aus dem umliegenden Gelände. Der Versatz belegt keine Bewegung. ",
+      "Dashed circles mark the same map position. The solid circle shows the prediction from surrounding terrain. The offset does not establish motion. ")+note, "quiet"));
+  }
   for (const row of data.visual || []) {
     const look = row.look === "Right" ? t("Rechtsblick", "Right look") : t("Linksblick", "Left look");
     const status = reviewStatus[row.status] || reviewStatus.open;
@@ -400,20 +462,42 @@ function researchRecords(data, lang, images) {
         box.append(line);
       }
       const refs = [[row.source, t("Prüfprotokoll", "Review log")+" · "+row.id]];
-      if (row.source === "review/runs/visual/B078-224-eb38a0bf35b6cd13.json") {
-        refs.push(["survey/B078-224.md", t("Bericht zum Streifen", "Survey report (German)")]);
-        const stereo = {"1af7378d": "228", "97724c2c": "230"}[row.id];
+      const batch = /^review\/runs\/visual\/(B078-(?:224|232))-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      if (batch) {
+        refs.push(["survey/"+batch+".md", t("Bericht zum Streifen", "Survey report (German)")]);
+        const stereo = batch === "B078-232" ? row.window.slice(-3) : {"1af7378d": "228", "97724c2c": "230"}[row.id];
         if (stereo) {
           const link = node("a"), image = node("img");
-          link.href = image.src = "media/radar/B078-224-"+stereo+".svg";
+          link.href = image.src = "media/radar/"+batch+"-"+stereo+".svg";
           image.width = 600;
           image.height = 300;
           image.alt = title+t(" · Linksblick und Stereomosaik", " · Left look and stereo mosaic");
           link.append(image);
           box.append(link, node("p", t(
-            "Zusatzvergleich am selben Ort. Links der Linksblick, rechts das Stereomosaik. Beide Bilder zeigen 22,5 km Breite. Der Rechtsblick fehlt weiterhin.",
-            "Additional comparison at the same location. Left look on the left, stereo mosaic on the right. Each image spans 22.5 km. The right look is still missing."), "quiet"));
-          refs.push(["survey/B078-224-context.json", t("Stereo-Messwerte", "Stereo measurements")]);
+            "Zusatzvergleich am selben Ort. Links der Linksblick, rechts das Stereomosaik. Beide Bilder zeigen 22,5 km Breite. Schwarz markiert Lücken. Der Rechtsblick fehlt weiterhin.",
+            "Additional comparison at the same location. Left look on the left, stereo mosaic on the right. Each image spans 22.5 km. Black marks gaps. The right look is still missing."), "quiet"));
+          if (batch === "B078-224") {
+            refs.push(["survey/B078-224-context.json", t("Stereo-Messwerte", "Stereo measurements")],
+              ["survey/B078-224-registration.md", t("Versatz und Kontrollstellen", "Offset and controls (German)")]);
+            if (stereo === "228") showOffset(box, link, 150, 71, -42, 14, 21, t(
+              "Beide Enden und der linke Rand sind dort heller als die Kerbe.",
+              "Both tips and the left rim are brighter there than the notch."));
+            else box.append(node("p", t("Nur vier gültige Blöcke außerhalb des Bildpaars. Mindestens sechs sind nötig.",
+              "Only four valid blocks outside the image pair. At least six are needed."), "quiet"));
+          } else {
+            refs.push(["survey/B078-232-offsets.json", t("Versatz und Kontrollstellen", "Offset and controls")],
+              ["survey/B078-232-arcs.json", t("Vorab markierte Punkte", "Preselected points")]);
+            if (stereo === "234") showOffset(box, link, 150, 150, -43, 12, 76, t(
+              "Beide Enden und der linke Rand sind heller als das Innenfeld. Selbst der kleinste Unterschied übertrifft alle acht versetzten Kontrollen.",
+              "Both tips and the left rim are brighter than the interior. Even the smallest difference beats all eight shifted controls."));
+            else if (stereo === "238") showOffset(box, link, 150, 150, -32, 13, 76, t(
+              "Die Bilder ähneln sich hier stärker. Trotzdem scheitert die Gegenprobe. Ein Ende des Bogens ist dunkler als das Innenfeld.",
+              "The images match better here, but the arc fails the test. One tip is darker than the interior."));
+            else box.append(node("p", stereo === "235"
+              ? t("Kreuzung ohne offenen Bogen. Im Stereomosaik fehlt die Bildmitte.", "Crossing without an open arc. The centre is missing in stereo.")
+              : t("Für eine Vorhersage fehlen genügend Vergleichsflächen außerhalb des Bildes.",
+                  "Too few patches outside the image are available for a prediction."), "quiet"));
+          }
         }
       }
       box.append(links(...refs));

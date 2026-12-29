@@ -77,6 +77,14 @@ Die [Tafel](../../tools/survey_examples.py) zeigt registrierte Messraster mit ei
 
 **Tausche nur eine Größe.** Die Felder B1 und B3 in V078-222 haben fast dieselben Winkel. Lass in jedem Feld beide Abstände unverändert und vertausche die zweiten Winkel 129° und 132°. Welche Vorhersage machst du vor dem Blick auf die [Messwerte](../survey/B078-216.md)? Der [Gegenversuch](lessons/010-lags-222.json) trennt die Empfindlichkeit gegenüber dem Winkel von der gegenüber den Abständen.
 
+## 9 · Was verrät die Umgebung einer Sichel?
+
+![Links der geprüfte Ausschnitt von V078-228, rechts StereoLook ohne Verschiebung](../../site/media/radar/B078-224-228.svg)
+
+Betrachte zuerst den breiten Saum unter der kleinen Sichel. In welche Richtung müsstest du ihn im rechten Bild suchen? Beide Hälften zeigen denselben 22,5 km breiten Ausschnitt. Die rechte Hälfte stammt aus einem separaten Stereomosaik. Der reguläre Rechtsblick fehlt.
+
+**Lass die Sichel bei der Schätzung weg.** Bestimme den Versatz aus Blöcken außerhalb der gesamten Bildtafel. Prüfe an der vorhergesagten Position die lokale Korrelation. Vergleiche sie mit dem festen Wert und acht verschobenen Kontrollen. Was darfst du in [V078-230](../../site/media/radar/B078-224-230.svg) sagen, wenn nur vier der geforderten sechs Blöcke gültig sind? [Auswertung und Grenzen](../survey/B078-224-registration.md) · [Lektion](lessons/027-stereo-228.json)
+
 ## Ein neues Muster erproben
 
 Vermutest du etwa zwei konzentrische Bögen? Lege Mittelpunktstoleranz und Radienverhältnis vorab fest. Vergleiche mit versetzten Mittelpunkten. Prüfe an einem unberührten Ort, ob der zweite Bogen dort liegt, wo der erste ihn vorhersagt. Teste bekannte Beispiele, Täuschungen und Lücken. Dokumentiere Quelle, Version, Lage, alle getesteten Varianten und gescheiterte Übertragungen. Trenne im Bericht **sichtbares Merkmal**, **Messwert**, **mögliche Erklärung** und **nächste Gegenprobe**. Ein hoher Bildwert allein klärt die Herkunft nicht.

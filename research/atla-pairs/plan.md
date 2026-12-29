@@ -1,0 +1,13 @@
+# Lauf 02 · Prüfplan für das Paar in Atla
+
+Ausgangspunkt ist der [erste Durchlauf](../crossings/README.md) im Stand `ef65ab6`. Die Festlegungen für diesen Lauf gelten vor dem Vergleich der 19 Fenster. Die Bilder sind aus anderen Aufgaben bekannt. Dies ist eine explorative Übertragung auf andere Orte.
+
+**Frage.** Zeigen die 19 anderen Linksbilder bei fester Geometrie häufiger zwei helle Querlinien wie in Atla als bei Spiegelung oder Versatz der kürzeren Linie?
+
+- **Referenz.** PIA00201 bleibt ausschließlich Lernbild. Die beiden Endpunktpaare des Atla-Beispiels werden auf das örtlich entzerrte Raster von 768 × 512 Pixeln übertragen. Die Lage zwischen den beiden Mittelpunkten, die Längen von rund 2,7 und 1,6 km und die Richtungen bei 82° bleiben fest. Der Mittelpunkt des Paares behält seine gebrochene Pixelposition. Nur ganzzahlige Verschiebungen sind erlaubt.
+- **Messung.** Analog zum Atla-Beispiel je 19 bilineare Abtastungen über die inneren 60 % jeder Strecke, jeweils drei Pixel quer gemittelt. Getrennte Flanken bei ±5 Pixeln. Der kleinste der vier mittleren Kontraste zählt, negative Werte werden auf null gesetzt. Auf 0,001 Graustufen gerundet. Arbeitsgrenze ≥12. Die volle sichtbare Länge und ein geschlossener Umriss werden nicht geprüft.
+- **Gleiche Chancen.** Je Bild alle ganzzahligen Verschiebungen mit lückenfreiem 145 × 145 Pixel großen Umfeld im metrischen Raster prüfen. Die lange Linie bleibt in allen Varianten gleich. Die kurze spiegeln wir einmal an der langen Achse. Für weitere 24 Varianten verschieben wir sie relativ zur langen um alle Kombinationen aus x = −48, −24, 0, 24, 48 und y = −72, −54, 0, 18, 36 Pixeln ohne (0, 0). Das hält Abstand zur langen Linie. Kein Bildumbruch. Alle Schablonen nutzen exakt dieselben gültigen Anker.
+- **Hauptvergleich.** Anzahl der 19 Fenster, deren Höchstwert die Grenze erreicht, gesondert für Original, Spiegel und jeden Versatz. Zusätzlich Zahl der Fenster, in denen das Original sämtliche Kontrollmaxima strikt übertrifft. Gleichstände zählen für die Kontrolle. Ein Bild liefert nur einen Kartenpunkt. Die Aufnahmen sind räumlich unterschiedlich groß und nicht unabhängig. Kein Signifikanztest.
+- **Farben.** Blau ab 12 und strikt vor allen Kontrollen, sonst Grün ab 12. Unter der Grenze mit striktem Vorsprung Weiß, sonst Grau. Lila und Orange werden nicht automatisch vergeben.
+- **Gegenblick.** Adivar und Maat Mons werden an der im Linksblick gewählten Position ohne Nachjustierung im Rechtsblick geprüft. Lücken sind fehlende Werte. Keine Rückwirkung auf die Auswahl.
+- **Kontrollbilder.** Vor der Interpretation bekannte künstliche Paare, Einzelstriche, Kontrastumkehr, gespiegelte Varianten, fehlende Werte und Randfälle prüfen. Die Optimierung gegen direkte Abtastung kontrollieren.

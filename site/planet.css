@@ -296,6 +296,11 @@
 #research-panel p,#research-panel img{margin-top:1rem}
 #research-panel .stats strong{font-size:clamp(1.45rem,2.1vw,2rem)}
 #research-panel svg{display:block}
+#research-panel .stereo-window{position:relative;display:block;width:100%;max-width:600px;margin-top:1rem}
+#research-panel .stereo-window img{display:block;width:100%;height:auto;margin:0}
+#research-panel .stereo-window svg{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-width:2.4;filter:drop-shadow(0 1px 2px #000)}
+#research-panel .stereo-window.show-offset svg{display:block}
+#research-panel .radar-tools{margin-top:.7rem}
 #research-panel strong{color:var(--aqua)}
 #water-panel h3{font-size:1.8rem}
 .field-notes{margin-top:2rem;border-top:1px solid var(--line)}

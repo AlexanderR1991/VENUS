@@ -32,8 +32,10 @@ for case in load('research/holdout.json'):
 print('VALID local and external fixed shifts')
 
 # Exercise the registered geometry and both detection paths on the same checkout.
-for pattern in ('test_radar_lines.py', 'test_crossings.py'):
+for pattern in ('test_radar_lines.py', 'test_crossings.py', 'test_atla_pairs.py'):
     subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-p', pattern, '-v'],
                    check=True)
 subprocess.run([sys.executable, '-m', 'tools.crossings', '--check'], check=True)
 print('VALID 20 crossing tests, 2 reverse looks and Atla training example')
+subprocess.run([sys.executable, '-m', 'tools.atla_pairs', '--check'], check=True)
+print('VALID Atla pair transfer, mirror and 24 offsets in 19 other windows')

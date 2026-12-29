@@ -1,0 +1,316 @@
+[
+  {
+    "id": "N20-03",
+    "look": "Left",
+    "selection": "single",
+    "pose": {
+      "x": 48.5,
+      "y": 476.5,
+      "side_px": 20,
+      "deg": 53.903,
+      "via": "interior",
+      "score": 0.68966,
+      "explained": 0.74111,
+      "edge_min": 0.68966,
+      "diagonal_min": 0.7,
+      "adjacent_dn": 14.21705,
+      "tier": 1,
+      "kind": "pyramid",
+      "lat": 19.9339,
+      "lon_e": 151.070023,
+      "side_km": 1.5,
+      "opposite_score": null
+    },
+    "local": [
+      {
+        "dx": -2,
+        "dy": -2,
+        "left": 0.1,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -1,
+        "dy": -2,
+        "left": 0.58971,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 0,
+        "dy": -2,
+        "left": 0.27586,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 1,
+        "dy": -2,
+        "left": 0.4,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 2,
+        "dy": -2,
+        "left": 0.2,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -2,
+        "dy": -1,
+        "left": 0.1,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -1,
+        "dy": -1,
+        "left": 0.62069,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 0,
+        "dy": -1,
+        "left": 0.58621,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 1,
+        "dy": -1,
+        "left": 0.27586,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 2,
+        "dy": -1,
+        "left": 0.2,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -2,
+        "dy": 0,
+        "left": 0.4,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -1,
+        "dy": 0,
+        "left": 0.62069,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "left": 0.68966,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 1,
+        "dy": 0,
+        "left": 0.44828,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 2,
+        "dy": 0,
+        "left": 0.24138,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -2,
+        "dy": 1,
+        "left": 0.34483,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -1,
+        "dy": 1,
+        "left": 0.44828,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 0,
+        "dy": 1,
+        "left": 0.48276,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 1,
+        "dy": 1,
+        "left": 0.37425,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 2,
+        "dy": 1,
+        "left": 0.13433,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -2,
+        "dy": 2,
+        "left": 0,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -1,
+        "dy": 2,
+        "left": 0,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 0,
+        "dy": 2,
+        "left": 0.1,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 1,
+        "dy": 2,
+        "left": 0.21179,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 2,
+        "dy": 2,
+        "left": 0.03188,
+        "right": null,
+        "score": null
+      }
+    ],
+    "surroundings": [
+      {
+        "dx": -80,
+        "dy": -80,
+        "left": null,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 0,
+        "dy": -80,
+        "left": 0.02496,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 80,
+        "dy": -80,
+        "left": 0,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -80,
+        "dy": 0,
+        "left": null,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 80,
+        "dy": 0,
+        "left": 0,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -80,
+        "dy": 80,
+        "left": null,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 0,
+        "dy": 80,
+        "left": 0,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 80,
+        "dy": 80,
+        "left": 0,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -160,
+        "dy": -160,
+        "left": null,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 0,
+        "dy": -160,
+        "left": 0,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 160,
+        "dy": -160,
+        "left": 0.05029,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -160,
+        "dy": 0,
+        "left": null,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 160,
+        "dy": 0,
+        "left": 0,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": -160,
+        "dy": 160,
+        "left": null,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 0,
+        "dy": 160,
+        "left": 0,
+        "right": null,
+        "score": null
+      },
+      {
+        "dx": 160,
+        "dy": 160,
+        "left": 0.1,
+        "right": null,
+        "score": null
+      }
+    ]
+  }
+]

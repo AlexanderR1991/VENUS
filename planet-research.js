@@ -204,7 +204,7 @@ function researchRecords(data, lang, images) {
         } else {
         box.append(node("p", t("Die quadratische Schablone hat eine Seitenlänge von ", "The square template has a side length of ") + fmt(side) + " km. " +
           (hit ? t("Der Formwert erreicht die Schwelle von 0,65.", "The shape score reaches the 0.65 threshold.") :
-            t("Der höchste Formwert bleibt unter 0,65.", "The highest shape score is below 0.65."))));
+            t("Der höchste Formwert der Standardsuche bleibt unter 0,65.", "The highest standard search score is below 0.65."))));
         if (opposite == null) {
           box.append(node("p", t("Für den Gegenblick liegt hier kein Messwert vor.", "No score is available for the opposite look here."), "quiet"));
         } else if (hit && opposite < 0.65) {
@@ -293,6 +293,27 @@ function researchRecords(data, lang, images) {
           image.height = 1150;
           a.append(image);
           box.append(a);
+        }
+        if (/^V078-24[0-7](?:-|$)/.test(id)) {
+          if (id === "V078-242") {
+            const link = node("a"), image = node("img");
+            link.href = image.src = "media/radar/B078-240-refine.svg";
+            image.alt = t("Feinsuche zwischen gekreuzten Rippen. Schwarze Lücke im Stereobild rechts.",
+              "Refinement among crossing ridges. Black gap in the stereo mosaic on the right.");
+            image.width = 600;
+            image.height = 300;
+            link.append(image);
+            box.append(node("strong", t("Feinsuche an einem anderen Ort", "Refinement at a different location")),
+              node("p", t("Bei 41,343148° N und 171,408601° O erreicht eine 1,95 km breite Schablone 0,65517. Nur eine von 81 Varianten erreicht 0,65. Für eine Meldung braucht es mindestens drei an zwei Mittelpunkten.",
+                "At 41.343148° N, 171.408601° E a 1.95 km template scores 0.65517. Only one of 81 variants reaches 0.65. Reporting requires at least three across two centres.")), link);
+            sampleOverlay(box, link, t("Schablone anzeigen", "Show template"),
+              [[150, 149.96, 26, 35.318], [450, 149.96, 26, 35.318]]);
+            box.append(node("p", t("Links der Linksblick, rechts Stereo. Die Quadrate markieren die Prüflage. Im schwarzen Bereich fehlen die Daten.",
+              "Left look on the left, stereo on the right. Squares show the tested position. Black marks missing data."), "quiet"),
+              links(["survey/B078-240-refine.json", t("Alle 81 Varianten", "All 81 variants")]));
+          }
+          box.append(links(["survey/B078-240.md", t("Bericht zum Mosaikrand", "Mosaic edge report (German)")],
+            ["survey/B078-240-transfer.json", t("Richtungen und Abstände", "Directions and distances")]));
         }
         if (/^V078-23[2-9](?:-|$)/.test(id)) {
           if (id === "V078-237") {
@@ -411,13 +432,44 @@ function researchRecords(data, lang, images) {
     missing:t("Gegenprobe nicht verfügbar", "Cross-check unavailable")
   };
   // Coordinates are source pixel centres in the left half of a fixed pair of 300 px crops.
-  function showOffset(box, link, x, y, dx, dy, radius, note) {
+  function comparisonLayer(box, link, label) {
     const svg = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
     const overlay = svg("svg"), controls = node("div", "", "radar-tools");
-    const toggle = node("button", t("Versatz anzeigen", "Show offset"));
+    const toggle = node("button", label);
     link.className = "stereo-window";
     overlay.setAttribute("viewBox", "0 0 600 300");
     overlay.setAttribute("aria-hidden", "true");
+    toggle.type = "button";
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.onclick = () => {
+      const active = link.classList.toggle("show-offset");
+      toggle.setAttribute("aria-pressed", String(active));
+    };
+    link.append(overlay);
+    controls.append(toggle);
+    box.append(controls);
+    return {svg, overlay, controls};
+  }
+  function sampleOverlay(box, link, label, squares) {
+    const {svg, overlay} = comparisonLayer(box, link, label);
+    for (const [x, y, size, angle, inside] of squares) {
+      const r = svg("rect");
+      r.setAttribute("x", x - size/2);
+      r.setAttribute("y", y - size/2);
+      r.setAttribute("width", size);
+      r.setAttribute("height", size);
+      r.setAttribute("transform", "rotate("+angle+" "+x+" "+y+")");
+      r.setAttribute("stroke", inside ? "white" : "var(--aqua)");
+      if (inside) r.setAttribute("stroke-dasharray", "4 2");
+      overlay.append(r);
+    }
+  }
+  const arcTests = {
+    "31cba070": {points:[[136,246],[179,186],[176,215],[159,234],[180,202],[145,205]], minimum:[19.6781,19.6781]},
+    "48deed31": {points:[[95,50],[232,159],[182,155],[147,117],[206,159],[172,114]], minimum:[3.6478,2.4679]}
+  };
+  function showOffset(box, link, x, y, dx, dy, radius, note) {
+    const {svg, overlay, controls} = comparisonLayer(box, link, t("Versatz anzeigen", "Show offset"));
     for (const [u, v, predicted] of [[x, y, false], [300+x, y, false], [300+x+dx, y+dy, true]]) {
       const ring = svg("circle");
       ring.setAttribute("cx", u + .5);
@@ -427,15 +479,8 @@ function researchRecords(data, lang, images) {
       if (!predicted) ring.setAttribute("stroke-dasharray", "4 3");
       overlay.append(ring);
     }
-    toggle.type = "button";
-    toggle.setAttribute("aria-pressed", "false");
-    toggle.onclick = () => {
-      const active = link.classList.toggle("show-offset");
-      toggle.setAttribute("aria-pressed", String(active));
-    };
-    link.append(overlay);
-    controls.append(toggle, node("span", -dx+t(" px nach links · ", " px left · ")+dy+t(" px nach unten", " px down")));
-    box.append(controls, node("p", t(
+    controls.append(node("span", -dx+t(" px nach links · ", " px left · ")+dy+t(" px nach unten", " px down")));
+    box.append(node("p", t(
       "Gestrichelt siehst du denselben Kartenpunkt, durchgezogen die Vorhersage aus dem umliegenden Gelände. Der Versatz belegt keine Bewegung. ",
       "Dashed circles mark the same map position. The solid circle shows the prediction from surrounding terrain. The offset does not establish motion. ")+note, "quiet"));
   }
@@ -487,6 +532,14 @@ function researchRecords(data, lang, images) {
         const caption = t("Links die geprüfte Aufnahme, rechts der Gegenblick am selben Ort. Jedes Bild zeigt 22,5 km Breite. Schwarz markiert Datenlücken.",
           "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
         box.append(link, node("p", caption, "quiet"));
+        const arc = arcTests[row.id];
+        if (arc) {
+          sampleOverlay(box, link, t("Randpunkte anzeigen", "Show rim samples"),
+            arc.points.map(([x, y], i) => [x+.5, y+.5, 7, 0, i === 5]));
+          box.append(node("p", t("Fünf Felder am Rand, gestrichelt das Innenfeld. Kleinster Helligkeitsunterschied zum Innenfeld bei drei und fünf Randpunkten",
+            "Five rim samples and a dashed interior sample. Minimum brightness difference from the interior for three and five rim samples") +
+            " · "+arc.minimum.map(fmt).join(" → ")+" DN", "quiet"));
+        }
       }
       box.append(stats(
         [row.opposite == null ? "—" : fmt(row.opposite), t("Korrelation im Gegenblick", "Opposite-look correlation")],
@@ -508,10 +561,15 @@ function researchRecords(data, lang, images) {
         box.append(line);
       }
       const refs = [[row.source, t("Prüfprotokoll", "Review log")+" · "+row.id]];
-      const batch = /^review\/runs\/visual\/(B078-(?:224|232))-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      const batch = /^review\/runs\/visual\/(B078-(?:224|232|240))-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
       if (batch) {
         refs.push(["survey/"+batch+".md", t("Bericht zum Streifen", "Survey report (German)")]);
-        const stereo = batch === "B078-232" ? row.window.slice(-3) : {"1af7378d": "228", "97724c2c": "230"}[row.id];
+        if (batch === "B078-240") {
+          refs.push(["survey/B078-240-offsets.json", t("Kontraste und Datenlücken", "Contrasts and data gaps")]);
+          if (arcTests[row.id]) refs.push(["survey/B078-240-arcs.json", t("Vorab markierte Punkte", "Preselected points")]);
+        }
+        const stereo = batch === "B078-240" ? (row.id === "5437d651" ? "241" : null)
+          : batch === "B078-232" ? row.window.slice(-3) : {"1af7378d": "228", "97724c2c": "230"}[row.id];
         if (stereo) {
           const link = node("a"), image = node("img");
           link.href = image.src = "media/radar/"+batch+"-"+stereo+".svg";
@@ -522,7 +580,11 @@ function researchRecords(data, lang, images) {
           box.append(link, node("p", t(
             "Zusatzvergleich am selben Ort. Links der Linksblick, rechts das Stereomosaik. Beide Bilder zeigen 22,5 km Breite. Schwarz markiert Lücken. Der Rechtsblick fehlt weiterhin.",
             "Additional comparison at the same location. Left look on the left, stereo mosaic on the right. Each image spans 22.5 km. Black marks gaps. The right look is still missing."), "quiet"));
-          if (batch === "B078-224") {
+          if (batch === "B078-240") {
+            sampleOverlay(box, link, t("Prüffeld anzeigen", "Show test area"), [[150.5,150.5,65,0],[450.5,150.5,65,0]]);
+            box.append(node("p", t("Rechts oben im Stereoprüffeld fehlt ein einziger von 4.225 Werten. Die Korrelation bleibt offen.",
+              "Just one of 4,225 values is missing at the upper right of the stereo test area. The correlation remains unavailable."), "quiet"));
+          } else if (batch === "B078-224") {
             refs.push(["survey/B078-224-context.json", t("Stereo-Messwerte", "Stereo measurements")],
               ["survey/B078-224-registration.md", t("Versatz und Kontrollstellen", "Offset and controls (German)")]);
             if (stereo === "228") showOffset(box, link, 150, 71, -42, 14, 21, t(

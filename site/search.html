@@ -116,6 +116,24 @@
           <a class="solar-link" href="#sonne">Sun and seas in time lapse ↓</a>
         </div>
         <figure class="orbital">
+          <div id="scan-progress" hidden>
+            <div class="scan-heading">
+              <span id="scan-label">Surface of Venus scanned</span>
+              <strong id="scan-percent"></strong>
+            </div>
+            <div id="scan-track" role="progressbar" aria-labelledby="scan-label" aria-describedby="scan-scope" aria-valuemin="0" aria-valuemax="100">
+              <span></span>
+            </div>
+            <details>
+              <summary><span id="scan-scope">Pyramids &amp; grids · <span id="scan-area"></span></span><span class="scan-more">Details</span></summary>
+              <div id="scan-zoom" aria-hidden="true">
+                <span>0 %</span><span>First percent · enlarged</span><span>1 %</span>
+                <div><span></span></div>
+              </div>
+              <p>The search covered <b id="scan-count"></b> radar windows. The percentage refers to the entire surface of Venus. Each area counts once, even with multiple viewing angles. Gaps and images without precise map locations are excluded.</p>
+              <p>The area includes valid radar data. Near the edges, the search can miss larger shapes. <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/scan-progress.md">Method ↗</a></p>
+            </details>
+          </div>
           <div class="tide" hidden>
             <div class="readout">
               <label for="water-depth">Model water layer</label>

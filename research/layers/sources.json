@@ -1,0 +1,182 @@
+{
+  "lada": [
+    {
+      "id": "LADA-1",
+      "window": [
+        273270,
+        189713,
+        2441,
+        768
+      ],
+      "Left": "aca634a8f765aab94afdde840b72ddf0455cbcc306919e34d0e883bf3da5a96f",
+      "Right": "5e6dc3f69b6ede90a8f758b816ff5ef7ad2e4639f93b5dccdac1e90e8875e6e6"
+    },
+    {
+      "id": "LADA-2",
+      "window": [
+        275711,
+        189713,
+        2441,
+        768
+      ],
+      "Left": "77ed01e0951c058d27f8d04f9bf94ee06b130458a31c1a56d171f89318bbc662",
+      "Right": "fbdc015472b28f11d74a12424784ad1c9d460772d18e8c2cad056e454c165bd2"
+    },
+    {
+      "id": "LADA-3",
+      "window": [
+        278152,
+        189713,
+        2441,
+        768
+      ],
+      "Left": "8333d8755915a95b65512cb1e13de624a81bf6b500701d51ffc40a833689571d",
+      "Right": "e53d8bba832512b8a412309c7883cf1a92ed0552a6825f636609c5635d2780cd"
+    },
+    {
+      "id": "LADA-4",
+      "window": [
+        280593,
+        189713,
+        2441,
+        768
+      ],
+      "Left": "230094ef91dba08e9ec4cc604782f91cb30ba932f0a922b4d6f31f476a0661dd",
+      "Right": "29ccdee67da0106af08fd02f031cbd01e57c9ca57d444f22724429c0524092a5"
+    },
+    {
+      "id": "LADA-5",
+      "window": [
+        283034,
+        189713,
+        2441,
+        768
+      ],
+      "Left": "a297a25d9d088147879b670a4fb32d6ed563bde7313d9f9d8d12c8e0d6f979c8",
+      "Right": "4818b9509c3fa7784d38b52c96b730c2a169da677975eb4cbdb0c175b6c72829"
+    },
+    {
+      "id": "LADA-6",
+      "window": [
+        285475,
+        189713,
+        2441,
+        768
+      ],
+      "Left": "60b8db05799f2708f1c3d4a62414baa5f0f9bd7ab0b912855f29a74d0e847a85",
+      "Right": "3dd1cba79af96577e60f21465ada52d3600f5667d665e366b11b5c5ef2369969"
+    },
+    {
+      "id": "LADA-7",
+      "window": [
+        287916,
+        189713,
+        2441,
+        768
+      ],
+      "Left": "ac59102a5c270979e42bcf6cd8e9d5bc15b799e62ae70914708b47c5f76c5ceb",
+      "Right": "2ab6171e4a023e06df23140d00d63d87e6cb220db3e9e2f439ab4114b7268b42"
+    },
+    {
+      "id": "LADA-8",
+      "window": [
+        290357,
+        189713,
+        2441,
+        768
+      ],
+      "Left": "4ec53ea83420785d4323e02449cd342123705cdaae30025efe3586518d6158c9",
+      "Right": "15bb9ab05a34ba7d7ba1a5f856e55eaecc090e5c76fc579bb6cfa5cbecafd0b3"
+    }
+  ],
+  "nasa": [
+    {
+      "id": "PIA00219",
+      "source": "https://images-assets.nasa.gov/image/PIA00219/PIA00219~orig.jpg",
+      "sha256": "5a0d72f1611ccf2993802c06d7b64004f28e924b25e9d27a572720935c418042",
+      "size": [
+        910,
+        625
+      ],
+      "photojournal": "https://science.nasa.gov/photojournal/venus-lada-terra-region/",
+      "caption_de": "Lada Terra · Lavakanal"
+    },
+    {
+      "id": "PIA00245",
+      "source": "https://images-assets.nasa.gov/image/PIA00245/PIA00245~orig.jpg",
+      "sha256": "08317055b83b1b1183d3ef19ab76703c464a425bca9624bb7877ed79e4c19fe4",
+      "size": [
+        2048,
+        2048
+      ],
+      "photojournal": "https://science.nasa.gov/photojournal/venus-600-kilometer-segment-of-longest-channel-on-venus/",
+      "caption_de": "Nördliche Ebene · langer Kanal"
+    },
+    {
+      "id": "PIA00250",
+      "source": "https://images-assets.nasa.gov/image/PIA00250/PIA00250~orig.jpg",
+      "sha256": "99114d83ff55e05634807d80700c681fe28df294d8ace6fdc2a742e6b30a40bc",
+      "size": [
+        1694,
+        2817
+      ],
+      "photojournal": "https://science.nasa.gov/photojournal/venus-wanda-crater-in-akna-montes/",
+      "caption_de": "Akna Montes · Krater Wanda"
+    },
+    {
+      "id": "PIA00253",
+      "source": "https://images-assets.nasa.gov/image/PIA00253/PIA00253~orig.jpg",
+      "sha256": "8115a594e02c1a15c4dbb398e2550aec4e4405a4aa17e43ccb46431e78a1955b",
+      "size": [
+        1700,
+        2500
+      ],
+      "photojournal": "https://science.nasa.gov/photojournal/venus-sinuous-channel/",
+      "caption_de": "Südliche Ebene · gewundener Kanal"
+    },
+    {
+      "id": "PIA00262",
+      "source": "https://images-assets.nasa.gov/image/PIA00262/PIA00262~orig.jpg",
+      "sha256": "e9beded73caf06b51a77c56b4fd148d3f85780eddff5be5ca29528011a6c7a50",
+      "size": [
+        1452,
+        1314
+      ],
+      "photojournal": "https://science.nasa.gov/photojournal/venus-landslide-in-navka-region/",
+      "caption_de": "Navka · abgerutschte Vulkankuppe"
+    },
+    {
+      "id": "PIA00473",
+      "source": "https://images-assets.nasa.gov/image/PIA00473/PIA00473~orig.jpg",
+      "sha256": "25e87a91d3e91a9391b70460cd45b6e6b3fb4f5e6ba6d01c16ec22adf1181084",
+      "size": [
+        480,
+        591
+      ],
+      "photojournal": "https://science.nasa.gov/photojournal/venus-sag-caldera-sachs-patera/",
+      "caption_de": "Sachs Patera · Caldera"
+    },
+    {
+      "id": "PIA00474",
+      "source": "https://images-assets.nasa.gov/image/PIA00474/PIA00474~orig.jpg",
+      "sha256": "6d02a8373369076b6a030fefd083034fb7378b77c7f0008b32d735d9129c5f43",
+      "size": [
+        530,
+        572
+      ],
+      "photojournal": "https://science.nasa.gov/photojournal/venus-impact-crater-in-eastern-navka-region/",
+      "caption_de": "Östliches Navka · Krater mit symmetrischem Auswurf"
+    },
+    {
+      "id": "PIA00479",
+      "source": "https://images-assets.nasa.gov/image/PIA00479/PIA00479~orig.jpg",
+      "sha256": "e4a91fcd990cb15dda55dbc50ef49ffb468a864b64bc47c0d0f6e48433742fb8",
+      "size": [
+        2500,
+        2950
+      ],
+      "photojournal": "https://science.nasa.gov/photojournal/venus-complex-crater-dickinson-in-ne-atalanta-region/",
+      "caption_de": "Atalanta · Krater Dickinson"
+    }
+  ]
+}

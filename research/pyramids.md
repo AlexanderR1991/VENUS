@@ -1,5 +1,7 @@
 # Pyramidensuche auf der Venus
 
+[Weiter zum kombinierten Suchlauf mit 36 Bildern und Fenstern](layers/) · [Neue Vergleichstafel](layers/comparison.svg)
+
 **Kein belastbarer Formtreffer im ersten Lauf.** In den lokalen Radarbildern suchten wir quadratische Umrisse mit vier unterscheidbaren Dreiecksflächen. Im globalen Höhenmodell prüften wir davon getrennt, ob eine quadratische Pyramide das Gelände besser beschreibt als ein Kegel oder eine runde Kuppe. Der Test kann weder Alter noch Absicht oder Herkunft bestimmen.
 
 [Messprotokoll mit Prüfsummen](pyramid-run.json) · [Durchgeführter Lauf](https://github.com/AlexanderR1991/VENUS/actions/runs/52386847366) · [Quellraster](../atlas/sources.json) · [Suchkern](../tools/pyramids.py)

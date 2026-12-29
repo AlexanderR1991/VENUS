@@ -69,7 +69,7 @@ def measure(path, kind, tile=2048, max_side=160, nodata=None):
         if not (src.crs and src.crs.is_projected and src.crs.linear_units_factor[1] == 1
                 and t.b == t.d == 0 and t.a > 0 and math.isclose(t.a,-t.e,rel_tol=1e-5)):
             raise ValueError('Reproject to north-up square metre grid first')
-        if src.count != 1 or (kind in ('radar', 'giza') and src.dtypes[0] != 'uint8'):
+        if src.count != 1 or (kind in ('radar', 'giza', 'layered') and src.dtypes[0] != 'uint8'):
             raise ValueError('Expected a single band, radar in 8-bit DN')
         if np.issubdtype(np.dtype(src.dtypes[0]), np.complexfloating):
             raise ValueError('Convert complex samples to real measurements first')
@@ -102,7 +102,14 @@ def measure(path, kind, tile=2048, max_side=160, nodata=None):
             rows, counts, report = giza_scene(read(0, 0, src.width, src.height), t)
             extra['giza'] = report
         else:
-            rows, counts = scan(read, src.shape, kind, max_side, tile)
+            if kind == 'layered':
+                from tools.pyramid_layers import search
+                if max_side != 160 or max(src.shape) > tile or tile > 4096:
+                    raise ValueError('Layered search uses a full scene with max-side 160 and '
+                                     'both dimensions <= tile <= 4096')
+                rows, counts = search(read(0, 0, src.width, src.height))
+            else:
+                rows, counts = scan(read, src.shape, kind, max_side, tile)
             for p in rows:
                 x = t.c+(p['x']+.5)*t.a
                 y = t.f+(p['y']+.5)*t.e
@@ -128,7 +135,7 @@ def process(task):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('paths',nargs='+',type=Path)
-    parser.add_argument('--kind', required=True, choices=['radar','dem','giza'])
+    parser.add_argument('--kind', required=True, choices=['layered','radar','dem','giza'])
     parser.add_argument('--tile', type=int, default=2048)
     parser.add_argument('--max-side', type=int, default=160)
     parser.add_argument('--nodata', type=float, help='Additional invalid value, e.g. 0 for FMAP')

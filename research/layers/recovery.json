@@ -1,0 +1,57 @@
+{
+  "pyramid": [
+    {
+      "amplitude": 80,
+      "trials": 84,
+      "pilot": 70,
+      "layered": 84,
+      "gained": 14,
+      "lost": 0,
+      "pilot_extra": 1,
+      "layered_extra": 0
+    },
+    {
+      "amplitude": 40,
+      "trials": 84,
+      "pilot": 37,
+      "layered": 81,
+      "gained": 44,
+      "lost": 0,
+      "pilot_extra": 1,
+      "layered_extra": 0
+    },
+    {
+      "amplitude": 20,
+      "trials": 84,
+      "pilot": 10,
+      "layered": 57,
+      "gained": 47,
+      "lost": 0,
+      "pilot_extra": 0,
+      "layered_extra": 0
+    }
+  ],
+  "grid": [
+    {
+      "amplitude": 80,
+      "pattern": "grid",
+      "trials": 28,
+      "recovered": 28,
+      "extra": 0
+    },
+    {
+      "amplitude": 40,
+      "pattern": "grid",
+      "trials": 28,
+      "recovered": 21,
+      "extra": 0
+    },
+    {
+      "amplitude": 80,
+      "pattern": "cross",
+      "trials": 28,
+      "recovered": 0,
+      "extra": 0
+    }
+  ]
+}

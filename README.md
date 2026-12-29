@@ -44,6 +44,10 @@ Mit einer angenommenen globalen Wasserschicht von 310 m liegen 58,8 % des erfass
 
 ## Pyramidensuche · Radar und Höhen
 
+**[Neue Suche · Pyramiden zuerst](research/layers/)** · [Vier Radarausschnitte im Vergleich](research/layers/comparison.svg) · [Messwerte](research/layers/run.json)
+
+Zwei Suchwege prüfen quadratische Umrisse und vier zusammenlaufende Dreiecksflächen. Danach folgen regelmäßige Liniengitter. In 20 bekannten Fenstern, acht neuen Fenstern in Lada Terra und acht weiteren NASA-Bildern bestand keine Stelle alle Formtests. Bei schwachem Kontrast erkannte die neue Kombination 57 von 84 künstlich eingesetzten Pyramidenmustern, der bisherige Filter 10. Die Suche im 75-m-Raster beginnt bei 1,5 km Seitenlänge.
+
 Der [erste Suchlauf](research/pyramids.md) prüft in sieben Atlasgebieten und einem Ausschnitt der Niobe Planitia, ob vier Dreiecksflächen in einem quadratischen Umriss zusammentreffen. Für deutlich größere Geländeformen vergleicht er im globalen Höhenraster Pyramiden mit Kegeln und runden Kuppen. Kein Kandidat bestand alle Kriterien des jeweiligen Verfahrens. Die [Tests mit künstlichen Formen](research/pyramids.md#wie-empfindlich-ist-die-suche) zeigen, wie stark die Erkennung vom Kontrast abhängt.
 
 [Auf eigenen Satellitendaten starten](research/pyramids.md#eigene-szenen) · [Messprotokoll](research/pyramid-run.json)

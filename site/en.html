@@ -14,8 +14,13 @@
 <link rel="preload" as="image" href="media/gtdr.png">
 <link rel="stylesheet" href="venus.css">
 <link rel="stylesheet" href="planet.css">
+<link rel="stylesheet" href="atlas-view.css">
 <link rel="stylesheet" href="tellus.css">
 <link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="giza-scale.css">
+<link rel="stylesheet" href="blind.css">
+<script type="module" src="giza-scale.js"></script>
+<script defer src="blind.js"></script>
 <script>
   const $=id=>document.getElementById(id);
   const de=document.documentElement.lang==="de";
@@ -35,6 +40,7 @@
 <script defer src="water-model.js"></script>
 <script defer src="planet-research.js"></script>
 <script defer src="planet-atlas.js"></script>
+<script defer src="atlas-view.js"></script>
 <script defer src="planet.js"></script>
 <script type="module" src="book.js"></script>
 <script type="module" src="tellus.js"></script>
@@ -54,7 +60,16 @@
   <canvas aria-hidden="true" id="stars"></canvas>
   <div class="horizon" id="radar">
     <span id="kreuzungen"></span>
-    <h1 id="hydro-title" class="sr">Explore Venus · Interactive radar atlas</h1>
+    <div class="invitation">
+      <div>
+        <span class="folio">Magellan · Venus radar atlas</span>
+        <h1 id="hydro-title">What traces would give us away?</h1>
+      </div>
+      <div class="start-routes">
+        <a href="?punkt=pyramid%3AT13#radar" data-pyramid="T13">Explore pyramid shapes <span aria-hidden="true">→</span></a>
+        <a href="#blindtest">Try the blind test <span>↓</span></a>
+      </div>
+    </div>
     <div class="world">
       <div class="flight">
         <button id="open-filters" aria-haspopup="dialog" aria-controls="filters" disabled>
@@ -78,7 +93,7 @@
           <p id="move" class="quiet">Magellan GTDR · Simulated colour and light</p>
           <div id="scan-progress" hidden>
             <div class="scan-heading">
-              <span id="scan-label">Surface of Venus scanned</span>
+              <span id="scan-label">Venus scan coverage</span>
               <strong id="scan-percent"></strong>
             </div>
             <div id="scan-track" role="progressbar" aria-labelledby="scan-label" aria-describedby="scan-scope" aria-valuemin="0" aria-valuemax="100">
@@ -108,6 +123,7 @@
           </div>
           <div class="notches"><span>Presets</span><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button></div>
           <p id="local-height" class="quiet" hidden></p>
+          <div id="shore-state"></div>
           <figcaption class="key"><span>Water</span><span>Land</span><span>Data gap</span></figcaption>
         </figure>
 <!-- /orbit -->
@@ -118,10 +134,12 @@
           <div id="selection" hidden>
             <div class="selection-top">
               <span id="record-type" class="eyebrow"></span>
+              <button type="button" id="share-view" title="Copy a link with location, view, water and filters">Share</button>
               <button type="button" id="previous" aria-label="Previous result">←</button>
               <button type="button" id="next" aria-label="Next result">→</button>
             </div>
             <div aria-live="polite" aria-atomic="true">
+              <div id="share-status" role="status" hidden></div>
               <h2 id="record-name" tabindex="-1"></h2>
               <div class="plate-head"><b id="record-grade"></b><span id="record-position"></span></div>
             </div>
@@ -234,7 +252,7 @@
           <button type="button" id="extend-search" hidden></button>
           <details id="layers" open>
             <summary>Layers and places</summary>
-            <div id="series" role="group" aria-label="Rated results"></div>
+            <div id="series" role="group" aria-label="Measurements"></div>
             <details id="more-series">
               <summary>Other datasets <span id="extras-count"></span></summary>
               <p class="quiet">Unrated · separate map symbols</p>
@@ -256,15 +274,15 @@
   </div>
 </section>
 <nav class="spine" aria-label="Chapters">
-  <a href="#atlas" aria-label="Back to Venus">↑ <b>VENUS</b></a><a href="#aufbruch"><span>01</span> The question</a><a href="#massstab"><span>02</span> Scale</a><a href="#gegenblick"><span>03</span> Second look</a><a href="#meere"><span>04</span> Water</a><a href="#ausblick"><span>05</span> Take part</a><a href="#register">Index</a>
+  <a href="#atlas" aria-label="Back to Venus">↑ <b>VENUS</b></a><a href="#aufbruch"><span>01</span> The question</a><a href="#massstab"><span>02</span> Scale</a><a class="try-link" href="#blindtest">Blind test</a><a href="#gegenblick"><span>03</span> Second look</a><a href="#meere"><span>04</span> Water</a><a href="#ausblick"><span>05</span> Take part</a><a href="#register">Index</a>
 </nav>
 <div class="pages">
   <section class="chapter dawn" id="aufbruch">
     <div class="prologue">
       <div class="folio">01 &nbsp; / &nbsp; The question</div>
-      <h2>What would remain of us if no one remembered where to look?</h2>
-      <p>Imagine seeing Earth for the first time. No place names, no road map. Just one radar image. Would you recognise Giza?</p>
-      <p>We turned that question around. On Venus we search radar data from the Magellan spacecraft for pyramid shapes and regular grids. We want to see which traces are visible from orbit and how easily terrain can fool us.</p>
+      <h2>Could you recognise Giza without a map?</h2>
+      <p>Imagine seeing Earth for the first time. Your radar picks up bright patches, dark bands and sharp edges. Which of them would you attribute to people?</p>
+      <p>We ask the same question on Venus, looking for geometric patterns in radar images from the Magellan spacecraft. So far, none of the traces we have checked establishes the presence of a building.</p>
     </div>
     <div class="spread">
       <figure class="drawing">
@@ -282,11 +300,21 @@
   </section>
   <section id="massstab" class="chapter spread">
     <div class="copy">
-      <div class="folio">02 &nbsp; / &nbsp; Scale</div>
+      <div class="folio">02 &nbsp; / &nbsp; Scale · Earth</div>
+      <h2>When does a pyramid disappear?</h2>
+      <p>Start where we know the answer. Hide the three markers and increase the cell size from 30 to 300 metres. Where would you look for Khafre now?</p>
+      <p>The white diamond marks the cell with the highest mean elevation. It jumps west even though no stone has moved. Each cell averages present-day elevations at Giza.</p>
+      <div class="routes"><a href="plateau-en.html#terra">Open the terrain in 3D →</a></div>
+    </div>
+    <giza-scale></giza-scale>
+  </section>
+  <section id="pixel" class="chapter spread">
+    <div class="copy">
+      <div class="folio">Scale · Venus</div>
       <h2>Three pixels for Khufu.</h2>
-      <p>The Great Pyramid is about 230 metres wide. The Venus radar grid is spaced at 75 metres. That leaves just three pixels across an entire side.</p>
-      <p>Enlarge the square. Our filter starts at 20 pixels and tests up to 160. It looks for four outer edges and four triangular faces. The image alone cannot tell us whether the terrain rises to a point.</p>
-      <div class="routes"><a href="plateau-en.html#form">Wear down a pyramid →</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/layers/README.md">Testing the filters ↗</a></div>
+      <p>On Venus we measure how strongly the terrain reflects radar waves. Samples are 75 metres apart. Depending on altitude, Magellan resolved details roughly 120 to 300 metres across.</p>
+      <p>One side of the Great Pyramid would span just three pixels. Enlarge the square to the blue frame. The original search begins at 20 pixels, or 1.5 kilometres.</p>
+            <div class="routes"><a href="plateau-en.html#form">Wear down a pyramid →</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/layers/README.md">Testing the filters ↗</a><a href="https://pubs.usgs.gov/publication/70016575">USGS · Radar resolution ↗</a></div>
     </div>
     <figure class="pixels">
       <svg viewBox="0 0 400 312" aria-hidden="true"><defs><pattern id="cells" y="5" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#7895a6" stroke-width=".55"/></pattern></defs>
@@ -302,13 +330,43 @@
       <figcaption>Scale comparison · idealised shape, no simulated radar signal</figcaption>
     </figure>
   </section>
+  <section id="blindtest" aria-label="Blind test"></section>
+  <section class="chapter spread" id="licht">
+    <div class="copy">
+      <div class="folio">Control test · Brightness</div>
+      <h2>What does the filter miss?</h2>
+      <p>In a radar image of Giza, two adjacent faces of the pyramids appear bright. Our first test alternated light and dark faces. What if we swap just two of them?</p>
+      <p>We inserted synthetic patterns at the same 84 positions in seven real Venus images. The new filter also recognises adjacent bright faces. A two-tone square can fool it, so we check both halves of the second diagonal for an edge.</p>
+      <p>Switch to the six additional strips. They lie near familiar terrain but share no pixels with the original seven windows. Here the strict filter finds only 21 of 50 patterns with adjacent bright faces. No shape passed the threshold on the unaltered strips.</p>
+      <div class="routes"><a href="https://www.jpl.nasa.gov/images/pia01793-space-radar-image-of-giza-egypt-with-enlargement/">NASA/JPL · Giza in radar ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/sidelook">All measurements and limitations ↗</a></div>
+    </div>
+    <figure id="face-trial">
+      <div class="trial-source">
+        <label for="face-source">Radar data</label>
+        <select id="face-source">
+          <option value="pilot">7 original images</option>
+          <option value="strips">6 additional strips</option>
+          <option value="reverse">2 opposite looks</option>
+        </select>
+      </div>
+      <div id="face-options" role="group" aria-label="Test pattern">
+        <button data-face="A">Opposite</button>
+        <button data-face="B" aria-pressed="true">Adjacent</button>
+        <button data-face="two_tone">Decoy</button>
+      </div>
+      <div class="face-scene"><svg viewBox="0 0 200 200" role="img" aria-label="Schematic test pattern"><path d="M200 0V200L100 100Z"/><path d="M200 200H0L100 100Z"/><path d="M0 200V0L100 100Z"/><path d="M0 0H200L100 100Z"/></svg></div>
+      <div id="face-counts" aria-live="polite"></div>
+      <figcaption>Schematic patterns · Amplitude 40 grey levels · Data gaps excluded</figcaption>
+    </figure>
+  </section>
   <section id="gegenblick" class="chapter spread">
     <div class="copy">
       <div class="folio">03 &nbsp; / &nbsp; Second look · T13</div>
       <h2>A square disappears.</h2>
       <p>East of Tellus Tessera one shape narrowly clears our threshold of 0.65. Its base would span 2.48 kilometres. What do you see when the radar looks from the other side?</p>
       <p>Slide the divider across the same spot. The score falls from 0.66067 in the right look to 0.05555 in the left. A slope can look bright or dark depending on the viewing direction. The second look fails to confirm the shape.</p>
-      <div class="routes"><a href="?punkt=pyramid%3AT13#radar" id="tellus">Find T13 on Venus ↑</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/paired/README.md">All checks ↗</a></div>
+      <p>Across 522,573 comparisons, no template met the threshold in both views. The strongest agreement was in Artemis A10. There you can switch between the strongest single look and the strongest pair.</p>
+      <div class="routes"><a href="?punkt=pyramid%3AT13#radar" id="tellus">Find T13 on Venus ↑</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/paired/README.md">All checks ↗</a><a href="?punkt=pyramid%3AA10&amp;pose=joint#radar" data-pyramid="A10" data-pose="joint">Compare Artemis A10 ↑</a></div>
     </div>
     <tellus-comparison><a href="media/radar/T13.svg">T13 · Three radar views ↗</a></tellus-comparison>
   </section>
@@ -318,22 +376,25 @@
       <h2>Where would the coast be?</h2>
       <p>A different question might narrow the search. Where would you build? Take the present terrain of Venus and add enough water for a uniform layer 310 metres deep. Water collects in the lowlands. In this model, 58.8% of the mapped surface lies underwater.</p>
       <p>Near a coast? We compared 389 radar fields. Along the model shore 10 out of 102 fields resembled our templates, against 3 out of 32 inland. The coast barely stands out. Whether Venus ever had such oceans remains open.</p>
+      <p>We track three low, flat sites near the model coast at 310 metres. Move the slider from 340 to 360 metres. How many stay dry?</p>
       <div class="routes"><a id="shore" href="?punkt=water%3A1#wasser">Try 310 metres in the atlas ↑</a><a href="search.html#sonne">Time lapse of the young Sun →</a></div>
     </div>
     <figure class="sea">
       <div><img loading="lazy" id="sea-image" src="media/ocean.png" width="520" height="520" alt="Venus in the water model"><canvas id="sea-past" width="760" height="760" hidden></canvas></div>
       <div class="meter"><label for="sea-level">Water layer</label><output id="sea-share" for="sea-level">310 m</output></div>
       <input type="range" id="sea-level" min="0" max="700" step="10" value="310" disabled>
+      <div class="dry-places" aria-live="polite"><span id="dry-total"></span><span id="dry-sites"></span></div>
+      <div class="scale-actions"><button data-sea="310">310 m</button><button data-sea="340">340 m</button><button data-sea="350">350 m</button><button data-sea="360">360 m</button></div>
       <figcaption>Model based on present terrain · Magellan GTDR</figcaption>
     </figure>
   </section>
   <section id="ausblick" class="chapter spread">
     <div class="copy">
       <div class="folio">05 &nbsp; / &nbsp; Maxwell Montes · A3</div>
-      <h2>One view is missing.</h2>
-      <p>Look back at the gold frame at Maxwell Montes, where our journey began. Across nine crops of the same radar image, two directions recur 87° apart. The trail goes cold in the neighbouring strip. We need an independent radar view of this exact location.</p>
-      <p>So far we have found no reliable evidence of buildings or a past civilisation. If you work with radar data, help us check A3 from a different angle. A negative result helps too.</p>
-      <div class="routes"><a href="search.html#mitmachen">Contribute an observation →</a><a href="search.html#messung">Check the 87° angle ↗</a></div>
+      <h2>Do the 87 degrees hold up?</h2>
+      <p>At Maxwell Montes we find two directions almost at right angles. They recur in nine overlapping crops of one image. The trail disappears in the neighbouring strip.</p>
+      <p>Five Arecibo maps cover the area at coarser resolution. We need a second, sufficiently detailed radar image of field A3 or help aligning the maps. A check that finds nothing helps too.</p>
+      <div class="routes"><a href="search.html#mitmachen">Contribute an observation →</a><a href="search.html#messung">Check the 87° angle ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/arecibo">Compare five Arecibo maps ↗</a></div>
     </div>
     <figure class="signal"><a href="?punkt=direction%3APIA00149-A3#radar"><img width="1410" height="785" loading="lazy" src="media/a3.jpg" alt="Original A3 radar crop in Maxwell Montes"></a>
       <figcaption>Magellan · NASA/JPL · USGS &nbsp; / &nbsp; PIA00149-A3</figcaption></figure>

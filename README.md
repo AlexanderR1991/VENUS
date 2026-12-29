@@ -9,10 +9,17 @@ Könnten wir auf einem fremden Planeten die Form von Gizeh erkennen? Wir suchen 
 | Kapitel | Selbst ausprobieren | Messberichte und Quellen |
 | --- | --- | --- |
 | [01 · Die Frage](https://alexanderr1991.github.io/VENUS/#aufbruch) | Wie führt eine Zeichnung von Gizeh zur Venus? | [Hans Jelitto](research/jelitto/) · [Das Plateau](research/plateau/) · [Das dritte Quadrat](research/giza.md) |
-| [02 · Maßstab](https://alexanderr1991.github.io/VENUS/#massstab) | Vergrößere Cheops bis zur kleinsten Schablone im Radarbild. | [Pyramiden und Gitter](research/layers/) · [Kontrollbilder](research/lines/) · [Kanten](research/giza-edges/) |
-| [03 · Gegenblick](https://alexanderr1991.github.io/VENUS/#gegenblick) | Verschiebe die Trennlinie über Tellus T13. | [Beide Blickrichtungen](research/paired/) · [Kreuzungen](research/crossings/) · [Beta Regio](research/beta/) |
+| [02 · Maßstab](https://alexanderr1991.github.io/VENUS/#massstab) | Vergleiche [Gizeh im Höhenraster](research/earth/) mit der kleinsten Schablone im Radarbild. | [Pyramiden und Gitter](research/layers/) · [Kontrollbilder](research/lines/) · [Kanten](research/giza-edges/) |
+| [Blindtest](https://alexanderr1991.github.io/VENUS/#blindtest) | Entscheide selbst, welche Bilder wir verändert haben. | [Sieben Bilder](research/blind/) · [Drei Filter im Vergleich](research/sidelook/) |
+| [03 · Gegenblick](https://alexanderr1991.github.io/VENUS/#gegenblick) | Verschiebe die Trennlinie über Tellus T13 und wechsle in [Artemis A10](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AA10&pose=joint#radar) zwischen Einzelbild und Paar. | [Beide Blickrichtungen](research/paired/) · [Kreuzungen](research/crossings/) · [Beta Regio](research/beta/) |
 | [04 · Wasser](https://alexanderr1991.github.io/VENUS/#meere) | Flute die Senken im heutigen Höhenmodell. | [Die Modellküste](research/water/) · [Die junge Sonne](https://alexanderr1991.github.io/VENUS/suche.html#sonne) |
 | [05 · Mitforschen](https://alexanderr1991.github.io/VENUS/#ausblick) | Prüfe den Winkel bei Maxwell Montes A3. | [Erste Messung](research/README.md) · [Nachbarstreifen](research/east-west/) · [Weitere Radarkarten](research/arecibo/) |
+
+### Welche Spuren würden uns verraten?
+
+Eine vierseitige Form kann im Radar ganz unterschiedlich aussehen. Beim Vertauschen zweier heller und dunkler Seiten verlor unser erster Filter bei mittlerem Kontrast alle 84 eingesetzten Testmuster. Der strenge Zusatzfilter erkennt 53 davon und verwechselt 2 von 84 zweifarbigen Kontrollquadraten mit dem gesuchten Muster. In sechs weiteren Ausschnitten bleiben 21 von 50 Testmustern und 2 von 50 Täuschungen übrig. Auf den unveränderten Aufnahmen überschreitet keine Form die Schwelle. [Experiment wechseln](https://alexanderr1991.github.io/VENUS/#licht) · [Messreihen und Grenzen](research/sidelook/)
+
+**English** · Start with [Giza at four scales](https://alexanderr1991.github.io/VENUS/en.html#massstab), take the [seven-image blind test](https://alexanderr1991.github.io/VENUS/en.html#blindtest), then compare the [three filters](https://alexanderr1991.github.io/VENUS/en.html#licht). On six additional strips the strict method detected 21 of 50 inserted patterns with adjacent bright faces. It also matched 2 of 50 two-tone decoys. We have no evidence of a building on Venus.
 
 ## Gizeh und der Nil
 
@@ -34,7 +41,7 @@ Der [Scanfortschritt](research/scan-progress.md) bezieht sich auf den Anteil der
 
 Der Globus und die Weltkarte teilen sich eine Ergebnisliste. 14 Radaraufnahmen, 20 Kreuzungen, das manuell markierte Atla-Paar und 19 [Vergleiche der Querlinien](https://github.com/AlexanderR1991/VENUS/tree/68c1ca798c3ce12728c3ab0389d10384a22ba7e8/research/atla-pairs) ergeben **54 Bewertungen**. Dasselbe Bild kann in mehreren Prüfungen vorkommen. Eine Zahl im Punkt zählt die benachbarten Ergebnisse auf dem Bildschirm. Der farbige Rand zeigt die enthaltenen Bewertungen. Über die Gruppe im Bildbericht kannst du sie einzeln öffnen.
 
-Wähle Farben und Messreihen oder suche nach einem Ort oder einer Bildnummer. Die Häkchen neben den Einträgen schalten einzelne Markierungen aus und ein. **Weitere Messreihen** ergänzt die Pyramidensuche, 56 Richtungsfelder, den Küstenvergleich mit 389 Feldern und drei Modellküsten. Rauten stehen für Daten ohne Farbwertung. Die Höhe der gewählten Rasterzelle bezieht sich bei 0 m auf die Referenzkugel, sonst auf den Modellpegel. Die Küstenzonen sind nur für 100, 310 und 500 m ausgewertet.
+Wähle Farben und Messreihen oder suche nach einem Ort oder einer Bildnummer. Die Häkchen neben den Einträgen schalten einzelne Markierungen aus und ein. **Pyramidensuche** steht ganz oben. Die Eingabe von T13 öffnet die passende Ebene. Für 56 Fenster gibt es eine getrennte Auswertung des [stärksten Paars](research/atlas/). **Teilen** erzeugt einen Link mit Auswahl, Filtern, Suchbegriff, Wasserstand und Kartenansicht. **Flächen** zeigt, wie viel Platz je nach Größe der Schablone höchstens für Mittelpunkte bleibt. **Weitere Messreihen** ergänzt 56 Richtungsfelder, den Küstenvergleich mit 389 Feldern und drei Modellküsten. Rauten stehen für Daten ohne Farbwertung. Die Höhe der gewählten Rasterzelle bezieht sich bei 0 m auf die Referenzkugel, sonst auf den Modellpegel. Die Küstenzonen sind nur für 100, 310 und 500 m ausgewertet.
 
 Nach Änderungen an den Messberichten aktualisiert `python tools/planet_context.py --write` die zusätzlichen Messpunkte und Abbildungen. Mit `python tools/planet_context.py --check` lässt sich der Export prüfen. Die Messwerte stammen aus den jeweiligen Originalrastern. Unverortete Fotos bleiben im Messbericht.
 
@@ -137,6 +144,8 @@ Die [deutsche](site/index.html) und die [englische Ausgabe](site/en.html) teilen
 
 Die ausgelieferten Karten genügen für die Auswertung. Für die verwendeten Python-Pakete und Tests stehen die Befehle in den [Workflows](.github/workflows). Die Datenerzeugung ist manuell startbar. Für das Aktualisieren zuerst die Bilddaten, dann die Mustersuche, dann die Tests der Nachbarstreifen und zum Schluss die beiden Modelle bauen. Die Prüfung des Atlas läuft bei Änderungen automatisch.
 
+- `python -m unittest discover -s tests -p 'test_pyramids*.py'` prüft auch den Zusatzfilter, die Blindbilder, die SRTM-Mittelung mit Node und die gemeinsame Prüfung an [Fenstergrenzen](research/atlas/). Benötigt werden Node und die Pakete aus `requirements-scan.txt`.
+- `python -m tools.benchmark_sidelook --jobs 4 --check` und `python -m tools.sidelook_transfer --check` wiederholen die [Helligkeitsversuche](research/sidelook/) lokal. Die Exporte lassen sich mit `python -m tools.blind_trial --check`, `python tools/sensitivity.py --check` und `python tools/scan_footprints.py --check` prüfen.
 - `tools/collect.py` liest die Originalraster und lädt die FMAP-Bereiche zeilenweise. Es prüft die mittlere Zeile jedes neuen Fensters gegen einen zweiten Rasterleser. Fehlende Werte bleiben markiert.
 - `tools/patterns.py`, `tools/stability.py` und `tools/holdout.py` berechnen Abstände, Gegenproben und die Abbildungen. `tools/pack.py` bündelt den Offline-Atlas.
 - `python -m tools.giza_compass` wiederholt die Nordprobe. [Das Training des Liniendetektors](research/lines/) bleibt davon getrennt. `python tools/pack.py` bindet sämtliche Bildserien, Farben und Linien in den Offline-Atlas ein. Anschließend die HTML-Datei auch nach `site/` kopieren.

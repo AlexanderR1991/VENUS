@@ -378,3 +378,19 @@
   #jump-to-record{display:inline-block;font-size:.92rem;margin-top:.35rem}
   #move{margin-top:0}
 }
+
+/* Compare the two selection rules without creating duplicate pins. */
+.pair-select{display:flex;gap:.45rem;margin:1.05rem 0}
+.pair-select button,.selection-top #share-view{min-height:40px;height:auto;width:auto;font:500 .84rem var(--sans);padding:.5rem .76rem;border:1px solid var(--line);border-radius:.32rem;color:var(--muted)}
+.pair-select button:before{content:"";display:inline-block;width:.58rem;height:.58rem;margin-right:.46rem;background:var(--aqua)}
+.pair-select button:first-child:before{background:var(--warm)}
+.pair-select button[aria-pressed=true]{color:var(--ink);border-color:#b9dbe799;background:#d3fbff0e}
+.position-key{margin:1rem 0 0}
+.position-key canvas{width:100%;display:block}
+.position-key figcaption{font:.77rem/1.5 var(--mono);letter-spacing:0;color:var(--muted);margin-top:.45rem}
+#series label:has([value=pyramid]){color:var(--aqua)}
+#share-status{display:grid;gap:.5rem;margin:.5rem 0 1rem;font-size:.83rem;color:var(--aqua)}
+#share-status input{min-width:0;width:100%;height:42px;font:inherit;color:var(--ink);padding:.5rem;border:1px solid var(--line);background:#101a24}
+.selection-top #share-view:hover{border-color:var(--aqua)}
+@media(max-width:410px){.book .selection-top span{font-size:.7rem;letter-spacing:.03em}.pair-select button,.selection-top #share-view{font-size:.78rem;padding:.4rem .52rem}.book .selection-top button{width:38px}}
+#shore-state{text-align:center;color:var(--muted);font:.79rem/1.5 var(--sans);margin-top:.4rem}

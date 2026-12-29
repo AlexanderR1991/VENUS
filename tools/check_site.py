@@ -11,6 +11,11 @@ from jelitto_index import catalogue
 from scan_progress import OUTPUT, read, summary
 from planet_context import build as planet_context
 from compose_atlas import compose
+from scan_footprints import build as scan_footprints
+from sensitivity import build as sensitivity
+
+assert read(Path("site/media/radar/footprints.json")) == scan_footprints()
+assert read(Path("site/media/radar/sensitivity.json")) == sensitivity()
 
 for german in (True, False):
     path, composed = compose(german)
@@ -76,6 +81,8 @@ if "--live" in sys.argv:
                   "plateau-data.js", "plateau.js", "cheops.js", "zawyet.js", "nile.js", "software.js",
                   "vendor/three.module.min.js", "vendor/three-LICENSE.txt", "index.html", "en.html", "venus.css", "venus.js", "media/a3.jpg", "media/zuhause.jpg",
                   "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png",
+                  "atlas-view.js", "atlas-view.css", "giza-scale.js", "giza-scale.css", "blind.js", "blind.css",
+                  "media/radar/blind.json", "media/radar/sensitivity.json", "media/radar/footprints.json",
                   "planet-atlas.js", "planet-research.js", "media/radar/T13.svg",
                   "media/radar/context.json", "media/radar/atla-pairs.json",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
@@ -347,12 +354,78 @@ def check_jelitto(p, w, lang):
     assert p.evaluate("document.documentElement.scrollWidth") <= w
     print('Jelitto · sky, catalogue and Venus ratios', w, lang)
 
+def check_expedition(p,w,de):
+    earth=p.locator("giza-scale")
+    earth.locator('[data-step="300"]').click()
+    expect(earth.locator("output")).to_contain_text("99,2" if de else "99.2")
+    earth.locator("[data-centres]").uncheck()
+    expect(earth.locator("[data-centres]")).not_to_be_checked()
+    for trial, count in (("B",53),("two_tone",2),("A",82)):
+        p.locator(f'[data-face="{trial}"]').click()
+        expect(p.locator("#face-counts div").last).to_contain_text(f"{count} / 84")
+    p.locator('[data-face="B"]').click()
+    for group, value in (("strips","21 / 50"),("reverse","13 / 23"),("pilot","53 / 84")):
+        p.locator("#face-source").select_option(group)
+        expect(p.locator("#face-counts div").last).to_contain_text(value)
+    for sea, left in ((340,3),(350,1),(360,0)):
+        p.locator(f'[data-sea="{sea}"]').click()
+        expect(p.locator("#dry-total")).to_contain_text(f"{left} "+("von" if de else "of")+" 3")
+    blind=p.locator("#blindtest")
+    for i in range(7):
+        expect(blind).to_have_attribute("data-trial",str(i+1))
+        blind.locator('[data-choice="yes"]').click()
+        if blind.locator('[data-action="original"]').is_visible():
+            blind.locator('[data-action="original"]').click()
+            expect(blind.locator("path")).to_have_attribute("d","")
+        if i<6:
+            blind.locator('[data-action="next"]').click()
+    expect(blind.locator("[data-blind-result] b")).to_contain_text("/7")
+    blind.locator('[data-action="restart"]').click()
+    expect(blind).to_have_attribute("data-trial","1")
+    p.locator("#open-filters").click()
+    p.locator("#atlas-search").fill("pyramid:T13")
+    expect(p.locator("#atlas-count")).to_have_text("1 / 1")
+    p.locator('.atlas-result[data-key="pyramid:T13"] button').click()
+    selection=p.locator("#selection")
+    expect(selection).to_have_attribute("data-key","pyramid:T13")
+    p.locator('[data-pyramid="A10"]').click()
+    expect(selection).to_have_attribute("data-key","pyramid:A10")
+    single=p.locator('button[data-pose="single"]')
+    joint=p.locator('button[data-pose="joint"]')
+    expect(joint).to_have_attribute("aria-pressed","true")
+    position=p.locator("#record-position")
+    centre=position.inner_text()
+    single.click()
+    expect(position).not_to_have_text(centre)
+    joint.click()
+    expect(position).to_have_text(centre)
+    p.locator("#show-survey").click()
+    p.locator("#survey-size").select_option("12")
+    expect(p.locator("#survey-all")).to_contain_text("247.600" if de else "247,600")
+    p.locator("#water-depth").fill("350")
+    p.locator("#flat-view").click()
+    p.locator("#share-view").click()
+    link=p.locator("#share-status input").input_value()
+    assert "view=1" in link and "pose=joint" in link and "extent=12" in link
+    p.locator("#water-depth").fill("500")
+    expect(p.locator("#share-status")).to_be_hidden()
+    assert p.goto(link).ok
+    expect(joint).to_have_attribute("aria-pressed","true",timeout=20000)
+    expect(position).to_have_text(centre)
+    expect(p.locator("#survey-size")).to_have_value("12")
+    expect(p.locator("#water-depth")).to_have_value("350")
+    expect(p.locator("#flat-view")).to_have_attribute("aria-pressed","true")
+    expect(p.locator("#shown")).to_have_text(str(len(context["pyramid"])))
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+    print("Giza, blind trial, sensitivity, survey, shared pair",w,"de" if de else "en")
+
+
 def check_book(p,w,lang,home):
     de=lang=="index"
     assert p.goto(home).ok
     assert p.locator("html").get_attribute("lang")==("de" if de else "en")
     assert p.locator("header .giza").get_attribute("href")==("plateau.html" if de else "plateau-en.html")
-    chapters=["atlas","aufbruch","massstab","gegenblick","meere","ausblick","register"]
+    chapters=["atlas","aufbruch","massstab","blindtest","gegenblick","meere","ausblick","register"]
     assert p.locator(".spine a").evaluate_all("links=>links.map(a=>a.hash.slice(1))")==chapters
     assert p.evaluate("""[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))""")
     selection=p.locator("#selection")
@@ -399,6 +472,7 @@ def check_book(p,w,lang,home):
     assert all("T13" in title for title in matches.all_inner_texts())
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     print("Venus · atlas, chapters, T13, sea and index",w,lang)
+    check_expedition(p,w,de)
 
 
 def check_world(p,w,lang):

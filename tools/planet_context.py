@@ -12,6 +12,25 @@ def read(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
+def best_pair(scene, views):
+    """Best common pose, distinct from checking the single-image winner."""
+    pairs = []
+    for look, view in views.items():
+        pose = view["counts"].get("paired", {}).get("best")
+        if not pose:
+            continue
+        left, right = pose["primary"]["score"], pose["opposite"]["score"]
+        if look == "Right":
+            left, right = right, left
+        if (look not in {"Left", "Right"} or pose["score"] != min(left, right)
+                or not -90 <= pose["lat"] <= 90 or not 0 <= pose["lon_e"] < 360):
+            raise ValueError(f"Inconsistent paired measurement in {scene}")
+        pairs.append(dict(id=scene, lat=pose["lat"], lon=pose["lon_e"],
+                          deg=pose["deg"], side=pose["side_km"],
+                          left=left, right=right, score=pose["score"], look=look))
+    return max(pairs, key=lambda p: p["score"], default=None)
+
+
 def templates(scene, views, source):
     # The reports keep threshold crossings in hits, separately from near misses.
     # Retain every crossing, otherwise show one comparison per window.
@@ -25,11 +44,12 @@ def templates(scene, views, source):
         best = [(look, view["counts"]["pyramid"]["best"], "")
                 for look, view in views.items() if view["counts"]["pyramid"]["best"]]
         hits = [max(best, key=lambda row: row[1]["score"])]
+    pair = best_pair(scene, views)
     for look, hit, tag in hits:
         key = f"{scene}-{tag}" if len(hits) > 1 else scene
         yield dict(id=key, lat=hit["lat"], lon=hit["lon_e"], score=hit["score"],
                    opposite=hit["opposite_score"], side=hit["side_km"],
-                   look=look, source=source)
+                   look=look, source=source, deg=hit["deg"], pair=pair)
 
 
 def pyramids():

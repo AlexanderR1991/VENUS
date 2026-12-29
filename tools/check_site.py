@@ -736,10 +736,18 @@ def check_visual(p, w, de):
     assert p.evaluate("document.documentElement.scrollWidth") <= w
 
     measurements = read(Path("research/survey/B078-224-offsets.json"))["reviews"]["registered"]["records"]
-    for code, number in (("1af7378d", "228"), ("97724c2c", "230")):
-        choose(p, "visual:"+code)
+    # The compact reader hides the catalogue. Use the same navigation as the findings tour.
+    examples = {"1af7378d": "228", "97724c2c": "230"}
+    assert set(examples) <= {r["id"] for r in rows}
+    for i, row in enumerate(rows):
+        if i:
+            p.locator("#next").click()
+        code = row["id"]
+        if code not in examples:
+            continue
+        number = examples[code]
         check_priority(p, "visual:"+code)
-        source = next(r["image"] for r in rows if r["id"] == code)
+        source = row["image"]
         path = f"media/radar/B078-224-{number}.svg"
         expect(panel.locator("img")).to_have_count(2)
         expect(panel.locator("img").first).to_have_attribute("src", source)

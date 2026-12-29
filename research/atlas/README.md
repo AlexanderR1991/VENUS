@@ -20,16 +20,16 @@ Die beiden Mittelpunkte liegen rund 11,23 km auseinander. Die Koordinaten dienen
 
 ## Welche Fläche lässt sich prüfen?
 
-Die 84 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 517.842 km² gültige Eingangsfläche. In den 56 systematisch aus beiden Richtungen untersuchten Fenstern sind davon rund 354.789 km² in beiden Ansichten gültig.
+Die 116 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 729.502 km² gültige Eingangsfläche. Für 88 Fenster wurden beide Richtungen angefordert. Bei zwei davon fehlen rechts sämtliche Daten. In den übrigen 86 Fenstern liegen rund 535.401 km² mit gültigen Messwerten in beiden Ansichten. [Suchregister](../survey/)
 
 Die Pyramidensuche braucht einen vollständigen Rand um den Mittelpunkt. Für eine Schablone mit Seitenlänge `d` in Pixeln verlangt die [Prüfung](../../tools/pyramid_layers.py) einen Radius von `0,93 × d + 2` Pixeln. Für ganzzahlige Pixelzentren runden wir den Radius auf und ziehen diesen Rand an jeder Seite ab.
 
 | Seite | Rand je Seite | Mögliche Zentren, höchstens | Davon beidseitig, höchstens |
 | ---: | ---: | ---: | ---: |
-| 1,5 km | 21 px | 475.362 km² | 332.986 km² |
-| 3 km | 40 px | 438.346 km² | 309.922 km² |
-| 6 km | 77 px | 370.133 km² | 265.228 km² |
-| 12 km | 151 px | 247.600 km² | 181.139 km² |
+| 1,5 km | 21 px | 670.597 km² | 502.855 km² |
+| 3 km | 40 px | 618.657 km² | 468.702 km² |
+| 6 km | 77 px | 522.871 km² | 402.380 km² |
+| 12 km | 151 px | 351.108 km² | 275.785 km² |
 
 Die Werte sind geometrische Obergrenzen für Rasterzentren bei getrennter Auswertung der Fenster. Pro Fenster nehmen wir die kleinere Anzahl aus verbleibenden inneren Zellen und gültigen Zellen. Für beide Richtungen zählen nur gemeinsam gültige Zellen. Jede Zelle steht näherungsweise für 75 × 75 Meter. Die Lage interner Datenlücken ist in den Zählern unbekannt. Auch ihre Umgebung kann für die Prüfung entfallen. Der Detektor schlägt nur einen Teil aller denkbaren Positionen vor. Die Tabelle gibt weder die tatsächlich getestete Fläche noch eine Entdeckungsrate an.
 

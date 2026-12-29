@@ -1,0 +1,10 @@
+{
+  "id": "016-ring-orientation",
+  "window": "V078-171",
+  "channel": "contours",
+  "source": "research/review/runs/B078-168-3361b4008074b2fa.json",
+  "control": "research/review/ring-peaks-148.csv",
+  "note": "Die Hinweise c87d2061 und e983a93a betreffen denselben Doppelrand. Die gemeinsame Suche wählt (721, 332) mit 11 von 12 beidseitig positiven Sektoren. Mit LADA-6 liegt das Fenster bei allen acht Winkelaufteilungen vorn.",
+  "limit": "Winkelvarianten an denselben nachträglich ausgewählten Punkten. Eine glatte radiale Helligkeitsrampe ohne Ringkante erreicht sogar 12 von 12.",
+  "nextTest": "Innenrand, Außenrand und kleines Nachbaroval getrennt nachzeichnen. Enden und Lücken in beiden Blicken an unveränderten Positionen prüfen."
+}

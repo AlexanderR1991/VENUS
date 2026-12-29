@@ -33,6 +33,8 @@ node tests/check.mjs
 
 Öffne bei jedem Alarm zusätzlich das Detailpaar, prüfe die Messwerte, benenne eine mögliche natürliche oder technische Ursache und einen unterscheidenden Folgetest. Melde besondere Widersprüche im Ergebnis mit Fensterkennung, Bildlink und Grenze der Aussage. Die [Hinweise](research/review/visual.json) bilden eine eigene Kartenebene. Sie ändern weder die Farben noch die Suchfläche. Die Flächenebene auf Globus und Karte wird aus denselben geprüften Eingaben erzeugt.
 
+Nach dem Festhalten der Erstnotizen helfen die [optionalen Gegenproben](research/review/counterchecks.md) bei Bögen, Streifen, bekannten Kratern und Modellwasser. Trenne Prüfungen an vorab festgelegten Punkten von nachträglich ausgewählten Maxima.
+
 ## Was zählt
 
 - Priorisiere Pyramidenformen. Untersuche parallel Gitter, Viererreihen, Helligkeitsverteilungen, wiederkehrende Richtungen wie in Maxwell A3, Bögen, dunkle Bereiche und Linienwinkel. Nenne in Befunden das genaue Merkmal. Die Farbwertung ist redaktionell.

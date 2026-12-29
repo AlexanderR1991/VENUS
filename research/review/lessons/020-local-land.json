@@ -1,0 +1,10 @@
+{
+  "id": "020-local-land",
+  "window": "V078-175",
+  "channel": "visual",
+  "source": "research/review/runs/B078-168-3361b4008074b2fa.json",
+  "control": "tools/visual_context.py",
+  "note": "Bei 310 m globaler Wasserschicht liegen bis B078-216 17 von 32 Markierungen auf Modellland. Die Summe der trockenen Anteile ihrer jeweiligen Fenster beträgt 17,317.",
+  "limit": "Die Flächenmaske vereinigt die berücksichtigten Blicke. Mehrere Meldungen derselben Stelle können mehrfach zählen. Das Szenario belegt keine alte Küste.",
+  "nextTest": "Denselben Vergleich getrennt je Blick und Region an vorab festgelegten Mischfenstern mit Zufallskontrollen wiederholen."
+}

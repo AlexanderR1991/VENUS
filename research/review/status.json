@@ -684,6 +684,76 @@
       "note": "Die höchsten beiden Texturabstände des Durchlaufs bis B078-216 liegen in beiden Blicken im selben Feld ab (768, 384). Sichtbar sind viele eng gestaffelte helle Streifen. Die ältere Viererreihe beginnt erst bei Spalte 1389.",
       "limit": "Nachträglich ausgewähltes Extrem eines beschränkten Referenzbestands. Die beiden Blicke desselben Geländes sind abhängig. Eine bei 500 gekappte Eckenzahl sättigte alle Referenzfelder im Vorversuch. Der veröffentlichte Vergleich zählt ohne diese Grenze.",
       "nextTest": "Dasselbe Merkmal in weiteren Fächern natürlicher Rippen prüfen. Den Referenzbestand vor der Auswertung festlegen und den Abstand mit und ohne Richtungsanteile vergleichen."
+    },
+    {
+      "id": "015-lada-oval",
+      "window": "LADA-6",
+      "channel": "contours",
+      "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+      "control": "research/review/ring-peaks-148.csv",
+      "note": "Bei (184, 582) sind 11 von 12 Sektoren in beiden Blicken positiv. Der kleinere der beiden Sektormittelwerte liegt bei 0,330833. Das Oval liegt 22,2 km von der früheren Sichtmarke 60b8db05 entfernt.",
+      "limit": "Nachträglich gewähltes Maximum. Auch gebogene Rücken können ein Oval andeuten. Der alte einseitige Formtest bleibt unbestätigt.",
+      "nextTest": "Die Enden beider Bögen nach außen verfolgen und mit benachbarten offenen Bruchzügen gleicher Breite vergleichen."
+    },
+    {
+      "id": "016-ring-orientation",
+      "window": "V078-171",
+      "channel": "contours",
+      "source": "research/review/runs/B078-168-3361b4008074b2fa.json",
+      "control": "research/review/ring-peaks-148.csv",
+      "note": "Die Hinweise c87d2061 und e983a93a betreffen denselben Doppelrand. Die gemeinsame Suche wählt (721, 332) mit 11 von 12 beidseitig positiven Sektoren. Mit LADA-6 liegt das Fenster bei allen acht Winkelaufteilungen vorn.",
+      "limit": "Winkelvarianten an denselben nachträglich ausgewählten Punkten. Eine glatte radiale Helligkeitsrampe ohne Ringkante erreicht sogar 12 von 12.",
+      "nextTest": "Innenrand, Außenrand und kleines Nachbaroval getrennt nachzeichnen. Enden und Lücken in beiden Blicken an unveränderten Positionen prüfen."
+    },
+    {
+      "id": "017-open-arc",
+      "window": "V078-190",
+      "channel": "contours",
+      "source": "research/review/runs/B078-184-3361b4008074b2fa.json",
+      "control": "research/review/ring-peaks-148.csv",
+      "note": "Bei (205, 520) führt das einseitige Bogenbündel unter 110 Fenstern nach Gesamtwert mit 0,438739. Bei gleicher Gewichtung der zwölf Sektoren fällt es auf Rang 58. Nur vier Sektoren sind beidseitig positiv.",
+      "limit": "Dieser Vergleichspunkt liegt 28,3 km von 7a504ecf entfernt. Ein hoher Gesamtwert kann von einem kurzen, kontrastreichen Teilbogen stammen.",
+      "nextTest": "In einem unbenutzten Gebiet offene Bogenbündel und geschlossene Kontrollformen verdeckt mit identischer Schablone vergleichen."
+    },
+    {
+      "id": "018-parallel-stripes",
+      "window": "A27",
+      "channel": "directions",
+      "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+      "control": "tools/stripe_control.py",
+      "note": "Alle sechs beidseitigen 9/9-Paare in fünf Feldern von A25 bis A27 bestehen auch auf je einer Schar paralleler Sinusstreifen. Für A27-A2 genügt ein senkrechter Streifenabstand von 4,656 km.",
+      "limit": "Die Welle wird für jedes gespeicherte Paar passend konstruiert. Geprüft werden die festen Verschiebungen. Der Versuch liefert keine Fehlalarmrate für die freie Suche.",
+      "nextTest": "In einem neuen Gebiet die Lage wirklicher Kreuzungen markieren und auf dem Gegenbild prüfen, ob zwei unabhängige Linienfamilien durch die Punkte laufen."
+    },
+    {
+      "id": "019-mu-guiying",
+      "window": "V078-180",
+      "channel": "visual",
+      "source": "research/review/runs/B078-176-3361b4008074b2fa.json",
+      "control": "tools/visual_context.py",
+      "note": "Die offene Markierung 579384f1 liegt 7,39 km vom USGS-Zentrum des Kraters Mu Guiying entfernt. Der Nennradius beträgt 16,15 km. Im Stand bis B078-216 liegen sechs Markierungen innerhalb der Radien der fünf ausgewählten Referenzkrater.",
+      "limit": "Die Lage im Krater erklärt nicht zwingend jede einzelne Kante. Die fünf Beispiele sind kein vollständiger Katalog und stammen ebenfalls aus Magellan-Daten.",
+      "nextTest": "Kanten über den Nennradius hinaus verfolgen. Prüfen, ob ein regionaler Bruch den Rand schneidet oder ein Bogen dem Rand folgt."
+    },
+    {
+      "id": "020-local-land",
+      "window": "V078-175",
+      "channel": "visual",
+      "source": "research/review/runs/B078-168-3361b4008074b2fa.json",
+      "control": "tools/visual_context.py",
+      "note": "Bei 310 m globaler Wasserschicht liegen bis B078-216 17 von 32 Markierungen auf Modellland. Die Summe der trockenen Anteile ihrer jeweiligen Fenster beträgt 17,317.",
+      "limit": "Die Flächenmaske vereinigt die berücksichtigten Blicke. Mehrere Meldungen derselben Stelle können mehrfach zählen. Das Szenario belegt keine alte Küste.",
+      "nextTest": "Denselben Vergleich getrennt je Blick und Region an vorab festgelegten Mischfenstern mit Zufallskontrollen wiederholen."
+    },
+    {
+      "id": "021-maat-offset",
+      "window": "PIA00106",
+      "channel": "visual",
+      "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+      "control": "research/review/counterchecks.md",
+      "note": "Der von Herrick und Hensley beschriebene Schlot bei 1,363° N und 194,641° O liegt rund 20,1 km nördlich des Bildrands und 56,6 km von der Sichtmarke 21cb28d1 entfernt.",
+      "limit": "Die alte Markierung und der Schlot sind verschiedene Orte. Beide Ansichten eines Geländes können schon durch den Blickwinkel verschieden aussehen.",
+      "nextTest": "Bei einer künftigen Messung des Schlotgebiets Aufnahmezeit und Blickwinkel prüfen und vorab unveränderte Nachbarformen als Kontrolle wählen."
     }
   ],
   "visual": {

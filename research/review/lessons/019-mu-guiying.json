@@ -1,0 +1,10 @@
+{
+  "id": "019-mu-guiying",
+  "window": "V078-180",
+  "channel": "visual",
+  "source": "research/review/runs/B078-176-3361b4008074b2fa.json",
+  "control": "tools/visual_context.py",
+  "note": "Die offene Markierung 579384f1 liegt 7,39 km vom USGS-Zentrum des Kraters Mu Guiying entfernt. Der Nennradius beträgt 16,15 km. Im Stand bis B078-216 liegen sechs Markierungen innerhalb der Radien der fünf ausgewählten Referenzkrater.",
+  "limit": "Die Lage im Krater erklärt nicht zwingend jede einzelne Kante. Die fünf Beispiele sind kein vollständiger Katalog und stammen ebenfalls aus Magellan-Daten.",
+  "nextTest": "Kanten über den Nennradius hinaus verfolgen. Prüfen, ob ein regionaler Bruch den Rand schneidet oder ein Bogen dem Rand folgt."
+}

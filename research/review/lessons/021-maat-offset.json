@@ -1,0 +1,10 @@
+{
+  "id": "021-maat-offset",
+  "window": "PIA00106",
+  "channel": "visual",
+  "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+  "control": "research/review/counterchecks.md",
+  "note": "Der von Herrick und Hensley beschriebene Schlot bei 1,363° N und 194,641° O liegt rund 20,1 km nördlich des Bildrands und 56,6 km von der Sichtmarke 21cb28d1 entfernt.",
+  "limit": "Die alte Markierung und der Schlot sind verschiedene Orte. Beide Ansichten eines Geländes können schon durch den Blickwinkel verschieden aussehen.",
+  "nextTest": "Bei einer künftigen Messung des Schlotgebiets Aufnahmezeit und Blickwinkel prüfen und vorab unveränderte Nachbarformen als Kontrolle wählen."
+}

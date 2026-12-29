@@ -1,3 +1,37 @@
+/* A Vera project */
+.mast .brand{margin-right:0}
+.mast .vera-project{
+  margin-right:auto;gap:.55rem;white-space:nowrap;color:var(--muted);
+  font-size:.84rem;letter-spacing:.025em
+}
+.vera-project i{font:italic 1.24rem/1 var(--serif);color:var(--warm);letter-spacing:0}
+.vera-project svg{color:var(--ink)}
+.vera-project:is(:hover,:focus-visible){color:var(--ink)}
+.vera-project:is(:hover,:focus-visible) i{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+@media(prefers-reduced-motion:no-preference){
+  .vera-project svg{transition:transform .45s ease}
+  .vera-project:is(:hover,:focus-visible) svg{transform:rotate(90deg)}
+}
+@media(min-width:900px){
+  .vera-project{position:relative}
+  .vera-project::before{
+    content:"";position:absolute;right:calc(100% + .35rem);width:min(1.7vw,1.7rem);height:1px;
+    background:linear-gradient(to right,transparent,#ffc59780)
+  }
+}
+@media(max-width:540px){
+  .book .mast nav{gap:2.4vw}
+  .mast .vera-project{gap:.3rem}
+  .vera-project span span{display:none}
+  .vera-project i{font-size:1.08rem}
+  .vera-project svg{width:1rem}
+}
+@media(max-width:410px){
+  .mast .brand{gap:.25rem;letter-spacing:.14em}
+  .mast .brand svg{width:1.45rem}
+  .mast .lang{padding-left:.4rem}
+}
+
 /* One plate, three observations. Match the frames without stretching their pixels. */
 .opening{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);align-items:center;gap:6%;padding:clamp(2rem,3vw,3rem) 0}
 .opening #question{font-size:clamp(2.1rem,3.8vw,3.65rem);margin:0;line-height:1.06}

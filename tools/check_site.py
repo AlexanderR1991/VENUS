@@ -19,6 +19,13 @@ assert Path("site/media/maxwell-montes.png").read_bytes()==Path("atlas/tiles/PIA
 assert Path("site/media/gtdr.png").read_bytes()==Path("atlas/gtdr.png").read_bytes()
 assert Path("site/VENUS-01.html").read_bytes()==Path("VENUS-01.html").read_bytes()
 radar=json.loads(Path("site/media/radar/ratings.json").read_text())
+crossings=json.loads(Path("site/media/radar/crossings.json").read_text(encoding="utf-8"))
+cross_points=crossings["sites"]+[crossings["example"]]
+assert len(crossings["sites"])==20 and len({r["id"] for r in cross_points})==21
+for r in cross_points:
+    for key in ("image","rightImage"):
+        if key in r:
+            assert Path("site",r[key]).is_file()
 lines=json.loads(Path("site/media/radar/lines.json").read_text())
 lines.update(json.loads(Path("site/media/radar/beta-lines.json").read_text()))
 traces=json.loads(Path("site/media/radar/beta-trace.json").read_text())
@@ -53,7 +60,9 @@ if "--live" in sys.argv:
                   "jelitto.css", "jelitto.js", "media/hamburg.svg", "media/jelitto.json",
                   "VENUS-01.html", "media/radar/ratings.json", "media/radar/lines.json",
                   "media/beta-verlauf.png", "media/radar/beta-lines.json","media/radar/beta-trace.json",
-                  "media/radar/BETA-N.webp","media/radar/BETA-E.webp","media/radar/BETA-SE.webp"]:
+                  "media/radar/BETA-N.webp","media/radar/BETA-E.webp","media/radar/BETA-SE.webp",
+                  "media/radar/crossings.json", "media/radar/crossings/PIA00147-B3-external.png",
+                  "media/radar/PIA00201.png", "media/radar/crossings/PIA00083-Right.png"]:
         expected = Path("site", asset).read_bytes()
         with urlopen(base + asset, timeout=20) as response:
             assert response.status == 200 and response.read(len(expected) + 1) == expected, asset
@@ -79,6 +88,50 @@ def check_radar_water(p, lang):
     p.locator("#default-view").click()
     expect(water).to_have_value("0")
     water.fill("340")
+
+def check_crossings(p, w, lang):
+    p.locator("#cross-mode").click()
+    p.locator("#cross-panel").wait_for()
+    assert p.locator("#radar-panel").is_hidden()
+    assert p.locator("#cross-key span").count()==6
+    assert p.locator(".cross-pin").evaluate_all(
+        "(els)=>els.map(e=>[e.dataset.id,e.dataset.grade,e.style.getPropertyValue('--dot')])"
+    )==[[r["id"],r["grade"],colors[r["grade"]]] for r in cross_points]
+    p.locator("#flat-view").click()
+    assert p.locator(".cross-pin:visible").count()==len(cross_points)
+    p.locator('.cross-pin[data-id="PIA00147-B3-external"]').click()
+    p.locator("#cross-overlay").wait_for()
+    assert p.locator("#cross-overlay line").count()==4
+    assert p.locator("#cross-score").inner_text()=="7"
+    assert p.locator("#cross-angle").inner_text()=="78°"
+    assert "kreuz=PIA00147-B3-external#kreuzungen" in p.url
+    assert p.locator("#cross-right").is_hidden()
+    p.locator("#cross-mark").click()
+    assert p.locator("#cross-overlay").is_hidden()
+    p.locator("#cross-mark").click()
+    p.locator("#cross-zoom").click()
+    assert p.locator("#cross-overlay").get_attribute("viewBox").endswith("1535 384")
+    p.locator("#atla-example").click()
+    p.locator("#cross-overlay").wait_for()
+    assert "kreuz=ATLA-2#kreuzungen" in p.url
+    assert p.locator("#cross-overlay line").count()==2
+    assert p.locator("#cross-overlay").get_attribute("viewBox").endswith("160 160")
+    assert p.locator("#cross-score").inner_text()==("2,7 km" if lang=="index" else "2.7 km")
+    assert p.locator("#cross-image").get_attribute("src").endswith("PIA00201.png")
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+    for key in ["PIA00106","PIA00083"]:
+        p.select_option("#cross-place",key)
+        p.locator("#cross-right").click()
+        p.locator("#cross-image").evaluate("img=>img.decode()")
+        assert p.locator("#cross-image").get_attribute("src").endswith(key+"-Right.png")
+        assert p.locator("#cross-score").inner_text()=="0"
+        assert p.evaluate("document.documentElement.scrollWidth")<=w
+    p.locator("#radar-mode").click()
+    p.locator("#radar-panel").wait_for()
+    assert p.locator("#cross-panel").is_hidden() and "kreuz=" not in p.url
+    assert p.locator(".cross-pin:visible").count()==0
+    print("Mustersuche · 20 points, two looks and Atla",w,lang)
+
 
 def check_solar(p, w, lang):
     strip=p.locator("#sonne")
@@ -242,6 +295,7 @@ with sync_playwright() as pw:
         p.locator("#radar-field").wait_for()
         assert p.locator("#radar-field").inner_text()=="B3" and p.locator("#radar-lines").is_hidden()
         check_radar_water(p,lang)
+        check_crossings(p,w,lang)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
         p.locator(".planet-link").click()
         assert p.url.endswith("#wasser")

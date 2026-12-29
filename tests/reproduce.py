@@ -1,4 +1,6 @@
 from pathlib import Path
+import subprocess
+import sys
 import json
 import numpy as np
 from PIL import Image
@@ -28,3 +30,10 @@ for case in load('research/holdout.json'):
         flags=[passed(coeff(tile,d['angle'],d['km'])) for d in case['fixed']]
         assert flags==p['ok'] and all(flags)==p['both']
 print('VALID local and external fixed shifts')
+
+# Exercise the registered geometry and both detection paths on the same checkout.
+for pattern in ('test_radar_lines.py', 'test_crossings.py'):
+    subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-p', pattern, '-v'],
+                   check=True)
+subprocess.run([sys.executable, '-m', 'tools.crossings', '--check'], check=True)
+print('VALID 20 crossing tests, 2 reverse looks and Atla training example')

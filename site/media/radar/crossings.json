@@ -1,0 +1,451 @@
+{
+  "threshold": 12,
+  "controls": 24,
+  "sites": [
+    {
+      "id": "PIA00147-B3-external",
+      "name_de": "Alpha Regio · Süd",
+      "name_en": "Alpha Regio · south",
+      "grade": "white",
+      "lat": -25.343472,
+      "lon": 4.314453,
+      "x": 0.760586319,
+      "y": 0.095052083,
+      "width": 1535,
+      "height": 384,
+      "image": "media/radar/crossings/PIA00147-B3-external.png",
+      "axes": [
+        24,
+        126
+      ],
+      "angle": 78,
+      "score": 7.0,
+      "exceed": 0
+    },
+    {
+      "id": "PIA00147-B3-W",
+      "name_de": "Alpha Regio · West",
+      "name_en": "Alpha Regio · west",
+      "grade": "gray",
+      "lat": -24.886839,
+      "lon": 2.820938,
+      "x": 0.562459336,
+      "y": 0.293619792,
+      "width": 1537,
+      "height": 768,
+      "image": "media/radar/crossings/PIA00147-B3-W.png",
+      "axes": [
+        36,
+        138
+      ],
+      "angle": 78,
+      "score": 7.25,
+      "exceed": 5
+    },
+    {
+      "id": "PIA00147",
+      "name_de": "Alpha Regio",
+      "name_en": "Alpha Regio",
+      "grade": "gray",
+      "lat": -25.208542,
+      "lon": 3.96537,
+      "x": 0.471335505,
+      "y": 0.883463542,
+      "width": 1535,
+      "height": 768,
+      "image": "media/radar/crossings/PIA00147-Left.png",
+      "axes": [
+        18,
+        108
+      ],
+      "angle": 90,
+      "score": 5.75,
+      "exceed": 21
+    },
+    {
+      "id": "PIA00149-A3-W",
+      "name_de": "Maxwell Montes · West",
+      "name_en": "Maxwell Montes · west",
+      "grade": "gray",
+      "lat": 64.778784,
+      "lon": 3.002849,
+      "x": 0.38093689,
+      "y": 0.906901042,
+      "width": 1537,
+      "height": 768,
+      "image": "media/radar/crossings/PIA00149-A3-W.png",
+      "axes": [
+        30,
+        132
+      ],
+      "angle": 78,
+      "score": 5.25,
+      "exceed": 4
+    },
+    {
+      "id": "PIA00083",
+      "name_de": "Adivar",
+      "name_en": "Adivar",
+      "grade": "gray",
+      "lat": 8.846513,
+      "lon": 76.111669,
+      "x": 0.601496422,
+      "y": 0.781901042,
+      "width": 1537,
+      "height": 768,
+      "image": "media/radar/crossings/PIA00083-Left.png",
+      "axes": [
+        36,
+        126
+      ],
+      "angle": 90,
+      "score": 4.75,
+      "exceed": 8,
+      "rightImage": "media/radar/crossings/PIA00083-Right.png",
+      "rightScore": 0.0
+    },
+    {
+      "id": "PIA00147-B3-E",
+      "name_de": "Alpha Regio · Ost",
+      "name_en": "Alpha Regio · east",
+      "grade": "gray",
+      "lat": -24.899622,
+      "lon": 4.985998,
+      "x": 0.277488614,
+      "y": 0.317057292,
+      "width": 1537,
+      "height": 768,
+      "image": "media/radar/crossings/PIA00147-B3-E.png",
+      "axes": [
+        54,
+        150
+      ],
+      "angle": 84,
+      "score": 4.75,
+      "exceed": 22
+    },
+    {
+      "id": "BETA-N",
+      "name_de": "Beta · Nordfenster",
+      "name_en": "Beta · north window",
+      "grade": "gray",
+      "lat": 21.216805,
+      "lon": 286.734803,
+      "x": 0.388381201,
+      "y": 0.903320312,
+      "width": 766,
+      "height": 512,
+      "image": "media/radar/crossings/north.png",
+      "axes": [
+        18,
+        114
+      ],
+      "angle": 84,
+      "score": 4.0,
+      "exceed": 3
+    },
+    {
+      "id": "PIA00149-A3-external",
+      "name_de": "Maxwell Montes · Nord",
+      "name_en": "Maxwell Montes · north",
+      "grade": "gray",
+      "lat": 65.508119,
+      "lon": 5.980858,
+      "x": 0.492833876,
+      "y": 0.305989583,
+      "width": 1535,
+      "height": 384,
+      "image": "media/radar/crossings/PIA00149-A3-external.png",
+      "axes": [
+        54,
+        138
+      ],
+      "angle": 84,
+      "score": 4.0,
+      "exceed": 6
+    },
+    {
+      "id": "PIA00472",
+      "name_de": "Jeanne",
+      "name_en": "Jeanne",
+      "grade": "gray",
+      "lat": 40.076548,
+      "lon": 331.636268,
+      "x": 0.665907612,
+      "y": 0.360026042,
+      "width": 1537,
+      "height": 768,
+      "image": "media/radar/crossings/PIA00472-Left.png",
+      "axes": [
+        6,
+        90
+      ],
+      "angle": 84,
+      "score": 4.0,
+      "exceed": 10
+    },
+    {
+      "id": "PIA00106",
+      "name_de": "Maat Mons",
+      "name_en": "Maat Mons",
+      "grade": "gray",
+      "lat": 0.823115,
+      "lon": 194.080016,
+      "x": 0.115559896,
+      "y": 0.641276042,
+      "width": 1536,
+      "height": 768,
+      "image": "media/radar/crossings/PIA00106-Left.png",
+      "axes": [
+        72,
+        162
+      ],
+      "angle": 90,
+      "score": 3.75,
+      "exceed": 21,
+      "rightImage": "media/radar/crossings/PIA00106-Right.png",
+      "rightScore": 0.0
+    },
+    {
+      "id": "PIA00201",
+      "name_de": "Atla Regio",
+      "name_en": "Atla Regio",
+      "grade": "gray",
+      "lat": -8.967873,
+      "lon": 198.866205,
+      "x": 0.258463542,
+      "y": 0.411132812,
+      "width": 768,
+      "height": 512,
+      "image": "media/radar/PIA00201.png",
+      "axes": [
+        72,
+        174
+      ],
+      "angle": 78,
+      "score": 3.75,
+      "exceed": 12
+    },
+    {
+      "id": "PIA00218",
+      "name_de": "Ovda · Inneres",
+      "name_en": "Ovda · interior",
+      "grade": "gray",
+      "lat": -1.117044,
+      "lon": 80.997982,
+      "x": 0.496744792,
+      "y": 0.821289062,
+      "width": 768,
+      "height": 512,
+      "image": "media/radar/PIA00218.png",
+      "axes": [
+        42,
+        132
+      ],
+      "angle": 90,
+      "score": 3.75,
+      "exceed": 24
+    },
+    {
+      "id": "PIA00084",
+      "name_de": "Eistla Regio",
+      "name_en": "Eistla Regio",
+      "grade": "gray",
+      "lat": 12.432115,
+      "lon": 8.258814,
+      "x": 0.463216146,
+      "y": 0.258463542,
+      "width": 1536,
+      "height": 768,
+      "image": "media/radar/crossings/PIA00084-Left.png",
+      "axes": [
+        66,
+        156
+      ],
+      "angle": 90,
+      "score": 3.5,
+      "exceed": 20
+    },
+    {
+      "id": "PIA00205",
+      "name_de": "Südöstlich von Beta Regio",
+      "name_en": "Southeast of Beta Regio",
+      "grade": "gray",
+      "lat": 20.902204,
+      "lon": 286.688551,
+      "x": 0.309244792,
+      "y": 0.768554688,
+      "width": 768,
+      "height": 512,
+      "image": "media/radar/PIA00205.png",
+      "axes": [
+        6,
+        90
+      ],
+      "angle": 84,
+      "score": 3.5,
+      "exceed": 6
+    },
+    {
+      "id": "PIA00242",
+      "name_de": "Ovda · Nordrand",
+      "name_en": "Ovda · northern edge",
+      "grade": "gray",
+      "lat": 0.938872,
+      "lon": 80.76789,
+      "x": 0.074869792,
+      "y": 0.668945312,
+      "width": 768,
+      "height": 512,
+      "image": "media/radar/PIA00242.png",
+      "axes": [
+        42,
+        126
+      ],
+      "angle": 84,
+      "score": 3.5,
+      "exceed": 12
+    },
+    {
+      "id": "PIA00249",
+      "name_de": "Danu Montes",
+      "name_en": "Danu Montes",
+      "grade": "gray",
+      "lat": 59.801976,
+      "lon": 325.203765,
+      "x": 0.822591146,
+      "y": 0.863932292,
+      "width": 1536,
+      "height": 768,
+      "image": "media/radar/crossings/PIA00249-Left.png",
+      "axes": [
+        42,
+        120
+      ],
+      "angle": 78,
+      "score": 3.5,
+      "exceed": 21
+    },
+    {
+      "id": "BETA-E",
+      "name_de": "Beta · Ostfenster",
+      "name_en": "Beta · east window",
+      "grade": "gray",
+      "lat": 20.853203,
+      "lon": 287.21822,
+      "x": 0.215494792,
+      "y": 0.903320312,
+      "width": 768,
+      "height": 512,
+      "image": "media/radar/crossings/east.png",
+      "axes": [
+        66,
+        168
+      ],
+      "angle": 78,
+      "score": 3.0,
+      "exceed": 3
+    },
+    {
+      "id": "PIA00149",
+      "name_de": "Maxwell Montes",
+      "name_en": "Maxwell Montes",
+      "grade": "gray",
+      "lat": 65.179314,
+      "lon": 5.829131,
+      "x": 0.433919271,
+      "y": 0.172526042,
+      "width": 1536,
+      "height": 768,
+      "image": "media/maxwell-montes.png",
+      "axes": [
+        42,
+        144
+      ],
+      "angle": 78,
+      "score": 3.0,
+      "exceed": 24
+    },
+    {
+      "id": "PIA00149-A3-E",
+      "name_de": "Maxwell Montes · Ost",
+      "name_en": "Maxwell Montes · east",
+      "grade": "gray",
+      "lat": 65.241098,
+      "lon": 9.213203,
+      "x": 0.702992843,
+      "y": 0.059244792,
+      "width": 1537,
+      "height": 768,
+      "image": "media/radar/crossings/PIA00149-A3-E.png",
+      "axes": [
+        30,
+        132
+      ],
+      "angle": 78,
+      "score": 3.0,
+      "exceed": 19
+    },
+    {
+      "id": "BETA-SE",
+      "name_de": "Beta · Südostfenster",
+      "name_en": "Beta · southeast window",
+      "grade": "gray",
+      "lat": 20.652937,
+      "lon": 287.722656,
+      "x": 0.078571429,
+      "y": 0.704101562,
+      "width": 770,
+      "height": 512,
+      "image": "media/radar/crossings/far.png",
+      "axes": [
+        0,
+        78
+      ],
+      "angle": 78,
+      "score": 2.5,
+      "exceed": 16
+    }
+  ],
+  "example": {
+    "id": "ATLA-2",
+    "name_de": "Atla · zwei kurze Querlinien",
+    "name_en": "Atla · two short crossbars",
+    "grade": "green",
+    "lat": -8.977105,
+    "lon": 199.093397,
+    "width": 768,
+    "height": 512,
+    "x": 0.6696658097686375,
+    "y": 0.4365234375,
+    "bars": [
+      {
+        "x1": 0.6497429305912596,
+        "y1": 0.4228515625,
+        "x2": 0.6960154241645244,
+        "y2": 0.4130859375,
+        "km": 2.692,
+        "deg": 81.99,
+        "contrast": 16.3,
+        "shifted": [
+          11.17,
+          -3.07
+        ]
+      },
+      {
+        "x1": 0.6523136246786633,
+        "y1": 0.4580078125,
+        "x2": 0.6805912596401028,
+        "y2": 0.4521484375,
+        "km": 1.644,
+        "deg": 82.13,
+        "contrast": 20.58,
+        "shifted": [
+          -3.09,
+          17.53
+        ]
+      }
+    ],
+    "image": "media/radar/PIA00201.png"
+  }
+}

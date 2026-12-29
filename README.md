@@ -14,6 +14,12 @@ Wir suchen eine zweite Radaransicht von Maxwell Montes A3. Die [öffentliche Sei
 
 Die Linien im Radarbild lassen sich ein- und ausblenden. Wähle eine Linie aus, um ihre Länge und Richtung zu sehen. Die Vorschläge beruhen auf Bildkontrast. Der Detektor markiert 46 gerade Stücke in elf der 14 Fenster. Alle drei neuen Fenster sind benachbarte Ausschnitte desselben Radarmosaiks.
 
+### Wo kreuzen sich die Linien?
+
+[**Mustersuche auf dem Globus**](https://alexanderr1991.github.io/VENUS/?kreuz=PIA00147-B3-external#kreuzungen) · [Zwei kurze Querlinien in Atla](https://alexanderr1991.github.io/VENUS/?kreuz=ATLA-2#kreuzungen) · [Messverfahren, Gegenproben und Grenzen](research/crossings/)
+
+Der Reiter **Mustersuche** zeigt pro Radarfenster die stärkste geprüfte Stelle. In 14 bekannten und sechs benachbarten Fenstern erreicht keine Kreuzung die gewählte Schwelle. Südlich von Alpha Regio bleibt eine offene Frage (weiß), 19 Punkte dienen zum Vergleich (grau). Der grüne Punkt in Atla ist ein getrenntes, von Hand markiertes Lernbeispiel. Bei Adivar und Maat Mons lässt sich dieselbe Schablone im Gegenblick prüfen. Die ursprünglichen Bildfarben, 46 Linien und der Offline-Atlas bleiben unverändert.
+
 ### Wo geht die helle Linie weiter?
 
 [**113°-Test im Nordfenster**](https://alexanderr1991.github.io/VENUS/?bild=BETA-N&spur=1#radar) · [Vier Fenster im 3D-Atlas](https://alexanderr1991.github.io/VENUS/VENUS-01.html#BETA-N) · [Messprotokoll](research/beta/) · [Trainingsvergleich](research/beta/detector.md) · [Gizeh und Spiegelbild](research/beta/giza.md)

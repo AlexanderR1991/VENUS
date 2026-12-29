@@ -112,26 +112,27 @@
 }
 @media(max-width:360px){.place{font-size:.69rem;gap:.35rem}.inset{width:2.4rem}.readout label{font-size:.92rem}}
 
-/* The radar index and the water model share one projection. */
+/* The two radar layers and the water model share one projection. */
 .radar-link{color:var(--warm)}
-#radar{scroll-margin-top:2rem}
+#radar,#kreuzungen{scroll-margin-top:2rem}
+#kreuzungen{display:block}
 .layer-links{display:flex;justify-content:center;gap:.3rem;margin-bottom:clamp(1.7rem,3vw,3rem)}
 .layer-links a{display:grid;align-items:center;text-align:center;padding:.5rem 1rem;min-height:44px;font-size:.95rem;color:var(--muted);border-bottom:2px solid transparent}
 .layer-links a[aria-current=true]{border-color:currentColor;color:var(--aqua)}
 #radar-mode[aria-current=true],.radar-active .hydro-lead .eyebrow{color:var(--warm)}
 .radar-active{background:radial-gradient(ellipse at 18% 44%,#2c201b 0,transparent 45%),#090d11}
 .radar-active #projection{box-shadow:0 0 36px #f38e451c}
-.radar-pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%}
-.radar-pin:before{content:"";position:absolute;left:50%;top:50%;height:1px;width:var(--line-length);transform-origin:left center;transform:rotate(var(--angle));background:white;box-shadow:0 0 2px 1px #0009;pointer-events:none}
-.radar-pin:after,#radar-key span:before,#radar-grade:before{content:"";width:.75rem;height:.75rem;background:var(--dot);display:inline-block;vertical-align:middle;border-radius:50%}
-.radar-pin:after{position:relative;width:13px;height:13px;border:2px solid #090d11;box-shadow:0 1px 5px #0009}
-.radar-pin[aria-pressed=true]:after,.radar-pin:hover:after,.radar-pin:focus-visible:after{box-shadow:0 0 0 2px #090d11,0 0 0 4px var(--dot),0 0 12px 4px #0009}
-#radar-key{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem 1rem;margin-top:1.15rem;font-size:.81rem}
-#radar-key span:before,#radar-grade:before{margin-right:.45rem}
-#radar-panel label{display:block;color:var(--muted);font:.8rem var(--mono)}
-#radar-place{display:block;width:100%;margin:.5rem 0 1rem;font:1rem var(--sans);padding:.6rem .5rem;min-height:44px;color:var(--ink);background:#12181b;border:1px solid #52616b;border-radius:5px}
-#radar-panel .plate-head{gap:.4rem;flex-wrap:wrap}
-#radar-grade{color:var(--dot)}
+:is(.radar-pin,.cross-pin){position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%}
+:is(.radar-pin,.cross-pin):before{content:"";position:absolute;left:50%;top:50%;height:1px;width:var(--line-length);transform-origin:left center;transform:rotate(var(--angle));background:white;box-shadow:0 0 2px 1px #0009;pointer-events:none}
+:is(.radar-pin,.cross-pin):after,:is(#radar-key,#cross-key) span:before,:is(#radar-grade,#cross-grade):before{content:"";width:.75rem;height:.75rem;background:var(--dot);display:inline-block;vertical-align:middle;border-radius:50%}
+:is(.radar-pin,.cross-pin):after{position:relative;width:13px;height:13px;border:2px solid #090d11;box-shadow:0 1px 5px #0009}
+:is(.radar-pin,.cross-pin)[aria-pressed=true]:after,:is(.radar-pin,.cross-pin):hover:after,:is(.radar-pin,.cross-pin):focus-visible:after{box-shadow:0 0 0 2px #090d11,0 0 0 4px var(--dot),0 0 12px 4px #0009}
+:is(#radar-key,#cross-key){display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem 1rem;margin-top:1.15rem;font-size:.81rem}
+:is(#radar-key,#cross-key) span:before,:is(#radar-grade,#cross-grade):before{margin-right:.45rem}
+:is(#radar-panel,#cross-panel) label{display:block;color:var(--muted);font:.8rem var(--mono)}
+:is(#radar-place,#cross-place){display:block;width:100%;min-width:0;max-width:100%;margin:.5rem 0 1rem;font:1rem var(--sans);padding:.6rem .5rem;min-height:44px;color:var(--ink);background:#12181b;border:1px solid #52616b;border-radius:5px}
+:is(#radar-panel,#cross-panel) .plate-head{gap:.4rem;flex-wrap:wrap}
+:is(#radar-grade,#cross-grade){color:var(--dot)}
 .radar-tools,.radar-links,#radar-values{display:flex;align-items:center;gap:.45rem .9rem;flex-wrap:wrap}
 .radar-tools{font:.83rem var(--mono);gap:.5rem;margin-bottom:.6rem}
 .radar-tools button{padding:.35rem .7rem;border:1px solid var(--line);border-radius:1.75rem;color:var(--muted)}
@@ -163,15 +164,16 @@
 .compass-result p{max-width:80ch;font-size:.94rem}
 .compass-result a{font-size:.92rem;padding:.55rem 0}
 @media(max-width:480px){
-  .layer-links a{padding:.32rem .62rem;font-size:.86rem}
-  #radar-key{font-size:.74rem;gap:.35rem .7rem}
-  #radar-key span:before{width:.65rem;height:.65rem;margin-right:.3rem}
+  .layer-links{gap:.15rem}
+  .layer-links a{flex:1;min-width:0;padding:.32rem .12rem;font-size:clamp(.75rem,3.8vw,.86rem);line-height:1.25}
+  :is(#radar-key,#cross-key){font-size:.74rem;gap:.35rem .7rem}
+  :is(#radar-key,#cross-key) span:before{width:.65rem;height:.65rem;margin-right:.3rem}
 }
-#radar-current{display:none}
-#radar-panel{scroll-margin-top:1.75rem}
+:is(#radar-current,#cross-current){display:none}
+:is(#radar-panel,#cross-panel){scroll-margin-top:1.75rem}
 @media(max-width:850px){
-  #radar-current{display:inline-flex;align-items:center;margin-top:.5rem;min-height:44px;font:.86rem var(--mono)}
-  .radar-active .switcher{margin-top:0}
+  :is(#radar-current,#cross-current){display:inline-flex;align-items:center;margin-top:.5rem;min-height:44px;font:.86rem var(--mono)}
+  :is(.radar-active,.cross-active) .switcher{margin-top:0}
 }
 
 #radar-field{position:absolute;width:25%;height:50%;border:1.5px dashed #ffcf91;box-shadow:inset 0 0 2px #000,0 0 2px #000;pointer-events:none;color:#ffcf91;font:600 .76rem/1.6 var(--mono);text-shadow:0 1px 3px #000,0 0 2px #000;padding:2px 6px}
@@ -190,3 +192,25 @@
 #beta-note b{color:#ffd18e;font-weight:500}
 #beta-note strong{color:#8df8ff;font-weight:500}
 @media(max-width:520px){#beta-row,#beta-nav{gap:.15rem;font-size:.73rem}#beta-row button{padding:.3rem .37rem}}
+
+/* The radar image and the four test arms share the same corrected grid. */
+.cross-active{background:radial-gradient(ellipse at 18% 44%,#122535,transparent 45%),#090d11}
+.cross-active .hydro-lead .eyebrow,#cross-mode[aria-current=true]{color:#a7d6ff}
+#cross-plot{position:relative;display:block;width:100%;padding:0;overflow:hidden;background:#030507;cursor:zoom-in}
+#cross-plot[aria-pressed=true]{cursor:zoom-out}
+#cross-image{position:absolute;max-width:none;filter:brightness(1.09) contrast(1.55)}
+#cross-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 1px #000)}
+#cross-overlay line{stroke:#8df8ff;stroke-width:1.9;vector-effect:non-scaling-stroke}
+#cross-overlay line:nth-child(n+3){stroke:#ffd18e}
+#cross-overlay .bar:last-child{stroke:#ffd18e}
+#atla-example{display:inline-flex;align-items:center;min-height:44px;color:#83d9a8}
+#atla-example:hover{text-decoration:underline}
+#cross-panel .stats>div:last-child strong{color:#ffd18e}
+#cross-plot[aria-pressed=true] line{stroke-width:2.4}
+#cross-error{position:relative;color:var(--ink)}
+#cross-result{margin-top:.85rem}
+#cross-panel .stats{margin-top:.8rem}
+#cross-panel .stats strong{font-variant-numeric:tabular-nums}
+#cross-panel .radar-tools{justify-content:space-between}
+#cross-panel .radar-tools button{flex:auto}
+@media(max-width:385px){.layer-links a{font-size:.75rem}}

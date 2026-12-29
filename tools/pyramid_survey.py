@@ -38,10 +38,11 @@ def photo(meta, download):
         return np.asarray(im, dtype='f')
 
 
-def fetch_band(look):
+def fetch_band(look, tiles=None):
     """Fetch contiguous row ranges once per look and verify each raw tile."""
     from tools.motif_data import block, digest, header
-    tiles = SOURCES['lada']
+    if tiles is None:
+        tiles = SOURCES['lada']
     x, y, w, h = tiles[0]['window']
     if all((CACHE/f"{tile['id']}-{look}.png").exists() for tile in tiles):
         return
@@ -49,7 +50,7 @@ def fetch_band(look):
     for i, tile in enumerate(tiles):
         raw = band[:, i*w:(i+1)*w]
         if tile['window'] != [x+i*w, y, w, h] or digest(raw) != tile[look]:
-            raise ValueError('Unexpected Lada Terra raster')
+            raise ValueError('Unexpected FMAP raster')
         path = CACHE/f"{tile['id']}-{look}.png"
         if not path.exists():
             Image.fromarray(raw).save(path)

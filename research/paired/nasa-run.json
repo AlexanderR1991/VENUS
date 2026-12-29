@@ -1,0 +1,468 @@
+{
+  "group": "nasa",
+  "thresholds": {
+    "pyramid": 0.65,
+    "grid": 0.65
+  },
+  "records": [
+    {
+      "id": "PIA00099",
+      "shape": [
+        1500,
+        1896
+      ],
+      "hits": [],
+      "counts": {
+        "pixels": 2844000,
+        "valid": 2844000,
+        "pyramid": {
+          "contours": 0,
+          "centres": 1481,
+          "tested": 3970,
+          "masked_or_border": 740,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 525.5,
+            "y": 1265.5,
+            "side_px": 46,
+            "deg": 70.297,
+            "via": "interior",
+            "score": 0.54658,
+            "explained": 0.60246,
+            "edge_min": 0.62069,
+            "diagonal_min": 0.7,
+            "adjacent_dn": 10.93156
+          }
+        },
+        "grid": {
+          "proposals": 5221,
+          "refinements": 124,
+          "masked_or_border": 356,
+          "best": {
+            "x": 586.105,
+            "y": 720.005,
+            "width_px": 52,
+            "height_px": 56,
+            "side_px": 56,
+            "deg": 25,
+            "score": 0.13925,
+            "min_dn": 2.507,
+            "support": 0.30769,
+            "line_dn": 3.624
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      }
+    },
+    {
+      "id": "PIA00100",
+      "shape": [
+        1210,
+        1770
+      ],
+      "hits": [],
+      "counts": {
+        "pixels": 2141700,
+        "valid": 2141700,
+        "pyramid": {
+          "contours": 1,
+          "centres": 4567,
+          "tested": 13376,
+          "masked_or_border": 1545,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1486.5,
+            "y": 320.5,
+            "side_px": 20,
+            "deg": 0.532,
+            "via": "interior",
+            "score": 0.6,
+            "explained": 0.61698,
+            "edge_min": 0.75862,
+            "diagonal_min": 0.6,
+            "adjacent_dn": 21.5125
+          }
+        },
+        "grid": {
+          "proposals": 2891,
+          "refinements": 64,
+          "masked_or_border": 209,
+          "best": {
+            "x": 883.877,
+            "y": 249.691,
+            "width_px": 36,
+            "height_px": 32,
+            "side_px": 36,
+            "deg": 55,
+            "score": 0.00895,
+            "min_dn": 0.161,
+            "support": 0.23077,
+            "line_dn": 8.895
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      }
+    },
+    {
+      "id": "PIA00261",
+      "shape": [
+        2400,
+        2600
+      ],
+      "hits": [],
+      "counts": {
+        "pixels": 6240000,
+        "valid": 6240000,
+        "pyramid": {
+          "contours": 1,
+          "centres": 1490,
+          "tested": 4455,
+          "masked_or_border": 135,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1538.5,
+            "y": 840.5,
+            "side_px": 20,
+            "deg": 33.494,
+            "via": "interior",
+            "score": 0.58628,
+            "explained": 0.58628,
+            "edge_min": 0.65517,
+            "diagonal_min": 0.6,
+            "adjacent_dn": 30.79456
+          }
+        },
+        "grid": {
+          "proposals": 58430,
+          "refinements": 1696,
+          "masked_or_border": 2668,
+          "best": {
+            "x": 69.19,
+            "y": 110.175,
+            "width_px": 48,
+            "height_px": 40,
+            "side_px": 48,
+            "deg": 55,
+            "score": 0.22542,
+            "min_dn": 4.058,
+            "support": 0.30769,
+            "line_dn": 11.861
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      }
+    },
+    {
+      "id": "PIA00263",
+      "shape": [
+        1716,
+        1812
+      ],
+      "hits": [],
+      "counts": {
+        "pixels": 3109392,
+        "valid": 3109392,
+        "pyramid": {
+          "contours": 2,
+          "centres": 3657,
+          "tested": 11007,
+          "masked_or_border": 682,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 666.5,
+            "y": 750.5,
+            "side_px": 29,
+            "deg": 40.615,
+            "via": "interior",
+            "score": 0.62171,
+            "explained": 0.62171,
+            "edge_min": 0.65517,
+            "diagonal_min": 0.8,
+            "adjacent_dn": 58.83094
+          }
+        },
+        "grid": {
+          "proposals": 4993,
+          "refinements": 424,
+          "masked_or_border": 62,
+          "best": {
+            "x": 790.5,
+            "y": 262.5,
+            "width_px": 36,
+            "height_px": 68,
+            "side_px": 68,
+            "deg": 0,
+            "score": 0.0,
+            "min_dn": -21.91,
+            "support": 0.07692,
+            "line_dn": 0.176
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      }
+    },
+    {
+      "id": "PIA00264",
+      "shape": [
+        1944,
+        1896
+      ],
+      "hits": [],
+      "counts": {
+        "pixels": 3685824,
+        "valid": 3685824,
+        "pyramid": {
+          "contours": 1,
+          "centres": 1701,
+          "tested": 5185,
+          "masked_or_border": 182,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1240.5,
+            "y": 920.5,
+            "side_px": 23,
+            "deg": 21.618,
+            "via": "interior",
+            "score": 0.6,
+            "explained": 0.64192,
+            "edge_min": 0.68966,
+            "diagonal_min": 0.6,
+            "adjacent_dn": 21.06869
+          }
+        },
+        "grid": {
+          "proposals": 2430,
+          "refinements": 56,
+          "masked_or_border": 20,
+          "best": {
+            "x": 1401.579,
+            "y": 814.972,
+            "width_px": 32,
+            "height_px": 40,
+            "side_px": 40,
+            "deg": 10,
+            "score": 0.10543,
+            "min_dn": 1.898,
+            "support": 0.15385,
+            "line_dn": 5.985
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      }
+    },
+    {
+      "id": "PIA00463",
+      "shape": [
+        1620,
+        1620
+      ],
+      "hits": [],
+      "counts": {
+        "pixels": 2624400,
+        "valid": 2624400,
+        "pyramid": {
+          "contours": 1,
+          "centres": 2043,
+          "tested": 6023,
+          "masked_or_border": 495,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1218.5,
+            "y": 1034.5,
+            "side_px": 20,
+            "deg": 20.853,
+            "via": "interior",
+            "score": 0.58621,
+            "explained": 0.62256,
+            "edge_min": 0.58621,
+            "diagonal_min": 0.9,
+            "adjacent_dn": 31.80522
+          }
+        },
+        "grid": {
+          "proposals": 5218,
+          "refinements": 192,
+          "masked_or_border": 92,
+          "best": {
+            "x": 494.024,
+            "y": 1146.577,
+            "width_px": 36,
+            "height_px": 44,
+            "side_px": 44,
+            "deg": 40,
+            "score": 0.10019,
+            "min_dn": 1.803,
+            "support": 0.30769,
+            "line_dn": 10.541
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      }
+    },
+    {
+      "id": "PIA00469",
+      "shape": [
+        818,
+        1737
+      ],
+      "hits": [],
+      "counts": {
+        "pixels": 1420866,
+        "valid": 1420866,
+        "pyramid": {
+          "contours": 0,
+          "centres": 779,
+          "tested": 1930,
+          "masked_or_border": 511,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1712.5,
+            "y": 660.5,
+            "side_px": 20,
+            "deg": 63.518,
+            "via": "interior",
+            "score": 0.55123,
+            "explained": 0.55123,
+            "edge_min": 0.62069,
+            "diagonal_min": 0.8,
+            "adjacent_dn": 37.21733
+          }
+        },
+        "grid": {
+          "proposals": 916,
+          "refinements": 40,
+          "masked_or_border": 137,
+          "best": {
+            "x": 480.0,
+            "y": 66.5,
+            "width_px": 36,
+            "height_px": 32,
+            "side_px": 36,
+            "deg": 0,
+            "score": 0.0,
+            "min_dn": -34.563,
+            "support": 0.0,
+            "line_dn": 7.809
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      }
+    },
+    {
+      "id": "PIA00477",
+      "shape": [
+        1392,
+        1633
+      ],
+      "hits": [],
+      "counts": {
+        "pixels": 2273136,
+        "valid": 2273136,
+        "pyramid": {
+          "contours": 0,
+          "centres": 149,
+          "tested": 342,
+          "masked_or_border": 63,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 362.5,
+            "y": 582.5,
+            "side_px": 20,
+            "deg": 88.031,
+            "via": "interior",
+            "score": 0.51724,
+            "explained": 0.61663,
+            "edge_min": 0.51724,
+            "diagonal_min": 0.6,
+            "adjacent_dn": 53.77556
+          }
+        },
+        "grid": {
+          "proposals": 84583,
+          "refinements": 4520,
+          "masked_or_border": 7794,
+          "best": {
+            "x": 63.594,
+            "y": 56.133,
+            "width_px": 36,
+            "height_px": 36,
+            "side_px": 36,
+            "deg": 10,
+            "score": 0.25574,
+            "min_dn": 4.603,
+            "support": 0.38462,
+            "line_dn": 11.373
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      }
+    },
+    {
+      "id": "PIA00485",
+      "shape": [
+        1504,
+        1880
+      ],
+      "hits": [],
+      "counts": {
+        "pixels": 2827520,
+        "valid": 2827520,
+        "pyramid": {
+          "contours": 0,
+          "centres": 1516,
+          "tested": 4332,
+          "masked_or_border": 445,
+          "before_nms": 0,
+          "retained": 0,
+          "best": {
+            "x": 1057.5,
+            "y": 841.5,
+            "side_px": 80,
+            "deg": 51.461,
+            "via": "interior",
+            "score": 0.59226,
+            "explained": 0.59226,
+            "edge_min": 0.62069,
+            "diagonal_min": 0.8,
+            "adjacent_dn": 24.13151
+          }
+        },
+        "grid": {
+          "proposals": 792,
+          "refinements": 56,
+          "masked_or_border": 307,
+          "best": {
+            "x": 394.5,
+            "y": 60.5,
+            "width_px": 48,
+            "height_px": 40,
+            "side_px": 48,
+            "deg": 0,
+            "score": 0.0,
+            "min_dn": -11.392,
+            "support": 0.0,
+            "line_dn": -0.285
+          },
+          "before_nms": 0,
+          "retained": 0
+        }
+      }
+    }
+  ]
+}

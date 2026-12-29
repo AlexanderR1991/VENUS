@@ -58,6 +58,8 @@ Die zweite Variante mittelt innerhalb jeder Flanke und jedes Halbarmes vor der M
 
 **Nächster Versuch.** Für die kurzen Querlinien aus Atla vor der Auswertung neue Fenster, Längen, Abstände und Kontrollen festlegen. Das bereits gesichtete Atla-Bild bleibt ein Lernbeispiel. Prüfen, ob ein solches Paar in ungesehenen Fenstern häufiger auftritt als bei Spiegelung und räumlichem Versatz. Bis dahin bleibt die Herkunft offen.
 
+[Lauf 02](../atla-pairs/README.md) prüft die Übertragung zunächst in den 19 übrigen, bereits bekannten Fenstern. Der Blindversuch mit neuen Bildern steht aus.
+
 ## Nachrechnen
 
 Aus dem Projektstamm mit Python 3.11 und den Paketen der [Atlas-Prüfung](../../.github/workflows/validate.yml) ausführen.

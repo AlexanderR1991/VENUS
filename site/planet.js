@@ -392,7 +392,109 @@ const venusTerrain=(async function(){
     }
     const crossPlace=$("cross-place"),crossImage=$("cross-image"),crossPlot=$("cross-plot");
     const crossOverlay=$("cross-overlay"),rightButton=$("cross-right"),markButton=$("cross-mark"),zoomButton=$("cross-zoom");
+    const crossTitle=$("cross-title"),crossLead=crossTitle.parentElement,exampleButton=$("atla-example");
+    const crossMethod=document.querySelector("#cross-panel .radar-links a");
+    let originalChecks,pairChecks,activeChecks;
     let crossZoom=true,crossMarked=true,crossRight=false,threshold,controls;
+    function setPattern(next){
+      if(next===activeChecks)return;
+      if(activeChecks)activeChecks.index=crossIndex;
+      activeChecks=next;
+      ({threshold,controls}=next);
+      // Only the active search owns map markers, legend counts and picker options.
+      for(const pin of crossPins)pin.remove();
+      crossPins.length=0;
+      crossPlace.replaceChildren();
+      $("cross-key").replaceChildren();
+      crossings=installPoints("cross",next.sites,next.scale,crossPins,showCross);
+      crossIndex=next.index||0;
+      crossZoom=true;crossMarked=true;crossRight=false;
+      if(!pairChecks)return;
+      toggle($("crossings-mode"),next===originalChecks);
+      toggle($("pairs-mode"),next===pairChecks);
+      crossLead.querySelector(".eyebrow").textContent=next.eyebrow;
+      crossTitle.textContent=next.title;
+      crossLead.querySelector("p").textContent=next.intro;
+      exampleButton.textContent=next.exampleLabel;
+      crossMethod.href=next.method;
+      $("pairs-explain").hidden=next!==pairChecks;
+    }
+    function setupPatterns(checks,pairs,scale){
+      exampleButton.hidden=!checks.example;
+      originalChecks={...checks,scale,sites:checks.example?[...checks.sites,checks.example]:checks.sites,
+        eyebrow:crossLead.querySelector(".eyebrow").textContent,title:crossTitle.textContent,
+        intro:crossLead.querySelector("p").textContent,exampleLabel:exampleButton.textContent,method:crossMethod.href};
+      if(Array.isArray(pairs?.sites)&&pairs.sites.length&&pairs.sites.every(s=>s?.bars?.length===2&&
+        Number.isFinite(s.score)&&Number.isFinite(s.mirror)&&scale.some(g=>g.key===s.grade))){
+        const n=pairs.sites.length,limit=pairs.threshold,hits=pairs.sites.filter(s=>s.passed).length;
+        const mirrors=pairs.sites.filter(s=>s.mirror>=limit).length;
+        const leaders=pairs.sites.filter(s=>s.score>s.mirror&&!s.exceed);
+        const lead=leaders.length===1?t("Nur bei "+leaders[0].name_de+" ist das Paar stärker als jede Kontrolle.",
+          "Only at "+leaders[0].name_en+" does the pair beat every control."):
+          t("In "+leaders.length+" Bildern ist das Paar stärker als jede Kontrolle.",
+            "The pair beats every control in "+leaders.length+" images.");
+        pairChecks={...pairs,scale,
+          eyebrow:t("MAGELLAN  /  "+n+" weitere Radarfenster","MAGELLAN  /  "+n+" other radar windows"),
+          title:t("Wie oft wiederholt sich das Paar?","How often does the pair recur?"),
+          intro:t("Die Karte zeigt die stärkste Stelle je Bild. Die feste Atla-Schablone erreicht in "+hits+" von "+n+" bekannten Radarfenstern mindestens "+limit+" Graustufen, die Spiegelung in "+mirrors+". ",
+            "The map shows the strongest match in each image. The fixed Atla template reaches at least "+limit+" grey levels in "+hits+" of "+n+" previously studied windows, the mirror image in "+mirrors+". ")+lead,
+          exampleLabel:t("Lernbeispiel in Atla ansehen →","See the example in Atla →"),
+          method:"https://github.com/AlexanderR1991/VENUS/tree/main/research/atla-pairs"};
+        const group=document.createElement("div");
+        group.className="pattern-switch";
+        group.setAttribute("role","group");
+        group.setAttribute("aria-label",t("Muster wählen","Choose a pattern"));
+        for(const [id,label,pattern] of [["crossings-mode",t("Kreuzungen","Crossings"),originalChecks],
+                                       ["pairs-mode",t("Querlinien","Crossbars"),pairChecks]]){
+          const button=document.createElement("button");
+          button.type="button";button.id=id;button.textContent=label;
+          button.setAttribute("aria-controls","cross-title cross-panel cross-key");
+          button.onclick=()=>{if(pattern!==activeChecks){setPattern(pattern);showCross(crossIndex)}};
+          group.append(button);
+        }
+        crossLead.prepend(group);
+        const explain=document.createElement("p");
+        explain.id="pairs-explain";
+        explain.textContent=t("Ab "+limit+" Graustufen markieren Blau und Grün einen Mustervorschlag. Darunter zeigen Weiß und Grau eine Vergleichsstelle. Bei Blau und Weiß ist das Paar stärker als jede Kontrolle. Bei Grün und Grau ist mindestens eine Kontrolle ebenso stark. Die Farben sagen nichts über den Ursprung aus.",
+          "Blue and green mark possible patterns at or above "+limit+" grey levels. White and grey mark reference points below that threshold. Blue and white beat every control. For green and grey, at least one control scored as high or higher. The colours tell us nothing about the origin.");
+        $("bars-explain").after(explain);
+      }
+      setPattern(originalChecks);
+    }
+    function showPair(site,look,size){
+      const score=crossRight?site.rightScore:site.score;
+      $("score-label").textContent=look+t(" · Graustufen"," · grey levels");
+      $("cross-score").textContent=score==null?"—":score.toLocaleString(lang);
+      $("angle-label").textContent=t("Spiegel · links","Mirror · left");
+      $("cross-angle").textContent=site.mirror.toLocaleString(lang);
+      $("cross-caption").textContent=look+" · "+size+t(" · Kontrast verstärkt · Feste Prüfstrecken von 2,7 und 1,6 km bei rund 82° ab Nord",
+        " · Enhanced contrast · Fixed test lengths of 2.7 and 1.6 km at about 82° from north");
+      if(crossRight){
+        $("cross-result").textContent=(score==null?t("Datenlücke im Gegenblick. ","Data gap in the opposite look. "):
+          t("Gegenblick mit unveränderter Schablone am selben Ort. ","Opposite look with the same template in the same position. "))+
+          t("Für die Farbe zählt der Linksblick mit "+site.score.toLocaleString(lang)+" Graustufen.",
+            "The colour is based on the left look at "+site.score.toLocaleString(lang)+" grey levels.");
+      }else{
+        let result=t("Wir messen die mittleren 60 % beider Prüfstrecken. Der schwächste Kontrast zu den Seiten zählt.",
+          "We measure the middle 60% of each test line. The weakest contrast against either side counts.");
+        if(Number.isFinite(site.fullSpan)){
+          const full=site.fullSpan.toLocaleString(lang);
+          result+=t(" Über die volle Länge ergibt sich ein Wert von "+full+" Graustufen.",
+            " Over the full length the score is "+full+" grey levels.");
+        }
+        const neighbours=["N","E","S","W"].map(key=>site.onePixel?.[key]);
+        if(score>=threshold&&neighbours.every(v=>Number.isFinite(v)&&v<threshold)){
+          result+=t(" Schon ein Pixel Versatz der ganzen Schablone nach Norden, Osten, Süden oder Westen senkt den Wert unter "+threshold+".",
+            " Moving the whole template just one pixel north, east, south or west drops the score below "+threshold+".");
+        }
+        $("cross-result").textContent=result;
+      }
+      const shifts=site.exceed?t("Bei "+site.exceed+" von "+controls+" Versätzen ist der Kontrast mindestens ebenso hoch.",
+        site.exceed+" of "+controls+" shifts scored at least as high as the original."):
+        t("Alle "+controls+" Versätze sind schwächer.","All "+controls+" shifts scored lower.");
+      $("cross-control").textContent=t("Im Linksblick spiegeln oder verschieben wir die kurze Linie. Für jede Variante zählt der höchste Wert im ganzen Bild. ",
+        "In the left look we mirror or shift the short line. Each variant gets its highest score across the entire image. ")+shifts;
+    }
     function crossVisibility(){
       const loaded=crossImage.complete&&crossImage.naturalWidth>0;
       crossOverlay.toggleAttribute("hidden",!loaded||!crossMarked);
@@ -430,7 +532,8 @@ const venusTerrain=(async function(){
       toggle(rightButton,crossRight);
       const degrees=a=>a.toLocaleString(lang)+"°",size=w+" × "+h+" px";
       $("cross-explain").hidden=!!site.bars;
-      $("bars-explain").hidden=!site.bars;
+      $("bars-explain").hidden=!site.bars||activeChecks===pairChecks;
+      if(activeChecks===pairChecks)return showPair(site,look,size);
       $("score-label").textContent=site.bars?t("obere Linie","upper line"):t("Graustufen","grey levels");
       $("angle-label").textContent=site.bars?t("untere Linie","lower line"):t("Schnittwinkel","crossing angle");
       if(site.bars){
@@ -473,7 +576,9 @@ const venusTerrain=(async function(){
       $("cross-current").textContent=site["name_"+lang]+" · "+grade[lang]+" ↓";
       $("cross-current").style.color=grade.hex;
       $("cross-grade").style.setProperty("--dot",grade.hex);
-      $("cross-grade").textContent=grade[lang]+" · "+(site.bars?t("Lernbeispiel","Example"):
+      $("cross-grade").textContent=grade[lang]+" · "+(activeChecks===pairChecks?
+        (site.score>=threshold?t("Mustervorschlag","Possible pattern"):t("Vergleichsstelle","Reference point")):
+        site.bars?t("Lernbeispiel","Example"):
         site.grade==="white"?t("Offene Frage","Open question"):
         site.score>=threshold?t("Schwelle erreicht","Threshold met"):t("Vergleichsstelle","Reference point"));
       const degrees=x=>Math.abs(x).toLocaleString(lang,{maximumFractionDigits:5})+"°";
@@ -489,7 +594,8 @@ const venusTerrain=(async function(){
       document.querySelector(".lang").search="?kreuz="+encodeURIComponent(site.id);
     }
     crossPlace.onchange=()=>showCross(crossPlace.selectedIndex);
-    $("atla-example").onclick=()=>{
+    exampleButton.onclick=()=>{
+      setPattern(originalChecks);
       const i=crossings.findIndex(row=>row.bars);
       if(i<0)return;
       crossZoom=true;crossMarked=true;showCross(i);
@@ -522,7 +628,9 @@ const venusTerrain=(async function(){
       }
       const link=new URL(location.href);
       if(layer==="cross"){
-        const i=crossings.findIndex(s=>s.id===link.searchParams.get("kreuz"));
+        const id=link.searchParams.get("kreuz");
+        if(id)setPattern(pairChecks?.sites.some(s=>s.id===id)?pairChecks:originalChecks);
+        const i=crossings.findIndex(s=>s.id===id);
         showCross(i<0?crossIndex:i);
         return;
       }
@@ -559,18 +667,15 @@ const venusTerrain=(async function(){
       return points;
     }
     try{
-      const [data,lines,beta,traces,checks]=await Promise.all(
-        ["ratings","lines","beta-lines","beta-trace","crossings"].map(name=>
+      const [data,lines,beta,traces,checks,pairs]=await Promise.all(
+        ["ratings","lines","beta-lines","beta-trace","crossings","atla-pairs"].map(name=>
           fetch("media/radar/"+name+".json").then(r=>r.ok?r.json():{}).catch(()=>({}))));
       lineIndex={...lines,...beta};
       traceIndex=traces;
       images=installPoints("radar",data.sites,data.scale,radarPins,showImage);
       if(checks.sites?.length){
         try{
-          ({threshold,controls}=checks);
-          $("atla-example").hidden=!checks.example;
-          const rows=checks.example?[...checks.sites,checks.example]:checks.sites;
-          crossings=installPoints("cross",rows,data.scale,crossPins,showCross);
+          setupPatterns(checks,pairs,data.scale);
           $("cross-mode").hidden=false;
         }catch(error){console.warn("Crossing index unavailable",error)}
       }

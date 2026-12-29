@@ -196,6 +196,11 @@
 /* The radar image and the four test arms share the same corrected grid. */
 .cross-active{background:radial-gradient(ellipse at 18% 44%,#122535,transparent 45%),#090d11}
 .cross-active .hydro-lead .eyebrow,#cross-mode[aria-current=true]{color:#a7d6ff}
+.pattern-switch{display:inline-flex;max-width:100%;margin-bottom:1.15rem;border:1px solid var(--line);border-radius:1.75rem;color:var(--muted);font:.86rem var(--mono)}
+.pattern-switch button{min-height:44px;padding:.4rem clamp(.55rem,3vw,1.1rem);border-radius:inherit}
+.pattern-switch button:hover,.pattern-switch button[aria-pressed=true]{color:#a7d6ff}
+.pattern-switch button[aria-pressed=true]{background:#80c6ff17;box-shadow:inset 0 0 0 1px #80c6ff88}
+#pairs-explain{margin:0}
 #cross-plot{position:relative;display:block;width:100%;padding:0;overflow:hidden;background:#030507;cursor:zoom-in}
 #cross-plot[aria-pressed=true]{cursor:zoom-out}
 #cross-image{position:absolute;max-width:none;filter:brightness(1.09) contrast(1.55)}

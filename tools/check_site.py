@@ -21,6 +21,8 @@ assert Path("site/VENUS-01.html").read_bytes()==Path("VENUS-01.html").read_bytes
 radar=json.loads(Path("site/media/radar/ratings.json").read_text())
 crossings=json.loads(Path("site/media/radar/crossings.json").read_text(encoding="utf-8"))
 cross_points=crossings["sites"]+[crossings["example"]]
+pairs=json.loads(Path("site/media/radar/atla-pairs.json").read_text(encoding="utf-8"))
+assert {s["id"] for s in pairs["sites"]}=={"PAIR-"+s["id"] for s in crossings["sites"] if s["id"]!="PIA00201"}
 assert len(crossings["sites"])==20 and len({r["id"] for r in cross_points})==21
 for r in cross_points:
     for key in ("image","rightImage"):
@@ -61,7 +63,8 @@ if "--live" in sys.argv:
                   "VENUS-01.html", "media/radar/ratings.json", "media/radar/lines.json",
                   "media/beta-verlauf.png", "media/radar/beta-lines.json","media/radar/beta-trace.json",
                   "media/radar/BETA-N.webp","media/radar/BETA-E.webp","media/radar/BETA-SE.webp",
-                  "media/radar/crossings.json", "media/radar/crossings/PIA00147-B3-external.png",
+                  "media/radar/crossings.json", "media/radar/atla-pairs.json",
+                  "media/radar/crossings/PIA00147-B3-external.png",
                   "media/radar/PIA00201.png", "media/radar/crossings/PIA00083-Right.png"]:
         expected = Path("site", asset).read_bytes()
         with urlopen(base + asset, timeout=20) as response:
@@ -88,6 +91,37 @@ def check_radar_water(p, lang):
     p.locator("#default-view").click()
     expect(water).to_have_value("0")
     water.fill("340")
+
+def check_pairs(p, w, lang):
+    p.locator("#pairs-mode").click()
+    p.locator("#cross-overlay").wait_for()
+    assert p.locator("#pairs-mode").get_attribute("aria-pressed")=="true"
+    assert p.locator("#cross-place").input_value()=="PAIR-PIA00249"
+    assert "kreuz=PAIR-PIA00249#kreuzungen" in p.url
+    assert p.locator("#cross-overlay line").count()==2
+    assert p.locator("#cross-score").inner_text()==("12,762" if lang=="index" else "12.762")
+    assert p.locator("#cross-angle").inner_text()==("10,027" if lang=="index" else "10.027")
+    assert ("3,977" if lang=="index" else "3.977") in p.locator("#cross-result").inner_text()
+    assert p.locator(".cross-pin").evaluate_all(
+        "(els)=>els.map(e=>[e.dataset.id,e.dataset.grade,e.style.getPropertyValue('--dot')])"
+    )==[[r["id"],r["grade"],colors[r["grade"]]] for r in pairs["sites"]]
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+    p.locator("#flat-view").click()
+    assert p.locator(".cross-pin:visible").count()==19
+    p.locator('.cross-pin[data-id="PAIR-PIA00106"]').click()
+    p.locator("#cross-right").click()
+    p.locator("#cross-image").evaluate("img=>img.decode()")
+    assert p.locator("#cross-image").get_attribute("src").endswith("PIA00106-Right.png")
+    assert p.locator("#cross-score").inner_text()=="0"
+    p.locator("#atla-example").click()
+    assert p.locator("#cross-place").input_value()=="ATLA-2"
+    assert p.locator(".cross-pin").count()==21
+    p.locator("#pairs-mode").click()
+    p.locator("#crossings-mode").click()
+    assert p.locator(".cross-pin").count()==21
+    assert p.locator("#pairs-explain").is_hidden()
+    print("Atla pair transfer · 19 test points and opposite look",w,lang)
+
 
 def check_crossings(p, w, lang):
     p.locator("#cross-mode").click()
@@ -130,6 +164,10 @@ def check_crossings(p, w, lang):
     p.locator("#radar-panel").wait_for()
     assert p.locator("#cross-panel").is_hidden() and "kreuz=" not in p.url
     assert p.locator(".cross-pin:visible").count()==0
+    p.locator("#cross-mode").click()
+    check_pairs(p,w,lang)
+    p.locator("#radar-mode").click()
+    p.locator("#radar-panel").wait_for()
     print("Mustersuche · 20 points, two looks and Atla",w,lang)
 
 

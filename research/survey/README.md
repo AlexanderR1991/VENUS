@@ -1,26 +1,28 @@
 # VENUS · Was wurde wo untersucht?
 
-Am 29. Dezember 2026 umfasst die kombinierte Suche **729.502 km² gültige Eingangsfläche**. Das entspricht **0,15855 % der Venusoberfläche**. Davon lassen sich auf 535.401 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
+Am 29. Dezember 2026 umfasst die kombinierte Suche **782.499 km² gültige Eingangsfläche**. Das entspricht **0,17007 % der Venusoberfläche**. Davon lassen sich auf 578.903 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
 
-[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [Drei neue Messpakete](runs/)
+[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [Vier Messpakete](runs/)
 
 | Stand der Suche | Fenster mit Daten | Gültige Fläche | Vergleiche an gleicher Stelle |
 | --- | ---: | ---: | ---: |
 | [Früherer Hauptzweig](https://github.com/AlexanderR1991/VENUS/blob/0e91e7273095e8015ab075347a0c15ce44486125/site/media/radar/scan-progress.json) | 84 | 517.842 km² | 522.573 |
 | [Mit Tellus Nord](../structure/) | 92 | 570.833 km² | 622.065 |
 | [Mit dem ersten Rasterstreifen](../paired/grid-v1-run.json) | 116 | 729.502 km² | 839.914 |
+| [Mit B078-192](B078-192.md) | 124 | 782.499 km² | 872.760 |
 
-Die Zeilen sind aufeinanderfolgende Gesamtstände. Eine Stelle kann viele Schablonen, Drehungen und Größen erzeugen. Das stärkste Paar der Standardsuche bleibt [Artemis A10](../atlas/) mit 0,44828 bei einer Schwelle von 0,65. Die Formwerte sind keine Wahrscheinlichkeiten.
+Die Zeilen sind aufeinanderfolgende Gesamtstände. Eine Stelle kann viele Schablonen, Drehungen und Größen erzeugen. Das stärkste Paar der Standardsuche liegt in [V078-199](B078-192.md) mit 0,47785. Bisher führte [Artemis A10](../atlas/) mit 0,44828. Die Schwelle beträgt 0,65. Die Formwerte sind keine Wahrscheinlichkeiten.
 
 ## Was die neuen Werkzeuge verändert haben
 
-* **24 neue Fenster.** Die drei Pakete B078-168, B078-176 und B078-184 erstrecken sich nördlich des bisherigen Tellus-Streifens. Von 48 Ansichten sind 34 vollständig und zwölf teilweise belegt. Bei V078-168 und V078-169 fehlt der Rechtsblick vollständig. Die gültige Eingangsfläche nimmt um 158.669 km² zu. 217.849 beidseitige Schablonenprüfungen, die Feinsuche und die Modulprüfung liefern hier keine Meldung. Die [23 inneren Nähte](band-seams.json) ergeben weitere 9.109 Paarprüfungen und 1.184 fehlende Vergleiche. Diese Zusatzprobe erhöht weder die Fläche noch den Standardzähler.
+* **[B078-192 · V078-192 bis V078-199](B078-192.md).** Das vierte Paket umfasst acht Fenster mit beidseitigen Daten. Bei 32.846 Paarvergleichen, 61.890 Varianten der Feinsuche und 1.930.842 Paarprüfungen der Modulsuche gab es keine neue Meldung. Die gültige Eingangsfläche wächst um rund 52.997 km². [Messbeleg](runs/B078-192-8ebeed49bc341d49.json)
+* **Die ersten 24 Rasterfenster.** Die drei Pakete B078-168, B078-176 und B078-184 erstrecken sich nördlich des bisherigen Tellus-Streifens. Von 48 Ansichten sind 34 vollständig und zwölf teilweise belegt. Bei V078-168 und V078-169 fehlt der Rechtsblick vollständig. Die gültige Eingangsfläche nimmt um 158.669 km² zu. 217.849 beidseitige Schablonenprüfungen, die Feinsuche und die Modulprüfung liefern hier keine Meldung. Die [23 inneren Nähte](band-seams.json) ergeben weitere 9.109 Paarprüfungen und 1.184 fehlende Vergleiche. Diese Zusatzprobe erhöht weder die Fläche noch den Standardzähler.
 * **[Alpha Regio](alpha.json).** Auf 28 früheren Einzelbildern brachte die [Feinsuche](single-replay.json) eine weitere Stelle über die Schwelle. Bei 25,3978° S und 3,9623° O stieg der Wert von 0,64432 auf 0,69870. Die 1,50 km breite Schablone liegt an der unteren Suchgrenze. Bei festem Winkel und fester Größe besteht nur eine von 25 Positionen. Im Rechtsblick und im Stereomosaik liegen jeweils 81.600 ungültige Rohpixel im nachgeladenen Streifen. Diese Stelle bleibt offen. Eine neue Datenquelle oder ein unabhängiger Blick mit ausreichender Auflösung wäre hier nützlicher als weitere Anpassungen derselben Schablone.
 * **[Artemis A19](A19.md).** Die [erneute Modulsuche in 128 Ansichten](module-replay.json) meldete eine Reihe. Links halten 21 von 25 leicht verschobenen Lagen, rechts keine. Drei der vier Stellen haben rechts zu wenig Kontrast. Die Abstände sind durch die Suchregel vorgegeben.
 
 ![Vergleich der sechs Korrelationen und der 25 Nachbarlagen](A19.svg)
 
-In allen 116 Fenstern zusammen melden die Standardsuche drei und die Feinsuche einschließlich dieser drei sieben einseitige Pyramidenformen. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
+In allen 124 Fenstern zusammen melden die Standardsuche drei und die Feinsuche einschließlich dieser drei sieben einseitige Pyramidenformen. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
 
 ## Welches Register beantwortet welche Frage?
 
@@ -42,7 +44,7 @@ Bei den neuen Paketen gehören Rasterkennung, Prüfsummen der beiden Mosaikbesch
 
 ## Wie die Arbeit verteilt wird
 
-Der [Plan](../../tools/survey_grid.py) zerlegt die 506.928 × 230.948 Originalpixel in 301 Breitenstreifen und **68.627 Fenster**. Die Fensterbreite wächst zu den Polen. Bis zu acht benachbarte Fenster bilden ein Arbeitspaket. Alle 8.713 Pakete werden durch die Rasterregel bestimmt. Drei sind mit der aktuellen Version verarbeitet. Die 92 historischen Fenster liegen außerhalb dieser Zählung. Damit bleiben **8.710 Pakete** im systematischen Raster. Die aktuelle Warteschlange entscheidet, welches frei ist.
+Der [Plan](../../tools/survey_grid.py) zerlegt die 506.928 × 230.948 Originalpixel in 301 Breitenstreifen und **68.627 Fenster**. Die Fensterbreite wächst zu den Polen. Bis zu acht benachbarte Fenster bilden ein Arbeitspaket. Alle 8.713 Pakete werden durch die Rasterregel bestimmt. Vier sind mit der aktuellen Version verarbeitet. Die 92 historischen Fenster liegen außerhalb dieser Zählung. Damit bleiben **8.709 Pakete** im systematischen Raster. Die aktuelle Warteschlange entscheidet, welches frei ist.
 
 ```bash
 python -m pip install -r requirements-scan.txt

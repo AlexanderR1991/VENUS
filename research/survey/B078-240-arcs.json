@@ -1,0 +1,14 @@
+{
+  "job": "B078-240",
+  "basis": "Unmarkierte Erstnotizen und Linksblick im 300er-Detail vor Sichtung der Stereodaten. Pixel ab null ab linker oberer Ecke des Detailbilds. Schwache Enden bleiben im Test.",
+  "order": ["Ende 1", "Ende 2", "Rand", "Zwischenpunkt 1", "Zwischenpunkt 2", "Innenfeld"],
+  "rule": "Wie B078-232 mit 7 × 7 Mittelwerten und acht versetzten Kontrollen. Zuerst beide Enden und Rand gegen innen, dann mit beiden Zwischenpunkten. Keine nachträgliche Punktverschiebung. Prognose aus der Umgebung der ursprünglichen Sichtmarke.",
+  "marks": {
+    "31cba070": {"open": "links oben", "points": [[136,246], [179,186], [176,215], [159,234], [180,202], [145,205]]},
+    "48deed31": {"open": "rechts oben", "points": [[95,50], [232,159], [182,155], [147,117], [206,159], [172,114]]}
+  },
+  "excluded": {
+    "5437d651": "Zwei getrennte helle Flecken. Kein durchgehender Bogen zwischen zwei Enden.",
+    "d164691e": "Verzweigtes Linienbündel, kein einzelner Bogen."
+  }
+}

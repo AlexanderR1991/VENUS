@@ -6,7 +6,7 @@ function planetAtlas(records,priorities,lang,onSelect,legacyScale){
     radar:["Radarbilder","Radar images"],cross:["Kreuzungen","Crossings"],pair:["Querlinien","Crossbars"],
     finding:["Wichtige Befunde","Key findings"],pyramid:["Pyramidensuche","Pyramid search"],direction:["Richtungsfelder","Direction tests"],
     coast:["Küstenvergleich","Coast survey"],water:["Modellküsten","Model shores"],
-    visual:["Sichtprüfung","Visual review"]
+    visual:["Sichtprüfung","Visual review"],archive:["Frühere Messreihen","Earlier surveys"]
   };
   const labels=Object.fromEntries(Object.entries(names).map(([k,pair])=>[k,t(...pair)]));
   const basics=["radar","cross","pair","finding"];
@@ -32,7 +32,7 @@ function planetAtlas(records,priorities,lang,onSelect,legacyScale){
     const {id,kind}=record;
     record.key=kind+":"+id;
     if(byKey.has(record.key)||!labels[kind])throw Error("Invalid atlas record "+record.key);
-    const measured=kind!=="water"&&kind!=="coast";
+    const measured=!["water","coast","archive"].includes(kind);
     const entry=measured&&priorities?.records?.[record.key];
     if(entry?.evidence&&["reason","geo","test"].every(k=>typeof entry[k]?.[lang]==="string")){
       record.rating=scale.find(g=>g.key===entry.grade);

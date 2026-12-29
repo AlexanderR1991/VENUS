@@ -169,3 +169,10 @@ body:has(dialog[open]){overflow:hidden}
   .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(0deg,#06090bf7 0%,transparent 28%)}
   .meta span:last-child{text-shadow:0 1px 3px black}
 }
+
+/* The dedication belongs to the drawing in chapter 02. */
+.story .origin .dedication{display:flex;align-items:center;gap:1rem;margin:1.55rem 0 1rem;padding:1rem 0;border-block:1px solid var(--line);font:italic clamp(1.35rem,2.1vw,1.9rem)/1.2 var(--serif)}
+.origin .dedication::before{content:"";width:clamp(4.5rem,7vw,6.8rem);aspect-ratio:1;flex:none;background:url(media/hamburg.svg) center/contain no-repeat}
+.dedication small{display:block;color:var(--muted);font:400 .78rem/1.5 var(--sans)}
+.dedication small:first-child{font-family:var(--mono);letter-spacing:.11em;margin-bottom:.22rem}
+.dedication small:last-child{margin-top:.3rem}

@@ -38,19 +38,81 @@ function researchRecords(data, lang, images) {
     }});
   }
 
+  const comparisons = {
+    sidelook:t("Helle Nachbarflächen", "Adjacent bright faces"),
+    direction:t("Richtungspaar", "Direction pair"),
+    arc:t("Bogen", "Arc"),
+    dark:t("Dunkles Zentrum", "Dark centre"),
+    junction:t("Linienwinkel", "Line junction")
+  };
+  const contrast = new Intl.NumberFormat(lang, {maximumFractionDigits: 6}).format;
+  function describeComparison(box, row) {
+    const left = row.look === "Left";
+    const source = left ? t("Linksblick", "left look") : t("Rechtsblick", "right look");
+    if (row.family === "direction") {
+      const shift = row.angles.map((a, i) => fmt(row.km[i])+" km "+t("bei ", "at ")+fmt(a)+"°").join(t(" und ", " and "));
+      box.append(node("p", t("Im "+source+" wiederholt sich das Helligkeitsmuster bei zwei Verschiebungen von "+shift+". Die Winkel zählen ab Nord.",
+        "In the "+source+", the brightness pattern repeats after shifts of "+shift+". Angles run from north.")));
+      box.append(node("p", t("Die Zahlen zeigen, in wie vielen der neun überlappenden Ausschnitte beide Richtungen passen. ",
+        "The counts show how many of nine overlapping crops match both directions. ")+
+        (row.opposite == null ? t("Für dieses Feld fehlt ein auswertbarer Gegenblick.", "No usable opposite look is available for this field.") :
+          t("Der Gegenblick prüft dieselben Verschiebungen.", "The opposite look tests the same shifts."))));
+      box.append(node("p", t("Markiert ist die Feldmitte. Aus dem Muster lässt sich kein einzelnes Objekt lokalisieren.",
+        "The pin marks the field centre. The pattern cannot locate an individual object."), "quiet"));
+      if (row.neighbours) {
+        box.append(node("p", t("In "+row.neighbours+" weiteren Feldern dieses Bildes passen dieselben Verschiebungen in höchstens "+row.neighbourMax+" von 9 Ausschnitten.",
+          "Across "+row.neighbours+" other fields in this image, the same shifts match at most "+row.neighbourMax+" of 9 crops.")));
+      }
+    } else if (row.family === "sidelook") {
+      box.append(node("p", t("Im "+source+" prüft eine "+fmt(row.side)+" km breite quadratische Schablone zwei benachbarte helle Flächen. Der Test verlangt mindestens 0,65 für die Form und 0,75 für die inneren Kanten. Deren Wert liegt bei "+fmt(row.seams)+".",
+        "A "+fmt(row.side)+" km square template tests two adjacent bright faces in the "+source+". The test requires at least 0.65 for shape and 0.75 for internal edges. The edge score is "+fmt(row.seams)+".")));
+      box.append(node("p", t("Die Markierung zeigt die Schablonenmitte. Die Helligkeitsverteilung belegt keine räumliche Form.",
+        "The pin marks the template centre. Brightness alone cannot establish a three-dimensional shape."), "quiet"));
+    } else {
+      const size = fmt(row.radius)+" km";
+      box.append(node("p", t("Suchradius "+size+". Im "+source+" lag der höchste Wert an "+row.controls+
+        " versetzten Kontrollpunkten bei "+contrast(row.controlMax)+". Der Gegenblick prüft die ursprüngliche Position mit derselben Schablone.",
+        "Search radius "+size+". In the "+source+", the highest score across "+row.controls+
+        " shifted controls was "+contrast(row.controlMax)+". The opposite look tests the same template at the original position.")));
+      box.append(node("p", t("Für die Auswahl zählt der niedrigere der beiden Werte. Er ist hier für dieses Muster am höchsten. Der Punkt markiert die Mitte des Tests. Das Maximum belegt kein Objekt.",
+        "We ranked pairs by the lower of their two scores. This pair ranks first for this pattern. The pin marks the test centre. A maximum does not establish an object."), "quiet"));
+    }
+  }
   for (const [i, row] of (data.finding || []).entries()) {
     const {window:id, family, look, primary, opposite, status, followUp} = row;
-    const test = family === "row" ? t("Viererreihe", "Row of four") :
-      family === "grid" ? t("Gitter", "Grid") : t("Pyramidenform", "Pyramid shape");
-    const place = id === "PIA00147-B3-external" ? "Alpha Regio" :
+    const test = comparisons[family] || (family === "row" ? t("Viererreihe", "Row of four") :
+      family === "grid" ? t("Gitter", "Grid") : t("Pyramidenform", "Pyramid shape"));
+    const area = id === "PIA00147-B3-external" ? "Alpha Regio" :
+      id === "PIA00149" ? "Maxwell Montes" :
       /^A\d/.test(id) ? "Artemis "+id : /^TN?\d/.test(id) ? "Tellus "+id : id;
-    const verdict = status === "both" ? t("Beide Blicke bestehen den Test", "Both looks pass the test") :
+    const place = row.field ? area+" · "+row.field : area;
+    const verdict = status === "reference" ? t("Referenzfeld", "Reference field") :
+      status === "comparison" ? t("Vergleich der Richtungspaare", "Direction pair comparison") :
+      status === "exploratory" ? t("Explorativer Vergleich", "Exploratory comparison") :
+      status === "both" ? t("Beide Blicke bestehen den Test", "Both looks pass the test") :
       status === "missing" ? t("Gegenblick fehlt", "Opposite look unavailable") :
       t("Gegenprobe nicht bestanden", "Opposite look fails the test");
     add("finding", row, place+" · "+test, id+" "+verdict, box => {
-      const values = [fmt(primary), opposite == null ? "—" : fmt(opposite)];
+      const score = family === "direction" ? n => fmt(n)+" / 9" : contrast;
+      const values = [score(primary), opposite == null ? "—" : score(opposite)];
       if (look === "Right") values.reverse();
       box.append(stats([values[0], t("Linksblick", "Left look")], [values[1], t("Rechtsblick", "Right look")]));
+      const refs = [[row.source.slice("research/".length), t("Messwerte", "Measurements")+" · "+id]];
+      if (comparisons[family]) {
+        describeComparison(box, row);
+        box.append(links(...refs, ["review/README.md", t("Messverfahren", "Methods")]));
+        if (row.source.endsWith("legacy-3361b4008074b2fa.json") &&
+            ["A27-direction-B3", "LADA-7-dark"].includes(row.id)) {
+          const image = node("img"), link = node("a");
+          image.src = link.href = "media/radar/field-comparison.svg";
+          image.alt = t("Beide Blicke auf A27 oben und Lada 7 unten. Zum Vergrößern öffnen.",
+            "Both looks at A27 above and Lada 7 below. Open to enlarge. Labels in German.");
+          image.style.width = "100%";
+          link.append(image);
+          box.append(link);
+        }
+        return;
+      }
       const scale = fmt(row.side)+" km";
       const limit = fmt(row.threshold);
       if (family === "row") {
@@ -72,7 +134,6 @@ function researchRecords(data, lang, images) {
       if (note) box.append(node("p", note));
       box.append(node("p", t("Die Werte messen Bildähnlichkeit. Sie belegen kein Bauwerk.",
         "The scores measure visual similarity. They do not establish a built structure."), "quiet"));
-      const refs = [[row.source.slice("research/".length), t("Messwerte", "Measurements")+" · "+id]];
       if (followUp) refs.push([followUp.evidence.slice("research/".length), t("Nachprüfung", "Follow-up")]);
       refs.push(["survey/README.md", t("Auswahlregeln", "Selection rules")]);
       box.append(links(...refs));

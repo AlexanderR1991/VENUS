@@ -42,10 +42,10 @@
 </script>
 <script defer src="water-model.js"></script>
 <script defer src="solar.js"></script>
-<script defer src="planet-research.js?v=6eb01680"></script>
+<script defer src="planet-research.js?v=6dd93d4a"></script>
 <script defer src="planet-atlas.js?v=68daf44d"></script>
 <script defer src="atlas-view.js?v=4324cd13"></script>
-<script defer src="planet.js?v=fac7e62d"></script>
+<script defer src="planet.js?v=d963b532"></script>
 <script type="module" src="expedition.js?v=b3390b5a"></script>
 <script type="module" src="book.js?v=4e63b63d"></script>
 <script type="module" src="research-desk.js?v=e056e06d"></script>
@@ -156,6 +156,7 @@
                 <div><span></span></div>
               </div>
               <p>Die Suche erfasste <b id="scan-count"></b> Radarfenster. Bezugsgröße ist die gesamte Venusoberfläche. Jede Fläche zählt einmal, auch bei mehreren Blickrichtungen. Datenlücken und Bilder ohne genaue Kartenposition bleiben außen vor.</p>
+              <p id="scan-review"></p>
               <p>Die Fläche umfasst gültige Radardaten. Am Bildrand lassen sich große Formen nur eingeschränkt prüfen. <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/scan-progress.md">Berechnung ↗</a></p>
             </details>
           </div>
@@ -483,7 +484,7 @@
       <h2>Ein Quadrat verschwindet.</h2>
       <p>Östlich von Tellus Tessera überschreitet eine Form knapp unsere Schwelle von 0,65. Die Grundseite wäre 2,48 Kilometer lang. Was siehst du, wenn das Radar von der anderen Seite kommt?</p>
       <p>Schiebe die Trennlinie über dieselbe Stelle. Im Rechtsblick erreicht das Muster 0,66067, im Linksblick nur 0,05555. Ein Hang kann je nach Blickrichtung hell oder dunkel erscheinen. Der zweite Blick bestätigt die Form nicht.</p>
-      <p>In 884.723 Vergleichen erreichte keine Schablone in beiden Ansichten die Schwelle von 0,65. Das stärkste Paar liegt bei <a href="?punkt=pyramid%3AV078-199&amp;pose=joint#radar" data-pyramid="V078-199" data-pose="joint">0,47785 in V078-199</a>. Wechsle im Atlas zwischen Einzelbild und Paar.</p>
+      <p>Im ursprünglichen Lauf mit 884.723 Vergleichen erreichte keine Schablone in beiden Ansichten die Schwelle von 0,65. Das stärkste Paar lag bei <a href="?punkt=pyramid%3AV078-199&amp;pose=joint#radar" data-pyramid="V078-199" data-pose="joint">0,47785 in V078-199</a>. Wechsle im Atlas zwischen Einzelbild und Paar.</p>
       <div class="routes"><a href="?punkt=pyramid%3AT13#radar" id="tellus">T13 auf der Venus öffnen ↑</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/paired/README.md">Alle Gegenproben ↗</a><a href="?punkt=pyramid%3AA10&amp;pose=joint#radar" data-pyramid="A10" data-pose="joint">Artemis A10 vergleichen ↑</a></div>
     </div>
     <tellus-comparison><a href="media/radar/T13.svg">T13 · Drei Radaransichten ↗</a></tellus-comparison>

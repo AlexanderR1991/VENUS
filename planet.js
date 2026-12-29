@@ -768,7 +768,7 @@ const venusTerrain=(async function(){
   try{
     const response=await fetch("media/radar/scan-progress.json", {cache:"no-cache"});
     if(!response.ok)return;
-    const {method,percent,areaKm2,windows}=await response.json();
+    const {method,percent,areaKm2,windows,review}=await response.json();
     if(method!=="pyramid-grid-v1"||!Number.isFinite(percent)||percent<0||percent>100||
         !Number.isSafeInteger(areaKm2)||areaKm2<0||!Number.isSafeInteger(windows)||windows<0)return;
     const locale=de?"de-DE":"en-US";
@@ -782,5 +782,14 @@ const venusTerrain=(async function(){
     const panel=$("scan-progress");
     panel.style.setProperty("--coverage",percent+"%");
     panel.hidden=false;
+    const line=$("scan-review");
+    if(line && review){
+      const format=n=>n.toLocaleString(locale);
+      const n=format(review.views), a=format(review.nine), b=format(review.reverseNine), missing=format(review.reverseMissing);
+      const pairs=format(review.pairedTests), passed=format(review.pairPass);
+      line.textContent=de?
+        n+" Ansichten im Nachtest. "+b+" von "+a+" stabilen Richtungspaaren halten auch im Gegenblick in allen neun Ausschnitten. Für "+missing+" fehlt der Gegenwert. Bei "+passed+" von "+pairs+" Prüfungen erreichte eine Pyramidenform in beiden Blicken die Schwelle.":
+        n+" views rechecked. "+b+" of "+a+" stable direction pairs also persist in all nine opposite crops. For "+missing+", the opposite score is missing. In "+passed+" of "+pairs+" tests, a pyramid template reached the threshold in both views.";
+    }
   }catch(error){console.warn("Scan coverage unavailable",error)}
 })();

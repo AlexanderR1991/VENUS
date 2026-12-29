@@ -59,6 +59,14 @@ Bei [A19](../survey/A19.md) gibt die Schablone eine gerade Reihe mit 5,99 km Abs
 
 Die [Tafel](../../tools/survey_examples.py) zeigt registrierte Messraster mit einer Breite von 28,8 km oben und 12 km unten. Oben sind jeweils 2 × 2 Rasterwerte gemittelt. Die Darstellung verwendet für alle vier Felder dieselbe lineare Skala von 60 bis etwa 140 DN und begrenzt Werte außerhalb dieses Bereichs. Der Richtungstest verwendet den historischen BOX-Filter, die Tafel das metrisch korrigierte Raster. Mit den im Cache verifizierten Eingangsdaten prüft `python -m tools.survey_examples` die Darstellung.
 
+## 7 · Ist eine Null dasselbe wie eine Lücke?
+
+![Zwei Ansichten von V078-211 mit fester Schablone und Versatzprobe](../../site/media/radar/V078-211.svg)
+
+**Lies zuerst die obere Reihe.** Verfolge die hellen Streifen über die Bildmitte hinaus. Wo ändert sich ihr Kontrast? Unten siehst du dieselben Mittelpunkte vergrößert. Die orange Linie ist unsere Schablone. Die Tabellen darunter zeigen für jeden Versatz denselben Formtest. Eine Rasterzelle entspricht 75 m. Im Stereomosaik ist die Mitte vollständig belegt, der Formwert beträgt 0,00. Vergleiche das mit [V078-209](../survey/B078-208.md), wo die nötigen Bildpunkte an der Prüfstelle fehlen. Nur im ersten Fall kennen wir den Wert.
+
+**Lege die Vorhersage vor der Suche fest.** Im gleichen Gebiet bestehen drei frei gewählte Richtungspaare jeweils neun Ausschnitte. Bei der Übertragung der zwei vorab gewählten Paare aus Maxwell und Artemis schafft das keines der 64 Felder. Speichere beide Antworten getrennt und prüfe die [Ausgangsparameter](../survey/B078-208-plan.md), bevor du das nächste Gebiet öffnest.
+
 ## Ein neues Muster erproben
 
 Vermutest du etwa zwei konzentrische Bögen? Lege Mittelpunktstoleranz und Radienverhältnis vorab fest. Vergleiche mit versetzten Mittelpunkten. Prüfe an einem unberührten Ort, ob der zweite Bogen dort liegt, wo der erste ihn vorhersagt. Teste bekannte Beispiele, Täuschungen und Lücken. Dokumentiere Quelle, Version, Lage, alle getesteten Varianten und gescheiterte Übertragungen. Trenne im Bericht **sichtbares Merkmal**, **Messwert**, **mögliche Erklärung** und **nächste Gegenprobe**. Ein hoher Bildwert allein klärt die Herkunft nicht.

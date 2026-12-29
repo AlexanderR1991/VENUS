@@ -129,22 +129,25 @@ class ZRegisteredMeasurement(unittest.TestCase):
             for name in sorted(set(paths)):
                 if name.startswith(('research/', 'site/media/radar/')) and name.endswith(('.json', '.jsonl')):
                     emit(name, (grid.ROOT/name).read_bytes())
-        import numpy as np
-        from tools import survey_review
-        from tools.edge_trial import load_strip
-        from tools.pyramid_survey import CACHE
-        from tools.survey_worker import run
+        from tools import survey_controls, survey_review, survey_stereo
 
         job = 'B078-216'
-        rows = api.batches(api.products()[0])[job]
-        survey_review.restore(rows, True)
-        run(job, 2, False, True)
-        print('REACQUIRED', job, flush=True)
+        rows = api.batches(api.products()[0])
+        survey_review.restore(rows['B078-208'][-1:] + rows[job], True)
+        stereo = survey_stereo.run(job, download=True)
+        self.assertTrue(stereo == grid.read(grid.SURVEY/(job+'-stereo.json')))
+        print('STEREO_MATCH', stereo['sha256'], flush=True)
+        controls = survey_controls.run(job, 'B078-208')
+        self.assertTrue(controls == survey_controls.run(job, 'B078-208'))
+        previous = grid.read(grid.SURVEY/(job+'-controls.json'))
+        self.assertTrue(controls['seams']['records'][1:] == previous['seams']['records'])
+        target = grid.SURVEY/(job+'-controls.json')
+        raw = (json.dumps(controls, separators=(',', ':'), allow_nan=False)+'\n').encode()
+        target.write_bytes(raw)
+        print('REPEATED', grid.digest(raw), flush=True)
         helper = runpy.run_path(str(grid.ROOT/'research/survey/B078-216-check.py'))
-        results = helper['calculate'](True)
-        for target, result in results.items():
-            raw = (json.dumps(result, separators=(',', ':'), allow_nan=False)+'\n').encode()
-            target.write_bytes(raw)
-            emit(target.relative_to(grid.ROOT).as_posix(), raw)
-        self.assertEqual(results, helper['calculate'](False))
-        print('REPEATED', sorted(t.name for t in results), flush=True)
+        self.assertTrue(helper['calculate']() == grid.read(helper['OUTPUT']))
+        print('TRANSFER_MATCH', flush=True)
+        built = json.loads(command('tools.survey', 'build'))
+        self.assertEqual(built, json.loads(command('tools.survey', 'check')))
+        export()

@@ -223,7 +223,7 @@ def products():
     todo = next(next_jobs(current), None)
     proof = {f for r in records for f in r['evidence'].values()}
     proof.update(['research/survey/'+s for s in (
-        'history.json', 'A19.md', 'alpha.json', 'band-seams.json')])
+        'history.json', 'A19.md', 'alpha.json', 'band-seams.json', 'B078-200-seams.json')])
     proof.update('research/paired/'+s+'.json' for s in LEGACY)
     proof.update(['atlas/sources.json','research/structure/stereo.json','research/paired/T13.json'])
     ledger = ''.join(json.dumps(r, separators=(',', ':'), allow_nan=False)+'\n' for r in records)

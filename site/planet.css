@@ -394,3 +394,11 @@
 .selection-top #share-view:hover{border-color:var(--aqua)}
 @media(max-width:410px){.book .selection-top span{font-size:.7rem;letter-spacing:.03em}.pair-select button,.selection-top #share-view{font-size:.78rem;padding:.4rem .52rem}.book .selection-top button{width:38px}}
 #shore-state{text-align:center;color:var(--muted);font:.79rem/1.5 var(--sans);margin-top:.4rem}
+
+/* A dashed halo marks a research finding, including in a mixed group. */
+.atlas-pin.has-finding{outline:1.5px dashed var(--aqua);outline-offset:1px}
+.atlas-pin.has-finding:focus-visible{outline:2px solid white;outline-offset:3px}
+#series label:has([value=finding]),.start-routes #focus-findings span{color:var(--aqua)}
+#focus-findings[hidden]{display:none}
+.start-routes:has(#focus-findings){flex-wrap:wrap;row-gap:0}
+@media (max-width:950px){.book .invitation:has(#focus-findings){flex-wrap:wrap}}

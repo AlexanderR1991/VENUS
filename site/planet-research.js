@@ -38,6 +38,51 @@ function researchRecords(data, lang, images) {
     }});
   }
 
+  for (const [i, row] of (data.finding || []).entries()) {
+    const {window:id, family, look, primary, opposite, status, followUp} = row;
+    const test = family === "row" ? t("Viererreihe", "Row of four") :
+      family === "grid" ? t("Gitter", "Grid") : t("Pyramidenform", "Pyramid shape");
+    const place = id === "PIA00147-B3-external" ? "Alpha Regio" :
+      /^A\d/.test(id) ? "Artemis "+id : /^TN?\d/.test(id) ? "Tellus "+id : id;
+    const verdict = status === "both" ? t("Beide Blicke bestehen den Test", "Both looks pass the test") :
+      status === "missing" ? t("Gegenblick fehlt", "Opposite look unavailable") :
+      t("Gegenprobe nicht bestanden", "Opposite look fails the test");
+    add("finding", row, place+" · "+test, id+" "+verdict, box => {
+      const values = [fmt(primary), opposite == null ? "—" : fmt(opposite)];
+      if (look === "Right") values.reverse();
+      box.append(stats([values[0], t("Linksblick", "Left look")], [values[1], t("Rechtsblick", "Right look")]));
+      const scale = fmt(row.side)+" km";
+      const limit = fmt(row.threshold);
+      if (family === "row") {
+        box.append(node("p", t("Die Markierung zeigt den ersten von vier Bildausschnitten. Der Abstand von "+scale+
+          " ist vorgegeben. Gezeigt wird die niedrigste der sechs Korrelationen. Der Test verlangt mindestens "+limit+" und prüft auch Kontrast und Zwischenräume.",
+          "The marker shows the first of four patches at a preset spacing of "+scale+
+          ". The values are the lowest of six correlations. The test requires at least "+limit+" and checks contrast and gaps.")));
+      } else {
+        const method = row.refined ? t("Feinsuche", "Refined search") : t("Standardsuche", "Standard search");
+        box.append(node("p", method+t(" mit einer "+scale+" breiten Schablone. Die Schwelle liegt bei "+limit+
+          ". Für die Gegenprobe bleiben Lage und Ausrichtung fest.",
+          " with a "+scale+" template. The threshold is "+limit+
+          ". The opposite test keeps position and orientation fixed.")));
+      }
+      const note = {
+        no_data:t("Auch im Stereobild fehlen hier Radardaten.", "Stereo data are missing here too."),
+        stereo_below_threshold:t("Das zusätzliche Stereobild bleibt unter der Schwelle.", "The additional stereo look falls below threshold.")
+      }[followUp?.result];
+      if (note) box.append(node("p", note));
+      box.append(node("p", t("Die Werte messen Bildähnlichkeit. Sie belegen kein Bauwerk.",
+        "The scores measure visual similarity. They do not establish a built structure."), "quiet"));
+      const refs = [[row.source.slice("research/".length), t("Messwerte", "Measurements")+" · "+id]];
+      if (followUp) refs.push([followUp.evidence.slice("research/".length), t("Nachprüfung", "Follow-up")]);
+      refs.push(["survey/README.md", t("Auswahlregeln", "Selection rules")]);
+      box.append(links(...refs));
+    });
+    const finding = result[result.length-1];
+    finding.headline = place;
+    finding.verdict = verdict;
+    finding.label = t("Befund ", "Finding ")+(i+1)+" / "+data.finding.length+" · "+test;
+  }
+
   for (const row of data.pyramid || []) {
     const {id, look, score, opposite, side, source} = row;
     const north = id.startsWith("LN");

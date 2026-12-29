@@ -166,6 +166,9 @@ def total_on_map(p):
 
 def check_filters(p,w):
     open_list(p)
+    shown = p.locator('#series [value=finding]')
+    expect(shown).to_be_checked()
+    shown.uncheck()  # isolate the editorial colour scale
     expect(p.locator("#grade-filters button")).to_have_count(6)
     assert p.locator("#grade-filters button").evaluate_all("els=>els.map(e=>e.dataset.grade)")==list(colors)
     expected=[(k+":"+r["id"],r["grade"],colors[r["grade"]]) for k,items in (
@@ -198,7 +201,9 @@ def check_filters(p,w):
     assert 0<total_on_map(p)<len(expected)
     assert all("Maxwell" in s for s in p.locator(".atlas-result button").all_text_contents())
     p.locator("#clear-filters").click()
-    assert total_on_map(p)==len(expected)
+    expect(shown).to_be_checked()
+    assert total_on_map(p)==len(expected)+len(context["finding"])
+    assert p.locator(".atlas-pin.has-finding").count()>0
     p.locator(".atlas-pin").first.click()
     assert p.locator("#flat-view").get_attribute("aria-pressed")=="true"
     p.locator("#next").click()
@@ -230,7 +235,7 @@ def check_research(p,w):
     expect(p.locator("#research-panel .quiet strong")).to_contain_text("310 m")
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     p.locator("#clear-filters").click()
-    assert total_on_map(p)==54
+    assert total_on_map(p)==54+len(context["finding"])
     p.locator("#default-view").click()
 
 
@@ -584,6 +589,18 @@ def check_expedition(p,w,de):
     expect(blind.locator("[data-blind-result] b")).to_contain_text("/7")
     blind.locator('[data-action="restart"]').click()
     expect(blind).to_have_attribute("data-trial","1")
+    p.locator("#focus-findings").click()
+    expect(p.locator("#shown")).to_have_text(str(len(context["finding"])))
+    for i, finding in enumerate(context["finding"]):
+        if i:
+            p.locator("#next").click()
+        key = "finding:"+finding["id"]
+        expect(p.locator("#selection")).to_have_attribute("data-key", key)
+        expect(p.locator(".atlas-pin.has-finding[aria-pressed=true]")).to_have_attribute("data-key", key)
+        assert p.locator("#research-panel a").first.get_attribute("href").endswith("/"+finding["source"])
+        scores = p.locator("#research-panel .stats strong").all_text_contents()
+        assert ("—" in scores) == (finding["opposite"] is None)
+        assert p.evaluate("document.documentElement.scrollWidth")<=w
     p.locator("#open-filters").click()
     p.locator("#atlas-search").fill("pyramid:T13")
     expect(p.locator("#atlas-count")).to_have_text("1 / 1")
@@ -657,7 +674,7 @@ def check_book(p,w,lang,home):
     expect(p.locator("#ocean")).to_be_in_viewport()
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     check_scan_progress(p,w,lang)
-    count=len(radar["sites"])+len(crossings["sites"])+len(pairs["sites"])+1
+    count=len(radar["sites"])+len(crossings["sites"])+len(pairs["sites"])+1+len(context["finding"])
     expect(p.locator("#shown")).to_have_text(str(count))
     p.locator("#open-filters").click()
     dialog=p.locator("#filters")
@@ -906,7 +923,7 @@ with sync_playwright() as pw:
                 assert p.locator(".place b.below").count()==wet
             p.locator("[data-gel='310']").click()
         p.locator("#flat-view").click()
-        assert total_on_map(p)==57
+        assert total_on_map(p)==57+len(context["finding"])
         assert p.evaluate("document.documentElement.scrollWidth")<=w
         p.locator(".place").nth(1).click()
         p.locator("#globe-view").click()

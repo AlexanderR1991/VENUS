@@ -43,8 +43,6 @@ def calculate():
         for hit in record['views']['Left']['directions']['hits']:
             f = fields[hit['field']]
             result = dr.fixed(f, hit) if dr._valid(f) else None
-            pair['directions'].append(dict(field=hit['field'], angles=hit['angles'],
-                                           km=hit['km'], stereo=result))
             hits.append(dict(source=key+'-'+hit['field'], angles=hit['angles'], km=hit['km'],
                              stereoValid=int(np.count_nonzero(f)), stereo=result))
     for hit in hits:

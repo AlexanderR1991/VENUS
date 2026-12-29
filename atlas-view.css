@@ -1,0 +1,50 @@
+/* Scan controls share the existing progress heading on both atlas pages. */
+#scan-progress .scan-heading:has(#show-survey){
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+  gap:.25rem clamp(.35rem,1vw,.8rem);line-height:1.28
+}
+#scan-label{overflow-wrap:anywhere}
+#scan-percent{white-space:nowrap}
+#show-survey,#survey-size{
+  background:#0b171f;border:1px solid #45606b;border-radius:5px;
+  min-height:36px;padding:.3rem .6rem;color:var(--ink);font:500 .82rem/1.35 var(--sans)
+}
+#show-survey{display:inline-flex;align-items:center;gap:.45rem;color:var(--aqua)}
+#show-survey:before{
+  content:"";width:.85rem;height:.53rem;border:1px solid currentColor;
+  background:repeating-linear-gradient(120deg,transparent 0 2px,#8ce4e068 2px 3px)
+}
+#show-survey:is(:hover,[aria-pressed=true]){
+  border-color:var(--aqua);background:#8ce4e01f
+}
+#survey{margin:.65rem 0 1rem;padding:.75rem 0;border-block:1px solid var(--line);font-size:.87rem}
+#survey[hidden],#survey-figures[hidden],#survey-overlay[hidden]{display:none}
+#survey .survey-choice,#survey .survey-example{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+#survey-size{max-width:100%;font-weight:400;cursor:pointer}
+#survey-size:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+#survey .survey-numbers{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));
+  gap:.7rem;margin:.9rem 0;color:var(--muted);font-size:.8rem
+}
+#survey .survey-numbers strong{display:block;color:#ffd4ad;font:400 .97rem/1.5 var(--mono);white-space:nowrap}
+#survey .survey-numbers #survey-double{color:#8ff9fb}
+#survey .survey-example{justify-content:start;gap:.8rem}
+#survey-inset{width:37%;max-width:10rem;flex-shrink:0;display:block}
+#survey-inset rect{vector-effect:non-scaling-stroke;stroke-width:1px}
+#survey-interior{fill:#12212b}
+#survey .survey-example div{flex:1;min-width:8rem;overflow-wrap:anywhere}
+#survey-name,#survey-margin{display:block;font:.78rem/1.5 var(--mono)}
+#survey-margin{color:var(--muted)}
+#scan-progress #survey-note{font-size:.82rem;line-height:1.5;margin:.65rem 0 0}
+#survey-overlay{
+  position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;
+  pointer-events:none;z-index:3;filter:drop-shadow(0 0 1.5px #061c29)
+}
+#projection.survey-active .atlas-pin{opacity:.17}
+#projection.survey-active .atlas-pin[aria-pressed=true]{opacity:.42}
+#projection.survey-active .atlas-pin:is(:focus-visible,:hover){opacity:1;z-index:4}
+@media(max-width:410px){
+  #show-survey{padding:.3rem .42rem;font-size:.75rem}
+  #show-survey:before{display:none}
+  #survey .survey-numbers strong{font-size:.88rem}
+}

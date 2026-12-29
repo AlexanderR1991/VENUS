@@ -15,11 +15,13 @@
 <link rel="icon" href="media/globe.webp">
 <link rel="stylesheet" href="venus.css">
 <link rel="stylesheet" href="planet.css">
+<link rel="stylesheet" href="atlas-view.css">
 <link rel="stylesheet" href="solar.css">
 <script defer src="venus.js"></script>
 <script defer src="water-model.js"></script>
 <script defer src="planet-research.js"></script>
 <script defer src="planet-atlas.js"></script>
+<script defer src="atlas-view.js"></script>
 <script defer src="planet.js"></script>
 <script defer src="solar.js"></script>
 </head>
@@ -101,7 +103,7 @@
         </div>
           <div id="scan-progress" hidden>
             <div class="scan-heading">
-              <span id="scan-label">Surface of Venus scanned</span>
+              <span id="scan-label">Venus scan coverage</span>
               <strong id="scan-percent"></strong>
             </div>
             <div id="scan-track" role="progressbar" aria-labelledby="scan-label" aria-describedby="scan-scope" aria-valuemin="0" aria-valuemax="100">
@@ -139,7 +141,7 @@
           <button type="button" id="extend-search" hidden></button>
           <details id="layers" open>
             <summary>Layers and places</summary>
-            <div id="series" role="group" aria-label="Rated results"></div>
+            <div id="series" role="group" aria-label="Measurements"></div>
             <details id="more-series">
               <summary>Other datasets <span id="extras-count"></span></summary>
               <p class="quiet">Unrated · separate map symbols</p>
@@ -183,16 +185,19 @@
           </div>
           <div class="notches"><span>Presets</span><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button></div>
           <p id="local-height" class="quiet" hidden></p>
+          <div id="shore-state"></div>
           <figcaption class="key"><span>Water</span><span>Land</span><span>Data gap</span></figcaption>
         </figure>
         <div id="inspector">
           <div id="selection" hidden>
             <div class="selection-top">
               <span id="record-type" class="eyebrow"></span>
+              <button type="button" id="share-view" title="Copy a link with location, view, water and filters">Share</button>
               <button type="button" id="previous" aria-label="Previous result">←</button>
               <button type="button" id="next" aria-label="Next result">→</button>
             </div>
             <div aria-live="polite" aria-atomic="true">
+              <div id="share-status" role="status" hidden></div>
               <h3 id="record-name" tabindex="-1"></h3>
               <div class="plate-head"><b id="record-grade"></b><span id="record-position"></span></div>
             </div>

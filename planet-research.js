@@ -47,13 +47,43 @@ function researchRecords(data, lang, images) {
       regions.get(id) || regions.get(id.split("-")[0]) || "FMAP";
     const method = north ? "layers/lada-north" : source.startsWith("research/paired/") ? "paired" : "layers";
     const hit = score >= 0.65;
-    add("pyramid", row, area + " · " + id,
-      t("Pyramidensuche Schablone ", "Pyramid search template ") + (hit ? t("Schwelle", "threshold") : ""),
-      box => {
+    const record = {
+      kind:"pyramid", id, name:area+" · "+id, lat:row.lat, lon:row.lon,
+      keywords:t("Pyramidensuche Schablone ", "Pyramid search template ") + (hit ? t("Schwelle", "threshold") : ""),
+      mode:"single",
+      setMode(mode) {
+        this.mode = mode==="joint" && row.pair ? "joint" : "single";
+        const selected = this.mode==="joint" ? row.pair : row;
+        this.lat=selected.lat; this.lon=selected.lon;
+      },
+      render(box) {
+        box.replaceChildren();
+        const joint = this.mode==="joint", pair=row.pair;
         const left = t("Linksblick", "Left look"), right = t("Rechtsblick", "Right look");
         const values = [fmt(score), opposite == null ? "—" : fmt(opposite)];
         if (look === "Right") values.reverse();
+        if (pair) {
+          const menu=node("div","","pair-select");
+          for (const [mode,title] of [["single",t("Einzelbild","Single look")],["joint",t("Bestes Paar","Best pair")]]) {
+            const button=node("button",title);
+            button.type="button"; button.dataset.pose=mode;
+            button.setAttribute("aria-pressed",String(mode===this.mode));
+            button.onclick=()=>this.switchPose(mode);
+            menu.append(button);
+          }
+          box.append(menu);
+          if (joint) values.splice(0,2,fmt(pair.left),fmt(pair.right));
+        }
         box.append(stats([values[0], left], [values[1], right]));
+        if (pair) box.append(positionChart(row,pair,joint,lang));
+        if (joint) {
+          box.append(node("p",t("Hier ist der schwächere der beiden Werte im ganzen Fenster am höchsten. ",
+            "Here the lower of the two scores is the highest in this window. ")+
+            fmt(pair.score)+(pair.score<.65?t(" liegt unter 0,65."," is below 0.65."):t(" erreicht die Schwelle."," meets the threshold."))));
+          box.append(node("p",t("Gleicher Ort, gleiche Schablone in beiden Blicken · ","Same position and template in both looks · ")+
+            fmt(pair.side)+" km · "+fmt(pair.deg)+t("° ab Bildwaagerechter. Formwerte sind keine Wahrscheinlichkeiten.",
+            "° from image horizontal. Shape scores are not probabilities."),"quiet"));
+        } else {
         box.append(node("p", t("Die quadratische Schablone hat eine Seitenlänge von ", "The square template has a side length of ") + fmt(side) + " km. " +
           (hit ? t("Der Formwert erreicht die Schwelle von 0,65.", "The shape score reaches the 0.65 threshold.") :
             t("Der höchste Formwert bleibt unter 0,65.", "The highest shape score is below 0.65."))));
@@ -85,9 +115,12 @@ function researchRecords(data, lang, images) {
           a.append(image);
           box.append(a);
         }
+        }
         box.append(links([method + "/README.md", t("Methode und Gegenproben", "Method and checks")],
           [source.slice("research/".length), t("Messwerte", "Measurements")]));
-      });
+      }
+    };
+    result.push(record);
   }
 
   const zones = {water: t("überflutet", "submerged"), coast: t("Küste", "coast"),
@@ -167,4 +200,37 @@ function researchRecords(data, lang, images) {
     });
   }
   return result;
+}
+
+// Both metric outlines use the same local tangent plane and scale.
+function positionChart(single, pair, joint, lang) {
+  const rad=Math.PI/180, km=6051*rad;
+  const dx=km*((pair.lon-single.lon+540)%360-180)*Math.cos((pair.lat+single.lat)*rad/2);
+  const dy=km*(single.lat-pair.lat), distance=Math.hypot(dx,dy);
+  const margin=2*Math.max(single.side,pair.side);
+  const figure=document.createElement("figure"), plot=document.createElement("canvas");
+  figure.className="position-key";
+  plot.width=800;plot.height=244;
+  plot.setAttribute("aria-hidden","true");
+  const c=plot.getContext("2d"),scale=Math.min(680/(Math.abs(dx)+margin),205/(Math.abs(dy)+margin));
+  c.fillStyle="#101e29";c.fillRect(0,0,800,244);
+  c.strokeStyle="#99c7dc22";c.lineWidth=1;
+  for(let i=0;i<800;i+=40){c.beginPath();c.moveTo(i,0);c.lineTo(i,244);c.stroke()}
+  for(let i=2;i<244;i+=40){c.beginPath();c.moveTo(0,i);c.lineTo(800,i);c.stroke()}
+  c.translate(400,122);
+  const x=dx*scale/2,y=dy*scale/2;
+  c.lineWidth=2;c.strokeStyle="#cecdbe";c.setLineDash([6,8]);
+  c.beginPath();c.moveTo(-x,-y);c.lineTo(x,y);c.stroke();c.setLineDash([]);
+  [single,pair].forEach((p,i)=>{
+    const a=p.side*scale;
+    c.save();c.translate(i?x:-x,i?y:-y);
+    c.strokeStyle=c.fillStyle=i?"#8ce4e0":"#ffc597";
+    if(i===Number(joint)){c.beginPath();c.arc(0,0,.76*a+9,0,Math.PI*2);c.stroke()}
+    c.rotate(p.deg*rad);c.fillRect(-a/2,-a/2,a,a);c.restore();
+  });
+  c.font="22px monospace";c.fillStyle="#b7c1c6";c.fillText("N ↑",-378,-82);
+  const caption=document.createElement("figcaption");
+  caption.textContent=(lang==="de"?"Lageskizze · Abstand ≈ ":"Relative positions · separation ≈ ")+distance.toLocaleString(lang,{maximumFractionDigits:2})+" km";
+  figure.append(plot,caption);
+  return figure;
 }

@@ -3,6 +3,30 @@ import {shelves} from "./guide.js";
 const lang = document.documentElement.lang;
 const en = lang === "en";
 const get = id => document.getElementById(id);
+// The async radar panel can grow by more than a phone screen after the
+// browser's initial fragment jump. Keep the requested chapter in place only
+// until the reader takes over. Never override history scroll restoration.
+function landAtChapter() {
+  const target = get(location.hash.slice(1));
+  if (!target?.matches(".chapter, #blindtest, #register") ||
+      performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
+  const controller = new AbortController();
+  const observer = new ResizeObserver(() => {
+    if (!controller.signal.aborted) target.scrollIntoView({block:"start",behavior:"instant"});
+  });
+  const stop = () => {
+    observer.disconnect();
+    controller.abort();
+    clearTimeout(deadline);
+  };
+  const deadline = setTimeout(stop,15000);
+  for (const type of ["wheel","touchstart","pointerdown","keydown","hashchange","pagehide"])
+    addEventListener(type,stop,{signal:controller.signal,passive:true,capture:true});
+  for (const section of document.querySelectorAll(".hydro, .chapter, #blindtest"))
+    observer.observe(section);
+}
+landAtChapter();
+
 const dialog = get("filters");
 get("open-filters").onclick = () => {
   dialog.showModal();
@@ -75,7 +99,7 @@ resizeSample();
 
 // Same topography and volume calculation as the atlas, independent reading position.
 async function coast() {
-  const {render:paint,model} = await venusTerrain;
+  const {render:paint,model,sites} = await venusTerrain;
   const canvas = get("sea-past"), level = get("sea-level");
   const ctx = canvas.getContext("2d");
   const format = new Intl.NumberFormat(lang,{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1});
@@ -85,6 +109,13 @@ async function coast() {
     const value = sea.gel+" m · "+format.format(sea.wet)+(en?" sea":" Meer");
     get("sea-share").value = value;
     level.setAttribute("aria-valuetext",value);
+    const dry = sites.map(site => sea.level === null || site.alt >= sea.level);
+    const count = dry.filter(Boolean).length;
+    get("dry-total").textContent = count + (en ? " of 3 sites dry" : " von 3 Orten trocken");
+    get("dry-sites").textContent = dry.map((above,i) =>
+      (i+1) + " " + (above ? (en?"land":"Land") : (en?"water":"Meer"))).join("  ·  ");
+    for (const button of document.querySelectorAll("[data-sea]"))
+      button.setAttribute("aria-pressed",String(Number(button.dataset.sea) === sea.gel));
     const raster = ctx.createImageData(size,size);
     paint(raster.data,size,size,-9,80,sea.level,"globe",195);
     canvas.width = canvas.height = size;
@@ -94,6 +125,12 @@ async function coast() {
   canvas.hidden = false;
   get("sea-image").hidden = true;
   level.disabled = false;
+  for (const button of document.querySelectorAll("[data-sea]")) {
+    button.onclick = () => {
+      level.value = button.dataset.sea;
+      level.dispatchEvent(new Event("input"));
+    };
+  }
   level.oninput = () => {
     cancelAnimationFrame(frame);
     clearTimeout(timer);
@@ -142,3 +179,50 @@ function lookup() {
 }
 get("find").oninput = lookup;
 lookup();
+
+// Corresponding locations, backgrounds and amplitudes for all three variants.
+// Face order follows the experiment in benchmark_sidelook (right, bottom, left, top).
+async function faces() {
+  const response = await fetch("media/radar/sensitivity.json");
+  if (!response.ok) throw Error(response.status);
+  const report = await response.json();
+  const labels = [
+    ["v1", en ? "Original" : "Bisher"],
+    ["combined", en ? "Extended" : "Erweitert"],
+    ["combined_strict", en ? "Extended · strict" : "Erweitert · streng"]
+  ];
+  const options = get("face-options").querySelectorAll("button");
+  const paths = document.querySelectorAll(".face-scene path");
+  const source = get("face-source");
+  let active = "B";
+  source.onchange = () => show(active);
+  function show(key) {
+    active = key;
+    const decoy = key === "two_tone";
+    const result = report[source.value][key];
+    const shades = decoy ? [1,1,-1,-1] : key === "A" ? [1,-.66,.73,-1] : [1,.73,-.66,-1];
+    paths.forEach((face,i) => face.style.fill="hsl(32 16% "+(50+37*shades[i])+"%)");
+    for (const option of options) option.setAttribute("aria-pressed",String(option.dataset.face===key));
+    const summary = document.createElement("b");
+    summary.textContent = decoy ? (en?"Decoys mistaken for targets":"Verwechselte Kontrollquadrate")
+                                : (en?"Inserted patterns recovered":"Erkannte Testmuster");
+    const rows = labels.map(([method,label]) => {
+      const row = document.createElement("div");
+      const bar = document.createElement("span");
+      bar.style.setProperty("--amount",100*result[method]/result.inserted+"%");
+      row.append(label,bar,result[method]+" / "+result.inserted);
+      return row;
+    });
+    const extra = document.createElement("small");
+    extra.textContent = (en?"Other detections outside the targets":"Weitere Treffer abseits der Muster") +
+      " · " + labels.map(([method])=>result[method+"_unmatched"]).join(" / ");
+    get("face-counts").classList.toggle("control",decoy);
+    get("face-counts").replaceChildren(summary,...rows,extra);
+  }
+  for (const button of options) button.onclick = () => show(button.dataset.face);
+  show("B");
+}
+faces().catch(() => {
+  get("face-counts").textContent = en ? "Results unavailable. See the experiment log." :
+    "Messwerte nicht verfügbar. Alle Zahlen stehen im Versuchsprotokoll.";
+});

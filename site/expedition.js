@@ -11,12 +11,14 @@ function activate(link) {
   }
 }
 function route(initial = false) {
-  const solar = location.hash === "#sonne";
-  const match = trials.find(tab => tab.hash === (solar ? "#meere" : location.hash));
-  if (match || initial) activate(match || trials[0]);
   const target = byId(location.hash.slice(1));
+  // The chapter starts with water. A link inside an experiment (e.g. #sonne)
+  // opens its own panel even when a different experiment is currently visible.
+  const panel = target?.closest(".panels > section");
+  const match = trials.find(tab => tab.hash.slice(1) === panel?.id);
+  if (match || initial || location.hash === "#versuche") activate(match || trials[0]);
   if (target?.matches(".source-note")) target.open = true;
-  if (!initial && match) (solar ? target : match.closest("nav")).scrollIntoView({block:"start"});
+  if (!initial && match) (target === panel ? match.closest("nav") : target).scrollIntoView({block:"start"});
 }
 route(true);
 addEventListener("hashchange",() => route());

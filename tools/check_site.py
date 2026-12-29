@@ -731,8 +731,13 @@ def check_book(p,w,lang,home):
     if w in (1366,320,1280):
         check_desk(p,w,de)
     check_readings(p,de)
-    expect(p.locator(".trials-nav a")).to_have_count(6)
-    expect(p.locator("#gegenblick")).to_be_visible()
+    tabs=p.locator(".trials-nav a")
+    assert tabs.evaluate_all("links=>links.map(a=>a.hash)")==[
+        "#meere","#gegenblick","#massstab","#pixel","#blindtest","#licht"]
+    expect(tabs.first).to_have_attribute("aria-current","true")
+    expect(p.locator(".panels > section").first).to_have_attribute("id","meere")
+    expect(p.locator("#meere")).to_be_visible()
+    expect(p.locator("#gegenblick")).to_be_hidden()
     select_trial(p,"pixel")
     p.locator('[data-side="1500"]').click()
     expect(p.locator("#side")).to_have_value("1500")
@@ -748,7 +753,11 @@ def check_book(p,w,lang,home):
     comparison.locator("button").click()
     expect(comparison.locator(".t13-template")).to_be_hidden()
 
-    select_trial(p,"meere")
+    # Returning via the chapter link should restore the first experiment.
+    p.locator('.spine a[href="#versuche"]').click()
+    expect(tabs.first).to_have_attribute("aria-current","true")
+    expect(p.locator("#meere")).to_be_visible()
+    expect(p.locator("#gegenblick")).to_be_hidden()
     level=p.locator("#sea-level")
     level.scroll_into_view_if_needed()
     expect(level).to_be_enabled(timeout=20000)

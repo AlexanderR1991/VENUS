@@ -126,20 +126,64 @@ class ZRegisteredMeasurement(unittest.TestCase):
             emit(path.relative_to(grid.ROOT).as_posix(), path.read_bytes())
 
         folder = vr.CACHE/grid.identity(vr.method())[:16]/job
-        subprocess.run(['git', 'fetch', '--depth=1', 'origin', 'main'], cwd=grid.ROOT, check=True)
-        self.assertEqual(subprocess.check_output(['git', 'rev-parse', 'FETCH_HEAD'],
-                                                 cwd=grid.ROOT, text=True).strip(), 'e35d70bf3cc728fc8b709d4fd1d599780d089322')
-        plan = json.loads(command('tools.survey', 'next'))
-        self.assertEqual(plan['job'], job)
-        self.assertNotIn(plan.get('action'), ('resume', 'visual'))
-        self.assertEqual(plan, grid.read(api.STATUS)['canonicalPlan']['next'])
-        print('PLAN', job, plan['epoch'], plan['visualEpoch'], flush=True)
-        measured = command(*plan['run'].split()[2:])
-        print('MEASURED', measured, flush=True)
-        self.assertIn('remainingVisual', measured)
-        evidence(grid.receipt(job, grid.version()))
-        evidence(sr.path_for(job, sr.method()))
+        rows = api.batches(api.products()[0])
+        sr.restore(rows[job], True)
         command('tools.visual_review', 'prepare', '--id', job)
-        emit('notes.tsv', (folder/'notes.tsv').read_bytes())
-        for p in sorted(folder.glob('[0-9][0-9][0-9].png')):
+        self.assertEqual({p.name: grid.digest(p.read_bytes()) for p in folder.glob('[0-9][0-9][0-9].png')},
+                         {"001.png":"74bb5174ff5a3edfcf838a77c2456b23ec2dccc2da91d4046df900379c85c81c","002.png":"26616d1218593ededb99d67071d29198a289cc182a4beec5f790315addf0ebdc"})
+        (folder/'notes.tsv').write_text("114bf609\t190\t777\talarm\tUnten links biegt ein schmaler heller Zug fast senkrecht nach unten ab. Auf der Innenseite des Knicks liegt ein kleiner zweiter Bogen. Nach rechts oben trennen sich zwei Striche. Weit rechts unterbricht ein schwarzer Streifen das ganze Bild.\n1af7378d\t830\t93\talarm\tKnapp unter dem oberen Rand rechts fällt eine kleine helle Sichel um eine dunkle Stelle auf. Unter ihr verläuft ein viel breiterer, flach durchhängender heller Saum. Zwischen beiden bleibt ein dunkles Band. Einen geschlossenen kleinen Ring erkenne ich nicht.\n28aa2692\t420\t133\tnormal\tIm oberen Drittel laufen zwei unruhige helle Säume ein Stück parallel. Unter dem flachen Scheitel in der linken Hälfte wird der untere Saum schwächer und reißt auf. Ein breites dunkleres Feld trennt sie vom sehr hellen, schrägen unteren Rand.\n3f75b374\t625\t550\tnormal\tEtwas rechts unterhalb der Mitte steigt ein heller Rücken in einem flachen Bogen nach rechts an. Ein feinerer Strich zieht schräg nach links unten weg. Oberhalb folgen mehrere ähnlich gewellte Züge mit wechselnden Lücken und Abständen.\n69ec752b\t890\t438\talarm\tZwischen den steilen hellen Bändern rechts sitzt ein kleiner, nach rechts offener heller Haken an einer dunklen Stelle. Ein feiner Strich läuft von links auf ihn zu. Die breiten, schrägen Streifen ziehen nach unten weit über den Haken hinaus.\n97724c2c\t814\t231\talarm\tIm oberen rechten Viertel hebt sich ein ausgesprochen helles, zerklüftetes Bündel von den feinen schrägen Linien links ab. Am unteren Ende verengt es sich zu einem dünnen Zug, der nach unten abknickt. Eine zweite, kleinere Aufhellung ist am rechten Bildrand angeschnitten.\nb5eb4b6d\t551\t467\talarm\tKnapp rechts der Mitte fällt ein fast senkrechter kurzer heller Strich in einem flach gewellten Querzug auf. Der Querzug liegt beidseits des Strichs etwas versetzt. Darunter zieht eine schwächere schräge Linie vorbei, ohne klaren Anschluss.\ne2d7119c\t437\t333\tnormal\tLinks oberhalb der Mitte fächert der von links kommende helle Querzug in mehrere dünne Linien auf. Schräg aufsteigende und fast senkrechte Spuren kreuzen das Bündel. Die Zwischenräume sind verschieden breit und nach unten mehrfach offen.\n", encoding='utf8')
+        command('tools.visual_review', 'focus', '--id', job)
+        print('FIRST', grid.digest((folder/'first.json').read_bytes()), flush=True)
+        for name in ['diagnostics.json', 'first.json', 'follow.tsv']:
+            emit(name, (folder/name).read_bytes())
+        for p in sorted(folder.glob('????????.png')):
             emit(p.name, p.read_bytes())
+        import runpy
+        from tools import survey_controls, survey_stereo
+        helper = runpy.run_path(str(grid.ROOT/'research/survey/B078-224-check.py'))
+        result = helper['calculate']()
+        self.assertEqual(result, helper['calculate']())
+        target = helper['OUTPUT']
+        publish_local(result, target)
+        evidence(target)
+        sr.restore(rows['B078-216'][-1:], True)
+        control = survey_controls.run(job, 'B078-216')
+        self.assertTrue(control == survey_controls.run(job, 'B078-216'))
+        path = grid.SURVEY/(job+'-controls.json')
+        publish_local(control, path)
+        evidence(path)
+        if all(r['views']['Right']['state'] == 'no_data' for r in rows[job]):
+            stereo = survey_stereo.run(job, download=True)
+            self.assertTrue(stereo == survey_stereo.run(job))
+            path = grid.SURVEY/(job+'-stereo.json')
+            publish_local(stereo, path)
+            evidence(path)
+            import io
+            import numpy as np
+            from PIL import Image
+            from tools import visual_sheets, visual_features
+            from tools.pyramids import square_pixels
+            strip = survey_stereo.stereolook(job, stereo['window'], False)
+            records = grid.read(sr.path_for(job,sr.method()))['records']
+            fixed = {}
+            for i, (row, rec) in enumerate(zip(rows[job], records, strict=True)):
+                key = rec['sha256']['Left'][:8]
+                note = vr.notes_file(folder/'notes.tsv')[key]
+                if note['status'] != 'alarm':
+                    continue
+                x, y, lat, lon = vr.coordinates(row, note)
+                left = visual_sheets.grid(rec, 'Left')
+                alt = square_pixels(strip[:, i*2041:(i+1)*2041],1536)
+                u, v = max(0, min(1236, x-150)), max(0, min(468, y-150))
+                chip = alt[v:v+300,u:u+300]
+                fixed[key] = dict(id=row['id'], x=x, y=y, lat=lat, lon=lon,
+                                  valid=int(np.isfinite(chip).sum()),
+                                  check=visual_features.comparisons(left,alt,x,y))
+                pic = visual_sheets.pair(rec, 'Left', x,y)
+                if np.isfinite(chip).any():
+                    pic.paste(visual_sheets.overview(chip, 1), (300, 0))
+                buf = io.BytesIO()
+                pic.save(buf, format='PNG')
+                emit('stereo-'+key+'.png', buf.getvalue())
+            emit('fixedStereo.json', json.dumps(fixed, allow_nan=False).encode())
+        print('REPEATED',job,flush=True)

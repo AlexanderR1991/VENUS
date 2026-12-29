@@ -1,0 +1,266 @@
+[
+  {
+    "id": "T01",
+    "window": [
+      353319,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "c738c2487d891bcfaa1e13aad84bca736785f8843259f84b14f95305e8a0a5e3",
+    "Right": "2ba704a051af588bebb03b94945d88fd29d275494d8477c59b744ca1cc9652f5"
+  },
+  {
+    "id": "T02",
+    "window": [
+      355324,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "99b6b0b5877b5ba6399038f2d23dba54f113679929a1ebbdb810da947fe9d22f",
+    "Right": "0793433461c5a4d532401bd4fd1de26963e9b8ae9dd408dcea1e41e964804efc"
+  },
+  {
+    "id": "T03",
+    "window": [
+      357329,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "32381c5ca4589565b7624e4187589a4021842792d1beb758bce6cc4f5f23277e",
+    "Right": "2ca011f3cb3754d6a26c9dbf0e97bd9a6e439e2201dbf14510af4ec1f37daa07"
+  },
+  {
+    "id": "T04",
+    "window": [
+      359334,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "80210b00381a44027f774192b2620bfb722739d7de65ca27a64ee64a41518532",
+    "Right": "ea318a891e7de91110247001000d7e6dc10fd0f70eb29559ba2c29f69c85b51a"
+  },
+  {
+    "id": "T05",
+    "window": [
+      361339,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "1091b7e1a3a91fa00bb8737839fbb03b7e9c20c3d2616826b960d856a0776f4f",
+    "Right": "ad5e6552a2ffecaff5d7195083f3141a30a1c5890b2a59a6bb65cfd751e53f4b"
+  },
+  {
+    "id": "T06",
+    "window": [
+      363344,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "9da1c286f1820495d97dee9ed3769c76bd2a0a8a7d832813c248464fa3cc9f04",
+    "Right": "7e6dcefa8aa1ce0faabb46bc9480a39cf8042003a5346f2ced91646eb0d10061"
+  },
+  {
+    "id": "T07",
+    "window": [
+      365349,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "772785a8324934ee8825546db18f355668246765f3d76f42de3c58e238701a41",
+    "Right": "a1072465e436bf00a2d8d24dbb4cb1966821a63866b96162432eed95a39877b9"
+  },
+  {
+    "id": "T08",
+    "window": [
+      367354,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "11b0236ebd5318759a309ff7a214f4b2c397c3034e069dfd808ad4829f273bfa",
+    "Right": "7ac1423c5de3802913133b42ddaf9e9079e31af8645c363738090b9cd62d7b4e"
+  },
+  {
+    "id": "T09",
+    "window": [
+      369359,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "e4826e548c8bdbad81faf1b60fa3435f5790b2e5044197a813cec02aceaf5571",
+    "Right": "f12f48bbdbc69d7227cdc4041189bb381ff6a611a14699cc9a0671f238ceb74f"
+  },
+  {
+    "id": "T10",
+    "window": [
+      371364,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "c3b1bef020abb6e57920ae7d47d9a97613edfe0264a1c9f7da30b979ef7cde04",
+    "Right": "45d08785b2e02f4e14ed00e4e301a583071d82babed87e7f93529e6e9950bbda"
+  },
+  {
+    "id": "T11",
+    "window": [
+      373369,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "e81dbe5430af8b0b7cf5a8e3f7d8acf53825714d858f842b15939fe9039fed1c",
+    "Right": "3cb0c3b7b6fc22658aeb6e90b16f1f35d379699f3f39a40f0d1c5fe39560cd93"
+  },
+  {
+    "id": "T12",
+    "window": [
+      375374,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "82b78c193c379da0d81f944a23e5d8b8abb466d9b6f407366951d5bf6f5d7155",
+    "Right": "a47b4f95de1b89dba98626d4740c6ced4fd3d8e812a72efa4e8023c7aeea11fa"
+  },
+  {
+    "id": "T13",
+    "window": [
+      377379,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "8fd0aff0025a514ee98e9442a054e2b20c12cf27ceb9cb84d19f235968188422",
+    "Right": "f4549ce2655ff81073fd4a1972d6ff4b765085070df2987ee8e6cc7f360e79a5"
+  },
+  {
+    "id": "T14",
+    "window": [
+      379384,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "dcd7093fe2c548f1abe6be66a7e4e8cee6fe092f5df9e71dcc308be08b6037fd",
+    "Right": "681b80f95fa8222edbfc38943222f3fed44ba4fb2c293449b11ecd8725fb79d4"
+  },
+  {
+    "id": "T15",
+    "window": [
+      381389,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "8d46147d98e0ffa0192274df2b88b328e12ccd0ec5f7bcbe1ea7f6e607f0eb3e",
+    "Right": "8d8248e1bad27f8588005f5a952ff0f864127fe6732a02018440e0bd660c32e8"
+  },
+  {
+    "id": "T16",
+    "window": [
+      383394,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "3d96d575c112c891962c3a7778d4762b1b497fd71cbbde8d097681569df273d2",
+    "Right": "4c4d7dd2bdaa6255341df2f03c2cca73844e259ea771c5fb5d9544955bb9ee5d"
+  },
+  {
+    "id": "T17",
+    "window": [
+      385399,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "9d63dba8a6f83b124330422a443c2f8fa18355097f08f62cf78328c1fe93dd35",
+    "Right": "43d275d947cae2d9fe47cf41e56b79189633d944a65e85c1b2a12edbfef5953c"
+  },
+  {
+    "id": "T18",
+    "window": [
+      387404,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "b798e111572ffcdd8f9d947a54a1af4ab2a1fa9b5fdfebcd101fc5fb7f2dbc96",
+    "Right": "4647c9401ef337ab562997c1cdfafeb1385e75a0dd6b1d8c41905477221d1909"
+  },
+  {
+    "id": "T19",
+    "window": [
+      389409,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "57ca47fb8be62c59e04e054171c349e0fe955aac7f11347e65ea01813ca6a676",
+    "Right": "3117afdaba1f0a1902ecf126aa467216cf6d4bc2a0e823802f6d983290ea286c"
+  },
+  {
+    "id": "T20",
+    "window": [
+      391414,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "130184c970713469deafbe9cd1c57aadc3dfe24c0606d45e50d2dd43097e2363",
+    "Right": "5310d595d1e19aaa0a3d783524a5f2657eeaa37ed43bce4afe85a332969cb15d"
+  },
+  {
+    "id": "T21",
+    "window": [
+      393419,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "42ec1ebbeea077dc206776fa514bdf89bde710d1a66fb4797e1cb81ee06f2715",
+    "Right": "9c97164721f7d4cc28d7131945263682ee4b3cbeb380d151968d2bd39be48419"
+  },
+  {
+    "id": "T22",
+    "window": [
+      395424,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "91e69187f277ab4574d0bd9187bdc9fda70124c8f503a7c5845280dde5f4e343",
+    "Right": "d20fe7e76ab8fafa0b5ce1552bb8d918e2ca535adf00f571db3a1477ee0a1644"
+  },
+  {
+    "id": "T23",
+    "window": [
+      397429,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "981154f56bda2a1b05fc755ee78f510f374e9ddd1e0163c1702dfbce0c61577b",
+    "Right": "d169d648f619be89f9bc1a7e551897ebbbaace6d634c6031b9cd0197642fbed1"
+  },
+  {
+    "id": "T24",
+    "window": [
+      399434,
+      61573,
+      2005,
+      768
+    ],
+    "Left": "4985dfdcaa0c65402cae785abbd726013f9659eb592a46f7a5ad243ccfbbe3ad",
+    "Right": "9709351c3c1804d853b433c1c318b3ab72082c82feea0ff3250256ccfecd42fd"
+  }
+]

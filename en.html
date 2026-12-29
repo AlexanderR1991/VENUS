@@ -19,10 +19,9 @@
 <link rel="stylesheet" href="book.css">
 <link rel="stylesheet" href="giza-scale.css">
 <link rel="stylesheet" href="blind.css">
-<link rel="stylesheet" href="sun-model.css">
-<link rel="stylesheet" href="research-desk.css">
+<link rel="stylesheet" href="research-desk.css?v=50ac304a">
 <link rel="stylesheet" href="solar.css">
-<link rel="stylesheet" href="expedition.css?v=09b6e18b">
+<link rel="stylesheet" href="expedition.css?v=d5489b77">
 <script type="module" src="giza-scale.js"></script>
 <script defer src="blind.js"></script>
 <script>
@@ -48,9 +47,8 @@
 <script defer src="atlas-view.js"></script>
 <script defer src="planet.js?v=254f1581"></script>
 <script type="module" src="expedition.js"></script>
-<script type="module" src="sun-model.js"></script>
-<script type="module" src="book.js"></script>
-<script type="module" src="research-desk.js"></script>
+<script type="module" src="book.js?v=5d2c3ae4"></script>
+<script type="module" src="research-desk.js?v=c4a466b7"></script>
 <script type="module" src="tellus.js"></script>
 </head>
 <body class="book" id="atlas">
@@ -343,19 +341,17 @@
         <figcaption>© Hans Jelitto · <a href="https://pyramiden-jelitto.de/p5-manual-08-2022.pdf#page=107">P5 · Fig. 23</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
       </figure>
   </section>
-  <section id="jelitto" class="chapter spread">
-    <div class="copy">
-      <div class="folio">02 &nbsp; / &nbsp; Hans Jelitto · 1955–2026</div>
-      <h2>One sun or two?</h2>
-      <p>Jelitto laid planetary orbits for the year 3088 over a section of the pyramid. He matched Mercury to the underground chamber, Venus to the Queen’s Chamber and Earth to the King’s Chamber.</p>
-      <p>Where would that put the Sun? Measuring from the room centres or the centres of their east walls gives two locations. In section they almost coincide. Turn the drawing to the plan view.</p>
-      <details class="source-note"><summary>What about the age of the pyramids?</summary>
-        <p>In a separate calculation we tested 1,246 pairs of Mercury positions between about 2700 and 2400 BCE. The best joint fit leaves gaps of 0.83 m inside and 26.27 m on the plateau. Each triangle could rotate independently. This cannot date the building.</p>
-        <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/silizium">Method and limits ↗</a> · <a href="https://egymonuments.gov.eg/en/monuments/the-great-pyramid/">Khufu’s tomb ↗</a>
-      </details>
-      <div class="routes"><a href="jelitto-en.html#werk">Explore 173 catalogue entries →</a><a href="jelitto-en.html">Remembering Hans →</a></div>
-    </div>
-    <sun-model></sun-model>
+  <section id="jelitto" class="chapter" aria-labelledby="hans-title">
+    <a class="sky-strip" href="jelitto-en.html">
+      <img src="media/hamburg.svg" width="720" height="720" alt="Sky map over Hamburg">
+      <div>
+        <span class="folio">02 &nbsp; / &nbsp; 1955–2026</span>
+        <h2 id="hans-title">For Hans Jelitto</h2>
+      </div>
+      <span class="thanks">Hans, thank you for sending us on this journey.</span>
+      <span class="visit">Life, work and research</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
   </section>
   <section id="human-computer" class="chapter spread">
     <div class="copy">
@@ -418,7 +414,7 @@
       <h2>A square disappears.</h2>
       <p>East of Tellus Tessera one shape narrowly clears our threshold of 0.65. Its base would span 2.48 kilometres. What do you see when the radar looks from the other side?</p>
       <p>Slide the divider across the same spot. The score falls from 0.66067 in the right look to 0.05555 in the left. A slope can look bright or dark depending on the viewing direction. The second look fails to confirm the shape.</p>
-      <p>Across 522,573 comparisons, no template met the threshold in both views. The strongest agreement was in Artemis A10. There you can switch between the strongest single look and the strongest pair.</p>
+      <p>Across 839,914 comparisons, no template met the threshold in both views. The strongest agreement was in Artemis A10. There you can switch between the strongest single look and the strongest pair.</p>
       <div class="routes"><a href="?punkt=pyramid%3AT13#radar" id="tellus">Find T13 on Venus ↑</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/paired/README.md">All checks ↗</a><a href="?punkt=pyramid%3AA10&amp;pose=joint#radar" data-pyramid="A10" data-pose="joint">Compare Artemis A10 ↑</a></div>
     </div>
     <tellus-comparison><a href="media/radar/T13.svg">T13 · Three radar views ↗</a></tellus-comparison>

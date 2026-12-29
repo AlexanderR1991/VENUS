@@ -45,7 +45,7 @@ body[data-desk-panel]{overscroll-behavior:contain}
 }
 [data-desk-panel="jelitto"] .wrap{width:min(91%,53rem);overflow-wrap:anywhere}
 [data-desk-panel="jelitto"] .desk-chapters{
-  position:sticky;z-index:2;top:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  position:sticky;z-index:2;top:0;display:grid;grid-template-columns:1.12fr .85fr .9fr 1.2fr .93fr;
   min-height:46px;background:#090e11;gap:0;padding:0;border-bottom:1px solid var(--line);
 }
 [data-desk-panel="jelitto"] .desk-chapters::after{display:none}
@@ -55,6 +55,8 @@ body[data-desk-panel]{overscroll-behavior:contain}
 [data-desk-panel="jelitto"] .chapter h2{margin:.5rem 0 1rem;font-size:clamp(2rem,4.7vw,3rem)}
 [data-desk-panel="jelitto"] .chapter .eyebrow{padding-top:0}
 [data-desk-panel="jelitto"] .night{padding-top:1.5rem}
+[data-desk-panel="jelitto"] .desk-chapters a{overflow-wrap:normal}
+@media(max-width:900px){[data-desk-panel="jelitto"] #sonnenmodell .sun-study{grid-template-columns:minmax(0,1fr)}}
 [data-desk-panel="jelitto"] .night h1{font-size:clamp(3rem,6vw,4.5rem)}
 [data-desk-panel="jelitto"] #werk>div:last-child{display:flex;flex-direction:column;align-items:stretch}
 [data-desk-panel="jelitto"] #werk .links{order:1}

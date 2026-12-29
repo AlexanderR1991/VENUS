@@ -52,6 +52,29 @@
 .book .chapter{padding:clamp(2.7rem,5.4vw,5.4rem) 0}
 .book .chapter h2{font-size:clamp(2.25rem,3.8vw,4rem)}
 #aufbruch blockquote{margin:1.4rem 0;color:var(--warm);font-size:clamp(1.7rem,2.65vw,2.4rem);letter-spacing:-.03em;line-height:1.17}
+/* The dedication is the entire second chapter on the landing page. */
+.book #aufbruch{padding-bottom:clamp(1rem,2.4vw,2rem)}
+.book #jelitto{padding:0;scroll-margin-top:4.25rem}
+.book #human-computer{padding-top:clamp(2rem,4vw,3.8rem)}
+.sky-strip{
+  display:flex;align-items:center;gap:clamp(.85rem,2vw,2rem);padding:.5rem clamp(.8rem,2vw,1.8rem);
+  background:linear-gradient(90deg,#0a121bee 12%,#08121ba6 58%,#08121bea),url(media/hamburg.svg) center 56%/cover;
+}
+.sky-strip img{flex:none;height:auto;width:clamp(4.5rem,7.2vw,6.6rem)}
+#jelitto .sky-strip h2{margin:0;font:400 clamp(1.48rem,2.32vw,2.1rem)/1.14 var(--serif);letter-spacing:-.03em}
+.sky-strip .folio{display:block;font-size:.7rem;letter-spacing:.1em;margin-bottom:.3rem}
+.sky-strip .thanks{margin:auto;font:italic clamp(1rem,1.45vw,1.22rem)/1.4 var(--serif);color:#e2e8eb}
+.sky-strip .visit{margin-left:auto;font-size:.92rem;color:var(--aqua)}
+.sky-strip .arrow{font-size:1.55rem;color:var(--warm)}
+.sky-strip:is(:hover,:focus-visible) .visit{text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:1100px){.sky-strip .thanks{display:none}}
+@media(max-width:740px){
+  .sky-strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.22rem .65rem;padding:.65rem .5rem}
+  .sky-strip img,.sky-strip .arrow{grid-row:1/3}
+  .sky-strip .arrow{grid-column:3}
+  .sky-strip .folio{font-size:.64rem;margin-bottom:.2rem}
+  .sky-strip .visit{margin:0;font-size:.78rem;line-height:1.35}
+}
 .drawing a{cursor:zoom-in}
 .drawing figcaption a{cursor:pointer}
 .doors{padding:1.65rem;background:#0e1a21}

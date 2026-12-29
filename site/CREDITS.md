@@ -2,6 +2,15 @@
 
 Die Seite erzählt unsere Suche in eigenen Worten. Sie ist eine unabhängige, KI-gestützte Arbeit. Die jeweiligen Rechte und Quellen der Abbildungen bleiben getrennt. / This independent, AI-assisted project credits each image separately.
 
+## Gizeh im Licht und im Radar / Giza in light and radar
+
+- [The Great Pyramids of Giza, Egypt](https://www.flickr.com/photos/sentinelhub/51672229979/) · Sentinel Hub · 03.11.2021 · True Color Script by Sabina Dolenc · © CNES (2021), Distribution AIRBUS DS [2021], contains Pleiades data processed by Sentinel Hub · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). `media/giza-pleiades.jpg` · 2048 × 1350 · SHA-256 `e4c579971c24cc9044e2802ca2abae8afaa053d98d22d55711bb8d181dec20fe`.
+- [Space Radar Image of Giza Egypt, with enlargement](https://www.jpl.nasa.gov/images/pia01793-space-radar-image-of-giza-egypt-with-enlargement/) · NASA/JPL · SIR-C/X-SAR, Endeavour · 19.04.1994 · PIA01793. `media/giza-sirc.jpg` · 1000 × 795 · SHA-256 `7055d9e062dfe8d5a06fdfa6a8fbc4c18b8f0f302aeae07582496063967754f0`.
+
+Die Dateien sind unverändert. Die Vorschau zeigt mobil einen Ausschnitt der optischen Aufnahme und im Radar die Vergrößerung oben links. Die beiden Bilder unterscheiden sich in Aufnahmezeit, Ausrichtung, Maßstab und Verfahren. Die Bilder dienen dem visuellen Vergleich. Das Auswahlfenster A3 auf der Venus hat eine eigene Skala.
+
+Both files are unchanged. CSS crops the optical preview on small screens and shows the upper-left enlargement of the radar image. These views differ in date, orientation, scale and instrument. They are for visual comparison. The A3 window on Venus has its own scale.
+
 ## Zuhause 🏠
 
 Hans Jelitto, *Planetary Correlation of the Pyramids at Giza and Teotihuacán – P5 Program Description*, Ausgabe August 2022, [Abb. 23 auf S. 93, Legende auf S. 92](https://pyramiden-jelitto.de/p5-manual-08-2022.pdf#page=107). © 2014–2022 Hans Jelitto. [Creative Commons Attribution–NonCommercial–ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/). [Lizenzangabe im Buch / licence statement](https://pyramiden-jelitto.de/p5-manual-08-2022.pdf#page=4).

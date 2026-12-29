@@ -1,0 +1,97 @@
+/* One plate, three observations. Match the frames without stretching their pixels. */
+.opening{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:6%;padding:clamp(2rem,4vw,4.2rem) 0}
+.opening #question{font-size:clamp(2.7rem,5.2vw,5.1rem);margin:0;line-height:1.04}
+.opening i{display:block}
+.source-note{margin-top:.65rem;border:none;padding:0;font-size:.95rem}
+.source-note summary{color:var(--warm);padding-block:.32rem}
+.source-note p{font-size:.96rem;margin:.5rem 0}
+.source-note a,#botschaft figcaption a,.readings a,.doors a,#versuche>p a{color:var(--aqua);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#8ce4e04a}
+.contact-sheet{display:grid;grid-template-columns:1.517fr 1.372fr 1fr;gap:4px}
+.exposure{min-width:0;position:relative;cursor:zoom-in}
+.film{position:relative;display:block;overflow:hidden;background:#131e25}
+.film.light{aspect-ratio:2048/1350}
+.film.echo{aspect-ratio:284/207}
+.film.mons{aspect-ratio:1}
+.film img{position:absolute;height:auto;max-width:none}
+.film.echo img{width:352.113%;left:-3.52%;top:-6.77%}
+.film.mons img{width:244.791667%;left:-8.159722%;top:-28.125%}
+.film svg{position:absolute;inset:0;width:100%;height:100%}
+.film-label{display:flex;align-items:center;gap:.8rem;margin-right:1rem;padding:.75rem 0;font-size:1.05rem}
+.film-label b{font-weight:550}
+.film-label span{font:.77rem var(--mono);color:var(--muted)}
+.film-label i{margin-left:auto;font:1.3rem/1 var(--sans);color:var(--warm)}
+#botschaft figcaption{color:var(--muted);font:400 .9rem/1.5 var(--sans);letter-spacing:0;border-top:1px solid var(--line);padding:1rem 0 1.85rem}
+#botschaft figcaption a{margin-left:.5rem;white-space:nowrap}
+#lightbox{margin:auto;max-width:76rem;width:min(96vw,76rem);padding:0 1.15rem 1rem;background:#0b141a;overflow:auto}
+#lightbox[open]{display:flex;flex-direction:column;gap:.75rem}
+#lightbox form,.caption,.switch-row{display:flex;align-items:center;gap:.85rem}
+#lightbox form{justify-content:space-between;padding-top:.45rem}
+#lightbox h2{font-size:clamp(1.35rem,3vw,2.1rem)}
+#lightbox form button{font-size:1.75rem;width:44px}
+#picture{flex:1;min-height:12rem;overflow:auto;background:#030609;display:grid;container-type:size}
+#picture>.film{margin:auto;width:min(100cqw,100cqh)}
+#picture>.film.echo{width:min(100cqw,137.2cqh)}
+#picture>img{width:100cqw;height:100cqh;object-fit:contain}
+#picture.zoom>img{width:auto;height:auto;max-width:none}
+#lightbox .caption{flex-wrap:wrap;font-size:.9rem;gap:.25rem 1.2rem}
+#lightbox .caption p{max-width:none;flex:1 1 32rem;font-size:.92rem}
+.caption a,.caption button{color:var(--aqua)}
+#lightbox .caption a{padding:.75rem 0}
+#meere .solar{grid-column:1/-1;width:100%;margin:0 auto;min-width:0}
+#radar{scroll-margin-top:1rem}
+#zuhause,#bildquellen,.book .trials-nav{scroll-margin-top:4.2rem}
+.book .chapter{padding:clamp(2.7rem,5.4vw,5.4rem) 0}
+.book .chapter h2{font-size:clamp(2.25rem,3.8vw,4rem)}
+#aufbruch blockquote{margin:1.4rem 0;color:var(--warm);font-size:clamp(1.7rem,2.65vw,2.4rem);letter-spacing:-.03em;line-height:1.17}
+.drawing a{cursor:zoom-in}
+.drawing figcaption a{cursor:pointer}
+.doors{padding:1.65rem;background:#0e1a21}
+.doors h3,.readings h3{margin:0 0 .85rem;font-size:clamp(1.65rem,2.45vw,2.3rem)}
+.doors p,.readings p{font-size:1rem}
+.doors svg{display:block;width:100%;margin:1rem auto;max-width:27rem}
+.doors text{font:13px var(--mono);fill:var(--ink);text-anchor:middle}
+.switch-row{justify-content:center;gap:.4rem}
+.doors output{display:block;text-align:center;margin-top:.85rem;font-size:.93rem;min-height:3.2em}
+.readings{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4rem);margin-top:2rem}
+.readings article{border-top:1px solid #ffc59785;padding-top:1.5rem;min-width:0}
+.readings a{display:inline-block;font-size:.9rem;padding:.8rem 0}
+.decoder{display:flex;align-items:center;gap:1rem;margin-top:1rem;font:.8rem var(--mono);color:var(--muted)}
+.decoder svg{width:36%;stroke:var(--warm);stroke-width:1.5;fill:none}
+.decoder label{flex:1;min-width:0}
+.decoder output{display:block;color:var(--aqua)}
+.book .trials-nav{flex-wrap:wrap;gap:.5rem;justify-content:flex-start;margin:1.5rem 0}
+.trials-nav a,.switch-row button{border:1px solid #aaced757;border-radius:4rem;padding:.4rem 1rem;font-size:.94rem}
+.trials-nav a[aria-current],.switch-row [aria-pressed=true]{color:var(--bg);background:var(--warm);border-color:var(--warm)}
+.panels>[hidden]{display:none!important}
+.book .panels>.chapter,.book .panels>#blindtest{padding:2rem 0 0;border-top:1px solid var(--line)}
+#versuche>p{max-width:78ch}
+#bildquellen{border-top:1px solid var(--line);padding:1rem 0;margin:0}
+@media(max-width:1040px){
+  .film-label{display:grid;grid-template-columns:1fr auto;gap:.25rem;margin-right:.65rem}
+  .film-label span{grid-row:2;grid-column:1/-1}
+  .film-label i{grid-row:1;grid-column:2}
+  .opening{gap:4%}
+}
+@media(max-width:760px){
+  .opening,.readings{grid-template-columns:100%;gap:1.15rem}
+  .opening{padding:1.6rem 0 1rem}
+  .opening #question{font-size:clamp(2.12rem,10vw,3.45rem)}
+  .opening p{font-size:.975rem;line-height:1.55}
+  .opening .source-note{margin:.45rem 0 0}
+  .contact-sheet{grid-template-columns:repeat(3,1fr);gap:3px}
+  .contact-sheet .film{aspect-ratio:1}
+  .contact-sheet .light img{height:100%;width:100%;object-fit:cover}
+  .contact-sheet .echo img{width:483.09%;left:-20%}
+  .film-label{display:block;margin:0;padding:.52rem 0;letter-spacing:-.025em;font-size:clamp(.65rem,3.1vw,.94rem)}
+  .film-label i{display:none}
+  .film-label span{display:block;font:400 clamp(.61rem,2.7vw,.81rem)/1.35 var(--sans);margin-top:.12rem}
+  #botschaft figcaption{font-size:.82rem;padding:.65rem 0 1.2rem}
+  .book .spine{justify-content:space-evenly;gap:0}
+  .book .spine a{font-size:clamp(.7rem,3.1vw,.86rem)}
+  .book .chapter h2{font-size:clamp(2.1rem,8vw,2.6rem)}
+  .book .trials-nav{gap:.4rem}
+  .trials-nav a{padding:.35rem .7rem;font-size:.83rem}
+  .doors{padding:1.1rem}
+  #lightbox{padding-inline:.75rem}
+  #lightbox .caption p{font-size:.85rem}
+}

@@ -8,7 +8,7 @@ const get = id => document.getElementById(id);
 // until the reader takes over. Never override history scroll restoration.
 function landAtChapter() {
   const target = get(location.hash.slice(1));
-  if (!target?.matches(".chapter, #blindtest, #register") ||
+  if (!target?.matches(".chapter, #blindtest, #register, #zuhause, #bildquellen, #radar, #sonne") ||
       performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
   const controller = new AbortController();
   const observer = new ResizeObserver(() => {
@@ -22,7 +22,7 @@ function landAtChapter() {
   const deadline = setTimeout(stop,15000);
   for (const type of ["wheel","touchstart","pointerdown","keydown","hashchange","pagehide"])
     addEventListener(type,stop,{signal:controller.signal,passive:true,capture:true});
-  for (const section of document.querySelectorAll(".hydro, .chapter, #blindtest"))
+  for (const section of document.querySelectorAll("#botschaft, .hydro, .chapter, #blindtest"))
     observer.observe(section);
 }
 landAtChapter();
@@ -149,6 +149,9 @@ const sections = shelves.map(group => {
     const link = document.createElement("a");
     link.textContent = en ? enLabel : deLabel;
     link.href = en ? enUrl || url : url;
+    const home = new URL(en ? "en.html" : "index.html", location.href);
+    if (link.origin === home.origin && link.pathname === home.pathname && !link.search && link.hash)
+      link.setAttribute("href",link.hash);
     list.append(link);
     return {link, keywords:normalize([group.de,group.en,deLabel,enLabel].join(" "))};
   });

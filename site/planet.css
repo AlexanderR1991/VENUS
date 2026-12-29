@@ -398,7 +398,10 @@
 /* A dashed halo marks a research finding, including in a mixed group. */
 .atlas-pin.has-finding{outline:1.5px dashed var(--aqua);outline-offset:1px}
 .atlas-pin.has-finding:focus-visible{outline:2px solid white;outline-offset:3px}
-#series label:has([value=finding]),.start-routes #focus-findings span{color:var(--aqua)}
+#series label:has([value=finding]),.start-routes :is(#focus-findings,#focus-visual) span{color:var(--aqua)}
+#selection[data-key^="visual:"] #record-grade:before{display:none}
+#selection[data-key^="visual:"] #research-panel img{cursor:zoom-in}
 #focus-findings[hidden]{display:none}
-.start-routes:has(#focus-findings){flex-wrap:wrap;row-gap:0}
+.start-routes:has(#focus-findings){flex-wrap:wrap;row-gap:0;max-width:100%}
+.book .invitation:has(#focus-visual){flex-wrap:wrap}
 @media (max-width:950px){.book .invitation:has(#focus-findings){flex-wrap:wrap}}

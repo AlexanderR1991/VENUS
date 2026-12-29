@@ -125,10 +125,12 @@ def build():
         "pyramid": sorted(pyramids(), key=lambda p: -p["score"]),
         "coast": sorted(coasts(), key=lambda p: -sum(p["pass"])),
         "direction": list(directions()),
+        # Keep the review order and both looks. These notes never enter the finding shortlist.
+        "visual": read("research/review/visual.json")["alerts"],
     }
     stereo_checks(layers["pyramid"])
     for kind, points in layers.items():
-        if (not points and kind != "finding") or len({p["id"] for p in points}) != len(points):
+        if (not points and kind not in {"finding", "visual"}) or len({p["id"] for p in points}) != len(points):
             raise ValueError(f"Empty layer or duplicate IDs in {kind}")
         for p in points:
             if not (-90 <= p["lat"] <= 90 and 0 <= p["lon"] < 360):

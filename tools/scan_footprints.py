@@ -73,6 +73,20 @@ def build(root=ROOT):
             or len({w["id"] for w in windows}) != len(windows)
             or sum(w["validPixels"] for w in windows) != progress["validPixels"]):
         raise ValueError("Resolve repeated footprints or window IDs before mapping")
+    masks = read(root / "research/review/visual.json")["masks"]
+    if set(masks) != {w["id"] for w in windows}:
+        raise ValueError("Visual masks must cover exactly the counted FMAP windows")
+    for window in windows:
+        key = window["id"]
+        row = masks[key]
+        mask, both = row.get("mask"), row.get("paired")
+        if not all(isinstance(s, str) and len(s) == 24*12 and set(s) <= set("012")
+                   for s in (mask, both)):
+            raise ValueError(f"Invalid FMAP mask for {key}")
+        if (any(b > a for a, b in zip(mask, both)) or mask == "0"*288
+                or bool(window["sharedPixels"]) != (both != "0"*288)):
+            raise ValueError(f"Inconsistent FMAP overlap for {key}")
+        window.update(mask=mask, both=both)
     shared = sum(w["sharedPixels"] or 0 for w in windows)
     return dict(windows=windows, sizes=[size_limit(windows, s) for s in SIDES_PX],
                 areaKm2=progress["areaKm2"], pairedAreaKm2=round(shared * STEP_KM**2))

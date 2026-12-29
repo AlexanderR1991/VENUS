@@ -24,6 +24,13 @@ for german in (True, False):
 assert Path("site/media/radar/context.json").read_text(encoding="utf-8") == planet_context()
 assert Path("site/media/radar/T13.svg").read_bytes() == Path("research/paired/T13.svg").read_bytes()
 context = read(Path("site/media/radar/context.json"))
+review = read(Path("research/review/visual.json"))
+assert context["visual"] == review["alerts"]
+assert len(context["visual"]) == review["summary"]["alerts"]
+for alert in context["visual"]:
+    assert alert["image"] == f'media/radar/visual/{alert["id"]}-{review["epoch"][:16]}.svg'
+    assert Path("site", alert["image"]).is_file()
+    assert Path("research", alert["source"]).is_file()
 pairs = read(Path("site/media/radar/atla-pairs.json"))
 assert {s["id"] for s in pairs["sites"]} == {"PAIR-"+s["id"] for s in read(Path("site/media/radar/crossings.json"))["sites"] if s["id"]!="PIA00201"}
 assert (len(context["coast"]), len(context["direction"])) == (389, 56)
@@ -226,7 +233,9 @@ def check_research(p,w):
     p.locator("#flat-view").click()
     open_list(p)
     p.locator("#more-series summary").click()
-    for key in ["direction","coast","water"]:
+    for key in ["direction","coast","water","visual"]:
+        if key == "visual" and not context["visual"]:
+            continue
         p.locator(f'#extras [value={key}]').check()
     total=54+3+sum(len(v) for v in context.values())
     assert total_on_map(p)==total
@@ -238,6 +247,7 @@ def check_research(p,w):
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     p.locator("#clear-filters").click()
     assert total_on_map(p)==54+len(context["finding"])
+    expect(p.locator("#extras [value=visual]:checked")).to_have_count(0)
     p.locator("#default-view").click()
 
 
@@ -594,6 +604,43 @@ def check_opening(p,w,de):
     p.locator('.mast a[href="#radar"]').click()
 
 
+def check_visual(p, w, de):
+    switch = p.locator("#survey-visible")
+    overlay = p.locator("#survey-overlay")
+    expect(switch).to_be_checked()
+    expect(overlay).to_be_visible()
+    switch.uncheck()
+    expect(overlay).to_be_hidden()
+    switch.check()
+    expect(overlay).to_be_visible()
+    rows = context["visual"]
+    link = p.locator("#focus-findings + #focus-visual")
+    if not rows:
+        expect(link).to_have_count(0)
+        return
+    first = rows[0]
+    key = "visual:" + first["id"]
+    expect(link).to_have_text(("Prüfhinweise" if de else "Review notes") + f" ({len(rows)})")
+    assert link.evaluate("""a => {
+        const q = new URL(a.href).searchParams;
+        return [q.get('punkt'), q.get('layers'), q.get('view'), a.hash];
+    }""") == [key, "visual", "1", "#radar"]
+    link.click()
+    expect(p.locator("#shown")).to_have_text(str(len(rows)))
+    expect(p.locator("#selection")).to_have_attribute("data-key", key)
+    expect(p.locator(".atlas-result[data-grade]")).to_have_count(0)
+    panel = p.locator("#research-panel")
+    image = panel.locator("img")
+    expect(image).to_have_attribute("src", first["image"])
+    expect(panel.locator("a:has(img)")).to_have_attribute("href", first["image"])
+    assert image.evaluate("async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}") == [600, 300]
+    assert panel.locator(".radar-links a").get_attribute("href").endswith("/research/"+first["source"])
+    assert panel.locator("[lang=de]").all_text_contents() == [first[k] for k in ("note", "assessment", "next")]
+    values = panel.locator(".stats strong").all_text_contents()
+    assert [v == "—" for v in values] == [first[k] is None for k in ("opposite", "heightM")]
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
+
+
 def check_expedition(p,w,de):
     select_trial(p,"massstab")
     earth=p.locator("giza-scale")
@@ -629,6 +676,7 @@ def check_expedition(p,w,de):
     expect(blind.locator("[data-blind-result] b")).to_contain_text("/7")
     blind.locator('[data-action="restart"]').click()
     expect(blind).to_have_attribute("data-trial","1")
+    check_visual(p, w, de)
     p.locator("#focus-findings").click()
     expect(p.locator("#shown")).to_have_text(str(len(context["finding"])))
     for i, finding in enumerate(context["finding"]):

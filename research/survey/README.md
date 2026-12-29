@@ -86,6 +86,8 @@ Für den ersten Teilnehmer startet der folgende Befehl einen begrenzten Lauf mit
 python -m tools.survey work --workers 3 --slot 0 --download --jobs 2
 ```
 
+Nach den Berechnungen folgt für jedes Paket die [Sichtprüfung aller verfügbaren Bilder](../review/visual.md). Erst anschließend aktualisiert `build` die Flächenmasken und die Prüfhinweise im Atlas.
+
 Im selben Arbeitsverzeichnis verhindert eine SQLite-Reservierung konkurrierende Arbeit für zwei Stunden. Bei Beendigung wird sie freigegeben. Getrennte Kopien sehen diese Reservierung nicht. Dafür sind feste Teilnehmernummern und der Abgleich mit offenen Beiträgen vorgesehen. Ein Beleg entsteht erst nach vollständiger Messung und Prüfung. Der Schreibvorgang ersetzt keine vorhandenen Ergebnisse. Das Repository stellt keinen ständig laufenden Rechner bereit.
 
 Ein bereits gemessenes Paket lässt sich anhand seiner Kennung kontrollieren. Ohne `--download` liest die Kontrolle den lokalen Cache. `check` prüft das Register, die Ergebnisstruktur und die Atlasdateien. Es führt keinen erneuten Satellitenabruf durch.
@@ -93,6 +95,7 @@ Ein bereits gemessenes Paket lässt sich anhand seiner Kennung kontrollieren. Oh
 ```bash
 python -m tools.survey_worker B078-168 --check --download --jobs 2
 python -m tools.survey review --id B078-168 --check --jobs 2
+python -m tools.visual_review replay --id B078-168
 python -m tools.survey build
 python -m tools.survey check
 python -m unittest discover -s tests -p 'test_pyramids*.py'

@@ -8,6 +8,7 @@ import time
 import uuid
 
 from tools import survey_review as review
+from tools import visual_review as visual
 from tools.survey_grid import (GRID, GROUP, HEIGHT, LOOKS, METHODS, ROOT, ROW, SURVEY, WIDTH,
                                digest, identity, jobs, read, receipt, status, validate,
                                version, windows)
@@ -69,6 +70,7 @@ def next_jobs(done, slot=0, total=1):
 def task(key, ver):
     return dict(job=key, epoch=identity(ver), windows=windows(key),
                 reviewEpoch=identity(review.method()), rules='AGENTS.md',
+                visualEpoch=identity(visual.method()), prepare=prepare(key),
                 run=f'python -m tools.survey work --id {key} --download --jobs 2',
                 check=f'python -m tools.survey review --id {key} --check --jobs 2',
                 validate='python -m tools.survey check')
@@ -236,6 +238,8 @@ def products():
     state = dict(schema='venus-survey-v1', grid=GRID, epoch=identity(ver), version=ver,
                  source='atlas/sources.json', shape=[HEIGHT, WIDTH], rowHeight=ROW, batchSize=GROUP,
                  algorithms=[*METHODS,'refine-v1-single'],
+                 visual=dict(status='research/review/visual.json', epoch=identity(visual.method()),
+                             protocol='research/review/visual.md', required=True),
                  review=dict(status='research/review/status.json', epoch=identity(review.method()),
                              protocol='research/review/protocol.md', examples='research/review/README.md'),
                  commands=dict(replay='python -m tools.survey review --all --check --jobs 2',
@@ -272,16 +276,60 @@ def batches(files):
     return review.groups(map(json.loads, files[MATRIX].splitlines()))
 
 
+def missing(groups):
+    numeric, images = review.method(), visual.method()
+    return ([key for key in groups if not review.path_for(key, numeric).is_file()],
+            [key for key in groups if not visual.path(key, images).is_file()])
+
+
 def queue(files, slot, workers):
-    spec = review.method()
+    """Expose one stage at a time so an explicit --id or busy lease cannot skip a review."""
     done = batches(files)
-    # An interrupted full run takes precedence over a fresh download.
-    if not review.path_for('legacy', spec).exists():
-        yield 'legacy'
-    for key in next_jobs({}, slot, workers):
-        if key in done and not review.path_for(key, spec).exists():
-            yield key
-    yield from next_jobs(done, slot, workers)
+    assigned = [key for key in next_jobs({}, slot, workers) if key in done]
+    if slot == 0 and 'legacy' in done:
+        assigned.insert(0, 'legacy')
+    numeric, images = missing(assigned)
+    yield from numeric or images or next_jobs(done, slot, workers)
+
+
+def prepare(key):
+    return f'python -m tools.visual_review prepare --id {key}'
+
+
+def visual_task(key):
+    return dict(job=key, action='visual', visualEpoch=identity(visual.method()),
+                run=prepare(key), prepare=prepare(key))
+
+
+def assignment(key, groups, ver, slot=0, workers=1):
+    if key is None:
+        return dict(job=None)
+    if key in groups:
+        spec = review.method()
+        if review.path_for(key, spec).is_file():
+            return visual_task(key)
+        result = dict(job=key, action='resume', reviewEpoch=identity(spec),
+                      run=f'python -m tools.survey work --id {key} --download --jobs 2')
+    else:
+        result = task(key, ver)
+    if workers > 1:
+        result['run'] += f' --slot {slot} --workers {workers}'
+    return result
+
+
+def progress(key, groups):
+    numeric, images = missing(groups)
+    result = dict(job=key, remainingReviews=numeric, remainingVisual=images,
+                  atlasBuilt=False, next='python -m tools.survey next')
+    if key in images and key not in numeric:
+        result.update(visual_task(key))
+        if not numeric:
+            result['next'] = prepare(key)
+    if not numeric and not images:
+        refresh(write=True)
+        refresh()
+        result.update(atlasBuilt=True, next='Check tests and review the diff')
+    return result
 
 
 def refresh(write=False):
@@ -334,22 +382,21 @@ def main():
         ver = version()
         files, _ = products()
         groups = batches(files)
-        pending = queue(files, opt.slot, opt.workers)
+        pending = list(queue(files, opt.slot, opt.workers))
+        if opt.action == 'work' and opt.id:
+            if opt.id not in pending:
+                parser.error('Job complete, outside worker partition or awaiting an earlier stage')
+            pending = [opt.id]
+        plan = assignment(pending[0] if pending else None, groups, ver, opt.slot, opt.workers)
         if opt.action == 'next':
-            key = next(pending, None)
-            if key in groups:
-                result = dict(job=key, action='resume', reviewEpoch=identity(review.method()),
-                              run=f'python -m tools.survey work --id {key} --download --jobs 2')
-            else:
-                result = task(key, ver) if key else dict(job=None)
+            result = plan
+        elif plan.get('action') == 'visual':
+            # A visual hand-off needs neither another download nor a numeric lease.
+            result = progress(plan['job'], groups)
         else:
             if not opt.download:
                 parser.error('One network job requires --download')
             from tools.survey_worker import run
-            if opt.id:
-                if opt.id not in pending:
-                    parser.error('Job already complete or outside worker partition')
-                pending = iter([opt.id])
             claim = reserve(pending, identity(ver))
             if not claim:
                 print('{"job":null}')
@@ -365,23 +412,39 @@ def main():
                     run(key, opt.jobs, False, True)
                 review.replay({key: groups[key]}, opt.jobs, True)
                 review.replay({key: groups[key]}, opt.jobs, False, check=True)
-                remaining = [j for j in groups if not review.path_for(j, review.method()).exists()]
-                if not remaining:
-                    refresh(write=True)
-                    refresh()
-                result = dict(job=key, remainingReviews=remaining, atlasBuilt=not remaining,
-                              next='python -m tools.survey next' if remaining else 'Check tests and review the diff')
+                result = progress(key, groups)
             finally:
                 release(key, token, identity(ver))
     elif opt.action == 'show':
-        records = [json.loads(line) for line in MATRIX.read_text().splitlines()]
+        # A newly measured window is available before all visual notes are filed.
+        records = [json.loads(line) for line in products()[0][MATRIX].splitlines()]
         result = unique(records).get(opt.id)
         if not result:
             parser.error('Supply a known --id, e.g. A19')
-        path = review.path_for(result['job'] or 'legacy', review.method())
+        key = result['job'] or 'legacy'
+        path = review.path_for(key, review.method())
+        result['visual'] = None
         if path.exists():
             result['review'] = next(r for r in read(path)['records'] if r['id'] == opt.id)
             result['lessons'] = [r for r in review.lessons() if r['window'] == opt.id]
+            image = visual.path(key, visual.method())
+            if image.is_file():
+                result['visual'] = next(r for r in read(image)['records'] if r['id'] == opt.id)
+            else:
+                result['prepare'] = prepare(key)
+    elif opt.action == 'status':
+        files, state = products()
+        groups = batches(files)
+        numeric, images = missing(groups)
+        result = {k: state[k] for k in ('epoch', 'standardArea', 'canonicalPlan')}
+        if numeric or images:
+            first = next(queue(files, 0, 1))
+            result['canonicalPlan']['next'] = assignment(first, groups, version())
+            result.update(remainingReviews=numeric, remainingVisual=images, visual=None,
+                          next='python -m tools.survey next')
+        else:
+            refresh()
+            result['visual'] = read(review.STATUS)['visual']
     else:
         state = refresh(opt.action == 'build')
         result = {k:state[k] for k in ('epoch', 'standardArea', 'canonicalPlan')}

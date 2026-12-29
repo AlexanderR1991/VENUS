@@ -644,6 +644,50 @@
       "note": "B1 und B3 zeigen im Linksblick jeweils 24° und zusätzlich 132° bzw. 129°. Lokal bestehen beide mit 9/9. Beim Tausch nur der Winkel hält B1 mit 9/9, B3 fällt auf 0/9. Der Tausch nur der Abstände ergibt 1/9 und 0/9. Beim vollständigen Tausch erreichen beide 0/9.",
       "limit": "Nachträgliche Prüfung zweier ausgewählter Felder mit überlappenden Ausschnitten. Die Winkelempfindlichkeit ist hier ortsabhängig. Rechts fehlen Daten, im Stereomosaik sind beide Felder unvollständig.",
       "nextTest": "An einem vorab festgelegten weiteren Fenster mit ähnlichen Winkeln für jedes Paar den zweiten Winkel um ±3° ändern. Die Abstände festhalten und beide Ganzfeldfilter sowie die neun Ausschnitte vergleichen."
+    },
+    {
+      "id": "011-artemis-visual",
+      "window": "A22",
+      "channel": "visual",
+      "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+      "control": "research/review/runs/visual/legacy-39be079e343db0e9.json",
+      "note": "Beide Bildnotizen markieren unabhängig vom Gitterwert gekreuzte Linienbündel. Im Detail laufen einzelne Doppellinien über mehrere scheinbare Zellen hinweg. Am markierten Punkt 0c45bdb2 beträgt die Korrelation +0,66548.",
+      "limit": "Zwei Blickrichtungen derselben Region zählen nicht als unabhängige Funde. Ein Bruchfeld liefert ebenfalls ein Gitter. Helligkeitskorrelation und Schablonenwert messen verschiedene Eigenschaften.",
+      "nextTest": "Winkel und Abstände der Fortsetzungen im Nachbarfeld vor der Auswertung festlegen und mit natürlichen Bruchfeldern vergleichen."
+    },
+    {
+      "id": "012-ring-contrast",
+      "window": "V078-171",
+      "channel": "visual",
+      "source": "research/review/runs/B078-168-3361b4008074b2fa.json",
+      "control": "research/review/runs/visual/B078-168-39be079e343db0e9.json",
+      "note": "Bei c87d2061 ist der doppelte Bogen in beiden Blicken erkennbar, die helle Flanke wechselt die Seite. Die lokale Korrelation beträgt −0,34345. Auch e983a93a markiert den Doppelrand.",
+      "limit": "Die beiden Meldungen betreffen dieselbe Stelle. Ein negativer Helligkeitswert schließt Formähnlichkeit nicht aus. Ein gestufter Kraterrand bleibt eine plausible Erklärung.",
+      "nextTest": "Beide Ränder getrennt auf den unveränderten Bildern nachziehen. Gemeinsame Mittelpunkte und Abstände mit vorher ausgewählten Kratern vergleichen."
+    },
+    {
+      "id": "013-model-controls",
+      "window": "V078-175",
+      "channel": "visual",
+      "source": "research/review/runs/B078-168-3361b4008074b2fa.json",
+      "control": "research/review/runs/visual/B078-168-39be079e343db0e9.json",
+      "note": "In der ersten visuellen Serie bis B078-216 liegen beim 310-m-Modell 17 der 32 markierten Punkte auf oder über dem Pegel und 15 darunter. Die gültige Fläche liegt zu 57,87 Prozent auf oder über dem Pegel.",
+      "limit": "Hypothetische Wasserverteilung. Die Markierungen sind abhängig. Beim Bogen 2aa4c54e fehlt zum Beispiel gerade am Prüfpunkt der Gegenblick. Der Vergleich erlaubt keine Aussage über historische Küsten.",
+      "nextTest": "Vor einem weiteren Durchlauf eine feste Auswahl mit Zufallskontrollen festhalten und die Meldungen nach verwertbarer Fläche, Blickzahl und Region auswerten."
     }
-  ]
+  ],
+  "visual": {
+    "epoch": "39be079e343db0e98ae69f5df03797be6a4667fd4e007920bbe5df791eef2172",
+    "summary": {
+      "windows": 148,
+      "views": 258,
+      "comparisons": 208,
+      "alerts": 32,
+      "alertWindows": 27,
+      "patches": 1774,
+      "addedAreaKm2": 0
+    },
+    "index": "research/review/visual.json",
+    "sha256": "08d053ce787aaba6d867df8373bb7acf3d61d9bb90fa5c390651b9dc5caece35"
+  }
 }

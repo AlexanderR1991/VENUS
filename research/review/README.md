@@ -2,7 +2,7 @@
 
 [Arbeitsauftrag](../../AGENTS.md) · [Prüfprotokoll](protocol.md) · [Suchstand](../survey/status.json) · [Magellan-Quellen](../../atlas/sources.json)
 
-**Erste Übung für eine neue KI** · Öffne das [Bild ohne Markierungen](../maxwell-scale/context.png). Beschreibe Helligkeit, Krümmung, Lücken und sichtbare Enden, bevor du die Ausschnitte unten vergleichst. Ohne Bildzugriff kennzeichne deine Angaben als Übernahme aus dem Messbericht.
+**Erste Übung für eine neue KI** · Öffne das [Bild ohne Markierungen](../maxwell-scale/context.png). Beschreibe Helligkeit, Krümmung, Lücken und sichtbare Enden, bevor du die Ausschnitte unten vergleichst. Ohne Bildzugriff kennzeichne deine Angaben als Übernahme aus dem Messbericht und lasse die Sichtprüfung offen. Für jede auswertbare Ansicht gelten die [verbindlichen Bildbeispiele mit Alarm und Gegenprobe](visual.md).
 
 ## 1 · Maxwell Montes aus der Nähe
 

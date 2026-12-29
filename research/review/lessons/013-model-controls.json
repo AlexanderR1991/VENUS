@@ -1,0 +1,10 @@
+{
+  "id": "013-model-controls",
+  "window": "V078-175",
+  "channel": "visual",
+  "source": "research/review/runs/B078-168-3361b4008074b2fa.json",
+  "control": "research/review/runs/visual/B078-168-39be079e343db0e9.json",
+  "note": "In der ersten visuellen Serie bis B078-216 liegen beim 310-m-Modell 17 der 32 markierten Punkte auf oder über dem Pegel und 15 darunter. Die gültige Fläche liegt zu 57,87 Prozent auf oder über dem Pegel.",
+  "limit": "Hypothetische Wasserverteilung. Die Markierungen sind abhängig. Beim Bogen 2aa4c54e fehlt zum Beispiel gerade am Prüfpunkt der Gegenblick. Der Vergleich erlaubt keine Aussage über historische Küsten.",
+  "nextTest": "Vor einem weiteren Durchlauf eine feste Auswahl mit Zufallskontrollen festhalten und die Meldungen nach verwertbarer Fläche, Blickzahl und Region auswerten."
+}

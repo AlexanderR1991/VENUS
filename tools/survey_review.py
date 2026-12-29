@@ -264,5 +264,11 @@ def index(batches):
                   protocol='research/review/protocol.md', examples='research/review/README.md',
                   coverage='research/survey/windows.jsonl', addedAreaKm2=0,
                   summary=summarise(all_records), runs=runs, archive=archive, lessons=lessons())
-    return {STATUS: json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)+'\n',
+    from tools import visual_review as visual
+    pictures = visual.export(batches)
+    content = json.dumps(pictures, ensure_ascii=False, allow_nan=False, separators=(',', ':'))+'\n'
+    result['visual'] = dict(epoch=pictures['epoch'], summary=pictures['summary'],
+                            index=visual.INDEX.relative_to(ROOT).as_posix(), sha256=digest(content.encode()))
+    return {visual.INDEX: content,
+            STATUS: json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)+'\n',
             DIR/'questions.jsonl': queue}

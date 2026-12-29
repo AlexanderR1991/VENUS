@@ -1,0 +1,10 @@
+{
+  "id": "011-artemis-visual",
+  "window": "A22",
+  "channel": "visual",
+  "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+  "control": "research/review/runs/visual/legacy-39be079e343db0e9.json",
+  "note": "Beide Bildnotizen markieren unabhängig vom Gitterwert gekreuzte Linienbündel. Im Detail laufen einzelne Doppellinien über mehrere scheinbare Zellen hinweg. Am markierten Punkt 0c45bdb2 beträgt die Korrelation +0,66548.",
+  "limit": "Zwei Blickrichtungen derselben Region zählen nicht als unabhängige Funde. Ein Bruchfeld liefert ebenfalls ein Gitter. Helligkeitskorrelation und Schablonenwert messen verschiedene Eigenschaften.",
+  "nextTest": "Winkel und Abstände der Fortsetzungen im Nachbarfeld vor der Auswertung festlegen und mit natürlichen Bruchfeldern vergleichen."
+}

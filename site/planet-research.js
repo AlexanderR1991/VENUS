@@ -352,6 +352,55 @@ function researchRecords(data, lang, images) {
       box.append(links(["README.md", t("Richtungstest", "Direction test")], ["results.json", t("Messwerte", "Measurements")]));
     });
   }
+  // Visual leads are separate from the curated findings and carry no colour grade.
+  const reviewStatus = {
+    open:t("Prüfung offen", "Review pending"),
+    alternative:t("Mögliche andere Erklärung", "Possible alternative explanation"),
+    repeat:t("Wiederholung", "Repeat observation"),
+    missing:t("Gegenprobe nicht verfügbar", "Cross-check unavailable")
+  };
+  for (const [i, row] of (data.visual || []).entries()) {
+    const look = row.look === "Right" ? t("Rechtsblick", "Right look") : t("Linksblick", "Left look");
+    const status = reviewStatus[row.status] || reviewStatus.open;
+    const title = row.window+" · "+look;
+    const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note].join(" ");
+    add("visual", row, title, keywords, box => {
+      if (/^media\/radar\/visual\/[\w-]+\.svg$/.test(row.image)) {
+        const link = node("a"), image = node("img");
+        link.href = image.src = row.image;
+        image.width = 600;
+        image.height = 300;
+        image.alt = title+t(" · Radarvergleich in voller Größe öffnen", " · Open full-size radar comparison");
+        link.append(image);
+        const caption = t("Links die geprüfte Aufnahme, rechts der Gegenblick am selben Ort. Jedes Bild zeigt 22,5 km Breite. Schwarz markiert Datenlücken.",
+          "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
+        box.append(link, node("p", caption, "quiet"));
+      }
+      box.append(stats(
+        [row.opposite == null ? "—" : fmt(row.opposite), t("Korrelation im Gegenblick", "Opposite-look correlation")],
+        [row.heightM == null ? "—" : fmt(row.heightM)+" m", t("Rasterhöhe zur Referenzkugel", "Grid elevation relative to reference sphere")]));
+      box.append(node("p", row.opposite == null ?
+        t("Am Prüfpunkt lässt sich die Korrelation der Blicke nicht bestimmen.",
+          "The two looks cannot be correlated at this point.") :
+        t("Die Korrelation vergleicht die Helligkeitsmuster auf 65 × 65 Pixeln um den Prüfpunkt.",
+          "The correlation compares brightness patterns in a 65 × 65 pixel area around the review point."), "quiet"));
+      if (lang === "en") box.append(node("p", "Field notes (German)", "quiet"));
+      for (const [label, text] of [
+        [t("Beobachtung", "Observation"), row.note],
+        [t("Gegenprobe", "Cross-check"), row.assessment],
+        [t("Nächste Prüfung", "Next check"), row.next]
+      ]) {
+        const line = node("p"), note = node("span", text);
+        note.lang = "de";
+        line.append(node("strong", label), node("br"), note);
+        box.append(line);
+      }
+      box.append(links([row.source, t("Prüfprotokoll", "Review log")+" · "+row.id]));
+    });
+    const visual = result[result.length-1];
+    visual.label = t("Prüfhinweis ", "Review note ")+(i+1)+" / "+data.visual.length+" · "+row.id;
+    visual.verdict = status;
+  }
   return result;
 }
 

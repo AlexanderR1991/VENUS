@@ -295,6 +295,19 @@ function researchRecords(data, lang, images) {
           box.append(a);
         }
         if (/^V078-23[2-9](?:-|$)/.test(id)) {
+          if (id === "V078-237") {
+            const link = node("a"), image = node("img");
+            link.href = image.src = "media/radar/B078-232-237.svg";
+            image.alt = t("V078-237 · Benachbarte Felder A3 und A4 im Linksblick",
+              "V078-237 · Adjacent fields A3 and A4 in the left look");
+            image.width = 600;
+            image.height = 300;
+            link.append(image);
+            box.append(link, node("p", t(
+              "Zwei benachbarte Felder derselben Aufnahme. In beiden wiederholen sich Helligkeitsmuster bei 3,900 und 5,475 km. Die Winkel zwischen den beiden Richtungen betragen 84° und 66°. Auch nach gemeinsamer Drehung passen im Nachbarfeld höchstens zwei von neun Ausschnitten.",
+              "Two adjacent fields from the same look. Both show recurring brightness patterns at 3.900 and 5.475 km. The angles between the two directions are 84° and 66°. Even after rotating both directions together, at most two of nine crops match in the adjacent field."), "quiet"));
+            box.append(links(["survey/B078-232-rotation.json", t("Drehprobe", "Rotation test")]));
+          }
           box.append(links(["survey/B078-232.md", t("Bericht zu den acht Fenstern", "Survey report (German)")],
             ["survey/B078-232-transfer.json", t("Übertragung und Winkelprobe", "Transfer and angle test")]));
         }
@@ -485,7 +498,13 @@ function researchRecords(data, lang, images) {
             else box.append(node("p", t("Nur vier gültige Blöcke außerhalb des Bildpaars. Mindestens sechs sind nötig.",
               "Only four valid blocks outside the image pair. At least six are needed."), "quiet"));
           } else {
-            refs.push(["survey/B078-232-offsets.json", t("Versatz und Kontrollstellen", "Offset and controls")],
+            if (["232", "234", "238"].includes(stereo)) {
+              const compare = node("a", t("Bildpaar der zweiten Sichtung", "Second reading image pair"));
+              compare.href = "media/radar/B078-232-second-"+stereo+".svg";
+              box.append(compare);
+            }
+            refs.push(["survey/B078-232-context.json", t("Zweite Sichtung", "Second reading")],
+              ["survey/B078-232-offsets.json", t("Versatz und Kontrollstellen", "Offset and controls")],
               ["survey/B078-232-arcs.json", t("Vorab markierte Punkte", "Preselected points")]);
             if (stereo === "234") showOffset(box, link, 150, 150, -43, 12, 76, t(
               "Beide Enden und der linke Rand sind heller als das Innenfeld. Selbst der kleinste Unterschied übertrifft alle acht versetzten Kontrollen.",

@@ -1,0 +1,10 @@
+{
+  "id": "034-rounding-235",
+  "window": "V078-235",
+  "channel": "pyramid",
+  "source": "research/review/runs/B078-232-3361b4008074b2fa.json",
+  "control": "research/survey/B078-232-rounding.json",
+  "note": "Die Gegenprobe zu Lektion 030 vergleicht auch die Nachbarlagen. Bei der Wiederholung des Formmaximums liefert 78,763° links 0,39920. Der eindeutig aus dem Linksblick rekonstruierte Winkel 78,76275634765625° liefert den gespeicherten Wert 0,39916. Im Stereomosaik bleibt der zentrale Wert 0,06897 gleich, sieben der 24 Nachbarwerte ändern sich.",
+  "limit": "Die Rundung beeinflusst die Abtastung an diesem Ort. Beide Varianten bleiben unter 0,65. Der Gegenblick darf niemals zur Wahl zwischen mehreren Ausgangslagen dienen.",
+  "nextTest": "Bei der nächsten Abweichung die ursprüngliche Lage ohne Zugriff auf das Gegenbild rekonstruieren. Bei mehrdeutiger Zuordnung oder verändertem Ausgangswert abbrechen und die Quelle separat prüfen."
+}

@@ -1,10 +1,12 @@
 """Fixed stereo comparisons may recover a unique pre-rounding left pose only."""
+import runpy
 import unittest
 from unittest.mock import patch
 
 import numpy as np
 
 from tools import pyramid_layers, survey_stereo as stereo
+from tools import survey_controls as controls, survey_grid as grid
 from tools.survey_grid import read, SURVEY
 
 
@@ -78,3 +80,49 @@ class StereoPrecision(unittest.TestCase):
         self.assertEqual(changed['evaluatedPose']['deg'], self.pose[3])
         self.assertEqual(changed['stereo']['central'], .06897)
         self.assertEqual(max(changed['stereo']['scores']), .19411)
+
+
+class SecondReview(unittest.TestCase):
+    def test_rounding_and_offsets(self):
+        proof = grid.read(grid.SURVEY/'B078-232-stereo.json')
+        record, = [r for r in proof['records'] if r['id'] == 'V078-235']
+        replay = grid.read(grid.SURVEY/'B078-232-rounding.json')
+        self.assertTrue(replay['exactPose'].items() <= record['evaluatedPose'].items())
+        self.assertNotEqual(replay['roundedLeft']['central'], record['left']['central'])
+        self.assertEqual(replay['roundedStereo']['central'], record['stereo']['central'])
+        scores = zip(replay['roundedStereo']['scores'], record['stereo']['scores'], strict=True)
+        self.assertEqual(sum(a != b for a,b in scores), 7)
+        context = grid.read(grid.SURVEY/'B078-232-context.json')
+        first = grid.read(grid.SURVEY/'B078-232-offsets.json')
+        notes = grid.read(grid.SURVEY/'B078-232-second.json')
+        self.assertEqual(context['visual'], grid.identity(notes['records']))
+        self.assertEqual(context['stereo'], first['stereo'])
+        self.assertEqual(context['records'].keys(), first['records'].keys())
+        for code,r in context['records'].items():
+            earlier = first['records'][code]
+            self.assertEqual(earlier['window'], r['window'])
+            self.assertNotEqual((earlier['x'], earlier['y']), (r['x'], r['y']))
+            if r['prediction']:
+                for k in ('dx','dy','nearby'):
+                    self.assertEqual(earlier['prediction'][k], r['prediction'][k])
+            else:
+                self.assertIsNone(earlier['prediction'])
+
+    def test_frozen_transfer_and_rotation_controls(self):
+        proof = grid.read(grid.SURVEY/'B078-232-stereo-transfer.json')
+        self.assertEqual(proof['pair'], dict(angles=[120, 159], km=[5.7, 3.375]))
+        self.assertEqual(len(proof['records']), 64)
+        self.assertEqual(controls.summarise(proof['records'], proof['template']), proof['regular'])
+        summary = runpy.run_path(str(grid.SURVEY/'B078-232-stereo-transfer.py'))['distribution']
+        self.assertEqual(proof['byLook']['StereoLook'], summary([r['stereo'] for r in proof['records']]))
+        turns = grid.read(grid.SURVEY/'B078-232-rotation.json')
+        self.assertTrue(turns['exploratory'])
+        self.assertEqual(proof['review'], turns['review'])
+        self.assertEqual(set(turns['records']), {'A3','A4'})
+        for row in turns['records'].values():
+            self.assertEqual([v['delta'] for v in row['rotations']], list(range(0, 180, 3)))
+            self.assertEqual(row['rotations'][0]['joint'], 0)
+            self.assertEqual(row['swapped']['km'], row['km'][::-1])
+            self.assertEqual(row['swapped']['angles'], row['angles'])
+            self.assertEqual(row['swapped']['joint'], 0)
+            self.assertEqual([v['delta'] for v in row['rotations'] if controls.repeat(v)], row['strict'])

@@ -221,6 +221,28 @@ def check_gallery(p, w, lang):
     expect(p.locator("#frame img")).to_have_attribute("src", right["image"])
     p.keyboard.press("Escape")
     expect(p.locator("#viewer")).to_be_hidden()
+    # The direct entry from the explorer must preserve chronology and the chosen look.
+    history = read(Path("research/review/runs/gallery/index.json"))["oldestFirst"]
+    last = [job for job in reversed(history) if job != "legacy"][:2]
+    assert [b["job"] for b in batches] == last and len(set(last)) == len(last)
+    if last:
+        expected = [r for r in rows if r["job"] in last]
+        assert p.goto(base+gallery+"?run=latest").ok
+        expect(p.locator("#run")).to_have_value("latest")
+        expect(cards).to_have_count(len(expected))
+        assert cards.evaluate_all("a=>a.map(x=>x.dataset.id)") == [r["id"] for r in expected]
+        newest = [r for r in expected if r["job"] == last[0]]
+        if newest:
+            target = next((r for r in newest if r.get("detail")), newest[0])
+            assert p.goto(base+gallery+"?run="+last[0]+"&image="+target["id"]).ok
+            expect(p.locator("#run")).to_have_value(last[0])
+            expect(cards).to_have_count(len(newest))
+            expect(p.locator("#viewer")).to_be_visible()
+            expect(p.locator("#frame img")).to_have_attribute("src",target["image"])
+            p.locator("#frame img").evaluate("img=>img.decode()")
+            expect(p.locator("#explanation .original")).to_have_text(target["note"])
+            expect(p.locator("#related details")).to_have_count(len(target["keys"]))
+            p.keyboard.press("Escape")
     print("Radar methods and gallery", lang, w, len(rows), flush=True)
 
 
@@ -843,6 +865,10 @@ def check_visual(p, w, de):
     measurements = read(Path("research/survey/B078-224-offsets.json"))["reviews"]["registered"]["records"]
     # The compact reader hides the catalogue. Use the same navigation as the findings tour.
     examples = {"1af7378d": "228", "97724c2c": "230"}
+    current = read(Path("research/survey/B078-232-offsets.json"))["records"]
+    second = read(Path("research/survey/B078-232-context.json"))["records"]
+    assert current.keys() == second.keys()
+    examples.update({code:item["window"][-3:] for code,item in current.items()})
     assert set(examples) <= {r["id"] for r in rows}
     for i, row in enumerate(rows):
         if i:
@@ -853,16 +879,23 @@ def check_visual(p, w, de):
         number = examples[code]
         check_priority(p, "visual:"+code)
         source = row["image"]
-        path = f"media/radar/B078-224-{number}.svg"
+        batch = "B078-232" if code in current else "B078-224"
+        path = f"media/radar/{batch}-{number}.svg"
         expect(panel.locator("img")).to_have_count(2)
         expect(panel.locator("img").first).to_have_attribute("src", source)
         expect(panel.locator("img").last).to_have_attribute("src", path)
         expect(panel.locator("a:has(img)").last).to_have_attribute("href", path)
         assert panel.locator("img").last.evaluate(
             "async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}") == [600, 300]
-        expect(panel.locator('a[href$="/survey/B078-224-registration.md"]')).to_have_count(1)
+        report = "B078-232.md" if code in current else "B078-224-registration.md"
+        expect(panel.locator(f'a[href$="/survey/{report}"]')).to_have_count(1)
+        if code in second and second[code]["image"]:
+            other = second[code]["image"].removeprefix("site/")
+            expect(panel.locator(f'a[href="{other}"]')).to_have_count(1)
+            assert Path("site", other).is_file()
         toggle = panel.get_by_role("button", name="Versatz anzeigen" if de else "Show offset")
-        prediction = measurements[code]["prediction"]
+        detail = current[code] if code in current else measurements[code]
+        prediction = detail["prediction"]
         if prediction is None:
             expect(toggle).to_have_count(0)
         else:
@@ -873,7 +906,7 @@ def check_visual(p, w, de):
             expect(layer).to_be_visible()
             xy = layer.locator("circle").evaluate_all(
                 "els => els.map(e=>[e.cx.baseVal.value-.5,e.cy.baseVal.value-.5])")
-            x, y = measurements[code]["x"], measurements[code]["y"]
+            x, y = detail["x"], detail["y"]
             u, v = x-min(1236,max(0,x-150)), y-min(468,max(0,y-150))
             assert xy == [[u,v],[300+u,v],[300+u+prediction["dx"],v+prediction["dy"]]]
             assert layer.evaluate("""s => {

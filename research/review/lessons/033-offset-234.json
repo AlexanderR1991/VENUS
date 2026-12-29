@@ -1,0 +1,10 @@
+{
+  "id": "033-offset-234",
+  "window": "V078-234",
+  "channel": "visual",
+  "source": "research/review/runs/B078-232-3361b4008074b2fa.json",
+  "control": "research/survey/B078-232-context.json",
+  "note": "Bei der Zweitsichtung liegt der Prüfpunkt am Knick 52,6 Pixel von der ersten Marke entfernt. Am Knick in V078-234 steigt die Korrelation mit StereoLook von −0,06653 auf +0,47675. Zwölf Umgebungsblöcke sagen einen Versatz von 43 Pixeln nach links und 12 nach unten voraus. Der stärkste Betrag unter acht versetzten Kontrollen ist 0,07665. Am Bogen in V078-238 gilt ein anderer Versatz von 32 nach links und 13 nach unten.",
+  "limit": "Nur zwei von fünf Markierungen erlauben den vollständigen Vergleich. Die Bilder waren schon sichtbar. Das Verfahren lässt die Zielfläche bei der Schätzung aus. Die Werte entscheiden weder über Bewegung noch Herkunft.",
+  "nextTest": "Für weitere Bögen die Vorhersage vor dem Öffnen des Stereobilds berechnen. Die Endpunkte einzeln testen und die lokale Vorhersage mit einer einheitlichen Verschiebung des ganzen Streifens vergleichen."
+}

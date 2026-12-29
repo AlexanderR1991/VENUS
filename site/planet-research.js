@@ -229,6 +229,25 @@ function researchRecords(data, lang, images) {
             a.append(image);
             box.append(a, links(["survey/B078-208.md", t("Bericht zu den acht Fenstern", "Survey report (German)")]));
           }
+          if (id === "V078-216" || id === "V078-219") {
+            const a = node("a"), image = node("img");
+            a.href = image.src = "media/radar/B078-216.png";
+            image.alt = t("Zwei Orte im Linksblick. Links die Schablone in V078-216, rechts die hellen Bänder im Feld V078-219 B2. Zum Vergrößern öffnen.",
+              "Two left-look locations. Template in V078-216 on the left, bright bands in V078-219 B2 on the right. Open to enlarge (German labels).");
+            image.width = 1416;
+            image.height = 810;
+            a.append(image);
+            box.append(node("p", t("Die Bildtafel vergleicht zwei Orte. Links siehst du die Formprüfung in V078-216, rechts den Richtungstest in V078-219 B2.",
+              "The panel compares two sites. The shape test in V078-216 is on the left and the directional test in V078-219 B2 on the right.")), a);
+          }
+          if (id === "V078-222") {
+            box.append(node("p", t("In einem eigenen Richtungstest änderten wir den zweiten Winkel um 3°. Feld B1 blieb bei 9 von 9 Ausschnitten, B3 fiel auf 0 von 9. Die Ausschnitte überlappen sich.",
+              "In a separate direction test we changed the second angle by 3°. B1 stayed at 9 of 9 crops, B3 fell to 0 of 9. The crops overlap.")));
+          }
+          if (["V078-216", "V078-219", "V078-222"].includes(id)) {
+            box.append(links(["survey/B078-216.md", t("Bericht zu den acht Fenstern", "Survey report (German)")],
+              ["survey/B078-216-transfer.json", t("Richtungsvergleiche", "Direction comparisons")]));
+          }
           box.append(links([s.source, t("Stereomessung", "Stereo measurements")]));
         }
         if (id.startsWith("LN04-")) {

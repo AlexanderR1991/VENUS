@@ -700,6 +700,10 @@ def check_book(p,w,lang,home):
     assert p.goto(home).ok
     assert p.locator("html").get_attribute("lang")==("de" if de else "en")
     expect(p.locator('.mast a[href="#aufbruch"]')).to_have_count(1)
+    vera=p.locator(".mast .brand + .vera-project")
+    expect(vera).to_be_visible()
+    expect(vera).to_have_accessible_name("a Vera Project")
+    expect(vera).to_have_attribute("href",f"https://alexanderr1991.github.io/Vera/{'de' if de else 'en'}/")
     chapters=["aufbruch","jelitto","human-computer","silizium","versuche","ausblick","register"]
     assert p.locator(", ".join("#"+c for c in chapters)).evaluate_all("els=>els.map(el=>el.id)")==chapters
     assert p.locator(".spine a").evaluate_all("links=>links.map(a=>a.hash.slice(1))")==[

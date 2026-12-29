@@ -45,29 +45,29 @@
   "history": "research/survey/history.json",
   "historicalEntries": 42,
   "standardArea": {
-    "windows": 116,
+    "windows": 124,
     "viewStates": {
-      "complete": 163,
+      "complete": 170,
       "not_scanned": 18,
       "fixed_only": 10,
-      "partial": 39,
+      "partial": 48,
       "no_data": 2
     },
-    "pairsWithSharedPixels": 86,
-    "attemptedPairs": 88,
-    "validPixels": 129689266,
-    "areaKm2": 729502,
-    "pairedAreaKm2": 535401,
-    "pairedTests": 839914,
+    "pairsWithSharedPixels": 94,
+    "attemptedPairs": 96,
+    "validPixels": 139110906,
+    "areaKm2": 782499,
+    "pairedAreaKm2": 578903,
+    "pairedTests": 872760,
     "pairPass": 0,
     "gridHits": 0,
     "standardHits": 3,
     "refineHits": 7,
     "refineConfirmed": 0,
-    "moduleTests": 35488849,
+    "moduleTests": 37419691,
     "moduleHits": 1,
     "moduleConfirmed": 0,
-    "percent": 0.15854859
+    "percent": 0.1700668
   },
   "legacy": {
     "windows": 92,
@@ -93,24 +93,24 @@
     "moduleConfirmed": 0
   },
   "canonical": {
-    "windows": 24,
+    "windows": 32,
     "viewStates": {
-      "complete": 34,
+      "complete": 41,
       "no_data": 2,
-      "partial": 12
+      "partial": 21
     },
-    "pairsWithSharedPixels": 22,
-    "attemptedPairs": 24,
-    "validPixels": 28207853,
-    "areaKm2": 158669,
-    "pairedAreaKm2": 131415,
-    "pairedTests": 217849,
+    "pairsWithSharedPixels": 30,
+    "attemptedPairs": 32,
+    "validPixels": 37629493,
+    "areaKm2": 211666,
+    "pairedAreaKm2": 174917,
+    "pairedTests": 250695,
     "pairPass": 0,
     "gridHits": 0,
     "standardHits": 0,
     "refineHits": 0,
     "refineConfirmed": 0,
-    "moduleTests": 9285836,
+    "moduleTests": 11216678,
     "moduleHits": 0,
     "moduleConfirmed": 0
   },
@@ -118,95 +118,96 @@
   "previousEpochs": [],
   "canonicalPlan": {
     "jobs": 8713,
-    "completedJobs": 3,
-    "pendingJobs": 8710,
+    "completedJobs": 4,
+    "pendingJobs": 8709,
     "tiles": 68627,
-    "completedTiles": 24,
-    "remainingTiles": 68603,
+    "completedTiles": 32,
+    "remainingTiles": 68595,
     "completed": [
       "B078-168",
       "B078-176",
-      "B078-184"
+      "B078-184",
+      "B078-192"
     ],
     "next": {
-      "job": "B078-192",
+      "job": "B078-200",
       "epoch": "8ebeed49bc341d4932e2356798ac260d6375090e8650dcf59d71e68d9d353bfc",
       "windows": [
         {
-          "id": "V078-192",
+          "id": "V078-200",
           "window": [
-            391872,
+            408200,
             59904,
             2041,
             768
           ]
         },
         {
-          "id": "V078-193",
+          "id": "V078-201",
           "window": [
-            393913,
+            410241,
             59904,
             2041,
             768
           ]
         },
         {
-          "id": "V078-194",
+          "id": "V078-202",
           "window": [
-            395954,
+            412282,
             59904,
             2041,
             768
           ]
         },
         {
-          "id": "V078-195",
+          "id": "V078-203",
           "window": [
-            397995,
+            414323,
             59904,
             2041,
             768
           ]
         },
         {
-          "id": "V078-196",
+          "id": "V078-204",
           "window": [
-            400036,
+            416364,
             59904,
             2041,
             768
           ]
         },
         {
-          "id": "V078-197",
+          "id": "V078-205",
           "window": [
-            402077,
+            418405,
             59904,
             2041,
             768
           ]
         },
         {
-          "id": "V078-198",
+          "id": "V078-206",
           "window": [
-            404118,
+            420446,
             59904,
             2041,
             768
           ]
         },
         {
-          "id": "V078-199",
+          "id": "V078-207",
           "window": [
-            406159,
+            422487,
             59904,
             2041,
             768
           ]
         }
       ],
-      "run": "python -m tools.survey_worker B078-192 --download --jobs 2",
-      "check": "python -m tools.survey_worker B078-192 --check --jobs 2"
+      "run": "python -m tools.survey_worker B078-200 --download --jobs 2",
+      "check": "python -m tools.survey_worker B078-200 --check --jobs 2"
     }
   },
   "evidenceSHA256": {
@@ -231,9 +232,10 @@
     "research/survey/runs/B078-168-8ebeed49bc341d49.json": "bc548c5b1737bfc939f3c880623284f81e45296346e4bbbcd03b645093e95548",
     "research/survey/runs/B078-176-8ebeed49bc341d49.json": "d0357eaa284b97c7bd65d91091a427fe88f9d3d23b3c5485b98df1d35e23f724",
     "research/survey/runs/B078-184-8ebeed49bc341d49.json": "476218f7cb5e6012f1e945b1b682d41afc14ee8fa72b795237386fa375909c57",
+    "research/survey/runs/B078-192-8ebeed49bc341d49.json": "71fba57d34f0f2fbe04a2bbc11a39cffcf144d629978989cd72c025ac3cbc701",
     "research/survey/single-replay.json": "07c6a5e2f77ff3ef47acf40cc897ba6f67493063871aa17c44dfd08848e1bc3c"
   },
-  "ledgerSHA256": "238c4e0b2bd2aa9b06fd410c38f5cbeec4e18f0636840886408b82599abc9198",
+  "ledgerSHA256": "ebae840de52f50b1f74db714d762d8281268892929b40895f7eef047c5f9085f",
   "limitations": [
     "Grid jobs tile the Left/Right FMAP product only. The poles extend beyond it.",
     "Completion records an attempted input, not full detection at every scale.",

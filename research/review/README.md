@@ -67,6 +67,14 @@ Die [Tafel](../../tools/survey_examples.py) zeigt registrierte Messraster mit ei
 
 **Lege die Vorhersage vor der Suche fest.** Im gleichen Gebiet bestehen drei frei gewählte Richtungspaare jeweils neun Ausschnitte. Bei der Übertragung der zwei vorab gewählten Paare aus Maxwell und Artemis schafft das keines der 64 Felder. Speichere beide Antworten getrennt und prüfe die [Ausgangsparameter](../survey/B078-208-plan.md), bevor du das nächste Gebiet öffnest.
 
+## 8 · Wie viel sagt ein Winkel über die Wiederholung aus?
+
+![Ausschnitt mit der stärksten Formschablone aus V078-216 und das Richtungsfeld V078-219 B2 im Vergleich](../../site/media/radar/B078-216.png)
+
+**Folge rechts den hellen Bändern.** Der obere Bildteil zeigt ausgeprägte Helligkeitswechsel. Wo erkennst du eine Kreuzung? Für das Verschiebungspaar aus diesem Feld bestehen alle neun Ausschnitte. In den sieben anderen Feldern desselben Fensters besteht kein einziger. Im weiter entfernten V078-222 B2 bestehen sechs. Ein Richtungswert beschreibt das ganze Feld.
+
+**Tausche nur eine Größe.** Die Felder B1 und B3 in V078-222 haben fast dieselben Winkel. Lass in jedem Feld beide Abstände unverändert und vertausche die zweiten Winkel 129° und 132°. Welche Vorhersage machst du vor dem Blick auf die [Messwerte](../survey/B078-216.md)? Der [Gegenversuch](lessons/010-lags-222.json) trennt die Empfindlichkeit gegenüber dem Winkel von der gegenüber den Abständen.
+
 ## Ein neues Muster erproben
 
 Vermutest du etwa zwei konzentrische Bögen? Lege Mittelpunktstoleranz und Radienverhältnis vorab fest. Vergleiche mit versetzten Mittelpunkten. Prüfe an einem unberührten Ort, ob der zweite Bogen dort liegt, wo der erste ihn vorhersagt. Teste bekannte Beispiele, Täuschungen und Lücken. Dokumentiere Quelle, Version, Lage, alle getesteten Varianten und gescheiterte Übertragungen. Trenne im Bericht **sichtbares Merkmal**, **Messwert**, **mögliche Erklärung** und **nächste Gegenprobe**. Ein hoher Bildwert allein klärt die Herkunft nicht.

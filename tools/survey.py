@@ -228,7 +228,7 @@ def products():
     proof.update(['research/survey/'+s for s in (
         'history.json', 'A19.md', 'alpha.json', 'band-seams.json', 'B078-200-seams.json')])
     proof.update(p.relative_to(ROOT).as_posix()
-                 for suffix in ('-controls.json', '-stereo.json', '-plan.md')
+                 for suffix in ('-controls.json', '-stereo.json', '-plan.md', '-transfer.json')
                  for p in SURVEY.glob('B???-???'+suffix))
     proof.update('research/paired/'+s+'.json' for s in LEGACY)
     proof.update(['atlas/sources.json','research/structure/stereo.json','research/paired/T13.json'])

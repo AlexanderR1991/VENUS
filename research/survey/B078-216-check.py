@@ -1,0 +1,69 @@
+"""Reproduce the B078-216 follow-up after survey_worker and survey_stereo."""
+import cv2 as cv
+import numpy as np
+
+from tools import survey_directions as dr, survey_grid as grid, survey_stereo
+from tools.edge_trial import load_strip
+from tools.pyramid_survey import CACHE
+
+JOB = 'B078-216'
+BASE = grid.SURVEY/'runs/B078-216-8ebeed49bc341d49.json'
+REVIEW = grid.ROOT/'research/review/runs/B078-216-3361b4008074b2fa.json'
+OUTPUT = grid.SURVEY/'B078-216-transfer.json'
+
+
+def field_table(raw):
+    a = dr._resize(raw, 1536)
+    return {f'{letter}{i+1}': a[j*384:(j+1)*384, i*384:(i+1)*384]
+            for j, letter in enumerate('AB') for i in range(4)}
+
+
+def calculate():
+    cv.setNumThreads(1)
+    base, review = grid.read(BASE), grid.read(REVIEW)
+    grid.validate(base, grid.version())
+    if grid.identity(review['records']) != review['payload_sha256']:
+        raise ValueError('Review mismatch')
+    tiles = [r['tile'] for r in base['records']]
+    # The planned joint test requires a valid standard pair in each window.
+    if any(r['standard'][k]['counts']['paired']['best'] is not None
+           for r in base['records'] for k in grid.LOOKS):
+        raise ValueError('New paired data available. Revisit B078-216-plan.md.')
+    shifts = [dict(id=t['id'], centre=None, offsets=[]) for t in tiles]
+    stereo = survey_stereo.run(JOB)
+    if stereo != grid.read(grid.SURVEY/'B078-216-stereo.json'):
+        raise ValueError('Changed stereo measurements')
+    strip = survey_stereo.stereolook(JOB, stereo['window'], False)
+    left, hits = {}, []
+    for i, (tile, record) in enumerate(zip(tiles, review['records'], strict=True)):
+        key = tile['id']
+        raw = load_strip(CACHE/(key+'-Left.png'), dict(window=tile['window'], sha256=tile['Left']))
+        left.update({key+'-'+k: a for k, a in field_table(raw).items()})
+        fields = field_table(strip[:, 2041*i:2041*(i+1)])
+        for hit in record['views']['Left']['directions']['hits']:
+            f = fields[hit['field']]
+            result = dr.fixed(f, hit) if dr._valid(f) else None
+            hits.append(dict(source=key+'-'+hit['field'], angles=hit['angles'], km=hit['km'],
+                             stereoValid=int(np.count_nonzero(f)), stereo=result))
+    for hit in hits:
+        checks = {k: dr.fixed(a, hit) if dr._valid(a) else None for k, a in left.items()}
+        if checks[hit['source']]['joint'] != 9:
+            raise ValueError('Original field not reproduced')
+        hit['left'] = checks
+    # After seeing the two failures, exchange only one variable at a time.
+    by_key = {h['source']: h for h in hits}
+    swaps = []
+    for key, other in [('V078-222-B1', 'V078-222-B3'), ('V078-222-B3', 'V078-222-B1')]:
+        for angles, km in [(key, key), (other, key), (key, other), (other, other)]:
+            pattern = dict(angles=by_key[angles]['angles'], km=by_key[km]['km'])
+            swaps.append(dict(target=key, anglesFrom=angles, distancesFrom=km,
+                              **pattern, **dr.fixed(left[key], pattern)))
+    return dict(job=JOB, source=REVIEW.relative_to(grid.ROOT).as_posix(),
+                payload_sha256=review['payload_sha256'], directions=hits, swaps=swaps,
+                plannedShifts=shifts)
+
+
+if __name__ == '__main__':
+    if calculate() != grid.read(OUTPUT):
+        raise SystemExit('Changed transfer measurements')
+    print(JOB, 'coverage, stereo, fixed comparisons and swaps match')

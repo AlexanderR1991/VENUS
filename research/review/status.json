@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 119,
-  "questionsSHA256": "438cb85b8d5e6c907ca842d4f9bf64a3acd0c887b6d5388c8f775094d54c3a04",
+  "questionCount": 126,
+  "questionsSHA256": "fc6717c1c9296e3a982b271d54d1b7f158199e890d141070fb6e04591ac96268",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 140,
-    "views": 250,
+    "windows": 148,
+    "views": 258,
     "pairedTests": 966043,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 101,
+    "nine": 108,
     "reverseNine": 6,
-    "reverseMissing": 19,
+    "reverseMissing": 26,
     "localRepeat": 1,
-    "standardTests": 1101040,
+    "standardTests": 1104539,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 40495007,
+    "moduleTests": 40654050,
     "moduleHits": 1,
-    "localPoses": 1593429,
-    "sideTests": 51390,
-    "fields": 1949,
-    "valid": 1679,
-    "eligible": 721,
+    "localPoses": 1593861,
+    "sideTests": 51567,
+    "fields": 2013,
+    "valid": 1743,
+    "eligible": 753,
     "reverseJoint0to9": [
       50,
       11,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 8724160,
+        "tested": 9026752,
         "available": 208,
         "positive": 0
       },
       "dark": {
-        "tested": 8724160,
+        "tested": 9026752,
         "available": 211,
         "positive": 11
       },
       "junction": {
-        "tested": 8724160,
+        "tested": 9026752,
         "available": 205,
         "positive": 0
       }
@@ -489,6 +489,64 @@
         },
         "reverseNineFields": 0
       }
+    },
+    {
+      "job": "B078-216",
+      "source": "research/review/runs/B078-216-3361b4008074b2fa.json",
+      "digest": "a875ddddcfa3ae25462629a73d1c98ecb0d93263eda78ea27b3d42b65070a943",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 7,
+        "reverseNine": 0,
+        "reverseMissing": 7,
+        "localRepeat": 0,
+        "standardTests": 3499,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 159043,
+        "moduleHits": 0,
+        "localPoses": 432,
+        "sideTests": 177,
+        "fields": 64,
+        "valid": 64,
+        "eligible": 32,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
     }
   ],
   "archive": [],
@@ -576,6 +634,16 @@
       "note": "Die 1,50-km-Schablone erreicht links 0,60 und im Stereomosaik bei fester Lage 0,00. Der höchste Stereowert der 25 Lagen ist 0,08995.",
       "limit": "Links bleibt der Höchstwert unter 0,65. Ein messbarer Nullwert im Stereomosaik hat eine andere Bedeutung als die fehlenden Daten in V078-208, V078-209 und V078-215 an den jeweiligen Prüfstellen.",
       "nextTest": "Bei weiteren einseitigen Maxima die Abdeckung am exakten Ort prüfen. Den Nullwert und fehlende Messungen getrennt speichern."
+    },
+    {
+      "id": "010-lags-222",
+      "window": "V078-222",
+      "channel": "directions",
+      "source": "research/review/runs/B078-216-3361b4008074b2fa.json",
+      "control": "research/survey/B078-216-transfer.json",
+      "note": "B1 und B3 zeigen im Linksblick jeweils 24° und zusätzlich 132° bzw. 129°. Lokal bestehen beide mit 9/9. Beim Tausch nur der Winkel hält B1 mit 9/9, B3 fällt auf 0/9. Der Tausch nur der Abstände ergibt 1/9 und 0/9. Beim vollständigen Tausch erreichen beide 0/9.",
+      "limit": "Nachträgliche Prüfung zweier ausgewählter Felder mit überlappenden Ausschnitten. Die Winkelempfindlichkeit ist hier ortsabhängig. Rechts fehlen Daten, im Stereomosaik sind beide Felder unvollständig.",
+      "nextTest": "An einem vorab festgelegten weiteren Fenster mit ähnlichen Winkeln für jedes Paar den zweiten Winkel um ±3° ändern. Die Abstände festhalten und beide Ganzfeldfilter sowie die neun Ausschnitte vergleichen."
     }
   ]
 }

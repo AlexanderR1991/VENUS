@@ -38,16 +38,29 @@ class TestNorthSources(unittest.TestCase):
 
     def test_before_suppression(self):
         original = read_json(FOLDER/'run.json')['scenes'][2:]
-        pairs = read_json(FOLDER/'paired.json')
+        from tools.pyramid_north_pairs import PAIRED, catalogue
+        report = read_json(PAIRED/'lada-north-run.json')
+        self.assertEqual(report['thresholds'], read_json(FOLDER/'run.json')['thresholds'])
+        self.assertEqual(read_json(PAIRED/'lada-north.json'), catalogue(original))
+        pairs = report['records']
+        covered = 0
         self.assertEqual(len(pairs), N)
         for r, p in zip(original, pairs):
             self.assertEqual((r['id'], r['group']), (p['id'], p['group']))
             self.assertLessEqual(p['shared_pixels'], min(r['counts']['valid'], r['opposite_valid']))
-            right = p['right']['counts']
+            self.assertEqual(p['shape'], r['shape'])
+            left = p['Left']['counts'].copy()
+            left_pairs = left.pop('paired')
+            self.assertEqual(left, r['counts'])
+            self.assertEqual(p['Left']['hits'], r['hits'])
+            right = p['Right']['counts']
+            union = left['valid'] + right['valid'] - p['shared_pixels']
+            self.assertLessEqual(union, left['pixels'])
+            covered += union
             self.assertEqual(right['valid'], r['opposite_valid'])
-            self.assertEqual(len(p['right']['hits']),
+            self.assertEqual(len(p['Right']['hits']),
                              right['pyramid']['retained'] + right['grid']['retained'])
-            for counts, joint in [(r['counts'], p['left_pairs']), (right, right['paired'])]:
+            for counts, joint in [(r['counts'], left_pairs), (right, right['paired'])]:
                 self.assertEqual(joint['tested']+joint['missing'], counts['pyramid']['tested'])
                 self.assertLessEqual(joint['passed'], joint['tested'])
                 best = joint['best']
@@ -58,3 +71,4 @@ class TestNorthSources(unittest.TestCase):
                     self.assertEqual(best['score'], min(best['primary']['score'],
                                                         best['opposite']['score']))
                     self.assertEqual(best['score'] >= LIMIT, joint['passed'] > 0)
+        self.assertEqual(covered, 18874008)

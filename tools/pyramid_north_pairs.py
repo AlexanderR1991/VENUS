@@ -9,6 +9,14 @@ from tools.pyramid_north import FOLDER, LOOKS, bounds, mask_seams, metric, new_v
 from tools.pyramid_pairs import direction
 
 
+PAIRED = FOLDER.parents[1]/'paired'
+
+
+def catalogue(records):
+    return [dict(id=r['id'], window=r['window'], Left=r['sha256'][0], Right=r['sha256'][1])
+            for r in records if r['group'] != 'known']
+
+
 def compare(download=False):
     cv.setNumThreads(1)
     first = {s['id']: s for s in read_json(FOLDER/'run.json')['scenes']}
@@ -22,14 +30,13 @@ def compare(download=False):
         for look, primary, other in zip(LOOKS, (a, b), (b, a)):
             record = direction(primary, other, tile)
             if look == 'Left':
-                # Archive only new information. The original counts and hits are in run.json.
+                # Verify the original search before adding the paired diagnostics.
                 counts = record['counts'].copy()
-                pair = counts.pop('paired')
+                counts.pop('paired')
                 if counts != old['counts'] or record['hits'] != old['hits']:
                     raise ValueError(f'First search changed at {key}')
-                result['left_pairs'] = pair
-            else:
-                result['right'] = record
+            result[look] = record
+        result['shape'] = list(a.shape)
         yield result
 
 
@@ -37,6 +44,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--download', action='store_true')
     rows = list(compare(parser.parse_args().download))
-    if rows != read_json(FOLDER/'paired.json'):
+    first = read_json(FOLDER/'run.json')
+    if catalogue(first['scenes']) != read_json(PAIRED/'lada-north.json'):
+        raise SystemExit('Catalogue verification failed')
+    report = dict(group='lada-north', thresholds=first['thresholds'], records=rows)
+    if report != read_json(PAIRED/'lada-north-run.json'):
         raise SystemExit('Pair verification failed')
     print('Verified', len(rows), 'fields in both directions')

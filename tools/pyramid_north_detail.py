@@ -17,9 +17,9 @@ def find_hit(label):
     if label == 'L':
         hit, = report['hits']
     else:
-        fields = read_json(FOLDER/'paired.json')
+        fields = read_json(FOLDER.parents[1]/'paired/lada-north-run.json')['records']
         scene, = [s for s in fields if s['id'] == 'LN04']
-        hit = dict(scene=scene['id'], **scene['right']['hits'][int(label[1])-1])
+        hit = dict(scene=scene['id'], **scene['Right']['hits'][int(label[1])-1])
     field, = [s for s in report['scenes'] if s['id'] == 'LN04']
     x0, y0 = ORIGINS[label]
     if not (abs((hit['x']+.5)*W/1536 - x0-96) <= 1 and abs(hit['y']+.5 - y0-56) <= 1):

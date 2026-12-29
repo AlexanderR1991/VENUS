@@ -32,6 +32,10 @@ STRIPS = {**BANDS, **FOLLOWUP}
 LOOKS = ('Left', 'Right')
 
 
+def series_folder(group):
+    return 'four-strips' if group in FOLLOWUP else 'two-strips'
+
+
 def layout(group):
     prefix, x, y, width, _ = STRIPS[group]
     return [dict(id=f'{prefix}{i+1:02}', window=[x+i*width, y, width, 768])
@@ -125,12 +129,16 @@ def offset_scores(grids, pose):
                               for y in (-step, 0, step) for x in (-step, 0, step) if x or y])
 
 
+def strongest(rows):
+    return max(((r['id'], look, p) for r in rows for look in LOOKS
+                if (p := r[look]['counts']['paired']['best'])),
+               key=lambda item: item[2]['score'], default=None)
+
+
 def neighbourhoods(tiles, records):
     """Diagnose the strongest common pose and all single-view pyramid hits."""
-    strongest = max(((r['id'], look, p) for r in records for look in LOOKS
-                     if (p := r[look]['counts']['paired']['best'])),
-                    key=lambda item: item[2]['score'], default=None)
-    targets = [('pair', *strongest)] if strongest else []
+    peak = strongest(records)
+    targets = [('pair', *peak)] if peak else []
     targets.extend(('single', r['id'], k, p) for r in records for k in LOOKS
                    for p in r[k]['hits'] if p['kind'] == 'pyramid')
     by_id = {t['id']: t for t in tiles}
@@ -158,7 +166,7 @@ def survey(group, download=False, jobs=1):
             records.append(record)
             extras.append(extra)
     edges = seams(tiles, CACHE)
-    folder = 'four-strips/' if group in FOLLOWUP else 'two-strips/'
+    folder = series_folder(group)+'/'
     result = {
         group+'.json': tiles,
         group+'-run.json': dict(group=group, thresholds=dict(pyramid=LIMIT, grid=GRID_LIMIT),

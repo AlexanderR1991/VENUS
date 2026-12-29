@@ -59,7 +59,8 @@ class DualViewTest(unittest.TestCase):
     def test_reports(self):
         seen = {s['id'] for s in read_json(FOLDER.parent/'layers/run.json')['scenes']}
         for group, n in [('tellus', 24), ('artemis', 32), ('nasa', 9),
-                         ('north10', 16), ('equator', 16)]:
+                         ('north10', 16), ('equator', 16), ('north20', 16),
+                         ('south25', 16), ('north50', 16), ('south45', 16)]:
             records = read_json(FOLDER/(group+'-run.json'))['records']
             tiles = read_json(FOLDER/(group+'.json'))
             self.assertEqual(len(records), n)

@@ -41,13 +41,15 @@ function researchRecords(data, lang, images) {
   for (const row of data.pyramid || []) {
     const {id, look, score, opposite, side, source} = row;
     const north = id.startsWith("LN");
-    const area = north ? t("Lada Nord", "Lada North") :
+    const band = /^(N20|S25|N50|S45)-/.exec(id)?.[1];
+    const area = band ? band.slice(1) + "° " + (band[0] === "N" ? t("Nord","North") : t("Süd","South")) :
+      north ? t("Lada Nord", "Lada North") :
       id.startsWith("LADA-") ? "Lada Terra" :
       /^T\d/.test(id) ? "Tellus" : /^A\d/.test(id) ? "Artemis" :
       id.startsWith("N10-") ? t("10,5° Nord", "10.5° North") :
       id.startsWith("EQ-") ? t("Äquator", "Equator") :
       regions.get(id) || regions.get(id.split("-")[0]) || "FMAP";
-    const method = north ? "layers/lada-north" :
+    const method = band ? "paired/four-strips" : north ? "layers/lada-north" :
       /^(N10|EQ)-/.test(id) ? "paired/two-strips" :
       source.startsWith("research/paired/") ? "paired" : "layers";
     const hit = score >= 0.65;

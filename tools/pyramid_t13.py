@@ -20,29 +20,37 @@ DIGEST = '58ebb64e6d6575b511dca8877b374e47d3f25ccf92fbd3a35767b44d13fe43e0'
 STEREO_WINDOW = [377379, 51866, 2005, 156]
 
 
+def stereo_bytes(window):
+    """Fetch a rectangular window from the verified USGS StereoLook grid."""
+    x, y, w, h = window
+    if not (0 <= x < x+w <= 506928 and 0 <= y < y+h <= 173307):
+        raise ValueError('Invalid stereo window')
+    header, tag = subset(URL, 0, 8388608, ETAG)
+    with tifffile.TiffFile(io.BytesIO(header)) as f:
+        p = f.pages[0]
+        tags = p.geotiff_tags
+        if (tag != ETAG or p.rowsperstrip != 1 or p.dtype != np.uint8
+                or p.compression != 1 or p.shape != (173307, 506928)
+                or tuple(tags['ModelPixelScale'][:2]) != (75, 75)
+                or tuple(tags['ModelTiepoint'][3:5]) != (-19009775.9367, 8138891.6025)):
+            raise ValueError('Different stereo raster')
+        starts = p.dataoffsets[y:y+h]
+
+    def read_row(start):
+        row, version = subset(URL, start+x, w, ETAG)
+        if version != ETAG or len(row) != w:
+            raise ValueError('Changed stereo row')
+        return row
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        return b''.join(pool.map(read_row, starts))
+
+
 def stereo(download=False):
     path = CACHE/'T13-stereo.raw'
-    x, y, w, h = STEREO_WINDOW
+    _, _, w, h = STEREO_WINDOW
     if download and not path.exists():
-        header, tag = subset(URL, 0, 8388608, ETAG)
-        with tifffile.TiffFile(io.BytesIO(header)) as f:
-            p = f.pages[0]
-            tags = p.geotiff_tags
-            if (tag != ETAG or p.rowsperstrip != 1 or p.dtype != np.uint8
-                    or p.compression != 1 or p.shape != (173307, 506928)
-                    or tuple(tags['ModelPixelScale'][:2]) != (75, 75)
-                    or tuple(tags['ModelTiepoint'][3:5]) != (-19009775.9367, 8138891.6025)):
-                raise ValueError('Different stereo raster')
-            starts = p.dataoffsets[y:y+h]
-
-        def read_row(start):
-            row, version = subset(URL, start+x, w, ETAG)
-            if version != ETAG or len(row) != w:
-                raise ValueError('Changed stereo row')
-            return row
-
-        with ThreadPoolExecutor(max_workers=5) as pool:
-            data = b''.join(pool.map(read_row, starts))
+        data = stereo_bytes(STEREO_WINDOW)
         if hashlib.sha256(data).hexdigest() != DIGEST:
             raise ValueError('Stereo download mismatch')
         CACHE.mkdir(parents=True, exist_ok=True)

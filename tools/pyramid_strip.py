@@ -112,7 +112,8 @@ def run(tiles, cache):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("group", choices=["artemis", "tellus", "north10", "equator"])
+    parser.add_argument("group", choices=["artemis", "tellus", "north10", "equator",
+                                          "north20", "south25", "north50", "south45"])
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.out.exists():

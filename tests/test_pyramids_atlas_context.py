@@ -35,7 +35,8 @@ class AtlasTest(unittest.TestCase):
         return [v for k, v in self.points.items() if suffix.fullmatch(k)]
 
     def test_bidirectional_maximum(self):
-        for group in ("artemis", "tellus", "north10", "equator"):
+        for group in ("artemis", "tellus", "north10", "equator",
+                      "north20", "south25", "north50", "south45"):
             for row in read(ROOT / f"research/paired/{group}-run.json")["records"]:
                 points = self.points_in(row["id"])
                 count = sum(h["kind"] == "pyramid" for look in ("Left", "Right")

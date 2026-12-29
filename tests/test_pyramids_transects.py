@@ -1,23 +1,23 @@
-"""Offline checks for the two fixed FMAP transects, counterlooks and controls."""
+"""Offline checks for the fixed FMAP transects, counterlooks and controls."""
 import unittest
 
 from tools.edge_trial import read_json
-from tools.pyramid_comparison import strongest
-from tools.pyramid_transects import (BANDS, FOLDER, FOUR_FACE_MIN, LIMIT, LOOKS,
-                                     SIDE_LIMIT, compare_result, fixed_pose, layout)
+from tools.pyramid_transects import (STRIPS, FOLDER, FOUR_FACE_MIN, LIMIT, LOOKS,
+                                     SIDE_LIMIT, compare_result, fixed_pose, layout,
+                                     series_folder, strongest)
 from tools.planet_context import templates
 
 
 class Transects(unittest.TestCase):
     def test_registered_sections(self):
-        for group in BANDS:
+        for group in STRIPS:
             tiles = read_json(FOLDER / (group+'.json'))
             records = read_json(FOLDER / (group+'-run.json'))['records']
             self.assertEqual(layout(group), [dict(id=t['id'], window=t['window']) for t in tiles])
             for t in tiles:
                 for look in LOOKS:
                     self.assertRegex(t[look], r'^[0-9a-f]{64}$')
-            edges = read_json(FOLDER / 'two-strips' / (group+'-seams.json'))
+            edges = read_json(FOLDER / series_folder(group) / (group+'-seams.json'))
             self.assertEqual(edges['sourceWindows'], tiles)
             self.assertEqual(edges['threshold'], LIMIT)
             self.assertEqual([e['windows'] for e in edges['records']],
@@ -28,13 +28,14 @@ class Transects(unittest.TestCase):
                     p = edge['best']
                     self.assertEqual(min(p['left'], p['right']), p['score'])
                     self.assertEqual(p['score'] >= LIMIT, bool(edge['hits']))
-            expected = ('N10-14', .42983) if group == 'north10' else ('EQ-11', .4)
-            key, _, pose = strongest(records)
-            self.assertEqual((key, pose['score']), expected)
+            expected = {'north10': ('N10-14', .42983), 'equator': ('EQ-11', .4)}
+            if group in expected:
+                key, _, pose = strongest(records)
+                self.assertEqual((key, pose['score']), expected[group])
 
     def test_controls_and_secondary_seams(self):
-        for group in BANDS:
-            extra = read_json(FOLDER / 'two-strips' / (group+'-extra.json'))
+        for group in STRIPS:
+            extra = read_json(FOLDER / series_folder(group) / (group+'-extra.json'))
             self.assertEqual((extra['threshold'], extra['secondary']), (SIDE_LIMIT, FOUR_FACE_MIN))
             self.assertEqual([r['id'] for r in extra['records']], [t['id'] for t in layout(group)])
             for i, row in enumerate(extra['records'], 1):
@@ -55,7 +56,7 @@ class Transects(unittest.TestCase):
                 if 'controls' not in row:
                     continue
                 controls = row['controls']
-                self.assertEqual(controls['seed'], BANDS[group][-1]+i)
+                self.assertEqual(controls['seed'], STRIPS[group][-1]+i)
                 for size in ('small', 'regular'):
                     self.assertEqual(set(controls[size]), {'A', 'B', 'two_tone'})
                     for trial in controls[size].values():

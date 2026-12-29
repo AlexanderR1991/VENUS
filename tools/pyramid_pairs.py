@@ -98,7 +98,8 @@ def run(group, download=False, jobs=1):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('group', choices=['tellus', 'artemis', 'north10', 'equator', 'nasa'])
+    parser.add_argument('group', choices=['tellus', 'artemis', 'north10', 'equator',
+                                         'north20', 'south25', 'north50', 'south45', 'nasa'])
     parser.add_argument('--download', action='store_true', help='Fetch missing files into cache/layers')
     parser.add_argument('--jobs', type=int, default=1, help='Parallel FMAP pairs')
     parser.add_argument('--out', type=Path, required=True)

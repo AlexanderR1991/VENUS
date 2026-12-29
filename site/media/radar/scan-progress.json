@@ -1,15 +1,19 @@
 {
   "method": "pyramid-grid-v1",
-  "windows": 116,
-  "validPixels": 129809551,
-  "areaKm2": 730179,
+  "windows": 180,
+  "validPixels": 199067627,
+  "areaKm2": 1119755,
   "surfaceKm2": 460112646,
-  "percent": 0.15869564,
+  "percent": 0.24336549,
   "reports": [
     "research/layers/run.json",
     "research/paired/artemis-run.json",
     "research/paired/equator-run.json",
     "research/paired/north10-run.json",
+    "research/paired/north20-run.json",
+    "research/paired/north50-run.json",
+    "research/paired/south25-run.json",
+    "research/paired/south45-run.json",
     "research/paired/tellus-run.json"
   ]
 }

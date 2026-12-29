@@ -1,10 +1,10 @@
 {
   "method": "pyramid-grid-v1",
-  "windows": 148,
-  "validPixels": 167329715,
-  "areaKm2": 941230,
+  "windows": 156,
+  "validPixels": 176696480,
+  "areaKm2": 993918,
   "surfaceKm2": 460112646,
-  "percent": 0.20456505,
+  "percent": 0.21601617,
   "reports": [
     "research/layers/run.json",
     "research/paired/artemis-run.json",
@@ -14,27 +14,27 @@
   ],
   "review": {
     "epoch": "3361b4008074b2facb30072c3f5c57ddfa1c616cd9ed5ff925f79f3d5e9a4d68",
-    "windows": 148,
-    "views": 258,
+    "windows": 156,
+    "views": 266,
     "pairedTests": 966043,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 108,
+    "nine": 112,
     "reverseNine": 6,
-    "reverseMissing": 26,
+    "reverseMissing": 30,
     "localRepeat": 1,
-    "standardTests": 1104539,
+    "standardTests": 1109184,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 40654050,
+    "moduleTests": 40852885,
     "moduleHits": 1,
-    "localPoses": 1593861,
-    "sideTests": 51567,
-    "fields": 2013,
-    "valid": 1743,
-    "eligible": 753,
+    "localPoses": 1594617,
+    "sideTests": 51811,
+    "fields": 2077,
+    "valid": 1805,
+    "eligible": 780,
     "reverseJoint0to9": [
       50,
       11,
@@ -49,17 +49,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 9026752,
+        "tested": 9325252,
         "available": 208,
         "positive": 0
       },
       "dark": {
-        "tested": 9026752,
+        "tested": 9325252,
         "available": 211,
         "positive": 11
       },
       "junction": {
-        "tested": 9026752,
+        "tested": 9325252,
         "available": 205,
         "positive": 0
       }
@@ -67,12 +67,12 @@
     "reverseNineFields": 5
   },
   "visual": {
-    "windows": 148,
-    "views": 258,
+    "windows": 156,
+    "views": 266,
     "comparisons": 208,
-    "alerts": 32,
-    "alertWindows": 27,
-    "patches": 1774,
+    "alerts": 36,
+    "alertWindows": 31,
+    "patches": 1836,
     "addedAreaKm2": 0
   }
 }

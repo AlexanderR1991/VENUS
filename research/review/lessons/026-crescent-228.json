@@ -1,0 +1,10 @@
+{
+  "id": "026-crescent-228",
+  "window": "V078-228",
+  "channel": "visual",
+  "source": "research/review/runs/B078-224-3361b4008074b2fa.json",
+  "control": "research/survey/B078-224-context.json",
+  "note": "An der hellen Sichel in V078-228 beträgt die lokale Helligkeitskorrelation mit Stereo −0,10534. Zwei von fünf gültigen Versätzen sind im Betrag stärker. Weiter links und tiefer erscheint ein ähnlicher Bogen.",
+  "limit": "Der Vergleich gilt für das markierte 65er-Feld. Das Pyramidenmaximum desselben Fensters liegt anderswo und hat keine Stereodaten. Die beiden Bögen könnten verschiedene Strukturen sein.",
+  "nextTest": "Eine mögliche Verschiebung an umliegenden Rücken ohne die Sichel bestimmen. Danach die beiden Enden und die dunkle Kerbe an der vorhergesagten Position vergleichen."
+}

@@ -132,11 +132,11 @@ function planetAtlas(records,priorities,lang,onSelect,legacyScale){
       else delete grade.dataset.grade;
       grade.textContent=r.rating?t("Prüfpriorität","Review priority")+" · "+r.rating[lang]+" · "+r.rating["title_"+lang]:
         r.verdict||t("Ohne Farbwertung","Unrated");
-      showPriority(r.priority,r.verdict);
       const degrees=x=>Math.abs(x).toLocaleString(lang,{maximumFractionDigits:5})+"°";
       $("record-position").textContent=degrees(r.lat)+(r.lat<0?" S":" N")+" · "+degrees(r.lon)+t(" O"," E");
     }else delete $("selection").dataset.key;
     onSelect(active,centre,write);
+    showPriority(active?.priority,active?.verdict,active?.kind);
   }
   function filter(target,centre,write=true){
     const words=normalize(search.value.trim()).split(/\s+/);

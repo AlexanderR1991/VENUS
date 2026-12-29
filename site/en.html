@@ -13,7 +13,7 @@
 <link rel="icon" href="media/globe.webp">
 <link rel="preload" as="image" href="media/gtdr.png">
 <link rel="stylesheet" href="venus.css">
-<link rel="stylesheet" href="planet.css?v=936f0609">
+<link rel="stylesheet" href="planet.css?v=dfb86850">
 <link rel="stylesheet" href="atlas-view.css?v=6ce399fd">
 <link rel="stylesheet" href="tellus.css">
 <link rel="stylesheet" href="book.css">
@@ -42,10 +42,10 @@
 </script>
 <script defer src="water-model.js"></script>
 <script defer src="solar.js"></script>
-<script defer src="planet-research.js?v=a4809d52"></script>
-<script defer src="planet-atlas.js?v=9cb8997f"></script>
+<script defer src="planet-research.js?v=fcfd9671"></script>
+<script defer src="planet-atlas.js?v=de1e8a60"></script>
 <script defer src="atlas-view.js?v=9ebf2f64"></script>
-<script defer src="planet.js?v=27eaa321"></script>
+<script defer src="planet.js?v=1bbede50"></script>
 <script type="module" src="expedition.js?v=12f22bb6"></script>
 <script type="module" src="book.js?v=4e63b63d"></script>
 <script type="module" src="research-desk.js?v=e056e06d"></script>
@@ -121,10 +121,25 @@
     <span id="kreuzungen"></span>
     <div class="invitation">
       <h2 id="hydro-title">Venus in radar</h2>
+      <!-- intro -->
+<div class="atlas-intro">
+            <p>We search Magellan radar images for pyramid shapes, grids and regularly spaced features.</p>
+            <div class="atlas-links">
+              <a href="methods.html">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M10 5Q6 2 1.5 4v12q4.5-2 8.5 1 4-3 8.5-1V4Q14 2 10 5v12"/></svg>
+                Methods
+              </a>
+              <a href="images.html">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>
+                All images <span id="gallery-count"></span>
+              </a>
+            </div>
+          </div>
+<!-- /intro -->
       <div class="start-routes">
-        <a href="?punkt=pyramid%3AT13#radar" data-pyramid="T13">Explore pyramid shapes <span aria-hidden="true">→</span></a>
+        <a href="?punkt=pyramid%3AT13#radar" data-pyramid="T13">Pyramid search <span aria-hidden="true">→</span></a>
         <a id="focus-findings" hidden href="#radar">Findings <span></span></a>
-        <a href="#blindtest">Try the blind test <span>↓</span></a>
+        <a href="#blindtest">Blind test <span>↓</span></a>
       </div>
     </div>
     <div class="world">
@@ -210,6 +225,13 @@
           </div>
           <p id="atlas-fallback">Loading the map. <a href="VENUS-01.html">Open offline atlas ↗</a></p>
         <div class="console" id="radar-panel" hidden>
+          <div id="radar-plot">
+            <img id="radar-image" alt="" src="media/radar/PIA00149.webp" loading="lazy">
+            <span id="radar-field" aria-hidden="true" hidden></span>
+            <svg id="radar-lines" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
+            <svg id="beta-trace" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
+            <span id="radar-tag" aria-hidden="true" hidden></span>
+          </div>
           <div class="radar-tools">
             <button type="button" id="radar-fmap" aria-pressed="true">FMAP</button>
             <button type="button" id="radar-jpl" aria-pressed="false">JPL view</button>
@@ -218,13 +240,6 @@
           <div id="beta-row" hidden>
             <button type="button" id="beta-toggle" aria-pressed="false" aria-controls="beta-trace">113° test</button>
             <div id="beta-nav"></div>
-          </div>
-          <div id="radar-plot">
-            <img id="radar-image" alt="" src="media/radar/PIA00149.webp" loading="lazy">
-            <span id="radar-field" aria-hidden="true" hidden></span>
-            <svg id="radar-lines" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
-            <svg id="beta-trace" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
-            <span id="radar-tag" aria-hidden="true" hidden></span>
           </div>
           <p id="beta-note" class="quiet" hidden><b>Dashed gold</b> shows the straight projection, <strong>cyan</strong> the sections traced locally. <span id="beta-count"></span> <a class="beta-figure" href="media/beta-verlauf.png" target="_blank" rel="noopener">See the two images together (German labels) ↗</a></p>
           <div id="radar-values" hidden>

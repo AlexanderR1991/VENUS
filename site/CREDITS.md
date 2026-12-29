@@ -22,6 +22,11 @@ The original embedded JPEG is unchanged. “Home” is our own name for the star
 - PDF SHA-256 `dd5920232d43c4cfadf2394a9c3dc7a4fc3bb8319fd252c958d22ea15de10b51`
 - JPEG SHA-256 `4ce1830ffd4c74c5675d05fbd5588dee809dced9e92c3a0d822f83caa1677911`
 
+## Radaraufnahmen / Image gallery
+
+- NASA/JPL Magellan, USGS Astrogeology. The [gallery](aufnahmen.html) uses the same left and right FMAP strips as the [reviewed measurements](https://github.com/AlexanderR1991/VENUS/tree/main/research/review/runs). Each file in `media/radar/views/` is a reduced, contrast-adjusted preview with a source pixel hash. Black masks preserve missing data. Circles are review annotations. Use the original strips for measurement.
+- [Prüfverfahren](verfahren.html) · [Methods](methods.html) show PIA00149 and PIA00472. The overlays identify the test field and compare measured segments with a circular crater model. [Measurements and references](https://github.com/AlexanderR1991/VENUS/tree/main/research).
+
 ## Maxwell Montes · Magellan
 
 - NASA/JPL, Magellan Team, USGS Astrogeology Science Center. [FMAP Left Look](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m), [genaue Rasterfenster / raster windows](../atlas/registered.json).

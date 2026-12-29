@@ -337,7 +337,7 @@ def progress(key, groups):
 
 
 def refresh(write=False, stage=False):
-    from tools import atlas_priority, planet_context, scan_footprints, scan_progress
+    from tools import atlas_priority, image_catalogue, planet_context, scan_footprints, scan_progress
     files, state = products()
     files.update(review.index(batches(files)))
     for path, content in files.items():
@@ -357,7 +357,9 @@ def refresh(write=False, stage=False):
     atlas = {scan_progress.OUTPUT: json.dumps(summary, indent=2)+'\n',
              scan_footprints.OUTPUT: json.dumps(fp, separators=(',', ':'))+'\n',
              planet_context.OUTPUT: planet_context.build()}
-    atlas.update(atlas_priority.files(json.loads(atlas[planet_context.OUTPUT])))
+    context = json.loads(atlas[planet_context.OUTPUT])
+    atlas.update(atlas_priority.files(context))
+    atlas.update(image_catalogue.files(context, json.loads(atlas[atlas_priority.OUTPUT]), write))
     for path, text in atlas.items():
         if write:
             path.parent.mkdir(parents=True, exist_ok=True)

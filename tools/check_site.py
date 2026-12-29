@@ -110,6 +110,9 @@ for gel,by_region in survey["counts"].items():
 assert survey["counts"]["310"]["all"]["coast"][:2]==[102,10]
 assert survey["counts"]["310"]["all"]["inland"][:2]==[32,3]
 
+catalogue_data = read(Path("site/media/radar/gallery.json"))
+assert len(catalogue_data["rows"])==coverage["visual"]["views"]
+
 if "--live" in sys.argv:
     for asset in [*["zawyet/"+f.name for f in sorted(Path("site/zawyet").iterdir()) if f.is_file()],
                   "plateau.html", "plateau-en.html", "book.css", "book.js", "guide.js", "tellus.css", "tellus.js",
@@ -124,6 +127,9 @@ if "--live" in sys.argv:
                   "media/edfu.jpg", "media/tl072.jpg", "media/dendera.jpg", "media/uln2003.jpg",
                   "research-desk.css", "research-desk.js", "media/giza-sirc.jpg", "media/giza-pleiades.jpg",
                   "planet-atlas.js", "planet-research.js", "media/radar/T13.svg", "media/radar/field-comparison.svg",
+                  "aufnahmen.html", "images.html", "verfahren.html", "methods.html", "radar-guide.css",
+                  "radar-gallery.css", "radar-gallery.js", "radar-methods.js", "radar-methods.css",
+                  "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
                   "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
@@ -138,7 +144,81 @@ if "--live" in sys.argv:
             assert response.status == 200 and response.read(len(expected) + 1) == expected, asset
         print("Verified", asset, len(expected))
 
+def check_gallery(p, w, lang):
+    de = lang == "index"
+    methods, gallery = ("verfahren.html","aufnahmen.html") if de else ("methods.html","images.html")
+    rows = catalogue_data["rows"]
+    batches = [b for b in catalogue_data["batches"] if b["job"]!="legacy"][:2]
+    assert p.goto(base+methods).ok
+    expect(p.locator("[data-count=views]")).to_have_text(p.evaluate("n=>n.toLocaleString(document.documentElement.lang)",len(rows)))
+    for key, n in priorities["counts"].items():
+        expect(p.locator(f'[data-grade="{key}"] .grade-count')).to_have_text(p.evaluate("n=>n.toLocaleString(document.documentElement.lang)",n))
+    expect(p.locator("#field-grade")).to_contain_text(scale[ratings["direction:PIA00149-A3"]["grade"]]["de" if de else "en"])
+    for section in ("#maxwell","#jeanne"):
+        group=p.locator(section)
+        group.locator("img").evaluate("img=>img.decode()")
+        toggle=group.locator("button")
+        toggle.click()
+        expect(group.locator("svg")).to_be_hidden()
+        toggle.click()
+        expect(group.locator("svg")).to_be_visible()
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+    expect(p.locator("#to-gallery")).to_have_attribute("href",gallery)
+    p.locator("#to-gallery").click()
+    cards=p.locator("#pictures > li")
+    expect(cards).to_have_count(len(rows))
+    assert cards.evaluate_all("a=>a.map(x=>x.dataset.id)")==[r["id"] for r in rows]
+    assert cards.evaluate_all("a=>a.map(x=>x.dataset.grade)")==[r["grade"] or "gray" for r in rows]
+    assert p.evaluate("document.documentElement.scrollWidth")<=w
+    extra=next((r for r in rows if r.get("second",{}).get("point")),None)
+    if extra:
+        p.locator(f'li[data-id="{extra["id"]}"] button').click()
+        p.locator(".second summary").click()
+        expect(p.locator(".second")).to_contain_text(extra["second"]["note"])
+        expect(p.locator(".ring.secondary")).to_be_visible()
+        p.keyboard.press("Escape")
+    p.locator("#run").select_option("latest")
+    expect(cards).to_have_count(sum(b["views"] for b in batches))
+    p.locator("#flagged").check()
+    expect(cards).to_have_count(sum(b["alerts"] for b in batches))
+    p.locator("#flagged").uncheck()
+    p.locator("#run").select_option("all")
+    p.locator("#flagged").check()
+    expect(cards).to_have_count(review["summary"]["alerts"])
+    p.locator("#flagged").uncheck()
+    p.locator("[data-key=violet]").click()
+    expect(cards).to_have_count(sum(r["grade"]=="violet" for r in rows))
+    p.locator("[data-key=all]").click()
+    p.locator("#order").select_option("rank")
+    assert cards.first.get_attribute("data-grade")==next(g for g in scale if any(r["grade"]==g for r in rows))
+    p.locator("#order").select_option("new")
+    sides={(r["window"],r["side"]):r for r in rows}
+    left=next(r for r in rows if r["side"]=="Left" and (r["window"],"Right") in sides
+              and sides[r["window"],"Right"]["grade"]!=r["grade"])
+    right=sides[left["window"],"Right"]
+    p.locator("#query").fill(left["window"])
+    expect(cards).to_have_count(2)
+    cards.first.locator("img").evaluate("img=>img.decode()")
+    cards.first.locator("button").click()
+    expect(p.locator("#viewer")).to_be_visible()
+    for i, row in ((0,left),(1,right),(0,left)):
+        p.locator("#switch-image button").nth(i).click()
+        expect(p.locator("#frame img")).to_have_attribute("src",row["image"])
+        p.locator("#frame img").evaluate("img=>img.decode()")
+        expect(p.locator("#explanation .original")).to_have_text(row["note"])
+        expect(p.locator("#related details")).to_have_count(len(row["keys"]))
+        assert p.locator("#viewer-body").evaluate("e=>e.scrollWidth<=e.clientWidth")
+    p.keyboard.press("ArrowRight")
+    expect(p.locator("#frame img")).to_have_attribute("src", right["image"])
+    p.keyboard.press("Escape")
+    expect(p.locator("#viewer")).to_be_hidden()
+    print("Radar methods and gallery", lang, w, len(rows), flush=True)
+
+
 def check_scan_progress(p, w, lang):
+    for dest in (("verfahren.html", "aufnahmen.html") if lang=="index" else ("methods.html", "images.html")):
+        expect(p.locator(f'.atlas-links a[href="{dest}"]')).to_be_visible()
+    expect(p.locator("#gallery-count")).to_have_text(p.evaluate("n=>n.toLocaleString(document.documentElement.lang)",coverage["visual"]["views"]))
     panel = p.locator("#scan-progress")
     track = panel.get_by_role("progressbar")
     expect(track).to_be_visible()
@@ -1181,6 +1261,7 @@ with sync_playwright() as pw:
             print("Atlas loaded", p.title())
             p.go_back()
         check_jelitto(p,w,lang)
+        check_gallery(p,w,lang)
         assert not errors,errors
         p.close()
     browser.close()

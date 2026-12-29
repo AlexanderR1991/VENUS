@@ -83,3 +83,14 @@ The map uses 20 registered FMAP windows and two opposite looks. The PNG copies r
 - [Blindtest / Blind test](https://github.com/AlexanderR1991/VENUS/tree/main/research/blind) · Derived Magellan FMAP crops, NASA/JPL and USGS. Some trials add synthetic square patterns to the image. The originals are available after each such decision.
 - [Helligkeitsmuster / Brightness patterns](https://github.com/AlexanderR1991/VENUS/tree/main/research/sidelook) · Simplified experimental diagrams and measured results. [NASA/JPL · PIA01793](https://www.jpl.nasa.gov/images/pia01793-space-radar-image-of-giza-egypt-with-enlargement/) inspired the adjacent-face comparison. [USGS · Magellan radar resolution](https://pubs.usgs.gov/publication/70016575).
 - [Radarfenster / Radar footprints](https://github.com/AlexanderR1991/VENUS/tree/main/research/atlas) · Window outlines, paired locations and upper bounds calculated from the VENUS scan reports.
+
+## The Human Computer · Tempel und Mikrochips / Temples and microchips
+
+- [The Nile. Notes for travellers in Egypt (1893) (14576716448).jpg](<https://commons.wikimedia.org/wiki/File:The_Nile._Notes_for_travellers_in_Egypt_(1893)_(14576716448).jpg>) · E. A. Wallis Budge · <i>The Nile</i> (1893) · Internet Archive Book Images · No known copyright restrictions. `media/edfu.jpg` · 1644 × 2460 · SHA-256 `022772a9d94c2be01005c853bc306a35694e3674847a4fbd49839b5ef12d70d1`.
+- [ST-TL072CDT-HD.jpg](<https://commons.wikimedia.org/wiki/File:ST-TL072CDT-HD.jpg>) · ZeptoBars · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). `media/tl072.jpg` · 960 × 799 · SHA-256 `1edfc75133821c765adfd2d9976317ad4600641fd0c5f45e40d9a54f9599b35f`.
+- [Dendera 1999 02.jpg](<https://commons.wikimedia.org/wiki/File:Dendera_1999_02.jpg>) · LBM1948 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). `media/dendera.jpg` · 960 × 606 · SHA-256 `6b56e2f780d9ee99e60932480a9032e66cb3e6b81b9270071ccb80eeb20efe4e`.
+- [ULN2003 Darlington Transistor Array Micrograph.jpg](<https://commons.wikimedia.org/wiki/File:ULN2003_Darlington_Transistor_Array_Micrograph.jpg>) · Zeptobars.ru · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). `media/uln2003.jpg` · 960 × 662 · SHA-256 `45df1099b7d8221f9c005e92e3c792066b59d3fc85aa5cbcddade99b3604dcd9`.
+
+Der Edfu-Plan ist der Scan aus dem Buch von 1893, die anderen drei Dateien sind die 960-Pixel-Fassungen von Wikimedia Commons. Alle vier sind unverändert. Die Abbildungen haben unterschiedliche Maßstäbe und dienen dem Formenvergleich.
+
+The Edfu plan is the scan from the 1893 book. The other three images are the 960-pixel versions from Wikimedia Commons. All four files are unmodified. They are shown at different scales to compare shapes.

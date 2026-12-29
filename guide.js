@@ -61,7 +61,8 @@ export const shelves = [
       ['Fraktale und wiederkehrende Formen', 'Fractals and recurring shapes', paper('plateau/form.md#wiederholung')],
       ['Gizeh im Höhenraster der Erde', 'Giza in Earth’s elevation grid', ...plateau('#terra')],
       ['Sterne und Schachtwinkel in Gizeh', 'Stars and shaft angles at Giza', ...vera('#sternprobe')],
-      ['The Human Computer · ein Gedankenexperiment', 'The Human Computer · a thought experiment', ...atlas('#human-computer')],
+      ['The Human Computer · Tempel und Mikrochips', 'The Human Computer · temples and microchips', ...atlas('#human-computer')],
+      ['Beweislage · Abusir und Gizeh', 'Evidence · Abusir and Giza', 'human-computer.html', 'human-computer-en.html'],
       ['Silizium, Rosette und Voyager', 'Silicon, Rosetta and Voyager', ...atlas('#silizium')],
       ['Nechebus Inschrift und die Opferformel', 'Nekhebu’s inscription and offering formula', ...atlas('#inschrift')],
       ['Maßstäbe, Quellen und Lücken der Modelle', 'Model scales, sources and limitations', paper('plateau/README.md')]

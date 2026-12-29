@@ -7,7 +7,7 @@
 #research-desk[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 #research-desk::backdrop{background:#010609cd;backdrop-filter:blur(6px)}
 #research-desk .desk-top{display:flex;align-items:center;gap:.8rem;background:#0c141b;padding:.45rem 1rem;border-bottom:1px solid #33434d}
-#research-desk h2{flex:1;min-width:0;font:400 clamp(1.35rem,2.7vw,2rem)/1.1 var(--serif);letter-spacing:-.03em}
+#research-desk h2{margin:0;flex:1;min-width:0;font:400 clamp(1.35rem,2.7vw,2rem)/1.1 var(--serif);letter-spacing:-.03em}
 #research-desk button,#research-desk a{color:var(--warm);min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
 #research-desk button{font:400 1.65rem/1 var(--sans);border-radius:50%;border:1px solid var(--line);padding:0}
 #research-desk button[hidden]{display:none}
@@ -24,7 +24,8 @@
   #research-desk a span{display:none}
 }
 /* Loaded into the viewer after its own styles. Standalone pages stay unchanged. */
-:is([data-desk-panel="plateau"],[data-desk-panel="jelitto"]) > :is(header,.skip),
+:is([data-desk-panel="plateau"],[data-desk-panel="jelitto"],[data-desk-panel="human"]) > :is(header,.skip),
+[data-desk-panel="human"] #evidence>.eyebrow,
 [data-desk-panel="plateau"] :is(.intro,#reise,footer),
 [data-desk-panel="jelitto"] :is(footer .links,section[hidden]){display:none}
 body[data-desk-panel]{overscroll-behavior:contain}

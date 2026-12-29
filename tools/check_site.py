@@ -735,6 +735,42 @@ def check_visual(p, w, de):
     assert [v == "—" for v in values] == [first[k] is None for k in ("opposite", "heightM")]
     assert p.evaluate("document.documentElement.scrollWidth") <= w
 
+    measurements = read(Path("research/survey/B078-224-offsets.json"))["reviews"]["registered"]["records"]
+    for code, number in (("1af7378d", "228"), ("97724c2c", "230")):
+        choose(p, "visual:"+code)
+        check_priority(p, "visual:"+code)
+        source = next(r["image"] for r in rows if r["id"] == code)
+        path = f"media/radar/B078-224-{number}.svg"
+        expect(panel.locator("img")).to_have_count(2)
+        expect(panel.locator("img").first).to_have_attribute("src", source)
+        expect(panel.locator("img").last).to_have_attribute("src", path)
+        expect(panel.locator("a:has(img)").last).to_have_attribute("href", path)
+        assert panel.locator("img").last.evaluate(
+            "async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}") == [600, 300]
+        expect(panel.locator('a[href$="/survey/B078-224-registration.md"]')).to_have_count(1)
+        toggle = panel.get_by_role("button", name="Versatz anzeigen" if de else "Show offset")
+        prediction = measurements[code]["prediction"]
+        if prediction is None:
+            expect(toggle).to_have_count(0)
+        else:
+            layer = panel.locator(".stereo-window svg")
+            expect(layer).to_be_hidden()
+            toggle.click()
+            expect(toggle).to_have_attribute("aria-pressed", "true")
+            expect(layer).to_be_visible()
+            xy = layer.locator("circle").evaluate_all(
+                "els => els.map(e=>[e.cx.baseVal.value-.5,e.cy.baseVal.value-.5])")
+            x, y = measurements[code]["x"], measurements[code]["y"]
+            u, v = x-min(1236,max(0,x-150)), y-min(468,max(0,y-150))
+            assert xy == [[u,v],[300+u,v],[300+u+prediction["dx"],v+prediction["dy"]]]
+            assert layer.evaluate("""s => {
+                const a=s.getBoundingClientRect(), b=s.previousElementSibling.getBoundingClientRect();
+                return ['x','y','width','height'].every(k=>Math.abs(a[k]-b[k])<1)
+            }""")
+            toggle.click()
+            expect(layer).to_be_hidden()
+        assert p.evaluate("document.documentElement.scrollWidth") <= w
+
 
 def check_expedition(p,w,de):
     select_trial(p,"massstab")

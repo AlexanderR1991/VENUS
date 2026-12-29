@@ -363,6 +363,35 @@ function researchRecords(data, lang, images) {
     repeat:t("Wiederholung", "Repeat observation"),
     missing:t("Gegenprobe nicht verfügbar", "Cross-check unavailable")
   };
+  // V078-228. Both 300 px crops stay fixed. Coordinates are centres of source pixels.
+  function showCrescent(box, link) {
+    const svg = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
+    const overlay = svg("svg"), controls = node("div", "", "radar-tools");
+    const toggle = node("button", t("Versatz anzeigen", "Show offset"));
+    link.className = "stereo-window";
+    overlay.setAttribute("viewBox", "0 0 600 300");
+    overlay.setAttribute("aria-hidden", "true");
+    for (const [x, y, predicted] of [[150, 71, false], [450, 71, false], [408, 85, true]]) {
+      const ring = svg("circle");
+      ring.setAttribute("cx", x + .5);
+      ring.setAttribute("cy", y + .5);
+      ring.setAttribute("r", 21);
+      ring.setAttribute("stroke", predicted ? "var(--aqua)" : "white");
+      if (!predicted) ring.setAttribute("stroke-dasharray", "4 3");
+      overlay.append(ring);
+    }
+    toggle.type = "button";
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.onclick = () => {
+      const active = link.classList.toggle("show-offset");
+      toggle.setAttribute("aria-pressed", String(active));
+    };
+    link.append(overlay);
+    controls.append(toggle, node("span", t("42 px nach links · 14 px nach unten", "42 px left · 14 px down")));
+    box.append(controls, node("p", t(
+      "Die gestrichelten Kreise zeigen denselben Kartenpunkt. Der durchgezogene Kreis zeigt die Vorhersage aus dem Gelände außerhalb des Bildpaars. Dort sind beide Enden und der linke Rand heller als die Kerbe. Der Versatz belegt keine Bewegung.",
+      "Dashed circles mark the same map position. The solid circle shows the prediction from terrain outside the image pair. Both tips and the left rim are brighter there than the notch. The offset does not establish motion."), "quiet"));
+  }
   for (const row of data.visual || []) {
     const look = row.look === "Right" ? t("Rechtsblick", "Right look") : t("Linksblick", "Left look");
     const status = reviewStatus[row.status] || reviewStatus.open;
@@ -414,6 +443,11 @@ function researchRecords(data, lang, images) {
             "Zusatzvergleich am selben Ort. Links der Linksblick, rechts das Stereomosaik. Beide Bilder zeigen 22,5 km Breite. Der Rechtsblick fehlt weiterhin.",
             "Additional comparison at the same location. Left look on the left, stereo mosaic on the right. Each image spans 22.5 km. The right look is still missing."), "quiet"));
           refs.push(["survey/B078-224-context.json", t("Stereo-Messwerte", "Stereo measurements")]);
+          if (stereo === "228") showCrescent(box, link);
+          else box.append(node("p", t(
+            "Nur vier gültige Blöcke außerhalb des Bildpaars. Für eine Vorhersage des Versatzes brauchen wir mindestens sechs.",
+            "Only four valid blocks outside the image pair. At least six are needed to predict the offset."), "quiet"));
+          refs.push(["survey/B078-224-registration.md", t("Versatz und Kontrollstellen", "Offset and controls (German)")]);
         }
       }
       box.append(links(...refs));

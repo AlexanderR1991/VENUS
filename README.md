@@ -10,7 +10,7 @@ Könnten wir auf einem fremden Planeten die Form von Gizeh erkennen? Wir suchen 
 
 **[Suchauftrag und Regeln](AGENTS.md) · [Aktueller Flächenstand](research/survey/status.json) · [Messverfahren und Lektionen](research/review/status.json) · [Nächste Gegenproben](research/review/questions.jsonl)**
 
-**[B078-224 · Warum zwei Richtungen eine einzige Streifenschar sein können](research/survey/B078-224.md)** · 52.688 km² neue Fläche, insgesamt 993.918 km². [Die helle Sichel in V078-228](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A1af7378d&view=1&layers=visual&centre=41.407389,151.673687#radar) lässt sich mit dem Stereomosaik vergleichen. Die Zuordnung bleibt offen.
+**[B078-224 · Warum zwei Richtungen eine einzige Streifenschar sein können](research/survey/B078-224.md)** · 52.688 km² neue Fläche, insgesamt 993.918 km². [Die helle Sichel in V078-228](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A1af7378d&view=1&layers=visual&centre=41.407389,151.673687#radar) lässt sich mit dem Stereomosaik vergleichen. Die [Nachprüfung der Sichel](research/survey/B078-224-registration.md) zeigt, wie die Umgebung ihre Lage im zweiten Bild vorhersagt. Die Zuordnung bleibt offen.
 
 **[Visuelle Nachprüfung bis B078-224](research/review/visual.md)** · 156 Fenster, 266 gesichtete Ansichten, 36 Prüfhinweise in 31 Fenstern. Beim [Doppelring in V078-171](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Ac87d2061&view=1&layers=visual&centre=41.237661,68.526316#radar) wechselt die helle Flanke. Die Form bleibt trotz negativer lokaler Helligkeitskorrelation erkennbar. Der Atlas zeigt die gescannten Flächen standardmäßig und trennt die [Prüfhinweise](research/review/visual.json) von den ausgewählten Befunden.
 
@@ -22,7 +22,7 @@ Der [erste vollständige Nachtest](research/review/protocol.md) umfasst 132 Fens
 
 ## Musterlabor · Welche Form hält der Gegenprobe stand?
 
-Auf die [acht Fenster nördlich von Tellus](research/structure/) folgten 48 weitere im [weltweiten Raster](research/survey/). Die acht Fenster im [Paket B078-200](research/survey/B078-200.md) ergänzen 11.963 Paarvergleiche. In den ersten 884.723 Paarvergleichen der Standardsuche erreichte keine Schablone in beiden Ansichten die Schwelle. Der höchste Paarwert lag damals bei [0,47785 im Fenster V078-199](research/survey/B078-192.md). Auf der Erde prüfen wir die Werkzeuge an bekannten Orten.
+Auf die [acht Fenster nördlich von Tellus](research/structure/) folgten 64 weitere im [weltweiten Raster](research/survey/). Die acht Fenster im [Paket B078-200](research/survey/B078-200.md) ergänzen 11.963 Paarvergleiche. In den ersten 884.723 Paarvergleichen der Standardsuche erreichte keine Schablone in beiden Ansichten die Schwelle. Der höchste Paarwert lag damals bei [0,47785 im Fenster V078-199](research/survey/B078-192.md). Auf der Erde prüfen wir die Werkzeuge an bekannten Orten.
 
 * [Eigene GeoTIFFs prüfen und das Musterlabor öffnen](research/structure/README.md#eigene-ausschnitte-untersuchen) · Zwei Ansichten direkt vergleichen oder Erhebungen im eigenen Höhenraster suchen.
 * [Pyramiden nachmessen](research/refine/paired.md) · Bei schwachen Testmustern stieg die Erkennung in beiden Blicken von 28 auf 30 von 56. Zugleich gab es mehr einseitige Meldungen im Original.

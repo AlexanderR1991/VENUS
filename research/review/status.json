@@ -863,6 +863,16 @@
       "note": "An der hellen Sichel in V078-228 beträgt die lokale Helligkeitskorrelation mit Stereo −0,10534. Zwei von fünf gültigen Versätzen sind im Betrag stärker. Weiter links und tiefer erscheint ein ähnlicher Bogen.",
       "limit": "Der Vergleich gilt für das markierte 65er-Feld. Das Pyramidenmaximum desselben Fensters liegt anderswo und hat keine Stereodaten. Die beiden Bögen könnten verschiedene Strukturen sein.",
       "nextTest": "Eine mögliche Verschiebung an umliegenden Rücken ohne die Sichel bestimmen. Danach die beiden Enden und die dunkle Kerbe an der vorhergesagten Position vergleichen."
+    },
+    {
+      "id": "027-stereo-228",
+      "window": "V078-228",
+      "channel": "visual",
+      "source": "research/review/runs/B078-224-3361b4008074b2fa.json",
+      "control": "research/survey/B078-224-offsets.json",
+      "note": "Zur Frage aus 026-crescent-228 ergeben 26 Blöcke außerhalb des Zielbilds einen Median von 42 Pixeln nach links und 14 nach unten. 25 liegen je Achse höchstens acht Pixel davon entfernt. Die Korrelation am registrierten Punkt steigt von −0,10534 auf +0,24827. Am vorhergesagten Ort sind beide Enden und der linke Rand heller als die Kerbe. Der kleinste Kontrast beträgt 12,4142 DN gegenüber höchstens 0,0541 DN bei acht Versatzproben. Eine zweite, um einen Pixel abweichende Markierung ergibt dieselbe Reihenfolge.",
+      "limit": "Nach Sichtung beider Bilder entworfen. Die Markierungen, Blöcke und Kontrollen teilen dieselben Daten. Nur die Sichel erlaubt einen vollständigen Vergleich. Die Messung belegt weder Bewegung noch Entstehung der Form. Ein Rechtsblick fehlt.",
+      "nextTest": "Bei der nächsten Serie vor Öffnen der Stereobilder alle offenen Bögen und ihre Orientierung festhalten. Die Lage ausschließlich aus der Umgebung vorhersagen und das schwächste der drei Kontrastmerkmale gegen gleich ausgerichtete Kontrollbögen testen. Fehlende und gescheiterte Fälle mitzählen."
     }
   ],
   "visual": {

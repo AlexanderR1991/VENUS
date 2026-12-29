@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 from tools.edge_trial import bounds, read_json
 from tools.pyramid_pairs import FOLDER
 from tools.pyramid_survey import read_cached
-from tools.pyramid_transects import BANDS, LOOKS
+from tools.pyramid_transects import BANDS, FOLLOWUP, LOOKS
 
 
 def strongest(rows):
@@ -18,7 +18,7 @@ def strongest(rows):
                key=lambda item: item[2]['score'])
 
 
-def plot():
+def plot(groups=BANDS, folder=FOLDER):
     # One original corrected pixel per 5 x 5 display pixels. DN 0..255, fixed mapping.
     image = Image.new('RGB', (1140, 1150), '#0b1118')
     pen = ImageDraw.Draw(image)
@@ -34,13 +34,14 @@ def plot():
         label(38+420*i, 150, look, 22, light, True)
     label(884, 150, 'Paarwert', 22, light, True)
 
-    for idx, group in enumerate(BANDS):
+    for idx, group in enumerate(groups):
         top = 192 + 447*idx
-        tiles = read_json(FOLDER / (group+'.json'))
-        key, primary, p = strongest(read_json(FOLDER / (group+'-run.json'))['records'])
+        tiles = read_json(folder / (group+'.json'))
+        key, primary, p = strongest(read_json(folder / (group+'-run.json'))['records'])
         tile = next(t for t in tiles if t['id'] == key)
         meta = dict(window=tile['window'], **bounds(tile['window']))
-        x0, y0 = round(p['x']-39.5), round(p['y']-39.5)
+        x0 = min(1536-80, max(0, round(p['x']-39.5)))
+        y0 = min(768-80, max(0, round(p['y']-39.5)))
         for i, look in enumerate(LOOKS):
             grid = read_cached(dict(meta, stem=key+'-'+look, sha256=tile[look]))
             clip = grid[y0:y0+80, x0:x0+80]
@@ -81,6 +82,8 @@ def plot():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--pair', choices=['initial', 'low', 'high'], default='initial')
     args = parser.parse_args()
+    pairs = dict(initial=BANDS, low=list(FOLLOWUP)[:2], high=list(FOLLOWUP)[2:])
     with args.out.open('xb') as target:
-        plot().save(target, 'PNG', optimize=True)
+        plot(pairs[args.pair]).save(target, 'PNG', optimize=True)

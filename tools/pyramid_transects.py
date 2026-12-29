@@ -1,4 +1,4 @@
-"""Two fixed FMAP strips. Keep v1, seams, experimental hits and injections separate."""
+"""Fixed FMAP strips. Keep v1, seams, experimental hits and injections separate."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import json
@@ -11,6 +11,7 @@ from tools.benchmark_sidelook import evaluate, render
 from tools.edge_trial import bounds, read_json
 from tools.motif_data import block, digest, header
 from tools.pyramid_atlas import point
+from tools.pyramid_layers import verify
 from tools.pyramid_pairs import compare, FOLDER, GRID_LIMIT, LIMIT
 from tools.pyramid_sidelook import (combine, FOUR_FACE_MIN, LIMIT as SIDE_LIMIT,
                                     measure, sidelook_scan, strict_hits)
@@ -21,11 +22,18 @@ from tools.sidelook_transfer import positions
 
 BANDS = {'north10': ('N10-', 347986, 103113, 1562, 914200),
          'equator': ('EQ-', 7426, 117899, 1536, 914300)}
+FOLLOWUP = {
+    'north20': ('N20-', 462868, 89736, 1635, 914400),
+    'south25': ('S25-', 176538, 153102, 1695, 914500),
+    'north50': ('N50-', 72409, 47492, 2390, 914600),
+    'south45': ('S45-', 313535, 181264, 2172, 914700),
+}
+STRIPS = {**BANDS, **FOLLOWUP}
 LOOKS = ('Left', 'Right')
 
 
 def layout(group):
-    prefix, x, y, width, _ = BANDS[group]
+    prefix, x, y, width, _ = STRIPS[group]
     return [dict(id=f'{prefix}{i+1:02}', window=[x+i*width, y, width, 768])
             for i in range(16)]
 
@@ -100,12 +108,48 @@ def evaluate_pair(args):
     return record, extra
 
 
+def offset_scores(grids, pose):
+    """Both looks shift together. Use the archived (rounded) pose, never refit."""
+    prepared = [prepare(g) for g in grids]
+
+    def sample(dx, dy):
+        scores = []
+        for data, mask in prepared:
+            result = verify(data, mask, pose['x']+dx, pose['y']+dy, pose['side_px'], pose['deg'])
+            scores.append(None if result is None else result['score'])
+        return dict(dx=dx, dy=dy, left=scores[0], right=scores[1],
+                    score=None if None in scores else min(scores))
+
+    return dict(local=[sample(x, y) for y in range(-2, 3) for x in range(-2, 3)],
+                surroundings=[sample(x, y) for step in (80, 160)
+                              for y in (-step, 0, step) for x in (-step, 0, step) if x or y])
+
+
+def neighbourhoods(tiles, records):
+    """Diagnose the strongest common pose and all single-view pyramid hits."""
+    strongest = max(((r['id'], look, p) for r in records for look in LOOKS
+                     if (p := r[look]['counts']['paired']['best'])),
+                    key=lambda item: item[2]['score'], default=None)
+    targets = [('pair', *strongest)] if strongest else []
+    targets.extend(('single', r['id'], k, p) for r in records for k in LOOKS
+                   for p in r[k]['hits'] if p['kind'] == 'pyramid')
+    by_id = {t['id']: t for t in tiles}
+    rows = []
+    for selection, key, look, pose in targets:
+        tile = by_id[key]
+        meta = dict(window=tile['window'], **bounds(tile['window']))
+        grids = [read_cached(dict(meta, stem=f'{key}-{k}', sha256=tile[k])) for k in LOOKS]
+        rows.append(dict(id=key, look=look, selection=selection, pose=pose,
+                         **offset_scores(grids, pose)))
+    return rows
+
+
 def survey(group, download=False, jobs=1):
     cv.setNumThreads(1)
     tiles = acquire(group) if download else read_json(FOLDER / (group+'.json'))
     if [dict(id=t['id'], window=t['window']) for t in tiles] != layout(group):
         raise ValueError('Unexpected input')
-    seed = BANDS[group][-1]
+    seed = STRIPS[group][-1]
     inputs = [(t, seed+i if i in (2, 6, 10, 14) else None)
               for i, t in enumerate(tiles, 1)]
     records, extras = [], []
@@ -114,12 +158,18 @@ def survey(group, download=False, jobs=1):
             records.append(record)
             extras.append(extra)
     edges = seams(tiles, CACHE)
-    return {group+'.json': tiles,
-            group+'-run.json': dict(group=group, thresholds=dict(pyramid=LIMIT, grid=GRID_LIMIT),
-                                    records=records),
-            'two-strips/'+group+'-extra.json': dict(group=group, threshold=SIDE_LIMIT,
-                                                    secondary=FOUR_FACE_MIN, records=extras),
-            'two-strips/'+group+'-seams.json': edges}
+    folder = 'four-strips/' if group in FOLLOWUP else 'two-strips/'
+    result = {
+        group+'.json': tiles,
+        group+'-run.json': dict(group=group, thresholds=dict(pyramid=LIMIT, grid=GRID_LIMIT),
+                                 records=records),
+        folder+group+'-extra.json': dict(group=group, threshold=SIDE_LIMIT,
+                                        secondary=FOUR_FACE_MIN, records=extras),
+        folder+group+'-seams.json': edges,
+    }
+    if group in FOLLOWUP:
+        result[folder+group+'-offsets.json'] = neighbourhoods(tiles, records)
+    return result
 
 
 def compare_result(actual, expected, path):
@@ -140,7 +190,7 @@ def compare_result(actual, expected, path):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('group', choices=BANDS)
+    parser.add_argument('group', choices=STRIPS)
     parser.add_argument('--download', action='store_true')
     parser.add_argument('--jobs', type=int, default=1)
     parser.add_argument('--out', type=Path, help='New files below this directory, otherwise compare')

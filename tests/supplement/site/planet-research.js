@@ -1,0 +1,662 @@
+/* Measurements and review notes. Only the focused record creates DOM nodes. */
+function researchRecords(data, lang, images) {
+  "use strict";
+  const t = (de, en) => lang === "de" ? de : en;
+  const fmt = new Intl.NumberFormat(lang, {maximumFractionDigits: 5}).format;
+  const repo = "https://github.com/AlexanderR1991/VENUS/blob/main/research/";
+  const regions = new Map((images || []).map(r => [r.id, r["name_" + lang]]));
+  const result = [];
+
+  function node(tag, text, cls) {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  }
+  function stats(...items) {
+    const box = node("div", "", "stats");
+    for (const [value, label] of items) {
+      const col = node("div");
+      col.append(node("strong", value), label);
+      box.append(col);
+    }
+    return box;
+  }
+  function links(...items) {
+    const box = node("div", "", "radar-links");
+    for (const [path, title] of items) {
+      const a = node("a", title + " ↗");
+      a.href = repo + path;
+      box.append(a);
+    }
+    return box;
+  }
+  function add(kind, {id, lat, lon}, name, keywords, draw) {
+    result.push({kind, id, lat, lon, name, keywords, render(container, gel) {
+      container.replaceChildren();
+      draw(container, Number(gel));
+    }});
+  }
+
+  const comparisons = {
+    sidelook:t("Helle Nachbarflächen", "Adjacent bright faces"),
+    direction:t("Richtungspaar", "Direction pair"),
+    arc:t("Bogen", "Arc"),
+    dark:t("Dunkles Zentrum", "Dark centre"),
+    junction:t("Linienwinkel", "Line junction")
+  };
+  const contrast = new Intl.NumberFormat(lang, {maximumFractionDigits: 6}).format;
+  function describeComparison(box, row) {
+    const left = row.look === "Left";
+    const source = left ? t("Linksblick", "left look") : t("Rechtsblick", "right look");
+    if (row.family === "direction") {
+      const shift = row.angles.map((a, i) => fmt(row.km[i])+" km "+t("bei ", "at ")+fmt(a)+"°").join(t(" und ", " and "));
+      box.append(node("p", t("Im "+source+" wiederholt sich das Helligkeitsmuster bei zwei Verschiebungen von "+shift+". Die Winkel zählen ab Nord.",
+        "In the "+source+", the brightness pattern repeats after shifts of "+shift+". Angles run from north.")));
+      box.append(node("p", t("Die Zahlen zeigen, in wie vielen der neun überlappenden Ausschnitte beide Richtungen passen. ",
+        "The counts show how many of nine overlapping crops match both directions. ")+
+        (row.opposite == null ? t("Für dieses Feld fehlt ein auswertbarer Gegenblick.", "No usable opposite look is available for this field.") :
+          t("Der Gegenblick prüft dieselben Verschiebungen.", "The opposite look tests the same shifts."))));
+      box.append(node("p", t("Markiert ist die Feldmitte. Aus dem Muster lässt sich kein einzelnes Objekt lokalisieren.",
+        "The pin marks the field centre. The pattern cannot locate an individual object."), "quiet"));
+      if (row.neighbours) {
+        box.append(node("p", t("In "+row.neighbours+" weiteren Feldern dieses Bildes passen dieselben Verschiebungen in höchstens "+row.neighbourMax+" von 9 Ausschnitten.",
+          "Across "+row.neighbours+" other fields in this image, the same shifts match at most "+row.neighbourMax+" of 9 crops.")));
+      }
+    } else if (row.family === "sidelook") {
+      box.append(node("p", t("Im "+source+" prüft eine "+fmt(row.side)+" km breite quadratische Schablone zwei benachbarte helle Flächen. Der Test verlangt mindestens 0,65 für die Form und 0,75 für die inneren Kanten. Deren Wert liegt bei "+fmt(row.seams)+".",
+        "A "+fmt(row.side)+" km square template tests two adjacent bright faces in the "+source+". The test requires at least 0.65 for shape and 0.75 for internal edges. The edge score is "+fmt(row.seams)+".")));
+      box.append(node("p", t("Die Markierung zeigt die Schablonenmitte. Die Helligkeitsverteilung belegt keine räumliche Form.",
+        "The pin marks the template centre. Brightness alone cannot establish a three-dimensional shape."), "quiet"));
+    } else {
+      const size = fmt(row.radius)+" km";
+      box.append(node("p", t("Suchradius "+size+". Im "+source+" lag der höchste Wert an "+row.controls+
+        " versetzten Kontrollpunkten bei "+contrast(row.controlMax)+". Der Gegenblick prüft die ursprüngliche Position mit derselben Schablone.",
+        "Search radius "+size+". In the "+source+", the highest score across "+row.controls+
+        " shifted controls was "+contrast(row.controlMax)+". The opposite look tests the same template at the original position.")));
+      box.append(node("p", t("Für die Auswahl zählt der niedrigere der beiden Werte. Er ist hier für dieses Muster am höchsten. Der Punkt markiert die Mitte des Tests. Das Maximum belegt kein Objekt.",
+        "We ranked pairs by the lower of their two scores. This pair ranks first for this pattern. The pin marks the test centre. A maximum does not establish an object."), "quiet"));
+    }
+  }
+  for (const row of data.finding || []) {
+    const {window:id, family, look, primary, opposite, status, followUp} = row;
+    const test = comparisons[family] || (family === "row" ? t("Viererreihe", "Row of four") :
+      family === "grid" ? t("Gitter", "Grid") : t("Pyramidenform", "Pyramid shape"));
+    const area = id === "PIA00147-B3-external" ? "Alpha Regio" :
+      id === "PIA00149" ? "Maxwell Montes" :
+      /^A\d/.test(id) ? "Artemis "+id : /^TN?\d/.test(id) ? "Tellus "+id : id;
+    const place = row.field ? area+" · "+row.field : area;
+    const verdict = status === "reference" ? t("Referenzfeld", "Reference field") :
+      status === "comparison" ? t("Vergleich der Richtungspaare", "Direction pair comparison") :
+      status === "exploratory" ? t("Explorativer Vergleich", "Exploratory comparison") :
+      status === "both" ? t("Beide Blicke bestehen den Test", "Both looks pass the test") :
+      status === "missing" ? t("Gegenblick fehlt", "Opposite look unavailable") :
+      t("Gegenprobe nicht bestanden", "Opposite look fails the test");
+    add("finding", row, place+" · "+test, id+" "+verdict, box => {
+      const score = family === "direction" ? n => fmt(n)+" / 9" : contrast;
+      const values = [score(primary), opposite == null ? "—" : score(opposite)];
+      if (look === "Right") values.reverse();
+      box.append(stats([values[0], t("Linksblick", "Left look")], [values[1], t("Rechtsblick", "Right look")]));
+      const refs = [[row.source.slice("research/".length), t("Messwerte", "Measurements")+" · "+id]];
+      if (comparisons[family]) {
+        describeComparison(box, row);
+        box.append(links(...refs, ["review/README.md", t("Messverfahren", "Methods")]));
+        if (row.source.endsWith("legacy-3361b4008074b2fa.json") &&
+            ["A27-direction-B3", "LADA-7-dark"].includes(row.id)) {
+          const image = node("img"), link = node("a");
+          image.src = link.href = "media/radar/field-comparison.svg";
+          image.alt = t("Beide Blicke auf A27 oben und Lada 7 unten. Zum Vergrößern öffnen.",
+            "Both looks at A27 above and Lada 7 below. Open to enlarge. Labels in German.");
+          image.style.width = "100%";
+          link.append(image);
+          box.append(link);
+        }
+        return;
+      }
+      const scale = fmt(row.side)+" km";
+      const limit = fmt(row.threshold);
+      if (family === "row") {
+        box.append(node("p", t("Die Markierung zeigt den ersten von vier Bildausschnitten. Der Abstand von "+scale+
+          " ist vorgegeben. Gezeigt wird die niedrigste der sechs Korrelationen. Der Test verlangt mindestens "+limit+" und prüft auch Kontrast und Zwischenräume.",
+          "The marker shows the first of four patches at a preset spacing of "+scale+
+          ". The values are the lowest of six correlations. The test requires at least "+limit+" and checks contrast and gaps.")));
+      } else {
+        const method = row.refined ? t("Feinsuche", "Refined search") : t("Standardsuche", "Standard search");
+        box.append(node("p", method+t(" mit einer "+scale+" breiten Schablone. Die Schwelle liegt bei "+limit+
+          ". Für die Gegenprobe bleiben Lage und Ausrichtung fest.",
+          " with a "+scale+" template. The threshold is "+limit+
+          ". The opposite test keeps position and orientation fixed.")));
+      }
+      const note = {
+        no_data:t("Auch im Stereobild fehlen hier Radardaten.", "Stereo data are missing here too."),
+        stereo_below_threshold:t("Das zusätzliche Stereobild bleibt unter der Schwelle.", "The additional stereo look falls below threshold.")
+      }[followUp?.result];
+      if (note) box.append(node("p", note));
+      box.append(node("p", t("Die Werte messen Bildähnlichkeit. Sie belegen kein Bauwerk.",
+        "The scores measure visual similarity. They do not establish a built structure."), "quiet"));
+      if (followUp) refs.push([followUp.evidence.slice("research/".length), t("Nachprüfung", "Follow-up")]);
+      refs.push(["survey/README.md", t("Auswahlregeln", "Selection rules")]);
+      box.append(links(...refs));
+    });
+    const finding = result[result.length-1];
+    finding.headline = place;
+    finding.verdict = verdict;
+    finding.numberedLabel = n => t("Befund ", "Finding ")+n+" / "+data.finding.length+" · "+test;
+  }
+
+  function addTemplate(row, kind) {
+    const {id, look, score, opposite, side, source} = row;
+    const north = id.startsWith("LN");
+    const tellusNorth = id.startsWith("TN");
+    const survey = /^V\d{3}-\d{3}/.test(id);
+    const archived = kind === "archive";
+    const band = /^(N20|S25|N50|S45)-/.exec(id)?.[1];
+    const area = band ? band.slice(1) + "° " + (band[0] === "N" ? t("Nord","North") : t("Süd","South")) :
+      id.startsWith("N10-") ? t("10,5° Nord", "10.5° North") :
+      id.startsWith("EQ-") ? t("Äquator", "Equator") :
+      survey ? t("Suchraster", "Survey grid") : tellusNorth ? t("Tellus Nord", "Tellus North") :
+      north ? t("Lada Nord", "Lada North") :
+      id.startsWith("LADA-") ? "Lada Terra" :
+      /^T\d/.test(id) ? "Tellus" : /^A\d/.test(id) ? "Artemis" :
+      regions.get(id) || regions.get(id.split("-")[0]) || "FMAP";
+    const method = north ? "lada-north" : band ? "transects/four-strips" : archived ? "transects/two-strips" :
+      survey ? "survey" : tellusNorth ? "structure" : source.startsWith("research/paired/") ? "paired" : "layers";
+    const hit = score >= 0.65;
+    const record = {
+      kind, id, name:area+" · "+id, lat:row.lat, lon:row.lon,
+      keywords:t("Pyramidensuche Schablone ", "Pyramid search template ") + (hit ? t("Schwelle", "threshold") : ""),
+      mode:"single",
+      setMode(mode) {
+        this.mode = mode==="joint" && row.pair ? "joint" : "single";
+        const selected = this.mode==="joint" ? row.pair : row;
+        this.lat=selected.lat; this.lon=selected.lon;
+      },
+      render(box) {
+        box.replaceChildren();
+        if (archived) box.append(node("p", t(
+          "Frühere Messreihe. Die heutige Sichtprüfung steht aus. Diese Werte zählen separat, ohne Farbwertung oder Flächenzuwachs.",
+          "Earlier survey awaiting visual review under the current rules. These records have no priority colour and add no area."), "quiet"));
+        const joint = this.mode==="joint", pair=row.pair;
+        const left = t("Linksblick", "Left look"), right = t("Rechtsblick", "Right look");
+        const values = [fmt(score), opposite == null ? "—" : fmt(opposite)];
+        if (look === "Right") values.reverse();
+        if (pair) {
+          const menu=node("div","","pair-select");
+          for (const [mode,title] of [["single",t("Einzelbild","Single look")],["joint",t("Bestes Paar","Best pair")]]) {
+            const button=node("button",title);
+            button.type="button"; button.dataset.pose=mode;
+            button.setAttribute("aria-pressed",String(mode===this.mode));
+            button.onclick=()=>this.switchPose(mode);
+            menu.append(button);
+          }
+          box.append(menu);
+          if (joint) values.splice(0,2,fmt(pair.left),fmt(pair.right));
+        }
+        box.append(stats([values[0], left], [values[1], right]));
+        if (pair) box.append(positionChart(row,pair,joint,lang));
+        if (joint) {
+          box.append(node("p",t("Hier ist der schwächere der beiden Werte im ganzen Fenster am höchsten. ",
+            "Here the lower of the two scores is the highest in this window. ")+
+            fmt(pair.score)+(pair.score<.65?t(" liegt unter 0,65."," is below 0.65."):t(" erreicht die Schwelle."," meets the threshold."))));
+          box.append(node("p",t("Gleicher Ort, gleiche Schablone in beiden Blicken · ","Same position and template in both looks · ")+
+            fmt(pair.side)+" km · "+fmt(pair.deg)+t("° ab Bildwaagerechter. Formwerte sind keine Wahrscheinlichkeiten.",
+            "° from image horizontal. Shape scores are not probabilities."),"quiet"));
+        } else {
+        box.append(node("p", t("Die quadratische Schablone hat eine Seitenlänge von ", "The square template has a side length of ") + fmt(side) + " km. " +
+          (hit ? t("Der Formwert erreicht die Schwelle von 0,65.", "The shape score reaches the 0.65 threshold.") :
+            t("Der höchste Formwert bleibt unter 0,65.", "The highest shape score is below 0.65."))));
+        if (opposite == null) {
+          box.append(node("p", t("Für den Gegenblick liegt hier kein Messwert vor.", "No score is available for the opposite look here."), "quiet"));
+        } else if (hit && opposite < 0.65) {
+          const note = id === "T13" ? t("Im Stereomosaik fehlen Daten am Rand der Schablone.",
+            "The stereo mosaic has gaps at the template edge.") :
+            id.startsWith("LN04-") ? t("Auch an 25 leicht versetzten Positionen erreicht der Gegenblick die Schwelle kein einziges Mal.",
+              "The opposite look also misses the threshold at all 25 nearby test positions.") : "";
+          box.append(node("p", t("Der Gegenblick bestätigt die Form nicht. ",
+            "The opposite look does not confirm the shape. ") + note, "quiet"));
+        }
+        if (id === "TN02") {
+          box.append(node("p", t("Die dritte Ansicht im Stereomosaik erreicht hier 0,10345. Alle 25 getesteten Positionen bleiben unter der Schwelle.",
+            "The stereo mosaic scores 0.10345 here. All 25 tested positions remain below the threshold."), "quiet"));
+        }
+        if (row.stereo) {
+          const s = row.stereo;
+          const here = s.central == null
+            ? t("Im Stereomosaik fehlen hier Daten.", "Stereo mosaic data are incomplete here.")
+            : t("Das Stereomosaik ergibt an derselben Stelle ", "At the same position the stereo mosaic scores ") + fmt(s.central) + ".";
+          const nearby = s.tested ? t(" Höchster Wert in ", " Highest score across ") + s.tested +
+            t(" Lagen einschließlich der Mitte bei bis zu 150 m Versatz je Achse · ",
+              " positions up to 150 m along each axis, including the centre when available · ") + fmt(s.maximum) + "." : "";
+          box.append(node("p", here + nearby, "quiet"));
+          if (id === "V078-211") {
+            const a = node("a"), image = node("img");
+            a.href = image.src = "media/radar/V078-211.svg";
+            image.alt = t("Links und Stereo in zwei Maßstäben. Orange markiert die Schablone. Keine der 25 Lagen je Bild erreicht 0,65. Zum Vergrößern öffnen.",
+              "Left and stereo views at two scales. The orange square is the template. None of the 25 positions in either view reaches 0.65. Open to enlarge (German labels).");
+            image.width = 1000;
+            image.height = 1344;
+            a.append(image);
+            box.append(a, links(["survey/B078-208.md", t("Bericht zu den acht Fenstern", "Survey report (German)")]));
+          }
+          if (id === "V078-216" || id === "V078-219") {
+            const a = node("a"), image = node("img");
+            a.href = image.src = "media/radar/B078-216.png";
+            image.alt = t("Zwei Orte im Linksblick. Links die Schablone in V078-216, rechts die hellen Bänder im Feld V078-219 B2. Zum Vergrößern öffnen.",
+              "Two left-look locations. Template in V078-216 on the left, bright bands in V078-219 B2 on the right. Open to enlarge (German labels).");
+            image.width = 1416;
+            image.height = 810;
+            a.append(image);
+            box.append(node("p", t("Die Bildtafel vergleicht zwei Orte. Links siehst du die Formprüfung in V078-216, rechts den Richtungstest in V078-219 B2.",
+              "The panel compares two sites. The shape test in V078-216 is on the left and the directional test in V078-219 B2 on the right.")), a);
+          }
+          if (id === "V078-222") {
+            box.append(node("p", t("In einem eigenen Richtungstest änderten wir den zweiten Winkel um 3°. Feld B1 blieb bei 9 von 9 Ausschnitten, B3 fiel auf 0 von 9. Die Ausschnitte überlappen sich.",
+              "In a separate direction test we changed the second angle by 3°. B1 stayed at 9 of 9 crops, B3 fell to 0 of 9. The crops overlap.")));
+          }
+          if (["V078-216", "V078-219", "V078-222"].includes(id)) {
+            box.append(links(["survey/B078-216.md", t("Bericht zu den acht Fenstern", "Survey report (German)")],
+              ["survey/B078-216-transfer.json", t("Richtungsvergleiche", "Direction comparisons")]));
+          }
+          box.append(links([s.source, t("Stereomessung", "Stereo measurements")]));
+        }
+        if (id.startsWith("LN04-")) {
+          const a = node("a"), image = node("img");
+          a.href = image.src = "media/radar/LN04.png";
+          image.alt = t("Lada Nord · Die drei Radarvergleiche L, R1 und R2 von oben nach unten. Mitte mit Schablone.",
+            "Lada North · L, R1 and R2 from top to bottom. Centre column with template.");
+          a.append(image);
+          box.append(a);
+        }
+        if (id === "T13") {
+          const a = node("a"), image = node("img");
+          a.href = image.src = "media/radar/T13.svg";
+          image.alt = t("T13 · Drei Radaransichten mit und ohne Schablone. Zum Vergrößern öffnen.",
+            "T13 · Three radar views with and without the template. Open to enlarge (German labels).");
+          image.width = 1180;
+          image.height = 1016;
+          a.append(image);
+          box.append(a);
+        }
+        }
+        if (id === "N20-03" || (id === "S45-09" && joint)) {
+          const note = id === "N20-03"
+            ? t("Nur eine von 25 Positionen erreicht im Linksblick 0,65. Im Stereomosaik fehlen für alle 25 vollständige Daten. Die Form bleibt unbestätigt.",
+                "Only one of 25 positions reaches 0.65 in the left look. All 25 lack complete stereo coverage. The shape remains unconfirmed.")
+            : t("An 25 leicht versetzten Positionen erreicht das Paar höchstens 0,40. An 16 Vergleichsstellen im Umfeld liegt das Maximum bei 0,10.",
+                "Across 25 nearby positions the pair scores at most 0.40. The maximum at 16 surrounding control positions is 0.10.");
+          box.append(node("p", note, "quiet"));
+          const a = node("a"), image = node("img");
+          a.href = image.src = "media/radar/N20-03-S45-09.png";
+          image.alt = t("Oben N20-03 zweimal im Linksblick, unten S45-09 von links und rechts. Zum Vergrößern öffnen.",
+            "Top row shows the same left look at N20-03 twice. Below are both views of S45-09. Open to enlarge (German labels).");
+          image.width = 1140;
+          image.height = 1150;
+          a.append(image);
+          box.append(a);
+        }
+        if (/^V078-23[2-9](?:-|$)/.test(id)) {
+          if (id === "V078-237") {
+            const link = node("a"), image = node("img");
+            link.href = image.src = "media/radar/B078-232-237.svg";
+            image.alt = t("V078-237 · Benachbarte Felder A3 und A4 im Linksblick",
+              "V078-237 · Adjacent fields A3 and A4 in the left look");
+            image.width = 600;
+            image.height = 300;
+            link.append(image);
+            box.append(link, node("p", t(
+              "Zwei benachbarte Felder derselben Aufnahme. In beiden wiederholen sich Helligkeitsmuster bei 3,900 und 5,475 km. Die Winkel zwischen den beiden Richtungen betragen 84° und 66°. Auch mit vertauschten Abständen passt keines der Muster in einen der neun Ausschnitte des Nachbarfelds.",
+              "Two adjacent fields from the same look. Both show recurring brightness patterns at 3.900 and 5.475 km. The angles between the two directions are 84° and 66°. Even after swapping the distances, neither pattern matches any of the nine crops in the neighbouring field."), "quiet"));
+            box.append(links(["survey/B078-232-comparison.md", t("Die beiden Felder im Vergleich", "Comparing both fields (German)")],
+              ["survey/B078-232-rotation.json", t("Tausch und Drehung", "Swap and rotation tests")]));
+          }
+          box.append(links(["survey/B078-232.md", t("Bericht zu den acht Fenstern", "Survey report (German)")],
+            ["survey/B078-232-transfer.json", t("Übertragung und Winkelprobe", "Transfer and angle test")]));
+        }
+        if (/^V078-(22[4-9]|23[01])(?:-|$)/.test(id)) {
+          box.append(links(["survey/B078-224.md", t("Bericht zu den acht Fenstern", "Survey report (German)")],
+            ["survey/B078-224-transfer.json", t("Winkelprobe ±3°", "Angle test ±3°")]));
+        }
+        box.append(links([method + "/README.md", t("Methode und Gegenproben", "Method and checks")],
+          [source.slice("research/".length), t("Messwerte", "Measurements")]));
+      }
+    };
+    result.push(record);
+  }
+
+  for (const row of data.pyramid || []) addTemplate(row, "pyramid");
+
+  const zones = {water: t("überflutet", "submerged"), coast: t("Küste", "coast"),
+    inland: t("Inland", "inland"), buffer: t("Zwischenzone", "intermediate zone")};
+  const motifs = [t("dunkle Streifen", "dark bands"), t("unterbrochene Bögen", "broken arcs"), t("kurze Striche", "short strokes")];
+  const scenarios = [100, 310, 500];
+  for (const row of data.coast || []) {
+    const found = motifs.filter((_, i) => row.pass[i]);
+    add("coast", row, t("Küstenvergleich", "Coast survey") + " · " + row.id, found.join(" "), (box, gel) => {
+      box.append(stats([found.length + " / 3", t("Vorlagen erreichen die Schwelle", "Templates at or above threshold")],
+        [fmt(row.alt) + " m", t("Höhe zur Referenzkugel", "Height above reference sphere")]));
+      box.append(node("p", found.length ?
+        t("Ähnlichkeit mit Vorlagen aus Maxwell Montes · ", "Matches to Maxwell Montes templates · ") + found.join(", ") + "." :
+        t("Keine der drei Vorlagen aus Maxwell Montes erreicht in diesem Feld die Ähnlichkeitsschwelle.",
+          "None of the three Maxwell Montes templates meets the similarity threshold in this field.")));
+      if (row.id === "1-6-5-0") box.append(node("p", t("Für dieses Feld fehlt der Gegenblick.",
+        "The opposite look is missing for this field.")));
+      if (row.id === "3-3-2-2") box.append(node("p", t("Im Gegenblick erreicht keine der beiden Vorlagen ihre Schwelle.",
+        "Neither template reaches its threshold in the opposite look.")));
+      const note = node("p", t("Die Zone bezieht sich auf die Rasterzelle in der Mitte des 19,2 km breiten Feldes.",
+        "The model assigns a zone to the central grid cell of this 19.2 km field."), "quiet");
+      note.append(node("br"));
+      scenarios.forEach((v, i) => {
+        if (i) note.append(" · ");
+        note.append(node(v === gel ? "strong" : "span", v + " m " + zones[row.zones[i]]));
+      });
+      if (!scenarios.includes(gel)) note.append(node("br"), t("Für die gewählte Wassermenge liegt keine Einteilung vor.",
+        "No classification is available for the selected water amount."));
+      box.append(note, links([found.length > 1 ? "water/recheck.md" : "water/README.md",
+        found.length > 1 ? t("Gegenprobe", "Opposite look") : t("Küstentest", "Coast test")],
+        ["water/survey.json", t("Alle Messwerte", "All measurements")]));
+    });
+  }
+
+  // The seven original FMAP previews cover four columns and two rows each.
+  function fieldImage(scene, field) {
+    const svg = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
+    const panel = svg("svg"), image = svg("image"), frame = svg("rect");
+    panel.setAttribute("viewBox", "0 0 400 200");
+    panel.setAttribute("width", "100%");
+    panel.setAttribute("role", "img");
+    panel.setAttribute("aria-label", t("Radarbild mit Prüffeld ", "Radar image with test field ") + field);
+    image.setAttribute("href", "media/radar/" + scene + ".webp");
+    image.setAttribute("width", 400);
+    image.setAttribute("height", 200);
+    frame.setAttribute("x", (Number(field[1]) - 1) * 100 + 1);
+    frame.setAttribute("y", field[0] === "A" ? 1 : 101);
+    frame.setAttribute("width", 98);
+    frame.setAttribute("height", 98);
+    frame.setAttribute("fill", "none");
+    frame.setAttribute("stroke", "currentColor");
+    frame.setAttribute("stroke-width", 2);
+    panel.append(image, frame);
+    return panel;
+  }
+  for (const row of data.direction || []) {
+    const [scene, field] = row.id.split("-");
+    const name = regions.has(scene) ? regions.get(scene) + " · " + row.id : row.id;
+    add("direction", row, name, t("Richtungen Verschiebung", "Directions shift"), box => {
+      const axis = v => v ? [fmt(v[0]) + "°", fmt(v[1]) + " km"] : ["—", t("kein Wert", "no value")];
+      box.append(fieldImage(scene, field), stats(axis(row.primary), axis(row.secondary)));
+      box.append(node("p", row.primary ?
+        t("Wir verschieben das Radarbild, um ähnliche Helligkeitsverläufe zu finden. Die Winkel zählen ab Nord, die Abstände geben die Bildverschiebung an.",
+          "We shift the radar image to find similar brightness patterns. Angles run from north and distances give the amount of image shift.") :
+        t("Keine der geprüften Verschiebungen erfüllt in diesem Feld die Vorzeichenregel.",
+          "No tested shift meets the sign criterion in this field.")));
+      if (row.id === "PIA00149-A3" || row.id === "PIA00147-B3") {
+        const n = row.id === "PIA00149-A3" ? 9 : 8;
+        box.append(node("p", t("Beide Richtungen passen in " + n + " von 9 überlappenden Ausschnitten. Im Nachbarstreifen passt das Paar in keinem der vier Prüffelder.",
+          "Both directions match in " + n + " of 9 overlapping crops. The pair fails in all four fields in the adjacent strip."), "quiet"));
+      }
+      if (row.id === "PIA00106-A1") {
+        box.append(node("p", t("Bei 57° und 5,7 km erfüllen im ersten Blick alle neun überlappenden Ausschnitte die Regel, im Gegenblick nur zwei.",
+          "At 57° and 5.7 km, all nine overlapping crops pass in the first look, compared with two in the opposite look."), "quiet"));
+      }
+      box.append(links(["README.md", t("Richtungstest", "Direction test")], ["results.json", t("Messwerte", "Measurements")]));
+    });
+  }
+  // Visual leads stay separate from the curated findings, even at the same location.
+  for (const row of data.archive || []) addTemplate(row, "archive");
+
+  const reviewStatus = {
+    open:t("Prüfung offen", "Review pending"),
+    alternative:t("Mögliche andere Erklärung", "Possible alternative explanation"),
+    repeat:t("Wiederholung", "Repeat observation"),
+    missing:t("Gegenprobe nicht verfügbar", "Cross-check unavailable")
+  };
+  // Coordinates are source pixel centres in the left half of a fixed pair of 300 px crops.
+  function showOffset(box, link, x, y, dx, dy, radius, note) {
+    const svg = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
+    const overlay = svg("svg"), controls = node("div", "", "radar-tools");
+    const toggle = node("button", t("Versatz anzeigen", "Show offset"));
+    link.className = "stereo-window";
+    overlay.setAttribute("viewBox", "0 0 600 300");
+    overlay.setAttribute("aria-hidden", "true");
+    for (const [u, v, predicted] of [[x, y, false], [300+x, y, false], [300+x+dx, y+dy, true]]) {
+      const ring = svg("circle");
+      ring.setAttribute("cx", u + .5);
+      ring.setAttribute("cy", v + .5);
+      ring.setAttribute("r", radius);
+      ring.setAttribute("stroke", predicted ? "var(--aqua)" : "white");
+      if (!predicted) ring.setAttribute("stroke-dasharray", "4 3");
+      overlay.append(ring);
+    }
+    toggle.type = "button";
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.onclick = () => {
+      const active = link.classList.toggle("show-offset");
+      toggle.setAttribute("aria-pressed", String(active));
+    };
+    link.append(overlay);
+    controls.append(toggle, node("span", -dx+t(" px nach links · ", " px left · ")+dy+t(" px nach unten", " px down")));
+    box.append(controls, node("p", t(
+      "Gestrichelt siehst du denselben Kartenpunkt, durchgezogen die Vorhersage aus dem umliegenden Gelände. Der Versatz belegt keine Bewegung. ",
+      "Dashed circles mark the same map position. The solid circle shows the prediction from surrounding terrain. The offset does not establish motion. ")+note, "quiet"));
+  }
+  function secondReading(box, number) {
+    const notes = {
+      232: t("Beide Markierungen liegen am hellen Kern. Für eine Vorhersage im Stereobild gibt es nur einen geeigneten Vergleichsblock.",
+        "Both readings mark the bright core. Only one usable patch is available to predict its position in stereo."),
+      234: t("Die zweite Markierung liegt am Knick, rund 3,95 km von der ersten entfernt. Mit demselben Versatz beträgt die Korrelation dort +0,47675. Am ersten Prüfpunkt sind es +0,16146.",
+        "The second mark is on the bend, about 3.95 km from the first. With the same offset, correlation here is +0.47675 compared with +0.16146 at the first point."),
+      235: t("Die zweite Sichtung markiert eine schwächer werdende Linie rund 13,85 km von der Kreuzung entfernt. Die Farbe der Kreuzung gilt nur dort.",
+        "The second reading marks a fading line about 13.85 km from the crossing. The crossing’s grade applies only at that location."),
+      238: t("Die Markierungen liegen rund 0,69 km auseinander. Die Korrelation steigt an beiden Stellen. Trotzdem ist eine Spitze dunkler als das Innenfeld.",
+        "The marks are about 0.69 km apart. Correlation improves at both positions, yet one tip is darker than the interior."),
+      239: t("Die zweite Sichtung markiert eine Verzweigung rund 48,51 km von der Sichel entfernt. Beide liegen in derselben Aufnahme und zeigen verschiedene Stellen.",
+        "The second reading marks a fork about 48.51 km from the crescent. They are separate locations in the same image.")
+    };
+    if (!notes[number]) return;
+    const stereo = ["232", "234", "238"].includes(number);
+    const details = node("details", "", "second-reading");
+    const link = node("a"), image = node("img");
+    link.href = image.src = "media/radar/B078-232-detail-"+number+".svg";
+    image.width = 600;
+    image.height = 300;
+    image.alt = "V078-"+number+t(" · Zweite Markierung im Linksblick", " · Second location in the left look");
+    link.append(image);
+    details.append(node("summary", t("Zweitsicht vergleichen", "Compare second reading")),
+      node("p", notes[number]), link, node("p", stereo
+        ? t("Links der Linksblick, rechts das Stereomosaik. Jede Hälfte zeigt 22,5 km Breite.",
+            "Left look on the left, stereo mosaic on the right. Each half spans 22.5 km.")
+        : t("Links der Linksblick. Die schwarze Hälfte steht für den fehlenden Rechtsblick. Auch in Stereo fehlt am Prüfpunkt ein vollständiger Vergleich.",
+            "Left look on the left. Black marks the missing right look. Stereo coverage at this point is also incomplete."), "quiet"),
+      links(["survey/B078-232-comparison.md", t("Vergleich der Markierungen", "Comparing the marks (German)")],
+        ["survey/B078-232-second.json", t("Zweitprotokoll", "Second review log")]));
+    box.append(details);
+  }
+  for (const row of data.visual || []) {
+    const look = row.look === "Right" ? t("Rechtsblick", "Right look") : t("Linksblick", "Left look");
+    const status = reviewStatus[row.status] || reviewStatus.open;
+    const title = row.window+" · "+look;
+    const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note].join(" ");
+    add("visual", row, title, keywords, box => {
+      if (/^media\/radar\/visual\/[\w-]+\.svg$/.test(row.image)) {
+        const link = node("a"), image = node("img");
+        link.href = image.src = row.image;
+        image.width = 600;
+        image.height = 300;
+        image.alt = title+t(" · Radarvergleich in voller Größe öffnen", " · Open full-size radar comparison");
+        link.append(image);
+        const caption = t("Links die geprüfte Aufnahme, rechts der Gegenblick am selben Ort. Jedes Bild zeigt 22,5 km Breite. Schwarz markiert Datenlücken.",
+          "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
+        box.append(link, node("p", caption, "quiet"));
+      }
+      box.append(stats(
+        [row.opposite == null ? "—" : fmt(row.opposite), t("Korrelation im Gegenblick", "Opposite-look correlation")],
+        [row.heightM == null ? "—" : fmt(row.heightM)+" m", t("Rasterhöhe zur Referenzkugel", "Grid elevation relative to reference sphere")]));
+      box.append(node("p", row.opposite == null ?
+        t("Am Prüfpunkt lässt sich die Korrelation der Blicke nicht bestimmen.",
+          "The two looks cannot be correlated at this point.") :
+        t("Die Korrelation vergleicht die Helligkeitsmuster auf 65 × 65 Pixeln um den Prüfpunkt.",
+          "The correlation compares brightness patterns in a 65 × 65 pixel area around the review point."), "quiet"));
+      if (lang === "en") box.append(node("p", "Field notes (German)", "quiet"));
+      for (const [label, text] of [
+        [t("Beobachtung", "Observation"), row.note],
+        [t("Gegenprobe", "Cross-check"), row.assessment],
+        [t("Nächste Prüfung", "Next check"), row.next]
+      ]) {
+        const line = node("p"), note = node("span", text);
+        note.lang = "de";
+        line.append(node("strong", label), node("br"), note);
+        box.append(line);
+      }
+      const refs = [[row.source, t("Prüfprotokoll", "Review log")+" · "+row.id]];
+      const batch = /^review\/runs\/visual\/(B078-(?:224|232))-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      if (batch) {
+        refs.push(["survey/"+batch+".md", t("Bericht zum Streifen", "Survey report (German)")]);
+        const stereo = batch === "B078-232" ? row.window.slice(-3) : {"1af7378d": "228", "97724c2c": "230"}[row.id];
+        if (stereo) {
+          const link = node("a"), image = node("img");
+          link.href = image.src = "media/radar/"+batch+"-"+stereo+".svg";
+          image.width = 600;
+          image.height = 300;
+          image.alt = title+t(" · Linksblick und Stereomosaik", " · Left look and stereo mosaic");
+          link.append(image);
+          box.append(link, node("p", t(
+            "Zusatzvergleich am selben Ort. Links der Linksblick, rechts das Stereomosaik. Beide Bilder zeigen 22,5 km Breite. Schwarz markiert Lücken. Der Rechtsblick fehlt weiterhin.",
+            "Additional comparison at the same location. Left look on the left, stereo mosaic on the right. Each image spans 22.5 km. Black marks gaps. The right look is still missing."), "quiet"));
+          if (batch === "B078-224") {
+            refs.push(["survey/B078-224-context.json", t("Stereo-Messwerte", "Stereo measurements")],
+              ["survey/B078-224-registration.md", t("Versatz und Kontrollstellen", "Offset and controls (German)")]);
+            if (stereo === "228") showOffset(box, link, 150, 71, -42, 14, 21, t(
+              "Beide Enden und der linke Rand sind dort heller als die Kerbe.",
+              "Both tips and the left rim are brighter there than the notch."));
+            else box.append(node("p", t("Nur vier gültige Blöcke außerhalb des Bildpaars. Mindestens sechs sind nötig.",
+              "Only four valid blocks outside the image pair. At least six are needed."), "quiet"));
+          } else {
+            refs.push(["survey/B078-232-offsets.json", t("Versatz und Kontrollstellen", "Offset and controls")],
+              ["survey/B078-232-arcs.json", t("Vorab markierte Punkte", "Preselected points")]);
+            if (stereo === "234") showOffset(box, link, 150, 150, -43, 12, 76, t(
+              "Beide Enden und der linke Rand sind heller als das Innenfeld. Selbst der kleinste Unterschied übertrifft alle acht versetzten Kontrollen.",
+              "Both tips and the left rim are brighter than the interior. Even the smallest difference beats all eight shifted controls."));
+            else if (stereo === "238") showOffset(box, link, 150, 150, -32, 13, 76, t(
+              "Die Bilder ähneln sich hier stärker. Trotzdem scheitert die Gegenprobe. Ein Ende des Bogens ist dunkler als das Innenfeld.",
+              "The images match better here, but the arc fails the test. One tip is darker than the interior."));
+            else box.append(node("p", stereo === "235"
+              ? t("Kreuzung ohne offenen Bogen. Im Stereomosaik fehlt die Bildmitte.", "Crossing without an open arc. The centre is missing in stereo.")
+              : t("Für eine Vorhersage fehlen genügend Vergleichsflächen außerhalb des Bildes.",
+                  "Too few patches outside the image are available for a prediction."), "quiet"));
+            secondReading(box, stereo);
+          }
+        }
+      }
+      box.append(links(...refs));
+    });
+    const visual = result[result.length-1];
+    visual.numberedLabel = n => t("Prüfhinweis ", "Review note ")+n+" / "+data.visual.length+" · "+row.id;
+    visual.verdict = status;
+  }
+  return result;
+}
+
+// A single disclosure serves all measurement types, including both radar looks.
+function planetPriorityPanel(lang) {
+  const t = (de, en) => lang === "de" ? de : en;
+  const node = (tag, id, text) => {
+    const element = document.createElement(tag);
+    if (id) element.id = id;
+    if (text) element.textContent = text;
+    return element;
+  };
+  const panel = node("div", "priority");
+  const status = node("p", "priority-status");
+  const reason = node("p", "priority-reason");
+  const details = node("details", "priority-details");
+  const evidence = node("dl", "priority-evidence");
+  const geo = node("dd", "priority-geo"), test = node("dd", "priority-test");
+  const notes = node("dl", "priority-notes");
+  notes.append(node("dt", "", t("Geologische Einordnung", "Geological context")), geo,
+    node("dt", "", t("Nächste Prüfung", "Next check")), test);
+  details.append(node("summary", "", t("Warum diese Farbe?", "Why this colour?")), evidence, notes,
+    node("p", "", t("Die Farbe zeigt die Prüfpriorität. Sie gibt keine Wahrscheinlichkeit für einen künstlichen Ursprung an.",
+      "The colour shows review priority. It gives no probability of an artificial origin.")));
+  const rules = node("a", "", t("Farbregeln und Quellen ↗", "Colour rules and sources ↗"));
+  rules.href = "https://github.com/AlexanderR1991/VENUS/blob/main/research/review/colours.md";
+  details.append(rules);
+  panel.append(status, reason, details);
+
+  function dimension(key, label, support, mixed, against, missing) {
+    const row = node("div"), value = node("dd");
+    const phrases = {support, mixed, against, missing};
+    row.dataset.dimension = key;
+    row.append(node("dt", "", label), value);
+    evidence.append(row);
+    return states => {
+      const state = Object.hasOwn(phrases, states[key]) ? states[key] : "missing";
+      row.dataset.state = state;
+      value.textContent = phrases[state];
+    };
+  }
+  const dimensions = [
+    dimension("vision", t("KI-Sichtprüfung", "AI image review"),
+      t("Muster fällt auf", "Distinct pattern"), t("Uneindeutig", "Ambiguous"),
+      t("Muster unauffällig", "No distinctive pattern"), t("Kein lokaler Bildbeleg", "No local visual match")),
+    dimension("math", t("Mathematik", "Mathematics"),
+      t("Messung stützt das Muster", "Measurement supports the pattern"), t("Gemischte Ergebnisse", "Mixed results"),
+      t("Messung spricht dagegen", "Measurement weighs against it"), t("Kein Messwert", "No measurement")),
+    dimension("place", t("Räumliche Passung", "Spatial fit"),
+      t("Lage passt", "Positions match"), t("Passung unsicher", "Uncertain fit"),
+      t("Lage weicht ab", "Positions differ"), t("Kein Vergleich", "No comparison")),
+    dimension("geology", t("Geologie", "Geology"),
+      t("Geologisch ungewöhnlich", "Geologically unusual"), t("Natürliche Erklärung offen", "Natural explanation still possible"),
+      t("Natürliche Erklärung passt", "Natural explanation fits"), t("Keine Einordnung", "Not assessed")),
+    dimension("reverse", t("Gegenblick", "Opposite look"),
+      t("Stützt das Muster", "Supports the pattern"), t("Uneindeutig", "Inconclusive"),
+      t("Spricht dagegen", "Weighs against it"), t("Nicht auswertbar", "Unavailable"))
+  ];
+  return (priority, verdict, kind) => {
+    panel.hidden = !priority;
+    // Keep the image and its controls together, with the full interpretation below them.
+    const anchor = kind === "radar" ? $("radar-method") :
+      kind === "cross" || kind === "pair" ? $("cross-caption") :
+      kind === "visual" ? $("research-panel").querySelector(".stats") : $("nearby");
+    if (panel.nextElementSibling !== anchor) anchor.before(panel);
+    if (!priority) return;
+    status.hidden = !verdict;
+    status.textContent = verdict || "";
+    reason.textContent = priority.reason[lang];
+    geo.textContent = priority.geo[lang];
+    test.textContent = priority.test[lang];
+    dimensions.forEach(show => show(priority.evidence));
+  };
+}
+
+// Both metric outlines use the same local tangent plane and scale.
+function positionChart(single, pair, joint, lang) {
+  const rad=Math.PI/180, km=6051*rad;
+  const dx=km*((pair.lon-single.lon+540)%360-180)*Math.cos((pair.lat+single.lat)*rad/2);
+  const dy=km*(single.lat-pair.lat), distance=Math.hypot(dx,dy);
+  const margin=2*Math.max(single.side,pair.side);
+  const figure=document.createElement("figure"), plot=document.createElement("canvas");
+  figure.className="position-key";
+  plot.width=800;plot.height=244;
+  plot.setAttribute("aria-hidden","true");
+  const c=plot.getContext("2d"),scale=Math.min(680/(Math.abs(dx)+margin),205/(Math.abs(dy)+margin));
+  c.fillStyle="#101e29";c.fillRect(0,0,800,244);
+  c.strokeStyle="#99c7dc22";c.lineWidth=1;
+  for(let i=0;i<800;i+=40){c.beginPath();c.moveTo(i,0);c.lineTo(i,244);c.stroke()}
+  for(let i=2;i<244;i+=40){c.beginPath();c.moveTo(0,i);c.lineTo(800,i);c.stroke()}
+  c.translate(400,122);
+  const x=dx*scale/2,y=dy*scale/2;
+  c.lineWidth=2;c.strokeStyle="#cecdbe";c.setLineDash([6,8]);
+  c.beginPath();c.moveTo(-x,-y);c.lineTo(x,y);c.stroke();c.setLineDash([]);
+  [single,pair].forEach((p,i)=>{
+    const a=p.side*scale;
+    c.save();c.translate(i?x:-x,i?y:-y);
+    c.strokeStyle=c.fillStyle=i?"#8ce4e0":"#ffc597";
+    if(i===Number(joint)){c.beginPath();c.arc(0,0,.76*a+9,0,Math.PI*2);c.stroke()}
+    c.rotate(p.deg*rad);c.fillRect(-a/2,-a/2,a,a);c.restore();
+  });
+  c.font="22px monospace";c.fillStyle="#b7c1c6";c.fillText("N ↑",-378,-82);
+  const caption=document.createElement("figcaption");
+  caption.textContent=(lang==="de"?"Lageskizze · Abstand ≈ ":"Relative positions · separation ≈ ")+distance.toLocaleString(lang,{maximumFractionDigits:2})+" km";
+  figure.append(plot,caption);
+  return figure;
+}

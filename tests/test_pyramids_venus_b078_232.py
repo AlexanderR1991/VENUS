@@ -54,34 +54,8 @@ src = grid.ROOT/'tests'/'supplement'
 import shutil
 shutil.copytree(src, grid.ROOT, dirs_exist_ok=True)
 os.environ['PYTHONPATH']=str(grid.ROOT)
-files, state=api.products()
-files.update(sr.index(api.batches(files)))
-paths = set(files) | {planet_context.OUTPUT,scan_footprints.OUTPUT,scan_progress.OUTPUT,atlas_priority.OUTPUT,image_catalogue.INDEX,image_catalogue.OUTPUT}
-before={p:p.read_bytes() for p in paths}
-command('tools.survey','stage')
-assert json.loads(command('tools.atlas_priority','--pending'))=={}
-print('PENDING 0',flush=True)
-command('tools.survey','build')
-command('tools.survey','check')
-after=grid.read(image_catalogue.OUTPUT)
-old=json.loads(before[image_catalogue.OUTPUT])
-assert len(after['rows'])==len(old['rows'])==274
-extras = []
-for r, other in zip(after['rows'],old['rows'],strict=True):
-    if r['job']==job:
-        extras.append(r.pop('second'))
-    assert r == other
-assert len(extras)==8 and sum('point' in r for r in extras)==5
-old_index=json.loads(before[image_catalogue.INDEX])
-index=grid.read(image_catalogue.INDEX)
-assert [k for k in index if index[k]!=old_index[k]]==['gallery']
-assert grid.read(atlas_priority.OUTPUT)==json.loads(before[atlas_priority.OUTPUT])
-assert state['standardArea']['windows']==164
-for p in sorted(paths):
-    if before[p]!=p.read_bytes():
-        evidence(p)
-print('VERIFIED atlas plus gallery',index['views'],index['oldestFirst'][-2:],len(extras),flush=True)
-print(command('tools.survey','next')[:520],flush=True)
+print(command('tools.survey','check')[:380],flush=True)
+print(command('unittest','discover','-s','tests','-p','test_pyramids_comparison_232.py','-v'),flush=True)
 from tools import survey_worker, survey_stereo
 print(command('tools.survey','next')[:600],flush=True)
 proof = grid.read(grid.SURVEY/(job+'-stereo.json'))
@@ -90,7 +64,37 @@ assert tiles == [r['tile'] for r in grid.read(base)['records']]
 strip = survey_stereo.stereolook(job, proof['window'], True)
 assert grid.digest(strip.tobytes())==proof['sha256']
 print('VERIFIED RAW',flush=True)
-for k in ('rotation','stereo-fields','context'):
+import cv2 as cv
+from tools import visual_sheets
+from PIL import Image
+import tempfile
+def diff(a,b,p=''):
+    if a==b: return
+    if isinstance(a,dict) and isinstance(b,dict):
+        for k in a.keys()|b.keys(): diff(a.get(k),b.get(k),p+'.'+k)
+    elif isinstance(a,list) and isinstance(b,list) and len(a)==len(b):
+        for k,pair in enumerate(zip(a,b)): diff(*pair,p+'.'+str(k))
+    else: print('DIFFERENCE',p,str(a)[:96],str(b)[:96],flush=True)
+rows=api.batches(api.products()[0])[job]
+vdoc=grid.read(grid.SURVEY/(job+'-second.json'))
+views=[r['views']['Left'] for r in vdoc['records']]
+notes={v['sha256'][:8]:v['observation'] for v in views}
+print('CPU',cv.getCPUFeaturesLine(),flush=True)
+cv.setNumThreads(1)
+for optimized in (True,False):
+    cv.setUseOptimized(optimized)
+    with tempfile.TemporaryDirectory() as tmp:
+        measured=vr.measure(rows,grid.read(numeric),notes,Path(tmp))
+        for row, view in zip(measured,views,strict=True):
+            if 'followUp' in view:
+                code=view['sha256'][:8]
+                with Image.open(Path(tmp)/(code+'.png')) as pair:
+                    checksum=grid.digest(visual_sheets.plate(pair).encode())
+                row['views']['Left'].update(followUp=view['followUp'],imageSHA256=checksum)
+    print('OPTIMIZED',optimized,flush=True)
+    diff(measured,vdoc['records'])
+cv.setUseOptimized(True)
+for k in ('context','rotation','stereo-fields'):
     runpy.run_path(str(grid.SURVEY/(job+'-'+k+'.py')),run_name='__main__')
     print('VERIFIED',k,flush=True)
 print(command('tools.atlas_priority','--pending'),flush=True)

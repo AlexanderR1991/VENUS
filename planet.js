@@ -65,6 +65,25 @@ function waterView(z) {
   return render;
 }
 
+// Decode the Magellan terrain once for the main globe and the timeline.
+const venusTerrain=(async function(){
+  const im=new Image();
+  im.src="media/gtdr.png";
+  await im.decode();
+  if(im.naturalWidth!==2048||im.naturalHeight!==1024)throw Error("GTDR");
+  const buffer=document.createElement("canvas");
+  buffer.width=2048;buffer.height=1024;
+  const c=buffer.getContext("2d");
+  c.drawImage(im,0,0);
+  const p=c.getImageData(0,0,2048,1024).data;
+  const z=new Int16Array(2048*1024);
+  for(let i=0;i<z.length;i++)z[i]=p[4*i+2]?p[4*i]*256+p[4*i+1]-4000:-32768;
+  const model=buildWaterModel(z);
+  const {sites,candidates}=model.select(model.flood(310).level);
+  if(model.cells!==1923317||candidates!==21067||sites.length!==3)throw Error("GTDR calibration");
+  return {z,model,sites};
+})();
+
 (async function start(){
   const cx=$("ocean"),pane=$("projection"),slider=$("water-depth");
   const plots=[...document.querySelectorAll(".place")],pins=[...document.querySelectorAll(".pin")];
@@ -74,23 +93,10 @@ function waterView(z) {
   const fmt=new Intl.NumberFormat(de?"de-DE":"en-US",{minimumFractionDigits:1,maximumFractionDigits:1,style:"percent"});
   function toggle(e,v){e.setAttribute("aria-pressed",String(v))}
   try{
-    const im=new Image();
-    im.src="media/gtdr.png";
-    await im.decode();
-    if(im.naturalWidth!==2048||im.naturalHeight!==1024)throw Error("GTDR");
-    const buffer=document.createElement("canvas");
-    buffer.width=2048;buffer.height=1024;
-    const c=buffer.getContext("2d");
-    c.drawImage(im,0,0);
-    const p=c.getImageData(0,0,2048,1024).data;
-    const z=new Int16Array(2048*1024);
-    for(let i=0;i<z.length;i++)z[i]=p[4*i+2]?p[4*i]*256+p[4*i+1]-4000:-32768;
-    const model=buildWaterModel(z);
-    const {sites,candidates}=model.select(model.flood(310).level);
-    if(model.cells!==1923317||candidates!==21067||sites.length!==3)throw Error("GTDR calibration");
+    const {z,model,sites}=await venusTerrain;
     const render=waterView(z);
     let lat=8,lon=-35,flat=false,chosen=-1,drag,frame,timer;
-    let water=model.flood(310),radar=false;
+    let water=model.flood(310),radar=false,waterEdited=false;
     const radarPins=[],places=$("radar-place"),lang=de?"de":"en";
     let images=[],selected=0;
     const waterPose={lat,lon,flat};
@@ -99,7 +105,7 @@ function waterView(z) {
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
       const context=canvas.getContext("2d");
       const data=context.createImageData(w,h);
-      render(data.data,w,h,a,b,radar?null:water.level,style,195);
+      render(data.data,w,h,a,b,water.level,style,195);
       context.putImageData(data,0,0);
     }
     function draw(quick=false){
@@ -110,7 +116,7 @@ function waterView(z) {
       toggle($("globe-view"),!flat);
       toggle($("flat-view"),flat);
       const hint=flat?t("Norden oben · 0° in der Mitte","North up · 0° at centre"):fingers;
-      $("move").textContent=hint+(radar?t(" · Höhenmodell mit Datenlücken"," · Elevation model with gaps"):t(" · Farben simuliert"," · Simulated colours"));
+      $("move").textContent=hint+(radar&&water.level===null?t(" · Höhenmodell mit Datenlücken"," · Elevation model with gaps"):t(" · Farben simuliert"," · Simulated colours"));
       cx.setAttribute("aria-label",flat?t("Weltkarte · Norden oben","Global map · north up"):fingers);
       function project(site){
         const a=site.lat*rad,d=(site.lon-lon)*rad,ca=Math.cos(a),sa=Math.sin(a);
@@ -157,18 +163,29 @@ function waterView(z) {
       frame=requestAnimationFrame(()=>draw(true));
       timer=setTimeout(()=>{cancelAnimationFrame(frame);draw()},140);
     }
-    function change(quick=false){
+    function refreshWater(){
+      // Keep the radar view dry and the coast example at 310 m initially.
+      // Once a value is chosen, it follows the user between both tabs.
+      if(!waterEdited)slider.value=radar?0:310;
       water=model.flood(Number(slider.value));
       $("depth").value=water.gel+" m";
-      $("fraction").textContent=fmt.format(water.wet);
+      const share=fmt.format(water.wet);
+      $("fraction").textContent=share;
+      $("water-cover").textContent=share+t(" Meer"," sea");
+      slider.setAttribute("aria-valuetext",water.gel+" m · "+$("water-cover").textContent);
+      slider.style.setProperty("--filled",water.gel/Number(slider.max)*100+"%");
       $("level").textContent=water.level===null?"—":signed(water.level);
       presets.forEach(x=>toggle(x,Number(x.dataset.gel)===water.gel));
-      plots.forEach((el,i)=>{
+      if(!radar)plots.forEach((el,i)=>{
         const r=sites[i],b=el.querySelector("b");
         paint(el.querySelector("canvas"),144,96,r.lat,r.lon,"local");
         b.textContent=water.level===null?t("trocken","dry"):signed(r.alt-water.level);
         b.classList.toggle("below",water.level!==null&&r.alt<water.level);
       });
+    }
+    function change(quick=false){
+      waterEdited=true;
+      refreshWater();
       if(quick)queue();else draw();
     }
     function centre(index){
@@ -187,8 +204,10 @@ function waterView(z) {
     $("globe-view").onclick=()=>{flat=false;draw()};
     $("flat-view").onclick=()=>{flat=true;draw()};
     function reset(){
+      waterEdited=false;
+      refreshWater();
       if(radar)showImage(0,true);
-      else {slider.value=310;centre(-1);change()}
+      else centre(-1);
     }
     $("default-view").onclick=reset;
     slider.value=310;slider.disabled=false;
@@ -212,7 +231,8 @@ function waterView(z) {
       rotate(drag.a+(e.clientY-drag.y)*units,drag.b-(e.clientX-drag.x)*units);
     };
     cx.onlostpointercapture=()=>{drag=null};
-    change();
+    refreshWater();draw();
+    document.querySelector(".tide").hidden=false;
     $("still").hidden=true;cx.hidden=false;
     document.querySelector(".switcher").hidden=false;
 
@@ -373,6 +393,7 @@ function waterView(z) {
       if(radar&&!next)({lat,lon,flat}=waterPose);
       if(!radar&&next)Object.assign(waterPose,{lat,lon,flat});
       radar=next;
+      refreshWater();
       const section=$("wasser");
       section.classList.toggle("radar-active",radar);
       section.setAttribute("aria-labelledby",radar?"radar-title":"hydro-title");

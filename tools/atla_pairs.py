@@ -119,7 +119,9 @@ def search(grid):
     ok = eligible(grid)
     h, w = ok.shape
     b = BORDER
-    freq = np.fft.rfft2(np.where(np.isfinite(grid), grid, 0.))
+    # NumPy 1.x promotes float32 FFT inputs to double, 2.x can retain
+    # single precision. Use double on both before rounding to 0.001.
+    freq = np.fft.rfft2(np.where(np.isfinite(grid), grid, 0.).astype(np.float64))
     long = response(freq, grid.shape, LONG)[b:b+h, b:b+w]
     short = response(freq, grid.shape, SHORT)
     mirrored = response(freq, grid.shape, MIRROR)
@@ -132,7 +134,13 @@ def search(grid):
 
     score, point = best(short)
     mirror, mirror_at = best(mirrored)
-    values = [best(short, x, y)[0] for x, y in SHIFTS]
+    values = []
+    for x, y in SHIFTS:
+        value, where = best(short, x, y)
+        moved = tuple(z+complex(x, y) for z in SHORT)
+        if value != direct(grid, where, moved):
+            raise ValueError(f'Shifted profile mismatch at {where}, offset {(x, y)}')
+        values.append(value)
     if score != direct(grid, point) or mirror != direct(grid, mirror_at, MIRROR):
         raise ValueError('Fast and direct profile measurements disagree')
     return point, dict(score=score, mirror=mirror, shifts=values,

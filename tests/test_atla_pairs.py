@@ -68,8 +68,9 @@ class AtlaPairTest(unittest.TestCase):
     def test_all_control_maxima_against_direct_sampling(self):
         # Five by six eligible anchors, including the extreme offsets. No wrap.
         rng = np.random.default_rng(20261229)
-        grid = rng.integers(30, 180, size=(2*BORDER+5, 2*BORDER+6)).astype(float)
+        grid = rng.integers(30, 180, size=(2*BORDER+5, 2*BORDER+6)).astype(np.float32)
         _, row = search(grid)
+        self.assertEqual(row, search(grid.astype(np.float64))[1])
         candidates = [SHORT, MIRROR]+[tuple(p+complex(x, y) for p in SHORT) for x, y in SHIFTS]
         anchors = [complex(BORDER+x, BORDER+y) for x in range(6) for y in range(5)]
         expected = [max(direct(grid, p, second) for p in anchors) for second in candidates]

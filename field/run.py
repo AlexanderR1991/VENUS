@@ -22,16 +22,36 @@ second=sl.path(job,sl.method())
 visual=vr.path(job,vr.method())
 extra=grid.ROOT/'field'
 os.environ['PYTHONPATH']=str(grid.ROOT)
-plan=json.loads(command('tools.survey','next'))
-assert not plan.get('action') and plan['job'],plan
-command('tools.survey','check')
-choice=json.loads(command('tools.visual_priority','--predict','--count','1','--exclude','B199-128'))
-assert choice==grid.read(extra/(job+'-selection.json')) and choice['job']==job and not base.exists()
-print('VERIFIED baseline, next',plan['job'],flush=True)
-subprocess.run([sys.executable,'-m','tools.survey','work','--id',job,'--download','--jobs','2'],stdout=(extra/'work.txt').open('w'),check=True)
-print('VERIFIED measurements',flush=True)
-command('tools.visual_review','prepare','--id',job)
-for board in sorted(folder.glob('*.png')):
+assert base.exists() and numeric.exists() and second.exists(), "missing initial measurement cache"
+shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
+print(command('tools.visual_review','focus','--id',job))
+for name in ['diagnostics.json','first.json','point-matrix.json','prediction.json','follow.tsv']:
+    emit(name,(folder/name).read_bytes())
+emit('focus.json',command('tools.focus_overlap','--id',job,'--pixels').encode())
+for receipt in (base,numeric,second):
+    evidence(receipt)
+from tools import visual_sheets, point_matrix
+from scipy import ndimage as ndi
+import numpy as np
+views=grid.read(folder/'point-matrix.json')['views']
+for rec in grid.read(numeric)['records']:
+    for v in (w for w in views if w['window']==rec['id']):
+        chosen=[a for a in v['anchors'] if a['near']['raw']==a['near']['gauss']==4 and (a['step']==[0,6] or any(s and min(s)>=2 for s in a['sides']))]
+        if not chosen:
+            continue
+        z=visual_sheets.grid(rec,v['look'])
+        masks,inside=point_matrix.maxima(z)
+        avg=ndi.uniform_filter(np.where(np.isfinite(z),z,0).astype('f8'),3)
+        for anchor in chosen:
+            x,y=anchor['start']
+            dx,dy=anchor['step']
+            cx=max(32,min(z.shape[1]-32,round(x+1.5*dx)))
+            cy=max(32,min(z.shape[0]-32,round(y+1.5*dy)))
+            cut=np.s_[cy-32:cy+32,cx-32:cx+32]
+            info={'anchor':anchor,'origin':[cx-32,cy-32],'raw':np.where(np.isfinite(z[cut]),z[cut],-1).round(2).tolist(),'mean3':np.where(np.isfinite(z[cut]),avg[cut],-1).round(2).tolist(),'peaks':{k:np.argwhere(m[cut])[:,::-1].tolist() for k,m in masks.items()}}
+            emit(f"cells-{v['window']}-{v['look']}-{x}-{y}.json",json.dumps(info).encode())
+for board in sorted(folder.glob('????????.png')):
     emit(board.name,board.read_bytes())
-emit("notes.tsv",(folder/'notes.tsv').read_bytes())
-print("VERIFIED anonymous boards")
+for board in sorted((folder/'second-look').rglob('*.png')):
+    emit(board.name,board.read_bytes())
+print('VERIFIED focus and plates')

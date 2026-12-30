@@ -29,5 +29,6 @@ jobs:
             research/survey/runs/B193-104-*.json
             research/review/runs/B193-104-*.json
             research/review/runs/second/B193-104-*.json
-          key: venus-north-b193-e9c11-v1
+          key: venus-north-b193-e9c11-v2
+          restore-keys: venus-north-b193-e9c11-v1
       - run: python -u -m field.run

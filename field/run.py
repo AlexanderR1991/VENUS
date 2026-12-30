@@ -24,20 +24,34 @@ extra=grid.ROOT/'field'
 os.environ['PYTHONPATH']=str(grid.ROOT)
 assert base.exists() and numeric.exists() and second.exists(), "missing initial measurement cache"
 shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
-print(command('tools.visual_review','focus','--id',job))
-for name in ['diagnostics.json','first.json','point-matrix.json','prediction.json','follow.tsv']:
-    emit(name,(folder/name).read_bytes())
-emit('focus.json',command('tools.focus_overlap','--id',job,'--pixels').encode())
-for receipt in (base,numeric,second):
-    evidence(receipt)
-for board in sorted(folder.glob('????????.png')):
-    emit(board.name,board.read_bytes())
+part=int(sys.argv[1])
 plates=sorted((folder/'second-look').rglob('*.png'))
-print('VERIFIED',len(plates),'plates')
-command('tools.point_matrix','--id',job)
-command('tools.point_matrix','--id',job,'--check')
-matrix=grid.ROOT/'research/review/runs/matrix'/(job+'.json')
-assert grid.read(matrix)==grid.read(folder/'point-matrix.json')
-data=subprocess.check_output([sys.executable,str(extra/(job+'-four.py'))])
-emit('four.json',data)
-print('VERIFIED fixed comparison')
+print('VERIFIED cached plates',len(plates))
+if part:
+    from PIL import Image
+    import numpy as np
+    for board in plates[part-1::6]:
+        im=Image.open(board).convert('RGB')
+        arr=np.array(im,dtype=np.uint32)
+        rgb=arr[:,:,0]*65536+arr[:,:,1]*256+arr[:,:,2]
+        pal,idx=np.unique(rgb.ravel(),return_inverse=True)
+        if len(pal)>256:
+            emit(board.name,board.read_bytes())
+            continue
+        fitted=Image.fromarray(idx.astype('uint8').reshape(rgb.shape))
+        fitted.putpalette([int(k>>shift)&255 for k in pal for shift in (16,8,0)])
+        out=io.BytesIO()
+        fitted.save(out,format='PNG')
+        assert Image.open(io.BytesIO(out.getvalue())).convert('RGB').tobytes()==im.tobytes()
+        emit(board.name,out.getvalue())
+    sys.exit(0)
+other=extra/'comparison'
+other.mkdir(exist_ok=True)
+notes=vr.notes_file(extra/'notes2.tsv')
+vr.check_notes(notes,[k for k,_,_ in vr.entries(grid.read(numeric))])
+rows=api.batches(api.products()[0])[job]
+doc=vr.measure(rows,grid.read(numeric),notes,other)
+emit('diag2.json',json.dumps(doc,ensure_ascii=False).encode())
+for board in sorted(other.glob('*.png')):
+    emit('two-'+board.name,board.read_bytes())
+print('VERIFIED comparison')

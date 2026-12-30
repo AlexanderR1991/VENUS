@@ -21,8 +21,10 @@ numeric=sr.path_for(job,sr.method())
 second=sl.path(job,sl.method())
 visual=vr.path(job,vr.method())
 extra=grid.ROOT/'field'
+plan_path=grid.SURVEY/(job+'-plan.md')
+plan_path.rename(extra/'plan.md')
 plan=json.loads(command('tools.survey','next'))
-assert not plan.get('action') and plan['job']
+assert not plan.get('action') and plan['job'],plan
 command('tools.survey','check')
 assert not base.exists()
 print('VERIFIED baseline, next',plan['job'],flush=True)

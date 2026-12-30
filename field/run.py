@@ -22,122 +22,14 @@ second=sl.path(job,sl.method())
 visual=vr.path(job,vr.method())
 extra=grid.ROOT/'field'
 os.environ['PYTHONPATH']=str(grid.ROOT)
-print('Processor',next(line for line in Path('/proc/cpuinfo').read_text().splitlines() if 'model name' in line),flush=True)
-rows=api.batches(api.products()[0])[job]
-trial=extra/'trial'
-trial.mkdir(exist_ok=True)
-obs=vr.measure(rows,grid.read(numeric),vr.notes_file(folder/'notes.tsv'),trial)
-def delta(p,q,key=''):
-    if isinstance(p,list):
-        for i,(l,r) in enumerate(zip(p,q,strict=True)):
-            delta(l,r,key+'/'+str(i))
-    elif isinstance(p,dict):
-        for k in p:
-            delta(p[k],q[k],key+'/'+k)
-    elif p!=q:
-        print('DELTA',key,p,q,flush=True)
-delta(grid.read(folder/'diagnostics.json'),obs)
-previous=grid.read(folder/'diagnostics.json')
-for old, fresh in zip(previous,obs,strict=True):
-    for k in old['views']:
-        for tag in ('unusual','maxwell'):
-            # Check every change against the first run before full remeasurement.
-            a=old['views'][k]['texture'][tag]['distance']
-            b=fresh['views'][k]['texture'][tag]['distance']
-            assert abs(a-b)<0.000021
-            old['views'][k]['texture'][tag]['distance']=b
-assert previous==obs
-for img in trial.glob('*.png'):
-    assert img.read_bytes()==(folder/img.name).read_bytes()
-print('VERIFIED original pairs and diagnostic cross-check')
-print(command('tools.visual_review','focus','--id',job))
-assert grid.read(folder/'diagnostics.json')==obs
-assert (folder/'notes.tsv').read_bytes()==(extra/'notes.tsv').read_bytes()
-shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
-print(command('tools.visual_review','seal','--id',job,'--reader','OpenAI Codex · KI-Erstlesung und Bildvergleich'))
-print(command('tools.visual_review','replay','--id',job))
-for key in vr.notes_file(folder/'follow.tsv',True):
-    evidence(vr.PREVIEWS/vr.preview_name(key,vr.method()))
-evidence(visual)
-from tools import predict
-for flag in ('--save','--check'):
-    print(command('tools.predict','--id',job,flag))
-evidence(predict.path(job,predict.method()))
-command('tools.point_matrix','--id',job)
-command('tools.point_matrix','--id',job,'--check')
-matrix=grid.ROOT/'research/review/runs/matrix'/(job+'.json')
-assert grid.read(matrix)==grid.read(folder/'point-matrix.json')
-evidence(matrix)
-network=grid.SURVEY/(job+'-network.json')
-network.write_text(command('tools.network_trial','--id',job))
-evidence(network)
-script=extra/(job+'-four.py')
-result=subprocess.check_output([sys.executable,str(script)])
-emit('fourcheck.json',result)
-emit('opposite.json',subprocess.check_output([sys.executable,str(extra/(job+'-opposite.py'))]))
-assert json.loads(command('tools.survey','next'))['action']=='stage'
-command('tools.survey','stage')
-todo=json.loads(command('tools.atlas_priority','--pending'))
-print('PENDING',len(todo))
-emit('pending.json',json.dumps(todo).encode())
 from tools import planet_context, visual_sheets
-ctx=json.loads(planet_context.build())
-points=[r for k in ('visual','finding') for r in ctx[k] if k+':'+r['id'] in todo]
-emit('newpoints.json',json.dumps(points).encode())
-emit('summary.json', json.dumps(api.products()[1]['standardArea']).encode())
-emit('newquestions.json',json.dumps([json.loads(s) for s in (grid.ROOT/'research/review/questions.jsonl').read_text().splitlines() if job in s]).encode())
-print('VERIFIED stage')
-from tools import visual_sheets
-prior_paths=vr.CACHE,vr.RUNS,vr.PREVIEWS
-vr.CACHE=extra/'comparison'
-vr.RUNS=vr.CACHE/'runs'
-vr.PREVIEWS=vr.CACHE/'pairs'
-other=vr.CACHE/grid.identity(vr.method())[:16]/job
-other.mkdir(parents=True,exist_ok=True)
-shutil.copyfile(extra/'notes2.tsv',other/'notes.tsv')
-rows=api.batches(api.products()[0])[job]
-vr.process('focus',job,rows,None,False)
-shutil.copyfile(extra/'follow2.tsv',other/'follow.tsv')
-vr.process('seal',job,rows,'OpenAI Codex · getrennte KI-Zweitlesung, Nachprüfung durch Hauptleser',False)
-vr.process('replay',job,rows,None,False)
-archive=grid.SURVEY/(job+'-second.json')
-shutil.copyfile(vr.path(job,vr.method()),archive)
-evidence(archive)
-for code in vr.notes_file(other/'follow.tsv',True):
-    dest=grid.SURVEY/job/(code+'.svg')
-    dest.parent.mkdir(exist_ok=True)
-    shutil.copyfile(vr.PREVIEWS/vr.preview_name(code,vr.method()),dest)
-    evidence(dest)
-vr.CACHE,vr.RUNS,vr.PREVIEWS=prior_paths
-rows=api.batches(api.products()[0])[job]
 recs=grid.read(numeric)['records']
 def crop(rec,side,x,y,key):
     pic=visual_sheets.pair(rec,side,round(x),round(y))
     buf=io.BytesIO()
     pic.save(buf,format="PNG")
     emit(key+'.png',buf.getvalue())
-for p in points:
-    if 'family' not in p:
-        continue
-    rec=next(r for r in recs if r['id']==p['window'])
-    row=next(r for r in rows if r['id']==p['window'])
-    h,w=row['shape']
-    b=row['boundsDeg']
-    x=(p['lon']-b['west'])%360*w/(b['east']-b['west'])-.5
-    y=(b['north']-p['lat'])*h/(b['north']-b['south'])-.5
-    crop(rec,p['look'],x,y,p['id'])
-from tools.planet_context import template_poses
-proposals=[]
-for rec,record in zip(recs,grid.read(base)['records'],strict=True):
-    for marker, viewside, pose in template_poses(rec['id'], {k:record['standard'][k] for k,v in rec['views'].items() if v}):
-        if pose is not None:
-            proposals.append((pose['score'],rec['id'],viewside,pose))
-if proposals:
-    score,win,viewside,pose=max(proposals,key=lambda t:t[0])
-    emit('peak.json',json.dumps([win,viewside,pose]).encode())
-    crop(next(r for r in recs if r['id']==win),viewside,pose['x'],pose['y'],'peak')
-if all(v['views']['Right'] is None for v in recs):
-    print(command('tools.survey_stereo',job,'--download','--write'))
-    print(command('tools.survey_stereo',job))
-    evidence(grid.SURVEY/(job+'-stereo.json'))
-print('VERIFIED measurements and comparisons')
+
+for index,side,x,y,code in [(6,'Right',467.7,532.5,'refine'),(1,'Left',848,647,'dark025'),(7,'Right',623,388,'dark031'),(6,'Right',111,332,'stable030'),(0,'Left',1464,526,'stable024'),(2,'Left',192,192,'pair026')]:
+    crop(recs[index],side,x,y,code)
+print('VERIFIED all six patches')

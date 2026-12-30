@@ -60,6 +60,6 @@ for p in (grid.SURVEY/(job+'-context.json'),grid.ROOT/'site/media/radar/B079-016
 print(command('tools.visual_review','replay','--id',job),flush=True)
 print(command('tools.survey','review','--id',job,'--check','--jobs','2'),flush=True)
 print(command('tools.second_look','--id',job,'--check','--jobs','2'),flush=True)
-print('VERIFIED controls',flush=True)
+print('VERIFIED symmetric strip controls',flush=True)
 
 """

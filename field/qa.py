@@ -37,6 +37,9 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
     page=browser.new_page(viewport=dict(width=1360,height=833))
     page.set_default_timeout(20000)
+    page.on('pageerror',lambda e: print('Page error',str(e)[:250]))
+    page.on('requestfailed',lambda r: print('Request',r.url[:160],r.failure))
+    page.on('response',lambda r: print('Response',r.status,r.url[:160]) if r.status>=400 else None)
     if not live:
         page.goto('http://127.0.0.1:8000/research/survey/B260-160-pair.svg')
         page.wait_for_load_state('networkidle')
@@ -46,7 +49,12 @@ with sync_playwright() as pw:
         for row in (rows[14],rows[15],rows[4],rows[5]):
             page.goto(base+name+'?image='+row['id']+'&net=1',wait_until='domcontentloaded',timeout=45000)
             expect(page.locator('#image-label')).to_contain_text(row['window'])
-            expect(page.locator('#frame canvas.net-overlay')).to_be_visible()
+            try:
+                expect(page.locator('#frame canvas.net-overlay')).to_be_visible(timeout=30000)
+            except Exception:
+                print(page.url, page.locator('#image-label').inner_text(),page.locator('.net-report').all_text_contents())
+                emit('trouble.png',page.screenshot())
+                raise
             link=page.locator('#log').get_attribute('href')
             assert link.startswith('https://github.com/AlexanderR1991/VENUS/blob/main/research/') and 'B260-160-' in link
             log=link.split('/blob/main/')[1]

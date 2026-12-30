@@ -31,29 +31,37 @@ if not base.exists():
 folder.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
 command('tools.visual_review','focus','--id',job)
-for f in ('first.json','diagnostics.json','follow.tsv','point-matrix.json','prediction.json'):
-    emit(f,(folder/f).read_bytes())
-for n in sorted(folder.glob('????????.png')):
-    emit(n.name,n.read_bytes())
-import numpy as np
-from PIL import Image
-def compress(plate):
-    # Use a palette only when it preserves every pixel of the source board.
-    im=Image.open(plate).convert('RGB')
-    colors=im.getcolors(256)
-    if not colors:return plate.read_bytes()
-    source=im.tobytes()
-    arr=np.array(im,dtype=np.uint32)
-    rgb=arr[:,:,0]*65536+arr[:,:,1]*256+arr[:,:,2]
-    pal,idx=np.unique(rgb.ravel(),return_inverse=True)
-    fitted=Image.fromarray(idx.astype('uint8').reshape(rgb.shape))
-    fitted.putpalette([int(k>>shift)&255 for k in pal for shift in (16,8,0)])
-    out=io.BytesIO()
-    fitted.save(out,format='PNG',optimize=True)
-    assert Image.open(io.BytesIO(out.getvalue())).convert('RGB').tobytes()==source
-    return out.getvalue()
-plates=sorted((folder/'second-look').rglob('*.png'))
-
-for n in plates:
-    emit(n.name,compress(n))
-print('VERIFIED boards',len(plates),flush=True)
+os.environ['PYTHONPATH']=str(grid.ROOT)
+shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
+assert (folder/'first.json').read_bytes()==(extra/'first.json').read_bytes()
+assert grid.read(folder/'diagnostics.json')==grid.read(extra/'diagnostics.json')
+print(command('tools.visual_review','seal','--id',job,'--reader','Codex · anonyme Bildlesung und Detailprüfung'))
+print(command('tools.visual_review','replay','--id',job))
+evidence(visual)
+for r in grid.read(visual)['records']:
+    for v in r['views'].values():
+        if 'followUp' in v:
+            evidence(vr.PREVIEWS/vr.preview_name(v['sha256'][:8],vr.method()))
+for args in ([],['--check']): print(command('tools.point_matrix','--id',job,*args))
+for arg in ('--save','--check'):print(command('tools.predict','--id',job,arg))
+for group in ('matrix','predict'):
+    for path in (grid.ROOT/'research/review/runs'/group).glob(job+'*.json'): evidence(path)
+print('VERIFIED visual, matrix, predict')
+print(command('tools.survey','stage')[:250])
+todo=json.loads(command('tools.atlas_priority','--pending'))
+emit('pending.json',json.dumps(todo).encode())
+from tools import planet_context
+ctx=json.loads(planet_context.build())
+emit('newpoints.json',json.dumps([r for k in ('visual','finding') for r in ctx[k] if k+':'+r['id'] in todo]).encode())
+emit('summary.json',json.dumps(api.products()[1]['standardArea']).encode())
+script=grid.SURVEY/(job+'-spacing.py')
+shutil.copyfile(extra/script.name,script)
+for args in (['--write'],[]):
+    subprocess.run([sys.executable,str(script)]+args,check=True)
+evidence(script.with_suffix('.json'))
+print('VERIFIED spacing')
+network=grid.SURVEY/(job+'-network.json')
+network.write_text(command('tools.network_trial','--id',job),encoding='utf-8')
+evidence(network)
+assert network.read_text()==command('tools.network_trial','--id',job)
+print('VERIFIED network')

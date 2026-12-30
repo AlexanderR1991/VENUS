@@ -51,7 +51,8 @@ def report():
         raise ValueError('Not the visually reviewed batch')
     records = batch['records']
     target = next(r for r in records if r['id']==TARGET)
-    bounds = target['boundsDeg']
+    from tools.edge_trial import bounds as box
+    bounds = box(target['window'])
     h, w = target['shape']
     x = round((-20.6-bounds['west'])*w/(bounds['east']-bounds['west'])-.5)
     y = round((bounds['north']+24.8)*h/(bounds['north']-bounds['south'])-.5)

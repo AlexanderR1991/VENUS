@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 151,
-  "questionsSHA256": "27510fd5355f8d2a537b686da70e92e359a675abb67a2ba06c67ab425cc95bdc",
+  "questionCount": 154,
+  "questionsSHA256": "30aeca47922cb0f943979901ba341dfef6bc823e8486689002fd054d524ba104",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 212,
-    "views": 322,
-    "pairedTests": 966043,
+    "windows": 220,
+    "views": 334,
+    "pairedTests": 968059,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 133,
+    "nine": 134,
     "reverseNine": 6,
-    "reverseMissing": 51,
+    "reverseMissing": 52,
     "localRepeat": 1,
-    "standardTests": 1194932,
+    "standardTests": 1199724,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 45012064,
+    "moduleTests": 45221806,
     "moduleHits": 1,
-    "localPoses": 1648716,
-    "sideTests": 56727,
-    "fields": 2527,
-    "valid": 2251,
-    "eligible": 988,
+    "localPoses": 1651794,
+    "sideTests": 57133,
+    "fields": 2623,
+    "valid": 2314,
+    "eligible": 1017,
     "reverseJoint0to9": [
       50,
       11,
@@ -66,18 +66,18 @@
     ],
     "contours": {
       "arc": {
-        "tested": 11441772,
-        "available": 208,
+        "tested": 11826023,
+        "available": 213,
         "positive": 0
       },
       "dark": {
-        "tested": 11441772,
-        "available": 211,
-        "positive": 11
+        "tested": 11826023,
+        "available": 218,
+        "positive": 13
       },
       "junction": {
-        "tested": 11441772,
-        "available": 205,
+        "tested": 11826023,
+        "available": 211,
         "positive": 0
       }
     },
@@ -1011,6 +1011,64 @@
         },
         "reverseNineFields": 0
       }
+    },
+    {
+      "job": "B233-136",
+      "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+      "digest": "173075f8588835297dfd20599a0d7bd6d61dce06b54b75eec1412e7880616258",
+      "summary": {
+        "windows": 8,
+        "views": 12,
+        "pairedTests": 2016,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 1,
+        "reverseNine": 0,
+        "reverseMissing": 1,
+        "localRepeat": 0,
+        "standardTests": 4792,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 209742,
+        "moduleHits": 0,
+        "localPoses": 3078,
+        "sideTests": 406,
+        "fields": 96,
+        "valid": 63,
+        "eligible": 29,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 384251,
+            "available": 5,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 384251,
+            "available": 7,
+            "positive": 2
+          },
+          "junction": {
+            "tested": 384251,
+            "available": 6,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
     }
   ],
   "archive": [],
@@ -1639,20 +1697,80 @@
       "note": "Westlich der zuerst markierten Kreuzung fällt eine steile Sprenkelspur auf. In einem 17 Spalten breiten Streifen im Ausgangsbild beträgt der mittlere absolute Unterschied aufeinanderfolgender Zeilen 12,05 DN. Sechs Vergleichsstreifen liegen zwischen 7,77 und 8,14 DN.",
       "limit": "Der Streifen wurde nach Einsicht in die Detailtafel gewählt. Ein auffälliger Zeilenwechsel kann im Gelände oder bei der Aufnahme entstehen.",
       "nextTest": "Die Spur und den Vergleichsfall V079-020 in benachbarten Quellstreifen suchen. Prüfen, ob die Position mit einer Bildspalte oder mit einer Geländestelle übereinstimmt."
+    },
+    {
+      "id": "064-tip-136",
+      "window": "V233-136",
+      "channel": "visual",
+      "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+      "control": "research/survey/B233-136-refine.json",
+      "note": "Die beste Feinschablone des Pakets liegt rund 860 m von der vor den Messwerten markierten Spitze im Rechtsblick entfernt. Bei 1,50 km Seitenlänge erreicht sie 0,60 und im Linksblick auf identischen Koordinaten 0,06897. Keine der 54 Varianten an diesem Ausgangspunkt erreicht 0,65.",
+      "limit": "Der Abstand wurde nach der Suche berechnet. Markierung und Maximum nutzen dieselben Bilddaten. Eine nahe Spitze ist kein geschlossenes Viereck.",
+      "nextTest": "Bei den nächsten beidseitigen Ansichten für jedes Maximum vorab 1 km als Vergleichsradius ansetzen und alle Abstände zu den Sichtmarken samt Gegenwerten berichten."
+    },
+    {
+      "id": "065-water-139",
+      "window": "V233-139",
+      "channel": "visual",
+      "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+      "control": "research/survey/B233-136-water.json",
+      "note": "Bei 310 m globaler Wasserschicht liegt die Höhenzelle der Rippen bei 829 m und damit nur 3,34 m unter dem Modellpegel. Alle acht Nachbarn liegen mit 836 bis 872 m darüber. Drei liegen außerhalb des Suchstreifens.",
+      "limit": "Eine isolierte Zelle unter dem Modellpegel kann aus der Rasterung entstehen. Sie belegt weder flüssiges Wasser noch eine Verbindung zu anderen Senken.",
+      "nextTest": "Bei der nächsten Modellküste vorab alle isolierten nassen und trockenen Zellmitten mit acht gültigen Nachbarn bei 300, 310 und 320 m zählen. Die Nachbarn auch jenseits der Paketgrenze lesen."
+    },
+    {
+      "id": "066-level-139",
+      "window": "V233-139",
+      "channel": "visual",
+      "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+      "control": "research/survey/B233-136-scale.json",
+      "note": "Im 10-m-Raster ist der größte Wechsel im neuen Südprofil der Schritt von 300 auf 310 m globaler Wasserschicht. 39 von 207 Höhenzellen wechseln die Seite des Modellpegels. Im vorigen Südprofil sind es maximal 12 von 183 pro Schritt.",
+      "limit": "Die empfindlichste Stufe wurde nachträglich gewählt. Das Modell füllt alle Senken bei einem gemeinsamen Pegel. Die Zellen geben keine Radarfläche und keine zeitliche Abfolge an.",
+      "nextTest": "An neuen Profilen die feste Folge 300, 310, 320 m mit dem größten Schritt über alle 71 Reglerstellungen vergleichen und Gleichstände nennen."
+    },
+    {
+      "id": "067-distance-137",
+      "window": "V233-137",
+      "channel": "directions",
+      "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+      "control": "research/survey/B233-136-transfer.json",
+      "note": "Das festgelegte Paar aus V079-026 erfüllt in keinem der 63 vollständigen Standardfelder beide Filter und 9 von 9 Ausschnitten. Im verschobenen Feld von V233-137 bei (192,0) gelingen mit 99° und 138° nur bei zweimal 5,85 km beide Filter und 9 von 9. Ein einzelner ersetzter Abstand reicht nicht.",
+      "limit": "Das verschobene Feld und die neuen Abstände wurden im selben Material ausgewählt. Im Gegenblick fehlen Teile des Feldes. Gemeinsamkeit der Winkel allein reicht für eine Wiederholung nicht aus.",
+      "nextTest": "Auf neuen vollständigen Standardfeldern 99° und 138° bei zweimal 78 Pixeln prüfen. Für dieselben Winkel beide alten Abstände mit 58 und 53 Pixeln einzeln und zusammen einsetzen."
+    },
+    {
+      "id": "068-spot-138",
+      "window": "V233-138",
+      "channel": "visual",
+      "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+      "control": "research/survey/B233-136-track.json",
+      "note": "Am kleinen hellen Fleck liegt der mittlere Grauwert in beiden Blicken bei 8, 16 und 24 Pixeln Kernradius über dem umgebenden Ring. An beiden Marken der Zweitlesung übertrifft der Kontrast jeweils alle acht Nachbarn. Die Form der unteren Kante wechselt.",
+      "limit": "Der Fleck wurde nach der Sichtung ausgewählt. Die Messkreise überlappen sich und nutzen dieselben Aufnahmen. Ein wiederkehrender Helligkeitsunterschied bestimmt weder Umriss noch Ursprung.",
+      "nextTest": "In neuen Gegenblicken alle vorab markierten hellen Flecken mit denselben drei Radien, Ringgrenzen und acht Nachbarn prüfen. Auch Fälle mit schwachem Kontrast oder unvollständiger Abdeckung melden."
+    },
+    {
+      "id": "069-dark-137",
+      "window": "V233-137",
+      "channel": "dark",
+      "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+      "control": "research/survey/B233-136-dark.json",
+      "note": "Die beiden Maxima liegen rund 1,27 km auseinander. Am jeweiligen Ort bleibt der Gegenwert mit 0,059022 und 0,051926 größer als in acht getrennten Kontrollflächen mit ähnlicher Streuung der äußeren Bildwerte. In einem Fall kommt die stärkste Kontrolle auf 0,044389.",
+      "limit": "Die Kontrollen wurden nach der Sichtung gewählt. Die beiden Kreise von 2,4 km Radius überlappen sich. Die Streuung der Bildwerte im Rahmen beschreibt die Textur und ist kein direktes Maß für die Rauheit der Oberfläche.",
+      "nextTest": "Bei neuen beidseitigen dunklen Maxima den Vergleich mit acht vollständigen Feldern vorab festlegen. Jeweils auch die stärksten dunklen Zentren innerhalb der Kontrollfelder suchen, um die Auswahl des Maximums nachzubilden."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 212,
-      "views": 322,
-      "comparisons": 208,
-      "alerts": 70,
-      "alertWindows": 65,
-      "patches": 2282,
+      "windows": 220,
+      "views": 334,
+      "comparisons": 215,
+      "alerts": 75,
+      "alertWindows": 69,
+      "patches": 2345,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "9eb74aa68cbc493f7a25a3eae8a8d4bcde6f25b65db06b9225da1190e04992d2"
+    "sha256": "895ac322250874a0674bd3f9481a4a3f908cd62a501d0ad27c2a12ec495a0a56"
   }
 }

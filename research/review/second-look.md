@@ -17,18 +17,20 @@ Bei einer Verschiebung von A3 um ein oder acht Pixel nach links beendete ein unz
 3. **Jedes 9/9 genauer ansehen.** Für jedes Paar werden im Gegenblick dieselben Abstände und Winkel am selben Ort geprüft. Die [Detailmessung](../../tools/direction_details.py) vergleicht 225 Quadrate von 48 × 48 Pixeln im Abstand von 24 Pixeln. Sie kombiniert die Abweichungen von Helligkeit, Streuung und mittlerer absoluter Nachbardifferenz vom jeweiligen Median, geteilt durch das Maximum aus 1 und 1,4826 × MAD. Für das höchste Ergebnis bleiben Ort und acht um 48 Pixel versetzte Vergleiche in beiden Blicken fest. Fehlende Werte sind `null`. Eine 0 ist eine Messung. Das markierte Detail kann abseits der regelmäßigen Streifen liegen.
 4. **Ohne Formvorgabe suchen.** Unabhängig vom Richtungstest erhält jede geeignete Ansicht einen Texturvergleich. 15 [Merkmale](../../tools/visual_features.py) beschreiben unter anderem Helligkeit, Kanten und deren Orientierung. Als Skala dient die Standardabweichung über die 56 Ausgangsfelder. Von den Vergleichsnachbarn wird die eigene Kennung ausgeschlossen. Je Ansicht wird das Feld mit dem größten euklidischen Abstand zum fünftnächsten Vergleichsfeld als `unusual` gespeichert und ebenso im Detail geprüft. Das setzt keine Auffälligkeitsschwelle voraus. Die kleine Vergleichsgruppe ist keine repräsentative Stichprobe der Venus.
 
-## Nachprüfung bis einschließlich B079-024
+## Nachprüfung bis einschließlich B233-136
 
-Die 15 Rasterpakete und der historische Bestand umfassen 212 Fenster mit 322 Ansichten. Die zwei Prüfläufe je Paket lieferten identische Belege. 6.158 von 6.927 Feldpositionen waren auswertbar, davon 2.251 im alten Raster. Sieben teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts und V078-197 bis V078-202 links. Für die anderen 315 Ansichten liegt jeweils ein Texturvergleich vor.
+Die 16 Rasterpakete und der historische Bestand umfassen 220 Fenster mit 334 Ansichten. Die zwei Prüfläufe je Paket lieferten identische Belege. 6.326 von 7.183 Feldpositionen waren auswertbar, davon 2.314 im alten Raster. Elf teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts, V078-197 bis V078-202 links und V233-136 bis V233-139 rechts. Für die anderen 323 Ansichten liegt jeweils ein Texturvergleich vor.
 
 | Messung | Anzahl |
 | --- | ---: |
-| Stabile Richtungspaare im bisherigen Verfahren | 133 |
-| Durch Vorfiltern im selben Raster hinzugekommen | 79 |
-| An versetzten Positionen hinzugekommen | 381 |
-| Zusammen | 593 |
-| Davon ohne gültigen Gegenblick am selben Ort | 226 |
+| Stabile Richtungspaare im bisherigen Verfahren | 134 |
+| Durch Vorfiltern im selben Raster hinzugekommen | 80 |
+| An versetzten Positionen hinzugekommen | 385 |
+| Zusammen | 599 |
+| Davon ohne gültigen Gegenblick am selben Ort | 232 |
 | Davon mit 9/9 und beiden Gesamtfiltern auch im Gegenblick | 31 |
+
+In [B233-136](../survey/B233-136-focus.json) zeigen 14 Tafeln 13 verschiedene Quadrate. In V233-137 finden die Richtungs- und die Textursuche dasselbe Detail. Die sieben weiteren Vergleiche unterschiedlicher Quadrate teilen in keiner der neun Einstellungen einen Saum. Für V233-138 A2 ist der Rechteckvergleich im Gegenblick lückenhaft, obwohl der weit kleinere [helle Fleck](../survey/B233-136.md) im selben Fenster von beiden Seiten sichtbar ist.
 
 In [B079-024](../survey/B079-024-focus.json) zeigen 22 Tafeln 18 verschiedene Quadrate. In V079-026 und V079-029 treffen jeweils drei Auswahlen dieselben Pixel. Bei V079-028 teilen zwei benachbarte Quadrate in fünf von neun Einstellungen einen Saum. Der [Kontrollversuch](../survey/B079-024.md) zeigt, wie ein breiter Medianfilter eine Lücke überbrücken kann.
 

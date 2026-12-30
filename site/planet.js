@@ -163,6 +163,7 @@ const venusTerrain=(async function(){
     }
     function refreshWater(){
       water=model.flood(Number(slider.value));
+      if(current?.render) $("research-panel").querySelector(".terrain-comparison")?.dispatchEvent(new Event("waterchange"));
       terrainHeight();
       $("depth").value=water.gel+" m";
       const share=fmt.format(water.wet);
@@ -538,7 +539,8 @@ const venusTerrain=(async function(){
     }
     if(checks.example)records.push({...checks.example,kind:"pair",example:true});
     try{
-      const localized=researchRecords(context,lang,data.sites);
+      const hydro={z, state:()=>water, setDepth(gel){slider.value=gel;change()}};
+      const localized=researchRecords(context,lang,data.sites,hydro);
       const alternate=researchRecords(context,lang==="de"?"en":"de",data.sites);
       for(const [i,r] of localized.entries()){
         const other=alternate[i];

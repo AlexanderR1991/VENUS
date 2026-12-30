@@ -1076,5 +1076,70 @@
       "en": "Measure the offset across the shallow edge and check it along the parallel edges nearby."
     },
     "input": "f48fda4d4481a7938d32daf84abd0ae6e9cb26810d78af945f8e5b2949d4425f"
+  },
+  "visual:2afb3696": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die helle Gabel endet in beiden Blicken an einer schrägen Schneise. Zwei leicht versetzte Rippen erklären die Spitze. Die hellen Flanken wechseln mit der Blickrichtung, die Helligkeiten im Prüffeld stimmen kaum überein.",
+      "en": "The bright fork ends at a diagonal corridor in both looks. Two offset ridges can explain the tip. Their bright flanks change with the viewing direction and brightness barely correlates in the test patch."
+    },
+    "test": {
+      "de": "Die Enden mehrerer Rippen auf beiden Seiten der Schneise zuordnen und den seitlichen Versatz messen.",
+      "en": "Match several ridge ends across the corridor and measure their lateral offset."
+    },
+    "input": "32dadc134f9488e4c27dda5d99eafea5f32118bed34ed6e2d7468449514d6469"
+  },
+  "visual:685f16cf": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die beste quadratische Schablone des Pakets liegt rund 860 m von der Sichtmarke entfernt. An den Rippenenden erreicht sie 0,60. Im vollständigen Gegenfeld sinkt der Wert auf 0,069. Gebogene Flanken können die kurzen Kanten liefern.",
+      "en": "The best square template in the batch lies about 860 m from this mark. At the ridge ends it scores 0.60, falling to 0.069 in the fully covered opposite patch. Curved slopes could supply the short edges."
+    },
+    "test": {
+      "de": "An weiteren Rippenenden die gleiche Schablone in beiden Richtungen prüfen und den Abstand zur Sichtmarke vorab begrenzen.",
+      "en": "Test the same template at other ridge ends in both looks, defining the maximum distance from a visual mark in advance."
+    },
+    "input": "01df1d4a5632c797a248550401676d4f37e1117df6f2bf7f3fa03bbf91fc47c4"
+  },
+  "visual:0ac11bdb": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die kurzen Rippen fächern sich auf. Rechts stehen ähnliche Flanken. Die zweite Sichtung markiert eine fast 40 km entfernte Stelle. Genau an der ersten Marke fehlt der Gegenblick, obwohl der Westrand des Fensters ihn hat.",
+      "en": "The short ridges fan out with similar slopes to their right. A second reading picked a site almost 40 km away. The opposite look covers the western edge of the window but misses the first mark."
+    },
+    "test": {
+      "de": "Die Abstände und Krümmungen zwischen den Rippen und den länger durchlaufenden Nachbarn vergleichen.",
+      "en": "Compare spacing and curvature of these ridges with the longer neighbouring ridges."
+    },
+    "input": "38900c4b706faa02ab6805b2867f6fccd0becc319199b53d78a4e93771979362"
+  },
+  "visual:98e34ed6": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die grobe Sprenkelspur kreuzt helles und dunkles Gelände. Ihre gestuften Ränder und eine Datenlücke fünf Pixel links und drei Pixel oberhalb der Marke sprechen für eine Bildstörung. Die Ursache bleibt offen.",
+      "en": "The coarse speckled band crosses bright and dark terrain. Its stepped margins and a missing sample five pixels left and three above the mark suggest an imaging issue. The cause remains open."
+    },
+    "test": {
+      "de": "Die Spur im ursprünglichen Raster durch die angrenzenden Zeilen verfolgen und gegen eine weitere Aufnahme prüfen.",
+      "en": "Trace the band across adjoining rows on the original grid and compare with another acquisition."
+    },
+    "input": "8a88a4d31ea2bbf41ad5e2ce299520e6870cc8aeb0810adfbf2c9eca82191989"
+  },
+  "visual:a81aa677": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Ein dünner Strich wechselt zwischen sehr hellen und dunklen Pixeln. An seinem Ende fehlen die Flanken der breiten Geländerippen. Eine Bildnaht bleibt eine plausible Erklärung.",
+      "en": "A narrow streak alternates between bright and dark pixels. Its tip lacks the flanks of the broad terrain ridges. An image seam remains plausible."
+    },
+    "test": {
+      "de": "Im Quellbild die Lage des Strichs mit den Spalten beiderseits vergleichen und über die Fenstergrenze verfolgen.",
+      "en": "Compare the trace with columns on either side in the source image and follow it across the window boundary."
+    },
+    "input": "19c93bcbc77b691b05cd9f8e090ea7b786c7716ea8af431fd04fa3169b1fe97f"
   }
 }

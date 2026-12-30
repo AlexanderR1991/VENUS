@@ -1,0 +1,10 @@
+{
+  "id": "064-tip-136",
+  "window": "V233-136",
+  "channel": "visual",
+  "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+  "control": "research/survey/B233-136-refine.json",
+  "note": "Die beste Feinschablone des Pakets liegt rund 860 m von der vor den Messwerten markierten Spitze im Rechtsblick entfernt. Bei 1,50 km Seitenlänge erreicht sie 0,60 und im Linksblick auf identischen Koordinaten 0,06897. Keine der 54 Varianten an diesem Ausgangspunkt erreicht 0,65.",
+  "limit": "Der Abstand wurde nach der Suche berechnet. Markierung und Maximum nutzen dieselben Bilddaten. Eine nahe Spitze ist kein geschlossenes Viereck.",
+  "nextTest": "Bei den nächsten beidseitigen Ansichten für jedes Maximum vorab 1 km als Vergleichsradius ansetzen und alle Abstände zu den Sichtmarken samt Gegenwerten berichten."
+}

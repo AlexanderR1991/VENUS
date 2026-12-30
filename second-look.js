@@ -1,5 +1,5 @@
 /* Each selection addresses one crop in one look. The opposite look keeps its coordinates. */
-export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,body}) {
+export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,patch,test,selectPatch,body}) {
   const view=(item,reverse=false)=>{
     const other=item.look==="Left"?"Right":"Left";
     return peers.get(item.id+"/"+(reverse?other:item.look));
@@ -74,12 +74,17 @@ export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,body}) {
   const protocol=el("a","",t("Prüfprotokoll ↗","Review protocol ↗"));
   protocol.href="https://github.com/AlexanderR1991/VENUS/blob/main/research/review/second-look.md";
   info.append(" ",source," · ",protocol);
+  // A texture and a direction pair can share a crop. Identify the test as well as the pixels.
+  const keyFor=i=>[i.id,i.look,i.x,i.y,i.kind].join(".");
+  const target=patch && items.find(i=>keyFor(i)===patch);
+  if(target) group.value=groups.find(([key,,entries])=>key===test && entries.includes(target))?.[0] || target.kind;
   let list;
   function refresh(initial=false){
     list=groups[group.selectedIndex][2];
     crop.replaceChildren(...list.map((i,n)=>new Option(
       i.id+" · "+i.look[0]+" · "+i.x+", "+i.y, n)));
-    if(initial && group.value==="stable"){
+    if(initial && target) crop.selectedIndex=list.indexOf(target);
+    else if(initial && group.value==="stable"){
       const a3=list.findIndex(i=>i.id==="PIA00149" && i.look==="Left" && i.x===768 && i.y===0);
       if(a3>=0) crop.selectedIndex=a3;
     }
@@ -151,7 +156,9 @@ export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,body}) {
       "Teal marks the 384 × 384 pixel field. Gold marks the largest local difference in brightness, variation and image roughness in the selected look (48 × 48 pixels)."));
     const links=el("div","look-links");
     if(opposite) links.append(toggle);
-    links.append(imageLink,atlasLink);
+    const direct=el("a","patch-link",t("Link zum Ausschnitt","Link to patch"));
+    selectPatch(keyFor(item),group.value===kind ? null : group.value,direct);
+    links.append(imageLink,direct,atlasLink);
     panel.append(key);
     const count = uses.get(keyOf(item));
     if (count > 1) panel.append(el("p","look-repeat",t(

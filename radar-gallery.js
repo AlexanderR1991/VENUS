@@ -117,6 +117,13 @@
       cards.set(r.id,li);
       return li;
     }
+    let patch=initial.get("patch"), test=initial.get("test"), patchLink;
+    function selectPatch(key,group,link){
+      patch=key;
+      test=group;
+      patchLink=link;
+      sync(modal.open ? visible[position]?.id : null);
+    }
     function sync(id){
       const params=new URLSearchParams();
       if(query.value.trim()) params.set("q",query.value.trim());
@@ -124,6 +131,11 @@
       if(order.value!=="new") params.set("sort",order.value);
       if(flagged.checked) params.set("alerts","1");
       if(filter!=="all") params.set("colour",filter);
+      if(secondLook.open && patch){
+        params.set("patch",patch);
+        if(test) params.set("test",test);
+        if(patchLink) patchLink.href="?"+params.toString()+"#second-look";
+      }
       if(id) params.set("image",id);
       const suffix=(params.size?"?"+params.toString():"")+(secondLook.open?"#second-look":"");
       history.replaceState(null,"",location.pathname+suffix);
@@ -292,7 +304,7 @@
       loaded=true;
       try{
         const [module, data]=await Promise.all([import("./second-look.js"),get("second-look")]);
-        module.mount(data,{t,el,fmt,side,peers,atlas,rows,body:$("look-body")});
+        module.mount(data,{t,el,fmt,side,peers,atlas,rows,patch,test,selectPatch,body:$("look-body")});
       }catch{
         loaded=false;
         $("look-body").textContent=t("Messungen nicht verfügbar. Zum erneuten Laden schließen und öffnen.",
@@ -304,7 +316,7 @@
       openReview();
     };
     secondLook.hidden=false;
-    const jump=location.hash==="#second-look";
+    const jump=!!patch || location.hash==="#second-look";
     if(jump) secondLook.open=true;
     openReview();
     render();

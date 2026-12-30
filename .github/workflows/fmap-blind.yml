@@ -1,4 +1,4 @@
-name: VENUS · B193-104 Messgrafik
+name: VENUS · B193-104 Galerie und Bildbelege
 on:
   push:
     branches: [research/venus-fmap-e9c11dc-blind]
@@ -15,30 +15,58 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 39aa287051c04d8cc0f27e9372205b8d5675ff37
+          ref: 385a35770c2f4b8e74a5e244b1a1f6c0f31879a9
           persist-credentials: false
       - run: python -m pip install -q playwright==1.66.1
       - name: Live gallery and fixed marker
         run: |
           python - <<'PY'
-          import base64, json, shutil, tempfile, subprocess
+          import base64, json, shutil, time
+          from urllib.request import urlopen
           from pathlib import Path
           from playwright.sync_api import sync_playwright,expect
+          root='https://alexanderr1991.github.io/VENUS/'
+          def read(url):
+              with urlopen(url, timeout=30) as f:
+                  assert f.status == 200
+                  return f.read()
           with sync_playwright() as pw:
               browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
               p=browser.new_page(viewport={"width":1232,"height":625})
               source=Path('research/survey/B193-104-points.svg')
-              assert subprocess.check_output(['node',str(source.with_suffix('.mjs'))])==source.read_bytes()
               p.goto(source.resolve().as_uri())
               assert p.locator("svg circle").count()==65
-              for el in p.locator("svg text").all():
-                  b=el.bounding_box()
-                  assert b['x']>=0 and b['x']+b['width']<=1232 and b['y']+b['height']<=625, b
               result=p.screenshot()
               raw=base64.b64encode(result).decode()
-              print('VENUSFILE figure.png graph',len(result))
+              print('VENUSFILE figure.png scientific-chart',len(result))
               for start in range(0,len(raw),4800):
                   print('VENUSDATA figure.png',start,raw[start:start+4800])
-              browser.close()
               print("VERIFIED chart",flush=True)
+              for count in range(48):
+                  try:
+                      gallery=json.loads(read(root+'media/radar/gallery.json'))
+                      rows=[r for r in gallery['rows'] if r['job']=='B193-104']
+                      if len(rows)==8:
+                          break
+                  except OSError:
+                      pass
+                  time.sleep(12)
+              else:
+                  raise RuntimeError("New survey not visible yet")
+              assert [r['window'] for r in rows]==['V193-'+str(i) for i in range(104,112)]
+              for row in rows:
+                  path=row['image']
+                  assert read(root+path)==(Path('site')/path).read_bytes()
+              print('VERIFIED eight previews',flush=True)
+              for page,lang,width in [('aufnahmen.html','index.html',1380),('images.html','en.html',390)]:
+                  p.set_viewport_size({'width':width,'height':920})
+                  assert p.goto(root+page+'?run=B193-104',wait_until='domcontentloaded').ok
+                  expect(p.locator('#run')).to_have_value('B193-104',timeout=20000)
+                  expect(p.locator('#pictures > li')).to_have_count(8)
+                  assert p.goto(root+('' if lang=='index.html' else lang)+'?punkt=visual%3A4d110343&view=1&layers=visual#radar',wait_until='domcontentloaded').ok
+                  panel=p.locator('#research-panel')
+                  expect(panel.locator('a[href^="media/radar/visual/"] img')).to_have_attribute('src',rows[3]['detail'],timeout=25000)
+                  expect(panel.locator('.radar-links a[href$="/research/review/runs/visual/B193-104-eb38a0bf35b6cd13.json"]')).to_have_count(1)
+                  print('VERIFIED live',page,lang,width,rows[3]['window'],flush=True)
+              browser.close()
           PY

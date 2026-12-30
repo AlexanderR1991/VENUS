@@ -16,9 +16,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: checked
-          ref: 9a6ff2d8b8cf45ef27a969478841ba2fc38c077c
+          ref: 77b7b3a74f712f94c05de2591c4f99e78f61aa89
           persist-credentials: false
       - run: |
           python -m pip install -q playwright==1.66.1
           python -m http.server 8000 --bind 127.0.0.1 --directory checked >/dev/null 2>&1 &
-          python -u field/qa.py preview
+          python -u field/qa.py live

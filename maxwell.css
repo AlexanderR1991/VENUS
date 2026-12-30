@@ -1,0 +1,44 @@
+.maxwell-study{--mx-lit:#ffd39e;--mx-cold:#93e5e3;min-width:0;margin:.12rem 0 1.15rem;container-type:inline-size}
+.maxwell-study[hidden],.maxwell-study [hidden]{display:none!important}
+.mx-heading,.mx-source{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.mx-heading{margin-bottom:.5rem}
+.mx-heading strong{font:500 clamp(.87rem,4cqw,1.04rem)/1.2 system-ui,sans-serif;color:#f1f5f6}
+.maxwell-study button{margin:0;padding:0;min-width:0;border:0;border-radius:0;color:#d1dee4;background:none;cursor:pointer}
+.maxwell-study .mx-toggle{font:500 .78rem/1.35 system-ui,sans-serif;color:#b1bec5;min-height:2rem}
+.maxwell-study .mx-toggle::before{content:"";display:inline-block;width:.65em;height:.65em;margin-right:.45em;border:1px solid currentColor;border-radius:2px}
+.maxwell-study .mx-toggle[aria-pressed=true]{color:var(--mx-cold)}
+.maxwell-study .mx-toggle[aria-pressed=true]::before{background:currentColor;box-shadow:inset 0 0 0 2px #0f191f}
+.mx-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.mx-scene,.maxwell-study .mx-detail{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;background:#030609;box-shadow:inset 0 0 0 1px #ffffff18}
+.mx-pair canvas{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0}
+.mx-detail canvas{image-rendering:pixelated}
+.maxwell-study .mx-detail{cursor:zoom-in}
+.mx-large .mx-scene{display:none}
+.mx-large .mx-detail{grid-column:1/-1;cursor:zoom-out}
+.mx-scale,.mx-expand{position:absolute;background:#031019a6;color:#fff;pointer-events:none}
+.mx-scale{bottom:4%;left:5%;border-bottom:2px solid white;white-space:nowrap;font:500 clamp(.57rem,2.4cqw,.72rem)/1.6 ui-monospace,monospace;text-align:left;text-shadow:0 1px 2px #000}
+.mx-expand{right:.3rem;top:.3rem;text-align:center;width:1.55rem;font:1rem/1.5 system-ui,sans-serif}
+.mx-frames{position:absolute;inset:0}
+.maxwell-study .mx-frames button{position:absolute;min-height:0;display:flex;align-items:center;justify-content:center;overflow:visible;border:1px solid var(--mx-cold);box-shadow:0 0 0 1px #06141caa,inset 0 0 0 1px #06141c80}
+.maxwell-study .mx-frames button[aria-pressed=true],.maxwell-study .mx-frames button:hover{border-color:var(--mx-lit);outline:1px solid var(--mx-lit)}
+.mx-options{display:flex;gap:.22rem .7rem;align-items:center;flex-wrap:wrap;margin:.38rem 0 .22rem;counter-reset:mx}
+.maxwell-study .mx-options button{counter-increment:mx;font:500 clamp(.76rem,3cqw,.87rem)/1.3 system-ui,sans-serif;padding:.5rem 0;border-bottom:1px solid transparent}
+.maxwell-study .mx-options button::before{content:counter(mx);margin-right:.27rem;color:var(--mx-cold);font:.8em ui-monospace,monospace}
+.maxwell-study .mx-options button[aria-pressed=true],.maxwell-study .mx-options button[aria-pressed=true]::before,.maxwell-study .mx-options button:hover{color:var(--mx-lit);border-color:currentColor}
+.maxwell-study .mx-note{font:400 .85rem/1.5 system-ui,sans-serif;max-width:none;color:#d0dbe0;margin:.3rem 0}
+.mx-source{font:400 .74rem/1.4 system-ui,sans-serif;color:#a8b7c0}
+.maxwell-study .mx-source a{color:var(--mx-cold)}
+.mx-frames button span{position:absolute;right:100%;top:-1px;display:grid;place-items:center;color:var(--mx-cold);background:#07141af0;font:600 clamp(.56rem,2.7cqw,.75rem)/1 ui-monospace,monospace;width:1.32em;height:1.42em}
+.mx-frames button[aria-pressed=true] span,.mx-frames button:hover span{background:var(--mx-lit);color:#15212a}
+.maxwell-study button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#picture.mx-comparison{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:1.3rem;align-items:center;padding:1rem}
+#picture.mx-comparison>.film{width:min(100%,100cqh)}
+#picture.mx-comparison .maxwell-study{margin:0}
+#picture.mx-comparison .mx-large .mx-pair{width:min(100%,max(15rem,100cqh - 12rem));margin:auto}
+#mx-switch{display:none}
+@media(max-width:740px){
+  #mx-switch{display:inline-flex;align-items:center}
+  #lightbox .caption:has(#mx-switch){column-gap:.7rem}
+  #picture.mx-comparison{grid-template-columns:100%;padding:.55rem;gap:.8rem;align-items:start}
+  #picture.mx-comparison>.film{width:min(100%,18rem);grid-row:2}
+}

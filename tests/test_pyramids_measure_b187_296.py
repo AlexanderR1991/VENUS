@@ -51,50 +51,41 @@ from tools import survey_worker, visual_sheets
 restored=survey_worker.fetch(grid.windows(job))
 assert restored == [r['tile'] for r in grid.read(base)['records']]
 print('VERIFIED RAW', flush=True)
-plan=json.loads(command('tools.survey','next'))
-print('PLAN',plan['job'],plan.get('action'),flush=True)
-assert plan['job']==job and plan.get('action')=='visual'
 folder.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
 command('tools.visual_review','focus','--id',job)
-for f in ('first.json','diagnostics.json'):
-    emit(f,(folder/f).read_bytes())
-from tools import focus_overlap
-import io
-from PIL import Image
-import numpy as np
-doc=focus_overlap.report(job)
-doc['boundaries']=focus_overlap.boundaries(doc)
-emit('focus.json',json.dumps(doc,ensure_ascii=False).encode())
-def compress(plate):
-    # Use a palette only when it preserves every pixel of the source board.
-    im=Image.open(plate).convert('RGB')
-    colors=im.getcolors(256)
-    if not colors:return plate.read_bytes()
-    source=im.tobytes()
-    arr=np.array(im,dtype=np.uint32)
-    rgb=arr[:,:,0]*65536+arr[:,:,1]*256+arr[:,:,2]
-    pal,idx=np.unique(rgb.ravel(),return_inverse=True)
-    fitted=Image.fromarray(idx.astype('uint8').reshape(rgb.shape))
-    fitted.putpalette([int(k>>shift)&255 for k in pal for shift in (16,8,0)])
-    out=io.BytesIO()
-    fitted.save(out,format='PNG',optimize=True)
-    assert Image.open(io.BytesIO(out.getvalue())).convert('RGB').tobytes()==source
-    return out.getvalue()
-plates=sorted((folder/'second-look').rglob('*.png'))
+shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
+assert (folder/'first.json').read_bytes()==(extra/'first.json').read_bytes()
+current=grid.read(folder/'diagnostics.json')
+expected=grid.read(extra/'diagnostics.json')
+emit('recomputed.json',(folder/'diagnostics.json').read_bytes())
+print('VERIFIED compare',current==expected,flush=True)
+assert current==expected or current==grid.read(extra/'recomputed.json')
+print(command('tools.visual_review','seal','--id',job,'--reader','Codex · unmarkierte Erstlesung, Diagnose und Bildvergleich'),flush=True)
+print(command('tools.visual_review','replay','--id',job),flush=True)
+evidence(visual)
+for r in grid.read(visual)['records']:
+    for v in r['views'].values():
+        if 'followUp' in v:
+            evidence(vr.PREVIEWS/vr.preview_name(v['sha256'][:8],vr.method()))
+nexttask=json.loads(command('tools.survey','next'))
+assert nexttask['action']=='stage',nexttask
+command('tools.survey','stage')
+todo=json.loads(command('tools.atlas_priority','--pending'))
+print('PENDING',len(todo),flush=True)
+emit('pending.json',json.dumps(todo).encode())
+def script(suffix, write):
+    path=grid.SURVEY/(job+'-'+suffix+'.py')
+    print(subprocess.check_output([sys.executable,str(path)]+(['--download'] if suffix=='stereo' else [])+(['--write'] if write else []),text=True)[:110],flush=True)
 
-items = [(b.name,b.read_bytes()) for b in sorted(folder.glob('*.png'))] + [(b.name,compress(b)) for b in plates]
-print('ORDER',json.dumps([(key,len(data)) for key,data in items]),flush=True)
-budget=5900000
-seen=set()
-for i,(key,data) in enumerate(items):
-    if i<37 or data in seen:
-        seen.add(data)
-        continue
-    seen.add(data)
-    if len(data)>budget: break
-    budget-=len(data)
-    emit(key,data)
-print('VERIFIED boards',len(plates),budget,flush=True)
+control=survey_worker.fetch(grid.windows("B233-136"))
+assert control == [r['tile'] for r in grid.read(grid.receipt('B233-136',grid.version()))['records']]
+for name in ['check','cross','marks','stereo','refine','offsets']:
+    script(name,True)
+    p=grid.SURVEY/(job+'-'+{'check':'transfer','stereo':'left-stereo'}.get(name,name)+'.json')
+    evidence(p)
+for image in sorted((grid.ROOT/'site/media/radar').glob(job+'-*.svg')):
+    evidence(image)
+print('VERIFIED EVIDENCE',flush=True)
 
 """

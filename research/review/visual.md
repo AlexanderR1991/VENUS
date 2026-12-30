@@ -146,3 +146,7 @@ Beim [Oval in V151-321](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A4
 ## B205-232 · Was deckt der Gegenblick ab?
 
 Sieh dir [das Liniennetz in V205-233](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A32713f84&view=1&layers=visual&centre=-27.987401,108.402085#radar) an. Blende das Prüffeld ein. Das Stereobild enthält am Rand 25.218 gültige Pixel. Für die Kreuzung in der Mitte reicht das nicht. Am [Doppelbild in V205-238](../../site/media/radar/B205-232-fields.svg) ist es umgekehrt. Beide gelben Rahmen zeigen alle 2.304 Bildpunkte derselben Stelle im selben Blick. Erst durch das umliegende Gelände ändern sich die [Detailwerte und Richtungsprüfungen](../survey/B205-232.md).
+
+## B209-104 · Wo fehlen wirklich Daten?
+
+Öffne [V209-111](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A8015a23c&view=1&layers=visual&centre=-30.312468,-39.254239#radar) und blende das Prüffeld ein. Der dunkle Strich links enthält gültige Werte. Die schwarze Bildhälfte rechts enthält keine. Die Erstmarke liegt innerhalb des Quadrats, das die Detailprüfung aus 225 Möglichkeiten hervorhebt. In der [Filterprobe](../survey/B209-104-controls.json) ändert sich die Richtungsprüfung auch dann, wenn man nur den linken Nachbarn glättet. Vergleiche dazu die [Maschen](../../site/media/radar/visual/76d33792-eb38a0bf35b6cd13.svg) und die [Querstriche](../../site/media/radar/visual/a45aa6f4-eb38a0bf35b6cd13.svg). Welche Linien laufen über die vermuteten Ecken hinaus? [Beobachtungen und Grenzen](../survey/B209-104.md)

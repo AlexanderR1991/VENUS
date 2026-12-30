@@ -1190,7 +1190,7 @@ def check_visual(p, w, de):
                 expect(panel).to_contain_text("Datenlücke" if de else "data gap")
                 assert gap["window"] == row["window"] and gap["look"] == row["look"]
             assert p.evaluate("document.documentElement.scrollWidth") <= w
-        if batch == "B205-232":
+        if batch in ("B205-232", "B209-104"):
             for suffix in (".md","-marks.json"):
                 expect(panel.locator(f'a[href$="/survey/{batch}{suffix}"]')).to_have_count(1)
             patches = [r for r in details["items"] if (r["id"],r["look"],r["kind"]) ==
@@ -1200,6 +1200,21 @@ def check_visual(p, w, de):
                 patch = ".".join(str(item[k]) for k in ("id","look","x","y","kind"))
                 page = "aufnahmen.html" if de else "images.html"
                 expect(panel.locator("a.patch-link")).to_have_attribute("href",page+f"?run={batch}&patch={patch}#second-look")
+            if batch == "B209-104":
+                expect(panel.locator("a[href$='/survey/B209-104-coverage.json']")).to_have_count(1)
+            if code == "8015a23c":
+                for suffix in ("controls","cross"):
+                    expect(panel.locator(f"a[href$='/survey/B209-104-{suffix}.json']")).to_have_count(1)
+                button = panel.locator(".radar-tools button")
+                layer = panel.locator(".stereo-window svg")
+                expect(layer).to_be_hidden()
+                button.click()
+                expect(layer).to_be_visible()
+                expect(button).to_have_attribute("aria-pressed","true")
+                xy = layer.locator("rect").evaluate_all("els=>els.map(e=>['x','y','width','height'].map(k=>+e.getAttribute(k)))")
+                assert sorted(xy) == [[x,y,48,48] for x in (81,129) for y in (80,128,176)]
+                button.click()
+                expect(layer).to_be_hidden()
             if code in ("32713f84", "44c17132"):
                 grid = code == "32713f84"
                 image = "grid" if grid else "fields"

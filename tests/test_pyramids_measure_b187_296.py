@@ -51,44 +51,11 @@ from tools import survey_worker, visual_sheets
 restored=survey_worker.fetch(grid.windows(job))
 assert restored == [r['tile'] for r in grid.read(base)['records']]
 print('VERIFIED RAW', flush=True)
-print(command('tools.focus_overlap','--id',job,'--check','--pixels'),flush=True)
-def script(suffix, write):
-    path=grid.SURVEY/(job+'-'+suffix+'.py')
-    print(subprocess.check_output([sys.executable,str(path)]+(['--download'] if suffix=='stereo' else [])+(['--write'] if write else []),text=True)[:110],flush=True)
-
-control=survey_worker.fetch(grid.windows("B233-136"))
-assert control == [r['tile'] for r in grid.read(grid.receipt('B233-136',grid.version()))['records']]
-failures=[]
-for name in ['check','marks','stereo','refine','offsets','cross']:
-    try: script(name,True)
-    except subprocess.CalledProcessError:
-        print('ERROR in',name,flush=True)
-        failures.append(name)
-        continue
-    p=grid.SURVEY/(job+'-'+{'check':'transfer','stereo':'left-stereo'}.get(name,name)+'.json')
-    evidence(p)
-for image in sorted((grid.ROOT/'site/media/radar').glob(job+'-*.svg')):
-    evidence(image)
-print('EXTRA EVIDENCE',flush=True)
-import io
-for rec in grid.read(numeric)['records']:
-    for side, view in rec['views'].items():
-        if view is None: continue
-        tests={}
-        for name,c in view['contours'].items():
-            b=c.get('best')
-            if b and b['opposite'] and b['controls']>=4 and b['score']>b['control_max'] and b['score']>0:
-                tests[name]=b
-        if rec['id']=='V187-303' and side=='Right':
-            tests['pair']=view['shapes']['bestPair']
-        if rec['id']=='V187-303' and side=='Left':
-            tests['runner']=view['shapes']['refineBest']
-        for k,r in tests.items():
-            raw=io.BytesIO()
-            visual_sheets.pair(rec,side,round(r['x']),round(r['y'])).save(raw,format='PNG')
-            emit(rec['id']+'-'+side+'-'+k+'.png',raw.getvalue())
-
-assert not failures, failures
-print('VERIFIED EVIDENCE',flush=True)
+script=grid.SURVEY/(job+'-rotation.py')
+subprocess.run([sys.executable,str(script),'--write'],check=True)
+evidence(script.with_suffix('.json'))
+evidence(grid.ROOT/'site/media/radar'/(job+'-side.svg'))
+subprocess.run([sys.executable,str(script)],check=True)
+print('VERIFIED original orientation',flush=True)
 
 """

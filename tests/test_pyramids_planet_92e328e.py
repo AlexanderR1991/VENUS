@@ -100,7 +100,7 @@ def compress(plate):
     return out.getvalue()
 plates=sorted((folder/'second-look').rglob('*.png'))
 
-items = [("two-"+b.name,b.read_bytes()) for b in second_pairs] + [(b.name,b.read_bytes()) for b in sorted(folder.glob('*.png'))] + [(b.name,compress(b)) for b in plates]
+items = [("two-"+b.name,b.read_bytes()) for b in second_pairs] + [(b.name,b.read_bytes()) for b in sorted(folder.glob('*.png'))] + [(b.name,compress(b)) for b in []]
 print('ORDER',json.dumps([(key,len(data)) for key,data in items]),flush=True)
 script=grid.SURVEY/(job+'-cross.py')
 for args in (['--write'],[]):

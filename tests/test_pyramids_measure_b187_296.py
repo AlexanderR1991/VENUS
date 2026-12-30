@@ -87,8 +87,8 @@ items = [(b.name,b.read_bytes()) for b in sorted(folder.glob('*.png'))] + [(b.na
 print('ORDER',json.dumps([(key,len(data)) for key,data in items]),flush=True)
 budget=5900000
 seen=set()
-for i,(key,data) in enumerate(items[:37]):
-    if i<20 or data in seen:
+for i,(key,data) in enumerate(items):
+    if i<37 or data in seen:
         seen.add(data)
         continue
     seen.add(data)

@@ -868,5 +868,96 @@
       "en": "In another image, check its position against the crossing lines and trace the faint parallel line to the left."
     },
     "input": "a28e952ab9fe6055111b74371e1be70a212e9090ee2ce733237e63ea7f6d18c8"
+  },
+  "visual:0b8a6105": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der dunkle Keil sieht aus der Ferne dreieckig aus. Im Detail springen seine Ränder zurück. Helle Zungen greifen von beiden Seiten hinein. Solche überlagerten Fließränder können die Spitze erklären.",
+      "en": "The dark wedge looks triangular at a distance. Up close its margins step back. Bright lobes reach in from both sides. Overlapping flow margins could form the tip."
+    },
+    "test": {
+      "de": "Beide Flanken bis über die Spitze hinaus verfolgen. Laufen sie getrennt weiter?",
+      "en": "Trace both margins beyond the tip. Do they continue separately?"
+    },
+    "input": "4c639ae7afe9d9f6b7cf72472fe89721e24df113ebb985332dac76549cfad803"
+  },
+  "visual:47b27a8c": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Beide Lesungen treffen dieselbe Bildspalte. In allen acht Abschnitten hebt sich die Spur stärker ab als die Vergleichsstreifen links und rechts. Eine Naht zwischen Radarstreifen könnte diese Linie erzeugen.",
+      "en": "Both readings pick the same image column. In all eight sections the line has more contrast than the strips to either side. A seam between radar strips could produce this line."
+    },
+    "test": {
+      "de": "Die Spur mit den Grenzen der originalen Aufnahmestreifen vergleichen. Folgt sie einer Naht auch beim Geländewechsel?",
+      "en": "Compare the trace with the original acquisition boundaries. Does it follow a seam across different terrain?"
+    },
+    "input": "88372b10411d4b91516f2518089012b0c546411e98115625015bc096de8e1e78"
+  },
+  "visual:610468f2": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Auch im dunkelsten Teil ist feines Radarkorn sichtbar. Am unteren Rand gabelt sich eine helle Linie. Ein Wechsel der Oberflächenrauigkeit oder der Hangneigung könnte die dunkle Bucht erklären.",
+      "en": "Fine radar texture persists in the dark patch. A bright line forks along its lower edge. Changes in roughness or slope could explain the dark bay."
+    },
+    "test": {
+      "de": "Die Bucht im nördlichen Nachbarfenster verfolgen und ihre Helligkeit mit einer echten Datenlücke vergleichen.",
+      "en": "Trace the bay into the next window to the north and compare its brightness with a true data gap."
+    },
+    "input": "4fd70bd61be484d087cb0a34bf07fbbd8f01bb9abb3dbca2d450f218d2d5252e"
+  },
+  "visual:7dade4b0": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Der helle Haken liegt nahe der Mitte einer beschriebenen Corona. Das ist eine große Ringstruktur auf der Venus. Im weiteren Bild ziehen Linien von innen nach außen, während sich im Osten ganze Bündel um die Mitte biegen.",
+      "en": "The bright hook lies near the centre of a reported corona, a large ring structure on Venus. In the wider view lines radiate outwards while bundles of arcs curve around the centre to the east."
+    },
+    "test": {
+      "de": "Ein Höhenprofil über Haken und östliche Bögen legen. Gehören die hellen Flanken zu getrennten Geländestufen?",
+      "en": "Compare elevation across the hook and eastern arcs. Do their bright flanks follow separate breaks in slope?"
+    },
+    "input": "337800950738d3ef8264c4312218559fc2c2f476fab3f5a66ac3553063393032"
+  },
+  "visual:7f2cc45d": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Was wie eine rechte Ecke wirkt, zerfällt beim Vergrößern in zwei dunkle Streifen. Zwischen ihren Enden bleibt ein heller Spalt. Versetzte Ränder zweier Fließzungen passen zu diesem Bild.",
+      "en": "The apparent right angle resolves into two dark strips. A bright gap separates their ends. Offset margins of two flow lobes fit this pattern."
+    },
+    "test": {
+      "de": "Querprofile beiderseits des Spalts vergleichen und prüfen, ob eine gemeinsame Kante durchläuft.",
+      "en": "Compare cross sections on either side of the gap for a continuous edge."
+    },
+    "input": "091a3781c9af217093dc806072ea024e0fe58308025807b2cb6386991f1c2796"
+  },
+  "visual:b0ee626e": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die schmalen Linien sind im kleinen Ausschnitt fast parallel. Im größeren Bild krümmen sie sich um die Corona im Westen. Die erste Marke liegt rund 81 km von ihrer veröffentlichten Position entfernt.",
+      "en": "These narrow lines look almost parallel in the crop. In the wider view they curve around the corona to the west. The first mark is about 81 km from its published location."
+    },
+    "test": {
+      "de": "Die Bögen beiderseits der schrägen Querlinien verfolgen und ihren Versatz prüfen.",
+      "en": "Trace the arcs across the oblique lines and check for displacement."
+    },
+    "input": "f5dd496937acc3d4f3364de88899fc9519418fe62fc25d4041e8eeb859d7ec5b"
+  },
+  "visual:e19dc37d": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Das helle Band wird an beiden Enden breiter. Links verliert sich die Fortsetzung. Eine einzelne Hangkante könnte so einen Halbmond zeichnen. Ob sich der Rand schließt, bleibt offen.",
+      "en": "The bright band widens at both ends and fades on the left. A single break in slope could draw this crescent. It is unclear whether the rim closes."
+    },
+    "test": {
+      "de": "Die Fortsetzung an beiden Enden vorhersagen und mit unabhängigen Höhenprofilen vergleichen.",
+      "en": "Predict the continuation at both ends and compare with independent elevation profiles."
+    },
+    "input": "8b0fbec6f9de29617277ddf55ec1e7a464041165edcb532a7363ad8673980499"
   }
 }

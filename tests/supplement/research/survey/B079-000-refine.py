@@ -57,7 +57,7 @@ def control(batch, numeric, i, look):
     return 'Stereo', item['sha256'], square_pixels(region, record['shape'][1])
 
 
-def run(job=JOB, *, tied_window=None):
+def run(job=JOB, *, tied_window=None, plan=None):
     cv.setNumThreads(1)
     spec, method = g.version(), review.method()
     base = g.receipt(job, spec)
@@ -113,7 +113,7 @@ def run(job=JOB, *, tied_window=None):
     title = f"{record['id']} · {names[look]} / {names[other]}"
     svg = visual_sheets.plate(image).replace('Sichtprüfung / Gegenblick', title)
     evidence = dict(job=job, id=record['id'], look=look, source=source.relative_to(g.ROOT).as_posix(),
-                    plan=g.digest((g.SURVEY/f'{job}-plan.md').read_bytes()),
+                    plan=g.digest((plan or g.SURVEY/f'{job}-plan.md').read_bytes()),
                     review=numeric['payload_sha256'], survey=batch['payload_sha256'],
                     window=record['window'], shape=record['shape'], addedAreaKm2=0,
                     primarySha256=record['sha256'][look], controlLook=other, controlSha256=checksum,

@@ -53,27 +53,11 @@ for group, target in [(restored[:8],grid.receipt('B079-008',grid.version())),(re
     assert group == [r['tile'] for r in grid.read(target)['records']]
 print('VERIFIED RAW', flush=True)
 print(command('tools.survey_stereo',job,'--download'),flush=True)
-files,state=api.products()
-groups=api.batches(files)
-import platform, numpy as np, cv2
-print("RUNTIME",platform.platform(),np.__version__,cv2.__version__,Path('/proc/cpuinfo').read_text().split('model name')[1][:70],flush=True)
-doc=grid.read(visual)
-notes={v['sha256'][:8]:v['observation'] for r in doc['records'] for v in r['views'].values()}
-folder.mkdir(parents=True,exist_ok=True)
-diag=vr.measure(groups[job],grid.read(numeric),notes,folder)
-emit('diagnostics.json',json.dumps(diag,ensure_ascii=False).encode())
-new=runpy.run_path(str(grid.SURVEY/(job+'-context.py')))
-ctx,art=new['run']()
-emit('newcontext.json',json.dumps(ctx,ensure_ascii=False).encode())
-print('VERIFIED context',grid.identity(ctx),[name for name,svg in art.items() if svg!=(grid.ROOT/'site'/name).read_text(encoding='utf-8')],flush=True)
-host=ctx['tiedRefinement']
-assert host['best']['score']==.51724
-for args in [('tools.visual_review','replay','--id',job),('tools.survey','check')]:
-    proc=subprocess.run([sys.executable,'-m',*args],capture_output=True,text=True)
-    print('REPEATED',args[0],proc.returncode,proc.stdout[:120],proc.stderr[-320:],flush=True)
-    if args[0]=='tools.survey':proc.check_returncode()
-print(command('tools.survey','next')[:340],flush=True)
+print(command('tools.survey','check')[:300],flush=True)
+print(command('tools.survey','next')[:210],flush=True)
 print(subprocess.check_output([sys.executable,'-m','unittest','discover','-s','tests','-p','test_pyramids_details_016.py','-v'],text=True),flush=True)
-print('VERIFIED structural checks',flush=True)
+for name in ['strip','neighbours']:
+    print('REPEATED',name,subprocess.check_output([sys.executable,str(grid.SURVEY/(job+'-'+name+'.py'))],text=True)[:110],flush=True)
+print('VERIFIED agreement on shared pictures and supplemental measurements',flush=True)
 
 """

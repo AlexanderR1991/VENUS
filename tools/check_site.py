@@ -135,6 +135,7 @@ if "--live" in sys.argv:
                   "media/edfu.jpg", "media/tl072.jpg", "media/dendera.jpg", "media/uln2003.jpg",
                   "research-desk.css", "research-desk.js", "media/giza-sirc.jpg", "media/giza-pleiades.jpg",
                   "planet-atlas.js", "planet-research.js", "media/radar/field-comparison.svg",
+                  "media/radar/B079-016-context.jpg", "media/radar/B079-016-refine.svg",
                   *["media/radar/"+Path(path).name for path in COMPARISONS],
                   "aufnahmen.html", "images.html", "verfahren.html", "methods.html", "radar-guide.css",
                   "radar-gallery.css", "radar-gallery.js", "second-look.js", "media/radar/second-look.json", "radar-methods.js", "radar-methods.css",
@@ -244,7 +245,7 @@ def check_gallery(p, w, lang):
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
-    for batch in ("B078-232", "B079-008"):
+    for batch in ("B078-232", "B079-008", "B079-016"):
         second = read(Path(f"research/survey/{batch}-second.json"))
         for rec in second["records"]:
             note = rec["views"]["Left"]
@@ -268,6 +269,10 @@ def check_gallery(p, w, lang):
         crop.select_option(label="V079-010 · L · 1152, 192")
         expect(repeated).to_contain_text("2-mal" if de else "2 times")
         expect(panel.locator(".look-focus")).to_have_attribute("style",first)
+        # A direction and a texture selection in V079-021 use the very same square.
+        crop.select_option(label="V079-021 · L · 1152, 0")
+        expect(repeated).to_contain_text("2-mal" if de else "2 times")
+        shared = panel.locator(".look-focus").get_attribute("style")
         group.select_option("both")
         expect(crop.locator("option")).to_have_count(counts["bothNine"])
         expect(panel.locator("strong")).to_contain_text("9/9")
@@ -275,6 +280,9 @@ def check_gallery(p, w, lang):
         expect(panel.locator(".look-links button")).to_have_attribute("aria-pressed","true")
         group.select_option("unusual")
         expect(crop.locator("option")).to_have_count(counts["unusual"])
+        crop.select_option(label="V079-021 · L · 1152, 0")
+        expect(repeated).to_contain_text("2-mal" if de else "2 times")
+        expect(panel.locator(".look-focus")).to_have_attribute("style", shared)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
     print("Radar methods and gallery", lang, w, len(rows), flush=True)
 
@@ -952,6 +960,37 @@ def check_samples(panel, points, size, angle=0):
     expect(layer).to_be_hidden()
 
 
+def check_corona(panel, de):
+    source = "media/radar/B079-016-context.jpg"
+    expect(panel.locator('a[href$="/survey/B079-016-context.json"]')).to_have_count(1)
+    link = panel.locator(f'a.stereo-window[href="{source}"]')
+    photo = link.locator("img")
+    expect(photo).to_have_attribute("src", source)
+    assert photo.evaluate("async i=>{await i.decode();return i.naturalWidth}") == 1024
+    assert photo.get_attribute("alt").strip()
+    overlay = link.locator("svg")
+    toggle = panel.get_by_role("button", name="Corona und Messstreifen" if de else "Corona and survey strip",
+                               exact=True)
+    expect(toggle).to_have_attribute("aria-pressed", "false")
+    expect(overlay).to_be_hidden()
+    toggle.click()
+    expect(toggle).to_have_attribute("aria-pressed", "true")
+    expect(overlay).to_be_visible()
+    proof = read(Path("research/survey/B079-016-context.json"))
+    assert hashlib.sha256((Path("site")/source).read_bytes()).hexdigest() == proof["preview"]["sha256"]
+    assert overlay.get_attribute("viewBox") == "0 0 1024 1024"
+    coords = overlay.evaluate("""s => Array.from(s.querySelectorAll("circle, ellipse"), n =>
+        (n.tagName === "ellipse" ? ["cx","cy","rx","ry"] : ["cx","cy"]).map(k => Number(n.getAttribute(k))))""")
+    ref = proof["reference"]
+    assert coords == [ref["xy"]+ref["referenceRadiiPx"], proof["marks"]["7dade4b0"]["xy"],
+                      proof["marks"]["b0ee626e"]["xy"]]
+    y1, y2 = proof["preview"]["stripY"]
+    assert overlay.locator("path").first.get_attribute("d") == f"M0 {y1} H1024 M0 {y2} H1024"
+    toggle.click()
+    expect(toggle).to_have_attribute("aria-pressed", "false")
+    expect(overlay).to_be_hidden()
+
+
 def check_visual(p, w, de):
     switch = p.locator("#survey-visible")
     overlay = p.locator("#survey-overlay")
@@ -989,6 +1028,9 @@ def check_visual(p, w, de):
     assert p.evaluate("document.documentElement.scrollWidth") <= w
 
     rims = read(Path("research/survey/B079-008-rims.json"))["records"]
+    checks = read(Path("research/survey/B079-016-offsets.json"))["records"]
+    assert "7dade4b0" in checks
+    assert set(checks) == {r["id"] for r in rows if r["source"].endswith("/B079-016-eb38a0bf35b6cd13.json")}
     measurements = read(Path("research/survey/B078-224-offsets.json"))["reviews"]["registered"]["records"]
     # The compact reader hides the catalogue. Use the same navigation as the findings tour.
     examples = {"1af7378d": "228", "97724c2c": "230"}
@@ -997,6 +1039,14 @@ def check_visual(p, w, de):
         if i:
             p.locator("#next").click()
         code = row["id"]
+        if code in checks:
+            assert checks[code]["window"] == row["window"] and checks[code]["look"] == row["look"]
+            expect(panel.locator('a[href$="/survey/B079-016.md"]')).to_have_count(1)
+            expect(panel.locator('a[href$="/survey/B079-016-offsets.json"]')).to_have_count(1)
+            if code == "7dade4b0":
+                check_priority(p, "visual:"+code)
+                check_corona(panel, de)
+            assert p.evaluate("document.documentElement.scrollWidth") <= w
         if row["source"].endswith("/B079-008-eb38a0bf35b6cd13.json"):
             expect(panel.locator('a[href$="/survey/B079-008.md"]')).to_have_count(1)
             expect(panel.locator('a[href$="/survey/B079-008-offsets.json"]')).to_have_count(1)
@@ -1223,7 +1273,7 @@ def check_expedition(p,w,de):
         scores = p.locator("#research-panel .stats strong").all_text_contents()
         assert ("—" in scores) == (finding["opposite"] is None)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
-    for batch in ("B079-000","B079-008"):
+    for batch in ("B079-000","B079-008","B079-016"):
         p.locator("#open-filters").click()
         refinement = read(Path(f"research/survey/{batch}-refine.json"))
         key = "pyramid:"+refinement["id"]

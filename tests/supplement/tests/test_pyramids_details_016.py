@@ -35,8 +35,8 @@ class Details016Test(unittest.TestCase):
         self.assertEqual((actual.total(), len(keys)), (17, 16))
 
     def test_fixed_steps_and_no_inflation(self):
-        module = runpy.run_path('research/survey/B079-016-check.py')
-        results = json.loads(Path('research/survey/B079-016-transfer.json').read_bytes())
+        module = runpy.run_path('research/survey/B079-016-neighbours.py')
+        results = json.loads(Path('research/survey/B079-016-neighbours.json').read_bytes())
         templates, groups = module['design']()
         self.assertEqual(len(templates), 16)
         self.assertEqual(len(groups), 4)
@@ -55,7 +55,7 @@ class Details016Test(unittest.TestCase):
         self.assertEqual(results['plan'], module['g'].digest(module['PLAN'].read_bytes()))
 
     def test_partial_overlaps_and_touching_edges(self):
-        coverage = runpy.run_path('research/survey/B079-016-check.py')['coverage']
+        coverage = runpy.run_path('research/survey/B079-016-neighbours.py')['coverage']
         entries = [dict(x=0,y=0,kind='offset',detail=dict(x=x,y=0,size=48)) for x in (0,0,24,48)]
         report = coverage(entries)
         self.assertEqual((report['boards'],report['unique']), (4,3))
@@ -63,7 +63,7 @@ class Details016Test(unittest.TestCase):
         self.assertEqual([o['pixels'] for o in report['overlaps']], [24*48,24*48])
 
     def test_east_west_comparisons_and_missing_support(self):
-        orientation = runpy.run_path('research/survey/B079-016-context.py')['orientation']
+        orientation = runpy.run_path('research/survey/B079-016-strip.py')['orientation']
         y,x = np.ogrid[-200:200, -1500:1500]
         stripes = np.repeat(np.cos(x/4), 400, axis=0)
         rings = np.cos(np.hypot(x+.5,y+.5)/4)
@@ -78,8 +78,8 @@ class Details016Test(unittest.TestCase):
             orientation(rings, (1500,200))
 
     def test_source_geometry(self):
-        mod = runpy.run_path('research/survey/B079-016-context.py')
-        evidence = json.loads(Path('research/survey/B079-016-context.json').read_bytes())
+        mod = runpy.run_path('research/survey/B079-016-strip.py')
+        evidence = json.loads(Path('research/survey/B079-016-strip.json').read_bytes())
         self.assertEqual(evidence['addedAreaKm2'], 0)
         self.assertTrue(evidence['exploratory'])
         self.assertEqual(evidence['seams'], [768,2304])
@@ -96,3 +96,36 @@ class Details016Test(unittest.TestCase):
         self.assertEqual((standard['id'], other['id']), ('V079-016','V079-022'))
         self.assertEqual(other['best']['score'], standard['best']['score'])
         self.assertEqual([s['step'] for s in evidence['streak020']], list(range(-3,4)))
+
+    def test_exact_repeat_delta(self):
+        verify = runpy.run_path("research/survey/B079-016-strip.py")["verify"]
+        original = json.loads(Path("research/survey/B079-016-strip.json").read_bytes())
+        repeat = json.loads(Path("research/survey/B079-016/strip-repeat.json").read_bytes())
+        verify(original,repeat)
+        repeat["tiedRefinement"]["trials"][0]["score"] += 1e-6
+        with self.assertRaises(ValueError):
+            verify(original,repeat)
+
+    def test_comparison_uses_three_readings_of_the_same_images(self):
+        import math
+        from tools import survey_grid as g, visual_review as vr
+        comparison = g.read(g.SURVEY/'B079-016-readings.json')
+        self.assertEqual((comparison['addedAreaKm2'],comparison['stepKm']), (0,.075))
+        readings = []
+        for source in comparison['sources']:
+            doc = g.read(g.ROOT/source['source'])
+            self.assertEqual(source['digest'], g.identity(doc['records']))
+            self.assertEqual(doc['job'], comparison['job'])
+            readings.append({rec['id']:rec['views']['Left'] for rec in doc['records']})
+        self.assertEqual(len(readings), 3)
+        rows = {r['id']:r for r in map(json.loads,(g.SURVEY/'windows.jsonl').read_text().splitlines())}
+        self.assertEqual([r['id'] for r in comparison['records']],list(readings[0]))
+        for record in comparison['records']:
+            key = record['id']
+            views = [doc[key] for doc in readings]
+            self.assertEqual(len({v['sha256'] for v in views}), 1)
+            picks = [list(vr.coordinates(rows[key], v['observation'])[:2])
+                     if v['observation']['status']=='alarm' else None for v in views]
+            self.assertEqual(record['picks'],picks)
+            distances = [round(math.dist(p,picks[2])*.075,5) if p and picks[2] else None for p in picks[:2]]
+            self.assertEqual(record['distanceKmToThird'],distances)

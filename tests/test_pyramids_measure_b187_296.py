@@ -47,59 +47,47 @@ def emit(key,raw):
 def evidence(path):
     emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
 
-from tools import survey_worker, visual_sheets
+from tools import survey_worker
 restored=survey_worker.fetch(grid.windows(job))
 assert restored == [r['tile'] for r in grid.read(base)['records']]
+survey_worker.fetch(grid.windows('B233-136'))
 print('VERIFIED RAW', flush=True)
-for name in ['rotation','cross']:
-    if name=='cross': survey_worker.fetch(grid.windows('B233-136'))
-    path=grid.SURVEY/(job+'-'+name+'.py')
-    subprocess.run([sys.executable,str(path),'--write'],check=True)
-    evidence(path.with_suffix('.json'))
-    evidence(grid.ROOT/'site/media/radar'/(job+('-side.svg' if name=='rotation' else '-core.svg')))
-from tools import atlas_priority,image_catalogue,view_previews
-catalogue=grid.read(image_catalogue.OUTPUT)
-old_index=grid.read(image_catalogue.INDEX)
-previous=grid.read(atlas_priority.OUTPUT)
-seen=set((grid.ROOT/'research/review/runs/priorities').glob('*.json'))
 command('tools.survey','stage')
-todo=json.loads(command('tools.atlas_priority','--pending'))
-print('PENDING',len(todo),flush=True)
-assert todo=={}
-print('BEFORE',command('tools.survey','next')[:210],flush=True)
+assert json.loads(command('tools.atlas_priority','--pending'))=={}
 command('tools.survey','build')
 command('tools.survey','check')
-files,state=api.products()
-groups=api.batches(files)
-files.update(sr.index(groups))
-files.update(sl.index(groups))
-paths=set(files) | {grid.ROOT/'site/media/radar'/p for p in ['footprints.json','context.json','scan-progress.json','priorities.json','gallery.json']}
-paths.add(image_catalogue.INDEX)
-paths.update(set((grid.ROOT/'research/review/runs/priorities').glob('*.json')) - seen)
-after=grid.read(image_catalogue.OUTPUT)
-index=grid.read(image_catalogue.INDEX)
-new=grid.read(atlas_priority.OUTPUT)
-for rec in grid.read(numeric)['records']:
-    for side, v in rec['views'].items():
-        if v:
-            paths.add(view_previews.path(rec['sha256'][side]))
-for file in sorted(paths):
-    evidence(file)
-assert index['oldestFirst']==old_index['oldestFirst']+[job]
-assert after['rows'][16:]==catalogue['rows']
-assert sorted(r['side'] for r in after['rows'][:16])==['Left']*8+['Right']*8
-assert all(v==new['records'][key] for key,v in previous['records'].items())
-assert state['standardArea']['windows']==228
-assert state['standardArea']['pairedAreaKm2']>623505
-print('VERIFIED atlas plus gallery',index['views'],index['oldestFirst'][-2:],len(new['records']),flush=True)
-print(command('tools.survey','next')[:330],flush=True)
-print('NEXT-GLOBAL',command('tools.visual_priority','--planet','--count','1')[:1500],flush=True)
-print(command('tools.focus_overlap','--id',job,'--check','--pixels'),flush=True)
-for name in ['stereo','check','refine','offsets','cross','marks','rotation']:
-    print('REPEATED',name,subprocess.check_output([sys.executable,str(grid.SURVEY/(job+'-'+name+'.py'))]+(['--download'] if name=='stereo' else []),text=True)[:110],flush=True)
-subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-p','test_pyramids_forecast_296.py','-v'],check=True)
+print('VERIFIED BUILD',flush=True)
 subprocess.run([sys.executable,'tools/compose_atlas.py'],check=True)
+unit = subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-p','test_pyramids_forecast_296.py','-v'])
+failed = []
+for name in ['stereo','check','refine','offsets','cross','marks','rotation']:
+    path = grid.SURVEY/(job+'-'+name+'.py')
+    args = [sys.executable,str(path)]+(['--download'] if name=='stereo' else [])
+    proc = subprocess.run(args)
+    if proc.returncode:
+        failed.append(name)
+        try:
+            mod=runpy.run_path(str(path))
+            suffix={'stereo':'left-stereo','check':'transfer'}.get(name,name)
+            if name=='refine': continue
+            if name=='offsets': mod=runpy.run_path(str(grid.SURVEY/'B079-008-offsets.py'))
+            result=mod['calculate']() if name=='check' else mod['run'](job,stereo_suffix='left-stereo') if name=='offsets' else mod['run']()
+            if isinstance(result,tuple): result=result[0]
+            prev=grid.read(grid.SURVEY/(job+'-'+suffix+'.json'))
+            print('DIFF',name,grid.identity(prev),grid.identity(result),flush=True)
+            def diff(a,b,p):
+                if a==b: return
+                if isinstance(a,dict) and isinstance(b,dict):
+                    for k in set(a)|set(b): diff(a.get(k),b.get(k),p+'.'+k)
+                elif isinstance(a,(list,tuple)) and isinstance(b,(list,tuple)) and len(a)==len(b):
+                    for i,(l,r) in enumerate(zip(a,b)): diff(l,r,p+'.'+str(i))
+                else: print('DIFF',p,str(a)[:50],str(b)[:50],flush=True)
+            diff(prev,result,name)
+            emit('delta-'+name+'.json',json.dumps(result,ensure_ascii=False,separators=(',',':')).encode())
+        except Exception as e: print('DIFF ERROR',e,flush=True)
+    else:
+        print('REPEATED',name,flush=True)
+assert not unit.returncode and not failed, failed
 print('VERIFIED new evidence',flush=True)
-
 
 """

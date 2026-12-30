@@ -15,7 +15,16 @@ def checked(url):
     with urlopen(url, timeout=30) as f:
         assert f.status==200
         return f.read()
-gallery=json.loads(checked(base+'media/radar/gallery.json'))
+import time
+for wait in (0,10,15,20,25,30,45):
+    time.sleep(wait)
+    gallery=json.loads(checked(base+'media/radar/gallery.json'))
+    if len([r for r in gallery['rows'] if r['job']=='B260-160']) == 16:
+        break
+if live:
+    for resource in ['media/radar/scan-progress.json','media/radar/gallery.json','media/radar/priorities.json','media/radar/second-look.json']:
+        assert checked(base+resource)==(Path('checked/site')/resource).read_bytes()
+    print('VERIFIED live progress, gallery, priorities, second look against merge')
 rows=[r for r in gallery['rows'] if r['job']=='B260-160']
 assert len(rows)==16 and {r['side'] for r in rows}=={'Left','Right'} and len({r['window'] for r in rows})==8
 for row in rows:

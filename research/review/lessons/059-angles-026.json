@@ -1,0 +1,10 @@
+{
+  "id": "059-angles-026",
+  "window": "V079-026",
+  "channel": "directions",
+  "source": "research/review/runs/B079-024-3361b4008074b2fa.json",
+  "control": "research/survey/B079-024-transfer.json",
+  "note": "In 60 auswertbaren Feldern erreicht die vorab festgelegte Kombination aus V079-021 höchstens 4 von 9 Ausschnitten. Dagegen bleiben drei von fünf lokal ausgewählten Paaren bei beiden Drehungen des zweiten Winkels in 9 von 9 Ausschnitten erhalten. Eines davon liegt in V079-026 A4.",
+  "limit": "Die lokalen Winkel und Abstände wurden im jeweiligen Feld ausgewählt. Die neun Ausschnitte überlappen sich. Für dieses Paket fehlt der Gegenblick.",
+  "nextTest": "In neuen Feldern die Kombination aus V079-026 A4 mit 99° und 135° bei 58 und 53 Pixeln festhalten. Den zweiten Winkel zusätzlich um je 3° drehen und beide Ganzfeldfilter sowie alle neun Ausschnitte ausweisen."
+}

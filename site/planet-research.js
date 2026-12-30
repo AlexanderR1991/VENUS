@@ -312,6 +312,25 @@ function researchRecords(data, lang, images) {
           a.append(image);
           box.append(a);
         }
+        if (/^V079-0(?:2[4-9]|3[01])(?:-|$)/.test(id)) {
+          if (id === "V079-029") {
+            const link = node("a"), image = node("img");
+            link.href = image.src = "media/radar/B079-024-refine.svg";
+            image.alt = t("Links helle, versetzte Kanten am Ort der Feinsuche. Rechts fehlen Stereodaten.",
+              "Left, bright offset edges at the refinement site. Right, no stereo data.");
+            image.width = 600;
+            image.height = 300;
+            link.append(image);
+            box.append(node("strong", t("Wie nah ist die Datenlücke?", "How close is the gap?")),
+              node("p", t("Das beste Quadrat ist 1,50 km breit. Keine der 54 Varianten erreicht 0,65. Vom Mittelpunkt bis zum nächsten fehlenden Messwert im Linksblick sind es 14,35 km. Rechts fehlt der Stereovergleich.",
+                "The best square is 1.50 km wide. None of the 54 trials reach 0.65. The closest missing sample in the left look is 14.35 km from the centre. The stereo comparison on the right is unavailable.")), link);
+            sampleOverlay(box, link, t("Schablone anzeigen", "Show template"), [[150.2,150,20,69.286]]);
+            box.append(links(["survey/B079-024-refine.json", t("Alle 54 Varianten", "All 54 trials")],
+              ["survey/B079-024-track.json", t("Abstand zur Datenlücke", "Distance to the gap")]));
+          }
+          box.append(links(["survey/B079-024.md", t("Bericht zur schmalen Spur", "Thin trace report (German)")],
+            ["survey/B079-024-transfer.json", t("Richtungen und Abstände", "Directions and distances")]));
+        }
         if (/^V219-16[0-7](?:-|$)/.test(id)) {
           if (id === "V219-161") {
             const link = southernImage("refine", 600, 300, t("Beste Schablone im Süden des Fensters. Rechts fehlen Stereodaten.",
@@ -741,6 +760,31 @@ function researchRecords(data, lang, images) {
         "Open-shape control. At least nine sectors would have to be brighter at both rotations."), "quiet"));
     }
   }
+  function track025(box) {
+    const link = node("a"), image = node("img");
+    link.href = image.src = "media/radar/B079-024-track.svg";
+    image.width = 1024;
+    image.height = 384;
+    image.alt = t("Eine feine helle Linie steigt nach rechts an und kreuzt in der Mitte eine steile Kante.",
+      "A faint bright line rises to the right and crosses a steep edge in the middle.");
+    link.append(image);
+    box.append(node("strong", t("Wie weit läuft die Spur geradeaus?", "How far does the trace run straight?")), link);
+    const {svg, overlay} = comparisonLayer(box, link, t("Gerade prüfen", "Test straight line"));
+    overlay.setAttribute("viewBox", "0 0 1024 384");
+    // The middle 192 columns alone set the slope. Coordinates are pixel centres.
+    const y = x => 192.5 - (x - 512.5) * 22 / 96;
+    for (const [a, b, colour] of [[32.5,416.5,"white"], [416.5,608.5,"#ffc764"],
+                                  [608.5,704.5,"var(--aqua)"], [704.5,992.5,"white"]]) {
+      const line = svg("line");
+      for (const [key, value] of Object.entries({x1:a, y1:y(a), x2:b, y2:y(b), stroke:colour}))
+        line.setAttribute(key, value);
+      line.setAttribute("stroke-width", "4");
+      if (colour === "white") line.setAttribute("stroke-dasharray", "9 7");
+      overlay.append(line);
+    }
+    box.append(node("p", t("Gold zeigt das Mittelstück, an dem die Gerade ausgerichtet wurde. Nur im türkis markierten Abschnitt direkt rechts davon ist die Spur kontrastreicher als alle acht parallelen Vergleichslinien. In den sieben gestrichelten Abschnitten gelingt das nicht. Der Gegenblick fehlt.",
+      "Gold marks the central span used to fit the line. Only the turquoise section just to its right has higher contrast than all eight parallel controls. The seven dashed sections fall short. There is no opposite look."), "quiet"));
+  }
   const southMarks = {
     "ef7bbdea": {patch:"0.384", point:[257.07,147.16,525]},
     "72c3068a": {patch:"1152.0", point:[482.74,235.34,501]},
@@ -982,6 +1026,7 @@ function researchRecords(data, lang, images) {
         if (row.id === "ef7bbdea") southernArcs(box);
         if (southMarks[row.id]) southernProfile(box, row);
         if (row.id === "9d1230cb") unitkak(box, link);
+        if (row.id === "7d9c12c4") track025(box);
         const arc = arcTests[row.id];
         if (arc) {
           sampleOverlay(box, link, t("Randpunkte anzeigen", "Show rim samples"),
@@ -1015,35 +1060,47 @@ function researchRecords(data, lang, images) {
         ringDetail(box, row, smallRings[row.id]);
         refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
       }
+      if (row.source === "review/runs/visual/B079-024-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B079-024.md", t("Bericht zur schmalen Spur", "Thin trace report (German)")],
+          ["survey/B079-024-offsets.json", t("Gegenproben", "Controls")]);
+        if (row.id === "7d9c12c4" || row.id === "27d1969f")
+          refs.push(["survey/B079-024-track.json", t("Linien und Datenlücke", "Lines and missing data")]);
+      }
       if (southMarks[row.id]) {
-        const a = node("a", t("Texturvergleich im selben Fenster →", "Texture comparison in this window →"), "patch-link");
-        a.href = t("aufnahmen.html", "images.html")+"?run=B219-160&patch="+row.window+".Left."+southMarks[row.id].patch+".unusual#second-look";
-        const group = node("div", "", "radar-links");
-        group.append(a);
-        box.append(group);
         refs.push(["survey/B219-160.md", t("Bericht zum Südprofil", "Southern profile (German)")],
           ["survey/B219-160-water.json", t("Höhenzellen", "Elevation cells")],
           ["survey/B219-160-offsets.json", t("Beide Bildlesungen", "Both readings")]);
         if (row.id === "ef7bbdea") refs.push(["survey/B219-160-arcs.json", t("Abstände der Bögen", "Arc spacing")]);
       }
-      if (row.source === "review/runs/visual/B079-016-eb38a0bf35b6cd13.json") {
-        refs.push(["survey/B079-016-third.md", t("Drei Sichtungen im Vergleich", "Comparing three readings (German)")]);
+      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      if (patchBatch) {
         const patches = {
-          "e19dc37d": "V079-016.Left.0.384.unusual",
-          "0b8a6105": "V079-018.Left.768.384.unusual",
-          "7f2cc45d": "V079-019.Left.1152.384.unusual",
-          "47b27a8c": "V079-020.Left.960.192.unusual",
-          "610468f2": "V079-021.Left.1152.0.unusual",
-          "7dade4b0": "V079-022.Left.1152.0.unusual",
-          "b0ee626e": "V079-023.Left.0.384.unusual"
+          "e19dc37d": "0.384",
+          "0b8a6105": "768.384",
+          "7f2cc45d": "1152.384",
+          "47b27a8c": "960.192",
+          "610468f2": "1152.0",
+          "7dade4b0": "1152.0",
+          "b0ee626e": "0.384",
+          "7d9c12c4": "384.192",
+          "1465707c": "1152.0",
+          "bf3ee4d8": "0.0",
+          "27d1969f": "192.0",
+          "a0b3a42c": "0.384",
+          "4470defc": "1152.0"
         };
-        if (patches[row.id]) {
+        const origin = southMarks[row.id]?.patch || patches[row.id];
+        if (origin) {
           const linksBox = node("div", "", "radar-links");
           const a = node("a", t("Texturvergleich im selben Fenster →", "Texture comparison in this window →"), "patch-link");
-          a.href = t("aufnahmen.html", "images.html")+"?run=B079-016&patch="+patches[row.id]+"#second-look";
+          const key = [row.window, row.look, origin, "unusual"].join(".");
+          a.href = t("aufnahmen.html", "images.html")+"?run="+patchBatch+"&patch="+key+"#second-look";
           linksBox.append(a);
           box.append(linksBox);
         }
+      }
+      if (row.source === "review/runs/visual/B079-016-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B079-016-third.md", t("Drei Sichtungen im Vergleich", "Comparing three readings (German)")]);
         refs.push(["survey/B079-016.md", t("Bericht zur Corona", "Corona report (German)")],
           ["survey/B079-016-offsets.json", t("Beide Bildlesungen", "Both readings")]);
         if (row.id === "7dade4b0" || row.id === "b0ee626e")

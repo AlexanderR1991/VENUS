@@ -46,14 +46,29 @@ def emit(key,raw):
 def evidence(path):
     emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
 
-next_job=json.loads(command('tools.survey','next'))
-print('PLAN',next_job,flush=True)
-assert next_job['job']==job and next_job.get('action') not in ('resume','visual')
-print(command('tools.survey','work','--download','--id',job,'--jobs','2')[-580:],flush=True)
-print(command('tools.visual_review','prepare','--id',job),flush=True)
-evidence(base)
-evidence(numeric)
-emit('notes.tsv',(folder/'notes.tsv').read_bytes())
-for p in sorted(folder.glob('*.png')):
+from tools import survey_worker, survey_controls as sc
+old='B079-000'
+expected=list(sc.tiles(old))+list(sc.tiles(job))
+fresh=survey_worker.fetch(grid.windows(old)+grid.windows(job))
+assert fresh==expected
+print('VERIFIED RAW',len(fresh), flush=True)
+folder.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(grid.SURVEY/(job+'-notes.tsv'),folder/'notes.tsv')
+print(command('tools.visual_review','focus','--id',job),flush=True)
+for name in ['diagnostics.json','first.json','follow.tsv']:
+    emit(name,(folder/name).read_bytes())
+for p in sorted(folder.glob('????????.png')):
     emit(p.name,p.read_bytes())
+def step(args):
+    print(command(*args)[:260],flush=True)
+
+for module in [('tools.survey_controls',job,'--previous',old),('tools.survey_stereo',job,'--download')]:
+    step((*module,'--write'))
+    evidence(grid.SURVEY/(job+('-controls.json' if module[0].endswith('controls') else '-stereo.json')))
+for name in ['check','refine']:
+    path=grid.SURVEY/(job+'-'+name+'.py')
+    print(subprocess.check_output([sys.executable,str(path),'--write'],text=True)[:330],flush=True)
+    evidence(grid.SURVEY/(job+('-transfer.json' if name=='check' else '-refine.json')))
+    if name=='refine': evidence(grid.ROOT/'site/media/radar'/(job+'-refine.svg'))
+
 """

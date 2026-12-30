@@ -47,20 +47,23 @@ def emit(key,raw):
 def evidence(path):
     emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
 
-planned=grid.SURVEY/(job+'-plan.md')
-assert planned.read_bytes()==(extra/'research/survey'/(job+'-plan.md')).read_bytes()
-planned.unlink()
-command('tools.survey','check')
-shutil.copyfile(extra/'research/survey'/(job+'-plan.md'),planned)
+from tools import survey_worker, visual_sheets
+restored=survey_worker.fetch(grid.windows('B079-008')+grid.windows(job))
+for group, target in [(restored[:8],grid.receipt('B079-008',grid.version())),(restored[8:],base)]:
+    assert group == [r['tile'] for r in grid.read(target)['records']]
+print('VERIFIED RAW', flush=True)
 plan=json.loads(command('tools.survey','next'))
-print('PLAN',plan['job'],plan.get('action'),plan.get('run'),flush=True)
-assert plan['job']==job and plan.get('run')=='python -m tools.survey work --id B079-016 --download --jobs 2'
-command('tools.survey','work','--id',job,'--download','--jobs','2')
-print('VERIFIED work',flush=True)
-command('tools.visual_review','prepare','--id',job)
-for board in sorted(folder.glob('*.png')):
-    emit(board.name,board.read_bytes())
-for receipt in (base,numeric,second):
-    evidence(receipt)
+print('PLAN',plan['job'],plan.get('action'),flush=True)
+assert plan['job']==job and plan.get('action')=='visual'
+folder.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
+command('tools.visual_review','focus','--id',job)
+for f in ('first.json','diagnostics.json'):
+    emit(f,(folder/f).read_bytes())
+for b in sorted(folder.glob('*.png')):
+    emit(b.name,b.read_bytes())
+for b in sorted((folder/'second-look').rglob('*.png')):
+    emit(b.name,b.read_bytes())
+print('VERIFIED boards', flush=True)
 
 """

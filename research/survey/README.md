@@ -73,7 +73,7 @@ Bei den neuen Paketen gehören Rasterkennung, Prüfsummen der beiden Mosaikbesch
 
 ## Wie die Arbeit verteilt wird
 
-Der [Plan](../../tools/survey_grid.py) zerlegt die 506.928 × 230.948 Originalpixel in 301 Breitenstreifen und **68.627 Fenster**. Die Fensterbreite wächst zu den Polen. Bis zu acht benachbarte Fenster bilden ein Arbeitspaket. Alle 8.713 Pakete werden durch die Rasterregel bestimmt. Fünf waren beim ersten Nachtest verarbeitet. Die 92 historischen Fenster liegen außerhalb dieser Zählung. Damals blieben **8.708 Pakete** im systematischen Raster. Die aktuelle Warteschlange entscheidet, welches frei ist.
+Der [Plan](../../tools/survey_grid.py) zerlegt die 506.928 × 230.948 Originalpixel in 301 Breitenstreifen und **68.627 Fenster**. Die Fensterbreite wächst zu den Polen. Bis zu acht benachbarte Fenster bilden ein Arbeitspaket. Alle 8.713 Pakete werden durch die Rasterregel bestimmt. Die 92 historischen Fenster liegen außerhalb dieser Zählung. Der [aktuelle Plan](status.json) zählt offene Rasterpakete unter `canonicalPlan.pendingJobs`. Die lokale Warteschlange berücksichtigt zusätzlich ausstehende Prüfungen und Exporte.
 
 ```bash
 python -m pip install -r requirements-scan.txt
@@ -82,7 +82,7 @@ python -m tools.survey show --id A19
 python -m tools.survey next
 ```
 
-Drei getrennte KI-Systeme können mit derselben Aufteilung und unterschiedlichen Nummern arbeiten. Die Zuteilung bleibt bei Fortschritt stabil. Ohne `--download` liefert `next` nur die Planung.
+Drei getrennte KI-Systeme können mit derselben Aufteilung und unterschiedlichen Nummern arbeiten. Die Zuteilung bleibt bei Fortschritt stabil. `next` plant lokal und reserviert keinen Auftrag.
 
 ```bash
 python -m tools.survey next --workers 3 --slot 0
@@ -90,13 +90,13 @@ python -m tools.survey next --workers 3 --slot 1
 python -m tools.survey next --workers 3 --slot 2
 ```
 
-Für den ersten Teilnehmer startet der folgende Befehl einen begrenzten Lauf mit zwei lokalen Rechenprozessen. Die Autorisierung zur Publikation ist davon getrennt.
+Erledige zuerst die gemeldete [Aktion](../../AGENTS.md#einstieg-und-wiederanlauf), auch bei leerer Paketkennung. Nur bei einem freien Paket startet der erste Teilnehmer den ausgegebenen `run` mit der gemeldeten Kennung für `JOB`. Die Autorisierung zur Publikation ist davon getrennt.
 
 ```bash
-python -m tools.survey work --workers 3 --slot 0 --download --jobs 2
+python -m tools.survey work --id JOB --download --jobs 2 --slot 0 --workers 3
 ```
 
-Nach den Berechnungen folgt für jedes Paket die [Sichtprüfung aller verfügbaren Bilder](../review/visual.md). Erst anschließend aktualisiert `build` die Flächenmasken und die Prüfhinweise im Atlas.
+Nach den Berechnungen folgt für jedes Paket die [Sichtprüfung aller verfügbaren Bilder](../review/visual.md). Danach folgen `stage`, die [geologische Einordnung](../review/protocol.md#prüfprioritäten-vor-dem-export) und der Atlasexport mit `build`.
 
 Im selben Arbeitsverzeichnis verhindert eine SQLite-Reservierung konkurrierende Arbeit für zwei Stunden. Bei Beendigung wird sie freigegeben. Getrennte Kopien sehen diese Reservierung nicht. Dafür sind feste Teilnehmernummern und der Abgleich mit offenen Beiträgen vorgesehen. Ein Beleg entsteht erst nach vollständiger Messung und Prüfung. Der Schreibvorgang ersetzt keine vorhandenen Ergebnisse. Das Repository stellt keinen ständig laufenden Rechner bereit.
 
@@ -105,6 +105,7 @@ Ein bereits gemessenes Paket lässt sich anhand seiner Kennung kontrollieren. Oh
 ```bash
 python -m tools.survey_worker B078-168 --check --download --jobs 2
 python -m tools.survey review --id B078-168 --check --jobs 2
+python -m tools.second_look --id B078-168 --check --jobs 2
 python -m tools.visual_review replay --id B078-168
 python -m tools.survey build
 python -m tools.survey check

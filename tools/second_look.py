@@ -124,15 +124,21 @@ def replay(batches, jobs, download, check=False, repeat=False, boards=False):
             data = read(review.path_for(key, review.method()))
             review.validate(data, key, rows, review.method())
             review.restore(rows, download)
+            first = None
             for _ in range(2 if repeat else 1):
                 doc = report(key, spec, data, list(pool.map(measure, data['records'])))
                 validate(doc, data, spec)
                 require(spec == method(), 'method changed during run')
-                if dest.exists():
-                    require(read(dest) == doc, key+' replay')
+                if first is None:
+                    first = doc
                 else:
-                    publish_local(doc, dest)
+                    require(first == doc, key+' replay')
                 print('second', key, len(rows), doc['digest'], flush=True)
+            # The queue treats a receipt as complete. Keep it private until all passes agree.
+            if check or dest.exists():
+                require(read(dest) == doc, key+' replay')
+            else:
+                publish_local(doc, dest)
             if boards:
                 folder = ROOT/'cache/second-look'/dest.stem
                 for old, new in zip(data['records'], doc['records'], strict=True):
@@ -200,7 +206,7 @@ def main():
     if not args.all and args.id not in groups:
         parser.error('Unknown job')
     replay(groups if args.all else {args.id:groups[args.id]}, args.jobs, args.download,
-           args.check, args.repeat, args.boards)
+           args.check, args.repeat or not args.check, args.boards)
 
 
 if __name__ == '__main__':

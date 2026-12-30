@@ -1,0 +1,4 @@
+# Keep the bytes used by evidence hashes stable in fresh checkouts.
+* text=auto eol=lf
+# Original CSV export retains its CRLF records.
+research/results.csv -text

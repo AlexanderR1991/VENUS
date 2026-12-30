@@ -234,6 +234,7 @@ def products():
     proof.update(p.relative_to(ROOT).as_posix()
                  for suffix in ('-controls.json', '-stereo.json', '-plan.md', '-transfer.json',
                                 '-rotation.json', '-stereo-fields.json', '-context.json',
+                                '-selection.json', '-water.json', '-focus.json', '-cross.json',
                                 '-arcs.json', '-second.json', '-offsets.md', '-offsets.json', '-refine.json',
                                 '-marks.json', '-rims.json', '-landmarks.json', '-scale.json', '-second-plan.md')
                  for p in SURVEY.glob('B???-???'+suffix))

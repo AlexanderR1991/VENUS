@@ -312,6 +312,20 @@ function researchRecords(data, lang, images) {
           a.append(image);
           box.append(a);
         }
+        if (/^V219-16[0-7](?:-|$)/.test(id)) {
+          if (id === "V219-161") {
+            const link = southernImage("refine", 600, 300, t("Beste Schablone im Süden des Fensters. Rechts fehlen Stereodaten.",
+              "Best template in the south of the window. Stereo data are missing on the right."));
+            box.append(node("strong", t("Wie gut passt das Quadrat?", "How well does the square fit?")),
+              node("p", t("Die beste Variante hat eine Seitenlänge von 1,95 km und erreicht 0,52998. Alle 81 Varianten bleiben unter 0,65. Diese Stelle liegt südwestlich der drei Bögen. Rechts fehlen Stereodaten.",
+                "The best match spans 1.95 km and scores 0.52998. All 81 trials fall below 0.65. This location lies southwest of the three arcs. Stereo data are missing on the right.")), link);
+            sampleOverlay(box, link, t("Schablone anzeigen", "Show template"), [[149.96,259.96,26,50.683]]);
+            box.append(links(["survey/B219-160-refine.json", t("Alle 81 Varianten", "All 81 trials")]));
+          }
+          box.append(links(["survey/B219-160.md", t("Die drei Bögen im Süden", "Three arcs in the south (German)")],
+            ["survey/B219-160-water.json", t("Höhen und Modellpegel", "Elevations and model levels")],
+            ["survey/B219-160-transfer.json", t("Richtungen und Abstände", "Directions and distances")]));
+        }
         if (/^V079-0(?:1[6-9]|2[0-3])(?:-|$)/.test(id)) {
           if (id === "V079-022") {
             const link = node("a"), image = node("img");
@@ -727,6 +741,80 @@ function researchRecords(data, lang, images) {
         "Open-shape control. At least nine sectors would have to be brighter at both rotations."), "quiet"));
     }
   }
+  const southMarks = {
+    "ef7bbdea": {patch:"0.384", point:[257.07,147.16,525]},
+    "72c3068a": {patch:"1152.0", point:[482.74,235.34,501]},
+    "db78df67": {patch:"0.0", point:[588.06,217.65,501]}
+  };
+  function southernImage(name, width, height, alt) {
+    const link = node("a"), img = node("img");
+    link.href = img.src = "media/radar/B219-160-"+name+".svg";
+    Object.assign(img, {width, height, alt});
+    link.append(img);
+    return link;
+  }
+  function southernProfile(box, row) {
+    const link = southernImage("water", 1200, 620, t(
+      "Höhenprofil von West nach Ost mit vier Modellpegeln. Unten drei Höhenreihen bei 310 m globaler Wasserschicht.",
+      "West to east profile at four model levels. Below, three rows at a global equivalent layer of 310 m. German labels."));
+    const text = row.id === "72c3068a" ?
+      t("Der Keil liegt im Modell knapp 144 m über dem Pegel. Schon die Nachbarzellen im Osten und Südwesten liegen darunter.",
+        "The wedge sits about 144 m above the model level. Its eastern and southwestern neighbours are already below it.") :
+      t("Hier bleiben die markierte Zelle und alle acht Nachbarn trocken.",
+        "The selected cell and all eight neighbours stay dry here.");
+    box.append(node("strong", t("Wo würde das Wasser stehen?", "Where would water reach?")),
+      node("p", t("Bei 310 m gleichmäßig über die Venus verteilter Wassermenge liegen 27 von 183 Höhenzellen unter dem Modellpegel. ",
+        "For a global equivalent water layer of 310 m, 27 of 183 elevation cells fall below the model level. ")+text), link);
+    const {svg, overlay} = comparisonLayer(box, link, row.window+t(" markieren", " · locate"));
+    overlay.setAttribute("viewBox", "0 0 1200 620");
+    const x = 84 + 115*(Number(row.window.slice(-3))-160);
+    const [cx, cy, cell] = southMarks[row.id].point;
+    for (const [y, h, centre] of [[97,330,cy],[492,66,cell]]) {
+      const area = svg("rect"), dot = svg("circle");
+      area.setAttribute("x", x);
+      area.setAttribute("y", y);
+      area.setAttribute("width", 115);
+      area.setAttribute("height", h);
+      area.setAttribute("stroke", "white");
+      area.setAttribute("stroke-width", 4);
+      dot.setAttribute("cx", cx);
+      dot.setAttribute("cy", centre);
+      dot.setAttribute("r", 9);
+      dot.setAttribute("stroke", "white");
+      dot.setAttribute("stroke-width", 4);
+      overlay.append(area, dot);
+    }
+    box.append(node("p", t("Rahmen und Kreis zeigen das Fenster und die Höhenzelle. Türkis liegt unter dem Pegel, Ocker darüber oder darauf. Die Rechnung mit dem heutigen Relief belegt keine frühere Küste.",
+      "The frame and circle locate the window and elevation cell. Turquoise is below the water level and ochre at or above it. This simulation uses present relief and cannot establish a past coastline."), "quiet"));
+  }
+  function southernArcs(box) {
+    const link = southernImage("arcs", 960, 576, t("Drei helle Bögen fast untereinander. Ähnliche Bögen stehen seitlich versetzt.",
+      "Three bright arcs in a near-vertical row with similar arcs on either side."));
+    box.append(node("strong", t("Wie regelmäßig ist die Reihe?", "How regular is the row?")),
+      node("p", t("Von heller Kante zu heller Kante sind es rund 7,02 und 6,24 km. Der mittlere Messpunkt liegt 940 m neben der Geraden durch die beiden äußeren Punkte.",
+        "The bright edges are about 7.02 and 6.24 km apart. The middle point is 940 m off the line through the outer two.")), link);
+    const {svg, overlay} = comparisonLayer(box, link, t("Messpunkte anzeigen", "Show samples"));
+    overlay.setAttribute("viewBox", "0 0 960 576");
+    const samples = [[807,385],[796,478],[810,560],[437,665],[562,573],[573,534],[702,601],[771,294],[1016,413],[1234,560]];
+    samples.forEach(([x, y], i) => {
+      const circle = svg("circle");
+      circle.setAttribute("cx", x-384+.5);
+      circle.setAttribute("cy", y-192+.5);
+      circle.setAttribute("r", 13);
+      circle.setAttribute("stroke", i < 3 ? "var(--aqua)" : "white");
+      circle.setAttribute("stroke-width", 4);
+      if (i >= 3) circle.setAttribute("stroke-dasharray", "7 4");
+      overlay.append(circle);
+    });
+    box.append(node("p", t("Türkis markiert die drei Bögen, Weiß die Vergleichsstellen. Bei drei Pixeln Spielraum je Achse können die Abstände gleich werden. Der seitliche Versatz bleibt.",
+      "Turquoise marks the three arcs and white marks the comparisons. Allowing three pixels per axis can equalise the spacing. The sideways offset persists."), "quiet"));
+    const usgs = node("a", t("USGS · Inanna Corona (PDF)", "USGS · Inanna Corona (PDF)"));
+    usgs.href = "https://pubs.usgs.gov/sim/3250/downloads/sim3250_pamphlet.pdf#search=Inanna";
+    usgs.target = "_blank";
+    usgs.rel = "noopener noreferrer";
+    box.append(node("p", t("Die Gruppe liegt rund 161 km nordöstlich der Mitte von Inanna Corona. Am Nordrand beschreibt die USGS-Karte Gruppen kleiner vulkanischer Schilde. Ob diese drei Bögen dazugehören, ist offen.",
+      "The group lies about 161 km northeast of the centre of Inanna Corona. USGS describes clusters of volcanic shields along the northern margin. Whether these three arcs belong to them remains open.")), usgs);
+  }
   function coronaStrip(box) {
     const link = node("a"), img = node("img");
     link.href = img.src = "media/radar/B079-016-corona.svg";
@@ -869,7 +957,8 @@ function researchRecords(data, lang, images) {
     const status = reviewStatus[row.status] || reviewStatus.open;
     const title = row.window+" · "+look;
     const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note,
-      row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : ""].join(" ");
+      row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : "",
+      southMarks[row.id] ? t("B219-160 Wasser Land Modellküste", "B219-160 water land model coast") : ""].join(" ");
     add("visual", row, title, keywords, box => {
       if (/^media\/radar\/visual\/[\w-]+\.svg$/.test(row.image)) {
         const link = node("a"), image = node("img");
@@ -890,6 +979,8 @@ function researchRecords(data, lang, images) {
           coronaStrip(details);
           box.append(details);
         }
+        if (row.id === "ef7bbdea") southernArcs(box);
+        if (southMarks[row.id]) southernProfile(box, row);
         if (row.id === "9d1230cb") unitkak(box, link);
         const arc = arcTests[row.id];
         if (arc) {
@@ -923,6 +1014,17 @@ function researchRecords(data, lang, images) {
       if (smallRings[row.id]) {
         ringDetail(box, row, smallRings[row.id]);
         refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
+      }
+      if (southMarks[row.id]) {
+        const a = node("a", t("Texturvergleich im selben Fenster →", "Texture comparison in this window →"), "patch-link");
+        a.href = t("aufnahmen.html", "images.html")+"?run=B219-160&patch="+row.window+".Left."+southMarks[row.id].patch+".unusual#second-look";
+        const group = node("div", "", "radar-links");
+        group.append(a);
+        box.append(group);
+        refs.push(["survey/B219-160.md", t("Bericht zum Südprofil", "Southern profile (German)")],
+          ["survey/B219-160-water.json", t("Höhenzellen", "Elevation cells")],
+          ["survey/B219-160-offsets.json", t("Beide Bildlesungen", "Both readings")]);
+        if (row.id === "ef7bbdea") refs.push(["survey/B219-160-arcs.json", t("Abstände der Bögen", "Arc spacing")]);
       }
       if (row.source === "review/runs/visual/B079-016-eb38a0bf35b6cd13.json") {
         refs.push(["survey/B079-016-third.md", t("Drei Sichtungen im Vergleich", "Comparing three readings (German)")]);

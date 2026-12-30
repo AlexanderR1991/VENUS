@@ -959,5 +959,44 @@
       "en": "Predict the continuation at both ends and compare with independent elevation profiles."
     },
     "input": "8b0fbec6f9de29617277ddf55ec1e7a464041165edcb532a7363ad8673980499"
+  },
+  "visual:ef7bbdea": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Drei helle Bögen stehen fast in einer Reihe. Die beiden Sichtungen liegen hier nur rund 475 m auseinander. Auch seitlich leuchten die linken Ränder ähnlicher Formen auf. Kleine Kuppen mit gleich ausgerichteten Hängen könnten das erklären.",
+      "en": "Three bright arcs almost line up. Two readings picked points about 475 m apart. Nearby shapes also light up along their left edges. Small hills with similarly oriented slopes could explain this."
+    },
+    "test": {
+      "de": "Die Kanten in einem anderen Blickwinkel suchen. Bleibt die Form und wechselt die helle Seite?",
+      "en": "Look for these edges from another angle. Does the shape persist while the bright side changes?"
+    },
+    "input": "ee05c1adee8dd2cd9511a4a6049b6c1989b957ff207e14b3468baa7e0ccf36dc"
+  },
+  "visual:72c3068a": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der dunkle Keil sitzt unter einem Bündel heller Linien. Am unteren Rand gabelt sich eine Linie und läuft über die Spitze hinaus. Ein Wechsel der Hangneigung könnte den Kontrast erzeugen.",
+      "en": "The dark wedge lies beneath a bundle of bright lines. A line along the lower edge splits and continues beyond the tip. A change of slope could produce the contrast."
+    },
+    "test": {
+      "de": "Beide Flanken über die Spitze hinaus verfolgen und die dunkle Seite mit einem zweiten Radarwinkel vergleichen.",
+      "en": "Trace both edges beyond the tip and compare the dark side from a second radar angle."
+    },
+    "input": "8ef87b685d9d53f50ed148446997c8d7cad8b9fe7c8c41f9e2d8546b359ad12c"
+  },
+  "visual:db78df67": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die fast senkrechten Striche biegen sich leicht und brechen auf verschiedenen Höhen ab. Rechts öffnet sich die Reihe. Das passt zu einer Gruppe annähernd paralleler Brüche.",
+      "en": "The near-vertical streaks curve slightly and end at different heights. The spacing opens up on the right, consistent with roughly parallel fractures."
+    },
+    "test": {
+      "de": "An mehreren Querprofilen prüfen, ob der Abstand auch dort gleich bleibt, wo sich die Linien biegen.",
+      "en": "Compare spacing on several cross sections, especially where the lines bend."
+    },
+    "input": "e1afb729219f557bfd4a693952ed2e4502fe5ab635ded4231df8877cafb17d85"
   }
 }

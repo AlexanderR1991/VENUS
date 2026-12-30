@@ -1,0 +1,10 @@
+{
+  "id": "138-north-107",
+  "window": "V192-107",
+  "channel": "matrix",
+  "source": "research/review/runs/B192-104-3361b4008074b2fa.json",
+  "control": "research/survey/B192-104-four.json",
+  "note": "Im 3 × 3-Mittel bei (955, 209) treffen die Diagonalen vier, drei, zwei und einen Platz. Im Rohbild, Mittel und Gauß-Filter gemeinsam bleiben nur die vier Startplätze. Alle drei vorab geeigneten Seiten des Pakets erreichen in der vierten Reihe zusammen zwei von zwölf Plätzen gegenüber sechs und drei in den Kontrollen.",
+  "limit": "Der Rechtsblick fehlt. Die Reihe wurde nach den ersten beiden Parallelreihen ausgewählt. Die Filter verwenden dieselben Pixel und benachbarte Sollplätze können dieselbe Spitze treffen.",
+  "nextTest": "Im nächsten beidseitig abgedeckten Gebiet die Achsen und Diagonalen vorab getrennt zählen. Mit und ohne Lagekorrektur dieselbe vollständige Vergleichsmaske verwenden."
+}

@@ -17,18 +17,20 @@ Bei einer Verschiebung von A3 um ein oder acht Pixel nach links beendete ein unz
 3. **Jedes 9/9 genauer ansehen.** Für jedes Paar werden im Gegenblick dieselben Abstände und Winkel am selben Ort geprüft. Die [Detailmessung](../../tools/direction_details.py) vergleicht 225 Quadrate von 48 × 48 Pixeln im Abstand von 24 Pixeln. Sie kombiniert die Abweichungen von Helligkeit, Streuung und mittlerer absoluter Nachbardifferenz vom jeweiligen Median, geteilt durch das Maximum aus 1 und 1,4826 × MAD. Für das höchste Ergebnis bleiben Ort und acht um 48 Pixel versetzte Vergleiche in beiden Blicken fest. Fehlende Werte sind `null`. Eine 0 ist eine Messung. Das markierte Detail kann abseits der regelmäßigen Streifen liegen.
 4. **Ohne Formvorgabe suchen.** Unabhängig vom Richtungstest erhält jede geeignete Ansicht einen Texturvergleich. 15 [Merkmale](../../tools/visual_features.py) beschreiben unter anderem Helligkeit, Kanten und deren Orientierung. Als Skala dient die Standardabweichung über die 56 Ausgangsfelder. Von den Vergleichsnachbarn wird die eigene Kennung ausgeschlossen. Je Ansicht wird das Feld mit dem größten euklidischen Abstand zum fünftnächsten Vergleichsfeld als `unusual` gespeichert und ebenso im Detail geprüft. Das setzt keine Auffälligkeitsschwelle voraus. Die kleine Vergleichsgruppe ist keine repräsentative Stichprobe der Venus.
 
-## Nachprüfung bis einschließlich B151-240
+## Nachprüfung bis einschließlich B192-104
 
-Die 34 Rasterpakete und der historische Bestand umfassen 364 Fenster mit 534 Ansichten. Die zwei Prüfläufe je Paket lieferten identische Belege. 10.094 von 11.569 Feldpositionen waren auswertbar, davon 3.693 im alten Raster. 20 teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts, V078-197 bis V078-202 links, V233-136 bis V233-139 rechts, V205-232 bis V205-239 links und V180-052 links. Für die anderen 514 Ansichten liegt jeweils ein Texturvergleich vor.
+Die 35 Rasterpakete und der historische Bestand umfassen 372 Fenster mit 542 Ansichten. Die zwei Prüfläufe je Paket lieferten identische Belege. 10.262 von 11.737 Feldpositionen waren auswertbar, davon 3.757 im alten Raster. 20 teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts, V078-197 bis V078-202 links, V233-136 bis V233-139 rechts, V205-232 bis V205-239 links und V180-052 links. Für die anderen 522 Ansichten liegt jeweils ein Texturvergleich vor.
 
 | Messung | Anzahl |
 | --- | ---: |
-| Stabile Richtungspaare im bisherigen Verfahren | 197 |
-| Durch Vorfiltern im selben Raster hinzugekommen | 136 |
-| An versetzten Positionen hinzugekommen | 576 |
-| Zusammen | 909 |
-| Davon ohne gültigen Gegenblick am selben Ort | 408 |
+| Stabile Richtungspaare im bisherigen Verfahren | 199 |
+| Durch Vorfiltern im selben Raster hinzugekommen | 139 |
+| An versetzten Positionen hinzugekommen | 585 |
+| Zusammen | 923 |
+| Davon ohne gültigen Gegenblick am selben Ort | 422 |
 | Davon mit 9/9 und beiden Gesamtfiltern auch im Gegenblick | 41 |
+
+Im [Streifen B192-104](../survey/B192-104-focus.json) betreffen 22 Tafeln 19 verschiedene Detailquadrate. In V192-107 überlappen sich zwei davon auf 24 × 24 Pixeln. Alle 14 Richtungspaare bleiben ohne Gegenblick. Vergleiche [V192-106 oben rechts](https://alexanderr1991.github.io/VENUS/aufnahmen.html?run=B192-104&patch=V192-106.Left.1152.0.baseline#second-look) mit dem [versetzten Feld in V192-107](https://alexanderr1991.github.io/VENUS/aufnahmen.html?run=B192-104&patch=V192-107.Left.384.192.offset#second-look). Die Winkel 12° und 63° kehren wieder, die beiden Abstände ändern sich.
 
 Im [Hochland B151-240](../survey/B151-240-focus.json) betreffen 39 Tafeln 38 verschiedene Detailquadrate. In V151-244 links wählen Richtungs- und Texturtest dieselbe Stelle. Von 23 stabilen Richtungspaaren lassen sich 17 im Gegenblick prüfen. Nur in [V151-240 links](runs/second/B151-240-3b7d149fb4637e64.json) bestehen beide Richtungen auch dort alle neun Teilprüfungen und beide Gesamtfilter. Im Feld oben rechts wiederholt sich die Radarhelligkeit bei 24° und 126° nach 4,350 und 4,425 km. Das markierte Detail am unteren Feldrand fällt im Gegenblick schwächer auf als zwei seiner fünf auswertbaren Nachbarn.
 

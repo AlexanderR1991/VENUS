@@ -207,4 +207,8 @@ Vergleiche bei [V151-245](https://alexanderr1991.github.io/VENUS/?punkt=visual%3
 
 Die [beiden anonymen Lesungen](../survey/B151-240-readings.json) empfehlen elf der 16 Ansichten übereinstimmend zur Nachprüfung. Nur bei vier davon überlappen die markierten Prüffelder. Die Übereinstimmung über ein Bild kann also verschiedene Stellen betreffen.
 
-Das [Bildregister](visual.json) umfasst bis einschließlich B151-240 insgesamt 364 Fenster mit 534 Ansichten, 318 lokalen Vergleichen und 3.724 vollständigen Texturfeldern. Die 204 Hinweise verteilen sich auf 170 Fenster.
+## B192-104 · Gleiches Bild, gleicher Ort?
+
+Öffne den [hellen Strich](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Af1ee7d81&view=1&layers=visual#radar) und die [zweite Markierung](../survey/B192-104/f1ee7d81.svg). Beide liegen auf derselben schmalen Flanke, drei Rasterpixel auseinander. Jetzt vergleiche die [erste Markierung](../../site/media/radar/visual/c7ee33a1-eb38a0bf35b6cd13.svg) und [die zweite](../survey/B192-104/c7ee33a1.svg) in V192-106. Zwei ähnliche Bündel liegen über 15 km auseinander. Die beiden Lesungen wählen dieselben fünf Bilder aus. Wie viel ihre Prüffelder gemeinsam haben, steht im [Vergleich](../survey/B192-104.md).
+
+Das [Bildregister](visual.json) umfasst bis einschließlich B192-104 insgesamt 372 Fenster mit 542 Ansichten, 318 lokalen Vergleichen und 3.788 vollständigen Texturfeldern. Die 209 Hinweise verteilen sich auf 175 Fenster.

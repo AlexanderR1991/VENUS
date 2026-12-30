@@ -53,6 +53,12 @@ Im [Hochland](../survey/B151-240.md) bleiben von 86 Viererreihen links und 40 re
 
 In V151-245 starten die vier Punkte bei (1494, 413) mit Schritt (0, 5). Die vierte Reihe liegt 15 Pixel weiter links. Beim nachträglichen Abgleich treffen beide Versätze dieselbe Spitze bei (1479, 425). Die Zielpunkte bei y = 425 und 426 liegen innerhalb der Toleranz von einem Pixel. Die Kontrollen sind also voneinander abhängig. Wiederholung nach der Punktmatrix mit `PYTHONPATH=. python research/survey/B151-240-rows.py`.
 
+## Vierte Reihe · B192-104
+
+Nördlich von B193-104 lassen sich 84 von 86 Viererreihen samt beiden Kontrollen prüfen. Bei den Diagonalen treffen in der vierten Reihe 59 von 288 Plätzen gegenüber 85 und 83 in den versetzten Kontrollen. Im [Bildvergleich](../survey/B192-104-four.svg) bleiben beim Abgleich aller drei Filter nur die vier Startplätze übrig. Die [Aufteilung nach Richtungen](../survey/B192-104.md) zeigt auch die kleinen Vorsprünge der waagerechten und senkrechten Reihen.
+
+Der Rechtsblick fehlt. In der zusätzlichen [Lageprobe an B186-024](../survey/B192-104-alignment.json) lassen sich 57 frühere Reihen vor und nach Anpassung an ihre Umgebung vergleichen. In keinem der beiden Durchgänge kehrt eine volle Viererreihe im Gegenblick wieder. Nur zehnmal stimmen mindestens drei Außenfelder mit dem jeweiligen Median innerhalb der Toleranz überein.
+
 ## Ablauf bei jedem weiteren Paket
 
 1. Zunächst auf den unmarkierten Tafeln Punkte, Reihen und Spalten beschreiben. Fehlende Stellen und durchgehende Streifen beachten. Die erste Notiz festhalten, bevor die Messung sichtbar wird.

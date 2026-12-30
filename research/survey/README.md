@@ -1,8 +1,8 @@
 # VENUS · Was wurde wo untersucht?
 
-Mit dem [Hochland nördlich des Äquators](B151-240.md) umfasst die Suche **2.354.417 km² gültige Eingangsfläche**. Das entspricht **0,51170 % der Venusoberfläche**. Auf 959.858 km² lassen sich zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
+Mit dem [Streifen nördlich der Punktmatrix](B192-104.md) umfasst die Suche **2.407.501 km² gültige Eingangsfläche**. Das entspricht **0,52324 % der Venusoberfläche**. Auf 959.858 km² lassen sich zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
 
-[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [34 Messpakete](runs/)
+[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [35 Messpakete](runs/)
 
 | Stand der Suche | Fenster mit Daten | Gültige Fläche | Vergleiche an gleicher Stelle |
 | --- | ---: | ---: | ---: |
@@ -40,11 +40,13 @@ Mit dem [Hochland nördlich des Äquators](B151-240.md) umfasst die Suche **2.35
 | [Mit B186-024](B186-024.md) | 348 | 2.248.393 km² | 1.175.902 |
 | [Mit B260-160](B260-160.md) | 356 | 2.301.477 km² | 1.204.902 |
 | [Mit B151-240](B151-240.md) | 364 | 2.354.417 km² | 1.241.682 |
+| [Mit B192-104](B192-104.md) | 372 | 2.407.501 km² | 1.241.682 |
 
 Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach dem Addieren der gültigen Zellen gerundet. Eine Stelle kann viele Schablonen, Drehungen und Größen erzeugen. Das stärkste Paar der Standardsuche liegt in [V161-232](B161-232.md) mit 0,49124. Zuvor lagen [V078-199](B078-192.md) bei 0,47785 und [Artemis A10](../atlas/) bei 0,44828. Die Schwelle beträgt 0,65. Die Formwerte sind keine Wahrscheinlichkeiten.
 
 ## Was die neuen Werkzeuge verändert haben
 
+* **[B192-104 · V192-104 bis V192-111](B192-104.md).** 53.084 km² im Linksblick. In der [vierten Reihe](B192-104-four.svg) der drei ausgewählten Seiten sind zwei von zwölf Plätzen besetzt. Die Kontrollen erreichen sechs und drei. In den früheren Vergleichsbildern aus B186-024 lässt sich auch [nach Lagekorrektur](B192-104-alignment.json) keine der 57 vergleichbaren Viererreihen vollständig wiederfinden.
 * **[B151-240 · V151-240 bis V151-247](B151-240.md).** 52.941 km² Hochland, davon 46.474 km² mit beiden Blicken. An der [Gabel in V151-245](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A2f8894e9&view=1&layers=visual#radar) ist die Helligkeitskorrelation in drei von vier [Querprofilen](B151-240-fork.json) negativ. Alle 150 Zellmitten bleiben bei allen 71 [Wasserständen](B151-240-water.json) trocken. Die 72 Stichproben treffen die tiefste Stelle und unterschätzen das Maximum um 188 m.
 * **[B260-160 · V260-160 bis V260-167](B260-160.md).** Auf der Ebene bei 58° S stimmen nach einer Lagekorrektur zwei von 14 Knoten überein. Beide gehören zum selben Querzug.
 * **[B186-024 · V186-024 bis V186-031](B186-024.md).** Im Rechtsblick übertrifft die vierte Reihe die versetzten Kontrollen. Im Gegenbild verschwindet dieser Vorsprung.
@@ -83,7 +85,7 @@ Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach de
 
 ![Vergleich der sechs Korrelationen und der 25 Nachbarlagen](A19.svg)
 
-In allen 364 Fenstern meldet die Standardsuche fünf einseitige Pyramidenformen. Zusammen mit den sechs zusätzlichen Meldungen der Feinsuche sind es elf. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
+In allen 372 Fenstern meldet die Standardsuche fünf einseitige Pyramidenformen. Zusammen mit den sechs zusätzlichen Meldungen der Feinsuche sind es elf. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
 
 ## Erweiterte Nachprüfung
 
@@ -118,7 +120,7 @@ Bei den neuen Paketen gehören Rasterkennung, Prüfsummen der beiden Mosaikbesch
 
 ## Wie die Arbeit verteilt wird
 
-Nach Abschluss aller offenen Schritte kann `python -m tools.visual_priority --predict --count 1` die Arbeit über [48 Regionen verteilen](../review/priority.md). Nach 34 Paketen sind 21 Regionen begonnen. 8.679 Pakete sind verfügbar, davon 54 mit möglicher historischer Überschneidung. Die Planung zählt keine zusätzliche Fläche.
+Nach Abschluss aller offenen Schritte kann `python -m tools.visual_priority --predict --count 1` die Arbeit über [48 Regionen verteilen](../review/priority.md). Nach 35 Paketen sind 21 Regionen begonnen. 8.678 Pakete sind verfügbar, davon 54 mit möglicher historischer Überschneidung. Die Planung zählt keine zusätzliche Fläche.
 
 Der [Plan](../../tools/survey_grid.py) zerlegt die 506.928 × 230.948 Originalpixel in 301 Breitenstreifen und **68.627 Fenster**. Die Fensterbreite wächst zu den Polen. Bis zu acht benachbarte Fenster bilden ein Arbeitspaket. Alle 8.713 Pakete werden durch die Rasterregel bestimmt. Die 92 historischen Fenster liegen außerhalb dieser Zählung. Der [aktuelle Plan](status.json) zählt offene Rasterpakete unter `canonicalPlan.pendingJobs`. Die lokale Warteschlange berücksichtigt zusätzlich ausstehende Prüfungen und Exporte.
 

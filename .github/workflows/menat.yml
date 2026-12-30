@@ -30,4 +30,13 @@ jobs:
             research/review/runs/B199-128-*.json
             research/review/runs/second/B199-128-*.json
           key: menat-v1-8ebeed49
-      - run: python -u -m field.run
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: latest
+          ref: e9c11dc0ec862d7dd2d93f62c2dc626a0d2773ed
+          persist-credentials: false
+      - run: |
+          cp -r field latest/
+          if [ -d cache ]; then cp -r cache latest/; fi
+          cd latest
+          python -u -m field.run

@@ -50,3 +50,7 @@ python -m tools.second_look --id legacy --check --boards --jobs 2
 ```
 
 Der [Index](second-look.json) nennt Version, Eingabefingerabdrücke und Belege unter `runs/second/`. `--boards` legt Tafeln unter `cache/second-look/` ab. Beim laufenden Auftrag erzeugt `focus` die Tafeln nach Festschreiben der Erstnotizen. Im neuen Paket auffällige Befunde mit Messstelle, natürlicher oder technischer Alternative und prüfbarer Gegenprobe separat dokumentieren. Keine rückwirkenden Änderungen an Erstnotizen. Bei einem abgebrochenen Lauf `python -m tools.second_look --id JOB --jobs 2 --download --repeat` mit der ausgegebenen Paketkennung verwenden. Danach erneut `next` aufrufen.
+
+### Direkt zu einem Prüffeld
+
+[Öffne die Richtungsprüfung](https://alexanderr1991.github.io/VENUS/aufnahmen.html?run=B079-016&patch=V079-021.Left.1152.0.baseline#second-look) und [den Texturvergleich](https://alexanderr1991.github.io/VENUS/aufnahmen.html?run=B079-016&patch=V079-021.Left.1152.0.unusual#second-look). Die goldene Markierung bleibt am selben Ort. Der Link zum Ausschnitt hält Fenster, Blickrichtung, Feld und Art der Prüfung fest. Die [dritte Sichtung](../survey/B079-016-third.md) vergleicht auch die getrennt gesetzten Marken in den Übersichten.

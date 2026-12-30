@@ -487,3 +487,13 @@
   .atlas-links svg{width:15px}
   .atlas-links{column-gap:.68rem}
 }
+
+/* West-to-east GTDR strips use the same water level as the globe. */
+.terrain-comparison{margin:1.15rem 0;padding:1rem 0;border-block:1px solid var(--line);max-width:600px}
+#research-panel .terrain-comparison p{margin-top:.55rem}
+.terrain-comparison .radar-tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.2rem}
+.terrain-comparison .radar-tools button{min-height:44px;padding-inline:0;white-space:nowrap}
+@media(max-width:370px){.terrain-comparison .radar-tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.terrain-line{display:grid;grid-template-columns:1fr auto;gap:.32rem .5rem;margin:.82rem 0;font:clamp(.7rem,1.3vw,.8rem)/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.terrain-line span+span{color:#ffd097}
+.terrain-line canvas{grid-column:1/-1;width:100%;height:26px;min-width:0;background:#0a1519}

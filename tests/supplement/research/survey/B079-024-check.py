@@ -43,7 +43,7 @@ def joint_outcomes(fields):
 def interruption():
     """Positive control and two separated edges. Dark background fills the gap."""
     cases = []
-    points = [(192,96),(192,288)]
+    points = [[192,96],[192,288]]
     for gap in [0,2,4,8,16,32]:
         field = np.full((384,384),80,dtype=np.uint8)
         field[:,192:] = 150

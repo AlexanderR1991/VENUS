@@ -94,5 +94,7 @@ print(subprocess.check_output([sys.executable,'-m','unittest','discover','-s','t
 for name in ['track','check','offsets','refine']:
     print('REPEATED',name,subprocess.check_output([sys.executable,str(grid.SURVEY/(job+'-'+name+'.py'))],text=True)[:110],flush=True)
 print('VERIFIED new evidence',flush=True)
+subprocess.run([sys.executable,'-m','py_compile','tools/check_site.py'],check=True)
+subprocess.run(['node','--check','site/planet-research.js'],check=True)
 
 """

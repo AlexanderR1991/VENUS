@@ -317,7 +317,8 @@
 #research-panel .matrix-detail .stereo-window{margin:0 auto;max-width:320px}
 #research-panel .matrix-detail img{image-rendering:pixelated}
 #research-panel .matrix-detail circle{stroke:#ffce70;stroke-width:.4}
-#research-panel .matrix-detail button{min-height:44px}
+#research-panel .matrix-detail button,#research-panel .grid-forecast button{min-height:44px}
+#research-panel .grid-forecast canvas{display:block;width:min(100%,320px);height:auto;margin:auto}
 #research-panel strong{color:var(--aqua)}
 #water-panel h3{font-size:1.8rem}
 .field-notes{margin-top:2rem;border-top:1px solid var(--line)}

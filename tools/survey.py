@@ -218,6 +218,7 @@ def products():
         r['followUp'] = {
             'A19': dict(result='not_reproduced', evidence='research/survey/A19.md'),
             'PIA00147-B3-external': dict(result='no_data', evidence='research/survey/alpha.json'),
+            'V166-287': dict(result='stereo_below_threshold', evidence='research/survey/B166-280-stereo.json'),
             'TN02': dict(result='stereo_below_threshold', evidence='research/structure/stereo.json'),
             'T13': dict(result='not_reproduced', evidence='research/paired/T13.json')
         }.get(r['id'])
@@ -237,7 +238,7 @@ def products():
                                 '-second-stereo.json', '-profile.json', '-distance.json', '-readings.json', '-relief-plan.md', '-relief-selection.json',
                                 '-third.json', '-selection.json', '-water.json', '-focus.json', '-cross.json',
                                 '-arcs.json', '-second.json', '-offsets.md', '-offsets.json', '-refine.json',
-                                '-marks.json', '-rims.json', '-landmarks.json', '-track.json', '-dark.json', '-scale.json', '-second-plan.md')
+                                '-hit.json', '-parallel.json', '-marks.json', '-rims.json', '-landmarks.json', '-track.json', '-dark.json', '-scale.json', '-second-plan.md')
                  for p in SURVEY.glob('B???-???'+suffix))
     proof.update('research/paired/'+s+'.json' for s in LEGACY)
     proof.update(['atlas/sources.json','research/structure/stereo.json','research/paired/T13.json'])

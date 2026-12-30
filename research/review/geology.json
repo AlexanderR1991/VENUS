@@ -1832,5 +1832,97 @@
       "en": "Trace the two flanks independently. Do the transverse ridges stop at them or continue outside with the same directions?"
     },
     "input": "c3edfdf67766a71693752b22156f02dda93b42f678d6df210b58606f06dbe1bb"
+  },
+  "visual:1bfc8858": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die beiden Lesungen liegen nur 168 m auseinander, obwohl nur die erste einen Prüfhinweis setzt. Mehrere Rippen biegen nacheinander ab. Der gemeinsame Scheitel löst sich in einzelne Knicke auf.",
+      "en": "The two readings are only 168 m apart, although only the first flags the site. Several ridges bend in succession. The apparent vertex resolves into separate bends."
+    },
+    "test": {
+      "de": "Die einzelnen Scheitel entlang des Bündels kartieren. Wandert der Knick mit jeder Rippe weiter?",
+      "en": "Map the individual vertices along the bundle. Does the bend shift from one ridge to the next?"
+    },
+    "input": "4be6a23985e8a8db439778757deeed3782a7620a743f09154cd577c7ca2089e6"
+  },
+  "visual:2670c409": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Beide Lesungen markieren den Doppelkeil in 600 m Abstand. Die hellen Spitzen sind mit einer gestreiften Flanke verbunden. Im Stereo-Prüffeld fehlen zwei von 4.225 Werten. Ein Wechsel der Bildtextur läuft quer durch den Ausschnitt.",
+      "en": "Both readings pick the double wedge, 600 m apart. The bright tips connect to a striped slope. The stereo test lacks two of 4,225 samples. Image texture changes across the crop."
+    },
+    "test": {
+      "de": "Die beiden Flanken in den einzelnen Radarstreifen über die Texturgrenze hinweg verfolgen.",
+      "en": "Trace both slopes across the texture boundary in the individual radar strips."
+    },
+    "input": "772043d3e66b441d1a37e1c017679c495fa5526f5d2154c7efa2fece958563e3"
+  },
+  "visual:517e0093": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Zwei schräge Rippenscharen bilden Maschen mit wechselnder Breite. Beide Lesungen treffen dasselbe Netz, ihre Mittelpunkte liegen 2,33 km auseinander. Die quadratische Schablone dieses Fensters liegt an einer anderen Stelle.",
+      "en": "Two sets of oblique ridges make a mesh of varying width. Both readings locate the mesh, with centres 2.33 km apart. The square template in this window is at a different site."
+    },
+    "test": {
+      "de": "Aus zwei Reihen die nächsten Kreuzungen vorhersagen und mit seitlich versetzten Linien vergleichen.",
+      "en": "Predict the next crossings from two rows and compare with laterally offset lines."
+    },
+    "input": "1a72fa9b66c2164c32120406853fe404a2c8f552574020353047b923ff50a4f1"
+  },
+  "visual:7462a6f7": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die scheinbaren Leitersprossen enden versetzt. Im Stereomosaik zieht ein heller Streifen schräg durch die Mitte. Die Helligkeiten im festen Ausschnitt sind gegenläufig. Eine wechselnde Beleuchtung der Rippen passt dazu.",
+      "en": "The apparent rungs stop at different levels. A bright strip runs obliquely across the centre in stereo. Intensities in the fixed patch are negatively correlated, consistent with differently illuminated ridges."
+    },
+    "test": {
+      "de": "Für jeden Steg Lage und Seite der hellen Flanke in beiden Bildern vergleichen.",
+      "en": "Compare the location and bright side of each ridge in the two images."
+    },
+    "input": "a84b71a3dafcf222787de9b98036da936f34e207b73a6596ecbee5710b8bb2c4"
+  },
+  "visual:91aeba55": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der äußere Winkel bleibt im Stereobild als Knick sichtbar. Die inneren Kanten öffnen sich zur gestreiften Umgebung. Im festen Feld ist die Helligkeitskorrelation mit −0,045 nahe null. Die zweite Lesung liegt 39,25 km entfernt.",
+      "en": "The outer angle remains visible as a bend in stereo. The inner edges open into the striped surroundings. Intensity correlation in the fixed patch is near zero at −0.045. The second reading is 39.25 km away."
+    },
+    "test": {
+      "de": "Den oberen und unteren Schenkel unabhängig bis zum ersten Richtungswechsel nachzeichnen und die Längen vergleichen.",
+      "en": "Trace each arm independently up to its first turn and compare lengths."
+    },
+    "input": "d7b730ec5425fe03df1383fc08334b144c1a356b5ea00db7e8b86db6da46c823"
+  },
+  "visual:a374e60f": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Am oberen Kamm krümmen sich die hellen Stege. Nur wenige Querlinien verbinden benachbarte Rippen. Die feste Stereokorrelation von 0,297 bleibt unter einer seitlichen Kontrolle im Linksblick von 0,460.",
+      "en": "Bright ribs curve along the upper ridge. Few cross-lines connect neighbouring ribs. Fixed stereo correlation of 0.297 is below a shifted left-look control of 0.460."
+    },
+    "test": {
+      "de": "An drei Stegen die Querabstände messen und die vierte Reihe im Stereobild ohne Verschieben prüfen.",
+      "en": "Measure spacings across three ribs and test the fourth row in stereo without shifting."
+    },
+    "input": "95cf851cd811e77de1b48b2e0ff4d335cc66f2deef107a6215f36550e2cc778b"
+  },
+  "finding:V166-287-pyramid": {
+    "vision": "mixed",
+    "place": "support",
+    "geology": "against",
+    "geo": {
+      "de": "Die 1,5 km breite Schablone trifft zwei helle Querlinien zwischen langen, gewellten Rippen. Die Rippen laufen oben und unten weiter. Im Stereomosaik bleibt der Formwert am selben Ort bei 0,13037. Keine der 25 Lagen erreicht dort 0,65.",
+      "en": "The 1.5 km template catches two bright cross-lines between long, wavy ridges. The ridges continue above and below it. The fixed stereo score is 0.13037. None of the 25 stereo positions reaches 0.65."
+    },
+    "test": {
+      "de": "An vorher festgelegten Kreuzungen benachbarter Rippen dieselbe Schablone bei 14,13° in beiden Mosaiken auswerten.",
+      "en": "Apply the same 14.13° template at preselected crossings on adjacent ridges in both mosaics."
+    },
+    "input": "cb99520e99ccb34e3d4975b35d3778e17d67bc8a0c0a553d1287f1517903282b"
   }
 }

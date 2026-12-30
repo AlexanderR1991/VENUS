@@ -137,6 +137,10 @@ function researchRecords(data, lang, images, hydro) {
       if (followUp) refs.push([followUp.evidence.slice("research/".length), t("Nachprüfung", "Follow-up")]);
       refs.push(["survey/README.md", t("Auswahlregeln", "Selection rules")]);
       box.append(links(...refs));
+      if (row.id === "V166-287-pyramid") {
+        dryTemplate(box);
+        dryProfile(box,id);
+      }
       if (row.id === "V161-235-pyramid" || row.id === "V161-237-pyramid") {
         if (id === "V161-235") {
           highlandPair(box, "235-Right-refine0", [59.82,100.5,30.525,40.437],
@@ -331,6 +335,10 @@ function researchRecords(data, lang, images, hydro) {
           image.height = 1150;
           a.append(image);
           box.append(a);
+        }
+        if (/^V166-28[0-7]$/.test(id)) {
+          if (id === "V166-287") dryTemplate(box);
+          dryProfile(box,id);
         }
         if (id === "V137-041") {
           const panel = node("div", "", "control-template");
@@ -1254,6 +1262,114 @@ function researchRecords(data, lang, images, hydro) {
     return draw;
   }
 
+  function darkGrid(box, id) {
+    // All five recorded examples. Load pixels only when the panel opens.
+    if (!["V166-280", "V166-285", "V166-286", "V166-287"].includes(id)) return;
+    const details = node("details", "", "second-reading grid-forecast");
+    details.append(node("summary", t("Die dritte Punktreihe testen", "Test the third row of dots")),
+      node("p", t("Zwei Reihen legen die dritte fest. Verschiebe nur die letzte Reihe. Wie viele dunkle Punkte bleiben am erwarteten Platz?",
+        "Two rows predict the third. Shift just the last row. How many dark points still match?")));
+    box.append(details);
+    details.addEventListener("toggle", async () => {
+      try {
+        const response = await fetch("media/radar/B166-280-grids.json");
+        if (!response.ok) throw Error();
+        const fields = (await response.json()).fields[id];
+        const canvas = node("canvas"), ctx = canvas.getContext("2d");
+        canvas.width = canvas.height = 512;
+        canvas.setAttribute("role","img");
+        const controls = node("div", "", "radar-tools"), report = node("p");
+        report.setAttribute("aria-live","polite");
+        let index = 0, mode = 0, marked = true;
+        function button(label, action) {
+          const btn = node("button",label);
+          btn.type = "button";
+          btn.onclick = () => { action(); draw(); };
+          controls.append(btn);
+          return btn;
+        }
+        const samples = fields.length > 1 ? fields.map((_,i) =>
+          button(t("Stelle ","Site ")+(i+1), () => { index=i; mode=0; })) : [];
+        const modes = [t("Vorhersage","Prediction"), t("Versatz −","Shift −"),t("Versatz +","Shift +")]
+          .map((label,i) => button(label, () => { mode=i; }));
+        const toggle = button(t("Marken","Markers"), () => { marked=!marked; });
+        function draw() {
+          samples.forEach((b,i) => b.setAttribute("aria-pressed", String(i===index)));
+          modes.forEach((b,i) => b.setAttribute("aria-pressed", String(i===mode)));
+          toggle.setAttribute("aria-pressed",String(marked));
+          const field = fields[index], points = field.trials[mode];
+          const dn = Array.from(atob(field.dn),c=>c.charCodeAt(0));
+          const lo = Math.min(...dn), span = Math.max(1,Math.max(...dn)-lo);
+          dn.forEach((d,i) => {
+            const v = Math.round(255*(d-lo)/span);
+            ctx.fillStyle = "rgb("+v+","+v+","+v+")";
+            ctx.fillRect(i%32*16,Math.floor(i/32)*16,16,16);
+          });
+          if (marked) points.forEach(([x,y,hit],j) => {
+            ctx.beginPath();
+            ctx.arc(16*x+8,16*y+8,21,0,Math.PI*2);
+            ctx.lineWidth=7;
+            ctx.strokeStyle="#121315";
+            ctx.stroke();
+            ctx.lineWidth=4;
+            ctx.strokeStyle=hit ? "#92f2d9" : "#ffad68";
+            ctx.stroke();
+            if (j>=6) {
+              ctx.fillStyle=ctx.strokeStyle;
+              ctx.fillRect(16*x+4,16*y+31,8,8);
+            }
+          });
+          const hits = points.filter(p => p[2]).length;
+          const exact = points.filter(p => p[2]===2).length;
+          const row = points.slice(6).filter(p => p[2]).length;
+          report.textContent = hits+" / 9 · "+t("davon "+exact+" exakt · letzte Reihe ",exact+" exact · last row ")+row+" / 3";
+          canvas.setAttribute("aria-label",id+" · "+modes[mode].textContent+" · "+report.textContent);
+        }
+        details.append(canvas,controls,report,
+          node("p",t("Linksblick · 2,4 km Breite. Türkis zählt auch Nachbarn bis ein Pixel je Achse. Orange zeigt Lücken im Muster. Die drei kleinen Quadrate kennzeichnen die letzte Reihe.",
+            "Left look · 2.4 km across. Teal includes neighbours within one pixel per axis. Orange marks a miss. Small squares identify the last row."),"quiet"),
+          node("p", t("Im gesamten Paket erreichen 5 von 1.460 Vorhersagen mindestens acht Punkte. Bei beiden Verschiebungen sind es jeweils 11. Der Rechtsblick fehlt.",
+            "Across the batch, 5 of 1,460 predictions reach at least eight points. Each shifted control reaches 11. The right look is missing.")),
+          links(["review/runs/predict/B166-280-cbab2038eba78373.json",t("Alle Messwerte","All measurements")]));
+        draw();
+      } catch {
+        details.append(node("p", t("Der Ausschnitt konnte nicht geladen werden.", "Could not load the crop.")));
+      }
+    }, {once:true});
+  }
+
+  function dryTemplate(box) {
+    const panel = node("div", "", "control-template");
+    panel.append(node("strong", t("Bleibt das Quadrat im zweiten Bild?", "Does the square survive a second look?")),
+      node("p", t("Im Linksblick erreicht eine 1,5 km breite Schablone 0,65517. Das Stereomosaik ergibt am selben Ort 0,13037. Dort bleiben alle 25 geprüften Lagen unter 0,65.",
+        "A 1.5 km template scores 0.65517 in the left look and 0.13037 in the stereo mosaic. All 25 positions in stereo stay below 0.65.")));
+    for (const [name, size, label] of [["context",25,"18"],["detail",100,t("4,5","4.5")]]) {
+      const sample = node("div", "", "dry-sample");
+      const link = southernImage(name, 600, 300, t(
+        "Links der Linksblick, rechts das Stereomosaik. Jede Hälfte zeigt "+label+" km.",
+        "Left look on the left, stereo mosaic on the right. Each half spans "+label+" km."), "V166-287");
+      sample.append(link);
+      sampleOverlay(sample, link, t("Schablone zeigen", "Show template"),
+        [[150,150,size,14.13],[450,150,size,14.13]]);
+      sample.querySelector(".radar-tools").append(node("span", label+t(" km je Bild", " km per view")));
+      panel.append(sample);
+    }
+    panel.append(node("p", t("Links der Linksblick, rechts das Stereomosaik. Die langen hellen Rippen laufen aus der Schablone hinaus. Die untere Zeile zeigt die Mitte vierfach vergrößert.",
+      "Left look on the left, stereo mosaic on the right. The long bright ridges extend outside the template. The lower row enlarges the centre four times."), "quiet"),
+      links(["survey/B166-280-hit.json", t("54 Varianten nachprüfen", "Check 54 variants")],
+        ["survey/B166-280-controls.json", t("Messstellen", "Measured locations")]));
+    box.append(panel);
+  }
+
+  function dryProfile(box, id) {
+    darkGrid(box,id);
+    waterComparison(box, id);
+    box.append(links(["survey/B166-280.md", t("Bericht zum Hochland", "Highland report (German)")],
+      ["survey/B166-280-water.json", t("Alle 71 Wasserstände", "All 71 water settings")],
+      ["survey/B166-280-parallel.json", t("Versetzte Punktreihen", "Shifted dot rows")],
+      ["survey/B166-280-transfer.json", t("Richtungen im Umfeld", "Directions nearby")]));
+  }
+
   function controlProfile(box, id) {
     waterComparison(box, id);
     box.append(links(["survey/B180-048.md", t("Bericht zur Kontrollfläche", "Control area report (German)")],
@@ -1277,6 +1393,7 @@ function researchRecords(data, lang, images, hydro) {
 
   function waterComparison(box, windowId) {
     if (!hydro) return;
+    const dryProfileActive = /^V166-28[0-7]$/.test(windowId);
     const control = windowId.startsWith("V180-");
     const coast = windowId.startsWith("V194-");
     const equator = windowId.startsWith("V151-");
@@ -1291,6 +1408,11 @@ function researchRecords(data, lang, images, hydro) {
       ["B161-232", 534, 1443, 50, t("Hochland", "Highland")],
       ["B151-320", 503, 1986, 49, t("Zufall", "Random")]
     ];
+    if (dryProfileActive) {
+      data.splice(0, data.length, ["B166-280", 549, 1750, 50, t("Hochland", "Highland")],
+        ["B180-048", 593, 308, 51, t("Kontrolle", "Control")],
+        ["B194-104", 636, 697, 53, t("Modellküste", "Model coast")]);
+    }
     if (control) {
       data[3][4] = t("Äquator", "Equator");
       data.unshift(["B180-048", 593, 308, 51, t("Kontrolle", "Control")]);
@@ -1352,7 +1474,7 @@ function researchRecords(data, lang, images, hydro) {
           ctx.strokeStyle = "#fff";
           ctx.lineWidth = 2;
           // Column boundaries from the GTDR cell centres of each FMAP window.
-          const columns = control ? [0,6,12,19,25,32,38,44,51] : coast ? [0,6,13,20,26,33,40,47,53] : equator ? [0,6,12,18,25,31,37,43,49] : null;
+          const columns = dryProfileActive ? [0,6,12,19,25,31,37,44,50] : control ? [0,6,12,19,25,32,38,44,51] : coast ? [0,6,13,20,26,33,40,47,53] : equator ? [0,6,12,18,25,31,37,43,49] : null;
           const x = columns ? 8*columns[i] : i*width;
           const span = columns ? 8*(columns[i+1]-columns[i]) : width;
           ctx.strokeRect(x+1, 1, span-2, 22);
@@ -1362,7 +1484,21 @@ function researchRecords(data, lang, images, hydro) {
     });
     const note = node("p", t("Ocker zeigt trockene Zellen, Türkis überflutete. Der weiße Rahmen zeigt "+windowId+". Die Zahlen nennen die trockenen Zellen von allen gültigen. Die Gebiete vergleichen wir hier anhand ihrer Höhen. Eine frühere Küste ist damit nicht belegt.",
       "Ochre shows dry cells and turquoise shows submerged cells. The white frame locates "+windowId+". Counts show dry cells out of all valid cells. The strips are compared by elevation here. These simulations cannot establish a past coastline."), "quiet");
-    panel.append(note, node("p", control ? t(
+    if (dryProfileActive) {
+      const gap = node("p", "", "terrain-margin");
+      panel.append(gap);
+      const minimum = hydro.z[2048*549+1799];
+      transect = level => {
+        gap.textContent = t("V166-287 · Tiefste Zellmitte im Profil auf 2.900 m. ",
+          "V166-287 · Lowest cell centre in the strip at 2,900 m. ") +
+          (level === null ? t("Die Wasserschicht ist ausgeschaltet.", "The water layer is off.") :
+            t("Abstand zum Pegel rund "+Math.round(minimum-level)+" m.",
+              "About "+Math.round(minimum-level)+" m above the water level."));
+      };
+    }
+    panel.append(note, node("p", dryProfileActive ? t(
+      "Bei 700 m globaler Wasserschicht bleiben hier alle 150 Zellmitten trocken. Schon eine Zelle weiter östlich liegt das Gelände 26 m tiefer, außerhalb dieses Profils.",
+      "At 700 m of global water all 150 cell centres remain dry. The next cell to the east, outside this strip, is 26 m lower.") : control ? t(
       "Bei 100 m liegt der Modellpegel nur 0,18 m über den beiden auf ganze Meter angegebenen Höhen. Die Zuordnung ist entsprechend empfindlich. Grau markiert die fehlende Höhe in V180-049.",
       "At 100 m the model level is only 0.18 m above the two elevations reported in whole metres. Classification is sensitive to small changes. Grey marks the missing elevation in V180-049.") : coast ? t(
       "Die größten Veränderungen liegen zwischen 100 und 110 m. Dann wechseln 13 Zellen im Westen von Land zu Wasser. In V194-111 fehlen sechs Höhen. Die grauen Zellen bleiben aus der Zählung heraus.",
@@ -1646,6 +1782,7 @@ function researchRecords(data, lang, images, hydro) {
       row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : "",
       row.source.includes("/B161-232-") ? t("B161-232 Hochland Messfelder", "B161-232 highlands test areas") : "",
       row.source.includes("/B180-048-") ? t("B180-048 Kontrollgebiet Wasser Land", "B180-048 control area water land") : "",
+      row.source.includes("/B166-280-") ? t("B166-280 Hochland Wasser Land Punktreihen", "B166-280 highland water land dot rows") : "",
       row.source.includes("/B137-040-") ? t("B137-040 Punktreihen und Rippen", "B137-040 dot patterns and ridges") : "",
       row.source.includes("/B195-104-") ? t("B195-104 Südlicher Anschluss", "B195-104 southern extension") : "",
       row.source.includes("/B194-104-") ? t("B194-104 Modellküste Wasser Land", "B194-104 model coast water land") : "",
@@ -1789,6 +1926,12 @@ function researchRecords(data, lang, images, hydro) {
         ringDetail(box, row, smallRings[row.id]);
         refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
       }
+      if (row.source === "review/runs/visual/B166-280-eb38a0bf35b6cd13.json") {
+        dryProfile(box, row.window);
+        refs.push(["survey/B166-280-marks.json", t("Abstände zum Feinmaximum", "Distances to the local maximum")],
+          ["survey/B166-280-readings.json", t("Vergleich beider Lesungen", "Both readings")],
+          ["survey/B166-280-cross.json", t("Richtungen vergleichen", "Compare directions")]);
+      }
       if (row.source === "review/runs/visual/B137-040-eb38a0bf35b6cd13.json") {
         refs.push(["survey/B137-040.md", t("Bericht zur Formprüfung", "Shape report (German)")],
           ["survey/B137-040-marks.json", t("Abstände zum Feinmaximum", "Distances to the local maximum")],
@@ -1868,9 +2011,10 @@ function researchRecords(data, lang, images, hydro) {
           refs.push(["survey/B195-104-rim.svg", t("Beide Bilder zusammen", "See both images together")]);
         }
       }
-      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B209-104|B151-320|B194-104|B161-232|B180-048|B195-104|B137-040)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B209-104|B151-320|B194-104|B161-232|B180-048|B195-104|B137-040|B166-280)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
       if (patchBatch) {
         const patches = {
+          "2670c409": "576.0", "1bfc8858": "192.192", "91aeba55": "576.192", "7462a6f7": "384.0", "a374e60f": "960.384", "517e0093": "384.0",
           "bb89ca80": "768.192", "054574f5": "0.384", "adc914c2": "768.0", "2815c75f": "0.0",
           "2a0f36ca": "576.0",
           "45b4e4e4": "768.0",

@@ -176,3 +176,9 @@ Betrachte den [Knoten](../../site/media/radar/visual/86d30e28-eb38a0bf35b6cd13.s
 Sieh dir zuerst [die schrägen Linien in V137-041](../../site/media/radar/B137-040-041.svg) an. Rechts ist dieselbe Stelle fünffach vergrößert. Wo enden die hellen Striche? [Blende dann im Atlas die Schablone ein](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV137-041#radar). Die langen Rippen laufen über die Schablonengrenze hinaus. Bei unveränderter Größe und Drehung sinkt der Wert nach einer Verschiebung um 0,92 Rasterpixel nach oben von 0,65344 auf 0,60. Das verdeutlicht, warum eine einzelne überschwellige Lage für eine [stabile Meldung](../survey/B137-040-scale.json) nicht genügt.
 
 In V137-043 markierte die erste Lesung den [kleinen Ring](../../site/media/radar/visual/054574f5-eb38a0bf35b6cd13.svg), die zweite das [grobkörnige Feld am oberen Rand](../survey/B137-040/054574f5.svg). Beide empfahlen die Prüfung derselben Aufnahme. Die Prüffelder überschneiden sich nicht. [Lesungen und Gegenproben](../survey/B137-040.md)
+
+## B166-280 · Wo endet der helle Steg?
+
+Vergleiche [die beiden Nahaufnahmen](../../site/media/radar/V166-287-detail.svg) am selben Ort. Jede Hälfte zeigt 4,5 km. Verfolge die schrägen Rippen an den beiden kurzen hellen Stegen vorbei. Öffne [die Umgebung](../../site/media/radar/V166-287-context.svg) und blende dann [im Atlas die Schablone ein](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV166-287&view=1&layers=pyramid&pegel=700#radar). Ein paar kurze Kanten können zu einem Quadrat passen, während die langen Linien darüber hinauslaufen. Die anonyme Sichtmarke im selben Fenster betrifft ein anderes Liniennetz.
+
+Prüfe für das Stereomosaik die Koordinaten der gemeldeten Schablone. Die Liste der Vorschläge unterhalb der Schwelle kann einen anderen Ort anführen. In [V166-287](../survey/B166-280.md) erreicht nur eine von 54 nachträglich geprüften Lagen den Grenzwert im Linksblick.

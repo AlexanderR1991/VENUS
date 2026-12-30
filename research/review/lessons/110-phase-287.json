@@ -1,0 +1,10 @@
+{
+  "id": "110-phase-287",
+  "window": "V166-287",
+  "channel": "visual",
+  "source": "research/review/runs/B166-280-3361b4008074b2fa.json",
+  "control": "research/survey/B166-280-parallel.json",
+  "note": "Bei 28 Viererreihen im Paket sind 112 Nachbarlinien vollständig vergleichbar. Im 3 × 3-Mittel passen im Schnitt 0,696 von vier Punkten, nach halbem Versatz 0,746. Im Gaußbild liegt die gleiche Phase knapp vorn.",
+  "limit": "Linien derselben Umgebung und Filter derselben Pixel sind abhängig. Die gemeinsame Helligkeitsrichtung der Rippen kann die Häufigkeit beeinflussen.",
+  "nextTest": "Jede Nachbarlinie vor der Auswertung nach ihrem Winkel zur stärksten lokalen Rippenrichtung gruppieren. Innerhalb der Gruppen dieselben beiden Verschiebungen testen."
+}

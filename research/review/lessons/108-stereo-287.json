@@ -1,0 +1,10 @@
+{
+  "id": "108-stereo-287",
+  "window": "V166-287",
+  "channel": "shapes",
+  "source": "research/review/runs/B166-280-3361b4008074b2fa.json",
+  "control": "research/survey/B166-280-hit.json",
+  "note": "Die Standardsuche meldet eine 1,5 km breite Schablone mit 0,65517. Das Stereomosaik erreicht bei gespeichertem Winkel 0,13037. Unter 54 nachträglich geprüften Varianten erreicht links nur die Ausgangslage die Schwelle. Stereo erreicht höchstens 0,20.",
+  "limit": "Die gemeldete Stelle wurde nach der Suche ausgewählt. Der beste Vorschlag unterhalb der Schwelle gehört zu einer anderen Stelle. Stereo kann gemeinsame Quelldaten enthalten.",
+  "nextTest": "Bei jeder Standardmeldung den Atlaspunkt und die Messzeile über Mittelpunkt, Seite und Winkel abgleichen. Auch erfolgreiche Standardformen gesondert auf lokale Stabilität testen."
+}

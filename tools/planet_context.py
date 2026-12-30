@@ -38,7 +38,7 @@ def best_pair(scene, views):
     return max(pairs, key=lambda p: p["score"], default=None)
 
 
-def templates(scene, views, source):
+def template_poses(scene, views):
     # The reports keep threshold crossings in hits, separately from near misses.
     # Retain every crossing, otherwise show one comparison per window.
     hits = []
@@ -53,9 +53,14 @@ def templates(scene, views, source):
         if not best:
             return
         hits = [max(best, key=lambda row: row[1]["score"])]
-    pair = best_pair(scene, views)
     for look, hit, tag in hits:
         key = f"{scene}-{tag}" if len(hits) > 1 else scene
+        yield key, look, hit
+
+
+def templates(scene, views, source):
+    pair = best_pair(scene, views)
+    for key, look, hit in template_poses(scene, views):
         yield dict(id=key, lat=hit["lat"], lon=hit["lon_e"], score=hit["score"],
                    opposite=hit["opposite_score"], side=hit["side_km"],
                    look=look, source=source, deg=hit["deg"], pair=pair)

@@ -350,6 +350,21 @@ function researchRecords(data, lang, images, hydro) {
               ["survey/B161-232/fixed-stereo.json", t("Stereo am selben Ort", "Stereo at the same location")],
               ["survey/B161-232-transfer.json", t("Alle 81 Positionen", "All 81 positions")]));
         }
+        if (/^V180-0(?:4[89]|5[0-5])$/.test(id)) {
+          if (id === "V180-052") {
+            const panel = node("div", "", "control-template");
+            const link = southernImage("052-Left-strongest", 600, 300, t(
+              "Schräge helle Linien nahe einer Lücke im linken Radarbild. Der rechte Blick fehlt.",
+              "Slanted bright lines near a gap in the left radar image. The right look is missing."), "V180");
+            panel.append(node("strong", t("Ein Quadrat zwischen zwei Lücken", "A square between two gaps")),
+              node("p", t("Am Rand des hellen Linienbündels passt die Schablone mit 1,50 km Seitenlänge am besten. Keine der 54 Varianten erreicht die Schwelle von 0,65. Der beste Wert liegt bei 0,607. Auch im Stereobild fehlen hier Daten.",
+                "The closest fit is a square with 1.50 km sides at the edge of a bright set of lines. None of the 54 local trials reaches the 0.65 threshold. The best scores 0.607. Stereo data are also missing here.")), link);
+            sampleOverlay(panel, link, t("Schablone zeigen", "Show template"), [[150.8,151,20,10.417]]);
+            panel.append(links(["survey/B180-048-controls.json", t("Messung am Bild", "Template measurement")]));
+            box.append(panel);
+          }
+          controlProfile(box, id);
+        }
         if (/^V194-(?:10[4-9]|11[01])$/.test(id)) {
           if (id === "V194-109") {
             const panel = node("div", "", "coast-template");
@@ -1112,17 +1127,25 @@ function researchRecords(data, lang, images, hydro) {
   }
 
 
-  function coastContacts(panel) {
-    // First transition in raster order and the two 817 m cells at the same latitude.
-    const examples = [[636,710,"V194-106"], [638,713,"V194-106"], [638,726,"V194-108"]];
+  function coastContacts(panel, control) {
+    // Row and column in the 2048-wide height grid, including neighbours outside the strip.
+    const north = control ? 593 : 636;
+    const examples = control ?
+      [[593,319,"V180-049"], [595,332,"V180-051"], [595,309,"V180-048"], [595,325,"V180-050"]] :
+      [[636,710,"V194-106"], [638,713,"V194-106"], [638,726,"V194-108"]];
     const wrap = node("div", "", "terrain-edge coast-contacts");
     const picker = node("div", "", "contact-picker");
     const caption = node("p", "", "quiet"), grid = node("div", "", "edge-grid");
     const report = node("p", "", "quiet");
     report.setAttribute("aria-live", "polite");
     let active = 0;
-    const buttons = [t("825 m · Start", "825 m · Start"), t("817 m · West", "817 m · West"),
-      t("817 m · Ost", "817 m · East")].map((label, i) => {
+    if (control) picker.classList.add("matched-pairs");
+    const labels = control ?
+      [t("364 m · West", "364 m · West"), t("364 m · Ost", "364 m · East"),
+        t("831 m · West", "831 m · West"), t("831 m · Ost", "831 m · East")] :
+      [t("825 m · Start", "825 m · Start"), t("817 m · West", "817 m · West"),
+      t("817 m · Ost", "817 m · East")];
+    const buttons = labels.map((label, i) => {
       const btn = node("button", label);
       btn.type = "button";
       btn.onclick = () => { active = i; draw(hydro.state().level); };
@@ -1136,16 +1159,19 @@ function researchRecords(data, lang, images, hydro) {
       return {el, height, state};
     });
     wrap.append(node("strong", t("Gleiche Höhe, andere Nachbarn", "Same elevation, different neighbours")),
-      node("p", t("Stelle 310 m ein und vergleiche die beiden 817 m hohen Zellen. Wechsle dann auf 320 m. Was passiert nördlich der westlichen Zelle?",
+      node("p", control ? t(
+        "Vergleiche bei 100 m die beiden Zellen auf 364 m Höhe. Im Westen ist die Mitte von trockenem Gelände umgeben. Bei 120 m bekommt sie einen nassen Nachbarn. Probiere das zweite Paar bei 310 m.",
+        "At 100 m compare the two cells at 364 m elevation. The western one is surrounded by dry cells. At 120 m one neighbour is submerged. Try the second pair at 310 m.") :
+        t("Stelle 310 m ein und vergleiche die beiden 817 m hohen Zellen. Wechsle dann auf 320 m. Was passiert nördlich der westlichen Zelle?",
         "Set 310 m and compare the two cells at 817 m. Then try 320 m. What changes north of the western cell?")),
       picker, caption, grid, report);
     panel.append(wrap);
     function draw(level) {
       buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === active)));
       const [y, x, id] = examples[active];
-      caption.textContent = id+" · "+t("Höhen in Metern. Die "+(y === 636 ? "obere" : "untere")+" Reihe liegt außerhalb des Profils.",
-        "Elevations in metres. The "+(y === 636 ? "top" : "bottom")+" row is outside the strip.");
-      grid.classList.toggle("north-edge", y === 636);
+      caption.textContent = id+" · "+t("Höhen in Metern. Die "+(y === north ? "obere" : "untere")+" Reihe liegt außerhalb des Profils.",
+        "Elevations in metres. The "+(y === north ? "top" : "bottom")+" row is outside the strip.");
+      grid.classList.toggle("north-edge", y === north);
       let direct = 0, diagonal = 0;
       cells.forEach(({el, height, state}, i) => {
         const z = hydro.z[2048*(y-1+Math.floor(i/3))+x-1+i%3];
@@ -1165,6 +1191,18 @@ function researchRecords(data, lang, images, hydro) {
     return draw;
   }
 
+  function controlProfile(box, id) {
+    waterComparison(box, id);
+    box.append(links(["survey/B180-048.md", t("Bericht zur Kontrollfläche", "Control area report (German)")],
+      ["survey/B180-048-scale.json", t("Wie knapp ist der Pegel?", "How close is the water level?")],
+      ["survey/B180-048-stereo-fields.json", t("Abdeckung im Stereo", "Stereo coverage")],
+      ["survey/B180-048-water.json", t("Alle gleich hohen Paare", "All equal-elevation pairs")],
+      ["survey/B180-048-readings.json", t("Beide Bildlesungen", "Both readings")],
+      ["survey/B180-048-refine.json", t("Gleichstände in der Feinsuche", "Tied refinement scores")],
+      ["survey/B180-048-cross.json", t("Abstände einzeln prüfen", "Testing each spacing")],
+      ["survey/B180-048-transfer.json", t("Ausschnitt verschieben", "Moving the crop")]));
+  }
+
   function coastLinks() {
     return links(["survey/B194-104.md", t("Bericht zur Modellküste", "Model coastline report (German)")],
       ["survey/B194-104-water.json", t("Wechsel und Nachbarn", "Transitions and neighbours")],
@@ -1176,6 +1214,7 @@ function researchRecords(data, lang, images, hydro) {
 
   function waterComparison(box, windowId) {
     if (!hydro) return;
+    const control = windowId.startsWith("V180-");
     const coast = windowId.startsWith("V194-");
     const equator = windowId.startsWith("V151-");
     const relief = windowId.startsWith("V187-");
@@ -1189,6 +1228,10 @@ function researchRecords(data, lang, images, hydro) {
       ["B161-232", 534, 1443, 50, t("Hochland", "Highland")],
       ["B151-320", 503, 1986, 49, t("Zufall", "Random")]
     ];
+    if (control) {
+      data[3][4] = t("Äquator", "Equator");
+      data.unshift(["B180-048", 593, 308, 51, t("Kontrolle", "Control")]);
+    }
     if (coast) {
       data[3][4] = t("Äquator", "Equator");
       data.unshift(["B194-104", 636, 697, 53, t("Modellküste", "Model coast")]);
@@ -1203,7 +1246,7 @@ function researchRecords(data, lang, images, hydro) {
     const group = t("Wassermenge am Globus einstellen", "Set water on the globe");
     buttons.setAttribute("role", "group");
     buttons.setAttribute("aria-label", group);
-    const steps = coast ? [0, 100, 110, 300, 310, 320, 700] : [0, 100, 300, 310, 320, 500, 700];
+    const steps = control ? [90, 100, 110, 120, 300, 310, 320] : coast ? [0, 100, 110, 300, 310, 320, 700] : [0, 100, 300, 310, 320, 500, 700];
     const options = steps.map(depth => {
       const btn = node("button", depth+" m");
       btn.type = "button";
@@ -1227,7 +1270,7 @@ function researchRecords(data, lang, images, hydro) {
       const ctx = canvas.getContext("2d");
       const heights = Array.from({length:3*width}, (_, i) =>
         hydro.z[2048*(y+Math.floor(i/width))+x+i%width]);
-      if (coast && job === data[0][0]) transect = coastContacts(panel);
+      if ((coast || control) && job === data[0][0]) transect = coastContacts(panel, control);
       if (equator && job === data[0][0]) transect = equatorEdge(panel);
       if (relief && job === data[0][0]) transect = reliefTransect(panel, windowId, heights);
       return level => {
@@ -1246,7 +1289,7 @@ function researchRecords(data, lang, images, hydro) {
           ctx.strokeStyle = "#fff";
           ctx.lineWidth = 2;
           // Column boundaries from the GTDR cell centres of each FMAP window.
-          const columns = coast ? [0,6,13,20,26,33,40,47,53] : equator ? [0,6,12,18,25,31,37,43,49] : null;
+          const columns = control ? [0,6,12,19,25,32,38,44,51] : coast ? [0,6,13,20,26,33,40,47,53] : equator ? [0,6,12,18,25,31,37,43,49] : null;
           const x = columns ? 8*columns[i] : i*width;
           const span = columns ? 8*(columns[i+1]-columns[i]) : width;
           ctx.strokeRect(x+1, 1, span-2, 22);
@@ -1256,7 +1299,9 @@ function researchRecords(data, lang, images, hydro) {
     });
     const note = node("p", t("Ocker zeigt trockene Zellen, Türkis überflutete. Der weiße Rahmen zeigt "+windowId+". Die Zahlen nennen die trockenen Zellen von allen gültigen. Die Gebiete vergleichen wir hier anhand ihrer Höhen. Eine frühere Küste ist damit nicht belegt.",
       "Ochre shows dry cells and turquoise shows submerged cells. The white frame locates "+windowId+". Counts show dry cells out of all valid cells. The strips are compared by elevation here. These simulations cannot establish a past coastline."), "quiet");
-    panel.append(note, node("p", coast ? t(
+    panel.append(note, node("p", control ? t(
+      "Bei 100 m liegt der Modellpegel nur 0,18 m über den beiden auf ganze Meter angegebenen Höhen. Die Zuordnung ist entsprechend empfindlich. Grau markiert die fehlende Höhe in V180-049.",
+      "At 100 m the model level is only 0.18 m above the two elevations reported in whole metres. Classification is sensitive to small changes. Grey marks the missing elevation in V180-049.") : coast ? t(
       "Die größten Veränderungen liegen zwischen 100 und 110 m. Dann wechseln 13 Zellen im Westen von Land zu Wasser. In V194-111 fehlen sechs Höhen. Die grauen Zellen bleiben aus der Zählung heraus.",
       "The largest change occurs between 100 and 110 m. Thirteen western cells switch from land to water. Six elevations are missing in V194-111. These grey cells are excluded from the counts.") : equator ? t(
       "Bei 300, 310 und 320 m liegen hier 65, 71 und 76 von 147 Zellmitten unter dem Pegel. Mit allen acht Nachbarn hat jede der elf neu überfluteten Zellen mindestens einen nassen Nachbarn.",
@@ -1536,6 +1581,7 @@ function researchRecords(data, lang, images, hydro) {
     const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note,
       row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : "",
       row.source.includes("/B161-232-") ? t("B161-232 Hochland Messfelder", "B161-232 highlands test areas") : "",
+      row.source.includes("/B180-048-") ? t("B180-048 Kontrollgebiet Wasser Land", "B180-048 control area water land") : "",
       row.source.includes("/B194-104-") ? t("B194-104 Modellküste Wasser Land", "B194-104 model coast water land") : "",
       row.source.includes("/B151-320-") ? t("B151-320 Äquator Wasser Land Rand", "B151-320 equator water land edge") : "",
       row.source.includes("/B209-104-") ? t("B209-104 Modellküste", "B209-104 model coast") : "",
@@ -1554,6 +1600,18 @@ function researchRecords(data, lang, images, hydro) {
         const caption = t("Links die geprüfte Aufnahme, rechts der Gegenblick am selben Ort. Jedes Bild zeigt 22,5 km Breite. Schwarz markiert Datenlücken.",
           "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
         box.append(link, node("p", caption, "quiet"));
+        if (row.id === "d987dcb9" || row.id === "515da7f6") {
+          const ladder = row.id === "d987dcb9";
+          box.append(node("strong", ladder ? t("Die gleichen Sprossen", "The same rungs") : t("Ein Knoten, zwei Urteile", "One junction, two judgements")),
+            node("p", ladder ? t("Beide Lesungen markieren die kurzen Stege. Ihre Zentren liegen 541 m auseinander. Die Messfelder teilen 3.599 von 4.225 Pixeln. Unterhalb des Bogens ändern die Stege Abstand und Richtung.",
+              "Both readings flag the short rungs. The marks are 541 m apart and the test areas share 3,599 of 4,225 pixels. Below the arc the spacing and direction of the rungs change.") :
+              t("Beide Lesungen beschreiben den Knick am hellen Band. Die Messfelder teilen 3.481 von 4.225 Pixeln. Nur die erste Lesung sieht hier Prüfbedarf.",
+                "Both readings describe the bend in the bright band. The test areas share 3,481 of 4,225 pixels. Only the first reading flags it for review.")),
+            node("p", t("Türkis zeigt die erste Lesung, weiß gestrichelt die zweite. Beide nutzen dasselbe Bild. Auch das Stereomosaik hat hier eine Lücke.",
+              "Teal shows the first reading and dashed white the second. Both use the same image. Stereo coverage is also missing here."), "quiet"));
+          sampleOverlay(box, link, t("Beide Messfelder zeigen", "Show both test areas"),
+            [[150.5,150.5,65,0],[156.5,ladder ? 146.5 : 156.5,65,0,true]]);
+        }
         if (row.id === "45b4e4e4") {
           box.append(node("strong", t("Derselbe Knick, zwei Urteile", "One bend, two judgements")),
             node("p", t("Die erste Lesung markiert den Knick zur Nachprüfung. Die zweite hält ihn für unauffällig. Die Punkte liegen 474 m auseinander. Von 4.225 Pixeln je Messfeld teilen sie 3.717.",
@@ -1672,6 +1730,9 @@ function researchRecords(data, lang, images, hydro) {
           ["survey/B161-232-cross.json", t("Winkel und Abstände", "Angles and spacings")],
           ["survey/B161-232-stereo-fields.json", t("Stereoabdeckung", "Stereo coverage")]);
       }
+      if (row.source === "review/runs/visual/B180-048-eb38a0bf35b6cd13.json") {
+        controlProfile(box, row.window);
+      }
       if (row.source === "review/runs/visual/B194-104-eb38a0bf35b6cd13.json") {
         waterComparison(box, row.window);
         box.append(coastLinks());
@@ -1722,7 +1783,7 @@ function researchRecords(data, lang, images, hydro) {
           ["survey/B233-136-scale.json", t("Alle 71 Pegelstufen", "All 71 slider settings")],
           ["survey/B233-136-offsets.json", t("Beide Bildlesungen", "Both readings")]);
       }
-      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B209-104|B151-320|B194-104|B161-232)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B209-104|B151-320|B194-104|B161-232|B180-048)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
       if (patchBatch) {
         const patches = {
           "2a0f36ca": "576.0",
@@ -1769,7 +1830,12 @@ function researchRecords(data, lang, images, hydro) {
           "27d6549e": "1152.384",
           "5033438a": "1152.384",
           "616e5dca": "1152.192",
-          "70a373b6": "384.0"
+          "70a373b6": "384.0",
+          "515da7f6": "0.192",
+          "0d012da7": "768.192",
+          "ac8bf093": "768.192",
+          "d987dcb9": "768.384",
+          "6fa92e04": "0.192"
         };
         const origin = southMarks[row.id]?.patch || patches[row.id];
         if (origin) {

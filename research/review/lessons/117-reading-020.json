@@ -1,0 +1,10 @@
+{
+  "id": "117-reading-020",
+  "window": "V052-020",
+  "channel": "visual",
+  "source": "research/review/runs/B052-016-3361b4008074b2fa.json",
+  "control": "research/survey/B052-016-readings.json",
+  "note": "Beide Sichtungen markieren fünf gemeinsame Bilder. Nur zweimal überlappen die gültigen 65 × 65 Pixel, davon einmal vollständig.",
+  "limit": "Die Auswahl einer einzigen Stelle pro Ansicht erfasst keine vollständige Liste aller sichtbaren Formen. Beide Lesungen verwenden dasselbe Bild.",
+  "nextTest": "Vor der nächsten Sichtung gemeinsame Fenster, gültige Schnittfläche und Abstand der Markierungen wieder getrennt festlegen."
+}

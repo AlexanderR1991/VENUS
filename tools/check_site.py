@@ -1071,6 +1071,46 @@ def check_control_marks(panel, code):
     check_samples(panel, [(150,150), (150+dx,150+dy)], 65)
 
 
+def check_north_profile(page, panel):
+    data = read(Path("research/survey/B052-016-water.json"))
+    expect(panel.locator('a[href$="/survey/B052-016.md"]')).to_have_count(1)
+    view = panel.locator(".terrain-comparison")
+    actual = view.evaluate("""s => {
+        const input = document.querySelector('#water-depth'), start = input.value;
+        function set(d) {
+            input.value = d;
+            input.dispatchEvent(new Event('input',{bubbles:true}));
+        }
+        try {
+            return Array.from({length:71}, (_,i) => {
+                set(10*i);
+                return Object.fromEntries([...s.querySelectorAll('.terrain-line')].map(r =>
+                    [r.dataset.job, r.querySelector('span:last-of-type').textContent]));
+            });
+        } finally { set(start); }
+    }""")
+    for i, observed in enumerate(actual):
+        assert observed == {job: f"{v['dry'][i]} / {v['valid']}"
+                            for job,v in data['scale']['strips'].items()}
+    rim = view.locator(".northern-edge")
+    reveal = rim.locator(":scope > button")
+    cases = {v['heightM']:v for v in data['isolatedOnlyInStrip']}
+    for button in rim.locator('.contact-picker button').all():
+        point = cases[int(button.inner_text().split()[0])]
+        button.click()
+        expect(page.locator('#water-depth')).to_have_value(str(point['toGELm']))
+        expect(rim.locator('.edge-grid .hidden-rim')).to_have_count(len(point['outsideStrip']))
+        expect(rim.locator('.edge-grid .wet')).to_have_count(1)
+        reveal.click()
+        level = data['scale']['levelM'][point['toGELm']//10]
+        wet = sum(z < level for z in point['adjacentM'].values())
+        assert wet > 0
+        expect(rim.locator('.edge-grid .wet.rim')).to_have_count(wet)
+        expect(rim.locator('[aria-live]')).to_contain_text(f"{wet} / 8")
+        reveal.click()
+    assert len(cases) == 4
+
+
 def check_dry_template(page, panel):
     evidence = read(Path("research/survey/B166-280-hit.json"))
     pose = evidence["pose"]
@@ -1794,6 +1834,12 @@ def check_expedition(p,w,de):
         offsets = (0, 300) if batch in ("B233-136","B187-296","B151-320") else (0,)
         check_samples(panel, [(best["x"]-u+dx, best["y"]-v) for dx in offsets], best["side_px"], best["deg"])
         assert p.evaluate("document.documentElement.scrollWidth") <= w
+    p.locator("#open-filters").click()
+    key = "pyramid:V052-019"
+    p.locator("#atlas-search").fill(key)
+    p.locator(f'.atlas-result[data-key="{key}"] button').click()
+    check_north_profile(p, p.locator("#research-panel"))
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     p.locator("#open-filters").click()
     key = "pyramid:V166-287"
     p.locator("#atlas-search").fill(key)

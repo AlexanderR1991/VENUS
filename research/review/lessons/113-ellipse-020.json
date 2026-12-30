@@ -1,0 +1,10 @@
+{
+  "id": "113-ellipse-020",
+  "window": "V052-020",
+  "channel": "visual",
+  "source": "research/review/runs/B052-016-3361b4008074b2fa.json",
+  "control": "research/survey/B052-016-dark.json",
+  "note": "Beide Sichtungen wählen im dunklen Fleck denselben Pixel. Bei neun Glättungs- und Schwellenkombinationen trifft eine Ellipse die meisten Pixel. Im mittleren Versuch verfehlt sie 526 von 9.746, das Quadrat 926.",
+  "limit": "Nachträglicher Vergleich von sechs Formen mit gleicher Fläche und gemeinsamem Zentrum in einer einzigen Ansicht. Eine Kontur im Radarbild bestimmt weder Höhe noch Ursache.",
+  "nextTest": "Die sechs Formen vor dem nächsten ähnlichen Fund festlegen. Feste Parameter an einer zweiten Ansicht überprüfen."
+}

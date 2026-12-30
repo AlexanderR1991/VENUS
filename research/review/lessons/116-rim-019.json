@@ -1,0 +1,10 @@
+{
+  "id": "116-rim-019",
+  "window": "V052-019",
+  "channel": "water",
+  "source": "research/review/runs/B052-016-3361b4008074b2fa.json",
+  "control": "research/survey/B052-016-water.json",
+  "note": "Vier Zellmitten wirken beim ersten Überfluten im schmalen Profil isoliert. Mit allen acht Nachbarn hat jede bereits Kontakt. Bei 848 m liegen zwei nasse Nachbarn jenseits der Südkante.",
+  "limit": "Das Ergebnis hängt von Modellpegel, Diagonalen und Höhenrundung ab. Das Raster zeigt keine historische Küste.",
+  "nextTest": "Für jede scheinbare Insel oder Senke die Nachbarn außerhalb des Ausschnitts prüfen und reine Eckkontakte gesondert ausweisen."
+}

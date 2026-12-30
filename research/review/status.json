@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 142,
-  "questionsSHA256": "95b7ee81485d26b38ef47ede441df3936065069efd5eefd79eed8f854735f05f",
+  "questionCount": 147,
+  "questionsSHA256": "abc0b35372788eefd6c2114d522831b9a869cdb2301af28a854d80fa062a84c2",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 196,
-    "views": 306,
+    "windows": 204,
+    "views": 314,
     "pairedTests": 966043,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 124,
+    "nine": 129,
     "reverseNine": 6,
-    "reverseMissing": 42,
+    "reverseMissing": 47,
     "localRepeat": 1,
-    "standardTests": 1166905,
+    "standardTests": 1187750,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 43834454,
+    "moduleTests": 44670159,
     "moduleHits": 1,
-    "localPoses": 1640265,
-    "sideTests": 55345,
-    "fields": 2399,
-    "valid": 2127,
-    "eligible": 937,
+    "localPoses": 1646124,
+    "sideTests": 56321,
+    "fields": 2463,
+    "valid": 2187,
+    "eligible": 960,
     "reverseJoint0to9": [
       50,
       11,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 10852796,
+        "tested": 11139180,
         "available": 208,
         "positive": 0
       },
       "dark": {
-        "tested": 10852796,
+        "tested": 11139180,
         "available": 211,
         "positive": 11
       },
       "junction": {
-        "tested": 10852796,
+        "tested": 11139180,
         "available": 205,
         "positive": 0
       }
@@ -895,6 +895,64 @@
         },
         "reverseNineFields": 0
       }
+    },
+    {
+      "job": "B079-024",
+      "source": "research/review/runs/B079-024-3361b4008074b2fa.json",
+      "digest": "acd5d43316000fac3024c6c528e713339b3614613085f4fbb58f7a225937ec5a",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 5,
+        "reverseNine": 0,
+        "reverseMissing": 5,
+        "localRepeat": 0,
+        "standardTests": 20845,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 835705,
+        "moduleHits": 0,
+        "localPoses": 5859,
+        "sideTests": 976,
+        "fields": 64,
+        "valid": 60,
+        "eligible": 23,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 286384,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 286384,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 286384,
+            "available": 0,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
     }
   ],
   "archive": [],
@@ -1423,20 +1481,70 @@
       "note": "Im Abstand von 50 bis 75 km zur veröffentlichten Position der Corona entfallen im Osten bei zwei Glättungen rund 78 % der Gradientenenergie auf bogenparallele Kanten. Im Westen sind es rund 49 bis 51 %. Weiter außen fällt der östliche Anteil auf rund 54 bis 55 %.",
       "limit": "Die Sektoren wurden nach Ansicht des Bildes gewählt. Starke Kontraste haben mehr Gewicht. Beide Glättungen beruhen auf derselben Aufnahme. Ein Ring muss sich dabei nicht schließen.",
       "nextTest": "An anderen katalogisierten Coronae die Sektoren vorab festlegen und gleich große Vergleichsflächen abseits der Zentren einbeziehen. Die Lage der Zentren bei diesem Test nicht optimieren."
+    },
+    {
+      "id": "054-angles-026",
+      "window": "V079-026",
+      "channel": "directions",
+      "source": "research/review/runs/B079-024-3361b4008074b2fa.json",
+      "control": "research/survey/B079-024-transfer.json",
+      "note": "In 60 auswertbaren Feldern erreicht die vorab festgelegte Kombination aus V079-021 höchstens 4 von 9 Ausschnitten. Dagegen bleiben drei von fünf lokal ausgewählten Paaren bei beiden Drehungen des zweiten Winkels in 9 von 9 Ausschnitten erhalten. Eines davon liegt in V079-026 A4.",
+      "limit": "Die lokalen Winkel und Abstände wurden im jeweiligen Feld ausgewählt. Die neun Ausschnitte überlappen sich. Für dieses Paket fehlt der Gegenblick.",
+      "nextTest": "In neuen Feldern die Kombination aus V079-026 A4 mit 99° und 135° bei 58 und 53 Pixeln festhalten. Den zweiten Winkel zusätzlich um je 3° drehen und beide Ganzfeldfilter sowie alle neun Ausschnitte ausweisen."
+    },
+    {
+      "id": "055-trace-025",
+      "window": "V079-025",
+      "channel": "visual",
+      "source": "research/review/runs/B079-024-3361b4008074b2fa.json",
+      "control": "research/survey/B079-024-track.json",
+      "note": "Eine im Mittelstück angepasste Gerade schlägt nur im ersten Abschnitt nach Osten alle acht parallelen Kontrollen. In den sieben übrigen Abschnitten ist mindestens eine Kontrolle ebenso stark oder stärker.",
+      "limit": "Das Bild wurde vor der Anpassung betrachtet. Ein Knick, eine Unterbrechung und ein seitlicher Versatz können bei diesem Test ähnlich aussehen.",
+      "nextTest": "An neuen Linien vorab eine Gerade und eine Linie mit einem Knick festlegen. Beide ausschließlich im Mittelstück anpassen und die äußeren Abschnitte mit denselben Parallelkontrollen vergleichen."
+    },
+    {
+      "id": "056-gap-029",
+      "window": "V079-029",
+      "channel": "visual",
+      "source": "research/review/runs/B079-024-3361b4008074b2fa.json",
+      "control": "research/survey/B079-024-track.json",
+      "note": "Im Fenster mit dem breiten Datenausfall liegt der beste Formwert 191,38 Rasterabstände vom nächsten fehlenden Pixelzentrum entfernt. Im Quadrat von 65 mal 65 Pixeln um den gerundeten Mittelpunkt sind alle Werte gültig.",
+      "limit": "Die lokale Prüfung trennt das Formmaximum von der sichtbaren Datenkante. Sie erklärt weder die Helligkeitsverteilung noch die Herkunft der Lücke.",
+      "nextTest": "Bei weiteren Teilfenstern den Abstand zum nächsten fehlenden Pixel für Formmaxima und Sichtmarken getrennt berichten. Dieselben Stellen in einer zweiten Aufnahme vergleichen."
+    },
+    {
+      "id": "057-rims-028",
+      "window": "V079-028",
+      "channel": "directions",
+      "source": "research/review/runs/B079-024-3361b4008074b2fa.json",
+      "control": "research/survey/B079-024-transfer.json",
+      "note": "Zwei benachbarte Detailquadrate in V079-028 teilen in fünf von neun Einstellungen eine Kante. In einer künstlichen Stufe verschwindet bei der 75. Perzentilschwelle eine vier Pixel breite Unterbrechung nach einem Medianfilter der Breite 15. Bei Breite 3 und 7 bleibt sie erkennbar.",
+      "limit": "Die künstliche Stufe bildet nur einen einfachen Grenzfall ab. Gemeinsame Kanten nach Glättung erlauben keinen Schluss auf die Durchgängigkeit im Gelände.",
+      "nextTest": "In weiteren Beispielen Breite und Richtung der Lücke variieren und die Verbindung jeweils vor und nach der Glättung messen. Die Ergebnisse pro Filter getrennt zeigen."
+    },
+    {
+      "id": "058-streak-025",
+      "window": "V079-025",
+      "channel": "visual",
+      "source": "research/review/runs/B079-024-3361b4008074b2fa.json",
+      "control": "research/survey/B079-024-track.json",
+      "note": "Westlich der zuerst markierten Kreuzung fällt eine steile Sprenkelspur auf. In einem 17 Spalten breiten Streifen im Ausgangsbild beträgt der mittlere absolute Unterschied aufeinanderfolgender Zeilen 12,05 DN. Sechs Vergleichsstreifen liegen zwischen 7,77 und 8,14 DN.",
+      "limit": "Der Streifen wurde nach Einsicht in die Detailtafel gewählt. Ein auffälliger Zeilenwechsel kann im Gelände oder bei der Aufnahme entstehen.",
+      "nextTest": "Die Spur und den Vergleichsfall V079-020 in benachbarten Quellstreifen suchen. Prüfen, ob die Position mit einer Bildspalte oder mit einer Geländestelle übereinstimmt."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 196,
-      "views": 306,
+      "windows": 204,
+      "views": 314,
       "comparisons": 208,
-      "alerts": 61,
-      "alertWindows": 56,
-      "patches": 2158,
+      "alerts": 67,
+      "alertWindows": 62,
+      "patches": 2218,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "02c091ef1aa71938410d9228a6f9333d35ea0aed5ef0ffd5d8b83e15bf61b7f9"
+    "sha256": "e8e9f3a09254b9624d5dade0de32a55480bbd78c637de768c60683e8ca6d4ee8"
   }
 }

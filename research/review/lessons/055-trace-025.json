@@ -1,0 +1,10 @@
+{
+  "id": "055-trace-025",
+  "window": "V079-025",
+  "channel": "visual",
+  "source": "research/review/runs/B079-024-3361b4008074b2fa.json",
+  "control": "research/survey/B079-024-track.json",
+  "note": "Eine im Mittelstück angepasste Gerade schlägt nur im ersten Abschnitt nach Osten alle acht parallelen Kontrollen. In den sieben übrigen Abschnitten ist mindestens eine Kontrolle ebenso stark oder stärker.",
+  "limit": "Das Bild wurde vor der Anpassung betrachtet. Ein Knick, eine Unterbrechung und ein seitlicher Versatz können bei diesem Test ähnlich aussehen.",
+  "nextTest": "An neuen Linien vorab eine Gerade und eine Linie mit einem Knick festlegen. Beide ausschließlich im Mittelstück anpassen und die äußeren Abschnitte mit denselben Parallelkontrollen vergleichen."
+}

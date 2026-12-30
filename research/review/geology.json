@@ -959,5 +959,83 @@
       "en": "Predict the continuation at both ends and compare with independent elevation profiles."
     },
     "input": "8b0fbec6f9de29617277ddf55ec1e7a464041165edcb532a7363ad8673980499"
+  },
+  "visual:1465707c": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die steile Kante endet am ersten von mehreren versetzten, gekrümmten Säumen. Eine Schar von Brüchen erklärt die offene Gabel.",
+      "en": "The steep edge ends at the first of several offset, curved margins. A set of fractures can account for the open fork."
+    },
+    "test": {
+      "de": "Die Enden getrennt markieren und jenseits der beiden schrägen Säume auf passende Versätze prüfen.",
+      "en": "Mark the ends separately and look for matching offsets beyond both sloping margins."
+    },
+    "input": "c808b9e1db2c9464c2acc050c935b45fdd17db364ef1162947551e4f362df128"
+  },
+  "visual:27d1969f": {
+    "geology": "mixed",
+    "place": "against",
+    "geo": {
+      "de": "An der unregelmäßigen Grenze fehlen Messwerte. Hier kann eine Lücke im Radarmosaik den Eindruck einer geraden Geländekante erzeugen.",
+      "en": "Measurements are missing at the irregular boundary. A gap in the radar mosaic can create the appearance of a straight terrain edge."
+    },
+    "test": {
+      "de": "Den Verlauf an der Grenze gültiger Pixel prüfen. Eine unabhängige Szene muss die Lücke abdecken, bevor sich die Fortsetzung beurteilen lässt.",
+      "en": "Trace the boundary of valid pixels. An independent scene must cover the gap before the continuation can be assessed."
+    },
+    "input": "995059e168da62d32efa9644fa83ed2ecf05f2a0e06303f2017660dbda096474"
+  },
+  "visual:4470defc": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Der dunkle Keil ist Teil eines breiteren Systems aus versetzten Säumen. Dünne Querlinien laufen über seine Begrenzung hinaus. Das passt zu einem gestaffelten Bruchfeld.",
+      "en": "The dark wedge is part of a wider system of offset edges. Thin lines cross its boundary. A set of stepped fractures is a plausible explanation."
+    },
+    "test": {
+      "de": "Die Enden der Querlinien auf beiden Seiten des Keils markieren und den Versatz an benachbarten Stufen vergleichen.",
+      "en": "Mark the ends of the crossing lines on each side of the wedge and compare offsets at neighbouring scarps."
+    },
+    "input": "2bd6e17205f6ea4a288aa0aac60b6322a2a83f1993153fefa8f30276816124d1"
+  },
+  "visual:7d9c12c4": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Die schmale flache Spur kreuzt eine steile helle Linie und ändert dort leicht ihre Richtung. Eine Geländekante ist möglich. Auch eine Aufnahmespur bleibt zu prüfen.",
+      "en": "The narrow oblique trace crosses a steep bright line and changes direction slightly. A terrain edge is possible. An imaging streak also needs checking."
+    },
+    "test": {
+      "de": "Die Lage der Kreuzung bei anderer Blickrichtung prüfen. Den flachen Zug getrennt von der steilen Sprenkelspur weiter westlich verfolgen.",
+      "en": "Check the crossing under another look direction. Trace the shallow line separately from the steep stippled streak farther west."
+    },
+    "input": "174caf9d35ba8030f7cce51eda78621648e3139c001f9611a81a71847ff46bdd"
+  },
+  "visual:a0b3a42c": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Ein gestufter Rand begrenzt die helle Fläche. Ähnliche kleinere Flecken und durchlaufende Linien passen zu einem Wechsel der Oberflächenrauheit.",
+      "en": "A stepped edge bounds the bright area. Smaller patches and continuous lines are consistent with a change in surface roughness."
+    },
+    "test": {
+      "de": "Den Rand im Gegenblick an den beiden Linien festmachen. Prüfen, ob der Kontrast am selben Ort bleibt oder auf die andere Flanke wechselt.",
+      "en": "Locate the margin against the two lines in an opposite look. Test whether the contrast stays in place or shifts to the opposite slope."
+    },
+    "input": "77de7a964f365c910b092673da01d2665f4d1814ee32e7e8566aa48af6a26ee7"
+  },
+  "visual:bf3ee4d8": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die beiden steilen Abschnitte sind gegeneinander versetzt. Der flache Saum läuft rechts schwächer weiter. Sich kreuzende Bruchkanten können diesen Eindruck erzeugen.",
+      "en": "The two steep segments are offset. The shallow margin continues more faintly to the right. Intersecting scarps can produce this pattern."
+    },
+    "test": {
+      "de": "Den Versatz beiderseits des flachen Saums messen und entlang der benachbarten parallelen Kanten prüfen.",
+      "en": "Measure the offset across the shallow edge and check it along the parallel edges nearby."
+    },
+    "input": "f48fda4d4481a7938d32daf84abd0ae6e9cb26810d78af945f8e5b2949d4425f"
   }
 }

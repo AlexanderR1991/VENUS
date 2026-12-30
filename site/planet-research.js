@@ -312,6 +312,25 @@ function researchRecords(data, lang, images) {
           a.append(image);
           box.append(a);
         }
+        if (/^V079-0(?:2[4-9]|3[01])(?:-|$)/.test(id)) {
+          if (id === "V079-029") {
+            const link = node("a"), image = node("img");
+            link.href = image.src = "media/radar/B079-024-refine.svg";
+            image.alt = t("Links helle, versetzte Kanten am Ort der Feinsuche. Rechts fehlen Stereodaten.",
+              "Left, bright offset edges at the refinement site. Right, no stereo data.");
+            image.width = 600;
+            image.height = 300;
+            link.append(image);
+            box.append(node("strong", t("Wie nah ist die Datenlücke?", "How close is the gap?")),
+              node("p", t("Das beste Quadrat ist 1,50 km breit. Keine der 54 Varianten erreicht 0,65. Vom Mittelpunkt bis zum nächsten fehlenden Messwert im Linksblick sind es 14,35 km. Rechts fehlt der Stereovergleich.",
+                "The best square is 1.50 km wide. None of the 54 trials reach 0.65. The closest missing sample in the left look is 14.35 km from the centre. The stereo comparison on the right is unavailable.")), link);
+            sampleOverlay(box, link, t("Schablone anzeigen", "Show template"), [[150.2,150,20,69.286]]);
+            box.append(links(["survey/B079-024-refine.json", t("Alle 54 Varianten", "All 54 trials")],
+              ["survey/B079-024-track.json", t("Abstand zur Datenlücke", "Distance to the gap")]));
+          }
+          box.append(links(["survey/B079-024.md", t("Bericht zur schmalen Spur", "Thin trace report (German)")],
+            ["survey/B079-024-transfer.json", t("Richtungen und Abstände", "Directions and distances")]));
+        }
         if (/^V079-0(?:1[6-9]|2[0-3])(?:-|$)/.test(id)) {
           if (id === "V079-022") {
             const link = node("a"), image = node("img");
@@ -727,6 +746,31 @@ function researchRecords(data, lang, images) {
         "Open-shape control. At least nine sectors would have to be brighter at both rotations."), "quiet"));
     }
   }
+  function track025(box) {
+    const link = node("a"), image = node("img");
+    link.href = image.src = "media/radar/B079-024-track.svg";
+    image.width = 1024;
+    image.height = 384;
+    image.alt = t("Eine feine helle Linie steigt nach rechts an und kreuzt in der Mitte eine steile Kante.",
+      "A faint bright line rises to the right and crosses a steep edge in the middle.");
+    link.append(image);
+    box.append(node("strong", t("Wie weit läuft die Spur geradeaus?", "How far does the trace run straight?")), link);
+    const {svg, overlay} = comparisonLayer(box, link, t("Gerade prüfen", "Test straight line"));
+    overlay.setAttribute("viewBox", "0 0 1024 384");
+    // The middle 192 columns alone set the slope. Coordinates are pixel centres.
+    const y = x => 192.5 - (x - 512.5) * 22 / 96;
+    for (const [a, b, colour] of [[32.5,416.5,"white"], [416.5,608.5,"#ffc764"],
+                                  [608.5,704.5,"var(--aqua)"], [704.5,992.5,"white"]]) {
+      const line = svg("line");
+      for (const [key, value] of Object.entries({x1:a, y1:y(a), x2:b, y2:y(b), stroke:colour}))
+        line.setAttribute(key, value);
+      line.setAttribute("stroke-width", "4");
+      if (colour === "white") line.setAttribute("stroke-dasharray", "9 7");
+      overlay.append(line);
+    }
+    box.append(node("p", t("Gold zeigt das Mittelstück, an dem die Gerade ausgerichtet wurde. Nur im türkis markierten Abschnitt direkt rechts davon ist die Spur kontrastreicher als alle acht parallelen Vergleichslinien. In den sieben gestrichelten Abschnitten gelingt das nicht. Der Gegenblick fehlt.",
+      "Gold marks the central span used to fit the line. Only the turquoise section just to its right has higher contrast than all eight parallel controls. The seven dashed sections fall short. There is no opposite look."), "quiet"));
+  }
   function coronaStrip(box) {
     const link = node("a"), img = node("img");
     link.href = img.src = "media/radar/B079-016-corona.svg";
@@ -891,6 +935,7 @@ function researchRecords(data, lang, images) {
           box.append(details);
         }
         if (row.id === "9d1230cb") unitkak(box, link);
+        if (row.id === "7d9c12c4") track025(box);
         const arc = arcTests[row.id];
         if (arc) {
           sampleOverlay(box, link, t("Randpunkte anzeigen", "Show rim samples"),
@@ -924,8 +969,13 @@ function researchRecords(data, lang, images) {
         ringDetail(box, row, smallRings[row.id]);
         refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
       }
-      if (row.source === "review/runs/visual/B079-016-eb38a0bf35b6cd13.json") {
-        refs.push(["survey/B079-016-third.md", t("Drei Sichtungen im Vergleich", "Comparing three readings (German)")]);
+      if (row.source === "review/runs/visual/B079-024-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B079-024.md", t("Bericht zur schmalen Spur", "Thin trace report (German)")],
+          ["survey/B079-024-offsets.json", t("Gegenproben", "Controls")]);
+        if (row.id === "7d9c12c4" || row.id === "27d1969f")
+          refs.push(["survey/B079-024-track.json", t("Linien und Datenlücke", "Lines and missing data")]);
+      }
+      if (/^review\/runs\/visual\/B079-(016|024)-eb38a0bf35b6cd13\.json$/.test(row.source)) {
         const patches = {
           "e19dc37d": "V079-016.Left.0.384.unusual",
           "0b8a6105": "V079-018.Left.768.384.unusual",
@@ -933,15 +983,24 @@ function researchRecords(data, lang, images) {
           "47b27a8c": "V079-020.Left.960.192.unusual",
           "610468f2": "V079-021.Left.1152.0.unusual",
           "7dade4b0": "V079-022.Left.1152.0.unusual",
-          "b0ee626e": "V079-023.Left.0.384.unusual"
+          "b0ee626e": "V079-023.Left.0.384.unusual",
+          "7d9c12c4": "V079-025.Left.384.192.unusual",
+          "1465707c": "V079-026.Left.1152.0.unusual",
+          "bf3ee4d8": "V079-027.Left.0.0.unusual",
+          "27d1969f": "V079-029.Left.192.0.unusual",
+          "a0b3a42c": "V079-030.Left.0.384.unusual",
+          "4470defc": "V079-031.Left.1152.0.unusual"
         };
         if (patches[row.id]) {
           const linksBox = node("div", "", "radar-links");
           const a = node("a", t("Texturvergleich im selben Fenster →", "Texture comparison in this window →"), "patch-link");
-          a.href = t("aufnahmen.html", "images.html")+"?run=B079-016&patch="+patches[row.id]+"#second-look";
+          a.href = t("aufnahmen.html", "images.html")+"?run="+row.source.split("/").pop().slice(0,8)+"&patch="+patches[row.id]+"#second-look";
           linksBox.append(a);
           box.append(linksBox);
         }
+      }
+      if (row.source === "review/runs/visual/B079-016-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B079-016-third.md", t("Drei Sichtungen im Vergleich", "Comparing three readings (German)")]);
         refs.push(["survey/B079-016.md", t("Bericht zur Corona", "Corona report (German)")],
           ["survey/B079-016-offsets.json", t("Beide Bildlesungen", "Both readings")]);
         if (row.id === "7dade4b0" || row.id === "b0ee626e")

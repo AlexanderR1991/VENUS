@@ -1,8 +1,8 @@
 # VENUS · Was wurde wo untersucht?
 
-Am 30. Dezember 2026 umfasst die kombinierte Suche **1.261.805 km² gültige Eingangsfläche**. Das entspricht **0,27424 % der Venusoberfläche**. Davon lassen sich auf 605.356 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
+Am 30. Dezember 2026 umfasst die kombinierte Suche **1.312.479 km² gültige Eingangsfläche**. Das entspricht **0,28525 % der Venusoberfläche**. Davon lassen sich auf 605.356 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
 
-[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [13 Messpakete](runs/)
+[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [14 Messpakete](runs/)
 
 | Stand der Suche | Fenster mit Daten | Gültige Fläche | Vergleiche an gleicher Stelle |
 | --- | ---: | ---: | ---: |
@@ -19,11 +19,13 @@ Am 30. Dezember 2026 umfasst die kombinierte Suche **1.261.805 km² gültige Ein
 | [Mit B079-000](B079-000.md) | 180 | 1.155.637 km² | 884.723 |
 | [Mit B079-008](B079-008.md) | 188 | 1.208.721 km² | 884.723 |
 | [Mit B079-016](B079-016.md) | 196 | 1.261.805 km² | 884.723 |
+| [Mit B079-024](B079-024.md) | 204 | 1.312.479 km² | 884.723 |
 
 Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach dem Addieren der gültigen Zellen gerundet. Eine Stelle kann viele Schablonen, Drehungen und Größen erzeugen. Das stärkste Paar der Standardsuche liegt in [V078-199](B078-192.md) mit 0,47785. Bisher führte [Artemis A10](../atlas/) mit 0,44828. Die Schwelle beträgt 0,65. Die Formwerte sind keine Wahrscheinlichkeiten.
 
 ## Was die neuen Werkzeuge verändert haben
 
+* **[B079-024 · V079-024 bis V079-031](B079-024.md).** 50.674 km² im Linksblick. Die [Spur in V079-025](B079-024-track.json) besteht den Vergleich mit acht Parallelen nur im ersten Ostabschnitt. Das vorab festgelegte Paar aus V079-021 erreicht höchstens 4/9. In V079-029 liegt die beste Schablone 14,35 km vom nächsten fehlenden Pixel entfernt und bleibt mit 0,58621 unter der Schwelle.
 * **[B079-016 · V079-016 bis V079-023](B079-016.md).** 53.084 km² im Linksblick. Die zwei Marken am hellen Haken liegen 300 m auseinander. Im [erweiterten Ausschnitt](B079-016-context.json) passt die Lage zu einer beschriebenen Corona. Keines der vier vorher festgelegten Abstandspaare erreicht mehr als 1/9. Dem lokalen Paar in V079-021 fehlen Rechtsblick und Stereo.
 * **[B079-008 · V079-008 bis V079-015](B079-008.md).** 53.084 km² im Linksblick. Zwei [Prüflinien bei Unitkak](B079-008-context.json) ergeben fünf von 18 und drei von zwölf dunklen Abschnitten. Das kleine Oval in V079-010 verfehlt die [feste Randprobe](B079-008-rims.json). Beide vorab festgelegten Richtungspaare scheitern in allen 64 Feldern, auch mit getauschtem Abstand. Rechtsblick und Stereo fehlen.
 * **[B079-000 · V079-000 bis V079-007](B079-000.md).** 53.084 km² im Linksblick. Beide kleinen Säume bestehen den [Sektorvergleich](B079-000-offsets.json). Verschiebt man die Mitte um drei Pixel je veränderter Achse, bestehen nur noch vier und drei von acht Positionen. Die festen Richtungspaare aus V078-240 bestehen in keinem der 64 Felder. Rechtsblick und Stereo fehlen.
@@ -40,7 +42,7 @@ Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach de
 
 ![Vergleich der sechs Korrelationen und der 25 Nachbarlagen](A19.svg)
 
-In allen 196 Fenstern zusammen melden die Standardsuche drei und die Feinsuche einschließlich dieser drei sieben einseitige Pyramidenformen. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
+In allen 204 Fenstern zusammen melden die Standardsuche drei und die Feinsuche einschließlich dieser drei sieben einseitige Pyramidenformen. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
 
 ## Erweiterte Nachprüfung
 

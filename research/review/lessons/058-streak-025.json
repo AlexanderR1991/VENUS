@@ -1,0 +1,10 @@
+{
+  "id": "058-streak-025",
+  "window": "V079-025",
+  "channel": "visual",
+  "source": "research/review/runs/B079-024-3361b4008074b2fa.json",
+  "control": "research/survey/B079-024-track.json",
+  "note": "Westlich der zuerst markierten Kreuzung fällt eine steile Sprenkelspur auf. In einem 17 Spalten breiten Streifen im Ausgangsbild beträgt der mittlere absolute Unterschied aufeinanderfolgender Zeilen 12,05 DN. Sechs Vergleichsstreifen liegen zwischen 7,77 und 8,14 DN.",
+  "limit": "Der Streifen wurde nach Einsicht in die Detailtafel gewählt. Ein auffälliger Zeilenwechsel kann im Gelände oder bei der Aufnahme entstehen.",
+  "nextTest": "Die Spur und den Vergleichsfall V079-020 in benachbarten Quellstreifen suchen. Prüfen, ob die Position mit einer Bildspalte oder mit einer Geländestelle übereinstimmt."
+}

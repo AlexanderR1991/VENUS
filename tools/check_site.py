@@ -1057,6 +1057,44 @@ def check_visual(p, w, de):
         if i:
             p.locator("#next").click()
         code = row["id"]
+        if row["source"].endswith("/B079-024-eb38a0bf35b6cd13.json"):
+            details = read(Path("site/media/radar/second-look.json"))
+            item, = (i for i in details["items"] if (i["id"], i["look"], i["kind"]) ==
+                     (row["window"], row["look"], "unusual"))
+            patch = ".".join(str(item[k]) for k in ("id", "look", "x", "y", "kind"))
+            page = "aufnahmen.html" if de else "images.html"
+            expect(panel.locator("a.patch-link")).to_have_attribute("href", page+"?run=B079-024&patch="+patch+"#second-look")
+            expect(panel.locator('a[href$="/survey/B079-024.md"]')).to_have_count(1)
+            expect(panel.locator('a[href$="/survey/B079-024-offsets.json"]')).to_have_count(1)
+            if code == "7d9c12c4":
+                trace = read(Path("research/survey/B079-024-track.json"))
+                model = trace["model"]
+                img = panel.locator(".stereo-window img")
+                expect(img).to_have_attribute("src", trace["image"])
+                assert img.evaluate("async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}") == [1024,384]
+                layer = panel.locator(".stereo-window svg")
+                switch = panel.locator(".radar-tools button")
+                expect(layer).to_be_hidden()
+                switch.click()
+                expect(layer).to_be_visible()
+                expect(switch).to_have_attribute("aria-pressed", "true")
+                expect(layer).to_have_attribute("viewBox", "0 0 1024 384")
+                x = model["column"] - trace["origin"][0] + .5
+                y = model["row"] + model["offset"] - trace["origin"][1] + .5
+                blocks = model["blocks"]
+                win, = (b["dx"] for b in blocks if b["exceedsAll"])
+                a,b = model["fitColumns"]
+                assert win[0] == b
+                stops = [blocks[0]["dx"][0], a, b, win[1], blocks[-1]["dx"][1]]
+                points = [[x+d, y+d*model["risePer96"]/96] for d in stops]
+                lines = layer.locator("line")
+                assert lines.evaluate_all("""els => els.map(el =>
+                    ["x1","y1","x2","y2"].map(k => Number(el.getAttribute(k))))""") == [
+                        u+v for u,v in zip(points,points[1:])]
+                assert lines.evaluate_all("els=>els.map(el=>el.hasAttribute('stroke-dasharray'))") == [True,False,False,True]
+                switch.click()
+                expect(layer).to_be_hidden()
+                assert p.evaluate("document.documentElement.scrollWidth") <= w
         if code in checks:
             assert checks[code]["window"] == row["window"] and checks[code]["look"] == row["look"]
             expect(panel.locator('a[href$="/survey/B079-016-third.md"]')).to_have_count(1)
@@ -1320,7 +1358,7 @@ def check_expedition(p,w,de):
         assert ("—" in scores) == (finding["opposite"] is None)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
     for batch, proof in (("B079-000","refine"), ("B079-008","refine"),
-                         ("B079-016","refine"), ("B079-016","strip")):
+                         ("B079-016","refine"), ("B079-016","strip"), ("B079-024","refine")):
         p.locator("#open-filters").click()
         refinement = read(Path(f"research/survey/{batch}-{proof}.json"))
         if proof == "strip":

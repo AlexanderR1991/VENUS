@@ -22,63 +22,94 @@ second=sl.path(job,sl.method())
 visual=vr.path(job,vr.method())
 extra=grid.ROOT/'field'
 os.environ['PYTHONPATH']=str(grid.ROOT)
-assert base.exists() and numeric.exists() and second.exists(), "missing initial measurement cache"
-shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
-part=int(sys.argv[1])
-plates=sorted((folder/'second-look').rglob('*.png'))
-print('VERIFIED cached plates',len(plates))
-if part:
-    from PIL import Image
-    import numpy as np
-    for board in plates[part-1::4]:
-        im=Image.open(board).convert('RGB')
-        arr=np.array(im,dtype=np.uint32)
-        rgb=arr[:,:,0]*65536+arr[:,:,1]*256+arr[:,:,2]
-        pal,idx=np.unique(rgb.ravel(),return_inverse=True)
-        if len(pal)>256:
-            emit(board.name,board.read_bytes())
-            continue
-        fitted=Image.fromarray(idx.astype('uint8').reshape(rgb.shape))
-        fitted.putpalette([int(k>>shift)&255 for k in pal for shift in (16,8,0)])
-        out=io.BytesIO()
-        fitted.save(out,format='PNG')
-        assert Image.open(io.BytesIO(out.getvalue())).convert('RGB').tobytes()==im.tobytes()
-        emit(board.name,out.getvalue())
-    sys.exit(0)
-for name in ['diagnostics.json','first.json','point-matrix.json','prediction.json','follow.tsv']:
-    emit(name,(folder/name).read_bytes())
-emit('focus.json',command('tools.focus_overlap','--id',job,'--pixels').encode())
-for receipt in (base,numeric,second):
-    evidence(receipt)
-from tools import visual_sheets, point_matrix
-from scipy import ndimage as ndi
-import numpy as np
-views=grid.read(folder/'point-matrix.json')['views']
-for rec in grid.read(numeric)['records']:
-    for v in (w for w in views if w['window']==rec['id']):
-        chosen=[a for a in v['anchors'] if a['near']['raw']==a['near']['gauss']==4 and (a['step']==[0,6] or any(s and min(s)>=2 for s in a['sides']))]
-        if not chosen:
-            continue
-        z=visual_sheets.grid(rec,v['look'])
-        masks,inside=point_matrix.maxima(z)
-        avg=ndi.uniform_filter(np.where(np.isfinite(z),z,0).astype('f8'),3)
-        for anchor in chosen:
-            x,y=anchor['start']
-            dx,dy=anchor['step']
-            cx=max(32,min(z.shape[1]-32,round(x+1.5*dx)))
-            cy=max(32,min(z.shape[0]-32,round(y+1.5*dy)))
-            cut=np.s_[cy-32:cy+32,cx-32:cx+32]
-            info={'anchor':anchor,'origin':[cx-32,cy-32],'raw':np.where(np.isfinite(z[cut]),z[cut],-1).round(2).tolist(),'mean3':np.where(np.isfinite(z[cut]),avg[cut],-1).round(2).tolist(),'peaks':{k:np.argwhere(m[cut])[:,::-1].tolist() for k,m in masks.items()}}
-            emit(f"cells-{v['window']}-{v['look']}-{x}-{y}.json",json.dumps(info).encode())
-for board in sorted(folder.glob('????????.png')):
-    emit(board.name,board.read_bytes())
-other=extra/'comparison'
-other.mkdir(exist_ok=True)
-notes=vr.notes_file(extra/'notes2.tsv')
-vr.check_notes(notes,[k for k,_,_ in vr.entries(grid.read(numeric))])
+assert (folder/'notes.tsv').read_bytes()==(extra/'notes.tsv').read_bytes()
+shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
+print(command('tools.visual_review','seal','--id',job,'--reader','OpenAI Codex · KI-Erstlesung und Bildvergleich'))
+print(command('tools.visual_review','replay','--id',job))
+for key in vr.notes_file(folder/'follow.tsv',True):
+    evidence(vr.PREVIEWS/vr.preview_name(key,vr.method()))
+evidence(visual)
+from tools import predict
+for flag in ('--save','--check'):
+    print(command('tools.predict','--id',job,flag))
+evidence(predict.path(job,predict.method()))
+command('tools.point_matrix','--id',job)
+command('tools.point_matrix','--id',job,'--check')
+matrix=grid.ROOT/'research/review/runs/matrix'/(job+'.json')
+assert grid.read(matrix)==grid.read(folder/'point-matrix.json')
+evidence(matrix)
+network=grid.SURVEY/(job+'-network.json')
+network.write_text(command('tools.network_trial','--id',job))
+evidence(network)
+script=grid.SURVEY/(job+'-matrix.mjs')
+shutil.copyfile(extra/script.name,script)
+stats=subprocess.check_output(['node',str(script)])
+statsfile=script.with_suffix('.json')
+statsfile.write_bytes(stats)
+evidence(statsfile)
+assert json.loads(command('tools.survey','next'))['action']=='stage'
+command('tools.survey','stage')
+todo=json.loads(command('tools.atlas_priority','--pending'))
+print('PENDING',len(todo))
+emit('pending.json',json.dumps(todo).encode())
+from tools import planet_context, visual_sheets
+ctx=json.loads(planet_context.build())
+points=[r for k in ('visual','finding') for r in ctx[k] if k+':'+r['id'] in todo]
+emit('newpoints.json',json.dumps(points).encode())
+emit('summary.json', json.dumps(api.products()[1]['standardArea']).encode())
+emit('newquestions.json',json.dumps([json.loads(s) for s in (grid.ROOT/'research/review/questions.jsonl').read_text().splitlines() if job in s]).encode())
+print('VERIFIED stage')
+from tools import visual_sheets
+prior_paths=vr.CACHE,vr.RUNS,vr.PREVIEWS
+vr.CACHE=extra/'comparison'
+vr.RUNS=vr.CACHE/'runs'
+vr.PREVIEWS=vr.CACHE/'pairs'
+other=vr.CACHE/grid.identity(vr.method())[:16]/job
+other.mkdir(parents=True,exist_ok=True)
+shutil.copyfile(extra/'notes2.tsv',other/'notes.tsv')
 rows=api.batches(api.products()[0])[job]
-doc=vr.measure(rows,grid.read(numeric),notes,other)
-emit('diag2.json',json.dumps(doc,ensure_ascii=False).encode())
-for board in sorted(other.glob('*.png')):
-    emit('two-'+board.name,board.read_bytes())
-print('VERIFIED comparison')
+vr.process('focus',job,rows,None,False)
+shutil.copyfile(extra/'follow2.tsv',other/'follow.tsv')
+vr.process('seal',job,rows,'OpenAI Codex · getrennte KI-Zweitlesung, Nachprüfung durch Hauptleser',False)
+vr.process('replay',job,rows,None,False)
+archive=grid.SURVEY/(job+'-second.json')
+shutil.copyfile(vr.path(job,vr.method()),archive)
+evidence(archive)
+for code in vr.notes_file(other/'follow.tsv',True):
+    dest=grid.SURVEY/job/(code+'.svg')
+    dest.parent.mkdir(exist_ok=True)
+    shutil.copyfile(vr.PREVIEWS/vr.preview_name(code,vr.method()),dest)
+    evidence(dest)
+vr.CACHE,vr.RUNS,vr.PREVIEWS=prior_paths
+rows=api.batches(api.products()[0])[job]
+recs=grid.read(numeric)['records']
+def crop(rec,side,x,y,key):
+    pic=visual_sheets.pair(rec,side,round(x),round(y))
+    buf=io.BytesIO()
+    pic.save(buf,format="PNG")
+    emit(key+'.png',buf.getvalue())
+for p in points:
+    if 'family' not in p:
+        continue
+    rec=next(r for r in recs if r['id']==p['window'])
+    row=next(r for r in rows if r['id']==p['window'])
+    h,w=row['shape']
+    b=row['boundsDeg']
+    x=(p['lon']-b['west'])%360*w/(b['east']-b['west'])-.5
+    y=(b['north']-p['lat'])*h/(b['north']-b['south'])-.5
+    crop(rec,p['look'],x,y,p['id'])
+from tools.planet_context import template_poses
+proposals=[]
+for rec,record in zip(recs,grid.read(base)['records'],strict=True):
+    for marker, _, pose in template_poses(rec['id'], {'Left': record['standard']['Left']}):
+        if pose is not None:
+            proposals.append((pose['score'],rec['id'],pose))
+if proposals:
+    score,win,pose=max(proposals,key=lambda t:t[0])
+    emit('peak.json',json.dumps([win,pose]).encode())
+    crop(next(r for r in recs if r['id']==win),'Left',pose['x'],pose['y'],'peak')
+if all(v['views']['Right'] is None for v in recs):
+    print(command('tools.survey_stereo',job,'--download','--write'))
+    print(command('tools.survey_stereo',job))
+    evidence(grid.SURVEY/(job+'-stereo.json'))
+print('VERIFIED measurements and comparisons')

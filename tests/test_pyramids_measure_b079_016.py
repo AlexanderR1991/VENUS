@@ -52,18 +52,52 @@ restored=survey_worker.fetch(grid.windows('B079-008')+grid.windows(job))
 for group, target in [(restored[:8],grid.receipt('B079-008',grid.version())),(restored[8:],base)]:
     assert group == [r['tile'] for r in grid.read(target)['records']]
 print('VERIFIED RAW', flush=True)
-plan=json.loads(command('tools.survey','next'))
-print('PLAN',plan['job'],plan.get('action'),flush=True)
-assert plan['job']==job and plan.get('action')=='visual'
 folder.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
 command('tools.visual_review','focus','--id',job)
-for f in ('first.json','diagnostics.json'):
-    emit(f,(folder/f).read_bytes())
-for b in []:
-    emit(b.name,b.read_bytes())
-for b in sorted((folder/'second-look').rglob('*.png'))[11:17]:
-    emit(b.name,b.read_bytes())
-print('VERIFIED boards', flush=True)
+shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
+assert (folder/'first.json').read_bytes()==(extra/'first.json').read_bytes()
+assert (folder/'diagnostics.json').read_bytes()==(extra/'diagnostics.json').read_bytes()
+print(command('tools.visual_review','seal','--id',job,'--reader','Codex · unmarkierte Erstlesung, Diagnose und Bildvergleich'),flush=True)
+print(command('tools.visual_review','replay','--id',job),flush=True)
+evidence(visual)
+for r in grid.read(visual)['records']:
+    for v in r['views'].values():
+        if 'followUp' in v:
+            evidence(vr.PREVIEWS/vr.preview_name(v['sha256'][:8],vr.method()))
+nexttask=json.loads(command('tools.survey','next'))
+assert nexttask['action']=='stage',nexttask
+command('tools.survey','stage')
+todo=json.loads(command('tools.atlas_priority','--pending'))
+print('PENDING',len(todo),flush=True)
+emit('pending.json',json.dumps(todo).encode())
+meas=grid.read(numeric)
+import io
+for rec in meas['records']:
+    for look, v in rec['views'].items():
+        if not v: continue
+        seen=set()
+        for key in ['best','refineBest','side']:
+            item=v['shapes'][key] if key!='side' else v['shapes']['sidelook']['best']
+            if not item: continue
+            x,y=round(item['x']),round(item['y'])
+            if any((x-u)**2+(y-v)**2<45**2 for u,v in seen): continue
+            seen.add((x,y))
+            buf=io.BytesIO()
+            visual_sheets.pair(rec,look,x,y).save(buf,format='PNG')
+            emit(rec['id']+'-'+key+'.png',buf.getvalue())
+def script(suffix, write):
+    path=grid.SURVEY/(job+'-'+suffix+'.py')
+    print(subprocess.check_output([sys.executable,str(path)]+(['--write'] if write else []),text=True)[:110],flush=True)
+
+command('tools.survey_controls',job,'--previous','B079-008','--write')
+command('tools.survey_stereo',job,'--download','--write')
+for name in ['check','offsets','refine']:
+    script(name,True)
+for name in ['controls','stereo','transfer','offsets','refine']:
+    evidence(grid.SURVEY/(job+'-'+name+'.json'))
+for image in sorted((grid.ROOT/'site/media/radar').glob(job+'-*.svg')):
+    evidence(image)
+print('VERIFIED EVIDENCE',flush=True)
 
 """

@@ -199,6 +199,6 @@ Suche in [V153-022](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A56ebe
 
 Vergleiche in V298-020 die [erste](../../site/media/radar/visual/8aa409a4-eb38a0bf35b6cd13.svg) und die [zweite Lesung](../survey/B298-016/8aa409a4.svg). Auf welcher Seite jedes hellen Punkts liegt der dunkle Fleck? Beide Lesungen beschreiben dasselbe Paar. Ihre Marken liegen 237 m auseinander, die Prüffelder teilen 3.968 von 4.225 Pixeln. Ob die hellen und dunklen Seiten bei umgekehrtem Radarblick tauschen, bleibt offen. Der Gegenblick fehlt.
 
-Die [beiden Lesungen](../survey/B298-016-readings.json) empfehlen dieselben sieben von acht Bildern zur Nachprüfung. In V298-017 und V298-021 liegen die Marken auf gültigen Pixeln, doch die Prüffelder enthalten Lücken. Die gemeinsame Fläche bleibt dort unbestimmt. [Bericht und Gegenproben](../survey/B298-016.md)
+Die [beiden Lesungen](../survey/B298-016-readings.json) empfehlen dieselben sieben von acht Bildern zur Nachprüfung. In V298-017 und V298-021 liegen die Marken auf gültigen Pixeln, doch die Prüffelder enthalten Lücken. Die [Messmaske](../survey/B298-016-mask.json) zeigt 1.577 von 2.915 und 974 von 990 gültigen Pixeln in den beiden Schnittflächen. Beide Vergleiche bleiben für die reguläre Auswertung offen. [Bericht und Gegenproben](../survey/B298-016.md)
 
 Das [Bildregister](visual.json) umfasst bis einschließlich B298-016 insgesamt 324 Fenster mit 470 Ansichten, 273 lokalen Vergleichen und 3.280 vollständigen Texturfeldern. Die 156 Hinweise verteilen sich auf 139 Fenster.

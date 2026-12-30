@@ -3081,6 +3081,17 @@
       "note": "In V298-017 schließt sich eine helle Linie um 59 Pixel. Nach Mittelung über zwei mal zwei Pixel gibt es dort in keiner der vier Rasterlagen mehr eine geschlossene Linie, auch unterhalb der Mindestfläche.",
       "limit": "Das grobe Raster vervierfacht die Mindestfläche in Quadratmetern. Auch die räumliche Reichweite des Filters ändert sich. Alle Varianten beruhen auf demselben Radarbild.",
       "nextTest": "Bei der nächsten geschlossenen Linie die Mindestfläche und die Glättung zusätzlich in Metern abgleichen. Vorher festlegen, wie viel der ursprünglichen Fläche in beiden Blicken überlappen muss."
+    },
+    {
+      "id": "127-mask-017",
+      "supersedes": "124-gaps-017",
+      "window": "V298-017",
+      "channel": "visual",
+      "source": "research/review/runs/B298-016-3361b4008074b2fa.json",
+      "control": "research/survey/B298-016-mask.json",
+      "note": "Korrektur zu 124. Die vier Marken in V298-017 und V298-021 liegen auf gültigen Pixeln. Der Status gap bezieht sich auf das ganze Prüffeld. In den gemeinsamen Ausschnitten sind 1.577 von 2.915 und 974 von 990 Pixeln gültig.",
+      "limit": "Auch ein einzelner fehlender Wert verhindert den Vergleich vollständiger Felder. Die Teilabdeckung erlaubt keine Aussage über den fehlenden Gegenblick.",
+      "nextTest": "Bei neuen Lesungen zuerst den Mittelpunkt und danach das vollständige Prüffeld auf Lücken prüfen. Bei unvollständigen Feldern die gültige Schnittfläche getrennt zählen."
     }
   ],
   "visual": {

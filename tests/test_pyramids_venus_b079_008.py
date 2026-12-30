@@ -55,20 +55,40 @@ print('VERIFIED RAW',len(fresh), flush=True)
 folder.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(grid.SURVEY/(job+'-notes.tsv'),folder/'notes.tsv')
 print(command('tools.visual_review','focus','--id',job),flush=True)
-for name in ['diagnostics.json','first.json','follow.tsv']:
-    emit(name,(folder/name).read_bytes())
-for p in sorted(folder.glob('????????.png')):
-    emit(p.name,p.read_bytes())
-def step(args):
-    print(command(*args)[:260],flush=True)
-
-for module in [('tools.survey_controls',job,'--previous',old),('tools.survey_stereo',job,'--download')]:
-    step((*module,'--write'))
-    evidence(grid.SURVEY/(job+('-controls.json' if module[0].endswith('controls') else '-stereo.json')))
-for name in ['check','refine']:
-    path=grid.SURVEY/(job+'-'+name+'.py')
-    print(subprocess.check_output([sys.executable,str(path),'--write'],text=True)[:330],flush=True)
-    evidence(grid.SURVEY/(job+('-transfer.json' if name=='check' else '-refine.json')))
-    if name=='refine': evidence(grid.ROOT/'site/media/radar'/(job+'-refine.svg'))
+assert grid.read(folder/'first.json')=={"job":"B079-008","survey":"6e97c80b5470466ee1116788e21278e5c8d0b34eff5d8a214bfee4efac14f8b3","epoch":"eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858","notes":"cd4986568b0923974572b4b52223393ba10e129b80396b5537b2bd0e4084cca3"}
+shutil.copyfile(grid.SURVEY/(job+'-follow.tsv'),folder/'follow.tsv')
+print(command('tools.visual_review','seal','--id',job,'--reader','OpenAI Codex · KI-Sichtprüfung beider unmarkierter Tafeln und der fünf Detailpaare'),flush=True)
+print(command('tools.visual_review','replay','--id',job),flush=True)
+evidence(visual)
+for r in grid.read(visual)['records']:
+    for v in r['views'].values():
+        if 'followUp' in v:
+            evidence(vr.PREVIEWS/vr.preview_name(v['sha256'][:8],vr.method()))
+command('tools.survey','stage')
+emit('pending.json',command('tools.atlas_priority','--pending').encode())
+from tools import visual_sheets, survey_stereo
+import io
+for rec in grid.read(numeric)['records']:
+    img=visual_sheets.grid(rec,'Left')
+    for k in ['best','refineBest']:
+        pose=rec['views']['Left']['shapes'][k]
+        if pose is None: continue
+        x,y=pose['x'],pose['y']
+        u,v=max(0,min(1236,round(x+.5)-150)),max(0,min(468,round(y+.5)-150))
+        crop=visual_sheets.overview(img[v:v+300,u:u+300],1)
+        buf=io.BytesIO()
+        crop.save(buf,format='PNG')
+        emit(rec['id']+'-'+k+'.png',buf.getvalue())
+print(command('tools.survey_stereo',job,'--download'),flush=True)
+print(command('tools.survey_controls',job,'--previous',old)[:150],flush=True)
+for k in ['context','check','refine']:
+    path=grid.SURVEY/(job+'-'+k+'.py')
+    args=[sys.executable,str(path)]
+    if k=='context':
+        print(subprocess.check_output([*args,'--write'],text=True),flush=True)
+        for t in ['context','offsets']:evidence(grid.SURVEY/(job+'-'+t+'.json'))
+        for p in (grid.ROOT/'site/media/radar').glob(job+'-ring-*.svg'):evidence(p)
+    print(subprocess.check_output(args,text=True)[:170],flush=True)
+    print('VERIFIED',k,flush=True)
 
 """

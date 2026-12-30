@@ -6,6 +6,8 @@
 
 **[Fünf dunkle Stellen nordwestlich des Dreiecks](reihen.md)** · Die Abstände liegen um einen Kilometer. An acht aus A3 abgeleiteten Nachbarstellen bleibt die vollständige Reihe aus.
 
+**[57,6 km weiter nach Süden](sueden.md)** · Zwei Siebenerreihen im Linksbild, ein zweiter Radarwinkel und ein Rautenfeld am Westrand von Maxwell.
+
 Die farbigen Ecken links zeigen die ungefähre Lage von drei Stellen. Die Ausschnitte rechts zeigen das Radarbild mit etwas Umgebung. Die horizontale Skala entspricht jeweils 1 km. Alle drei Vergrößerungen stammen aus derselben Aufnahme.
 
 | Bereich | Mitte, ungefähr | Breite × Höhe der Auswahl |

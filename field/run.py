@@ -14,45 +14,26 @@ def emit(key,raw):
 def evidence(path):
     emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
 
-from tools import survey_worker as w, visual_priority as vp
-from tools.edge_trial import bounds
-from concurrent.futures import ThreadPoolExecutor
-import numpy as np
-nxt=json.loads(command('tools.survey','next'))
-assert nxt.get('job') and not nxt.get('action'),nxt
+job='B260-160'
+folder=vr.CACHE/grid.identity(vr.method())[:16]/job
+base=grid.receipt(job,grid.version())
+numeric=sr.path_for(job,sr.method())
+second=sl.path(job,sl.method())
+visual=vr.path(job,vr.method())
+extra=grid.ROOT/'field'
+plan_path=grid.SURVEY/(job+'-plan.md')
+plan_path.rename(extra/'plan.md')
+plan=json.loads(command('tools.survey','next'))
+assert not plan.get('action') and plan['job'],plan
 command('tools.survey','check')
-print("VERIFIED next and check",nxt['job'])
-plan=json.loads(command('tools.visual_priority','--predict','--count','1'))
-print('VERIFIED global proposal',plan['job'])
-done=api.batches(api.products()[0])
-z,levels=vp.load_terrain()
-candidates={}
-for key,n in grid.jobs():
-    if key in done or n!=8 or int(key[1:4]) not in (*range(40,56,2),*range(257,267)):continue
-    tiles=grid.windows(key)
-    x,y,a,h=tiles[0]['window']
-    width=sum(t['window'][2] for t in tiles)
-    if any(api.overlaps((x,y,width,h),r['window']) for r in done['legacy']):continue
-    b=bounds([x,y,width,h])
-    lat=(b['north']+b['south'])/2
-    lon=(b['west']+b['east'])/2
-    if not ((54<=lat<=62 and 151<=lon<=169 and b['east']<179) or
-            (abs(lat+60.5)<1.2 and b['west']<=-11.2<b['east']) or
-            (abs(lat+58)<1 and b['west']<=160<b['east'])):continue
-    f=vp.features([key],[],z,levels)[0]
-    candidates[key]=dict(x=x,y=y,width=width,lat=lat,lon=lon,bounds=b,terrain=f)
-for look in grid.LOOKS:
-    head=w.header(look)
-    meta=w.META[look]
-    def get(row):
-        key,j=row
-        v=candidates[key]
-        raw,tag=w.subset(meta['url'],head[v['y']+j]+v['x'],v['width'],meta['etag'])
-        assert len(raw)==v['width'] and tag==meta['etag']
-        return [float((t!=0).mean()) for t in np.array_split(np.frombuffer(raw,'u1'),8)]
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        data=list(pool.map(get,[(k,j) for k in candidates for j in (96,384,672)]))
-    for k,samples in zip(candidates,np.array(data).reshape(-1,3,8)):
-        candidates[k][look]=samples.mean(axis=0).round(4).tolist()
-emit('coverage.json',json.dumps(candidates).encode())
-print('VERIFIED mask only',len(candidates))
+assert not base.exists()
+print('VERIFIED baseline, next',plan['job'],flush=True)
+command('tools.survey','work','--id',job,'--download','--jobs','2')
+print('VERIFIED measurements',flush=True)
+command('tools.visual_review','prepare','--id',job)
+for board in sorted(folder.glob('*.png')):
+    emit(board.name,board.read_bytes())
+emit("notes.tsv",(folder/'notes.tsv').read_bytes())
+for receipt in (base,numeric,second):
+    evidence(receipt)
+print("VERIFIED anonymous boards")

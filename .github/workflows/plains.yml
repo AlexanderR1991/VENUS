@@ -22,4 +22,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: python -m pip install -q -r requirements-scan.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            cache
+            research/survey/runs/B260-160-*.json
+            research/review/runs/B260-160-*.json
+            research/review/runs/second/B260-160-*.json
+          key: plain-v1-B260-160-8ebeed49
       - run: python -u -m field.run

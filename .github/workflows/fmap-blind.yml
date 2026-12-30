@@ -7,6 +7,10 @@ permissions:
   contents: read
 jobs:
   measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     env:
@@ -30,5 +34,4 @@ jobs:
             research/review/runs/B192-104-*.json
             research/review/runs/second/B192-104-*.json
           key: venus-alignment-3c58a-v2
-          restore-keys: venus-alignment-3c58a-v1
-      - run: python -u -m field.run
+      - run: python -u -m field.run ${{ matrix.part }}

@@ -28,7 +28,9 @@ Im Explorer lässt sich unter den weiteren Ebenen **Frühere Messreihen** zuscha
 
 ## Welche Fläche lässt sich prüfen?
 
-Die 316 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 2.041.083 km² gültige Eingangsfläche. Für 288 Fenster wurden beide Richtungen angefordert. Der Rechtsblick fehlt in V052-016 bis V052-023, in V078-168 und V078-169, in den 42 Fenstern von V078-206 bis V078-247, in den 32 Fenstern von V079-000 bis V079-031, in V137-040 bis V137-047, V151-320 bis V151-327, V166-280 bis V166-287, V180-048 bis V180-055, V194-104 bis V194-111, V195-104 bis V195-111 sowie in V219-160 bis V219-167, V233-140 bis V233-143 und V209-104 bis V209-111. In den übrigen 136 Fenstern liegen rund 808.710 km² mit gültigen Messwerten in beiden Ansichten.
+Die 324 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 2.093.802 km² gültige Eingangsfläche. Für 296 Fenster wurden beide Richtungen angefordert. Der Rechtsblick fehlt in V052-016 bis V052-023, in V078-168 und V078-169, in den 42 Fenstern von V078-206 bis V078-247, in den 32 Fenstern von V079-000 bis V079-031, in V137-040 bis V137-047, V151-320 bis V151-327, V166-280 bis V166-287, V180-048 bis V180-055, V194-104 bis V194-111, V195-104 bis V195-111 sowie in V219-160 bis V219-167, V233-140 bis V233-143, V209-104 bis V209-111 und V298-016 bis V298-023. In den übrigen 136 Fenstern liegen rund 808.710 km² mit gültigen Messwerten in beiden Ansichten.
+
+Im [südlichen Polarstreifen](../survey/B298-016.md) sind vier Linksbilder vollständig. In V298-016, V298-017, V298-021 und V298-022 fehlen zusammen 64.967 Rasterpixel. Der [schwarze Streifen in V298-017](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A9dc83aa5&view=1&layers=visual#radar) unterbricht die Körnung des Radarbilds. Das spricht für eine Bildlücke. Das [Stereomosaik](../survey/B298-016-coverage.json) reicht nicht bis in diese Breiten. Die 52.719 km² kommen daher nur zur einseitig erfassten Fläche hinzu.
 
 Im [Hochland am Äquator](../survey/B153-016.md) liegen in allen acht Fenstern beide Blickrichtungen vor. Von 53.084 km² neuer Fläche lassen sich 52.133 km² direkt vergleichen. In [V153-022](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A56ebe929&view=1&layers=visual&pegel=700&centre=0.247885,-155.329355#radar) ist der Verlauf der schrägen Kette in beiden Bildern zu sehen. Für die einzelnen Glieder bleibt die Zuordnung offen.
 
@@ -38,10 +40,10 @@ Die Pyramidensuche braucht einen vollständigen Rand um den Mittelpunkt. Für ei
 
 | Seite | Rand je Seite | Mögliche Zentren, höchstens | Davon beidseitig, höchstens |
 | ---: | ---: | ---: | ---: |
-| 1,5 km | 21 px | 1.882.053 km² | 765.008 km² |
-| 3 km | 40 px | 1.741.383 km² | 718.764 km² |
-| 6 km | 77 px | 1.477.157 km² | 625.305 km² |
-| 12 km | 151 px | 999.532 km² | 433.024 km² |
+| 1,5 km | 21 px | 1.930.862 km² | 765.008 km² |
+| 3 km | 40 px | 1.786.460 km² | 718.764 km² |
+| 6 km | 77 px | 1.515.342 km² | 625.305 km² |
+| 12 km | 151 px | 1.025.409 km² | 433.024 km² |
 
 Die Werte sind geometrische Obergrenzen für Rasterzentren bei getrennter Auswertung der Fenster. Pro Fenster nehmen wir die kleinere Anzahl aus verbleibenden inneren Zellen und gültigen Zellen. Für beide Richtungen zählen nur gemeinsam gültige Zellen. Jede Zelle steht näherungsweise für 75 × 75 Meter. Die Lage interner Datenlücken ist in den Zählern unbekannt. Auch ihre Umgebung kann für die Prüfung entfallen. Der Detektor schlägt nur einen Teil aller denkbaren Positionen vor. Die Tabelle gibt weder die tatsächlich getestete Fläche noch eine Entdeckungsrate an.
 

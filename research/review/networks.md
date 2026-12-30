@@ -59,6 +59,10 @@ In zwei Gebieten gibt es im Vergleichssatz einen registrierten Rechtsblick. Jede
 
 In Adivar liegt die erste Verschiebung nur einen Knoten hinter der Sollstelle. In Maat Mons hängen die geschlossenen Formen stark von der Aufnahme ab. Der Wechsel der Blickrichtung kann die Helligkeit und sichtbare Lage von Hängen verändern. Als Nächstes sollten vorab festgelegte Verzweigungen zusammen mit den Richtungen ihrer Arme auf räumlich getrennten Bildpaaren geprüft werden. Keine der Zahlen belegt eine Straße.
 
+## Südpolarregion · B298-016
+
+[Acht neue Ansichten](../survey/B298-016-network.json) nach Abschluss beider anonymen Lesungen. 51 helle und 39 dunkle Verzweigungen, zwei geschlossene helle Flächen, kein benachbartes Paar. Die Flächen in V298-017 und V298-021 liegen auf körnigen Diagonalen. In V298-017 bleibt bei allen vier Startlagen einer 2 × 2-Mittelung am selben Ort keine geschlossene Fläche erhalten. Die Filterbreite in Metern verändert sich ebenfalls. [Beide Ausschnitte und die Maßstabsprobe](../survey/B298-016.md#zwei-geschlossene-linien) · [Linien im Atlas einblenden](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV298-021&view=1&layers=pyramid&pegel=370#radar).
+
 ## Wiederholen
 
 Mit Node und den Python-Paketen aus `requirements-scan.txt` im Hauptverzeichnis ausführen.

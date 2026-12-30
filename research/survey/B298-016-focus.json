@@ -1,0 +1,903 @@
+{
+  "job": "B298-016",
+  "source": "research/review/runs/second/B298-016-3b7d149fb4637e64.json",
+  "digest": "2a06ee08a04422c7271686c4e85d8e0f8d1fab5044c1cac4938f1f88d43f9efa",
+  "basis": "Je Fenster und Blick. focus ist die Mitte in Rasterkantenkoordinaten, fields nennt Art und Ursprung der 384er-Felder. Paare nach Zusammenlegung identischer Quadrate. Getrennte Quadrate können dieselbe Flanke zeigen.",
+  "addedAreaKm2": 0,
+  "size": 48,
+  "control": {
+    "input": "384 × 768, x < 192: DN 80, x ≥ 192: DN 150",
+    "originsY": [
+      0,
+      192,
+      384
+    ],
+    "focus": [
+      [
+        192,
+        24
+      ],
+      [
+        192,
+        216
+      ],
+      [
+        192,
+        408
+      ]
+    ],
+    "summary": {
+      "boards": 3,
+      "distinct": 3,
+      "repeated": 0,
+      "pairs": 3,
+      "intersecting": 0,
+      "disjoint": 3
+    }
+  },
+  "summary": {
+    "boards": 19,
+    "distinct": 16,
+    "repeated": 3,
+    "pairs": 18,
+    "intersecting": 0,
+    "disjoint": 18
+  },
+  "overlaps": [],
+  "records": [
+    {
+      "window": "V298-016",
+      "look": "Left",
+      "focus": [
+        174,
+        504
+      ],
+      "fields": [
+        [
+          "offset",
+          102,
+          384
+        ]
+      ],
+      "note": "Am Versatz liegt eine schräg durchlaufende Kette grober Einzelpunkte in sehr dunkler Umgebung."
+    },
+    {
+      "window": "V298-016",
+      "look": "Left",
+      "focus": [
+        1008,
+        480
+      ],
+      "fields": [
+        [
+          "unusual",
+          768,
+          384
+        ]
+      ],
+      "note": "Die schräge Spur im Extremfeld geht über eine gerade Helligkeitsstufe hinweg. Eine geschlossene Fläche fehlt."
+    },
+    {
+      "window": "V298-017",
+      "look": "Left",
+      "focus": [
+        1176,
+        216
+      ],
+      "fields": [
+        [
+          "baseline",
+          1152,
+          0
+        ]
+      ],
+      "note": "Am linken Rand teilt sich der helle Rücken in zwei Äste. Der obere verläuft nahezu parallel zur hellen Kante weiter oben."
+    },
+    {
+      "window": "V298-017",
+      "look": "Left",
+      "focus": [
+        1440,
+        672
+      ],
+      "fields": [
+        [
+          "unusual",
+          1080,
+          384
+        ]
+      ],
+      "note": "Unten rechts schneidet ein abrupt beginnender, grobkörniger Keil das Feld. Seine Spitze liegt auf einer waagerechten Grenze."
+    },
+    {
+      "window": "V298-018",
+      "look": "Left",
+      "focus": [
+        24,
+        744
+      ],
+      "fields": [
+        [
+          "unusual",
+          0,
+          384
+        ]
+      ],
+      "note": "An der unteren linken Ecke beginnt ein schwarzer Streifen mit gezacktem Rand. Zwei körnige Diagonalen darüber haben fast dieselbe Richtung."
+    },
+    {
+      "window": "V298-019",
+      "look": "Left",
+      "focus": [
+        1488,
+        552
+      ],
+      "fields": [
+        [
+          "unusual",
+          1152,
+          192
+        ]
+      ],
+      "note": "Am unteren Rand laufen mehrere bogenförmige helle Linien in die Ecke. Eine kleine dunkle Kerbe bleibt offen."
+    },
+    {
+      "window": "V298-020",
+      "look": "Left",
+      "focus": [
+        1128,
+        168
+      ],
+      "fields": [
+        [
+          "offset",
+          960,
+          0
+        ],
+        [
+          "unusual",
+          960,
+          0
+        ]
+      ],
+      "note": "Hell und dunkel liegen entlang der geknickten mittleren Rippe eng nebeneinander. Das Extremfeld wiederholt genau den Ausschnitt des Versatzes. Die steilen Ränder sind unterschiedlich weit voneinander entfernt."
+    },
+    {
+      "window": "V298-020",
+      "look": "Left",
+      "focus": [
+        1512,
+        96
+      ],
+      "fields": [
+        [
+          "baseline",
+          1152,
+          0
+        ]
+      ],
+      "note": "Im markierten Randfeld endet eine dunkle Zunge. Eine körnige Diagonale kreuzt die gebogenen Rippen darunter."
+    },
+    {
+      "window": "V298-021",
+      "look": "Left",
+      "focus": [
+        216,
+        288
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          0
+        ],
+        [
+          "unusual",
+          192,
+          0
+        ]
+      ],
+      "note": "Ein heller Fleck am linken Rand liegt in einer Reihe steiler, leicht geschwungener Bänder. Rechts unten sticht ein scharf endender Keil heraus. Die Extremtafel trifft denselben Fleck. Der Keil folgt einer der beiden schrägen Spuren durch das Feld."
+    },
+    {
+      "window": "V298-022",
+      "look": "Left",
+      "focus": [
+        240,
+        48
+      ],
+      "fields": [
+        [
+          "unusual",
+          0,
+          0
+        ]
+      ],
+      "note": "Ein heller Quersteg verläuft schräg durch zwei dunkle Rinnen und bricht vor der nächsten ab. Die Seiten sind leicht geschwungen."
+    },
+    {
+      "window": "V298-022",
+      "look": "Left",
+      "focus": [
+        408,
+        408
+      ],
+      "fields": [
+        [
+          "offset",
+          216,
+          384
+        ]
+      ],
+      "note": "Die helle Kante am oberen Rand gehört zu einer Folge fast senkrechter Rippen mit unterschiedlich breiten dunklen Zwischenräumen."
+    },
+    {
+      "window": "V298-022",
+      "look": "Left",
+      "focus": [
+        888,
+        456
+      ],
+      "fields": [
+        [
+          "offset",
+          576,
+          384
+        ]
+      ],
+      "note": "Der helle Punkt oben rechts sitzt unter einer dunklen Stelle. Ein weiteres Paar weiter unten hat dieselbe Richtung."
+    },
+    {
+      "window": "V298-022",
+      "look": "Left",
+      "focus": [
+        984,
+        408
+      ],
+      "fields": [
+        [
+          "offset",
+          768,
+          192
+        ],
+        [
+          "offset",
+          960,
+          384
+        ]
+      ],
+      "note": "Durch den Versatz stehen jetzt beide Hell-Dunkel-Paare im Bildzentrum. Die größere dunkle Fläche reicht nach rechts oben. Oben links angeschnitten liegt der helle Teil des größeren Paares. Weiter unten treffen mehrere schräge Rillen auf einen fast senkrechten Rücken."
+    },
+    {
+      "window": "V298-022",
+      "look": "Left",
+      "focus": [
+        1008,
+        360
+      ],
+      "fields": [
+        [
+          "recovered",
+          768,
+          0
+        ]
+      ],
+      "note": "Die nachgeholte Tafel zeigt die dunkle Hälfte des Paares am unteren Rand. Zwei schnurgerade dünne Spuren laufen weit darüber quer zu den Rippen."
+    },
+    {
+      "window": "V298-022",
+      "look": "Left",
+      "focus": [
+        1200,
+        48
+      ],
+      "fields": [
+        [
+          "offset",
+          960,
+          0
+        ]
+      ],
+      "note": "Die Tafel zeigt zwei weitere rundliche dunkle Flächen mit hellem Saum links unten. Eine dünne scharfe Spur kreuzt die obere."
+    },
+    {
+      "window": "V298-023",
+      "look": "Left",
+      "focus": [
+        480,
+        48
+      ],
+      "fields": [
+        [
+          "unusual",
+          384,
+          0
+        ]
+      ],
+      "note": "Zwei benachbarte steile Linien fächern sich nach unten auf. Die dunkle Stelle oben geht ohne geraden Abschluss in das gekörnte Feld über."
+    }
+  ],
+  "boundaries": {
+    "exploratory": true,
+    "filterPx": [
+      3,
+      7,
+      15
+    ],
+    "percentile": [
+      25,
+      50,
+      75
+    ],
+    "method": "Nach Sichtung gewählt. box umfasst alle zugehörigen Felder, rechts und unten exklusiv. Zeilen nach Medianfilter, Spalten nach Perzentil der gefilterten Werte. Eine Zelle unter der Schwelle gehört zum Saum, wenn mindestens einer ihrer vier direkten Nachbarn die Schwelle erreicht oder übersteigt. shared zählt die über Kante oder Ecke verbundenen Säume, die beide Quadrate treffen. null bei Datenlücken. Auch Rauschen und Verzweigungen können Säume verbinden.",
+    "pairs": [
+      {
+        "window": "V298-016",
+        "look": "Left",
+        "a": [
+          174,
+          504
+        ],
+        "b": [
+          1008,
+          480
+        ],
+        "box": [
+          102,
+          384,
+          1152,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V298-017",
+        "look": "Left",
+        "a": [
+          1176,
+          216
+        ],
+        "b": [
+          1440,
+          672
+        ],
+        "box": [
+          1080,
+          0,
+          1536,
+          768
+        ],
+        "shared": null
+      },
+      {
+        "window": "V298-020",
+        "look": "Left",
+        "a": [
+          1128,
+          168
+        ],
+        "b": [
+          1512,
+          96
+        ],
+        "box": [
+          960,
+          0,
+          1536,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          240,
+          48
+        ],
+        "b": [
+          408,
+          408
+        ],
+        "box": [
+          0,
+          0,
+          600,
+          768
+        ],
+        "shared": null
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          240,
+          48
+        ],
+        "b": [
+          888,
+          456
+        ],
+        "box": [
+          0,
+          0,
+          960,
+          768
+        ],
+        "shared": null
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          240,
+          48
+        ],
+        "b": [
+          984,
+          408
+        ],
+        "box": [
+          0,
+          0,
+          1344,
+          768
+        ],
+        "shared": null
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          240,
+          48
+        ],
+        "b": [
+          1008,
+          360
+        ],
+        "box": [
+          0,
+          0,
+          1152,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          240,
+          48
+        ],
+        "b": [
+          1200,
+          48
+        ],
+        "box": [
+          0,
+          0,
+          1344,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          408,
+          408
+        ],
+        "b": [
+          888,
+          456
+        ],
+        "box": [
+          216,
+          384,
+          960,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          408,
+          408
+        ],
+        "b": [
+          984,
+          408
+        ],
+        "box": [
+          216,
+          192,
+          1344,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          408,
+          408
+        ],
+        "b": [
+          1008,
+          360
+        ],
+        "box": [
+          216,
+          0,
+          1152,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          408,
+          408
+        ],
+        "b": [
+          1200,
+          48
+        ],
+        "box": [
+          216,
+          0,
+          1344,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          888,
+          456
+        ],
+        "b": [
+          984,
+          408
+        ],
+        "box": [
+          576,
+          192,
+          1344,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          888,
+          456
+        ],
+        "b": [
+          1008,
+          360
+        ],
+        "box": [
+          576,
+          0,
+          1152,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          888,
+          456
+        ],
+        "b": [
+          1200,
+          48
+        ],
+        "box": [
+          576,
+          0,
+          1344,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          984,
+          408
+        ],
+        "b": [
+          1008,
+          360
+        ],
+        "box": [
+          768,
+          0,
+          1344,
+          768
+        ],
+        "shared": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          984,
+          408
+        ],
+        "b": [
+          1200,
+          48
+        ],
+        "box": [
+          768,
+          0,
+          1344,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V298-022",
+        "look": "Left",
+        "a": [
+          1008,
+          360
+        ],
+        "b": [
+          1200,
+          48
+        ],
+        "box": [
+          768,
+          0,
+          1344,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "reader": "OpenAI ChatGPT · Detailtafeln nach der anonymen Erstlesung"
+}

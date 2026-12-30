@@ -1,0 +1,10 @@
+{
+  "id": "124-gaps-017",
+  "window": "V298-017",
+  "channel": "visual",
+  "source": "research/review/runs/B298-016-3361b4008074b2fa.json",
+  "control": "research/survey/B298-016-readings.json",
+  "note": "Beide Lesungen markieren dieselben sieben Ansichten. Fünf Paare gültiger Ausschnitte überlappen. In zwei Fenstern liegen die Marken beider Lesungen in Radar-Ausfällen.",
+  "limit": "Zwei übereinstimmende Alarme können auf denselben Bildfehler zurückgehen. Der unabhängige Gegenblick fehlt in diesem Streifen.",
+  "nextTest": "Beim nächsten Lauf sowohl die Gültigkeit an beiden Marken als auch den gültigen Flächenanteil in jedem gemeinsamen Ausschnitt angeben."
+}

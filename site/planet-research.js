@@ -112,6 +112,7 @@ function researchRecords(data, lang, images, hydro) {
           box.append(link);
         }
         if (isHighland153(id)) highlandProfile(box, id);
+        if (isPolar298(id)) polarProfile(box, id);
         return;
       }
       const scale = fmt(row.side)+" km";
@@ -140,6 +141,7 @@ function researchRecords(data, lang, images, hydro) {
       box.append(links(...refs));
       if (isNorthernStrip(id)) northernProfile(box, id);
       if (isHighland153(id)) highlandProfile(box, id);
+      if (isPolar298(id)) polarProfile(box, id);
       if (row.id === "V166-287-pyramid") {
         dryTemplate(box);
         dryProfile(box,id);
@@ -342,6 +344,7 @@ function researchRecords(data, lang, images, hydro) {
         }
         if (isNorthernStrip(id)) northernProfile(box, id);
         if (isHighland153(id)) highlandProfile(box, id);
+        if (isPolar298(id)) polarProfile(box, id);
         if (/^V166-28[0-7]$/.test(id)) {
           if (id === "V166-287") dryTemplate(box);
           dryProfile(box,id);
@@ -1500,11 +1503,100 @@ function researchRecords(data, lang, images, hydro) {
       links(["survey/B052-016-dark.json",t("Sechs Formen im Vergleich","Compare six shapes")]));
   }
 
+  function isPolar298(id) {
+    return /^V298-0(1[6-9]|2[0-3])(?:-[LR]\d*)?$/.test(id);
+  }
+
+  function polarProfile(box, id) {
+    waterComparison(box, id.slice(0, 8));
+    const detail = node("details", "", "second-reading polar-cells");
+    detail.append(node("summary", t("Zwei geschlossene Linien im Radarbild", "Two closed outlines in the radar image")),
+      node("p", t("Links V298-017, rechts V298-021. Die Bildmitten liegen auf schrägen, stark gekörnten Bändern. Jeder Ausschnitt zeigt 7,2 × 7,2 km.",
+        "V298-017 on the left, V298-021 on the right. Both centres lie on grainy diagonal bands. Each panel spans 7.2 × 7.2 km.")));
+    const photo = node("img"), source = "media/radar/B298-016-cells.svg";
+    photo.src = source;
+    photo.alt = t("Zwei körnige Radarstreifen mit je einer kleinen geschlossenen Kontur in der Mitte.",
+      "Two grainy radar strips, each with a small closed outline at its centre.");
+    photo.width = 776;
+    photo.height = 384;
+    const tools = node("div", "", "radar-tools");
+    const toggle = node("button", t("Helle Linien nachzeichnen", "Trace bright lines"));
+    toggle.type = "button";
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.onclick = () => {
+      const on = toggle.getAttribute("aria-pressed") !== "true";
+      toggle.setAttribute("aria-pressed", String(on));
+      photo.src = source+(on ? "#lines" : "");
+    };
+    tools.append(toggle);
+    const gallery = node("a", t("Linkes Bild in der Galerie öffnen ↗", "Open the left image in the gallery ↗"));
+    gallery.href = t("aufnahmen.html", "images.html")+"?image=9dc83aa5e5a0d89c&net=1";
+    detail.append(photo, tools, node("p", t(
+      "Die hellen Linien umschließen links 59, rechts 51 Bildpunkte. Keine Fläche teilt sich einen längeren Rand mit einer zweiten. Bei gröberer Auflösung öffnet sich die linke Kontur in allen vier getesteten Rasterlagen. In der verkleinerten Galerie können die Linien deshalb anders aussehen.",
+      "Bright lines enclose 59 pixels on the left and 51 on the right. Neither shares a long edge with a second cell. At coarser resolution the left outline opens in all four grid positions tested. The smaller gallery preview may show different lines.")), gallery);
+    box.append(detail);
+    box.append(links(["survey/B298-016.md", t("Bericht zur Südpolarregion", "South polar report (German)")],
+      ["survey/B298-016-water.json", t("Höhen und Stichprobe", "Elevations and samples")],
+      ["survey/B298-016-controls.json", t("Punktgitter", "Point grids")],
+      ["survey/B298-016-network.json", t("Netzsuche im Originalraster", "Network in the original grid")]));
+  }
+
+  function polarRim(panel) {
+    // Direct 3 × 3 samples projected from the eight windows to registered GTDR indices.
+    const probes = [516,527,537,548,559,569,580,591,601,612,623,633,
+      644,655,665,676,687,697,708,719,729,740,750,761];
+    const get = (r,c) => hydro.z[2048*r+c];
+    const sample = [959,960,961].flatMap(r => probes.map(c => get(r,c)));
+    const block = node("div", "", "polar-rim");
+    const result = node("p", "", "polar-sample");
+    result.setAttribute("aria-live","polite");
+    block.append(result, node("strong", t("V298-021 · Am Südrand", "V298-021 · Southern edge")),
+      node("p", t("Vergleiche zehn Höhen in Metern mit ihren Nachbarn direkt südlich der Suchgrenze. Der weiße Rahmen in der Zahlenreihe markiert eine Stichprobe.",
+        "Compare ten elevations in metres with their neighbours just south of the survey boundary. The white frame in the row of numbers marks a direct sample."), "quiet"));
+    const rows = [961,962].map((r, index) => {
+      const row = node("div", "", "polar-row");
+      const heading = node("div", "", "polar-title");
+      const name = index ? t("Außerhalb", "Outside") : t("Im Suchstreifen", "Inside strip");
+      const count = node("span");
+      heading.append(node("span", name), count);
+      block.append(heading, row);
+      const cells = Array.from({length:10}, (_,i) => {
+        const col = 679+i, h = get(r,col), probe = !index && probes.includes(col);
+        const item = node("span", h === -32768 ? "—" : String(h), probe ? "polar-probe" : "");
+        row.append(item);
+        return {item, h, probe};
+      });
+      return isDry => {
+        let n = 0, valid = 0;
+        for (const {item, h, probe} of cells) {
+          const missing = h === -32768;
+          valid += !missing;
+          n += isDry(h);
+          item.dataset.state = missing ? "gap" : isDry(h) ? "dry" : "wet";
+          const state = missing ? t("Datenlücke", "Missing") :
+            fmt(h)+" m · "+(isDry(h) ? "Land" : t("Wasser","Water"));
+          item.title = state+(probe ? t(" · Stichprobe", " · Sample") : "");
+          item.setAttribute("aria-label", item.title);
+        }
+        count.textContent = n+" / "+valid+t(" trocken"," dry");
+      };
+    });
+    panel.append(block);
+    return level => {
+      const isDry = h => h !== -32768 && (level === null || h >= level);
+      result.textContent = t("Trocken in der Stichprobe · ", "Dry in the direct sample · ")+
+        sample.filter(isDry).length+" / "+sample.filter(h => h !== -32768).length+
+        (level === null ? "" : t(" · Modellpegel ", " · Model level ")+fmt(Math.round(level*10)/10)+" m");
+      rows.forEach(update => update(isDry));
+    };
+  }
+
   function isHighland153(id) {
     return /^V153-0(1[6-9]|2[0-3])(?:-[LR]\d*)?$/.test(id);
   }
 
   function highlandTerms(id) {
+    if (isPolar298(id)) return t(" B298-016 Südpol Wasser Land Südrand Netz", " B298-016 South pole water land rim network");
     return isHighland153(id) ? t(" B153-016 Äquator Hochland Höhenprofil Wasser Land Stichprobe Gitter",
       " B153-016 equator highland elevation profile water land probe grid") : "";
   }
@@ -1644,6 +1736,7 @@ function researchRecords(data, lang, images, hydro) {
   function waterComparison(box, windowId) {
     if (!hydro) return;
     const northern = isNorthernStrip(windowId);
+    const polar = isPolar298(windowId);
     // GTDR centres for B153-016. The probe and the neighbouring maximum both lie in the south row.
     const highland = isHighland153(windowId) ? {
       firstColumn:99, topM:5700, edges:[0,6,13,19,25,31,38,44,50],
@@ -1672,6 +1765,8 @@ function researchRecords(data, lang, images, hydro) {
         ["B194-104", 636, 697, 53, t("Modellküste", "Model coast")]);
     }
     if (northern) data.unshift(["B052-016", 195, 175, 87, t("Norden", "North"), 4]);
+    if (polar) data.splice(0, data.length, ["B298-016", 959, 511, 256, t("Südpolregion", "South polar region")],
+      ["B153-016", 509, 99, 50, t("Äquator", "Equator")]);
     if (highland) data.splice(0, data.length,
       ["B153-016", 509, highland.firstColumn, 50, t("Äquator", "Equator")],
       ["B166-280", 549, 1750, 50, t("Hochland", "Highland")],
@@ -1694,7 +1789,7 @@ function researchRecords(data, lang, images, hydro) {
     const group = t("Wassermenge am Globus einstellen", "Set water on the globe");
     buttons.setAttribute("role", "group");
     buttons.setAttribute("aria-label", group);
-    const steps = highland ? [0, 50, 100, 310, 500, 640, 700] : northern ? [40, 50, 100, 310, 320, 500, 700] : control ? [90, 100, 110, 120, 300, 310, 320] : coast ? [0, 100, 110, 300, 310, 320, 700] : [0, 100, 300, 310, 320, 500, 700];
+    const steps = polar ? [0, 80, 310, 340, 370, 380, 700] : highland ? [0, 50, 100, 310, 500, 640, 700] : northern ? [40, 50, 100, 310, 320, 500, 700] : control ? [90, 100, 110, 120, 300, 310, 320] : coast ? [0, 100, 110, 300, 310, 320, 700] : [0, 100, 300, 310, 320, 500, 700];
     const options = steps.map(depth => {
       const btn = node("button", depth+" m");
       btn.type = "button";
@@ -1719,6 +1814,7 @@ function researchRecords(data, lang, images, hydro) {
       const heights = Array.from({length:rows*width}, (_, i) =>
         hydro.z[2048*(y+Math.floor(i/width))+x+i%width]);
       if ((coast || control || northern) && job === data[0][0]) transect = coastContacts(panel, control, northern);
+      if (polar && job === data[0][0]) transect = polarRim(panel);
       if (equator && job === data[0][0]) transect = equatorEdge(panel);
       if ((relief || highland) && job === data[0][0])
         transect = reliefTransect(panel, windowId, heights, highland || undefined);
@@ -1760,7 +1856,9 @@ function researchRecords(data, lang, images, hydro) {
               "About "+Math.round(minimum-level)+" m above the water level."));
       };
     }
-    panel.append(note, node("p", highland ? t(
+    panel.append(note, node("p", polar ? t(
+      "Bei 340 m liegen alle 72 Stichproben unter dem Modellpegel, sechs der 768 Zellmitten bleiben noch trocken. Bei 380 m verschwindet die letzte trockene Stelle aus dem Streifen. Südlich davon ragen weitere Höhen aus dem Wasser.",
+      "At 340 m all 72 samples are below the model waterline, while six of the 768 cell centres remain dry. At 380 m the last dry spot disappears from the strip. Higher terrain still emerges just south of it.") : highland ? t(
       "Bei 700 m globaler Wasserschicht liegen alle 150 Zellmitten im Äquatorprofil noch über dem Pegel. Im Nordprofil B052-016 sind schon bei 640 m alle 348 Zellmitten unter Wasser.",
       "With 700 m of global water, all 150 cell centres in the equatorial strip remain above the waterline. In the northern strip B052-016 all 348 centres are submerged at 640 m.") : northern ? t(
       "Bei 40 m liegen alle 348 Zellmitten über dem Pegel. Bei 50 m wechseln zuerst zwei Nachbarn auf 100 und 113 m Höhe in V052-022. Im Hochland B166-280 bleiben selbst bei 700 m alle Zellmitten trocken.",
@@ -2206,6 +2304,7 @@ function researchRecords(data, lang, images, hydro) {
       }
       if (isNorthernStrip(row.window)) northernProfile(box, row.window);
       if (isHighland153(row.window)) highlandProfile(box, row.window);
+      if (isPolar298(row.window)) polarProfile(box, row.window);
       if (row.source === "review/runs/visual/B166-280-eb38a0bf35b6cd13.json") {
         dryProfile(box, row.window);
         refs.push(["survey/B166-280-marks.json", t("Abstände zum Feinmaximum", "Distances to the local maximum")],

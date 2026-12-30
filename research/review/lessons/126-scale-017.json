@@ -1,0 +1,10 @@
+{
+  "id": "126-scale-017",
+  "window": "V298-017",
+  "channel": "visual",
+  "source": "research/review/runs/B298-016-3361b4008074b2fa.json",
+  "control": "research/survey/B298-016-scale.json",
+  "note": "In V298-017 schließt sich eine helle Linie um 59 Pixel. Nach Mittelung über zwei mal zwei Pixel gibt es dort in keiner der vier Rasterlagen mehr eine geschlossene Linie, auch unterhalb der Mindestfläche.",
+  "limit": "Das grobe Raster vervierfacht die Mindestfläche in Quadratmetern. Auch die räumliche Reichweite des Filters ändert sich. Alle Varianten beruhen auf demselben Radarbild.",
+  "nextTest": "Bei der nächsten geschlossenen Linie die Mindestfläche und die Glättung zusätzlich in Metern abgleichen. Vorher festlegen, wie viel der ursprünglichen Fläche in beiden Blicken überlappen muss."
+}

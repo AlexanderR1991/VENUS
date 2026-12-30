@@ -1,0 +1,10 @@
+{
+  "id": "123-rim-021",
+  "window": "V298-021",
+  "channel": "water",
+  "source": "research/review/runs/B298-016-3361b4008074b2fa.json",
+  "control": "research/survey/B298-016-water.json",
+  "note": "Bei 340 m globaler Wasserschicht liegen alle 72 Proben unter dem Modellpegel. Sechs von 768 Zellmitten bleiben trocken. Bei 380 m bleiben unmittelbar südlich des Streifens noch sechs von zehn Nachbarn darüber.",
+  "limit": "Eine Stichprobe verfehlt kleine Höhen. Auch das vollständige Fenster kann einen zusammenhängenden Rücken am Rand abschneiden.",
+  "nextTest": "Vor dem nächsten Lauf die letzte trockene Zellgruppe mit ihren acht Nachbarn verfolgen. Prüfen, wie weit sie sich außerhalb des Streifens fortsetzt."
+}

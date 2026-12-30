@@ -17,6 +17,7 @@ Die sieben bekannten Linksbilder dienen zur Entwicklung. Anschließend haben wir
 | [B166-280, 8 Ansichten](../review/runs/predict/B166-280-cbab2038eba78373.json) | 1.460 | 5 | 0 | 5 | 11 | 11 |
 | [B052-016, 8 Ansichten](../review/runs/predict/B052-016-cbab2038eba78373.json) | 3.908 | 41 | 2 | 43 | 50 | 51 |
 | [B153-016, 16 Ansichten](../review/runs/predict/B153-016-cbab2038eba78373.json) | 6.255 | 43 | 3 | 46 | 61 | 53 |
+| [B298-016, 8 Ansichten](../review/runs/predict/B298-016-cbab2038eba78373.json) | 781 | 3 | 0 | 3 | 1 | 1 |
 
 In B161-232 steht ein Kontrollwert fast gleichauf. Von 33 angezeigten Beispielen hatten 31 einen prüfbaren Gegenblick. Keines davon erreicht dort acht Punkte, auch bei getauschter Helligkeit. Für zwei fehlen gültige Rasterwerte. Eine höhere Fundrate oder eine künstliche Herkunft lässt sich daraus nicht ableiten. Die beiden Bildbeispiele wurden nach Sichtung der Messwerte ausgewählt.
 
@@ -25,6 +26,10 @@ In [B166-280](../survey/B166-280.md) lagen die anonymen Notizen bereits vor, als
 In [B052-016](../survey/B052-016.md) treffen zwei dunkle Raster alle neun Stellen. Nur fünf und drei Punkte sitzen exakt. [Verschiebe die Reihe in V052-023](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV052-023&view=1&layers=pyramid#radar). Hier sinkt die Zahl auf sechs oder sieben. Im ganzen Paket liefern beide Verschiebungen dennoch je zwei vollständige Raster. Die [getrennten Kontrollen](../survey/B052-016-controls.json) zählen helle und dunkle Muster. Wie viele davon teilen Punkte miteinander?
 
 In [B153-016](../survey/B153-016.md) erreichen drei dunkle Raster neun Punkte. Zwei davon liegen in V153-023 im Linksblick. Nur drei ihrer neun Sollpositionen sind identisch. Mit einem Pixel Toleranz pro Achse stützen dieselben neun dunklen Punkte beide Raster. Über alle drei Varianten lassen sich 129 von 131 ausgewählten Beispielen im Gegenblick prüfen. Keines erreicht dort acht Punkte, auch bei umgekehrter Helligkeit. [Überlappungen und Gegenproben](../survey/B153-016-controls.json) · [Schnittmengen mit `--pairs` nachprüfen](../survey/B153-016-controls.py)
+
+In [B298-016](../survey/B298-016.md) erreichen zwei helle Raster in V298-016 und ein dunkles in V298-023 je acht Punkte. Nur vier, vier und drei Punkte sitzen exakt. Bei diesen drei Rastern trifft die verschobene letzte Reihe in beiden Richtungen jeweils keinen Punkt. An anderen Orten erreichen die Kontrollen ebenfalls acht Punkte, einmal in V298-017 und einmal in V298-019. Für alle fünf Lagen fehlt der reguläre Gegenblick.
+
+Die [Zusatzprüfung](../survey/B298-016-controls.json) gruppiert vollständige Raster vor der Auswahl der Beispiele. Pro Bild, Helligkeitsrichtung und Variante zählt dieselbe Menge möglicher Stützpunkte nur einmal. Für den Gegenblick gilt die Lage mit den meisten exakten Quellpunkten, bei Gleichstand die erste in der Suchreihenfolge. In allen drei Varianten blieb der neunte Punkt aus. Die [Gruppierung](../survey/B298-016-controls.py) muss deshalb in einem weiteren Gebiet mit vollständigen Rastern geprüft werden.
 
 ## Welche Punkte zählen?
 

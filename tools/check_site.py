@@ -283,6 +283,23 @@ def check_gallery(p, w, lang):
         crop.select_option(label="V079-021 · L · 1152, 0")
         expect(repeated).to_contain_text("2-mal" if de else "2 times")
         expect(panel.locator(".look-focus")).to_have_attribute("style", shared)
+        # A patch can share its origin with another test. Restore its kind, look and gallery filters.
+        item=next(i for i in detail["items"] if i["kind"]=="unusual" and i["id"]=="V079-021")
+        target=sides[item["id"],item["look"]]
+        key=".".join(str(item[k]) for k in ("id","look","x","y","kind"))
+        assert p.goto(base+gallery+"?run="+target["job"]+"&patch="+key).ok
+        expect(group).to_have_value("unusual")
+        expect(crop.locator("option:checked")).to_have_text(
+            f'{item["id"]} · {item["look"][0]} · {item["x"]}, {item["y"]}')
+        expect(panel.locator(".look-result img")).to_have_attribute("src",target["image"])
+        other="Right" if item["look"]=="Left" else "Left"
+        expect(panel.locator(".look-links button")).to_have_count(int((item["id"],other) in sides))
+        direct=panel.locator(".patch-link")
+        expect(direct).to_have_text("Link zum Ausschnitt" if de else "Link to patch")
+        p.locator("#run").select_option("latest")
+        suffix="?run=latest&patch="+key+"#second-look"
+        expect(direct).to_have_attribute("href",suffix)
+        expect(p.locator("#language")).to_have_attribute("href",("images.html" if de else "aufnahmen.html")+suffix)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
     print("Radar methods and gallery", lang, w, len(rows), flush=True)
 
@@ -1041,11 +1058,39 @@ def check_visual(p, w, de):
         code = row["id"]
         if code in checks:
             assert checks[code]["window"] == row["window"] and checks[code]["look"] == row["look"]
+            expect(panel.locator('a[href$="/survey/B079-016-third.md"]')).to_have_count(1)
+            page = "aufnahmen.html" if de else "images.html"
+            target = panel.locator("a.patch-link").get_attribute("href")
+            assert target.startswith(page + "?run=B079-016&patch=" + row["window"] + "." + row["look"] + ".")
+            assert target.endswith(".unusual#second-look")
             expect(panel.locator('a[href$="/survey/B079-016.md"]')).to_have_count(1)
             expect(panel.locator('a[href$="/survey/B079-016-offsets.json"]')).to_have_count(1)
             if code == "7dade4b0":
                 check_priority(p, "visual:"+code)
                 check_corona(panel, de)
+                third = panel.locator("details:has(img[src$='B079-016-corona.svg'])")
+                third.locator("summary").click()
+                facts = read(Path("research/survey/B079-016-strip.json"))
+                assert target.endswith("V079-022.Left.1152.0.unusual#second-look")
+                photo = third.locator(".stereo-window img")
+                expect(photo).to_have_attribute("src", facts["image"])
+                assert photo.evaluate("async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}") == [1536,384]
+                layer = third.locator(".stereo-window svg")
+                expect(layer).to_have_attribute("viewBox", "0 0 1536 384")
+                button = third.locator(".radar-tools button")
+                expect(layer).to_be_hidden()
+                button.click()
+                expect(layer).to_be_visible()
+                expect(button).to_have_attribute("aria-pressed", "true")
+                for i, label in enumerate(["reference","sight"]):
+                    mark = layer.locator("circle").nth(i)
+                    for attr, pos in zip(["cx","cy"], facts[label]["xy"]):
+                        assert abs(float(mark.get_attribute(attr))-pos/2) < .001
+                radius = float(layer.locator("circle").first.get_attribute("r"))
+                assert radius*2*facts["stepKm"] == facts["reference"]["radiusKm"]
+                button.click()
+                expect(layer).to_be_hidden()
+                third.locator("summary").click()
             assert p.evaluate("document.documentElement.scrollWidth") <= w
         if row["source"].endswith("/B079-008-eb38a0bf35b6cd13.json"):
             expect(panel.locator('a[href$="/survey/B079-008.md"]')).to_have_count(1)
@@ -1273,9 +1318,12 @@ def check_expedition(p,w,de):
         scores = p.locator("#research-panel .stats strong").all_text_contents()
         assert ("—" in scores) == (finding["opposite"] is None)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
-    for batch in ("B079-000","B079-008","B079-016"):
+    for batch, proof in (("B079-000","refine"), ("B079-008","refine"),
+                         ("B079-016","refine"), ("B079-016","strip")):
         p.locator("#open-filters").click()
-        refinement = read(Path(f"research/survey/{batch}-refine.json"))
+        refinement = read(Path(f"research/survey/{batch}-{proof}.json"))
+        if proof == "strip":
+            refinement = refinement["tiedRefinement"]
         key = "pyramid:"+refinement["id"]
         p.locator("#atlas-search").fill(key)
         p.locator(f'.atlas-result[data-key="{key}"] button').click()
@@ -1283,7 +1331,7 @@ def check_expedition(p,w,de):
         u, v = refinement["origin"]
         panel = p.locator("#research-panel")
         expect(panel.locator(".stereo-window img")).to_have_attribute("src", refinement["image"])
-        expect(panel.locator(f'a[href$="/survey/{batch}-refine.json"]')).to_have_count(1)
+        expect(panel.locator(f'a[href$="/survey/{batch}-{proof}.json"]')).to_have_count(1)
         check_samples(panel, [(best["x"]-u, best["y"]-v)], best["side_px"], best["deg"])
         assert p.evaluate("document.documentElement.scrollWidth") <= w
     for key, name, size in (("pyramid:V079-015", "angles", [768,384]),

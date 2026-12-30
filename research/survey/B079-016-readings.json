@@ -1,0 +1,177 @@
+{
+  "job": "B079-016",
+  "addedAreaKm2": 0,
+  "stepKm": 0.075,
+  "sources": [
+    {
+      "source": "research/review/runs/visual/B079-016-eb38a0bf35b6cd13.json",
+      "digest": "890afd0c9aae73d3eefa7e37a55e2b2c04b4a4668c18d96cde793ca717b939be"
+    },
+    {
+      "source": "research/survey/B079-016-second.json",
+      "digest": "a07820b2908c5623d13dba80e6da282a2a09905716112858bea4e0944936295b"
+    },
+    {
+      "source": "research/survey/B079-016-third.json",
+      "digest": "72c0d673a92af13198cf4a4b5bb3e244a87b16d32f73044fe7e06d68b13750df"
+    }
+  ],
+  "records": [
+    {
+      "id": "V079-016",
+      "picks": [
+        [
+          969,
+          706
+        ],
+        [
+          964,
+          705
+        ],
+        [
+          969,
+          706
+        ]
+      ],
+      "distanceKmToThird": [
+        0,
+        0.38243
+      ]
+    },
+    {
+      "id": "V079-017",
+      "picks": [
+        null,
+        null,
+        null
+      ],
+      "distanceKmToThird": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "V079-018",
+      "picks": [
+        [
+          1128,
+          269
+        ],
+        [
+          1183,
+          188
+        ],
+        [
+          678,
+          427
+        ]
+      ],
+      "distanceKmToThird": [
+        35.76989,
+        41.90252
+      ]
+    },
+    {
+      "id": "V079-019",
+      "picks": [
+        [
+          1193,
+          227
+        ],
+        [
+          1180,
+          229
+        ],
+        [
+          1193,
+          296
+        ]
+      ],
+      "distanceKmToThird": [
+        5.175,
+        5.11872
+      ]
+    },
+    {
+      "id": "V079-020",
+      "picks": [
+        [
+          388,
+          381
+        ],
+        [
+          388,
+          337
+        ],
+        [
+          388,
+          308
+        ]
+      ],
+      "distanceKmToThird": [
+        5.475,
+        2.175
+      ]
+    },
+    {
+      "id": "V079-021",
+      "picks": [
+        [
+          749,
+          90
+        ],
+        [
+          749,
+          46
+        ],
+        [
+          749,
+          87
+        ]
+      ],
+      "distanceKmToThird": [
+        0.225,
+        3.075
+      ]
+    },
+    {
+      "id": "V079-022",
+      "picks": [
+        [
+          749,
+          608
+        ],
+        [
+          749,
+          604
+        ],
+        [
+          748,
+          606
+        ]
+      ],
+      "distanceKmToThird": [
+        0.16771,
+        0.16771
+      ]
+    },
+    {
+      "id": "V079-023",
+      "picks": [
+        [
+          227,
+          311
+        ],
+        null,
+        [
+          227,
+          320
+        ]
+      ],
+      "distanceKmToThird": [
+        0.675,
+        null
+      ]
+    }
+  ]
+}

@@ -313,6 +313,20 @@ function researchRecords(data, lang, images) {
           box.append(a);
         }
         if (/^V079-0(?:1[6-9]|2[0-3])(?:-|$)/.test(id)) {
+          if (id === "V079-022") {
+            const link = node("a"), image = node("img");
+            link.href = image.src = "media/radar/B079-016-refine-022.svg";
+            image.alt = t("Die helle Sichel im Detail. Rechts fehlen Stereodaten.",
+              "The bright crescent in detail. Stereo data are missing on the right.");
+            image.width = 600;
+            image.height = 300;
+            link.append(image);
+            box.append(node("strong", t("Die Sichel unter der Schablone", "The crescent under the template")),
+              node("p", t("Nahe der Sichel erreicht eine 2,48 km breite Schablone denselben Wert wie in V079-016. Mit 0,51724 bleibt auch die beste von 81 Varianten unter 0,65. Die rechte Hälfte zeigt die Lücke im Stereomosaik.",
+                "Near the crescent, a 2.48 km template ties the maximum in V079-016. At 0.51724 even the best of 81 trials stays below 0.65. The right half shows the gap in the stereo mosaic.")), link);
+            sampleOverlay(box, link, t("Schablone anzeigen", "Show template"), [[150,159,33,34.021]]);
+            box.append(links(["survey/B079-016-strip.json", t("Alle 81 Varianten", "All 81 trials")]));
+          }
           if (id === "V079-016") {
             const link = node("a"), image = node("img");
             link.href = image.src = "media/radar/B079-016-refine.svg";
@@ -713,6 +727,31 @@ function researchRecords(data, lang, images) {
         "Open-shape control. At least nine sectors would have to be brighter at both rotations."), "quiet"));
     }
   }
+  function coronaStrip(box) {
+    const link = node("a"), img = node("img");
+    link.href = img.src = "media/radar/B079-016-corona.svg";
+    img.width = 1536;
+    img.height = 384;
+    img.alt = t("Die Sichel liegt unten in der Mitte. Enge Bögen staffeln sich vor allem im Osten.",
+      "The crescent is near the lower centre. Closely spaced arcs are especially clear in the east.");
+    link.append(img);
+    box.append(node("strong", t("Der Messstreifen im Detail", "The survey strip in detail")), link);
+    const {svg, overlay} = comparisonLayer(box, link, t("Kartenkreis einblenden", "Show mapped circle"));
+    overlay.setAttribute("viewBox", "0 0 1536 384");
+    // B079-016-context.json gives coordinates from pixel edges at twice the display resolution.
+    const mark = (shape, attrs) => {
+      const obj = svg(shape);
+      for (const [k,v] of Object.entries(attrs)) obj.setAttribute(k, v);
+      obj.setAttribute("stroke-width", 5);
+      overlay.append(obj);
+    };
+    const cx = 746.23337, cy = 290.61163;
+    mark("circle", {cx, cy, r:500, stroke:"white", "stroke-dasharray":"14 10"});
+    mark("path", {d:"M "+cx+" "+cy+" m-12 0 h24 m-12 -12 v24", stroke:"#ffce70"});
+    mark("circle", {cx:758.25, cy:303.25, r:9, stroke:"var(--aqua)"});
+    box.append(node("p", t("Der Streifen ist 230,4 km breit. Türkis markiert die dritte Sichtung, das goldene Kreuz die publizierte Mitte der Corona, rund 2,6 km entfernt. Der gestrichelte Kreis zeigt die Literaturangabe von 150 km Durchmesser. Wir sehen nur einen Teil davon.",
+      "The strip is 230.4 km wide. Turquoise marks the third visual pick. The gold cross marks the published centre of the corona, about 2.6 km away. The dashed circle shows the published diameter of 150 km. The strip covers only part of it."), "quiet"));
+  }
   function corona(box) {
     const link = node("a"), img = node("img");
     link.href = img.src = "media/radar/B079-016-context.jpg";
@@ -843,6 +882,14 @@ function researchRecords(data, lang, images) {
           "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
         box.append(link, node("p", caption, "quiet"));
         if (row.id === "7dade4b0" || row.id === "b0ee626e") corona(box);
+        if (row.id === "7dade4b0") {
+          const details = node("details");
+          details.append(node("summary", t("Dritte Sichtung und Vergleichskreis", "Third reading and reference circle")),
+            node("p", t("Die dritte Marke liegt jeweils rund 168 m von den ersten beiden entfernt. Alle drei Lesungen beruhen auf demselben Radarbild.",
+              "The third pick lies about 168 m from each of the first two. All three readings use the same radar image.")));
+          coronaStrip(details);
+          box.append(details);
+        }
         if (row.id === "9d1230cb") unitkak(box, link);
         const arc = arcTests[row.id];
         if (arc) {
@@ -878,6 +925,23 @@ function researchRecords(data, lang, images) {
         refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
       }
       if (row.source === "review/runs/visual/B079-016-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B079-016-third.md", t("Drei Sichtungen im Vergleich", "Comparing three readings (German)")]);
+        const patches = {
+          "e19dc37d": "V079-016.Left.0.384.unusual",
+          "0b8a6105": "V079-018.Left.768.384.unusual",
+          "7f2cc45d": "V079-019.Left.1152.384.unusual",
+          "47b27a8c": "V079-020.Left.960.192.unusual",
+          "610468f2": "V079-021.Left.1152.0.unusual",
+          "7dade4b0": "V079-022.Left.1152.0.unusual",
+          "b0ee626e": "V079-023.Left.0.384.unusual"
+        };
+        if (patches[row.id]) {
+          const linksBox = node("div", "", "radar-links");
+          const a = node("a", t("Texturvergleich im selben Fenster →", "Texture comparison in this window →"), "patch-link");
+          a.href = t("aufnahmen.html", "images.html")+"?run=B079-016&patch="+patches[row.id]+"#second-look";
+          linksBox.append(a);
+          box.append(linksBox);
+        }
         refs.push(["survey/B079-016.md", t("Bericht zur Corona", "Corona report (German)")],
           ["survey/B079-016-offsets.json", t("Beide Bildlesungen", "Both readings")]);
         if (row.id === "7dade4b0" || row.id === "b0ee626e")

@@ -57,7 +57,7 @@ def control(batch, numeric, i, look):
     return 'Stereo', item['sha256'], square_pixels(region, record['shape'][1])
 
 
-def run(job=JOB):
+def run(job=JOB, *, tied_window=None, plan=None):
     cv.setNumThreads(1)
     spec, method = g.version(), review.method()
     base = g.receipt(job, spec)
@@ -71,6 +71,13 @@ def run(job=JOB):
     numeric = g.read(source)
     review.validate(numeric, job, rows, method)
     i, look, reference = select(numeric['records'])
+    if tied_window is not None:
+        # Keep the original result by default. Only allow another equal maximum.
+        i, = (j for j, r in enumerate(numeric['records']) if r['id'] == tied_window)
+        _, other_look, other_best = select([numeric['records'][i]])
+        if other_best['score'] != reference['score']:
+            raise ValueError('Not a tied maximum')
+        look, reference = other_look, other_best
     record = numeric['records'][i]
     primary = visual_sheets.grid(record, look)
     baseline, additions, counts = refine.scan(primary)
@@ -106,7 +113,7 @@ def run(job=JOB):
     title = f"{record['id']} · {names[look]} / {names[other]}"
     svg = visual_sheets.plate(image).replace('Sichtprüfung / Gegenblick', title)
     evidence = dict(job=job, id=record['id'], look=look, source=source.relative_to(g.ROOT).as_posix(),
-                    plan=g.digest((g.SURVEY/f'{job}-plan.md').read_bytes()),
+                    plan=g.digest((plan or g.SURVEY/f'{job}-plan.md').read_bytes()),
                     review=numeric['payload_sha256'], survey=batch['payload_sha256'],
                     window=record['window'], shape=record['shape'], addedAreaKm2=0,
                     primarySha256=record['sha256'][look], controlLook=other, controlSha256=checksum,

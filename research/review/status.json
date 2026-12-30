@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 172,
-  "questionsSHA256": "489d5f22122eb4505b88f9f11cf3bde0e4492d6b233d448488249ba41a9c223d",
+  "questionCount": 176,
+  "questionsSHA256": "5258468eb84173f037d5aa4f934e571cb963a2ef147194cd384a919d200815c1",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 252,
-    "views": 382,
+    "windows": 260,
+    "views": 390,
     "pairedTests": 1071307,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 149,
+    "nine": 153,
     "reverseNine": 6,
-    "reverseMissing": 61,
+    "reverseMissing": 65,
     "localRepeat": 1,
-    "standardTests": 1341130,
+    "standardTests": 1347076,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 51114495,
+    "moduleTests": 51466402,
     "moduleHits": 1,
-    "localPoses": 1760772,
-    "sideTests": 63445,
-    "fields": 3007,
-    "valid": 2614,
-    "eligible": 1135,
+    "localPoses": 1762878,
+    "sideTests": 63636,
+    "fields": 3071,
+    "valid": 2671,
+    "eligible": 1160,
     "reverseJoint0to9": [
       54,
       12,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 13431261,
+        "tested": 13719437,
         "available": 242,
         "positive": 0
       },
       "dark": {
-        "tested": 13431261,
+        "tested": 13719437,
         "available": 245,
         "positive": 16
       },
       "junction": {
-        "tested": 13431261,
+        "tested": 13719437,
         "available": 239,
         "positive": 0
       }
@@ -1064,6 +1064,64 @@
           "junction": {
             "tested": 595263,
             "available": 16,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
+    },
+    {
+      "job": "B194-104",
+      "source": "research/review/runs/B194-104-3361b4008074b2fa.json",
+      "digest": "1e4ecbcfb82040644e2c984437976f2b86c9e0f1c7ae2319453e2d324a2a59eb",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 4,
+        "reverseNine": 0,
+        "reverseMissing": 4,
+        "localRepeat": 0,
+        "standardTests": 5946,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 351907,
+        "moduleHits": 0,
+        "localPoses": 2106,
+        "sideTests": 191,
+        "fields": 64,
+        "valid": 57,
+        "eligible": 25,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 288176,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 288176,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 288176,
+            "available": 0,
             "positive": 0
           }
         },
@@ -2199,20 +2257,60 @@
       "note": "Zwei um 192 Pixel versetzte Richtungsfelder teilen die Hälfte ihrer Bildpunkte. Das östliche Winkel- und Abstandspaar erreicht im westlichen Feld 4/9, das westliche im östlichen 0/9. Von den 16 kombinierten Übertragungen des Pakets scheitern alle.",
       "limit": "Kein Paar stabiler Richtungsfelder hat hier dasselbe Detail. Die Vorhersage für identische Details aus V205-238 bleibt offen. Die doppelte Auswahl in V209-107 stammt aus Richtungs- und Texturauswahl desselben Feldes.",
       "nextTest": "Den vorab festgelegten Winkel- und Abstandstausch an weiteren Paketen mit identischen und getrennten Detailquadraten bei gleichem Überlappungsanteil prüfen."
+    },
+    {
+      "id": "091-neighbours-106",
+      "window": "V194-106",
+      "channel": "water",
+      "source": "research/review/runs/B194-104-3361b4008074b2fa.json",
+      "control": "research/survey/B194-104-water.json",
+      "note": "Bei 310 m globaler Wasserschicht liegen zwei 817 m hohe Zellen derselben Rasterzeile unter dem Pegel. Die westliche hat keinen nassen Nachbarn, die östliche zwei über Kanten und zwei über Ecken. Bei 320 m wird nördlich der westlichen die 841 m hohe Zelle nass.",
+      "limit": "Nachträglich verglichenes Paar im groben GTDR. Nasse Zellmitten sagen nichts über Sättel zwischen ihnen oder frühere Küsten aus. Sechs Profilzellen fehlen.",
+      "nextTest": "Beim nächsten Profil alle gleich hohen Zellen mit gleichem Pegelwechsel paaren und die Zahl der nassen Kantennachbarn beim Wechsel sowie einen Schritt später vergleichen. Fehlende Nachbarn gesondert ausweisen."
+    },
+    {
+      "id": "092-same-point-109",
+      "window": "V194-109",
+      "channel": "visual",
+      "source": "research/review/runs/B194-104-3361b4008074b2fa.json",
+      "control": "research/survey/B194-104-readings.json",
+      "note": "Beide anonymen Lesungen wählen in V194-109 denselben Bildpunkt (416,489). Nur die zweite meldet einen Alarm. In V194-108 gibt es zwei Alarme in 37,46 km Entfernung. Einigkeit über das Fenster und Einigkeit über den Ort können auseinanderfallen.",
+      "limit": "Acht gemeinsame Linksbilder, keine unabhängigen Aufnahmen. Ohne Feinmaximum in V194-104 und V194-105 sind vier der 16 Vergleiche zur Feinsuche offen.",
+      "nextTest": "Bei der nächsten Doppellesung für jede Urteilsgruppe zusätzlich vorab die gemeinsame Fläche der beiden 65er-Messfelder berechnen. Die Abstände der Mittelpunkte weiter getrennt angeben."
+    },
+    {
+      "id": "093-transfer-104",
+      "window": "V194-104",
+      "channel": "directions",
+      "source": "research/review/runs/B194-104-3361b4008074b2fa.json",
+      "control": "research/survey/B194-104-cross.json",
+      "note": "Nur eine von 36 Übertragungen besteht beide Filter und alle neun Ausschnitte. Bei 25 % gemeinsamer Feldfläche bleibt der erste Abstand gleich. Der zweite sinkt von 4,350 auf 4,125 km. Die Winkel stammen aus dem Ziel. Umgekehrt bestehen fünf von neun, beim vollständigen Tausch beidseits null.",
+      "limit": "Der zweite Abstand ändert sich nur um drei Pixel. Keine unabhängige Bestätigung eines gemeinsamen Gitters. Vier Paare ohne gemeinsame Feldpixel erreichen in jeder Variante null von neun.",
+      "nextTest": "Vor dem nächsten Transfer die Zahl der tatsächlich geänderten Abstände und die Änderung in Pixeln sichern. Je Zielfeld auch die spiegelbildliche Abstandsänderung bei unveränderten Winkeln testen."
+    },
+    {
+      "id": "094-tie-109",
+      "window": "V194-109",
+      "channel": "shapes",
+      "source": "research/review/runs/B194-104-3361b4008074b2fa.json",
+      "control": "research/survey/B194-104-refine.json",
+      "note": "Drei der 54 Schablonen im stärksten Umfeld liefern denselben höchsten Wert 0,58621. Zwei Mittelpunkte liegen 60 m auseinander. Die Seiten messen 20 oder 21,5 Pixel. Keine Variante erreicht 0,65.",
+      "limit": "Die Schablonen teilen Pixel. Ein Gleichstand kann durch diskrete Kantenzählung entstehen. Für den gewählten Platz fehlen alle 1.892 Stereowerte.",
+      "nextTest": "Im nächsten Paket für alle Feinmaxima vor dem Vergleich die Zahl exakt gleich guter Schablonen, deren unterschiedliche Mittelpunkte und die Spannweite der Seiten zählen. Erst danach die gerundeten Werte vergleichen."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 252,
-      "views": 382,
+      "windows": 260,
+      "views": 390,
       "comparisons": 244,
-      "alerts": 99,
-      "alertWindows": 88,
-      "patches": 2645,
+      "alerts": 103,
+      "alertWindows": 92,
+      "patches": 2702,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "321d8b5f50113c08321ed0c95535c289871b9c61551adccd1423a338f94f3729"
+    "sha256": "5714c2ad07a92d4fede4db0cd19f072d04aa5438d2df0bca297a356bee1d9503"
   }
 }

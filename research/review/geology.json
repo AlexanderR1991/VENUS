@@ -1453,5 +1453,57 @@
       "en": "Compare the trace with acquisition boundaries in the source mosaic and check the same position in a separate observation."
     },
     "input": "a65b59f02d3a8758bf247421de7a26b11704df8eb2053b6060134aafa41ec448"
+  },
+  "visual:27d6549e": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die beiden hellen Linien laufen ein Stück fast parallel. Am oberen Knick setzt sich nur ein Ast fort. Das passt zu einer verzweigten Geländerippe. Die zweite Lesung markiert die Linie 2,33 km weiter nördlich.",
+      "en": "The two bright lines are nearly parallel for part of their length. Only one arm continues at the upper bend, consistent with a branching ridge. The second reading marks the line 2.33 km farther north."
+    },
+    "test": {
+      "de": "Querprofile an beiden Marken und am Knick vergleichen. Bleiben zwei getrennte Helligkeitsspitzen im selben Abstand?",
+      "en": "Compare cross sections at both marks and at the bend. Do two distinct brightness peaks keep the same spacing?"
+    },
+    "input": "cab225d1285f6f2cf6b8b1c1cfc2251c1ce63f594bd918156c53eeaca126506e"
+  },
+  "visual:5033438a": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die vermeintliche Dreiecksseite links besteht aus zwei runden Bögen. Der rechte Ast läuft über die Spitze hinaus. Sich kreuzende Geländespuren erklären die Schleife. Die zweite Lesung setzt ihre Marke 37,46 km entfernt.",
+      "en": "Two rounded arcs form the apparent left side of the triangle. The right branch extends beyond the tip. Intersecting terrain traces could explain the loop. The other reading marks a point 37.46 km away."
+    },
+    "test": {
+      "de": "Bei neuer Abdeckung den linken Rand unabhängig nachzeichnen. Schließt sich die Schleife auch dort ohne Unterbrechung?",
+      "en": "Trace the left edge independently when another look becomes available. Does the loop close without a break?"
+    },
+    "input": "e78524709ecb01e17c1063e4c99d25895bcb8312823d762802ca62cecad5efa2"
+  },
+  "visual:616e5dca": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Beide Lesungen treffen das schräge T bis auf einen Bildpunkt. Direkt am vermeintlichen Anschluss bleibt eine schmale dunkle Lücke. Zwei benachbarte Bruchspuren könnten so eine Kreuzung vortäuschen.",
+      "en": "The two readings place the tilted T one pixel apart. A narrow dark gap remains at the apparent junction. Two nearby fractures could give the impression of a crossing."
+    },
+    "test": {
+      "de": "In einer weiteren Aufnahme die dunkle Lücke quer zur steilen Spur vermessen. Laufen beide hellen Kanten wirklich ineinander?",
+      "en": "Measure the dark gap across the steep trace in another acquisition. Do the two bright edges actually meet?"
+    },
+    "input": "291a81ef4b89090d463579d1a6c0493dc493b1c0281287d8530f7f00bff509dd"
+  },
+  "visual:70a373b6": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Beide Marken liegen im selben Fächer, 783 m voneinander entfernt. Die hellen Rippen laufen nach rechts auseinander. Der Eindruck gleicher Abstände entsteht nur in einem schmalen Bereich.",
+      "en": "Both marks lie within the fan, 783 m apart. The bright ridges spread toward the right. Their spacing appears uniform only across a narrow zone."
+    },
+    "test": {
+      "de": "Die Abstände entlang dreier vorab festgelegter Querschnitte mit denen im benachbarten Fächer vergleichen.",
+      "en": "Compare ridge spacing on three predefined cross sections with spacing in the neighbouring fan."
+    },
+    "input": "6ffbae7d446b24b8bc087040d8c1a16b7bc7842a936bda57f1f458221f3475e8"
   }
 }

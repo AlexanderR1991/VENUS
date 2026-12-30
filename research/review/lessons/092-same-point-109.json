@@ -1,0 +1,10 @@
+{
+  "id": "092-same-point-109",
+  "window": "V194-109",
+  "channel": "visual",
+  "source": "research/review/runs/B194-104-3361b4008074b2fa.json",
+  "control": "research/survey/B194-104-readings.json",
+  "note": "Beide anonymen Lesungen wählen in V194-109 denselben Bildpunkt (416,489). Nur die zweite meldet einen Alarm. In V194-108 gibt es zwei Alarme in 37,46 km Entfernung. Einigkeit über das Fenster und Einigkeit über den Ort können auseinanderfallen.",
+  "limit": "Acht gemeinsame Linksbilder, keine unabhängigen Aufnahmen. Ohne Feinmaximum in V194-104 und V194-105 sind vier der 16 Vergleiche zur Feinsuche offen.",
+  "nextTest": "Bei der nächsten Doppellesung für jede Urteilsgruppe zusätzlich vorab die gemeinsame Fläche der beiden 65er-Messfelder berechnen. Die Abstände der Mittelpunkte weiter getrennt angeben."
+}

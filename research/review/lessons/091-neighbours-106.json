@@ -1,0 +1,10 @@
+{
+  "id": "091-neighbours-106",
+  "window": "V194-106",
+  "channel": "water",
+  "source": "research/review/runs/B194-104-3361b4008074b2fa.json",
+  "control": "research/survey/B194-104-water.json",
+  "note": "Bei 310 m globaler Wasserschicht liegen zwei 817 m hohe Zellen derselben Rasterzeile unter dem Pegel. Die westliche hat keinen nassen Nachbarn, die östliche zwei über Kanten und zwei über Ecken. Bei 320 m wird nördlich der westlichen die 841 m hohe Zelle nass.",
+  "limit": "Nachträglich verglichenes Paar im groben GTDR. Nasse Zellmitten sagen nichts über Sättel zwischen ihnen oder frühere Küsten aus. Sechs Profilzellen fehlen.",
+  "nextTest": "Beim nächsten Profil alle gleich hohen Zellen mit gleichem Pegelwechsel paaren und die Zahl der nassen Kantennachbarn beim Wechsel sowie einen Schritt später vergleichen. Fehlende Nachbarn gesondert ausweisen."
+}

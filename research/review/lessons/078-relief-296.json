@@ -1,0 +1,10 @@
+{
+  "id": "078-relief-296",
+  "window": "V187-296",
+  "channel": "visual",
+  "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+  "control": "research/survey/B187-296-profile.json",
+  "note": "Bei 160,927734° Ost liegen von Norden nach Süden drei GTDR-Werte von 3.489, 126 und −1.106 m. Zwischen den äußeren Zellmitten liegen 37,13 km und 4.595 m Höhendifferenz. Im 310-m-Szenario liegt nur die nördliche Zelle über dem Pegel.",
+  "limit": "Größter Unterschied aus 52 Längengraden. Zellmitten geben keine Höhen einzelner Radarstriche an. Ein steiler Verlauf zwischen den Stützstellen ist im Detail unbekannt.",
+  "nextTest": "Am nächsten stark gegliederten Profil neben der größten Spanne die Verteilung aller Spannen über drei Reihen sowie die beiden benachbarten Spalten berichten. Höhenlücken ausweisen."
+}

@@ -155,7 +155,11 @@ def validate(doc, rows, data, spec, verify_images=True):
                     require(0 <= t['x'] <= row['shape'][1]-384 and 0 <= t['y'] <= row['shape'][0]-384
                             and math.isfinite(t['distance']) and t['distance'] >= 0, code+' texture')
             if note['status'] == 'alarm':
-                require('followUp' in view and check['centreValid'], code+' missing alert detail')
+                require('followUp' in view, code+' missing alert detail')
+                if not check['centreValid']:
+                    # Preserve the frozen alarm and its plate, but never score a no-data pixel.
+                    require(original['views'][k]['valid'] < math.prod(row['shape']) and
+                            all(s is None for s in check['controls']), code+' inconsistent gap')
                 cases[code] = case = view['followUp']
                 require((case['status'] == 'missing') == (check['opposite'] is None),
                         code+' inconsistent reverse availability')
@@ -191,7 +195,7 @@ def export(groups):
                 views += 1
                 patches += v['texture']['patches']
                 paired += int(v['check']['opposite'] is not None)
-                if 'followUp' not in v:
+                if 'followUp' not in v or not v['check']['centreValid']:
                     continue
                 note = v['observation']
                 x, y, lat, lon = coordinates(row, note)

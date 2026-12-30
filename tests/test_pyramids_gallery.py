@@ -44,7 +44,8 @@ class GalleryTest(unittest.TestCase):
             views = [(r['id'], side, v) for r in records for side, v in r['views'].items()]
             self.assertEqual(batch['windows'], len(records))
             self.assertEqual(batch['views'], len(views))
-            self.assertEqual(batch['alerts'], sum('followUp' in v for _, _, v in views))
+            self.assertEqual(batch['alerts'], sum('followUp' in v and v['check']['centreValid']
+                                                  for _, _, v in views))
             for win, side, v in views:
                 expected[job, win, side] = v
 
@@ -61,7 +62,7 @@ class GalleryTest(unittest.TestCase):
             self.assertEqual(r['image'], f'media/radar/views/{sha[:16]}.svg')
             hashes[sha] = sha256((ROOT/'site'/r['image']).read_bytes()).hexdigest()
             self.assertEqual(r['note'], note['note'])
-            if note['status'] == 'alarm':
+            if note['status'] == 'alarm' and v['check']['centreValid']:
                 alert = alerts[sha[:8]]
                 self.assertEqual((r['window'], r['side']), (alert['window'], alert['look']))
                 self.assertIn('visual:'+alert['id'], r['keys'])
@@ -122,6 +123,8 @@ class GalleryTest(unittest.TestCase):
                 for v in rec['views'].values():
                     self.assertEqual(extra[v['sha256']]['note'], v['observation']['note'])
                     self.assertNotIn('grade', extra[v['sha256']])
+                    self.assertEqual('point' in extra[v['sha256']],
+                                     v['observation']['status'] == 'alarm' and v['check']['centreValid'])
             evidence['surveyDigest'] = 'mismatched'
             with self.assertRaisesRegex(ValueError, 'provenance'):
                 gallery.second_reading(measurements, cells, evidence['method'])

@@ -1,0 +1,10 @@
+{
+  "id": "079-rim-301",
+  "window": "V187-301",
+  "channel": "visual",
+  "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+  "control": "research/survey/B187-296-water.json",
+  "note": "Bei 320 m globaler Wasserschicht ist die 842 m hohe Zelle in V187-301 von acht höheren trockenen Nachbarn umgeben. Die bei 310 m neu nasse 822-m-Zelle in V187-302 hat dagegen einen nassen Südnachbarn jenseits der Profilgrenze.",
+  "limit": "Isoliert bedeutet hier ausschließlich acht trockene Nachbarn in einer Modellrechnung. Eine historische Wasserfläche oder eine gesicherte Senke folgt daraus nicht.",
+  "nextTest": "Bei neuen Modellküsten an jedem Wechsel von 300 auf 310 und 310 auf 320 m die Zahl isolierter Zellen erst mit den Nachbarn im Profil und dann mit dem vollständigen Außenrand vergleichen. Fehlende Höhen gesondert nennen."
+}

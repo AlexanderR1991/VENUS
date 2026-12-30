@@ -1395,6 +1395,7 @@ function researchRecords(data, lang, images, hydro) {
     const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note,
       row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : "",
       row.source.includes("/B151-320-") ? t("B151-320 Äquator Wasser Land Rand", "B151-320 equator water land edge") : "",
+      row.source.includes("/B209-104-") ? t("B209-104 Modellküste", "B209-104 model coast") : "",
       row.source.includes("/B205-232-") ? t("B205-232 Kontrollgebiet", "B205-232 control area") : "",
       row.source.includes("/B187-296-") ? t("B187-296 Relief Wasser Land Höhenprofil", "B187-296 relief water land elevation profile") : "",
       profileMarks[row.id] ? t("B233-136 Wasser Land Modellküste", "B233-136 water land model coast") : "",
@@ -1410,6 +1411,17 @@ function researchRecords(data, lang, images, hydro) {
         const caption = t("Links die geprüfte Aufnahme, rechts der Gegenblick am selben Ort. Jedes Bild zeigt 22,5 km Breite. Schwarz markiert Datenlücken.",
           "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
         box.append(link, node("p", caption, "quiet"));
+        if (row.id === "8015a23c") {
+          box.append(node("strong", t("Sind die schwarzen Sprenkel eine Lücke?", "Are the black speckles a data gap?")),
+            node("p", t("Alle 2.304 Pixel im türkis umrandeten Quadrat liefern Werte. Beim Glätten dieses Ausschnitts bestehen acht von neun Richtungsprüfungen. Dasselbe passiert in zwei Vergleichsfeldern. Rechts fehlt die Aufnahme vollständig.",
+              "All 2,304 pixels in the turquoise square have data. After smoothing this area, eight of nine direction tests pass. Two control areas give the same result. The right look is entirely missing.")),
+            node("p", t("Weiß gestrichelt sind die fünf Vergleichsfelder. Drei weitere würden über das untersuchte Feld hinausragen.",
+              "Dashed white outlines show the five control areas. Three more would extend past the tested field."), "quiet"));
+          // The 300 px crop starts at (567,304). The selected 48 px square starts at (696,432).
+          sampleOverlay(box, link, t("Prüffeld und fünf Kontrollen", "Test area and five controls"),
+            [[105,104,48,0,true],[153,104,48,0,true],[105,152,48,0,true],
+             [105,200,48,0,true],[153,200,48,0,true],[153,152,48,0]]);
+        }
         if (row.id === "7dade4b0" || row.id === "b0ee626e") corona(box);
         if (row.id === "7dade4b0") {
           const details = node("details");
@@ -1482,6 +1494,14 @@ function researchRecords(data, lang, images, hydro) {
         box.append(line);
       }
       const refs = [[row.source, t("Prüfprotokoll", "Review log")+" · "+row.id]];
+      if (row.source === "review/runs/visual/B209-104-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B209-104.md", t("Bericht zur Modellküste", "Model coast report (German)")],
+          ["survey/B209-104-marks.json", t("Abstände zur Schablone", "Template distances")],
+          ["survey/B209-104-coverage.json", t("Vergleich mit Stereo", "Stereo comparison")]);
+        if (row.id === "8015a23c") refs.push(
+          ["survey/B209-104-controls.json", t("Alle Filterproben", "All filter tests")],
+          ["survey/B209-104-cross.json", t("Winkel und Abstände übertragen", "Transferring angles and distances")]);
+      }
       if (row.source === "review/runs/visual/B205-232-eb38a0bf35b6cd13.json") {
         refs.push(["survey/B205-232.md", t("Bericht zum Kontrollgebiet", "Control area report (German)")],
           ["survey/B205-232-marks.json", t("Abstände zur Schablone", "Template distances")]);
@@ -1538,9 +1558,11 @@ function researchRecords(data, lang, images, hydro) {
           ["survey/B233-136-scale.json", t("Alle 71 Pegelstufen", "All 71 slider settings")],
           ["survey/B233-136-offsets.json", t("Beide Bildlesungen", "Both readings")]);
       }
-      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B151-320)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B209-104|B151-320)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
       if (patchBatch) {
         const patches = {
+          "76d33792": "768.384", "c24e180f": "0.192", "a6f46b54": "960.0",
+          "a45aa6f4": "0.192", "8015a23c": "1152.384",
           "9251acd4": "960.0",
           "40036c4a": "192.384",
           "af4c25d3": "576.384",

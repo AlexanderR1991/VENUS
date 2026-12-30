@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 167,
-  "questionsSHA256": "51d4f20e9561fee3969a398b2661eba36ef9e5ae8c79373fb85f20ac5881b45b",
+  "questionCount": 172,
+  "questionsSHA256": "489d5f22122eb4505b88f9f11cf3bde0e4492d6b233d448488249ba41a9c223d",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 244,
-    "views": 374,
+    "windows": 252,
+    "views": 382,
     "pairedTests": 1071307,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 144,
+    "nine": 149,
     "reverseNine": 6,
-    "reverseMissing": 56,
+    "reverseMissing": 61,
     "localRepeat": 1,
-    "standardTests": 1331553,
+    "standardTests": 1341130,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 50599389,
+    "moduleTests": 51114495,
     "moduleHits": 1,
-    "localPoses": 1756587,
-    "sideTests": 63070,
-    "fields": 2943,
-    "valid": 2559,
-    "eligible": 1107,
+    "localPoses": 1760772,
+    "sideTests": 63445,
+    "fields": 3007,
+    "valid": 2614,
+    "eligible": 1135,
     "reverseJoint0to9": [
       54,
       12,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 13158964,
+        "tested": 13431261,
         "available": 242,
         "positive": 0
       },
       "dark": {
-        "tested": 13158964,
+        "tested": 13431261,
         "available": 245,
         "positive": 16
       },
       "junction": {
-        "tested": 13158964,
+        "tested": 13431261,
         "available": 239,
         "positive": 0
       }
@@ -1129,6 +1129,64 @@
       }
     },
     {
+      "job": "B209-104",
+      "source": "research/review/runs/B209-104-3361b4008074b2fa.json",
+      "digest": "36e97b9bd9fd0d8c0fe07e24a3be87edca69f733e47380a68b9dd468bf77c516",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 5,
+        "reverseNine": 0,
+        "reverseMissing": 5,
+        "localRepeat": 0,
+        "standardTests": 9577,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 515106,
+        "moduleHits": 0,
+        "localPoses": 4185,
+        "sideTests": 375,
+        "fields": 64,
+        "valid": 55,
+        "eligible": 28,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 272297,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 272297,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 272297,
+            "available": 0,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
+    },
+    {
       "job": "B219-160",
       "source": "research/review/runs/B219-160-3361b4008074b2fa.json",
       "digest": "2c717158e37b6ee0417f549fa3931b5d2dfbecdd4bbc319d5b4cebabf3d79518",
@@ -2121,20 +2179,40 @@
       "note": "Zwei Felder mit 25 % gemeinsamer Fläche wählen dasselbe 48er-Quadrat bei (432,336). Beide Richtungs- und Abstandspaare bestehen lokal 9 von 9 Teilfeldern. Im jeweils anderen Feld bestehen beide 0 von 9. Von allen 28 Übertragungen im Paket erreicht nur eine 1 von 9.",
       "limit": "Erkundung nach der Sichtung. Die Richtungsprüfung gilt für ganze Felder, der Detailwert hängt von der jeweiligen Umgebung ab. Im Linksblick fehlt jeder der 2.304 Pixel dieses Quadrats.",
       "nextTest": "Im nächsten Paket vor der Sichtung für alle Feldpaare mit gemeinsamem Detail den Abstand der Feldmittelpunkte und den Überlappungsanteil sichern. Richtungen und Abstände separat sowie gemeinsam übertragen."
+    },
+    {
+      "id": "089-streak-111",
+      "window": "V209-111",
+      "channel": "directions",
+      "source": "research/review/runs/B209-104-3361b4008074b2fa.json",
+      "control": "research/survey/B209-104-controls.json",
+      "note": "Im Feld (384,192) trifft die Erstmarke das auffälligste Detail. Das 48er-Quadrat enthält 2.304 gültige Werte und zeigt stärkere Grauwertsprünge als alle fünf Nachbarn. Glätten dieses Quadrats senkt die Richtungsprüfung von 9/9 auf 8/9. Dieselbe Änderung tritt bei zwei der fünf Kontrollquadrate auf.",
+      "limit": "Erkundender Test nach der Sichtung. Die versetzten Stellen betreffen unterschiedliche Ausschnitte. Der Filter glättet auch Gelände. Eine Störung als Ursache ist damit weder gesichert noch ausgeschlossen.",
+      "nextTest": "Bei einem neuen Streifen zuerst die Richtung aus den Quellbildgrenzen vorhersagen. Die Empfindlichkeit mit Kontrollquadraten in gleicher Randlage und mit derselben Zahl betroffener Teilfenster vergleichen."
+    },
+    {
+      "id": "090-transfer-111",
+      "window": "V209-111",
+      "channel": "directions",
+      "source": "research/review/runs/B209-104-3361b4008074b2fa.json",
+      "control": "research/survey/B209-104-cross.json",
+      "note": "Zwei um 192 Pixel versetzte Richtungsfelder teilen die Hälfte ihrer Bildpunkte. Das östliche Winkel- und Abstandspaar erreicht im westlichen Feld 4/9, das westliche im östlichen 0/9. Von den 16 kombinierten Übertragungen des Pakets scheitern alle.",
+      "limit": "Kein Paar stabiler Richtungsfelder hat hier dasselbe Detail. Die Vorhersage für identische Details aus V205-238 bleibt offen. Die doppelte Auswahl in V209-107 stammt aus Richtungs- und Texturauswahl desselben Feldes.",
+      "nextTest": "Den vorab festgelegten Winkel- und Abstandstausch an weiteren Paketen mit identischen und getrennten Detailquadraten bei gleichem Überlappungsanteil prüfen."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 244,
-      "views": 374,
+      "windows": 252,
+      "views": 382,
       "comparisons": 244,
-      "alerts": 94,
-      "alertWindows": 83,
-      "patches": 2590,
+      "alerts": 99,
+      "alertWindows": 88,
+      "patches": 2645,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "b272e6c46d3081d19d89da38243345484ad6a7bde560db7744b118ecc1990396"
+    "sha256": "321d8b5f50113c08321ed0c95535c289871b9c61551adccd1423a338f94f3729"
   }
 }

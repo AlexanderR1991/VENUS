@@ -125,6 +125,12 @@
       patchLink=link;
       sync(modal.open ? visible[position]?.id : null);
     }
+    let network=initial.get("net")==="1";
+    $("frame").dataset.network=network?"1":"0";
+    $("frame").addEventListener("networkchange",e=>{
+      network=e.detail;
+      sync(modal.open ? visible[position]?.id : null);
+    });
     function sync(id){
       const params=new URLSearchParams();
       if(query.value.trim()) params.set("q",query.value.trim());
@@ -138,6 +144,7 @@
         if(patchLink) patchLink.href="?"+params.toString()+"#second-look";
       }
       if(id) params.set("image",id);
+      if(id && network) params.set("net","1");
       const suffix=(params.size?"?"+params.toString():"")+(secondLook.open?"#second-look":"");
       history.replaceState(null,"",location.pathname+suffix);
       language.href=baseLanguage+suffix;

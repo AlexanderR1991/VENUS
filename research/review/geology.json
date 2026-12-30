@@ -2393,6 +2393,110 @@
     },
     "input": "b9d9bd6410bede348d6229eb739286bbf4c88187e479f9bba7146506b3c25f26"
   },
+  "visual:4ec5215c": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der Bogen sitzt am Ende eines Fächers. Helle Striche durchqueren die Rundung und der helle Rand wechselt die Seite. Das passt zu einem gebogenen Hang.",
+      "en": "The arc sits at the end of a fan. Bright lines cross the curve and the bright rim switches sides, consistent with a curved slope."
+    },
+    "test": {
+      "de": "Die Lage der Bogenenden aus der ersten Hälfte vorhersagen und mit Bögen neben dem Fächer vergleichen.",
+      "en": "Predict the arc ends from the first half and compare with arcs outside the fan."
+    },
+    "input": "1be1c9075e65cb63340f8485ff435c43d0e5fff6ca54327ff97eda2fea3ea51a"
+  },
+  "visual:7f1105e6": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der helle rechte Saum fällt im anderen Blick zurück. Gegenüber tritt die linke Flanke hervor. Mehrere Rippen laufen durch die Mitte der Rundung.",
+      "en": "The bright right rim fades in the other look as the left flank brightens. Several ridges continue across the interior."
+    },
+    "test": {
+      "de": "Feste Querprofile auf beiden Seiten mit der Folge heller und dunkler Hänge weiter oben vergleichen.",
+      "en": "Compare fixed profiles across both sides with the sequence of bright and dark slopes farther up the fan."
+    },
+    "input": "ec5663a3d039700291dd1127134dbb4c775b1c4251e907568da126064885c0ec"
+  },
+  "visual:577f0f5b": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Dünne Querzüge schneiden lange gewellte Rücken. Die Vierecke wechseln mit der Krümmung der Rippen ihre Breite und einzelne Kanten teilen sich.",
+      "en": "Fine crosswise lines cut long undulating ridges. Cell widths change with the curvature of the ridges and some edges split."
+    },
+    "test": {
+      "de": "Die nächsten Schnittpunkte aus den äußeren Linien vorhersagen und ihre Lage mit versetzten Kontrollen vergleichen.",
+      "en": "Predict the next crossings from the outer lines and compare their positions with shifted controls."
+    },
+    "input": "eb19a7c3c918e49a64917093501fdeef9c4a4eb9f9c12baf81ef3f1e2b556ba2"
+  },
+  "visual:c000ed66": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Beide Ansichten zeigen einen dunklen Zwischenraum. Seine Seiten setzen sich über die vier Ecken hinaus fort, wie bei sich kreuzenden Bruchsystemen.",
+      "en": "Both looks show a dark gap. Its sides extend beyond all four corners, consistent with intersecting fracture sets."
+    },
+    "test": {
+      "de": "Die Richtung jedes Arms außerhalb der Ecken messen und die Innenkontur daraus vorhersagen.",
+      "en": "Measure the direction of each arm outside the corners and predict the inner outline."
+    },
+    "input": "5095d2f0f608d308afed0ab9cea4d4c31de532cb3cfa60eb6e8ff27beaf45431"
+  },
+  "visual:a30c1be6": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Kurze gebogene Rippen am Rand der dunklen Fläche kreuzen flache Bänder. Die langen Schenkel laufen stellenweise unter dem Querband weiter.",
+      "en": "Short curved ridges along the dark patch cross low-angle bands. Some long arms continue past the transverse band."
+    },
+    "test": {
+      "de": "Die ersten beiden Knicke als Maß nehmen und den Abstand zu den nächsten drei Knicken in beiden Blicken prüfen.",
+      "en": "Use the first two bends as a scale and test the spacing of the next three bends in both looks."
+    },
+    "input": "35c004190d85cd4c8a74569fab49a5c1250f5ec9eb53da1977a21bb5c7718b1b"
+  },
+  "visual:f703ca1f": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die kurzen Schenkel der Haken sind im Gegenblick schwach. Die steileren Linien gehören zu einer weiterlaufenden Schar von Rippen.",
+      "en": "The short arms of the hooks are faint in the opposite look. The steeper lines belong to a continuous set of ridges."
+    },
+    "test": {
+      "de": "Die Enden in beiden Aufnahmen fixieren und die Linien oberhalb und unterhalb des Querbands vergleichen.",
+      "en": "Fix the endpoints in both images and compare the lines above and below the transverse band."
+    },
+    "input": "3a9fe40bbae257d3d909ecbbe24486c3d8b97ce408cdc999f5ab7ea5439f7eed"
+  },
+  "visual:ce482797": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Zwei kleine Rundformen bleiben sichtbar. Die untere zeigt je nach Blick einen Ring oder eine Sichel. Einzelne Geländemulden sind plausibel. Für ein Gitter fehlt eine weitere Spalte.",
+      "en": "Two small round features remain visible. The lower one appears as a ring or crescent depending on the look. Isolated depressions are plausible. A second grid column is missing."
+    },
+    "test": {
+      "de": "Den Abstand des Paares nach oben und unten fortschreiben und die Randprofile mit seitlich versetzten Kreisen vergleichen.",
+      "en": "Extend the pair spacing above and below and compare the rim profiles with laterally offset circles."
+    },
+    "input": "a3eb2f957efcb753e4f93799ab45665acaf4461fcb1cc5d67c19ff237b24544c"
+  },
+  "visual:fe9e331c": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Das flache Band und mehrere steile Linien sind in beiden Blicken zu sehen. Die Linien gabeln sich in ungleichen Abständen, wie bei überlagerten Brüchen.",
+      "en": "The shallow band and several steep lines are visible in both looks. The lines fork at unequal intervals, consistent with overlapping fractures."
+    },
+    "test": {
+      "de": "Aus drei Querungen die nächsten zwei voraussagen und die Abweichung auf beiden Seiten des Bands messen.",
+      "en": "Predict the next two crossings from three and measure the errors on both sides of the band."
+    },
+    "input": "5611dd4e910697659ba1f2fe71d730141a558f153ff236b190160437e74b71a3"
+  },
   "visual:28fa67f7": {
     "place": "support",
     "geology": "against",

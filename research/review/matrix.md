@@ -43,6 +43,10 @@ Die drei Pakete enthalten unterschiedlich viele gültige Bildstellen. Rohe Anzah
 
 [Die vorab festgelegte Probe und das Bild](../survey/B193-104.md) zeigen zwei Viererreihen mit lückenhaften Parallelreihen unter 88 Ausgangsreihen. Keine der beiden steht senkrecht. In V193-104 fallen elf von zwölf Plätzen im geglätteten Bild auf, davon fünf exakt. In der vierten Reihe bleibt nur ein naher Treffer. Die Filter verwenden dieselbe Aufnahme. Rechtsblick und Stereo fehlen.
 
+## Vierte Reihe · B186-024
+
+[Die vorab festgelegte Fortsetzung](../survey/B186-024.md) prüft beide Seiten von 71 Viererreihen. Rechts liegt die vierte Reihe mit 60 von 256 Plätzen vor den versetzten Kontrollen mit 43 und 37. Links liegen 70 von 312 zwischen 82 und 69. Der [nachträgliche Übertrag](../survey/B186-024-opposite.json) vergleicht dieselben Stellen im anderen Blick. Dort treffen bei 30 von rechts übertragenen Reihen 47 von 240 Plätzen gegenüber 45 und 54. Von 69 vergleichbaren Startreihen zeigen im Gegenbild null alle vier Spitzen. Der [nächste Test](lessons/131-four-030.json) soll den Bildversatz außerhalb der Muster bestimmen.
+
 ## Ablauf bei jedem weiteren Paket
 
 1. Zunächst auf den unmarkierten Tafeln Punkte, Reihen und Spalten beschreiben. Fehlende Stellen und durchgehende Streifen beachten. Die erste Notiz festhalten, bevor die Messung sichtbar wird.

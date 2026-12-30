@@ -1,0 +1,10 @@
+{
+  "id": "131-four-030",
+  "window": "V186-030",
+  "channel": "matrix",
+  "source": "research/review/runs/B186-024-3361b4008074b2fa.json",
+  "control": "research/survey/B186-024-opposite.json",
+  "note": "Rechts ab (101, 342) mit sieben Pixeln Abstand treffen im Mittel 4, 2, 2 und 2 Plätze. In allen drei Filtern bleiben 4, 0, 0 und 0. Paketweit liegen rechts 60 von 256 Plätzen vor den versetzten Kontrollen mit 43 und 37. Im festen Gegenblick der 30 vergleichbaren rechten Reihen sind es 47 von 240 gegenüber 45 und 54. Keine der 69 beidseitig prüfbaren Ausgangsreihen trifft im Gegenblick alle vier Plätze.",
+  "limit": "Der direkte Vergleich derselben Plätze im anderen Blick wurde nach dem ersten Ergebnis ergänzt. Reliefversatz und wechselnde helle Flanken erschweren die Zuordnung. Beide Seiten derselben Reihe hängen zusammen.",
+  "nextTest": "Im nächsten Gebiet mit zwei Blickrichtungen vorab dieselben Reihen einschließlich der versetzten Kontrollen auf beide Raster übertragen. Die Lagekorrektur nur aus dem Umfeld außerhalb der geprüften Felder schätzen und getrennt vom unverschobenen Ergebnis berichten."
+}

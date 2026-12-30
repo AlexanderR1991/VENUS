@@ -17,6 +17,7 @@
   const atlas = key => t("./","en.html")+"?punkt="+encodeURIComponent(key)+"#radar";
   const query = $("query"), run = $("run"), order = $("order"), flagged = $("flagged");
   const modal = $("viewer"), pics = $("pictures"), language = $("language");
+  const secondLook=$("second-look");
   const baseLanguage=language.getAttribute("href");
   const repo = "https://github.com/AlexanderR1991/VENUS/blob/main/";
   const initial = new URLSearchParams(location.search);
@@ -124,7 +125,7 @@
       if(flagged.checked) params.set("alerts","1");
       if(filter!=="all") params.set("colour",filter);
       if(id) params.set("image",id);
-      const suffix=params.size?"?"+params.toString():"";
+      const suffix=(params.size?"?"+params.toString():"")+(secondLook.open?"#second-look":"");
       history.replaceState(null,"",location.pathname+suffix);
       language.href=baseLanguage+suffix;
     }
@@ -284,12 +285,36 @@
     $("filters").onsubmit=e=>e.preventDefault();
     query.addEventListener("input",()=>render(true));
     for(const input of [run,flagged,order]) input.addEventListener("change",()=>render(true));
+    // A missing second pass must never take down the original gallery.
+    let loaded=false;
+    async function openReview(){
+      if(!secondLook.open || loaded) return;
+      loaded=true;
+      try{
+        const [module, data]=await Promise.all([import("./second-look.js"),get("second-look")]);
+        module.mount(data,{t,el,fmt,side,peers,atlas,rows,body:$("look-body")});
+      }catch{
+        loaded=false;
+        $("look-body").textContent=t("Messungen nicht verfügbar. Zum erneuten Laden schließen und öffnen.",
+          "Measurements unavailable. Close and reopen to retry.");
+      }
+    }
+    secondLook.ontoggle=()=>{
+      sync(modal.open ? visible[position]?.id : null);
+      openReview();
+    };
+    secondLook.hidden=false;
+    const jump=location.hash==="#second-look";
+    if(jump) secondLook.open=true;
+    openReview();
     render();
     $("filters").hidden=$("result-head").hidden=false;
     $("state").hidden=true;
+    if(jump) secondLook.scrollIntoView();
     if(initial.has("image"))inspect(visible.find(r=>r.id===initial.get("image")));
   } catch(error) {
     console.error(error);
+    secondLook.hidden=true;
     const retry=el("button","guide-button",t("Neu laden","Reload"));
     retry.onclick=()=>location.reload();
     $("state").hidden=false;

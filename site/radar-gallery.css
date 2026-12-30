@@ -116,3 +116,40 @@ dialog::backdrop{background:#03060be3;backdrop-filter:blur(4px)}
   .mode{font-size:.83rem;padding:.25rem}
   .viewer-foot{font-size:.82rem}
 }
+
+/* A separate, lazy view of measured fields, independent of gallery grades. */
+#second-look{border-top:1px solid var(--line);font-size:.94rem}
+#second-look summary{padding:1rem 0;color:var(--aqua);font-weight:550}
+#second-look summary span{color:var(--muted);font-weight:400;margin-left:.65rem}
+#look-body{padding-bottom:1.45rem}
+.look-info,.look-key{color:var(--muted);max-width:95ch}
+.look-controls{display:grid;grid-template-columns:1fr 1.5fr 44px 44px;gap:.5rem;margin:1rem 0}
+.look-controls select{border:1px solid #48535b;border-radius:4px;background:#111922;min-height:44px;min-width:0;padding:0 .6rem}
+.look-controls .mode{font-size:1.2rem}
+.look-controls button:disabled{opacity:.35;cursor:default}
+.look-result{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1rem,3vw,2rem);align-items:center}
+.look-result figcaption{margin-top:.5rem}
+.look-result .photo{aspect-ratio:var(--frame);width:100%;padding:0;cursor:zoom-in}
+.look-result .photo.zoomed{aspect-ratio:1;cursor:zoom-out;max-width:384px;margin:auto}
+.look-canvas{position:absolute;display:block;left:0;top:0;width:100%;aspect-ratio:var(--frame)}
+.look-canvas img{height:100%}
+.look-field,.look-focus{position:absolute;box-shadow:0 0 0 1px #000b,inset 0 0 0 1px #000b;border:2px solid var(--aqua)}
+.look-focus{border-color:#ffcd51}
+.look-readout{display:grid;gap:.6rem}
+.look-readout h3{font-size:clamp(1.34rem,2.1vw,1.76rem);letter-spacing:-.02em;line-height:1.23}
+.look-readout strong{font-weight:500;color:var(--gold)}
+.look-links{display:flex;align-items:center;gap:.4rem 1rem;flex-wrap:wrap}
+.look-links .mode{flex:none}
+.look-links a{display:inline-flex;align-items:center;min-height:42px}
+@media(max-width:840px){
+  .look-result{grid-template-columns:1fr;gap:.7rem}
+  .look-result figure{max-width:608px}
+  .look-controls{grid-template-columns:1fr 44px 44px}
+  .look-controls select:first-child{grid-column:1 / -1}
+}
+@media(max-width:680px){
+  #second-look summary span{display:block;margin:.2rem 0 0 1.05rem;font-size:.86rem}
+  .look-controls select{font-size:1rem}
+  .look-controls{gap:.35rem}
+  .look-field,.look-focus{border-width:1.5px}
+}

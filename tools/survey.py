@@ -7,6 +7,7 @@ import sqlite3
 import time
 import uuid
 
+from tools import second_look as second
 from tools import survey_review as review
 from tools import visual_review as visual
 from tools.survey_grid import (GRID, GROUP, HEIGHT, LOOKS, METHODS, ROOT, ROW, SURVEY, WIDTH,
@@ -70,6 +71,7 @@ def next_jobs(done, slot=0, total=1):
 def task(key, ver):
     return dict(job=key, epoch=identity(ver), windows=windows(key),
                 reviewEpoch=identity(review.method()), rules='AGENTS.md',
+                secondLookEpoch=identity(second.method()), detailGuide=second.GUIDE,
                 visualEpoch=identity(visual.method()), prepare=prepare(key),
                 run=f'python -m tools.survey work --id {key} --download --jobs 2',
                 check=f'python -m tools.survey review --id {key} --check --jobs 2',
@@ -245,11 +247,14 @@ def products():
                              protocol='research/review/visual.md', required=True),
                  review=dict(status='research/review/status.json', epoch=identity(review.method()),
                              protocol='research/review/protocol.md', examples='research/review/README.md'),
+                 secondLook=dict(status='research/review/second-look.json', epoch=identity(second.method()),
+                                 protocol=second.GUIDE, required=True),
                  priority=dict(status='site/media/radar/priorities.json',
                                protocol='research/review/colours.md', required=True),
                  commands=dict(stage='python -m tools.survey stage',
                                pending='python -m tools.atlas_priority --pending',
                                replay='python -m tools.survey review --all --check --jobs 2',
+                               secondLook='python -m tools.second_look --all --check --jobs 2',
                                status='python -m tools.survey status',
                                view='python -m tools.survey show --id A19',
                                next='python -m tools.survey next',
@@ -296,11 +301,16 @@ def queue(files, slot, workers):
     if slot == 0 and 'legacy' in done:
         assigned.insert(0, 'legacy')
     numeric, images = missing(assigned)
-    yield from numeric or images or next_jobs(done, slot, workers)
+    yield from numeric or second.pending(assigned) or images or next_jobs(done, slot, workers)
 
 
 def prepare(key):
     return f'python -m tools.visual_review prepare --id {key}'
+
+
+def detail_task(key):
+    return dict(job=key, action='second-look', secondLookEpoch=identity(second.method()),
+                run=second.command(key), guide=second.GUIDE)
 
 
 def visual_task(key):
@@ -314,7 +324,7 @@ def assignment(key, groups, ver, slot=0, workers=1):
     if key in groups:
         spec = review.method()
         if review.path_for(key, spec).is_file():
-            return visual_task(key)
+            return detail_task(key) if second.pending([key]) else visual_task(key)
         result = dict(job=key, action='resume', reviewEpoch=identity(spec),
                       run=f'python -m tools.survey work --id {key} --download --jobs 2')
     else:
@@ -326,13 +336,17 @@ def assignment(key, groups, ver, slot=0, workers=1):
 
 def progress(key, groups):
     numeric, images = missing(groups)
-    result = dict(job=key, remainingReviews=numeric, remainingVisual=images,
+    details = second.pending(groups)
+    result = dict(job=key, remainingReviews=numeric, remainingVisual=images, remainingSecondLook=details,
                   atlasBuilt=False, next='python -m tools.survey next')
-    if key in images and key not in numeric:
+    if key in details and key not in numeric:
+        result.update(detail_task(key))
+        result['next'] = result['run']
+    elif key in images and key not in numeric:
         result.update(visual_task(key))
         if not numeric:
             result['next'] = prepare(key)
-    if not numeric and not images:
+    if not numeric and not images and not details:
         refresh(write=True)
         refresh()
         result.update(atlasBuilt=True, next='Check tests and review the diff')
@@ -342,7 +356,9 @@ def progress(key, groups):
 def refresh(write=False, stage=False):
     from tools import atlas_priority, image_catalogue, planet_context, scan_footprints, scan_progress
     files, state = products()
-    files.update(review.index(batches(files)))
+    groups = batches(files)
+    files.update(review.index(groups))
+    files.update(second.index(groups))
     for path, content in files.items():
         if write:
             path.write_text(content, encoding='utf-8')
@@ -403,7 +419,7 @@ def main():
         plan = assignment(pending[0] if pending else None, groups, ver, opt.slot, opt.workers)
         if opt.action == 'next':
             result = plan
-        elif plan.get('action') == 'visual':
+        elif plan.get('action') in ('visual', 'second-look'):
             # A visual hand-off needs neither another download nor a numeric lease.
             result = progress(plan['job'], groups)
         else:
@@ -425,6 +441,7 @@ def main():
                     run(key, opt.jobs, False, True)
                 review.replay({key: groups[key]}, opt.jobs, True)
                 review.replay({key: groups[key]}, opt.jobs, False, check=True)
+                second.replay({key: groups[key]}, opt.jobs, False, repeat=True)
                 result = progress(key, groups)
             finally:
                 release(key, token, identity(ver))
@@ -439,6 +456,9 @@ def main():
         result['visual'] = None
         if path.exists():
             result['review'] = next(r for r in read(path)['records'] if r['id'] == opt.id)
+            extra = second.path(key, second.method())
+            result['secondLook'] = (next(r for r in read(extra)['records'] if r['id'] == opt.id)
+                                    if extra.is_file() else detail_task(key))
             result['lessons'] = [r for r in review.lessons() if r['window'] == opt.id]
             image = visual.path(key, visual.method())
             if image.is_file():
@@ -454,14 +474,16 @@ def main():
         groups = batches(files)
         numeric, images = missing(groups)
         result = {k: state[k] for k in ('epoch', 'standardArea', 'canonicalPlan')}
-        if numeric or images:
+        details = second.pending(groups)
+        if numeric or details or images:
             first = next(queue(files, 0, 1))
             result['canonicalPlan']['next'] = assignment(first, groups, version())
-            result.update(remainingReviews=numeric, remainingVisual=images, visual=None,
+            result.update(remainingReviews=numeric, remainingVisual=images, remainingSecondLook=details, visual=None,
                           next='python -m tools.survey next')
         else:
             refresh()
             result['visual'] = read(review.STATUS)['visual']
+            result['secondLook'] = read(second.INDEX)['summary']
             result['priorityCounts'] = read(ATLAS/'priorities.json')['counts']
     else:
         state = refresh(opt.action in ('stage','build'), stage=opt.action == 'stage')

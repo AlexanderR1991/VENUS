@@ -104,8 +104,11 @@ for pos,r in enumerate(ratings['sites']):
     s['why']=r['why_de']
 assert [by_id[r['id']]['grade'] for r in ratings['sites']]==sorted(s['grade'] for s in sites)
 page=Path('viewer/template.html').read_text()
+page=page.replace('/*MAXWELL_CSS*/',Path('site/maxwell.css').read_text())
+page=page.replace('/*MAXWELL_JS*/',Path('site/maxwell.js').read_text())
 page=page.replace('/*ENGINE*/',Path('viewer/globe.js').read_text())
 page=page.replace('/*PAYLOAD*/',json.dumps(dict(assets=assets,sites=sites,scale=ratings['scale']),ensure_ascii=False).replace('</','<\\/'))
 out=Path('VENUS-01.html')
 out.write_text(page)
+Path("site/VENUS-01.html").write_bytes(out.read_bytes())
 print('VALID packed',out.stat().st_size)

@@ -130,14 +130,14 @@ if "--live" in sys.argv:
                   "media/maxwell-montes.png", "media/maxwell.webp", "media/globe.webp", "media/hubble.png",
                   "atlas-view.js", "atlas-view.css", "giza-scale.js", "giza-scale.css", "blind.js", "blind.css",
                   "media/radar/blind.json", "media/radar/sensitivity.json", "media/radar/footprints.json",
-                  "sun-model.css", "sun-model.js", "expedition.css", "expedition.js",
+                  "sun-model.css", "sun-model.js", "expedition.css", "expedition.js", "maxwell.css", "maxwell.js",
                   "human-computer.html", "human-computer-en.html", "human-computer.css", "human-computer.js",
                   "media/edfu.jpg", "media/tl072.jpg", "media/dendera.jpg", "media/uln2003.jpg",
                   "research-desk.css", "research-desk.js", "media/giza-sirc.jpg", "media/giza-pleiades.jpg",
                   "planet-atlas.js", "planet-research.js", "media/radar/field-comparison.svg",
                   *["media/radar/"+Path(path).name for path in COMPARISONS],
                   "aufnahmen.html", "images.html", "verfahren.html", "methods.html", "radar-guide.css",
-                  "radar-gallery.css", "radar-gallery.js", "radar-methods.js", "radar-methods.css",
+                  "radar-gallery.css", "radar-gallery.js", "second-look.js", "media/radar/second-look.json", "radar-methods.js", "radar-methods.css",
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
@@ -253,6 +253,21 @@ def check_gallery(p, w, lang):
             assert row["second"]["source"] == f"research/survey/{batch}-second.json"
             assert row["second"].get("point") == ([note["observation"][k] for k in ("x", "y")]
                                                    if "followUp" in note else None)
+    if w in (1366, 390, 768):
+        assert p.goto(base+gallery+"#second-look").ok
+        panel=p.locator("#second-look")
+        counts=read(Path("site/media/radar/second-look.json"))["summary"]
+        group, crop = (panel.locator("select").nth(i) for i in (0,1))
+        expect(crop.locator("option")).to_have_count(counts["stable"])
+        expect(panel.locator(".look-readout")).to_contain_text("A3")
+        group.select_option("both")
+        expect(crop.locator("option")).to_have_count(counts["bothNine"])
+        expect(panel.locator("strong")).to_contain_text("9/9")
+        panel.locator(".look-links button").click()
+        expect(panel.locator(".look-links button")).to_have_attribute("aria-pressed","true")
+        group.select_option("unusual")
+        expect(crop.locator("option")).to_have_count(counts["unusual"])
+        assert p.evaluate("document.documentElement.scrollWidth")<=w
     print("Radar methods and gallery", lang, w, len(rows), flush=True)
 
 
@@ -819,6 +834,15 @@ def check_opening(p,w,de):
         expect(box).to_be_visible()
         expect(box.locator("#original")).to_have_js_property("href",link.evaluate("a=>a.href"))
         expect(box.locator("#picture img")).to_be_visible()
+        if plate=="mons":
+            expect(link.locator(".edge-length")).to_have_text("≈ 3,3 km" if de else "≈ 3.3 km")
+            scene=box.locator(".maxwell-study")
+            expect(scene.locator('.mx-detail canvas[width="66"]')).to_have_count(1)
+            expect(scene.locator(".mx-frames button")).to_have_count(5)
+            scene.locator(".mx-options button").nth(2).click()
+            expect(scene.locator(".mx-detail canvas")).to_have_attribute("width","47")
+            scene.locator(".mx-toggle").click()
+            expect(scene.locator(".mx-frames")).to_be_hidden()
         if plate=="light":
             box.locator("#reframe").click()
             expect(box.locator("#picture.zoom > img")).to_be_visible()

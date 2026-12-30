@@ -67,8 +67,8 @@ const plates = {
   echo:[t("Gizeh","Giza")+" · SIR-C/X-SAR", t("Zwei benachbarte Seiten jeder Pyramide werfen das Radarsignal stark zurück. Deshalb erscheinen die drei Pyramiden als helle Dreiecke. Das ganze Bild zeigt die Lage westlich des Nils.",
     "Two adjoining faces of each pyramid reflect the radar signal strongly. This makes the three pyramids appear as bright triangles. The full frame shows their location west of the Nile.")+
     " NASA/JPL · 1994 · PIA01793"],
-  mons:["Maxwell Montes · A3", t("Der Kreis zeigt, wo uns eine Form aufgefallen ist. Die Linien im Gesamtbild zeigen die getesteten Verschiebungen des ganzen Feldes. Weder eine Spitze noch die Höhe sind daraus ablesbar.",
-    "The circle marks a shape that caught our eye. Lines in the full frame show the shifts tested across the entire tile. We cannot read off an apex or a height.")+
+  mons:["Maxwell Montes · A3", t("Die rechte Kante des dunklen Streifens im Kreis misst im Radarbild etwa 3,3 km. Ihre Enden sind geschätzt. Ob hier ein Radarschatten zu sehen ist, bleibt offen. Die Pfeile im Gesamtbild gelten für das ganze Feld.",
+    "The right edge of the dark band inside the circle spans about 3.3 km in the radar image. Its endpoints are estimates. Whether this is a radar shadow remains unclear. The arrows in the full image refer to the entire field.")+
     " Magellan · NASA/JPL · USGS · PIA00149-A3"],
   sketch:["Hans Jelitto · P5", t("Im oberen Schnitt steht „Earth“ unter der Königskammer und „Venus“ unter der Königinnenkammer. Die Zuordnung stammt von Hans Jelitto.",
     "In the top drawing, Hans Jelitto placed “Earth” below the King’s Chamber and “Venus” below the Queen’s Chamber.")+
@@ -83,6 +83,33 @@ function present() {
   const copy = frame.cloneNode(true);
   if (copy.tagName === "IMG") copy.loading = "eager";
   picture.replaceChildren(copy);
+  const showPatterns = key === "mons" && frame === film && typeof mountMaxwell === "function";
+  picture.onscroll = null;
+  byId("mx-switch")?.remove();
+  if (key === "mons") {
+    byId("picture-title").textContent = showPatterns ? t("Maxwell Montes · A3 und Umgebung","Maxwell Montes · A3 and surroundings") : plates.mons[0];
+    byId("picture-note").textContent = showPatterns ?
+      t("Der Kreis zeigt die gemessene Kante. Die fünf Rahmen zeigen Ausschnitte derselben Radaraufnahme. Die Namen beschreiben ihre Form.",
+        "The circle shows the measured edge. The five frames show areas in the same radar image. Their names describe visual patterns.") +
+      " Magellan · NASA/JPL · USGS · PIA00149" : plates.mons[1];
+  }
+  picture.classList.toggle("mx-comparison", showPatterns);
+  if (showPatterns) {
+    const study = document.createElement("div");
+    picture.append(study);
+    mountMaxwell(study);
+    const jump = document.createElement("button");
+    jump.id = "mx-switch";
+    jump.type = "button";
+    const atFilm = () => picture.scrollTop > (picture.scrollHeight-picture.clientHeight)/2;
+    const update = () => {
+      jump.textContent = atFilm() ? t("Muster ↑","Patterns ↑") : "A3 ↓";
+    };
+    jump.onclick = () => { picture.scrollTop = atFilm() ? 0 : picture.scrollHeight; };
+    picture.onscroll = update;
+    reframe.before(jump);
+    requestAnimationFrame(update);
+  }
   picture.scrollTop = picture.scrollLeft = 0;
   reframe.hidden = false;
   reframe.textContent = key === "echo" || key === "mons" ?
@@ -108,4 +135,4 @@ reframe.onclick = () => {
   picture.classList.toggle(["echo","mons"].includes(trigger.dataset.plate) ? "detail" : "zoom");
   present();
 };
-box.onclose = () => picture.replaceChildren();
+box.onclose = () => { picture.onscroll = null; picture.replaceChildren(); };

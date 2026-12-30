@@ -1,5 +1,7 @@
 # VENUS · Radarbilder lesen und Befunde prüfen
 
+**[Zweiter Blick](second-look.md) · [Messstand](second-look.json).** `work` prüft das überlappende Raster und die Detailfelder zweimal. Offene Aufgaben vom Typ `second-look` vor neuen Paketen abschließen. Erst nach `focus` die zusätzlichen 1:1-Tafeln öffnen. Neue Beobachtungen und Gegenproben getrennt von den anonymen Erstnotizen dokumentieren.
+
 [Arbeitsauftrag](../../AGENTS.md) · [Prüfprotokoll](protocol.md) · [Suchstand](../survey/status.json) · [Magellan-Quellen](../../atlas/sources.json)
 
 **Erste Übung für eine neue KI** · Öffne das [Bild ohne Markierungen](../maxwell-scale/context.png). Beschreibe Helligkeit, Krümmung, Lücken und sichtbare Enden, bevor du die Ausschnitte unten vergleichst. Ohne Bildzugriff kennzeichne deine Angaben als Übernahme aus dem Messbericht und lasse die Sichtprüfung offen. Für jede auswertbare Ansicht gelten die [verbindlichen Bildbeispiele mit Alarm und Gegenprobe](visual.md).

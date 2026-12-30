@@ -86,6 +86,7 @@ aside>div{flex-shrink:0}
 #betanote strong{color:#8df8ff;font-weight:500}
 #betanote b{color:#ffd18e;font-weight:500}
 @media(min-width:861px) and (max-width:1330px){.bottom{bottom:86px}.toolbar{left:28px;right:auto}}
+/*MAXWELL_CSS*/
 </style>
 </head>
 <body>
@@ -99,6 +100,7 @@ aside>div{flex-shrink:0}
 <div class="segment"><button id="copper" aria-pressed="true">Kupfer</button><button id="radar" aria-pressed="false">Radar</button><button id="height" aria-pressed="false">Höhe</button></div></header>
 <div class="bottom"><div id="read"></div><div class="hint" id="source"></div><div id="legend" hidden>−3 <span id="key"></span> +12 km</div><div id="rule"></div><div id="distance" class="hint"></div></div>
 <div class="toolbar">
+<button id="maxwell-overview" hidden>Alle fünf</button>
 <button id="lines" hidden aria-pressed="true" aria-controls="marks">Linien</button>
 <button id="grid" aria-pressed="false" title="Koordinatennetz">Netz</button>
 <button id="home" title="Ganzer Planet">Globus</button>
@@ -110,6 +112,7 @@ aside>div{flex-shrink:0}
 <div id="scale" aria-label="Farbskala"></div>
 <select id="place" aria-label="Region nach Farbe auswählen"></select></div>
 <div><div id="kind" class="micro"></div><h2 id="name"></h2><div id="loc"></div><div id="ht"></div></div>
+<div id="mx-atlas" hidden></div>
 <div id="assessment" aria-live="polite"><b id="grade"></b><span id="reason"></span><small>Veras persönliche Einschätzung zur Aufnahme. Die Farbe sagt nichts über ihren Ursprung aus.</small></div>
 <div><button id="zoomtile" class="primary">Ins Radarbild zoomen</button><div class="hint" id="meta"></div></div>
 <div id="beta" hidden>
@@ -134,5 +137,6 @@ aside>div{flex-shrink:0}
 </main>
 <dialog id="detail"><div class="line"><strong id="caption"></strong><button id="close">Schließen</button></div><img id="big" alt=""><a id="original" target="_blank" rel="noopener">JPL-Original öffnen ↗</a></dialog>
 <script>const data=/*PAYLOAD*/;</script>
+<script>/*MAXWELL_JS*/</script>
 <script>/*ENGINE*/</script>
 </body></html>

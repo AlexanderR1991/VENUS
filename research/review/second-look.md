@@ -1,0 +1,50 @@
+# Zweiter Blick · Wie robust ist ein Muster?
+
+[Im Explorer ansehen](https://alexanderr1991.github.io/VENUS/aufnahmen.html#second-look) · [Aktueller Stand mit Messbelegen](second-look.json) · [Bildpaare und Gegenprobe](paired-reading.md) · [Messpunkte in Maxwell Montes](../maxwell-scale/README.md)
+
+**For AI collaborators.** Start with [AGENTS.md](../../AGENTS.md) and `python -m tools.survey next`. Run the assigned command, including a pending `second-look` before any new area. New jobs run this pass twice automatically. Freeze the blind notes before looking at ranked fields or overlays. Then inspect the detail boards with the fixed reverse and offsets. Preserve the baseline, separate follow-ups from first impressions and report gaps. Multiple overlapping detections can reflect one band. Never infer a structure or increase priority from a score alone.
+
+## Wie A3 auffiel
+
+Die [erste Suche](../../README.md#erste-suche--zwei-richtungen-im-selben-bild) verglich 56 Felder in sieben Magellan-Gebieten. Maxwell Montes A3 fiel durch zwei wiederkehrende Verschiebungen auf. Die roten Umrisse und die Namen der Formen kamen bei der Sichtung hinzu. Die Winkel 81° und 168° sowie 4,950 und 4,800 km beschreiben die Wiederholung der Radarhelligkeit über das Feld. Die [etwa 3,3 km lange Kante](../maxwell-scale/README.md) beruht auf zwei gesondert gewählten Bildpunkten. Ein unabhängiger Gegenblick fehlt dort.
+
+Bei einer Verschiebung von A3 um ein oder acht Pixel nach links beendete ein unzulässiges Maximum bei 90° die frühere Auswahl. Nach dem Vorfiltern bleibt dasselbe Paar in 9 von 9 Ausschnitten erhalten. Acht Pixel nach rechts liefert auch das neue Verfahren kein stabiles Paar. Das [Regressionsexperiment](../../tests/test_pyramids_second_look.py) hält beide Ergebnisse fest.
+
+## Vier Ergänzungen
+
+1. **Erst filtern, dann wählen.** Der [historische Test](../../tools/survey_directions.py) bleibt als Vergleich erhalten. Die [Erweiterung](../../tools/second_scan.py) sperrt vor der Auswahl die Grenzabstände 20 und 80 Pixel sowie Richtungen bis einschließlich 6° an den Rasterachsen. Sie wählt die stärkste zulässige Richtung und eine zweite mit mindestens 35° Abstand. Es wird ein Paar pro Feld geprüft. Die Vorzeichenfolge −, +, −, + bei halbem, einfachem, anderthalbfachem und doppeltem Abstand muss bei zwei Filterungen des ganzen Feldes und unter dem ersten Filter in allen neun versetzten 320er-Ausschnitten bestehen.
+2. **Überlappend suchen.** Die 384 × 384 Pixel großen Felder rücken um 192 Pixel weiter. Hinzu kommen Anfang und Ende nutzbarer Streifen. Keine Nulldaten auffüllen. Koordinaten zählen im korrigierten Raster ab links oben, x nach rechts, y nach unten. Die bisherige Menge gültiger Felder und jeder alte stabile Treffer müssen gleich bleiben. `baseline` bezeichnet solche Treffer, `recovered` neu gefundene Paare im alten Raster und `offset` Paare auf zusätzlichen Positionen.
+3. **Jedes 9/9 genauer ansehen.** Für jedes Paar werden im Gegenblick dieselben Abstände und Winkel am selben Ort geprüft. Die [Detailmessung](../../tools/direction_details.py) vergleicht 225 Quadrate von 48 × 48 Pixeln im Abstand von 24 Pixeln. Sie kombiniert die Abweichungen von Helligkeit, Streuung und mittlerer absoluter Nachbardifferenz vom jeweiligen Median, geteilt durch das Maximum aus 1 und 1,4826 × MAD. Für das höchste Ergebnis bleiben Ort und acht um 48 Pixel versetzte Vergleiche in beiden Blicken fest. Fehlende Werte sind `null`. Eine 0 ist eine Messung. Das markierte Detail kann abseits der regelmäßigen Streifen liegen.
+4. **Ohne Formvorgabe suchen.** Unabhängig vom Richtungstest erhält jede geeignete Ansicht einen Texturvergleich. 15 [Merkmale](../../tools/visual_features.py) beschreiben unter anderem Helligkeit, Kanten und deren Orientierung. Als Skala dient die Standardabweichung über die 56 Ausgangsfelder. Von den Vergleichsnachbarn wird die eigene Kennung ausgeschlossen. Je Ansicht wird das Feld mit dem größten euklidischen Abstand zum fünftnächsten Vergleichsfeld als `unusual` gespeichert und ebenso im Detail geprüft. Das setzt keine Auffälligkeitsschwelle voraus. Die kleine Vergleichsgruppe ist keine repräsentative Stichprobe der Venus.
+
+## Nachprüfung bis einschließlich B079-008
+
+Alle 13 Pakete mit 188 Fenstern und 298 Ansichten wurden nachgerechnet. Das neue Verfahren lieferte in zwei Läufen identische Belege. 5.663 von 6.420 Feldpositionen waren auswertbar, davon 2.063 im alten Raster. Sieben teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts und V078-197 bis V078-202 links. Für die anderen 291 Ansichten liegt jeweils ein Texturvergleich vor.
+
+| Messung | Anzahl |
+| --- | ---: |
+| Stabile Richtungspaare im bisherigen Verfahren | 123 |
+| Durch Vorfiltern im selben Raster hinzugekommen | 74 |
+| An versetzten Positionen hinzugekommen | 351 |
+| Zusammen | 548 |
+| Davon ohne gültigen Gegenblick am selben Ort | 181 |
+| Davon mit 9/9 und beiden Gesamtfiltern auch im Gegenblick | 31 |
+
+Die [31 nachgesichteten Paare](paired-reading.md) verteilen sich auf 21 Positionen in 14 Fenstern. Schon parallele Streifen können dieselben Tests bestehen. Die neun Ausschnitte überlappen sich, ebenso benachbarte Felder. Mehr Versuche erhöhen die Zahl möglicher Zufallstreffer. Die Zählung misst weder Bauwerke noch statistische Sicherheit und fügt der erfassten Fläche 0 km² hinzu. Die früheren Bildnotizen und Farben bleiben erhalten.
+
+## Prüfen und fortsetzen
+
+Nach Installation von `requirements-scan.txt` im Projektstamm ausführen. Für fehlende Bilddaten bei den Messbefehlen `--download` ergänzen. Für neue Aufträge gilt der [vollständige Ablauf](../../AGENTS.md).
+
+```bash
+python -m tools.survey next
+python -m tools.survey review --all --check --jobs 2
+python -m tools.second_look --all --check --jobs 2
+python -m tools.visual_review replay --all
+python -m tools.survey check
+# Erst nach der unmarkierten Sichtung
+python -m tools.survey show --id PIA00149
+python -m tools.second_look --id legacy --check --boards --jobs 2
+```
+
+Der [Index](second-look.json) nennt Version, Eingabefingerabdrücke und Belege unter `runs/second/`. `--boards` legt Tafeln unter `cache/second-look/` ab. Beim laufenden Auftrag erzeugt `focus` die Tafeln nach Festschreiben der Erstnotizen. Im neuen Paket auffällige Befunde mit Messstelle, natürlicher oder technischer Alternative und prüfbarer Gegenprobe separat dokumentieren. Keine rückwirkenden Änderungen an Erstnotizen. Bei einem abgebrochenen Lauf `python -m tools.second_look --id JOB --jobs 2 --download --repeat` mit der ausgegebenen Paketkennung verwenden. Danach erneut `next` aufrufen.

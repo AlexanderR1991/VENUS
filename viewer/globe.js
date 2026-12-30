@@ -77,6 +77,7 @@ function paint(fast=false){
   const r=r0*zoom*scale,cl=Math.cos(lat*D),sl=Math.sin(lat*D);
   const palette=mode==='copper'?copper:mono;
   const tint=mode==='copper',topo=mode==='height';
+  const maxwellTile=mode==='radar'&&!opposite&&sites[selected].id==='PIA00149'?tiles[selected]:null;
   const near=tiles.filter(t=>zoom>6&&Math.abs(lat-(t.north+t.south)/2)<0.6+H/(zoom*r0*D));
   for(let y=0;y<h;y++){
     const v=(h/2-y-.5)/r;
@@ -98,7 +99,11 @@ function paint(fast=false){
           const t=near[i];
           if(inside(t,a,b)){
             const dn=(opposite&&t.other&&t===tiles[selected]?t.other:t.data)[pixel(t,a,b)];
-            if(dn){color=palette[clamp(Math.round((dn-125)*1.8+138),12,255)];isTile=true}
+            if(dn){
+              // Match the contrast of the five-region overview in the sidebar.
+              const level=t===maxwellTile?(dn-108)*255/113:(dn-125)*1.8+138;
+              color=palette[clamp(Math.round(level),t===maxwellTile?0:12,255)];isTile=true;
+            }
             break;
           }
         }
@@ -183,6 +188,52 @@ function drawSegments(c){
   }
   c.restore();
 }
+// The same five FMAP rectangles as in the Explorer, projected onto the globe.
+const maxwellLang=new URLSearchParams(location.search).get('lang')==='en'?'en':'de';
+$('mx-atlas').lang=maxwellLang;
+if(maxwellLang==='en')$('maxwell-overview').textContent='All five';
+const maxwell=maxwellStudy($('mx-atlas'),maxwellLang,focusMaxwell,()=>schedule());
+let maxwellTargets=[];
+function maxwellPoint(x,y){
+  const t=sites[selected].tile;
+  return [t.north+(t.south-t.north)*y/768,t.west+(t.east-t.west)*x/1536];
+}
+$('maxwell-overview').onclick=()=>focusMaxwell(maxwell.extent);
+function focusMaxwell([x,y,w,h]){
+  opposite=false;$('other').setAttribute('aria-pressed','false');
+  activeField=null;$('field').value='';$('info').textContent='';
+  [lat,lon]=maxwellPoint(x+w/2,y+h/2);
+  zoom=Math.min(W*.78/w,H*.61/h)*R/(.075*r0);
+  setMode('radar');
+}
+function drawMaxwell(c){
+  maxwellTargets=[];
+  const local=sites[selected].id==='PIA00149'&&mode!=='height'&&!opposite&&zoom>=30;
+  $('maxwell-overview').hidden=!local;
+  if(!local)return;
+  c.save();
+  c.font='600 12px system-ui';c.textAlign='center';c.textBaseline='middle';
+  maxwell.boxes.forEach(([x,y,w,h],i)=>{
+    const points=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]
+      .map(([u,v])=>project(...maxwellPoint(u,v)));
+    if(points.some(p=>p[2]<=0))return;
+    const [[a,b],[d],[,e]]=points;
+    if(d-a<6||d<0||a>W||e<0||b>H)return;
+    const ink=i===maxwell.active?'#ffd39e':'#93e5e3';
+    c.beginPath();
+    for(const [u,v] of points)c.lineTo(u,v);
+    c.closePath();
+    c.strokeStyle='#030d19c4';c.lineWidth=3.5;c.stroke();
+    c.strokeStyle=ink;c.lineWidth=1.5;c.stroke();
+    const label=zoom>=190&&i<3?(i+1)+' · '+maxwell.labels[i]:String(i+1);
+    const width=Math.ceil(c.measureText(label).width)+10;
+    const left=Math.max(0,a-width), top=left+width>a+1?(i===1?e:b-18):b;
+    c.fillStyle=ink;c.fillRect(left,top,width,18);
+    c.fillStyle='#061820';c.fillText(label,left+width/2,top+9);
+    maxwellTargets.push({i,left:a,right:d,top:b,bottom:e},{i,left,right:left+width,top,bottom:top+18});
+  });
+  c.restore();
+}
 function annotate(){
   const c=marks.getContext('2d'),d=marks.width/W;
   c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);
@@ -252,6 +303,7 @@ function annotate(){
     }
   }
   drawSegments(c);
+  drawMaxwell(c);
   c.strokeStyle='#fff';c.lineWidth=1;c.shadowColor='black';c.shadowBlur=3;
   c.beginPath();
   for(let i of [-1,1]){
@@ -307,6 +359,8 @@ function setMode(m){
 }
 function select(i,center=true){
   selected=i;const s=sites[i];activeField=null;opposite=false;
+  $('mx-atlas').hidden=s.id!=='PIA00149';
+  maxwellTargets=[];
   traceMode=false;
   if(s.trace){
     const {bright,n}=s.trace.fixed;
@@ -339,7 +393,7 @@ function select(i,center=true){
   if(center){lat=s.lat;lon=wrap(s.lon);zoom=1.05}
   schedule();
 }
-function change(f){zoom=clamp(zoom*f,1,1000);schedule(true)}
+function change(f){zoom=clamp(zoom*f,1,sites[selected].id==='PIA00149'?5000:1000);schedule(true)}
 function home(){activeField=null;$('field').value='';$('info').textContent='';lat=29;lon=10;zoom=1;schedule()}
 function locate(){
   activeField=null;$('field').value='';$('info').textContent='';
@@ -389,7 +443,9 @@ canvas.onpointerup=e=>{
       const distance=Math.hypot(p.x-x,p.y-y);
       if(distance<nearest){pin=p;nearest=distance}
     }
-    if(pin)select(pin.i);
+    const box=maxwellTargets.find(b=>x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom);
+    if(box)maxwell.choose(box.i);
+    else if(pin)select(pin.i);
     else {const p=unproject(x,y);if(p)[lat,lon]=p}
   }
   drag=null;schedule();
@@ -447,15 +503,19 @@ data.scale.forEach(({de,hex,title_de},grade)=>{
 $('place').onchange=e=>select(+e.target.value);
 window.addEventListener('resize',size);
 function openLocation(){
-  const i=sites.findIndex(s=>s.id===location.hash.slice(1));
+  const key=location.hash.slice(1);
+  const i=sites.findIndex(s=>s.id===(key==='PIA00149-A3'?'PIA00149':key));
   if(i<0){select(0,false);home();return}
-  select(i,false);locate();
+  select(i,false);
+  if(sites[i].id==='PIA00149')focusMaxwell(maxwell.extent);
+  else locate();
 }
 window.addEventListener('hashchange',openLocation);
 size();openLocation();
 async function boot(){
   [ground,valid,hmap]=await Promise.all(['surface.jpg','surface-valid.png','gtdr.png'].map(f=>decode(assets[f])));
   tiles=await Promise.all(sites.map(async s=>({...s.tile,data:await decode(s.pixels),other:s.other?await decode(s.other):null})));
+  maxwell.load(tiles[sites.findIndex(s=>s.id==='PIA00149')].data);
   ready=true;$('loading').hidden=true;paint();
 }
 boot().catch(err=>{$('loading').textContent='Karte konnte nicht geladen werden.';console.error(err)});

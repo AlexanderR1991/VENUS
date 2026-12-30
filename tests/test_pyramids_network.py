@@ -9,12 +9,19 @@ from tools.radar_lines import TEST, TRAIN
 class NetworkTrial(unittest.TestCase):
     def test_registered_comparisons(self):
         results = list(controls())
-        self.assertEqual([r['id'] for r in results], list(TEST + TRAIN))
+        self.assertEqual([r['id'] for r in results if r['look'] == 'Left'], list(TEST + TRAIN))
+        paired = {'PIA00083', 'PIA00106'}
+        self.assertEqual({r['id'] for r in results if r['look'] == 'Right'}, paired)
         for r in results:
             print('NETWORK_CONTROL', json.dumps(r), flush=True)
             self.assertGreater(r['eligible'], 0)
             for channel in ('bright', 'dark'):
-                self.assertIsNone(r[channel]['reverse'])
+                other = r[channel]['reverse']
+                if r['id'] not in paired:
+                    self.assertIsNone(other)
+                elif other:
+                    for key in ('fixed', 'minus16', 'plus16'):
+                        self.assertLessEqual(other[key], other['eligible'])
                 self.assertGreaterEqual(r[channel]['pixels'], r[channel]['junctions'])
 
     def test_reverse_missing_and_shift(self):

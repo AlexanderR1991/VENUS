@@ -263,6 +263,14 @@ def check_gallery(p, w, lang):
     expect(p.locator("#frame img")).to_have_attribute("src", right["image"])
     p.keyboard.press("Escape")
     expect(p.locator("#viewer")).to_be_hidden()
+    if w in (1366, 320, 1280):
+        assert p.goto(base+gallery+"?image=c15b9d8bca3f846f&net=1").ok
+        expect(p.locator("#frame .net-overlay")).to_be_visible()
+        assert "net=1" in p.url and "net=1" in p.locator("#language").get_attribute("href")
+        expect(p.locator("#viewer .net-result")).to_contain_text("608 × 405")
+        net.click()
+        assert "net=1" not in p.url
+        p.keyboard.press("Escape")
     # The direct entry from the explorer must preserve chronology and the chosen look.
     history = read(Path("research/review/runs/gallery/index.json"))["oldestFirst"]
     last = [job for job in reversed(history) if job != "legacy"][:2]

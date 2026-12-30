@@ -67,9 +67,24 @@ def measure(name, grids, hashes):
 
 
 def controls():
+    from tools.edge_trial import load_strip
+    from tools.giza_pilot import metric_grid
+    registered = {r['id']: r for r in read(ROOT/'atlas/registered.json')}
     grids, hashes = radar_lines.load()
+    # The four TEST scenes were seen in the first network trial. Keep the seven
+    # historical line TRAIN scenes separate to evaluate the revised detector.
     for name in radar_lines.TEST + radar_lines.TRAIN:
-        yield from measure(name, {'Left': grids[name]}, {'Left': hashes[name]})
+        images, sources = {'Left': grids[name]}, {'Left': hashes[name]}
+        entry = registered.get(name, {})
+        right = entry.get('comparison')
+        if right:
+            if right['look'] != 'Right' or any(right[k] != entry['tile'][k] for k in
+                                               ('window', 'west', 'east', 'north', 'south')):
+                raise ValueError('Different reverse geometry: ' + name)
+            raw = load_strip(ROOT/'atlas/tiles'/(right['stem']+'.png'), right)
+            images['Right'] = metric_grid(raw, right)
+            sources['Right'] = right['sha256']
+        yield from measure(name, images, sources)
 
 
 def reviewed(job, download):
@@ -95,7 +110,7 @@ def reviewed(job, download):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument('--controls', action='store_true', help='Four development and seven comparison windows, offline')
+    source.add_argument('--controls', action='store_true', help='Four pilot and seven comparison windows plus two reverse looks')
     source.add_argument('--id', help='Sealed survey job')
     parser.add_argument('--download', action='store_true', help='Restore missing inputs for a sealed job')
     args = parser.parse_args()

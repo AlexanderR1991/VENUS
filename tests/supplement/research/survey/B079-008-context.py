@@ -35,6 +35,49 @@ def distances():
     return dict(exploratory=True, look='Left', templates=templates, records=results)
 
 
+def scale_control(img, x, y, plan, factor):
+    """Exploratory only. Scale core and bands together. Keep all nine centres fixed."""
+    if factor not in (.5, 2):
+        raise ValueError('Only the prespecified half and double scales are supported')
+    radii = plan['radiiPx']
+    bounds = dict(coreMax=factor*radii['coreMax'],
+                  rimInclusive=[factor*d for d in radii['rimInclusive']],
+                  outerInclusive=[factor*d for d in radii['outerInclusive']])
+    alternate = dict(plan, radiiPx=bounds)
+
+    def brief(score):
+        centre = score['centre']
+        return dict(outcome=score['outcome'],
+                    counts=[r['count'] for r in centre['rotations']] if centre else None,
+                    controls=[c['minimum'] if c else None for c in score['controls']])
+
+    return dict(factor=factor, radiiPx=bounds,
+                mean=brief(probe['compare'](img, x, y, alternate)),
+                median=brief(probe['compare'](img, x, y, alternate, statistic=np.median)))
+
+
+def angle_plate():
+    """Display the two tested fields with one common stretch and the actual BOX grid."""
+    from tools import survey_directions as direction
+    from tools.edge_trial import load_strip
+    from tools.pyramid_survey import CACHE
+    fields = []
+    for job, window, column in [(OLD, 'V079-007', 0), (JOB, 'V079-015', 2)]:
+        tile, = (t for t in sc.tiles(job) if t['id'] == window)
+        raw = load_strip(CACHE/(window+'-Left.png'), dict(window=tile['window'], sha256=tile['Left']))
+        arr = direction._resize(raw, sc.field_width(tile))
+        field = arr[:384, column*384:(column+1)*384]
+        if not direction._valid(field):
+            raise ValueError('Incomplete angle reference')
+        fields.append(field)
+    display = visual_sheets.overview(np.hstack(fields).astype('f'), 1)
+    return (visual_sheets.plate(display).replace('600', '768', 1).replace('300', '384', 1)
+            .replace('viewBox="0 0 600 300"', 'viewBox="0 0 768 384"')
+            .replace('<image width="600" height="300"', '<image width="768" height="384"')
+            .replace('Sichtprüfung / Gegenblick · 22,5 km je Bild',
+                     'V079-007 A1 / V079-015 A3 · 28,8 km je Bild'))
+
+
 def run():
     cv.setNumThreads(1)
     fixed, images = probe['run'](JOB)
@@ -63,7 +106,9 @@ def run():
                     raise ValueError('Different historical crop')
             else:
                 images[name] = image
-            readings[code] = dict(window=record['window'], x=x, y=y, median=med, image=name)
+            readings[code] = dict(window=record['window'], x=x, y=y, median=med, image=name,
+                                  exploratoryScales=[scale_control(img, x, y, plan, f) for f in (.5, 2)])
+    images[f'media/radar/{JOB}-angles.svg'] = angle_plate()
     result = dict(job=JOB, sources=sources, addedAreaKm2=0, records=readings,
                   distances=distances())
     return fixed, result, images

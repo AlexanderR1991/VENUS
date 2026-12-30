@@ -21,12 +21,13 @@ def sectors(img, x, y, plan, statistic=np.mean):
     inner, outer = radii['outerInclusive']
     lo, hi = radii['rimInclusive']
     n = plan['sectors']
-    if min(x, y, img.shape[0]-1-y, img.shape[1]-1-x) < outer:
+    limit = int(np.ceil(outer))
+    if min(x, y, img.shape[0]-1-y, img.shape[1]-1-x) < limit:
         return None
-    patch = img[y-outer:y+outer+1, x-outer:x+outer+1].astype(float)
+    patch = img[y-limit:y+limit+1, x-limit:x+limit+1].astype(float)
     if not np.isfinite(patch).all():
         return None
-    v, u = np.mgrid[-outer:outer+1, -outer:outer+1]
+    v, u = np.mgrid[-limit:limit+1, -limit:limit+1]
     d = u*u + v*v
     core = statistic(patch[d <= radii['coreMax']**2])
     rim = (lo**2 <= d) & (d <= hi**2)

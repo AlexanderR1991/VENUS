@@ -46,49 +46,42 @@ def emit(key,raw):
 def evidence(path):
     emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
 
-from tools import survey_worker, survey_controls as sc
-old='B079-000'
-expected=list(sc.tiles(old))+list(sc.tiles(job))
-fresh=survey_worker.fetch(grid.windows(old)+grid.windows(job))
-assert fresh==expected
-print('VERIFIED RAW',len(fresh), flush=True)
-folder.mkdir(parents=True, exist_ok=True)
-shutil.copyfile(grid.SURVEY/(job+'-notes.tsv'),folder/'notes.tsv')
-print(command('tools.visual_review','focus','--id',job),flush=True)
-assert grid.read(folder/'first.json')=={"job":"B079-008","survey":"6e97c80b5470466ee1116788e21278e5c8d0b34eff5d8a214bfee4efac14f8b3","epoch":"eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858","notes":"cd4986568b0923974572b4b52223393ba10e129b80396b5537b2bd0e4084cca3"}
-shutil.copyfile(grid.SURVEY/(job+'-follow.tsv'),folder/'follow.tsv')
-print(command('tools.visual_review','seal','--id',job,'--reader','OpenAI Codex · KI-Sichtprüfung beider unmarkierter Tafeln und der fünf Detailpaare'),flush=True)
-print(command('tools.visual_review','replay','--id',job),flush=True)
-evidence(visual)
-for r in grid.read(visual)['records']:
-    for v in r['views'].values():
-        if 'followUp' in v:
-            evidence(vr.PREVIEWS/vr.preview_name(v['sha256'][:8],vr.method()))
-command('tools.survey','stage')
-emit('pending.json',command('tools.atlas_priority','--pending').encode())
-from tools import visual_sheets, survey_stereo
+from tools import atlas_priority, image_catalogue, planet_context, view_previews, visual_sheets, survey_worker
 import io
-for rec in grid.read(numeric)['records']:
-    img=visual_sheets.grid(rec,'Left')
-    for k in ['best','refineBest']:
-        pose=rec['views']['Left']['shapes'][k]
-        if pose is None: continue
-        x,y=pose['x'],pose['y']
-        u,v=max(0,min(1236,round(x+.5)-150)),max(0,min(468,round(y+.5)-150))
-        crop=visual_sheets.overview(img[v:v+300,u:u+300],1)
-        buf=io.BytesIO()
-        crop.save(buf,format='PNG')
-        emit(rec['id']+'-'+k+'.png',buf.getvalue())
+command('tools.survey','stage')
+todo=json.loads(command('tools.atlas_priority','--pending'))
+print('PENDING',len(todo),flush=True)
+assert todo=={}
+catalogue=grid.read(image_catalogue.OUTPUT)
+old_index=grid.read(image_catalogue.INDEX)
+previous=grid.read(atlas_priority.OUTPUT)
+seen=set((grid.ROOT/'research/review/runs/priorities').glob('*.json'))
+restored=survey_worker.fetch(grid.windows('B079-000')+grid.windows(job))[8:]
+assert restored==[r['tile'] for r in grid.read(base)['records']]
+print('VERIFIED RAW',flush=True)
+meas=grid.read(numeric)
+rec=meas['records'][3]
+assert rec['id']=='V079-011'
+pt=rec['views']['Left']['shapes']['sidelook']['best']
+buf=io.BytesIO()
+visual_sheets.pair(rec,'Left',round(pt['x']),round(pt['y'])).save(buf,format='PNG')
+emit('V079-011-side.png',buf.getvalue())
 print(command('tools.survey_stereo',job,'--download'),flush=True)
-print(command('tools.survey_controls',job,'--previous',old)[:150],flush=True)
-for k in ['context','check','refine']:
-    path=grid.SURVEY/(job+'-'+k+'.py')
-    args=[sys.executable,str(path)]
-    if k=='context':
-        print(subprocess.check_output([*args,'--write'],text=True),flush=True)
-        for t in ['context','offsets']:evidence(grid.SURVEY/(job+'-'+t+'.json'))
-        for p in (grid.ROOT/'site/media/radar').glob(job+'-ring-*.svg'):evidence(p)
-    print(subprocess.check_output(args,text=True)[:170],flush=True)
-    print('VERIFIED',k,flush=True)
+script=grid.SURVEY/(job+'-context.py')
+module=runpy.run_path(str(script))
+offsets, context, images=module['run']()
+assert offsets==grid.read(grid.SURVEY/(job+'-offsets.json'))
+original=grid.read(grid.SURVEY/(job+'-context.json'))
+trimmed=json.loads(json.dumps(context))
+for v in trimmed['records'].values():
+    v.pop('exploratoryScales')
+assert trimmed==original
+emit(job+'-context.json',(json.dumps(context,separators=(',',':'),allow_nan=False)+'\n').encode())
+for p,svg in images.items():
+    if p.endswith('-angles.svg'):
+        emit('site/'+p,svg.encode())
+    else:
+        assert (grid.ROOT/'site'/p).read_text('utf8')==svg
+print('VERIFIED both batches and scales',flush=True)
 
 """

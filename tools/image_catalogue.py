@@ -90,7 +90,7 @@ def files(context, priorities, write=False):
             win = record['id']
             if win != annotation['id']:
                 raise ValueError('Wrong gallery window '+win)
-            previews.append(record)
+            previews.append(dict(record, job=job))
             box = cells[win]['boundsDeg']
             centre = [round((box['north']+box['south'])/2,5),
                       round((box['east']+box['west'])/2 % 360,5)]

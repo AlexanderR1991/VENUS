@@ -129,6 +129,8 @@ def recommend(count=20, slot=0, workers=1, exclude=()):
     if first in done:
         return dict(info, action='blocked' if first in blocked else 'resume',
                     job=None if first in blocked else first, picks=[])
+    if handoff := survey.export_task(files, state, done):
+        return dict(info, **handoff, picks=[])
     # Include archived versions, even if they no longer count in the current epoch.
     archived = {survey.read(p)['job'] for p in (survey.SURVEY/'runs').glob('*.json')}
     keys = list(survey.next_jobs(set(done) | archived | blocked, slot, workers))

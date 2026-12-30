@@ -1,5 +1,7 @@
 """Read-only, stratified FMAP recommendations. Never claim jobs or fetch imagery."""
 import argparse
+from collections import Counter, defaultdict
+import math
 from contextlib import closing
 import json
 import sqlite3
@@ -11,6 +13,7 @@ from PIL import Image
 from tools import survey
 
 VERSION = 'visual-priority-v1'
+PLANET = 'planet-priority-v1'
 ROOT = survey.ROOT
 TERRAIN = ROOT/'atlas/gtdr.png'
 SCENARIOS = ROOT/'research/water/scenarios.json'
@@ -115,7 +118,78 @@ def features(keys, legacy, terrain, levels):
             for i, job in enumerate(jobs)]
 
 
-def recommend(count=20, slot=0, workers=1, exclude=()):
+def sectors(transform):
+    """Assign each complete grid job by its centre, within the FMAP latitude range."""
+    band = survey.extent([0, 0, 1, survey.HEIGHT], transform)
+    south, north = (math.sin(math.radians(band[k])) for k in ('south', 'north'))
+    for job, _ in survey.jobs():
+        tiles = survey.windows(job)
+        x, y, _, h = tiles[0]['window']
+        box = [x, y, sum(t['window'][2] for t in tiles), h]
+        edges = survey.extent(box, transform)
+        lat = (edges['north']+edges['south'])/2
+        lon = ((edges['west']+edges['east'])/2 + 180) % 360 - 180
+        i = int(6*(math.sin(math.radians(lat))-south)/(north-south))
+        j = int((lon+180)/45)
+        yield job, (i, j), box, [round(lat, 5), round(lon, 5)]
+
+
+def planet_rank(rows, capacity, complete, count, offset):
+    """Spread consecutive jobs without changing the registered grid or its areas."""
+    pools = {g: defaultdict(list) for g in WEIGHTS}
+    for r in rows:
+        key, region = r['job'], r['sector']
+        for g in WEIGHTS:
+            if g == 'control' or r[g] > 0:
+                score = 0 if g == 'control' else -r[g]*r['samples']
+                order = survey.digest((PLANET+'/'+g+'/'+key).encode())
+                pools[g][region].append((score, order, key, r))
+    for pool in pools.values():
+        for queue in pool.values():
+            queue.sort(reverse=True)
+    periods, seen, used, picks = tuple(cycle()), set(), Counter(complete), []
+    for i in range(min(count, len(rows))):
+        target = periods[(offset+i) % len(periods)]
+        # Never strand the last jobs just because an indicator has no support.
+        for group in dict.fromkeys((target, 'control')):
+            choices = []
+            for sector, queue in pools[group].items():
+                while queue and queue[-1][2] in seen:
+                    queue.pop()
+                if queue:
+                    choices.append((used[sector]/capacity[sector], *queue[-1]))
+            if choices:
+                break
+        _, _, _, key, row = min(choices)
+        region = row['sector']
+        picks.append(dict(row, group=group, target=target,
+                          sectorBefore=used[region], sectorJobs=capacity[region]))
+        used[region] += 1
+        seen.add(key)
+    return picks
+
+
+def planet_plan(keys, done, z, levels, count, offset):
+    transform = survey.read(ROOT/'atlas/sources.json')['Left']['transform']
+    layout = {key: (region, box, centre) for key, region, box, centre in sectors(transform)}
+    capacity = Counter(v[0] for v in layout.values())
+    complete = Counter(layout[k][0] for k in done if k in layout)
+    legacy = [r['window'] for r in done.get('legacy', [])]
+    # The canonical ledger excludes intersecting legacy rectangles from its area sum.
+    # A previous image never completes a new grid job by itself.
+    rows = features(keys, [], z, levels)
+    overlaps = 0
+    for row in rows:
+        region, box, centre = layout[row['job']]
+        conflict = any(survey.overlaps(box, rect) for rect in legacy)
+        row.update(sector=region, centreDeg=centre, legacyOverlap=conflict)
+        overlaps += conflict
+    return dict(available=len(rows), withLegacyOverlap=overlaps,
+                sectors=len(capacity), sectorsStarted=len(complete),
+                picks=planet_rank(rows, capacity, complete, count, offset))
+
+
+def recommend(count=20, slot=0, workers=1, exclude=(), planet=False):
     if not 1 <= count <= 1000:
         raise ValueError('Expected 1..1000 recommendations')
     for key in exclude:
@@ -125,7 +199,7 @@ def recommend(count=20, slot=0, workers=1, exclude=()):
     done = survey.batches(files)
     blocked = leases(survey.LOCKS, time.time()) | set(exclude)
     first = next(survey.queue(files, slot, workers), None)
-    info = dict(method=VERSION, epoch=state['epoch'], slot=slot, workers=workers, reserved=False)
+    info = dict(method=PLANET if planet else VERSION, epoch=state['epoch'], slot=slot, workers=workers, reserved=False)
     if first in done:
         return dict(info, action='blocked' if first in blocked else 'resume',
                     job=None if first in blocked else first, picks=[])
@@ -136,16 +210,25 @@ def recommend(count=20, slot=0, workers=1, exclude=()):
     keys = list(survey.next_jobs(set(done) | archived | blocked, slot, workers))
     offset = sum(key in done for key in survey.next_jobs({}, slot, workers)) % 20
     terrain, levels = load_terrain()
-    rows = features(keys, [r['window'] for r in done.get('legacy', [])], terrain, levels)
-    picks = rank(rows, count, offset)
+    if planet:
+        plan = planet_plan(keys, done, terrain, levels, count, offset)
+        if plan['picks']:
+            job = plan['picks'][0]['job']
+            plan['run'] = survey.assignment(job, done, survey.version(), slot, workers)['run']
+    else:
+        rows = features(keys, [r['window'] for r in done.get('legacy', [])], terrain, levels)
+        plan = dict(available=len(rows), picks=rank(rows, count, offset))
+    picks = plan['picks']
     return dict(info, action='recommend', job=picks[0]['job'] if picks else None,
-                offset=offset, available=len(rows), weightsPer20=WEIGHTS, requested=count,
+                offset=offset, weightsPer20=WEIGHTS, requested=count,
                 gtdrSha256=survey.digest(TERRAIN.read_bytes()),
-                scenariosSha256=survey.digest(SCENARIOS.read_bytes()), levelsM=levels, picks=picks)
+                scenariosSha256=survey.digest(SCENARIOS.read_bytes()), levelsM=levels, **plan)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--planet', action='store_true',
+                        help='Balance coverage in 48 equal-area regions, including legacy overlap jobs.')
     parser.add_argument('--count', type=int, default=20)
     parser.add_argument('--slot', type=int, default=0)
     parser.add_argument('--workers', type=int, default=1)

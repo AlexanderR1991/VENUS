@@ -67,21 +67,30 @@ buf=io.BytesIO()
 visual_sheets.pair(rec,'Left',round(pt['x']),round(pt['y'])).save(buf,format='PNG')
 emit('V079-011-side.png',buf.getvalue())
 print(command('tools.survey_stereo',job,'--download'),flush=True)
-script=grid.SURVEY/(job+'-context.py')
-module=runpy.run_path(str(script))
-offsets, context, images=module['run']()
-assert offsets==grid.read(grid.SURVEY/(job+'-offsets.json'))
-original=grid.read(grid.SURVEY/(job+'-context.json'))
-trimmed=json.loads(json.dumps(context))
-for v in trimmed['records'].values():
-    v.pop('exploratoryScales')
-assert trimmed==original
-emit(job+'-context.json',(json.dumps(context,separators=(',',':'),allow_nan=False)+'\n').encode())
-for p,svg in images.items():
-    if p.endswith('-angles.svg'):
-        emit('site/'+p,svg.encode())
-    else:
-        assert (grid.ROOT/'site'/p).read_text('utf8')==svg
-print('VERIFIED both batches and scales',flush=True)
-
+print(subprocess.check_output([sys.executable,str(grid.SURVEY/(job+'-context.py'))],text=True),flush=True)
+print(command('tools.visual_review','replay','--id',job),flush=True)
+command('tools.survey','build')
+command('tools.survey','check')
+files,state=api.products()
+files.update(sr.index(api.batches(files)))
+paths=set(files) | {grid.ROOT/'site/media/radar'/p for p in ['footprints.json','context.json','scan-progress.json','priorities.json','gallery.json']}
+paths.add(image_catalogue.INDEX)
+paths.update(set((grid.ROOT/'research/review/runs/priorities').glob('*.json')) - seen)
+after=grid.read(image_catalogue.OUTPUT)
+index=grid.read(image_catalogue.INDEX)
+new=grid.read(atlas_priority.OUTPUT)
+assert index['oldestFirst']==old_index['oldestFirst']+[job]
+assert after['rows'][8:]==catalogue['rows']
+assert [r['side'] for r in after['rows'][:8]]==['Left']*8
+assert all(v==new['records'][key] for key,v in previous['records'].items())
+assert state['standardArea']['windows']==188
+assert state['standardArea']['pairedAreaKm2']==605356
+for path in meas['records']:
+    for side, v in path['views'].items():
+        if v:
+            paths.add(view_previews.path(path['sha256'][side]))
+for file in sorted(paths):
+    evidence(file)
+print('VERIFIED atlas plus gallery',index['views'],index['oldestFirst'][-2:],len(new['records']),flush=True)
+print(command('tools.survey','next')[:330],flush=True)
 """

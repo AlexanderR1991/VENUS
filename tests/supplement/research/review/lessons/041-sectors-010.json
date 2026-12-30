@@ -1,0 +1,10 @@
+{
+  "id": "041-sectors-010",
+  "window": "V079-010",
+  "channel": "visual",
+  "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+  "control": "research/survey/B079-008-context.json",
+  "note": "Beide alten Stellen bestehen mit Mittelwert und Median. Die drei offenen Flanken und Linien bestehen mit keiner der beiden Methoden. Der kleine helle Saum in V079-010 erreicht bei 7–12 Pixeln in beiden Drehungen 0 von 12 Sektoren. Beim nachträglich halbierten Maßstab erreicht er viermal 12 von 12, gegenüber höchstens 9 in den versetzten Kontrollen.",
+  "limit": "Die halbe Größe wurde nach Sichtung des Standardergebnisses geprüft. Die Kontrollen stammen aus demselben Bild. Ein Helligkeitsunterschied belegt weder einen durchgehenden Rand noch einen bestimmten Ursprung.",
+  "nextTest": "An neuen, vor der Messung festgelegten kleinen Säumen und offenen Flanken beide Maßstäbe fest prüfen. Die acht Kontrollmitten beibehalten, beide Drehungen und beide Statistiken getrennt nennen und alle Fehlschläge mitzählen."
+}

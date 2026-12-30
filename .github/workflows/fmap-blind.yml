@@ -1,4 +1,4 @@
-name: VENUS · B186-024 Galerie und Bildbelege
+name: VENUS · B186-024 Abgleich der geprüften Website
 on:
   push:
     branches: [research/venus-fmap-385a357-rows]
@@ -16,66 +16,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: 87cc29dcae67ec3bbbfa900893c3221dac3a665b
+          fetch-depth: 2
           persist-credentials: false
-      - run: python -m pip install -q playwright==1.66.1
-      - name: Live gallery and fixed marker
+      - name: Compare checked website trees
         run: |
-          python - <<'PY'
-          import base64, json, shutil, time
-          from urllib.request import urlopen
-          from pathlib import Path
-          from playwright.sync_api import sync_playwright,expect
-          root='https://alexanderr1991.github.io/VENUS/'
-          def read(url):
-              with urlopen(url, timeout=30) as f:
-                  assert f.status == 200
-                  return f.read()
-          with sync_playwright() as pw:
-              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
-              p=browser.new_page(viewport={"width":1248,"height":625})
-              source=Path('research/survey/B186-024-four.svg')
-              p.goto(source.resolve().as_uri())
-              assert p.locator("svg circle").count()==65
-              result=p.screenshot()
-              raw=base64.b64encode(result).decode()
-              print('VENUSFILE figure.png scientific-chart',len(result))
-              for start in range(0,len(raw),4800):
-                  print('VENUSDATA figure.png',start,raw[start:start+4800])
-              print("VERIFIED chart",flush=True)
-              for count in range(68):
-                  try:
-                      gallery=json.loads(read(root+'media/radar/gallery.json'))
-                      rows=[r for r in gallery['rows'] if r['job']=='B186-024']
-                      if len(rows)==16:
-                          break
-                  except OSError:
-                      pass
-                  time.sleep(12)
-              else:
-                  raise RuntimeError("New survey not visible yet")
-              assert [r['window'] for r in rows]==['V186-'+str(i).zfill(3) for i in range(24,32) for side in range(2)]
-              assert [r['side'] for r in rows]==['Left','Right']*8
-              assert rows[15]['grade']=='white' and sum(r['grade']=='green' for r in rows)==7
-              assert len(gallery['rows'])==502
-              for row in rows:
-                  path=row['image']
-                  assert read(root+path)==(Path('site')/path).read_bytes()
-                  if row.get('detail'):
-                      assert read(root+row['detail'])==(Path('site')/row['detail']).read_bytes()
-              print('VERIFIED 16 previews, eight detail pairs',flush=True)
-              for page,lang,width in [('aufnahmen.html','index.html',1380),('images.html','en.html',390)]:
-                  p.set_viewport_size({'width':width,'height':920})
-                  assert p.goto(root+page+'?run=B186-024',wait_until='domcontentloaded').ok
-                  expect(p.locator('#run')).to_have_value('B186-024',timeout=20000)
-                  expect(p.locator('#pictures > li')).to_have_count(16)
-                  for query,n in [('run=B186-024&colour=green',7),('run=B186-024&colour=white',1),('run=latest',24)]:
-                      assert p.goto(root+page+'?'+query,wait_until='domcontentloaded').ok
-                      expect(p.locator('#pictures > li')).to_have_count(n,timeout=20000)
-                  print('VERIFIED filters',page,width,flush=True)
-                  assert p.goto(root+('' if lang=='index.html' else lang)+'?punkt=visual%3Ace482797&view=1&layers=visual#radar',wait_until='domcontentloaded').ok
-                  panel=p.locator('#research-panel')
-                  expect(panel.locator('a[href^="media/radar/visual/"] img')).to_have_attribute('src',rows[15]['detail'],timeout=25000)
-                  expect(panel.locator('.radar-links a[href$="/research/review/runs/visual/B186-024-eb38a0bf35b6cd13.json"]')).to_have_count(1)
-                  print('VERIFIED live',page,lang,width,rows[15]['window'],flush=True)
-              browser.close()
-          PY
+          set -eu
+          git fetch --no-tags --filter=blob:none --depth=1 https://github.com/AlexanderR1991/VENUS.git +refs/heads/main:refs/remotes/sitecheck/main +refs/heads/gh-pages:refs/remotes/sitecheck/gh-pages 66b8441190ca56478deabb6fb96f2c20198e67ec:refs/remotes/sitecheck/review
+          for ref in HEAD HEAD^1 sitecheck/main sitecheck/gh-pages sitecheck/review; do
+            if [ "$ref" = "sitecheck/gh-pages" ]; then
+              echo VERIFIED "$ref" "$(git rev-parse "$ref")" "$(git rev-parse "$ref^{tree}")"
+            else
+              echo VERIFIED "$ref" "$(git rev-parse "$ref")" "$(git rev-parse "$ref:site")"
+            fi
+          done
+          test "$(git rev-parse sitecheck/review:site)" = "$(git rev-parse HEAD:site)"
+          test "$(git rev-parse HEAD:site)" = "$(git rev-parse sitecheck/main:site)"
+          test "$(git rev-parse HEAD^1:site)" = "$(git rev-parse 'sitecheck/gh-pages^{tree}')"

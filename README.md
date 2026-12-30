@@ -12,6 +12,8 @@ Jede geprüfte Blickrichtung hat eine Vorschau. Die Farbe zeigt die höchste Pr�
 
 ## Mit einer KI weitersuchen
 
+[**Menat Undae · Schließen sich die Linien auch ohne Hilfe?**](research/survey/B199-128.md) Im neuen Streifen verschwindet das einzige Paar geschlossener Flächen, sobald der Netzfilter Ein-Pixel-Lücken offen lässt. [Dünenfeld mit Netz ansehen](https://alexanderr1991.github.io/VENUS/aufnahmen.html?image=212b7c8fcdedf1f0&net=1)
+
 **[Wo liegt die dritte Reihe?](https://alexanderr1991.github.io/VENUS/verfahren.html#prediction)** · Im Linksblick von V161-236 passen neun dunkle Punkte. Schalte auf den Gegenblick und prüfe, welcher übrig bleibt. Daneben zeigt die Simulation Gizeh aus zwei Radarrichtungen. [Vorhersagen und Gegenproben](research/predict/) · [Gebietswahl](research/review/priority.md) · [English](https://alexanderr1991.github.io/VENUS/methods.html#prediction)
 
 [**Zweiter Blick**](https://alexanderr1991.github.io/VENUS/aufnahmen.html#second-look) · [So fiel Maxwell A3 auf](research/review/second-look.md) · [Gegenproben im Bild](research/review/paired-reading.md) · [Stand für KI-Systeme](research/review/second-look.json)

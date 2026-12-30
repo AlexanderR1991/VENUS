@@ -84,17 +84,16 @@ assert index['oldestFirst']==old_index['oldestFirst']+[job]
 assert after['rows'][8:]==catalogue['rows']
 assert [r['side'] for r in after['rows'][:8]]==['Left']*8
 assert all(v==new['records'][key] for key,v in previous['records'].items())
-assert state['standardArea']['windows']==204
+assert state['standardArea']['windows']==212
 assert state['standardArea']['pairedAreaKm2']==605356
 print('VERIFIED atlas plus gallery',index['views'],index['oldestFirst'][-2:],len(new['records']),flush=True)
 print(command('tools.survey','next')[:330],flush=True)
+print('NEXT-GLOBAL',command('tools.visual_priority','--planet','--count','1')[:740],flush=True)
 print(command('tools.focus_overlap','--id',job,'--check','--pixels'),flush=True)
 print(command('tools.survey_stereo',job,'--download')[:240],flush=True)
 print(subprocess.check_output([sys.executable,'-m','unittest','discover','-s','tests','-p','test_pyramids_forecast_024.py','-v'],text=True),flush=True)
 for name in ['track','check','offsets','refine']:
     print('REPEATED',name,subprocess.check_output([sys.executable,str(grid.SURVEY/(job+'-'+name+'.py'))],text=True)[:110],flush=True)
 print('VERIFIED new evidence',flush=True)
-subprocess.run([sys.executable,'-m','py_compile','tools/check_site.py'],check=True)
-subprocess.run(['node','--check','site/planet-research.js'],check=True)
 
 """

@@ -1,0 +1,10 @@
+{
+  "id": "054-water-163",
+  "window": "V219-163",
+  "channel": "visual",
+  "source": "research/review/runs/B219-160-3361b4008074b2fa.json",
+  "control": "research/survey/B219-160-water.json",
+  "note": "Die Marke am Keil liegt bei 976 m. Bei 310 m globaler Wasserschicht liegen die östliche und die südwestliche Nachbarzelle unter dem Pegel von 832,34 m. Von 183 Zellmitten im Paket wechseln 102 zwischen 310 und 500 m von trocken zu überflutet.",
+  "limit": "Das Höhenraster ist viel gröber als das Radarbild. Das Ergebnis gilt für die heutige Topografie und die gesetzten Modellpegel. Eine frühere Küste ist damit nicht belegt.",
+  "nextTest": "Bei gleicher Stichprobe die Höhenzelle und ihre acht Nachbarn getrennt berichten. Den Wechsel mit einem trockenen Vergleichsgebiet und einer zufällig ausgewählten Kontrolle vergleichen."
+}

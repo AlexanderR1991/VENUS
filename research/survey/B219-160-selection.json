@@ -1,0 +1,299 @@
+{
+  "method": "visual-priority-v1",
+  "epoch": "8ebeed49bc341d4932e2356798ac260d6375090e8650dcf59d71e68d9d353bfc",
+  "slot": 0,
+  "workers": 1,
+  "reserved": false,
+  "action": "recommend",
+  "job": "B219-160",
+  "offset": 13,
+  "available": 8646,
+  "weightsPer20": {
+    "coast": 7,
+    "dry": 6,
+    "relief": 3,
+    "control": 4
+  },
+  "requested": 30,
+  "gtdrSha256": "b53b1560aa0f6b507612e0eaea4757d965e21fec13d5448dc48d228fff116fe0",
+  "scenariosSha256": "1bc90bab6a86a44a0dd52995378446893a0c79c3957143b376527c98b35ace5f",
+  "levelsM": {
+    "10": -245.98428255577147,
+    "100": 364.1841258147714,
+    "310": 832.3402658997894,
+    "500": 1121.695723189379,
+    "700": 1385.1654442108586
+  },
+  "picks": [
+    {
+      "group": "coast",
+      "job": "B219-160",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.233648,
+      "dry": 0.027778,
+      "relief": 0.055556
+    },
+    {
+      "group": "dry",
+      "job": "B156-248",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.680556
+    },
+    {
+      "group": "coast",
+      "job": "B233-136",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.212433,
+      "dry": 0.0,
+      "relief": 0.0
+    },
+    {
+      "group": "relief",
+      "job": "B187-296",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.036602,
+      "dry": 0.625,
+      "relief": 0.972222
+    },
+    {
+      "group": "control",
+      "job": "B150-296",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.150847,
+      "dry": 0.152778,
+      "relief": 0.013889
+    },
+    {
+      "group": "dry",
+      "job": "B049-088",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.416667
+    },
+    {
+      "group": "coast",
+      "job": "B209-104",
+      "samples": 72,
+      "valid": 0.986111,
+      "coast": 0.20679,
+      "dry": 0.0,
+      "relief": 0.0
+    },
+    {
+      "group": "coast",
+      "job": "B194-104",
+      "samples": 72,
+      "valid": 0.958333,
+      "coast": 0.206785,
+      "dry": 0.0,
+      "relief": 0.0
+    },
+    {
+      "group": "dry",
+      "job": "B183-272",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.513889
+    },
+    {
+      "group": "control",
+      "job": "B100-136",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.052583,
+      "dry": 0.0,
+      "relief": 0.0
+    },
+    {
+      "group": "relief",
+      "job": "B183-264",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.017532,
+      "dry": 0.944444,
+      "relief": 0.944444
+    },
+    {
+      "group": "coast",
+      "job": "B137-040",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.204003,
+      "dry": 0.0,
+      "relief": 0.194444
+    },
+    {
+      "group": "dry",
+      "job": "B161-256",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.652778
+    },
+    {
+      "group": "coast",
+      "job": "B186-024",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.203852,
+      "dry": 0.083333,
+      "relief": 0.097222
+    },
+    {
+      "group": "control",
+      "job": "B210-272",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.093659,
+      "dry": 0.0,
+      "relief": 0.0
+    },
+    {
+      "group": "dry",
+      "job": "B119-008",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.333333
+    },
+    {
+      "group": "coast",
+      "job": "B158-040",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.198933,
+      "dry": 0.083333,
+      "relief": 0.097222
+    },
+    {
+      "group": "relief",
+      "job": "B175-280",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.944444
+    },
+    {
+      "group": "dry",
+      "job": "B149-248",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.722222
+    },
+    {
+      "group": "control",
+      "job": "B113-304",
+      "samples": 18,
+      "valid": 1.0,
+      "coast": 0.126888,
+      "dry": 0.0,
+      "relief": 0.111111
+    },
+    {
+      "group": "coast",
+      "job": "B130-056",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.198863,
+      "dry": 0.083333,
+      "relief": 0.125
+    },
+    {
+      "group": "dry",
+      "job": "B164-248",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.430556
+    },
+    {
+      "group": "coast",
+      "job": "B211-160",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.197455,
+      "dry": 0.013889,
+      "relief": 0.0
+    },
+    {
+      "group": "relief",
+      "job": "B185-304",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.023975,
+      "dry": 0.819444,
+      "relief": 0.930556
+    },
+    {
+      "group": "control",
+      "job": "B134-016",
+      "samples": 72,
+      "valid": 0.972222,
+      "coast": 0.045829,
+      "dry": 0.513889,
+      "relief": 0.222222
+    },
+    {
+      "group": "dry",
+      "job": "B190-264",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.0
+    },
+    {
+      "group": "coast",
+      "job": "B212-160",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.197303,
+      "dry": 0.0,
+      "relief": 0.0
+    },
+    {
+      "group": "coast",
+      "job": "B206-000",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.196385,
+      "dry": 0.0,
+      "relief": 0.041667
+    },
+    {
+      "group": "dry",
+      "job": "B161-008",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.291667
+    },
+    {
+      "group": "control",
+      "job": "B097-168",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.038482,
+      "dry": 0.0,
+      "relief": 0.027778
+    }
+  ]
+}

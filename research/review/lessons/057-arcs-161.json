@@ -1,0 +1,10 @@
+{
+  "id": "057-arcs-161",
+  "window": "V219-161",
+  "channel": "visual",
+  "source": "research/review/runs/B219-160-3361b4008074b2fa.json",
+  "control": "research/survey/B219-160-arcs.json",
+  "note": "Die drei ausgewählten linken Bogenränder haben Abstände von 7,02 und 6,24 km. Bei drei Pixeln Spielraum je Achse kann sich die Reihenfolge der Abstände umkehren. Der mittlere Punkt bleibt mindestens 0,48 km seitlich der Verbindung der äußeren Punkte.",
+  "limit": "Die zehn Kantenpunkte sind manuell in derselben Aufnahme gewählt. Ihre Lage muss keinem Objektzentrum entsprechen. Die Extremwerte sind keine statistischen Fehlergrenzen.",
+  "nextTest": "Die Kanten in einem zweiten Bild unabhängig markieren und die Querabweichung bei denselben Verschiebungen prüfen. Erst dann Aussagen zur Anordnung der Zentren untersuchen."
+}

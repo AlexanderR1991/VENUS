@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 185,
-  "questionsSHA256": "81ee963522859a45a3d3164936c07dafa8a1bfafefa054c53f126445e9f0250d",
+  "questionCount": 187,
+  "questionsSHA256": "b9d57e564c8a7d6de69649d823050a2a84817e5a199f6fa75b03067ec01534ea",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 284,
-    "views": 422,
+    "windows": 292,
+    "views": 430,
     "pairedTests": 1160518,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 159,
+    "nine": 161,
     "reverseNine": 7,
-    "reverseMissing": 70,
+    "reverseMissing": 72,
     "localRepeat": 1,
-    "standardTests": 1482232,
+    "standardTests": 1506355,
     "standardHits": 4,
     "gridHits": 0,
     "refineHits": 10,
-    "moduleTests": 57354720,
+    "moduleTests": 58402026,
     "moduleHits": 1,
-    "localPoses": 2012088,
-    "sideTests": 71007,
-    "fields": 3327,
-    "valid": 2900,
-    "eligible": 1229,
+    "localPoses": 2038287,
+    "sideTests": 72348,
+    "fields": 3391,
+    "valid": 2959,
+    "eligible": 1249,
     "reverseJoint0to9": [
       54,
       12,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 14868188,
+        "tested": 15161358,
         "available": 257,
         "positive": 0
       },
       "dark": {
-        "tested": 14868188,
+        "tested": 15161358,
         "available": 260,
         "positive": 16
       },
       "junction": {
-        "tested": 14868188,
+        "tested": 15161358,
         "available": 253,
         "positive": 0
       }
@@ -947,6 +947,64 @@
           },
           "junction": {
             "tested": 286384,
+            "available": 0,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
+    },
+    {
+      "job": "B137-040",
+      "source": "research/review/runs/B137-040-3361b4008074b2fa.json",
+      "digest": "554f8379031cd4679f9d19ab1a5e1e7e52a2b47c5f5d41cc05e72bd90b250b6e",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 2,
+        "reverseNine": 0,
+        "reverseMissing": 2,
+        "localRepeat": 0,
+        "standardTests": 24123,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 1047306,
+        "moduleHits": 0,
+        "localPoses": 26199,
+        "sideTests": 1341,
+        "fields": 64,
+        "valid": 59,
+        "eligible": 20,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 293170,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 293170,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 293170,
             "available": 0,
             "positive": 0
           }
@@ -2571,20 +2629,50 @@
       "note": "Nahe neun von Hand markierten Stellen stehen vier helle Spitzen im 3 × 3-Mittel sechs Pixel auseinander. Ohne Glättung und bei Gauß-Filterung bleiben alle vier auf ein Pixel pro Achse nahe der Auswahl. Die zwei Nachbarspalten links treffen jeweils zwei von vier erwarteten Positionen.",
       "limit": "Der exakte Abstand von 450 m hängt vom Filter ab. Die Auswahl ist nachträglich, der FMAP-Gegenblick fehlt und das blaue Prüfinteresse ist manuell gesetzt.",
       "nextTest": "Bei neuen Bildern die Punkte vor der Messung beschreiben. Reihen und Spalten über das markierte Feld hinaus prüfen und benachbarte Linien, versetzte Maxima und Datenlücken getrennt zählen."
+    },
+    {
+      "id": "105-stability-041",
+      "window": "V137-041",
+      "channel": "shapes",
+      "source": "research/review/runs/B137-040-3361b4008074b2fa.json",
+      "control": "research/survey/B137-040-scale.json",
+      "note": "Ein Standardvorschlag mit Wert 0,60 steigt in der Feinsuche auf 0,65344. Nur eine von 81 Varianten an einem einzigen Mittelpunkt erreicht 0,65. Die Regel verlangt mindestens drei Varianten an mindestens zwei Mittelpunkten. Die schrägen Rippen laufen durch das Prüffeld.",
+      "limit": "Die 1,725 km sind die Seitenlänge der Schablone. Die Feinsuche testet viele verwandte Varianten. Weder der Rechtsblick noch das Stereomosaik decken die Lage ab.",
+      "nextTest": "Bei allen überschwelligen Einzelvarianten die Zahl der erfolgreichen Mittelpunkte und den Abstand zum zweitbesten Mittelpunkt vor dem Öffnen der Bildausschnitte festhalten. Quellen mit anderem Blickwinkel am festen Ort prüfen."
+    },
+    {
+      "id": "106-matrix-040",
+      "window": "V137-040",
+      "channel": "visual",
+      "source": "research/review/runs/B137-040-3361b4008074b2fa.json",
+      "control": "research/survey/B137-040-parallel.json",
+      "note": "Bei fünf Pixeln Abstand stehen in V137-040 vier helle Spitzen nebeneinander. Direkt darunter trifft das 3 × 3-Mittel nochmals vier von vier erwarteten Stellen. Im Rohbild bleiben auf dieser Nachbarlinie zwei, auf der übernächsten im Gaußbild keine.",
+      "limit": "Eine Einzelreihe kann auf einem durchgehenden hellen Zug liegen. Filter, benachbarte Linien und die Toleranz von einem Pixel je Achse sind keine unabhängigen Versuche.",
+      "nextTest": "Vor dem Öffnen neuer Messwerte dieselben Parallelreihen zusätzlich um einen halben Punktabstand längs verschieben. Getrennt nach Filter prüfen, ob die unverschobene Anordnung häufiger passt."
+    },
+    {
+      "id": "107-transfer-042",
+      "window": "V137-042",
+      "channel": "directions",
+      "source": "research/review/runs/B137-040-3361b4008074b2fa.json",
+      "control": "research/survey/B137-040-cross.json",
+      "note": "Aus A3 lassen sich beide Winkel und Abstände gemeinsam 192 Pixel nach Süden übertragen. Beide Gesamtfilter und neun Teilfelder passen. Der Rückweg erreicht fünf von neun. Die getrennte Übertragung nur der Winkel oder nur der Abstände ergibt vorwärts jeweils null von neun. Im getrennten Nachbarfeld B3 erreicht die feste Vorgabe aus A3 ebenfalls null von neun.",
+      "limit": "Beide Felder teilen die Hälfte ihrer Pixel. Verschiedene Detailquadrate belegen keine unabhängige Wiederholung.",
+      "nextTest": "Vor der nächsten Messung eine Folge von Verschiebungen zwischen 0 und 384 Pixeln und quer dazu festlegen. Festhalten, ab welcher Überlappung das Richtungspaar nicht mehr trägt."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 284,
-      "views": 422,
+      "windows": 292,
+      "views": 430,
       "comparisons": 259,
-      "alerts": 122,
-      "alertWindows": 108,
-      "patches": 2931,
+      "alerts": 126,
+      "alertWindows": 112,
+      "patches": 2990,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "78a38789faea1e2472263a34a66c74a778541afcd6f60540d75accfdae73a11f"
+    "sha256": "3ddc194f03a89256f28a13f92fb5167b09e14aa50b6a52c554b673dfae191b26"
   }
 }

@@ -1,8 +1,8 @@
 # VENUS · Was wurde wo untersucht?
 
-Am 30. Dezember 2026 umfasst die kombinierte Suche **1.832.485 km² gültige Eingangsfläche**. Das entspricht **0,39827 % der Venusoberfläche**. Davon lassen sich auf 756.577 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
+Am 30. Dezember 2026 umfasst die kombinierte Suche **1.884.439 km² gültige Eingangsfläche**. Das entspricht **0,40956 % der Venusoberfläche**. Davon lassen sich auf 756.577 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
 
-[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [24 Messpakete](runs/)
+[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [25 Messpakete](runs/)
 
 | Stand der Suche | Fenster mit Daten | Gültige Fläche | Vergleiche an gleicher Stelle |
 | --- | ---: | ---: | ---: |
@@ -30,11 +30,13 @@ Am 30. Dezember 2026 umfasst die kombinierte Suche **1.832.485 km² gültige Ein
 | [Mit B161-232](B161-232.md) | 268 | 1.729.686 km² | 1.079.198 |
 | [Mit B180-048](B180-048.md) | 276 | 1.779.401 km² | 1.079.198 |
 | [Mit B195-104](B195-104.md) | 284 | 1.832.485 km² | 1.079.198 |
+| [Mit B137-040](B137-040.md) | 292 | 1.884.439 km² | 1.079.198 |
 
 Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach dem Addieren der gültigen Zellen gerundet. Eine Stelle kann viele Schablonen, Drehungen und Größen erzeugen. Das stärkste Paar der Standardsuche liegt in [V161-232](B161-232.md) mit 0,49124. Zuvor lagen [V078-199](B078-192.md) bei 0,47785 und [Artemis A10](../atlas/) bei 0,44828. Die Schwelle beträgt 0,65. Die Formwerte sind keine Wahrscheinlichkeiten.
 
 ## Was die neuen Werkzeuge verändert haben
 
+* **[B137-040 · V137-040 bis V137-047](B137-040.md).** 51.953 km² neue Fläche, nur Linksblick. In V137-041 erreicht eine von 81 lokalen Varianten 0,65. Drei Punktreihen zeigen Teile eines Musters auf Nachbarlinien, kein vollständiges 3 × 3. Das Paket fügt vier gültige Sichtmarken hinzu. Eine fünfte Marke liegt in einer Datenlücke.
 * **[B195-104 · V195-104 bis V195-111](B195-104.md).** 53.084 km² neu im südlichen Anschluss. Linksblick ohne Gegenblick oder Stereo. Zwei Sichtmarken nahe der Fenstergrenze passen zu einem Krater. Im [Vergleich der Punktmuster](../review/matrix.md) erscheint kein vollständiges quadratisches Gitter mit den geprüften Abständen.
 * **[B180-048 · V180-048 bis V180-055](B180-048.md).** 49.715 km² neu im 13. begonnenen Sektor. Acht Linksbilder, kein Gegenblick und keine Stereowerte. Zwei gleich hohe Zellen liegen bei 100 m globaler Wasserschicht knapp unter dem Pegel. Nur die östliche hat bereits nasse Nachbarn. Keine der 40 vollständigen Übertragungen von Winkeln und Abständen besteht die Prüfung.
 * **[B161-232 · V161-232 bis V161-239](B161-232.md).** 53.084 km² neu, davon 48.428 km² beidseitig. Drei Formmeldungen in zwei Fenstern scheitern am Gegenblick. In B1 halten zwei Richtungen nur bei einer von 81 überlappenden Feldlagen allen Prüfungen beider Ansichten stand.
@@ -62,7 +64,7 @@ Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach de
 
 ![Vergleich der sechs Korrelationen und der 25 Nachbarlagen](A19.svg)
 
-In allen 284 Fenstern meldet die Standardsuche vier einseitige Pyramidenformen. Zusammen mit den sechs zusätzlichen Meldungen der Feinsuche sind es zehn. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
+In allen 292 Fenstern meldet die Standardsuche vier einseitige Pyramidenformen. Zusammen mit den sechs zusätzlichen Meldungen der Feinsuche sind es zehn. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
 
 ## Erweiterte Nachprüfung
 

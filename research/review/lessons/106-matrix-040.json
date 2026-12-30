@@ -1,0 +1,10 @@
+{
+  "id": "106-matrix-040",
+  "window": "V137-040",
+  "channel": "visual",
+  "source": "research/review/runs/B137-040-3361b4008074b2fa.json",
+  "control": "research/survey/B137-040-parallel.json",
+  "note": "Bei fünf Pixeln Abstand stehen in V137-040 vier helle Spitzen nebeneinander. Direkt darunter trifft das 3 × 3-Mittel nochmals vier von vier erwarteten Stellen. Im Rohbild bleiben auf dieser Nachbarlinie zwei, auf der übernächsten im Gaußbild keine.",
+  "limit": "Eine Einzelreihe kann auf einem durchgehenden hellen Zug liegen. Filter, benachbarte Linien und die Toleranz von einem Pixel je Achse sind keine unabhängigen Versuche.",
+  "nextTest": "Vor dem Öffnen neuer Messwerte dieselben Parallelreihen zusätzlich um einen halben Punktabstand längs verschieben. Getrennt nach Filter prüfen, ob die unverschobene Anordnung häufiger passt."
+}

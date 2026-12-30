@@ -170,3 +170,9 @@ Betrachte den [Knoten](../../site/media/radar/visual/86d30e28-eb38a0bf35b6cd13.s
 ## B180-048 · Stege und ein heller Knoten
 
 Öffne die [kurzen Stege in V180-053](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Ad987dcb9&view=1&layers=visual&pegel=100&centre=-14.394922,-119.816556#radar). Verfolge die Linien bis unter den Bogen. Bleiben ihre Richtung und ihre Abstände gleich? Blende die beiden Messfelder ein. Beide Lesungen empfehlen eine Prüfung, 3.599 von 4.225 Pixeln sind gemeinsam. Vergleiche den [hellen Knoten in V180-048](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A515da7f6&view=1&layers=visual&pegel=100&centre=-14.291239,-125.355738#radar). Hier teilen die Lesungen 3.481 Pixel und erkennen denselben Knick. Nur eine empfiehlt eine Prüfung. Halte Merkmal, Ort und Urteil getrennt fest. Schwarz rechts bedeutet in beiden Fällen fehlende Daten. [Vergleich aller acht Fenster](../survey/B180-048.md)
+
+## B137-040 · Eine gute Anpassung an einem einzigen Mittelpunkt
+
+Sieh dir zuerst [die schrägen Linien in V137-041](../../site/media/radar/B137-040-041.svg) an. Rechts ist dieselbe Stelle fünffach vergrößert. Wo enden die hellen Striche? [Blende dann im Atlas die Schablone ein](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV137-041#radar). Die langen Rippen laufen über die Schablonengrenze hinaus. Bei unveränderter Größe und Drehung sinkt der Wert nach einer Verschiebung um 0,92 Rasterpixel nach oben von 0,65344 auf 0,60. Das verdeutlicht, warum eine einzelne überschwellige Lage für eine [stabile Meldung](../survey/B137-040-scale.json) nicht genügt.
+
+In V137-043 markierte die erste Lesung den [kleinen Ring](../../site/media/radar/visual/054574f5-eb38a0bf35b6cd13.svg), die zweite das [grobkörnige Feld am oberen Rand](../survey/B137-040/054574f5.svg). Beide empfahlen die Prüfung derselben Aufnahme. Die Prüffelder überschneiden sich nicht. [Lesungen und Gegenproben](../survey/B137-040.md)

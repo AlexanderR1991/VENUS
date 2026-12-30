@@ -29,7 +29,8 @@ def references():
     tests = {}
     for trial, angle in zip(trials, ANGLES, strict=True):
         test = dict(angles=[144, angle], km=[5.925, 4.950])
-        if (trial['delta'] != angle-75 or trial['joint'] != (8 if angle == 72 else 9) or not trial['full'] or not trial['alternate'] or not all(trial[k] == v for k,v in test.items())):
+        if (trial['delta'] != angle-75 or trial['joint'] != (8 if angle == 72 else 9)
+                or not trial['full'] or not trial['alternate'] or not all(trial[k] == v for k,v in test.items())):
             raise ValueError('Different source pair or rotation control')
         tests[f'V233-138-A2-{angle}'] = test
     if hit['joint'] != 9 or not all(hit[k] == v for k,v in tests[PRIMARY].items()):

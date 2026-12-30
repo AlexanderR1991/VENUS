@@ -85,8 +85,8 @@ plates=sorted((folder/'second-look').rglob('*.png'))
 
 items = [(b.name,b.read_bytes()) for b in sorted(folder.glob('*.png'))] + [(b.name,compress(b)) for b in plates]
 print('ORDER',json.dumps([(key,len(data)) for key,data in items]),flush=True)
-budget=5900000
-for key,data in items[0:]:
+budget=6500000
+for key,data in items[20:37]:
     if len(data)>budget: break
     budget-=len(data)
     emit(key,data)

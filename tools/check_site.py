@@ -244,13 +244,15 @@ def check_gallery(p, w, lang):
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
-    second = read(Path("research/survey/B078-232-second.json"))
-    for rec in second["records"]:
-        note = rec["views"]["Left"]
-        row, = [r for r in rows if r["id"] == note["sha256"][:16]]
-        assert row["second"]["note"] == note["observation"]["note"]
-        assert row["second"].get("point") == ([note["observation"][k] for k in ("x", "y")]
-                                               if "followUp" in note else None)
+    for batch in ("B078-232", "B079-008"):
+        second = read(Path(f"research/survey/{batch}-second.json"))
+        for rec in second["records"]:
+            note = rec["views"]["Left"]
+            row, = [r for r in rows if r["id"] == note["sha256"][:16]]
+            assert row["second"]["note"] == note["observation"]["note"]
+            assert row["second"]["source"] == f"research/survey/{batch}-second.json"
+            assert row["second"].get("point") == ([note["observation"][k] for k in ("x", "y")]
+                                                   if "followUp" in note else None)
     print("Radar methods and gallery", lang, w, len(rows), flush=True)
 
 

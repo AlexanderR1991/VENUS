@@ -46,22 +46,24 @@ def emit(key,raw):
 def evidence(path):
     emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
 
-from tools import survey_worker
-assert len(survey_worker.fetch(grid.windows('B079-000')+grid.windows(job)))==16
-print('VERIFIED RAW',flush=True)
-script=grid.SURVEY/(job+'-scale.py')
-module=runpy.run_path(str(script))
-results, images=module['run']()
-print('VERIFIED READING',results['second'],flush=True)
-publish_local(results,module['OUTPUT'])
-evidence(module['OUTPUT'])
-for p,svg in images.items():
-    emit('site/'+p,svg.encode())
-print(command('tools.atlas_priority','--pending'),flush=True)
+from tools import image_catalogue, atlas_priority, view_previews
+before=grid.read(image_catalogue.OUTPUT)
+index=grid.read(image_catalogue.INDEX)
+priority=grid.read(atlas_priority.OUTPUT)
+print('PENDING',command('tools.atlas_priority','--pending'),flush=True)
 command('tools.survey','build')
 command('tools.survey','check')
-for rel in ['research/review/status.json','research/survey/status.json']:
-    evidence(grid.ROOT/rel)
-print('VERIFIED INDEX',flush=True)
+after=grid.read(image_catalogue.OUTPUT)
+new=grid.read(image_catalogue.INDEX)
+assert index['oldestFirst']==new['oldestFirst']
+assert new['views']==index['views']==298
+assert priority==grid.read(atlas_priority.OUTPUT)
+assert after['rows'][8:]==before['rows'][8:]
+for a,b in zip(after['rows'][:8],before['rows'][:8],strict=True):
+    assert 'second' in a and a['side']=='Left'
+    assert {k:v for k,v in a.items() if k!='second'}==b
+for k in (image_catalogue.INDEX,image_catalogue.OUTPUT,grid.ROOT/'research/review/status.json',grid.ROOT/'research/survey/status.json'):
+    evidence(k)
+print('VERIFIED 298 views and 8 annotations',flush=True)
 
 """

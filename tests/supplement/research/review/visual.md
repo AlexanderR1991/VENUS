@@ -1,0 +1,103 @@
+# Die Bilder selbst lesen
+
+[Suchauftrag](../../AGENTS.md) · [Arbeitsablauf für KI](../../.agents/skills/venus-search/SKILL.md) · [Prüfhinweise und Masken](visual.json) · [Einzelbelege](runs/visual/) · [Gebietswahl](priority.md)
+
+Eine KI öffnet jede auswertbare Ansicht selbst. Sie beschreibt vor der Gegenprobe ein konkretes Merkmal, auch wenn sie keinen Alarm auslöst. Wer keine Bilder ansehen kann, lässt das Paket offen und nennt die fehlende Fähigkeit. Die Software prüft die Vollständigkeit des Protokolls. Ob jemand wirklich hingesehen hat, kann sie allein anhand einer Textdatei nicht beweisen.
+
+## Was einen Alarm auslöst
+
+Achte auch außerhalb der Trefferlisten auf wiederkehrende Abstände, auffallend glatte Grenzen, unterbrochene Bögen, scharfe Richtungswechsel, einzelne Formen im Kontrast zum Umfeld und Widersprüche zwischen Form und Messung. Melde ebenso verdächtige Messstreifen. Benenne die Lage relativ zum Bild. Halte die erste Lesart vor dem Gegenblick fest. Ein Verdacht begründet eine Nachprüfung. Weder ein Modellpegel noch eine geometrische Ähnlichkeit entscheiden über die Herkunft.
+
+Die folgenden Beispiele stammen aus dem ersten visuellen Durchlauf. Links steht jeweils die gemeldete Ansicht, rechts derselbe Kartenausschnitt aus dem Gegenblick. Beide Hälften zeigen je 300 × 300 Rasterpixel, rund 22,5 km Kantenlänge. Die Graustufen sind separat gespreizt. Schwarz kennzeichnet fehlende Werte. Der Prüfpunkt liegt bei randnahen Ausschnitten außerhalb der Bildmitte.
+
+### A22 · Die Doppellinien laufen weiter
+
+![Zwei Bündel heller paralleler Linien kreuzen einander in beiden Blicken](../../site/media/radar/visual/0c45bdb2-eb38a0bf35b6cd13.svg)
+
+[Im Atlas öffnen](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A0c45bdb2&view=1&layers=visual&centre=-34.884484,153.782627#radar) · Ein Teil sieht wie ein Raster aus. Verfolge die Linien jenseits der vermeintlichen Zellen. Sie laufen weiter und wechseln ihren Abstand. Der Helligkeitsvergleich im kleinen Prüffeld ergibt +0,66548. Als Nächstes Winkel und Abstände im benachbarten Bruchfeld vergleichen. Der zweite Hinweis 5bf63176 betrifft dasselbe Fenster.
+
+### V078-171 · Ein Doppelring trotz negativer Korrelation
+
+![Zwei ineinander liegende Bögen mit kleinerem Oval und wechselnder heller Flanke](../../site/media/radar/visual/c87d2061-eb38a0bf35b6cd13.svg)
+
+[Im Atlas öffnen](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Ac87d2061&view=1&layers=visual&centre=41.237661,68.526316#radar) · Der helle Bogen wechselt die Seite. Die lokale Helligkeitskorrelation beträgt −0,34345. Die Paaransicht lässt trotzdem den Doppelrand erkennen. Auch gestuftes Kraterrelief könnte das erklären. Mit e983a93a als eine Stelle behandeln. Den Umriss unabhängig vom hellsten Pixel messen.
+
+### V078-175 · Den fehlenden Teil offenlassen
+
+![Ein dunkler Bogen trifft in der zweiten Ansicht auf einen breiten schwarzen Ausfall](../../site/media/radar/visual/2aa4c54e-eb38a0bf35b6cd13.svg)
+
+[Im Atlas öffnen](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A2aa4c54e&view=1&layers=visual&centre=41.133977,74.638303#radar) · Neben der Lücke sind Rippen zu sehen. Für den Bogen selbst fehlt der Gegenwert. `missing` und `null` erhalten die offene Frage. Keinesfalls eine Null eintragen oder die Lücke ergänzen.
+
+### A19 · Auffällige Textur ohne visuellen Alarm
+
+![Sehr viele fast parallele, leicht gebogene Züge in beiden Blicken von Artemis A19](A19-texture.svg)
+
+Beide ersten Bildnotizen beschreiben einen Fächer heller Streifen. Nach der Sichtung wählt der Texturvergleich in beiden Blicken dasselbe 384er-Feld mit Ursprung (768, 384). Es liefert mit 13,27138 und 12,88462 die beiden größten Abstände dieser Serie zum fünftnächsten Vergleichsfeld. Die Mitte des Bildpaars liegt bei (960, 576) im korrigierten Raster. Reproduzierbar mit `visual_sheets.pair(record, "Left", 960, 576)` am A19-Eintrag des [numerischen Laufs](runs/legacy-3361b4008074b2fa.json).
+
+Der alte [Viererreihen-Test](../survey/A19.md) liegt weiter östlich, ab Spalte 1389. Die Texturanomalie kann ihn nicht bestätigen. Das Beispiel zeigt, warum wir die Koordinaten der Messungen und den Ersteindruck getrennt aufbewahren. Teste als Nächstes ähnlich ausgerichtete Rippen in anderen Gebieten. Die Auswahl der stärksten Textur erfolgte erst nach Sichtung aller Werte.
+
+## Jede Messung durchläuft dieselben Stufen
+
+1. **Messen und wiederholen.** `python -m tools.survey next` und den zugeteilten Befehl für ein Paket ausführen. Die [numerischen Kanäle](protocol.md) behalten ihre Schwellen. Nach `work` im Ergebnis `remainingReviews` und `remainingVisual` beachten. JOB unten durch die Paketkennung ersetzen. Neue Systeme verwenden bei fehlendem Cache für die Bildbefehle optional `--download`.
+2. **Ohne Markierung lesen.** `python -m tools.visual_review prepare --id JOB` erzeugt nummerierte Tafeln im ausgegebenen Cacheordner. Jede Nummer öffnen, alle Bildcodes prüfen. Die Ansichten sind nach Prüfsumme sortiert, bei halber Rasterauflösung dargestellt und zwischen dem 1. und 99. Perzentil gespreizt. Eine KI kann ähnliche Ansichten wiedererkennen. Die Lesungen sind daher keine unabhängigen Gutachten. In `notes.tsv` ohne Kopfzeile fünf Spalten mit Tabulatoren trennen. Code, x, y, `normal` oder `alarm`, konkrete deutsche Beobachtung mit 40 bis 500 Zeichen. Das Bild ohne Beschriftung von links oben bis rechts unten auf 0 bis 1000 je Achse normieren. Den prägnantesten Punkt wählen, zusätzliche Details im Text notieren.
+3. **Prüfpunkt festhalten.** `python -m tools.visual_review focus --id JOB` fixiert die Notizen und schreibt `diagnostics.json` sowie pro Alarm ein Bildpaar. Bei jeder Ansicht Vollständigkeit, Textur, Modellhöhe und Kontrollwerte lesen. Die Korrelation vergleicht geglättete 65 × 65 Pixel an der festgelegten Stelle. Acht Nachbarn im Abstand von 96 Pixeln je verschobener Achse dienen je Blick als Kontrollen. Keine nachträgliche Verschiebung zum günstigsten Treffer. Lücke, Rand und zu wenig Variation führen zu `null`. Der Helligkeitsvergleich ist kein Formtest.
+4. **Jeden Alarm einzeln öffnen.** Lage, Maßstab, Flankenwechsel, Brüche, Krater, Rauschen und Bildnähte prüfen. In `follow.tsv` vier Spalten je Alarm eintragen. Code, Status, Einschätzung mit Gegenargument oder Grenze (35 bis 500 Zeichen), unterscheidender nächster Test (18 bis 500 Zeichen). `missing` gilt genau bei fehlender Korrelation, `repeat` bei sichtbarer Wiederholung, `alternative` bei plausibler Gegenerklärung, `open` bei unentschiedenem Vergleich. Auffällige offene Widersprüche im Bericht an den Auftraggeber mit Bildlink hervorheben. Auch mehrere Meldungen in einem Fenster getrennt belegen und im Bericht gemeinsam einordnen.
+5. **Belegen.** `python -m tools.visual_review seal --id JOB --reader "Name und tatsächliche Rolle"` mit eigener Angabe ausführen. Erstprüfung, numerische Messung, Bilder und Quellen müssen zusammenpassen. `python -m tools.visual_review replay --id JOB` wiederholt die Bildberechnungen mit den gespeicherten Beobachtungen. `replay --all` prüft alle Pakete. Eine erneute fachliche Sichtung braucht eigene Notizen und bei geänderter Methode eine neue Version. Frühere Belege bleiben erhalten.
+6. **Am Messpunkt nachsehen.** Nach beiden Wiederholungen mit `python -m tools.survey stage` die Grundregister erstellen. `python -m tools.atlas_priority --pending` zeigt, welche Hinweise und Befunde eine [eigene Einordnung](protocol.md#prüfprioritäten-vor-dem-export) brauchen. Bei einem Befund gezielt das Bild am Messpunkt öffnen. Wie bei A19 kann die erste Notiz eine ganz andere Stelle betreffen. Die spätere Sichtung getrennt dokumentieren.
+7. **Weitergeben.** Im [Lektionsverzeichnis](lessons/) neue Erkenntnisse mit Quelle, Grenze und nächstem Test ergänzen. Sobald `--pending` `{}` ausgibt, mit `python -m tools.survey build` und `python -m tools.survey check` den gemeinsamen Stand erzeugen und prüfen. Die [Farbe](colours.md) zeigt den Prüfbedarf. Ein sichtbares Gegenstück allein begründet keine unabhängige Bestätigung. `python -m tools.survey show --id A22` liefert die Ebenen am Beispiel eines Fensters.
+
+**Nach dem Festhalten der Erstnotizen** kannst du [Bögen, Streifen, bekannte Krater und Modellland gegenprüfen](counterchecks.md). Nutze für neue Meldungen zuerst die unveränderte Position. Ein nachträglich gesuchtes Maximum bleibt eine eigene Beobachtung. Die Hilfsprogramme lesen den zuletzt gebauten Prüfstand.
+
+## Was die Zusatzwerte bedeuten
+
+- [Texturvergleich](../../tools/visual_features.py) nutzt vollständige Felder mit 384 × 384 Pixeln. Das letzte Feld je Achse darf überlappen. Aus Grauwerten, Glättung, Gradienten, Kanten, Ecken und acht Richtungsanteilen entstehen 15 Merkmale. Die Standardabweichung eines festen Referenzbestands skaliert die Abstände. Ecken werden ohne Obergrenze gezählt. Merkmale ohne messbare Streuung tragen nichts zum Abstand bei. `unusual` ist der größte Abstand zum fünftnächsten Vergleichsfeld anderer Fenster. `maxwell` ist der kleinste Abstand zum Maxwell-Feld A3, ausgenommen Maxwell selbst. Die Referenz besteht aus den im Repo abgelegten Atlasbildern der ersten Nachprüfung. Dies ist eine Ähnlichkeitssuche ohne trainiertes Klassifikationsmodell. Ein ungewöhnliches Feld kann eine Datenstörung sein.
+- Die Höhen stammen aus dem gröberen GTDR-Raster. Die [Szenarien](../water/scenarios.json) beschreiben hypothetische Wassermengen. Die drei Schichtdicken sind keine gemessenen alten Meeresspiegel. Höhenlücken bleiben separat. Die [optionale Gebietswahl](priority.md) erhält Vergleichsflächen.
+- Der Globus zeigt für jedes angerechnete Fenster 24 × 12 Teilfelder. Die Zeichen 0, 1 und 2 stehen für leer, teilweise und vollständig belegt. `mask` bildet die Vereinigung ab, `paired` den gemeinsam geprüften Ausschnitt. Die Website nennt die zweite Maske `both`. Gold markiert einen Blick, Türkis beide. Feine Linien erscheinen verstärkt. Die Flächenbilanz verwendet weiterhin die gültigen Rasterpixel und die Überlappungsregeln des Registers.
+
+## Erster Durchlauf · 148 Fenster bis B078-216
+
+Drei KI-Teileinsätze teilten 43 unmarkierte Tafeln auf. Jede der 258 auswertbaren Ansichten erhielt eine erste Beobachtung. Die anschließende gemeinsame Detailprüfung umfasste alle 32 markierten Ansichten aus 27 Fenstern. 14 Mal war die Form im Gegenblick erkennbar, sechsmal blieb der Vergleich offen, zweimal lag eine Kratererklärung nahe und zehnmal fehlte ein brauchbarer Gegenwert. Diese Angaben zählen Ansichten. Sie liefern keine Zahl eigenständiger Objekte.
+
+Insgesamt waren 208 lokale Vergleiche möglich. 1.774 vollständige Texturfelder gingen ein. Zehn Ansichten enthielten kein durchgängig gültiges Feld dieser Größe. In V078-195 markiert eine Notiz einen schwarzen Ausfallstreifen. Seine Mitte bleibt ohne Messwert. Die 966.043 paarweisen Pyramidentests ergaben keine beidseitige Überschreitung der Schwelle. Durch das Nachprüfen kommen 0 km² hinzu.
+
+| Modellschicht | Anteil der gültigen Fläche auf oder über dem Pegel |
+| --- | ---: |
+| 100 m | 79,77 % |
+| 310 m | 57,87 % |
+| 500 m | 42,00 % |
+
+Im 310-m-Szenario befinden sich 17 der 32 markierten Punkte auf oder über dem Modellpegel und 15 darunter. Die Auswahl der Fenster, die unterschiedliche Radarabdeckung und Mehrfachmeldungen verhindern einen direkten Schluss auf eine Bevorzugung von Land.
+
+## B078-224 · Zwei ähnliche Sicheln
+
+Acht weitere [Linksbilder](runs/visual/B078-224-eb38a0bf35b6cd13.json) ergänzen die erste Sichtung. Vier Stellen blieben nach der Detailprüfung offen. Der Rechtsblick fehlt durchgehend. Im [Vergleich von V078-228](../survey/B078-224.md) ist eine ähnliche Sichel im Stereomosaik versetzt zu sehen. Bei der zweiten Sichel in V078-231 fehlt das Stereobild am markierten Ort. Die beiden Stellen bleiben getrennt. Das [Register](visual.json) umfasst nun 266 Ansichten und 36 Hinweise in 31 Fenstern.
+
+## B078-232 · Ist der Bogen noch da?
+
+![Zwei Ausschnitte von V078-238 mit einem hellen Bogen zwischen schrägen Bändern](../../site/media/radar/B078-232-238.svg)
+
+Vergleiche zuerst die Enden mit dem Innenfeld. In [V078-238](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A1a00391e#radar) stimmen die Bildausschnitte nach der Verschiebung besser überein. Dennoch ist eine Spitze dunkler als die Mitte. Öffne anschließend [V078-234](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Acdf915e8#radar) und schalte **Versatz anzeigen** ein. Dort sind beide Spitzen und der Rand heller als die Mitte. Die [vier vorab markierten Bögen](../survey/B078-232.md) zeigen, warum wir die Gegenprobe auf das beschriebene Merkmal zuschneiden und fehlende Vergleichsdaten getrennt zählen.
+
+## B078-240 · Was fehlt im Bild?
+
+![Helle Flecken im Linksblick und ein teilweise erfasster Stereo-Ausschnitt](../../site/media/radar/B078-240-241.svg)
+
+[Prüffeld in V078-241 einblenden](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A5437d651&view=1&layers=visual&centre=41.077874,169.677485#radar) · Die Sichtmarke ist in Stereo gültig. Von den 4.225 Zellen rundherum fehlt nur die obere rechte Ecke. Das genügt, damit der feste Vergleich offenbleibt. Das Vorschaubild allein zeigt die Lage der Datenmaske nicht pixelgenau. [Maske am Prüffeld](../survey/B078-240-offsets.json)
+
+Bei [V078-242](../survey/B078-240.md) liegen Erstmarke, Standardmaximum und Maximum der Feinsuche an drei verschiedenen Stellen. Die hellen Zwischenpunkte am Haken gehören zur Sichtprüfung. Die 81 Varianten der Schablone betreffen eine andere Linienkreuzung. Beide am jeweiligen Ort nachprüfen.
+
+## B079-000 · Reichen zwölf helle Abschnitte für einen Ring?
+
+Öffne das [Oval in V079-000](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Acf238a89&view=1&layers=visual&centre=40.463585,-179.081516#radar) und die [Kerbe in V079-006](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Ad34e958b&view=1&layers=visual&centre=40.581472,-170.397432#radar). Folge bei **Bild** dem hellen Saum mit dem Auge. Wo würdest du eine Lücke markieren? Vergleiche dann **0°** mit **15°**. Beim Oval zählen beide Einteilungen zwölf helle Abschnitte. Bei der Kerbe wechselt die Zahl von elf auf zehn. Auch ein türkiser Abschnitt kann dunkle Pixel enthalten. Schon eine helle Flanke kann seinen Mittelwert anheben.
+
+Der [Sektorvergleich](../survey/B079-000.md) misst den Kontrast. Ob ein Saum durchgehend geschlossen ist, bleibt offen. Lege die Prüfmitte vor der Messung fest und bewahre die ursprüngliche Sichtmarke getrennt auf. Die [Verschiebungsprobe](../survey/B079-000-context.json) zeigt, wie stark wenige Pixel das Ergebnis verändern können.
+
+## B079-008 · Welchen Rand misst die Schablone?
+
+Öffne das [kleine Oval in V079-010](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A2ba380e8&view=1&layers=visual&centre=40.651778,-165.242193#radar). Folge dem hellen Rand bei **Bild**. Blende dann **0°** ein und vergleiche **Mittelwert** und **Median**. Teile der hellen Flanke liegen schon im Kern. Kein einziger der zwölf Abschnitte im festgelegten Ring übertrifft dessen Helligkeit. Ein schmaleres Oval bleibt möglich. [Prüfmitten](../survey/B079-008-marks.json) · [Radien und Gegenprobe](lessons/040-radii-010.json)
+
+Bei [V079-013](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A9d1230cb&view=1&layers=visual&centre=40.857014,-160.497763#radar) ist die Form wesentlich größer. Vergleiche die Erstmarke mit dem Katalogkreis und dem Schwerpunkt der kartierten Fläche. Jede Position hat eine eigene Bedeutung. Halte die drei Bezugspunkte getrennt, wenn du den [Verlauf nach Westen](../survey/B079-008.md) untersuchst.
+
+### Zweite Sichtung · Gleiche Aufnahme, andere Stelle
+
+Vergleiche beim [Oval](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A2ba380e8&view=1&layers=visual&centre=40.651778,-165.242193#radar) die ursprünglichen Radien mit **Zusatzprobe · 3,5–6 px**. Wechsle zwischen **Atlas** und **Zweite Sichtung**. Die beiden Prüfmitten liegen nur einen Pixel auseinander. Bei den anderen gemeinsamen Alarmen sind es zum Teil über 50 km zwischen den Bildmarken. Vergleiche deshalb immer die Koordinaten und die [Detailbilder beider Lesungen](../survey/B079-008-second.md). Die zweite Lesung zählt keine zusätzliche Fläche.

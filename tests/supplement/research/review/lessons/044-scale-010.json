@@ -1,0 +1,10 @@
+{
+  "id": "044-scale-010",
+  "window": "V079-010",
+  "channel": "visual",
+  "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+  "control": "research/survey/B079-008-scale.json",
+  "note": "Die Prüfmitten zweier unmarkierter Lesungen liegen einen Pixel auseinander. Am kleinen Oval in V079-010 zählen beide bei 7–12 Pixeln Radius und bei doppelten Radien jeweils 0 von 12 hellen Sektoren. Halbiert man alle Radien, erreichen beide 12 von 12 bei beiden Drehungen und beiden Statistiken. Alle sechs offenen Vergleichsstellen scheitern bei allen drei Größen.",
+  "limit": "Die Zusatzgrößen wurden nach der ersten Messung gewählt. Die beiden Lesungen nutzen dasselbe Radarbild. Auch ein Bogen mit einer Lücke von 60° kann die Neun-von-zwölf-Regel bestehen.",
+  "nextTest": "Beide Größen vorab an weiteren synthetischen Ovalen mit unterschiedlichen Lücken, Rauschen und versetzten Mitten prüfen. Erst dann an zurückgehaltenen Säumen und Flanken testen und beide Größen getrennt zählen."
+}

@@ -38,7 +38,7 @@ def run():
     rows = survey.batches(survey.products()[0])[JOB]
     src = g.read(review.path_for(JOB,review.method()))
     review.validate(src,JOB,rows,review.method())
-    rec,look,s = ((r,k,v['shapes']['sidelook']) for r in src['records'] for k,v in r['views'].items()
+    (rec,look,s), = ((r,k,v['shapes']['sidelook']) for r in src['records'] for k,v in r['views'].items()
                   if v and v['shapes']['sidelook']['loose'])
     if s['loose']!=1 or s['hits']:
         raise ValueError('Different loose case')

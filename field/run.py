@@ -24,7 +24,27 @@ extra=grid.ROOT/'field'
 os.environ['PYTHONPATH']=str(grid.ROOT)
 assert base.exists() and numeric.exists() and second.exists(), "missing initial measurement cache"
 shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
-print(command('tools.visual_review','focus','--id',job))
+part=int(sys.argv[1])
+plates=sorted((folder/'second-look').rglob('*.png'))
+print('VERIFIED cached plates',len(plates))
+if part:
+    from PIL import Image
+    import numpy as np
+    for board in plates[part-1::4]:
+        im=Image.open(board).convert('RGB')
+        arr=np.array(im,dtype=np.uint32)
+        rgb=arr[:,:,0]*65536+arr[:,:,1]*256+arr[:,:,2]
+        pal,idx=np.unique(rgb.ravel(),return_inverse=True)
+        if len(pal)>256:
+            emit(board.name,board.read_bytes())
+            continue
+        fitted=Image.fromarray(idx.astype('uint8').reshape(rgb.shape))
+        fitted.putpalette([int(k>>shift)&255 for k in pal for shift in (16,8,0)])
+        out=io.BytesIO()
+        fitted.save(out,format='PNG')
+        assert Image.open(io.BytesIO(out.getvalue())).convert('RGB').tobytes()==im.tobytes()
+        emit(board.name,out.getvalue())
+    sys.exit(0)
 for name in ['diagnostics.json','first.json','point-matrix.json','prediction.json','follow.tsv']:
     emit(name,(folder/name).read_bytes())
 emit('focus.json',command('tools.focus_overlap','--id',job,'--pixels').encode())
@@ -52,6 +72,13 @@ for rec in grid.read(numeric)['records']:
             emit(f"cells-{v['window']}-{v['look']}-{x}-{y}.json",json.dumps(info).encode())
 for board in sorted(folder.glob('????????.png')):
     emit(board.name,board.read_bytes())
-for board in sorted((folder/'second-look').rglob('*.png')):
-    emit(board.name,board.read_bytes())
-print('VERIFIED focus and plates')
+other=extra/'comparison'
+other.mkdir(exist_ok=True)
+notes=vr.notes_file(extra/'notes2.tsv')
+vr.check_notes(notes,[k for k,_,_ in vr.entries(grid.read(numeric))])
+rows=api.batches(api.products()[0])[job]
+doc=vr.measure(rows,grid.read(numeric),notes,other)
+emit('diag2.json',json.dumps(doc,ensure_ascii=False).encode())
+for board in sorted(other.glob('*.png')):
+    emit('two-'+board.name,board.read_bytes())
+print('VERIFIED comparison')

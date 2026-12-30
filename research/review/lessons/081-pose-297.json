@@ -1,0 +1,10 @@
+{
+  "id": "081-pose-297",
+  "window": "V187-297",
+  "channel": "visual",
+  "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+  "control": "research/survey/B187-296-readings.json",
+  "note": "Nur in V187-297 rechts liegen die Marken der zweiten und dritten Lesung innerhalb eines Kilometers um das lokale Maximum, in 884 und 826 m Entfernung. Die Erstmarke liegt 22,18 km entfernt. Der Formwert fällt im Gegenblick von 0,58621 auf null.",
+  "limit": "Drei Lesungen derselben Pixel. Für die Marke im schwarzen Block von V187-297 links fehlt das Messzentrum der zweiten Lesung. Der Vergleich der beiden Zusatzmarken wurde vorab festgelegt. Nähe bestätigt keine Form.",
+  "nextTest": "Für neue Pakete den festen Abstand von 1 km vor der Auswertung zusätzlich an acht um jeweils 2 km pro Achse versetzten Vergleichsmarken prüfen. Ungültige Zentren und Randverluste getrennt ausweisen."
+}

@@ -251,7 +251,7 @@ def check_gallery(p, w, lang):
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
-    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136"):
+    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296"):
         second = read(Path(f"research/survey/{batch}-second.json"))
         for rec in second["records"]:
             for note in rec["views"].values():
@@ -259,7 +259,7 @@ def check_gallery(p, w, lang):
                 assert row["second"]["note"] == note["observation"]["note"]
                 assert row["second"]["source"] == f"research/survey/{batch}-second.json"
                 assert row["second"].get("point") == ([note["observation"][k] for k in ("x", "y")]
-                                                       if "followUp" in note else None)
+                                                       if "followUp" in note and note["check"]["centreValid"] else None)
     if w in (1366, 390, 768):
         assert p.goto(base+gallery+"#second-look").ok
         panel=p.locator("#second-look")
@@ -1015,6 +1015,54 @@ def check_corona(panel, de):
     expect(overlay).to_be_hidden()
 
 
+def check_levels(slider, initial, model):
+    # Drive the globe in the opposite direction and check every setting against the independent model.
+    counts = slider.evaluate("""(s,v)=>{
+        const set = n => {s.value=n;s.dispatchEvent(new Event('input',{bubbles:true}))};
+        const lines = [...document.querySelectorAll('.terrain-line')];
+        const rows = Array.from({length:71}, (_,i)=>{
+            set(10*i);
+            return Object.fromEntries(lines.map(l=>[l.dataset.job,l.querySelector('span+span').textContent]));
+        });
+        set(v);
+        return rows;
+    }""",initial)
+    assert counts == [{k:f"{r['valid']-r['wet'][i]} / {r['valid']}" for k,r in model.items()} for i in range(71)]
+
+
+def check_transect(page, panel, window_id):
+    water = read(Path("research/survey/B187-296-water.json"))
+    ridge = read(Path("research/survey/B187-296-profile.json"))
+    section = panel.locator(".terrain-comparison")
+    expect(section.locator(".terrain-line")).to_have_count(5)
+    slider = section.locator(".relief-transect input")
+    start = ridge["maxByWindow"][window_id]-water["columns"][0]
+    expect(slider).to_have_value(str(start))
+    expect(section.locator(".relief-location b")).to_contain_text(window_id)
+    if window_id != "V187-296":
+        return
+    globe = page.locator("#water-depth")
+    initial = globe.input_value()
+    check_levels(globe, initial, water["scale"]["strips"])
+    section.locator("button[value='310']").click()
+    expect(globe).to_have_value("310")
+    columns = slider.evaluate("""s=>{
+        const box=s.closest('.relief-transect'), num=el=>Number(el.textContent.replace(/[^0-9-]/g,''));
+        return Array.from({length:Number(s.max)+1},(_,i)=>{
+            s.value=i;s.dispatchEvent(new Event("input",{bubbles:true}));
+            const cells=[...box.querySelectorAll(".relief-values div")];
+            return [box.querySelector(".relief-location b").textContent.slice(-8),
+                    num(box.querySelector(".relief-location span")),
+                    cells.map(c=>num(c.querySelector("b"))),
+                    cells.map(c=>c.lastElementChild.textContent!=="Land")];
+        })
+    }""")
+    assert columns == [[r["window"],r["spreadM"],r["heightsM"],r["below310"]] for r in ridge["columns"]]
+    section.locator(".relief-transect button").click()
+    expect(slider).to_have_value(str(ridge["maxSpreadColumn"]-water["columns"][0]))
+    globe.evaluate("""(s,v)=>{s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}))}""",initial)
+
+
 def check_strip(p, panel, row):
     proof = read(Path("research/survey/B233-136-water.json"))
     mark = proof["marks"][row["id"]]
@@ -1036,19 +1084,7 @@ def check_strip(p, panel, row):
         expect(btn).to_have_attribute("aria-pressed", "true")
         expect(view.locator('[data-job="B233-136"] span').last).to_have_text(
             "109 / 207" if depth=="300" else "70 / 207")
-    # Drive the globe in the opposite direction and check every setting against the independent model.
-    counts = slider.evaluate("""(s,v)=>{
-        const set = n => {s.value=n;s.dispatchEvent(new Event('input',{bubbles:true}))};
-        const lines = [...document.querySelectorAll('.terrain-line')];
-        const rows = Array.from({length:71}, (_,i)=>{
-            set(10*i);
-            return Object.fromEntries(lines.map(l=>[l.dataset.job,l.querySelector('span+span').textContent]));
-        });
-        set(v);
-        return rows;
-    }""",initial)
-    model = read(Path("research/survey/B233-136-scale.json"))["strips"]
-    assert counts == [{k:f"{r['valid']-r['wet'][i]} / {r['valid']}" for k,r in model.items()} for i in range(71)]
+    check_levels(slider, initial, read(Path("research/survey/B233-136-scale.json"))["strips"])
     expect(view.locator("button[aria-pressed=true]")).to_have_count(
         int(initial in ("0","100","300","310","320","500","700")))
 
@@ -1104,6 +1140,9 @@ def check_visual(p, w, de):
         code = row["id"]
         batch = Path(row["source"]).name[:8]
         if batch == "B187-296":
+            expect(panel.locator(".terrain-comparison .terrain-line")).to_have_count(5)
+            for suffix in ("-relief.md","-water.json","-profile.json","-readings.json","-distance.json"):
+                expect(panel.locator(f'a[href$="/survey/{batch}{suffix}"]')).to_have_count(1)
             patches = [r for r in details["items"] if (r["id"],r["look"],r["kind"]) ==
                        (row["window"],row["look"],"unusual")]
             expect(panel.locator("a.patch-link")).to_have_count(len(patches))
@@ -1446,6 +1485,12 @@ def check_expedition(p,w,de):
         scores = p.locator("#research-panel .stats strong").all_text_contents()
         assert ("—" in scores) == (finding["opposite"] is None)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
+    key = "pyramid:V187-296"
+    p.locator("#open-filters").click()
+    p.locator("#atlas-search").fill(key)
+    p.locator(f'.atlas-result[data-key="{key}"] button').click()
+    check_transect(p, p.locator("#research-panel"), "V187-296")
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     for batch, proof in (("B079-000","refine"), ("B079-008","refine"),
                          ("B079-016","refine"), ("B079-016","strip"),
                          ("B079-024","refine"), ("B219-160","refine"), ("B233-136","refine"),

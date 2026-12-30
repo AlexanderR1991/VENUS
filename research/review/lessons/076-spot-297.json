@@ -1,0 +1,10 @@
+{
+  "id": "076-spot-297",
+  "window": "V187-297",
+  "channel": "visual",
+  "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+  "control": "research/survey/B187-296-track.json",
+  "note": "Die beiden ergänzenden Sichtmarken der Punktgruppe liegen 270 m auseinander. Im Rechtsblick und bei acht Pixeln Radius fällt der mittlere Kernkontrast an der Marke der zweiten Lesung mit 16,25 DN unter die stärkste Kontrolle (17,26), in der dritten Lesung liegt er mit 20,87 darüber (18,24). Links gelingt beides Mal kein Spitzenrang.",
+  "limit": "Die Lesungen teilen Bilddaten. Ein Wechsel zu einem anderen Radius oder zum Median prüft eine weitere Frage. Ein günstiger Einzelwert beschreibt weder einen festen Umriss noch die Herkunft.",
+  "nextTest": "Bei vorab markierten hellen Punkten den Mittelwert gegen dieselben acht Nachbarn an allen 25 Positionen eines Rasters mit zwei Pixeln Schritt um die Marke prüfen. Pro Radius beide Trefferzahlen und die gemeinsamen Positionen angeben."
+}

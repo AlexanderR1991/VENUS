@@ -1875,6 +1875,66 @@
       "note": "In der dritten Lesung von B233-136 übertrifft der Fleck in V233-138 an beiden Marken je 562 Vergleichsfelder. Für den Übertrag nach B187-296 wurden die 18 DN Kernkontrast, der Außenring und das Raster vor der neuen Sichtung festgelegt.",
       "limit": "Die alten Marken stammen aus denselben Bildern. Ein fester Rastermittelpunkt kann eine kompakte Stelle verfehlen. Die Gegenprobe ist auf vollständig abgedeckte Teilflächen beschränkt.",
       "nextTest": "Beim nächsten Vergleich die Trefferquote eines festen Rasters an den bekannten Marken prüfen. Anschließend die Wiederfindung mit vorab festgelegten Rasterverschiebungen ausweisen und alle geprüften Orte mitzählen."
+    },
+    {
+      "id": "076-spot-297",
+      "window": "V187-297",
+      "channel": "visual",
+      "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+      "control": "research/survey/B187-296-track.json",
+      "note": "Die beiden ergänzenden Sichtmarken der Punktgruppe liegen 270 m auseinander. Im Rechtsblick und bei acht Pixeln Radius fällt der mittlere Kernkontrast an der Marke der zweiten Lesung mit 16,25 DN unter die stärkste Kontrolle (17,26), in der dritten Lesung liegt er mit 20,87 darüber (18,24). Links gelingt beides Mal kein Spitzenrang.",
+      "limit": "Die Lesungen teilen Bilddaten. Ein Wechsel zu einem anderen Radius oder zum Median prüft eine weitere Frage. Ein günstiger Einzelwert beschreibt weder einen festen Umriss noch die Herkunft.",
+      "nextTest": "Bei vorab markierten hellen Punkten den Mittelwert gegen dieselben acht Nachbarn an allen 25 Positionen eines Rasters mit zwei Pixeln Schritt um die Marke prüfen. Pro Radius beide Trefferzahlen und die gemeinsamen Positionen angeben."
+    },
+    {
+      "id": "077-distance-302",
+      "window": "V187-302",
+      "channel": "directions",
+      "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+      "control": "research/survey/B187-296-distance.json",
+      "note": "Das festgelegte Paar mit 99° und 138° und zweimal 5,85 km erreicht in 121 vollständigen Feldansichten kein 9/9 mit beiden Gesamtfiltern. A4 rechts schafft 7/9, links 0/9. Ein synthetisches Feld mit nur einer Schar paralleler Streifen kann beide Richtungen zugleich bedienen.",
+      "limit": "Mehrere Messrichtungen können dieselbe Struktur erfassen. Die Feldansichten, überlappenden Ausschnitte und vier Kombinationen sind abhängig. Der synthetische Fall erklärt keine bestimmte Venuslinie.",
+      "nextTest": "Bei gleichzeitigen Richtungstreffern für jede Richtung aus den gemessenen Abständen den Abstand senkrecht zur dominanten Rippenschar berechnen. Mit einem Profil quer zu den Rippen und einem zweiten, räumlich getrennten Feld prüfen."
+    },
+    {
+      "id": "078-relief-296",
+      "window": "V187-296",
+      "channel": "visual",
+      "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+      "control": "research/survey/B187-296-profile.json",
+      "note": "Bei 160,927734° Ost liegen von Norden nach Süden drei GTDR-Werte von 3.489, 126 und −1.106 m. Zwischen den äußeren Zellmitten liegen 37,13 km und 4.595 m Höhendifferenz. Im 310-m-Szenario liegt nur die nördliche Zelle über dem Pegel.",
+      "limit": "Größter Unterschied aus 52 Längengraden. Zellmitten geben keine Höhen einzelner Radarstriche an. Ein steiler Verlauf zwischen den Stützstellen ist im Detail unbekannt.",
+      "nextTest": "Am nächsten stark gegliederten Profil neben der größten Spanne die Verteilung aller Spannen über drei Reihen sowie die beiden benachbarten Spalten berichten. Höhenlücken ausweisen."
+    },
+    {
+      "id": "079-rim-301",
+      "window": "V187-301",
+      "channel": "visual",
+      "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+      "control": "research/survey/B187-296-water.json",
+      "note": "Bei 320 m globaler Wasserschicht ist die 842 m hohe Zelle in V187-301 von acht höheren trockenen Nachbarn umgeben. Die bei 310 m neu nasse 822-m-Zelle in V187-302 hat dagegen einen nassen Südnachbarn jenseits der Profilgrenze.",
+      "limit": "Isoliert bedeutet hier ausschließlich acht trockene Nachbarn in einer Modellrechnung. Eine historische Wasserfläche oder eine gesicherte Senke folgt daraus nicht.",
+      "nextTest": "Bei neuen Modellküsten an jedem Wechsel von 300 auf 310 und 310 auf 320 m die Zahl isolierter Zellen erst mit den Nachbarn im Profil und dann mit dem vollständigen Außenrand vergleichen. Fehlende Höhen gesondert nennen."
+    },
+    {
+      "id": "080-dark-296",
+      "window": "V187-296",
+      "channel": "dark",
+      "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+      "control": "research/survey/B187-296-dark.json",
+      "note": "Am dunklen Maximum links bleiben im Gegenblick 0,021753. Acht nach Textur ausgewählte Flächen erreichen dort an ihrem jeweiligen linken Maximum null. Bei freier Wahl im Gegenbild erreichen andere Stellen bis 0,209133.",
+      "limit": "Ein neues Maximum im Gegenbild prüft nicht mehr denselben Ort. Bei Radius 16 Pixel erlauben die kleinen Kontrollflächen nur vier Lagen, gegenüber 1.172 Lagen in drei Größen bei den großen Flächen. Nur eine der acht großen Kontrollen erreicht ihr Maximum im selben Maßstab wie das Ziel.",
+      "nextTest": "Vor der nächsten Dunkelprobe gleich viele vollständige Lagen desselben Radius für Ziel und Kontrollen festlegen. Pro Feld das Maximum im ersten Blick auswählen und seinen unveränderten Ort im Gegenblick prüfen."
+    },
+    {
+      "id": "081-pose-297",
+      "window": "V187-297",
+      "channel": "visual",
+      "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+      "control": "research/survey/B187-296-readings.json",
+      "note": "Nur in V187-297 rechts liegen die Marken der zweiten und dritten Lesung innerhalb eines Kilometers um das lokale Maximum, in 884 und 826 m Entfernung. Die Erstmarke liegt 22,18 km entfernt. Der Formwert fällt im Gegenblick von 0,58621 auf null.",
+      "limit": "Drei Lesungen derselben Pixel. Für die Marke im schwarzen Block von V187-297 links fehlt das Messzentrum der zweiten Lesung. Der Vergleich der beiden Zusatzmarken wurde vorab festgelegt. Nähe bestätigt keine Form.",
+      "nextTest": "Für neue Pakete den festen Abstand von 1 km vor der Auswertung zusätzlich an acht um jeweils 2 km pro Achse versetzten Vergleichsmarken prüfen. Ungültige Zentren und Randverluste getrennt ausweisen."
     }
   ],
   "visual": {

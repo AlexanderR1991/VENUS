@@ -54,7 +54,7 @@ def second_reading(measurements, cells, spec):
         for view in rec['views'].values():
             note = view['observation']
             extra = dict(note=note['note'], source=path.relative_to(ROOT).as_posix())
-            if note['status']=='alarm':
+            if note['status']=='alarm' and view['check']['centreValid']:
                 extra.update(point=[note['x'],note['y']], assessment=view['followUp']['assessment'])
             secondary[view['sha256']] = extra
     return secondary
@@ -100,7 +100,7 @@ def files(context, priorities, write=False):
                     raise ValueError('Mismatched look '+win+' '+side)
                 keys = by_side[win,side]
                 note = view['observation']
-                alarm = note['status'] == 'alarm'
+                alarm = note['status'] == 'alarm' and view['check']['centreValid']
                 if alarm != (sha[:8] in alerts) or alarm != ('visual:'+sha[:8] in keys):
                     raise ValueError('Unlinked alert '+win+' '+side)
                 # A fallback link belongs to the window only. Its grade must never

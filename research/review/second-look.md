@@ -42,6 +42,8 @@ In [B079-016](../survey/B079-016-focus.json) liefern neun Richtungsfelder und ac
 
 Die [31 nachgesichteten Paare](paired-reading.md) verteilen sich auf 21 Positionen in 14 Fenstern. Schon parallele Streifen können dieselben Tests bestehen. Die neun Ausschnitte überlappen sich, ebenso benachbarte Felder. Mehr Versuche erhöhen die Zahl möglicher Zufallstreffer. Die Zählung misst weder Bauwerke noch statistische Sicherheit und fügt der erfassten Fläche 0 km² hinzu. Die früheren Bildnotizen und Farben bleiben erhalten.
 
+Für B187-296 liegt ein [Vergleich abweichender Texturabstände](../survey/B187-296-relief.md#reproduktion-und-offene-abweichung) vor. Der Unterschied von 0,00001 betrifft genau ein Feld. Die strenge Wiederholungsprüfung meldet die Abweichung. Für andere Unterschiede gilt diese Einordnung nicht.
+
 ## Prüfen und fortsetzen
 
 Nach Installation von `requirements-scan.txt` im Projektstamm ausführen. Für fehlende Bilddaten bei den Messbefehlen `--download` ergänzen. Für neue Aufträge gilt der [vollständige Ablauf](../../AGENTS.md).

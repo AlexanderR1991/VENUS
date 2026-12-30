@@ -1,0 +1,10 @@
+{
+  "id": "080-dark-296",
+  "window": "V187-296",
+  "channel": "dark",
+  "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+  "control": "research/survey/B187-296-dark.json",
+  "note": "Am dunklen Maximum links bleiben im Gegenblick 0,021753. Acht nach Textur ausgewählte Flächen erreichen dort an ihrem jeweiligen linken Maximum null. Bei freier Wahl im Gegenbild erreichen andere Stellen bis 0,209133.",
+  "limit": "Ein neues Maximum im Gegenbild prüft nicht mehr denselben Ort. Bei Radius 16 Pixel erlauben die kleinen Kontrollflächen nur vier Lagen, gegenüber 1.172 Lagen in drei Größen bei den großen Flächen. Nur eine der acht großen Kontrollen erreicht ihr Maximum im selben Maßstab wie das Ziel.",
+  "nextTest": "Vor der nächsten Dunkelprobe gleich viele vollständige Lagen desselben Radius für Ziel und Kontrollen festlegen. Pro Feld das Maximum im ersten Blick auswählen und seinen unveränderten Ort im Gegenblick prüfen."
+}

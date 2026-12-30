@@ -145,7 +145,8 @@
     for(const b of batches) run.add(new Option(jobName(b.job)+" · "+fmt(b.views),b.job));
     run.options[1].disabled=!newest.size;
     if(source.has(initial.get("run"))||initial.get("run")==="latest") run.value=initial.get("run");
-    if(initial.get("sort")==="rank") order.value="rank";
+    const sort=initial.get("sort");
+    if(sort==="rank" || sort==="rank-reverse") order.value=sort;
     query.value=(initial.get("q")||"").slice(0,96);
     flagged.checked=initial.get("alerts")==="1";
     let filter=palette.has(initial.get("colour")) ? initial.get("colour") : "all";
@@ -174,7 +175,9 @@
         button.setAttribute("aria-pressed",filter===key);
       }
       visible=pool.filter(r=>filter==="all"||grade(r).key===filter);
+      // Sort groups only, retaining the newest runs first within each colour.
       if(order.value==="rank") visible.sort((a,b)=>rank(a)-rank(b));
+      else if(order.value==="rank-reverse") visible.sort((a,b)=>rank(b)-rank(a));
       const summary=fmt(visible.length)+t(" von "," of ")+fmt(rows.length)+t(" Aufnahmen"," images");
       const recent=run.value==="latest" ? " · "+[...newest].join(" / ") : "";
       $("result-count").textContent=summary+recent;

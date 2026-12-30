@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="en" href="images.html">
   <link rel="stylesheet" href="radar-guide.css">
   <link rel="stylesheet" href="radar-gallery.css">
-  <script defer src="radar-gallery.js?v=44b891fb"></script>
+  <script defer src="radar-gallery.js?v=26f11906"></script>
 </head>
 <body>
   <header class="guide-nav">
@@ -22,7 +22,7 @@
       <div>
         <div class="kicker">Magellan &nbsp; / &nbsp; NASA · JPL · USGS</div>
         <h1>Radaraufnahmen</h1>
-        <p class="lead">Die neuesten Suchläufe stehen oben. Öffne ein Bild, um die Stelle zu prüfen und die Blickrichtungen zu vergleichen.</p>
+        <p class="lead">Die Farbe zeigt die Prüfpriorität. Öffne ein Bild, um die Stelle zu prüfen und die Blickrichtungen zu vergleichen.</p>
       </div>
       <dl id="totals" hidden>
         <div><dt>Aufnahmen</dt><dd id="total-views"></dd></div>
@@ -45,7 +45,8 @@
         </select>
         <select id="order" aria-label="Sortierung">
           <option value="new">Neueste zuerst</option>
-          <option value="rank">Nach Prüfpriorität</option>
+          <option value="rank">Orange → Grau</option>
+          <option value="rank-reverse">Grau → Orange</option>
         </select>
         <label class="alert-toggle"><input type="checkbox" id="flagged"> Nur Sichthinweise</label>
       </div>

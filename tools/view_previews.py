@@ -10,6 +10,10 @@ VIEWS = Path(__file__).resolve().parents[1] / 'site/media/radar/views'
 WIDTH = 608
 
 
+class MissingPreview(FileNotFoundError):
+    """A derived browse image can be created by the atlas builder."""
+
+
 def path(sha):
     if not isinstance(sha, str) or not re.fullmatch('[a-f0-9]{64}', sha):
         raise ValueError('Expected full lowercase FMAP SHA-256')
@@ -45,6 +49,10 @@ def _svg(record, side, jpeg, mask=b''):
             f'<title>{title}</title>{images}</svg>\n').encode()
 
 
+def _restore_hint(record):
+    return 'python -m tools.visual_review replay --id '+record.get('job', 'JOB')+' --download'
+
+
 def _render(record, side):
     from io import BytesIO
     try:
@@ -55,7 +63,7 @@ def _render(record, side):
         pixels = grid(record, side)  # load_strip checks source dimensions and the raw DN hash.
     except FileNotFoundError as exc:
         raise FileNotFoundError(f'Restore the verified FMAP strip for {record["id"]} {side} '
-                                f'({exc.filename}) before rebuilding previews') from exc
+                                f'({exc.filename}) before rebuilding previews. Run {_restore_hint(record)}') from exc
     if tuple(record['shape']) != pixels.shape:
         raise ValueError('Unexpected FMAP grid for ' + record['id'])
     image = overview(pixels, pixels.shape[1] / _size(record)[0])
@@ -81,7 +89,8 @@ def ensure(records, write=False):
             seen.add(target)
             if not target.exists():
                 if not write:
-                    raise FileNotFoundError(f'Missing {target}. Rebuild previews with the local FMAP cache.')
+                    raise MissingPreview(f'Missing {target.name} for {record["id"]} {side}. '
+                                         f'If the FMAP cache is missing, run {_restore_hint(record)}')
                 raw = _render(record, side)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 with target.open('xb') as f:

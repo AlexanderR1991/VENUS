@@ -129,7 +129,7 @@ def restore(rows, download):
         fetch(batch)
 
 
-def replay(batches, jobs, download, check=False):
+def replay(batches, jobs, download, check=False, repeat=False):
     from tools.survey_transfer import scan
     from tools.survey_worker import publish_local
     spec = method()
@@ -139,14 +139,21 @@ def replay(batches, jobs, download, check=False):
             if check and not target.exists():
                 raise FileNotFoundError(target)
             restore(rows, download)
-            data = report(key, rows, pool.map(scan, rows), spec)
-            validate(data, key, rows, spec)
-            require(spec == method(), 'code changed during run')
-            if target.exists():
+            # A receipt advances the queue, so an interrupted repeat must leave no new file.
+            first = None
+            for _ in range(2 if repeat else 1):
+                data = report(key, rows, pool.map(scan, rows), spec)
+                validate(data, key, rows, spec)
+                require(spec == method(), 'code changed during run')
+                if first is None:
+                    first = data
+                else:
+                    require(first == data, key+' numerical replay')
+                print('review', key, len(rows), data['payload_sha256'], flush=True)
+            if check or target.exists():
                 require(read(target) == data, key+' numerical replay')
             else:
                 publish_local(data, target)
-            print('review', key, len(rows), data['payload_sha256'], flush=True)
 
 
 def summarise(records):

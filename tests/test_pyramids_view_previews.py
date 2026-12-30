@@ -53,7 +53,8 @@ class PreviewTest(unittest.TestCase):
     def test_only_missing_usable_looks_are_rendered_and_gaps_stay_black(self):
         from PIL import Image
         source, r, file = self.fixture()
-        with self.assertRaises(FileNotFoundError):
+        r['job'] = 'B079-008'
+        with self.assertRaisesRegex(previews.MissingPreview, 'replay --id B079-008 --download'):
             previews.ensure([r])
         self.assertEqual(list(previews.ensure([r], write=True)), [r['sha256']['Right']])
         self.assertFalse(previews.path(r['sha256']['Left']).exists())
@@ -94,7 +95,8 @@ class PreviewTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'checksum'):
             previews.ensure([r], write=True)
         source.unlink()
-        with self.assertRaisesRegex(FileNotFoundError, 'sample Right'):
+        r['job'] = 'B079-008'
+        with self.assertRaisesRegex(FileNotFoundError, 'sample Right.*replay --id B079-008 --download'):
             previews.ensure([r], write=True)
         self.assertFalse(file.parent.exists())
         for unsafe in ('../bad', 'f'*16, 'x'*64):

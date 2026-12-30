@@ -315,7 +315,7 @@ def detail_task(key):
 
 def visual_task(key):
     return dict(job=key, action='visual', visualEpoch=identity(visual.method()),
-                run=prepare(key), prepare=prepare(key))
+                run=prepare(key)+' --download', prepare=prepare(key))
 
 
 def assignment(key, groups, ver, slot=0, workers=1):
@@ -345,7 +345,7 @@ def progress(key, groups):
     elif key in images and key not in numeric:
         result.update(visual_task(key))
         if not numeric:
-            result['next'] = prepare(key)
+            result['next'] = result['run']
     if not numeric and not images and not details:
         refresh(write=True)
         refresh()
@@ -353,17 +353,41 @@ def progress(key, groups):
     return result
 
 
-def refresh(write=False, stage=False):
-    from tools import atlas_priority, image_catalogue, planet_context, scan_footprints, scan_progress
-    files, state = products()
+class ExportPending(ValueError):
+    """An incomplete derived product, distinct from invalid evidence."""
+    commands = {'stage': 'python -m tools.survey stage',
+                'priority': 'python -m tools.atlas_priority --pending',
+                'build': 'python -m tools.survey build'}
+
+    def __init__(self, action, reason):
+        run = self.commands[action]
+        self.task = dict(job=None, action=action, run=run, reason=reason, atlasBuilt=False,
+                         guide='research/review/protocol.md#prüfprioritäten-vor-dem-export')
+        super().__init__(f'{reason}. Run {run}')
+
+
+def export_task(files, state, groups):
+    # Other worker slots may still be gathering receipts. No global export is possible yet.
+    if any(missing(groups)) or second.pending(groups):
+        return None
+    try:
+        refresh(base=(files.copy(), state))
+    except ExportPending as exc:
+        return exc.task
+    return None
+
+
+def refresh(write=False, stage=False, base=None):
+    from tools import atlas_priority, image_catalogue, planet_context, scan_footprints, scan_progress, view_previews
+    files, state = base or products()
     groups = batches(files)
     files.update(review.index(groups))
     files.update(second.index(groups))
     for path, content in files.items():
         if write:
-            path.write_text(content, encoding='utf-8')
+            path.write_text(content, encoding='utf-8', newline='\n')
         elif not path.exists() or path.read_text(encoding='utf-8') != content:
-            raise ValueError(f'Stale index {path.name}. Run python -m tools.survey build')
+            raise ExportPending('stage', f'Stale index {path.relative_to(ROOT)}')
     if stage:
         return state
     summary = scan_progress.summary()
@@ -377,14 +401,19 @@ def refresh(write=False, stage=False):
              scan_footprints.OUTPUT: json.dumps(fp, separators=(',', ':'))+'\n',
              planet_context.OUTPUT: planet_context.build()}
     context = json.loads(atlas[planet_context.OUTPUT])
+    if atlas_priority.pending(context, read(review.DIR/'geology.json')):
+        raise ExportPending('priority', 'Missing or stale geological review')
     atlas.update(atlas_priority.files(context))
-    atlas.update(image_catalogue.files(context, json.loads(atlas[atlas_priority.OUTPUT]), write))
+    try:
+        atlas.update(image_catalogue.files(context, json.loads(atlas[atlas_priority.OUTPUT]), write))
+    except view_previews.MissingPreview as exc:
+        raise ExportPending('build', str(exc)) from exc
     for path, text in atlas.items():
         if write:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding='utf-8')
+            path.write_text(text, encoding='utf-8', newline='\n')
         elif not path.is_file() or path.read_text(encoding='utf-8') != text:
-            raise ValueError('Stale atlas export: '+path.name)
+            raise ExportPending('build', f'Stale atlas export: {path.relative_to(ROOT)}')
     return state
 
 
@@ -405,13 +434,19 @@ def main():
         groups = batches(products()[0])
         if opt.all == bool(opt.id) or (opt.id and opt.id not in groups):
             parser.error('Choose --all or one registered --id JOB')
-        review.replay(groups if opt.all else {opt.id: groups[opt.id]}, opt.jobs, opt.download, opt.check)
+        review.replay(groups if opt.all else {opt.id: groups[opt.id]}, opt.jobs, opt.download,
+                      check=opt.check, repeat=not opt.check)
         return
     if opt.action in ('next', 'work'):
         ver = version()
-        files, _ = products()
+        files, state = products()
         groups = batches(files)
         pending = list(queue(files, opt.slot, opt.workers))
+        if not pending or pending[0] not in groups:
+            handoff = export_task(files, state, groups)
+            if handoff:
+                print(json.dumps(handoff, indent=2))
+                return
         if opt.action == 'work' and opt.id:
             if opt.id not in pending:
                 parser.error('Job complete, outside worker partition or awaiting an earlier stage')
@@ -439,8 +474,7 @@ def main():
                     else:
                         review.restore(groups[key], True)
                     run(key, opt.jobs, False, True)
-                review.replay({key: groups[key]}, opt.jobs, True)
-                review.replay({key: groups[key]}, opt.jobs, False, check=True)
+                review.replay({key: groups[key]}, opt.jobs, True, repeat=True)
                 second.replay({key: groups[key]}, opt.jobs, False, repeat=True)
                 result = progress(key, groups)
             finally:
@@ -480,13 +514,19 @@ def main():
             result['canonicalPlan']['next'] = assignment(first, groups, version())
             result.update(remainingReviews=numeric, remainingVisual=images, remainingSecondLook=details, visual=None,
                           next='python -m tools.survey next')
+        elif handoff := export_task(files, state, groups):
+            result['canonicalPlan']['next'] = handoff
+            result.update(atlasBuilt=False, next=handoff['run'])
         else:
-            refresh()
             result['visual'] = read(review.STATUS)['visual']
             result['secondLook'] = read(second.INDEX)['summary']
             result['priorityCounts'] = read(ATLAS/'priorities.json')['counts']
     else:
         state = refresh(opt.action in ('stage','build'), stage=opt.action == 'stage')
+        if opt.action == 'stage':
+            # The stored grid plan only tracks coverage. Do not send a reader to new ground yet.
+            state['canonicalPlan']['next'] = dict(job=None, action='priority',
+                                                 run=ExportPending.commands['priority'])
         result = {k:state[k] for k in ('epoch', 'standardArea', 'canonicalPlan')}
     print(json.dumps(result, indent=2))
 

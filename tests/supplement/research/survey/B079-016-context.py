@@ -61,7 +61,8 @@ def strip_control(record, x):
     if raw.shape != (768,2024) or not np.all(raw):
         raise ValueError('Unexpected source coverage')
     out = []
-    for step in range(-4,5):
+    # A fourth step west would clip the fixed 17-column strip. Keep the controls symmetric.
+    for step in range(-3,4):
         column = math.floor((x+.5+96*step)*raw.shape[1]/1536)
         start = column-8
         zone = raw[:, start:column+9].astype(float)

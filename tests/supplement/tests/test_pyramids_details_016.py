@@ -95,4 +95,4 @@ class Details016Test(unittest.TestCase):
         standard = json.loads(Path('research/survey/B079-016-refine.json').read_bytes())
         self.assertEqual((standard['id'], other['id']), ('V079-016','V079-022'))
         self.assertEqual(other['best']['score'], standard['best']['score'])
-        self.assertEqual([s['step'] for s in evidence['streak020']], list(range(-4,5)))
+        self.assertEqual([s['step'] for s in evidence['streak020']], list(range(-3,4)))

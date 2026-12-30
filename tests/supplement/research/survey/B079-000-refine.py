@@ -39,13 +39,6 @@ def select(records):
 def control(batch, numeric, i, look):
     job = batch['job']
     other = 'Right' if look == 'Left' else 'Left'
-    if tied_window is not None:
-        # Keep the original result by default. Only allow another equal maximum.
-        i, = (j for j, r in enumerate(numeric['records']) if r['id'] == tied_window)
-        _, other_look, other_best = select([numeric['records'][i]])
-        if other_best['score'] != reference['score']:
-            raise ValueError('Not a tied maximum')
-        look, reference = other_look, other_best
     record = numeric['records'][i]
     if record['views'][other] is not None:
         return other, record['sha256'][other], visual_sheets.grid(record, other)
@@ -78,6 +71,13 @@ def run(job=JOB, *, tied_window=None):
     numeric = g.read(source)
     review.validate(numeric, job, rows, method)
     i, look, reference = select(numeric['records'])
+    if tied_window is not None:
+        # Keep the original result by default. Only allow another equal maximum.
+        i, = (j for j, r in enumerate(numeric['records']) if r['id'] == tied_window)
+        _, other_look, other_best = select([numeric['records'][i]])
+        if other_best['score'] != reference['score']:
+            raise ValueError('Not a tied maximum')
+        look, reference = other_look, other_best
     record = numeric['records'][i]
     primary = visual_sheets.grid(record, look)
     baseline, additions, counts = refine.scan(primary)

@@ -64,7 +64,7 @@ def verify_live():
                          'expedition.css', 'expedition.js', 'maxwell.css', 'maxwell.js', 'VENUS-01.html',
                          'aufnahmen.html', 'images.html', 'verfahren.html', 'methods.html',
                          'radar-guide.css', 'radar-gallery.js', 'second-look.js', 'media/radar/second-look.json', 'radar-gallery.css',
-                         'radar-methods.js', 'radar-methods.css', 'planet.js', 'planet.css',
+                         'radar-methods.js', 'radar-methods.css', 'media/radar/forecast.json', 'planet.js', 'planet.css',
                          'media/radar/priorities.json', 'planet-atlas.js',
                          'media/radar/context.json', 'media/radar/scan-progress.json',
                          'media/radar/footprints.json', 'index.html', 'en.html', 'planet-research.js'):

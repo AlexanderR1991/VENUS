@@ -66,6 +66,37 @@
     <div><dt>Suchfenster</dt><dd data-count="windows">—</dd></div>
     <div><dt>geprüfte Radaransichten</dt><dd data-count="views">—</dd></div>
   </dl>
+  <section id="prediction" class="method-pair" hidden aria-label="Vorhersage und Simulation">
+    <article>
+      <p class="kicker">01 · Messung / V161-236</p>
+      <h2>Wo liegt die dritte Reihe?</h2>
+      <div class="experiment">
+        <canvas id="observed" width="1024" height="512" role="img" aria-label="Dunkle Punkte im Radarbild, 4,8 km breit"></canvas>
+        <output id="hit-count" aria-live="polite"></output>
+        <button id="marks" type="button" aria-pressed="true">Marken</button>
+      </div>
+      <div class="switches" id="position" role="group" aria-label="Lage und Blickrichtung">
+        <button type="button" aria-pressed="true">Prognose</button><button type="button" aria-pressed="false">Versatz −</button><button type="button" aria-pressed="false">Versatz +</button><button type="button" aria-pressed="false">Gegenblick</button>
+      </div>
+      <p id="observed-result" aria-live="polite"></p>
+      <p>Aus zwei türkis markierten Reihen sagen wir die dritte in Gold voraus. Ein Ring zeigt einen Treffer im Umkreis von einem Pixel je Achse, ein Kreuz eine leere Stelle. Im Linksblick liegen vier der neun Punkte exakt am erwarteten Ort.</p>
+      <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/predict">Messprotokoll und Kontrollen →</a>
+    </article>
+    <article>
+      <p class="kicker">02 · Simulation / GIZA</p>
+      <h2>Was bliebe von Gizeh?</h2>
+      <div class="experiment">
+        <canvas id="simulated" width="384" height="192" role="img" aria-label="Zwei simulierte Radaransichten der Pyramiden, je 14,4 km breit"></canvas>
+        <span>Linksblick · 35°</span><span>Rechtsblick · 25°</span>
+      </div>
+      <div class="switches" id="scenario" role="group" aria-label="Simuliertes Höhenmodell">
+        <button type="button" aria-pressed="false">1×</button><button type="button" aria-pressed="true">8×</button><button type="button" aria-pressed="false">8× erodiert</button><button type="button" aria-pressed="false">8× verschüttet</button>
+      </div>
+      <p id="simulated-result" aria-live="polite"></p>
+      <p>Beide Bilder zeigen denselben Modellausschnitt von 14,4 km Breite. Die Körnung bleibt beim Wechsel des Zustands im 8×-Modell gleich. Erosion und Verschüttung sind vereinfachte Annahmen ohne Altersangabe.</p>
+      <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/predict/virtual.md">Die virtuelle Magellan-Sonde →</a>
+    </article>
+  </section>
   <div class="method-pair method-rules">
     <section id="checks">
       <h2>Fünf Fragen an das Bild</h2>

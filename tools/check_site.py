@@ -139,7 +139,7 @@ if "--live" in sys.argv:
                   "media/radar/B079-016-context.jpg", "media/radar/B079-016-refine.svg",
                   *["media/radar/"+Path(path).name for path in COMPARISONS],
                   "aufnahmen.html", "images.html", "verfahren.html", "methods.html", "radar-guide.css",
-                  "radar-gallery.css", "radar-gallery.js", "second-look.js", "media/radar/second-look.json", "radar-methods.js", "radar-methods.css",
+                  "radar-gallery.css", "radar-gallery.js", "second-look.js", "media/radar/second-look.json", "media/radar/forecast.json", "radar-methods.js", "radar-methods.css",
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
@@ -174,6 +174,18 @@ def check_gallery(p, w, lang):
         toggle.click()
         expect(group.locator("svg")).to_be_visible()
     assert p.evaluate("document.documentElement.scrollWidth")<=w
+    expect(p.locator("#prediction")).to_be_visible()
+    for i, count in enumerate([9, 6, 6, 1]):
+        p.locator("#position button").nth(i).click()
+        expect(p.locator("#hit-count")).to_have_text(f"{count} / 9")
+    p.locator("#marks").click()
+    expect(p.locator("#marks")).to_have_attribute("aria-pressed", "false")
+    scenes = set()
+    for i in range(4):
+        p.locator("#scenario button").nth(i).click()
+        scenes.add(p.locator("#simulated").evaluate("canvas => canvas.toDataURL()"))
+    assert len(scenes) == 4
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     expect(p.locator("#to-gallery")).to_have_attribute("href",gallery)
     p.locator("#to-gallery").click()
     cards=p.locator("#pictures > li")

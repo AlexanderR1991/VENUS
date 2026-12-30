@@ -1,0 +1,650 @@
+{
+  "schema": "venus-virtual-magellan-v1",
+  "synthetic": true,
+  "addedAreaKm2": 0,
+  "seed": 42,
+  "anglesDeg": {
+    "Left": 35.0,
+    "Right": 25.0
+  },
+  "pixelMetres": 75.0,
+  "summary": {
+    "cases": 21,
+    "firstCorrect": 18,
+    "positiveRightMargin": 19,
+    "standardHits": 0,
+    "fixedPass": 0
+  },
+  "cases": [
+    {
+      "scene": "giza",
+      "state": "fresh",
+      "leftChoice": "giza",
+      "leftRunnerUp": "cone",
+      "leftCorrelation": 0.04053,
+      "leftMargin": 0.01842,
+      "rightAtChoice": 0.05507,
+      "rightMargin": 0.0407,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 47
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 48
+        }
+      ],
+      "standardLeft": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "giza",
+      "state": "worn",
+      "leftChoice": "cone",
+      "leftRunnerUp": "pyramid",
+      "leftCorrelation": 0.0139,
+      "leftMargin": 0.00337,
+      "rightAtChoice": 0.0048,
+      "rightMargin": -0.00277,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 0
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 0
+        }
+      ],
+      "standardLeft": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "giza",
+      "state": "buried",
+      "leftChoice": "cone",
+      "leftRunnerUp": "giza",
+      "leftCorrelation": 0.01582,
+      "leftMargin": 0.00326,
+      "rightAtChoice": 0.00684,
+      "rightMargin": -0.01848,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 15
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 15
+        }
+      ],
+      "standardLeft": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "giza8",
+      "state": "fresh",
+      "leftChoice": "giza8",
+      "leftRunnerUp": "cone",
+      "leftCorrelation": 0.72897,
+      "leftMargin": 0.3734,
+      "rightAtChoice": 0.74255,
+      "rightMargin": 0.38163,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 2794
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 2827
+        }
+      ],
+      "standardLeft": {
+        "tested": 6,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 10,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "giza8",
+      "state": "worn",
+      "leftChoice": "giza8",
+      "leftRunnerUp": "cone",
+      "leftCorrelation": 0.62846,
+      "leftMargin": 0.2768,
+      "rightAtChoice": 0.63415,
+      "rightMargin": 0.32105,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 1493
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 2549
+        }
+      ],
+      "standardLeft": {
+        "tested": 6,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 15,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "giza8",
+      "state": "buried",
+      "leftChoice": "giza8",
+      "leftRunnerUp": "cone",
+      "leftCorrelation": 0.29398,
+      "leftMargin": 0.08481,
+      "rightAtChoice": 0.31308,
+      "rightMargin": 0.12153,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 927
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 931
+        }
+      ],
+      "standardLeft": {
+        "tested": 6,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 3,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "pyramid",
+      "state": "fresh",
+      "leftChoice": "pyramid",
+      "leftRunnerUp": "cone",
+      "leftCorrelation": 0.59731,
+      "leftMargin": 0.04659,
+      "rightAtChoice": 0.61225,
+      "rightMargin": 0.03492,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 1332
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 1332
+        }
+      ],
+      "standardLeft": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "pyramid",
+      "state": "worn",
+      "leftChoice": "pyramid",
+      "leftRunnerUp": "cone",
+      "leftCorrelation": 0.50989,
+      "leftMargin": 0.02316,
+      "rightAtChoice": 0.51407,
+      "rightMargin": 0.01443,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 796
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 1266
+        }
+      ],
+      "standardLeft": {
+        "tested": 3,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 3,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "pyramid",
+      "state": "buried",
+      "leftChoice": "cone",
+      "leftRunnerUp": "pyramid",
+      "leftCorrelation": 0.25604,
+      "leftMargin": 0.00608,
+      "rightAtChoice": 0.28395,
+      "rightMargin": 0.01762,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 506
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 506
+        }
+      ],
+      "standardLeft": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "compound",
+      "state": "fresh",
+      "leftChoice": "compound",
+      "leftRunnerUp": "giza8",
+      "leftCorrelation": 0.27151,
+      "leftMargin": 0.19799,
+      "rightAtChoice": 0.31621,
+      "rightMargin": 0.23484,
+      "geometry": [
+        {
+          "shadowCells": 328,
+          "reversedSteps": 128
+        },
+        {
+          "shadowCells": 176,
+          "reversedSteps": 128
+        }
+      ],
+      "standardLeft": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 3,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "compound",
+      "state": "worn",
+      "leftChoice": "compound",
+      "leftRunnerUp": "giza8",
+      "leftCorrelation": 0.1104,
+      "leftMargin": 0.08083,
+      "rightAtChoice": 0.12329,
+      "rightMargin": 0.10122,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 0
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 0
+        }
+      ],
+      "standardLeft": {
+        "tested": 3,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 6,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "compound",
+      "state": "buried",
+      "leftChoice": "compound",
+      "leftRunnerUp": "pyramid",
+      "leftCorrelation": 0.11194,
+      "leftMargin": 0.07324,
+      "rightAtChoice": 0.14141,
+      "rightMargin": 0.11067,
+      "geometry": [
+        {
+          "shadowCells": 72,
+          "reversedSteps": 128
+        },
+        {
+          "shadowCells": 48,
+          "reversedSteps": 128
+        }
+      ],
+      "standardLeft": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "cone",
+      "state": "fresh",
+      "leftChoice": "cone",
+      "leftRunnerUp": "pyramid",
+      "leftCorrelation": 0.59217,
+      "leftMargin": 0.04113,
+      "rightAtChoice": 0.59448,
+      "rightMargin": 0.03829,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 1332
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 1618
+        }
+      ],
+      "standardLeft": {
+        "tested": 6,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 3,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "cone",
+      "state": "worn",
+      "leftChoice": "cone",
+      "leftRunnerUp": "pyramid",
+      "leftCorrelation": 0.50128,
+      "leftMargin": 0.02644,
+      "rightAtChoice": 0.50346,
+      "rightMargin": 0.02845,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 654
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 1214
+        }
+      ],
+      "standardLeft": {
+        "tested": 3,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 14,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "cone",
+      "state": "buried",
+      "leftChoice": "cone",
+      "leftRunnerUp": "ridge",
+      "leftCorrelation": 0.22276,
+      "leftMargin": 0.00327,
+      "rightAtChoice": 0.24657,
+      "rightMargin": 0.03897,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 492
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 600
+        }
+      ],
+      "standardLeft": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "crater",
+      "state": "fresh",
+      "leftChoice": "crater",
+      "leftRunnerUp": "pyramid",
+      "leftCorrelation": 0.47795,
+      "leftMargin": 0.24099,
+      "rightAtChoice": 0.49563,
+      "rightMargin": 0.2135,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 574
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 1190
+        }
+      ],
+      "standardLeft": {
+        "tested": 3,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 1,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "crater",
+      "state": "worn",
+      "leftChoice": "crater",
+      "leftRunnerUp": "cone",
+      "leftCorrelation": 0.28011,
+      "leftMargin": 0.15303,
+      "rightAtChoice": 0.28531,
+      "rightMargin": 0.14154,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 0
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 354
+        }
+      ],
+      "standardLeft": {
+        "tested": 14,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 10,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "crater",
+      "state": "buried",
+      "leftChoice": "crater",
+      "leftRunnerUp": "cone",
+      "leftCorrelation": 0.34525,
+      "leftMargin": 0.1753,
+      "rightAtChoice": 0.37288,
+      "rightMargin": 0.16751,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 444
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 952
+        }
+      ],
+      "standardLeft": {
+        "tested": 4,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 0,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "ridge",
+      "state": "fresh",
+      "leftChoice": "ridge",
+      "leftRunnerUp": "cone",
+      "leftCorrelation": 0.53075,
+      "leftMargin": 0.20381,
+      "rightAtChoice": 0.53676,
+      "rightMargin": 0.17389,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 122
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 1520
+        }
+      ],
+      "standardLeft": {
+        "tested": 24,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 6,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "ridge",
+      "state": "worn",
+      "leftChoice": "ridge",
+      "leftRunnerUp": "cone",
+      "leftCorrelation": 0.3413,
+      "leftMargin": 0.15803,
+      "rightAtChoice": 0.35764,
+      "rightMargin": 0.13277,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 0
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 116
+        }
+      ],
+      "standardLeft": {
+        "tested": 29,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 17,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    },
+    {
+      "scene": "ridge",
+      "state": "buried",
+      "leftChoice": "ridge",
+      "leftRunnerUp": "cone",
+      "leftCorrelation": 0.26187,
+      "leftMargin": 0.06739,
+      "rightAtChoice": 0.23084,
+      "rightMargin": 0.01201,
+      "geometry": [
+        {
+          "shadowCells": 0,
+          "reversedSteps": 122
+        },
+        {
+          "shadowCells": 0,
+          "reversedSteps": 1006
+        }
+      ],
+      "standardLeft": {
+        "tested": 3,
+        "hits": 0,
+        "fixedPass": 0
+      },
+      "standardRight": {
+        "tested": 3,
+        "hits": 0,
+        "fixedPass": 0
+      }
+    }
+  ]
+}

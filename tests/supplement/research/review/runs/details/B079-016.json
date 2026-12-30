@@ -1,0 +1,271 @@
+{
+  "job": "B079-016",
+  "source": "research/review/runs/second/B079-016-3b7d149fb4637e64.json",
+  "digest": "c100ebd0887f71b7e98cd624d26e08e02d6528810a8c6f59e1549447208d36c2",
+  "reader": "Codex · markierte 1:1-Tafeln nach der unmarkierten Erstlesung",
+  "basis": "Linksblick mit zwei Darstellungen derselben Pixel. Mitte des 48er-Quadrats ab der oberen linken Rasterkante. Gleiche Quadrate im selben Blick erscheinen einmal, mit allen auslösenden Feldern. Einträge unter fields nennen Art sowie x und y des jeweiligen 384er-Feldes.",
+  "addedAreaKm2": 0,
+  "records": [
+    {
+      "window": "V079-016",
+      "look": "Left",
+      "focus": [
+        696,
+        408
+      ],
+      "fields": [
+        [
+          "offset",
+          576,
+          384
+        ]
+      ],
+      "note": "Heller schmaler Strich am oberen Bildrand. Unter dem Quadrat knickt er nach links und nähert sich der nächsten hellen Spur."
+    },
+    {
+      "window": "V079-016",
+      "look": "Left",
+      "focus": [
+        120,
+        744
+      ],
+      "fields": [
+        [
+          "unusual",
+          0,
+          384
+        ]
+      ],
+      "note": "Eine scharfe helle Kante durchquert die untere Auswahl schräg. Der benachbarte dunkle Saum rechts bleibt außerhalb."
+    },
+    {
+      "window": "V079-017",
+      "look": "Left",
+      "focus": [
+        24,
+        744
+      ],
+      "fields": [
+        [
+          "recovered",
+          0,
+          384
+        ]
+      ],
+      "note": "Dunkler körniger Grund in der unteren Ecke. Der schwache quer laufende Strich liegt darüber, die steile helle Linie deutlich rechts."
+    },
+    {
+      "window": "V079-017",
+      "look": "Left",
+      "focus": [
+        1080,
+        240
+      ],
+      "fields": [
+        [
+          "unusual",
+          960,
+          0
+        ]
+      ],
+      "note": "Die breite helle Flanke geht unterhalb der Markierung in zwei dünne, eng nebeneinander liegende Säume über."
+    },
+    {
+      "window": "V079-018",
+      "look": "Left",
+      "focus": [
+        648,
+        384
+      ],
+      "fields": [
+        [
+          "offset",
+          384,
+          192
+        ]
+      ],
+      "note": "Das Quadrat berührt rechts die steile helle Kante. Die gebogene Querlinie erreicht sie erst unterhalb der Auswahl."
+    },
+    {
+      "window": "V079-018",
+      "look": "Left",
+      "focus": [
+        792,
+        600
+      ],
+      "fields": [
+        [
+          "unusual",
+          768,
+          384
+        ]
+      ],
+      "note": "Schmale helle Stücke an der linken Bildgrenze. Nach rechts steigt ein schräger, mehrfach unterbrochener Zug an."
+    },
+    {
+      "window": "V079-019",
+      "look": "Left",
+      "focus": [
+        1224,
+        672
+      ],
+      "fields": [
+        [
+          "unusual",
+          1152,
+          384
+        ]
+      ],
+      "note": "Ein geknickter heller Saum trennt einen breiten dunklen Streifen vom helleren Grund rechts unten. Er läuft beidseits aus der Markierung."
+    },
+    {
+      "window": "V079-020",
+      "look": "Left",
+      "focus": [
+        1176,
+        144
+      ],
+      "fields": [
+        [
+          "offset",
+          960,
+          0
+        ]
+      ],
+      "note": "Der Rand des ausgedehnten hellen Felds liegt im rechten Teil des Quadrats. Eine schmale helle Spur von links endet kurz davor."
+    },
+    {
+      "window": "V079-020",
+      "look": "Left",
+      "focus": [
+        1128,
+        408
+      ],
+      "fields": [
+        [
+          "unusual",
+          960,
+          192
+        ]
+      ],
+      "note": "Ein annähernd waagerechtes helles Band reicht unten in die Markierung. Das dunklere Feld darüber hat eine unregelmäßige Begrenzung."
+    },
+    {
+      "window": "V079-021",
+      "look": "Left",
+      "focus": [
+        1392,
+        24
+      ],
+      "fields": [
+        [
+          "baseline",
+          1152,
+          0
+        ],
+        [
+          "unusual",
+          1152,
+          0
+        ]
+      ],
+      "note": "Eine dünne helle Linie mit dunklem Nachbarsaum biegt sich knapp unterhalb des Quadrats. Richtungs- und Texturvergleich zeigen hier dieselben Pixel."
+    },
+    {
+      "window": "V079-021",
+      "look": "Left",
+      "focus": [
+        552,
+        336
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          0
+        ]
+      ],
+      "note": "Am rechten unteren Rand der Tafel folgt der helle Strich einer flachen Schräge. Der kleine helle Bogen oben links liegt weit entfernt."
+    },
+    {
+      "window": "V079-021",
+      "look": "Left",
+      "focus": [
+        312,
+        528
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          192
+        ]
+      ],
+      "note": "Heller, weitgehend gleichmäßig gekörnter Grund am unteren Bildrand zwischen zwei schrägen Linienzügen."
+    },
+    {
+      "window": "V079-022",
+      "look": "Left",
+      "focus": [
+        1176,
+        216
+      ],
+      "fields": [
+        [
+          "offset",
+          1152,
+          192
+        ]
+      ],
+      "note": "Mehrere helle kurze Striche laufen fast parallel nach rechts unten. Die dicht gestaffelten Linien setzen sich außerhalb des Quadrats fort."
+    },
+    {
+      "window": "V079-022",
+      "look": "Left",
+      "focus": [
+        1464,
+        24
+      ],
+      "fields": [
+        [
+          "unusual",
+          1152,
+          0
+        ]
+      ],
+      "note": "Ein dunkler Zwischenraum oben im Feld. Eine schwache schräge Linie reicht bis an die hellere Schar rechts. Die stärksten dicht liegenden Bögen verlaufen weiter links."
+    },
+    {
+      "window": "V079-023",
+      "look": "Left",
+      "focus": [
+        216,
+        312
+      ],
+      "fields": [
+        [
+          "offset",
+          0,
+          192
+        ]
+      ],
+      "note": "Ein schmaler heller Abschnitt setzt kurz aus. Daneben fallen mehrere hellere und nach rechts gebogene Spuren ab."
+    },
+    {
+      "window": "V079-023",
+      "look": "Left",
+      "focus": [
+        192,
+        408
+      ],
+      "fields": [
+        [
+          "unusual",
+          0,
+          384
+        ]
+      ],
+      "note": "Zwei benachbarte helle Säume queren den oberen Rand der Markierung und setzen sich weit nach unten fort. Der zuvor markierte Abschnitt liegt oberhalb."
+    }
+  ]
+}

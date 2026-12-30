@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 137,
-  "questionsSHA256": "e20442f1a6ee94acc3b6dd8b10e2139426322e6430a8823a05fbb0565ab0a310",
+  "questionCount": 141,
+  "questionsSHA256": "0d5bb6354415a15fefdc646222011773d75fd7b4000208894e08c3bb88ddb223",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 180,
-    "views": 290,
+    "windows": 188,
+    "views": 298,
     "pairedTests": 966043,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 119,
+    "nine": 123,
     "reverseNine": 6,
-    "reverseMissing": 37,
+    "reverseMissing": 41,
     "localRepeat": 1,
-    "standardTests": 1146704,
+    "standardTests": 1156971,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 42888288,
+    "moduleTests": 43345658,
     "moduleHits": 1,
-    "localPoses": 1634847,
-    "sideTests": 53730,
-    "fields": 2271,
-    "valid": 1999,
-    "eligible": 880,
+    "localPoses": 1637736,
+    "sideTests": 54213,
+    "fields": 2335,
+    "valid": 2063,
+    "eligible": 914,
     "reverseJoint0to9": [
       50,
       11,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 10247612,
+        "tested": 10550204,
         "available": 208,
         "positive": 0
       },
       "dark": {
-        "tested": 10247612,
+        "tested": 10550204,
         "available": 211,
         "positive": 11
       },
       "junction": {
-        "tested": 10247612,
+        "tested": 10550204,
         "available": 205,
         "positive": 0
       }
@@ -779,6 +779,64 @@
         },
         "reverseNineFields": 0
       }
+    },
+    {
+      "job": "B079-008",
+      "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+      "digest": "6e97c80b5470466ee1116788e21278e5c8d0b34eff5d8a214bfee4efac14f8b3",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 4,
+        "reverseNine": 0,
+        "reverseMissing": 4,
+        "localRepeat": 0,
+        "standardTests": 10267,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 457370,
+        "moduleHits": 0,
+        "localPoses": 2889,
+        "sideTests": 483,
+        "fields": 64,
+        "valid": 64,
+        "eligible": 34,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
     }
   ],
   "archive": [],
@@ -1167,20 +1225,60 @@
       "note": "Von den Vorgaben aus V078-240 A2 erreicht die Variante mit 117° höchstens 4/9, die mit 120° höchstens 1/9. In keinem der 64 Felder bestehen beide. Lokal erreicht V079-007 A1 bei 75° und 39° alle neun Ausschnitte. Bei 42° bleibt es bei neun, bei 36° sind es fünf.",
       "limit": "Der lokale Vergleich ist nach der Suche gewählt. Die Verschiebungen in V079-005 A2 und V079-007 A1 haben beide 4,050 km als zweiten Abstand, jedoch unterschiedliche Winkel. Die neun Ausschnitte sind abhängig. Es gibt keinen Gegenblick.",
       "nextTest": "Beide lokalen Paare in einem neuen Streifen mit festen Winkeln prüfen. Danach nur die ersten Abstände 5,550 und 5,625 km tauschen und die Ergebnisse für jedes Feld getrennt vergleichen."
+    },
+    {
+      "id": "040-radii-010",
+      "window": "V079-010",
+      "channel": "visual",
+      "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+      "control": "research/survey/B079-008-rims.json",
+      "note": "Der Median erhält alle 48 Einzelentscheidungen an den beiden alten Säumen. Das kleine Oval in V079-010 verfehlt dagegen alle zwölf Abschnitte bei beiden Drehungen und beiden Statistiken. Das Kernmittel von 130,98 DN übertrifft selbst den stärksten Randabschnitt mit 117,35 DN. Die drei offenen Vergleichsstellen scheitern ebenfalls.",
+      "limit": "Ein Kern mit Radius 4 Pixel kann bereits helle Flanken enthalten. Der Test mit 7 bis 12 Pixeln Randabstand schließt kleinere Ovale nicht aus. Alle Messungen je Stelle teilen denselben Blick.",
+      "nextTest": "Zwei Größenklassen mit festem Größenverhältnis anhand synthetischer Ovale und offener Bögen kalibrieren. Erst danach an zurückgehaltenen Stellen testen."
+    },
+    {
+      "id": "041-lag-015",
+      "window": "V079-015",
+      "channel": "directions",
+      "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+      "control": "research/survey/B079-008-transfer.json",
+      "note": "Beim Tausch des ersten Abstands um 75 m ändert sich unter 128 Paarvergleichen nur in V079-013 B1 die Zahl gemeinsam bestandener Ausschnitte. Die 75° und 39° aus V079-007 A1 tauchen in V079-015 A3 lokal mit 9/9 auf. Dort beträgt der zweite Abstand 5,775 statt 4,050 km.",
+      "limit": "Die Vorlage mit 4,050 km erreicht im ganzen Streifen höchstens 0/9. Dieselben Winkel mit anderen Abständen sind eine neue Auswahl. Die Ausschnitte überlappen sich.",
+      "nextTest": "In einem neuen Streifen 75° und 39° mit allen vier Kombinationen aus 5,550 oder 5,625 km und 4,050 oder 5,775 km prüfen. Beide Ganzfeldfilter getrennt ausweisen."
+    },
+    {
+      "id": "042-unitkak-013",
+      "window": "V079-013",
+      "channel": "visual",
+      "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+      "control": "research/survey/B079-008-landmarks.json",
+      "note": "Die Sichtmarke bei V079-013 liegt 6,02 km vom gerundeten LPI-Zentrum 704 entfernt und 3,39 km vom Schwerpunkt der USGS-Kartenfläche zu Unitkak. Der Nennradius im LPI-Katalog beträgt 4,15 km.",
+      "limit": "Die 442 km² große Kartenfläche umfasst eine geologische Einheit. Ihr Schwerpunkt ist kein gemessener Kratermittelpunkt. Der Abstand zur LPI-Breite überschreitet eine halbe Zehntelgradstufe.",
+      "nextTest": "Die digitalisierte Grenze und den Radarbildrand bei gleicher Projektion vergleichen. Keine der drei Positionen vorab an eine andere anpassen."
+    },
+    {
+      "id": "043-streak-012",
+      "window": "V079-012",
+      "channel": "visual",
+      "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+      "control": "research/survey/B079-008-context.json",
+      "note": "Die Gerade durch die Erstmarken in V079-013 und V079-012 ist in fünf von 18 Blöcken dunkler als beide Vergleichsbänder. Westlich der zweiten Marke bestehen null von sieben. Auf der WSW-Geraden bestehen drei von zwölf.",
+      "limit": "Die Verbindung wurde nach der Lesung untersucht. Eine gerade Mittellinie kann einen breiteren, versetzten oder gekrümmten Streifen verfehlen. Beide Linien sind nur im Ausschnitt messbar.",
+      "nextTest": "Ein neues westliches oder südliches Fenster zurückhalten. Den Verlauf aus mehreren Querprofilen im bisherigen Bild vorhersagen und die korrigierten Bildkoordinaten vor dem Abruf festhalten."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 180,
-      "views": 290,
+      "windows": 188,
+      "views": 298,
       "comparisons": 208,
-      "alerts": 49,
-      "alertWindows": 44,
-      "patches": 2030,
+      "alerts": 54,
+      "alertWindows": 49,
+      "patches": 2094,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "066b02f469970d27fe5e1ebba361247e9d3d03e232eb56b87c07e860d2a71684"
+    "sha256": "24cba165fe0875c31751f8e7a7c87e12315b9f41efa31fbf8b091f72575466bc"
   }
 }

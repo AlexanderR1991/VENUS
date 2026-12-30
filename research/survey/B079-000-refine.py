@@ -19,7 +19,6 @@ from tools.survey import examine
 from tools.survey_worker import publish_local
 
 JOB = 'B079-000'
-IMAGE = f'media/radar/{JOB}-refine.svg'
 neighbourhood = runpy.run_path(str(g.SURVEY/'B078-240-refine.py'))['neighbourhood']
 
 
@@ -38,17 +37,18 @@ def select(records):
 
 
 def control(batch, numeric, i, look):
+    job = batch['job']
     other = 'Right' if look == 'Left' else 'Left'
     record = numeric['records'][i]
     if record['views'][other] is not None:
         return other, record['sha256'][other], visual_sheets.grid(record, other)
-    proof = g.read(g.SURVEY/f'{JOB}-stereo.json')
+    proof = g.read(g.SURVEY/f'{job}-stereo.json')
     tiles = [r['tile'] for r in batch['records']]
-    if (proof['job'] != JOB or proof['survey'] != batch['payload_sha256']
+    if (proof['job'] != job or proof['survey'] != batch['payload_sha256']
             or proof['review'] != numeric['payload_sha256']
             or proof['window'] != survey_stereo.stereo_extent(tiles)):
         raise ValueError('Different stereo source')
-    raw = survey_stereo.stereolook(JOB, proof['window'], False)
+    raw = survey_stereo.stereolook(job, proof['window'], False)
     region = list(survey_stereo.stereo_tiles(raw, tiles))[i]
     item = proof['records'][i]
     if (g.digest(raw.tobytes()) != proof['sha256'] or item['id'] != record['id']
@@ -57,19 +57,19 @@ def control(batch, numeric, i, look):
     return 'Stereo', item['sha256'], square_pixels(region, record['shape'][1])
 
 
-def run():
+def run(job=JOB):
     cv.setNumThreads(1)
     spec, method = g.version(), review.method()
-    base = g.receipt(JOB, spec)
+    base = g.receipt(job, spec)
     batch = g.read(base)
     g.validate(batch, spec)
-    if batch['job'] != JOB:
+    if batch['job'] != job:
         raise ValueError('Different batch')
     rows = [examine(r['standard'], r['tile'], r['refined'], r['modules'],
-                    [base.relative_to(g.ROOT).as_posix()]*3, JOB) for r in batch['records']]
-    source = review.path_for(JOB, method)
+                    [base.relative_to(g.ROOT).as_posix()]*3, job) for r in batch['records']]
+    source = review.path_for(job, method)
     numeric = g.read(source)
-    review.validate(numeric, JOB, rows, method)
+    review.validate(numeric, job, rows, method)
     i, look, reference = select(numeric['records'])
     record = numeric['records'][i]
     primary = visual_sheets.grid(record, look)
@@ -105,8 +105,8 @@ def run():
     names = dict(Left='Linksblick', Right='Rechtsblick', Stereo='Stereo')
     title = f"{record['id']} · {names[look]} / {names[other]}"
     svg = visual_sheets.plate(image).replace('Sichtprüfung / Gegenblick', title)
-    evidence = dict(job=JOB, id=record['id'], look=look, source=source.relative_to(g.ROOT).as_posix(),
-                    plan=g.digest((g.SURVEY/f'{JOB}-plan.md').read_bytes()),
+    evidence = dict(job=job, id=record['id'], look=look, source=source.relative_to(g.ROOT).as_posix(),
+                    plan=g.digest((g.SURVEY/f'{job}-plan.md').read_bytes()),
                     review=numeric['payload_sha256'], survey=batch['payload_sha256'],
                     window=record['window'], shape=record['shape'], addedAreaKm2=0,
                     primarySha256=record['sha256'][look], controlLook=other, controlSha256=checksum,
@@ -116,20 +116,24 @@ def run():
                     counts=counts, best=dict(best, **point(best, bounds(record['window']), primary.shape)),
                     **detail, control=fixed, controlSupport=dict(shape=list(support.shape),
                         valid=int(np.isfinite(support).sum())),
-                    image=IMAGE, origin=[x, y], controlValidInCrop=int(np.isfinite(crops[1]).sum()))
+                    image=f'media/radar/{job}-refine.svg', origin=[x, y], controlValidInCrop=int(np.isfinite(crops[1]).sum()))
     return evidence, svg
 
 
-if __name__ == '__main__':
+def main(job=JOB):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true')
     write = parser.parse_args().write
-    output, image = g.SURVEY/f'{JOB}-refine.json', g.ROOT/'site'/IMAGE
-    result, preview = run()
+    result, preview = run(job)
+    output, image = g.SURVEY/f'{job}-refine.json', g.ROOT/'site'/result['image']
     if write:
         publish_local(result, output)
         with image.open('x', encoding='utf-8') as stream:
             stream.write(preview)
     elif result != g.read(output) or preview != image.read_text(encoding='utf-8'):
         raise SystemExit('Refinement measurements or preview differ')
-    print(JOB, g.identity(result), result['best'], result['controlLook'], result['control'])
+    print(job, g.identity(result), result['best'], result['controlLook'], result['control'])
+
+
+if __name__ == '__main__':
+    main()

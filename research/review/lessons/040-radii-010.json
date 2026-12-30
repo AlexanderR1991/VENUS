@@ -1,0 +1,10 @@
+{
+  "id": "040-radii-010",
+  "window": "V079-010",
+  "channel": "visual",
+  "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+  "control": "research/survey/B079-008-rims.json",
+  "note": "Der Median erhält alle 48 Einzelentscheidungen an den beiden alten Säumen. Das kleine Oval in V079-010 verfehlt dagegen alle zwölf Abschnitte bei beiden Drehungen und beiden Statistiken. Das Kernmittel von 130,98 DN übertrifft selbst den stärksten Randabschnitt mit 117,35 DN. Die drei offenen Vergleichsstellen scheitern ebenfalls.",
+  "limit": "Ein Kern mit Radius 4 Pixel kann bereits helle Flanken enthalten. Der Test mit 7 bis 12 Pixeln Randabstand schließt kleinere Ovale nicht aus. Alle Messungen je Stelle teilen denselben Blick.",
+  "nextTest": "Zwei Größenklassen mit festem Größenverhältnis anhand synthetischer Ovale und offener Bögen kalibrieren. Erst danach an zurückgehaltenen Stellen testen."
+}

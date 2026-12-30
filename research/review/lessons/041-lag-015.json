@@ -1,0 +1,10 @@
+{
+  "id": "041-lag-015",
+  "window": "V079-015",
+  "channel": "directions",
+  "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+  "control": "research/survey/B079-008-transfer.json",
+  "note": "Beim Tausch des ersten Abstands um 75 m ändert sich unter 128 Paarvergleichen nur in V079-013 B1 die Zahl gemeinsam bestandener Ausschnitte. Die 75° und 39° aus V079-007 A1 tauchen in V079-015 A3 lokal mit 9/9 auf. Dort beträgt der zweite Abstand 5,775 statt 4,050 km.",
+  "limit": "Die Vorlage mit 4,050 km erreicht im ganzen Streifen höchstens 0/9. Dieselben Winkel mit anderen Abständen sind eine neue Auswahl. Die Ausschnitte überlappen sich.",
+  "nextTest": "In einem neuen Streifen 75° und 39° mit allen vier Kombinationen aus 5,550 oder 5,625 km und 4,050 oder 5,775 km prüfen. Beide Ganzfeldfilter getrennt ausweisen."
+}

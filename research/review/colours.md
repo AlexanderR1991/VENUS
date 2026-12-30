@@ -35,6 +35,8 @@ Im [Code](../../tools/atlas_priority.py) stehen das Trainingsbeispiel und die Ei
 
 In [V194-106](matrix.md) betrifft Blau die mögliche Punktmatrix rechts unten. Das automatische Grün gehört zur Doppellinie rund 10,5 km nordwestlich davon. Die Aufnahme und ihre Fläche zählen je einmal.
 
+Im [Linksblick von LADA-7](https://alexanderr1991.github.io/VENUS/aufnahmen.html?q=LADA-7&image=ac59102a5c270979) sind die [dunkle Gabel](../../site/media/radar/visual/ac59102a-eb38a0bf35b6cd13.svg) und die [dunkle Messfläche](../../site/media/radar/field-comparison.svg) manuell als grüne Vergleiche markiert. Die beiden Stellen liegen 23,2 km auseinander. Die Kontrastmessung an der Fläche kann die Gabel daher nicht bestätigen. Beide automatischen Bewertungen bleiben als Blau im Prüfprotokoll erhalten. Der Rechtsblick bleibt grau.
+
 ## Drei Gegenproben zum Nachmachen
 
 ### [Jeanne](https://alexanderr1991.github.io/VENUS/?punkt=radar%3APIA00472#radar) · Grün

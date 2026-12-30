@@ -15,5 +15,35 @@
       "de": "Blau wurde für die mögliche Punktmatrix unten rechts von Hand gesetzt. Die neun markierten Stellen sind eine Suchfrage. Die automatische Bewertung der Doppellinie bleibt Grün.",
       "en": "This image was manually marked blue to investigate a possible dot matrix at lower right. The nine marks are a visual lead. The original double line retains its automatic green rating."
     }
+  },
+  "visual:ac59102a": {
+    "window": "LADA-7",
+    "look": "Left",
+    "sha256": "ac59102a5c270979e42bcf6cd8e9d5bc15b799e62ae70914708b47c5f76c5ceb",
+    "input": "8f5abef19df6d6a1849e8e885daf9fb75a391d2209a84f0f836feb88980d4ad9",
+    "automaticGrade": "blue",
+    "grade": "green",
+    "type": "manual-comparison",
+    "subject": "fork",
+    "source": "research/review/colours.md",
+    "reason": {
+      "de": "Die dunkle Gabel folgt in beiden Blicken einem hellen Band. Die 23,2 km entfernte Messfläche prüft eine andere Stelle. Manuell als grüner Vergleich markiert.",
+      "en": "The dark fork follows a bright band in both looks. The measured patch lies 23.2 km away and tests a different location. Manually marked green for comparison."
+    }
+  },
+  "finding:LADA-7-dark": {
+    "window": "LADA-7",
+    "look": "Left",
+    "sha256": "ac59102a5c270979e42bcf6cd8e9d5bc15b799e62ae70914708b47c5f76c5ceb",
+    "input": "a827c4d62d80710e30ec91316f29ec1e5e58119176ccfb3db2f9dc85aa72368f",
+    "automaticGrade": "blue",
+    "grade": "green",
+    "type": "manual-comparison",
+    "subject": "dark-patch",
+    "source": "research/review/colours.md",
+    "reason": {
+      "de": "Die dunkle Fläche hebt sich in beiden Blicken ab. Ihr Kontrast ist kein zweiter Nachweis für die 23,2 km entfernte Gabel. Manuell als grüner Vergleich markiert.",
+      "en": "The dark patch stands out in both looks. Its contrast does not independently confirm the fork 23.2 km away. Manually marked green for comparison."
+    }
   }
 }

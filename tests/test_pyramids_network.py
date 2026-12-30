@@ -3,13 +3,13 @@ import unittest
 
 import numpy as np
 from tools.network_trial import compare, controls, measure
-from tools.radar_lines import TEST
+from tools.radar_lines import TEST, TRAIN
 
 
 class NetworkTrial(unittest.TestCase):
     def test_registered_comparisons(self):
         results = list(controls())
-        self.assertEqual([r['id'] for r in results], list(TEST))
+        self.assertEqual([r['id'] for r in results], list(TEST + TRAIN))
         for r in results:
             print('NETWORK_CONTROL', json.dumps(r), flush=True)
             self.assertGreater(r['eligible'], 0)

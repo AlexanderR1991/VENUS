@@ -9,7 +9,9 @@
   <link rel="alternate" hreflang="de" href="aufnahmen.html">
   <link rel="stylesheet" href="radar-guide.css">
   <link rel="stylesheet" href="radar-gallery.css">
-  <script defer src="radar-gallery.js?v=26f11906"></script>
+  <script defer src="radar-gallery.js?v=net1"></script>
+<link rel="stylesheet" href="network-view.css">
+<script type="module" src="network-view.js"></script>
 </head>
 <body>
   <header class="guide-nav">
@@ -30,6 +32,18 @@
         <div><dt>Visual alerts</dt><dd id="total-alerts"></dd></div>
       </dl>
     </div>
+    <details class="net-local" id="network">
+      <summary>Test the network on your own image</summary>
+      <p>Where do two areas share an edge? Compare your image with the “Line network” layer on radar views. Your file stays in your browser.</p>
+      <input id="net-file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Local comparison image">
+      <span role="status" id="net-error"></span>
+      <div id="net-comparison" hidden>
+        <div class="net-bar" id="net-local-bar"></div>
+        <div class="net-report" id="net-local-report" hidden></div>
+        <div class="photo"><img alt="Your comparison image" id="net-reference"></div>
+        <button type="button" id="net-clear">Remove image</button>
+      </div>
+    </details>
     <details id="second-look" hidden>
       <summary>Second look <span>Directional patterns and unusual patches</span></summary>
       <div id="look-body" role="status">Loading measurements …</div>

@@ -30,20 +30,24 @@ function support(a, w, h, radius) {
 function contrast(a, w, valid) {
   const f=smooth(smooth(a,w),w), hist=new Uint32Array(256);
   const bright=new Float32Array(a.length), dark=new Float32Array(a.length);
+  // Require two flanks at the centre AND in a short profile along the tangent.
   const normals=[3,w+3,2*w+2,3*w+1,3*w,3*w-1,2*w-2,w-3];
   let total=0;
   for (let i=0; i<a.length; i++) if (valid[i]) {
     hist[Math.min(255,Math.round(Math.abs(a[i]-f[i])))]++;
     total++;
-    for (const step of normals) {
-      const l=f[i]-f[i-step], r=f[i]-f[i+step];
-      bright[i]=Math.max(bright[i],Math.min(l,r));
-      dark[i]=Math.max(dark[i],Math.min(-l,-r));
+    for (let j=0; j<8; j++) {
+      const step=normals[j], along=normals[(j+4)%8];
+      const peak=2*f[i]+f[i-along]+f[i+along];
+      const l=(peak-2*f[i-step]-f[i-step-along]-f[i-step+along])/4;
+      const r=(peak-2*f[i+step]-f[i+step-along]-f[i+step+along])/4;
+      bright[i]=Math.max(bright[i],Math.min(l,r,f[i]-f[i-step],f[i]-f[i+step]));
+      dark[i]=Math.max(dark[i],Math.min(-l,-r,f[i-step]-f[i],f[i+step]-f[i]));
     }
   }
   let noise=0, left=total/2;
   while (left>hist[noise]) left-=hist[noise++];
-  return {bright,dark,threshold:Math.max(7,noise*1.35),total};
+  return {bright,dark,threshold:Math.max(9,noise*1.7),total};
 }
 
 // Zhang-Suen thinning. Vegetation, fractures and radar textures can all make graphs.
@@ -122,15 +126,33 @@ function graph(bits, w) {
       if (adjacent(p).length>=3) hubs[p]=1;
     }
   }
-  // Merge touching branch pixels before reporting a junction.
+  // A single thick crossing can split into several nearby branch pixels.
+  const visited=new Int32Array(bits.length);
   for (const i of pixels) if (hubs[i]) {
     const group=[i];
     hubs[i]=0;
-    for (const p of group) for (const step of d) if (hubs[p+step]) {
-      hubs[p+step]=0;
-      group.push(p+step);
+    for (const p of group) {
+      let frontier=[p];
+      visited[p]=p+1;
+      for(let r=0; r<4; r++){
+        const next=[];
+        for(const q of frontier) for(const step of d){
+          const k=q+step;
+          if(!bits[k] || visited[k]===p+1) continue;
+          visited[k]=p+1;
+          next.push(k);
+          if(hubs[k]) {
+            group.push(k);
+            hubs[k]=0;
+          }
+        }
+        frontier=next;
+      }
     }
-    nodes.push(i);
+    const x=group.reduce((sum,p)=>sum+p%w,0)/group.length;
+    const y=group.reduce((sum,p)=>sum+Math.floor(p/w),0)/group.length;
+    const dist=p=>(p%w-x)**2+(Math.floor(p/w)-y)**2;
+    nodes.push(group.reduce((best,p)=>dist(p)<dist(best)?p:best));
   }
   return {pixels,nodes,components};
 }
@@ -168,7 +190,7 @@ function faces(bits, w, valid, pixels) {
 export function network(a, w, h) {
   if (!Number.isInteger(w) || !Number.isInteger(h) || w<=0 || h<=0 || a.length!==w*h)
     throw Error("Invalid raster dimensions");
-  const valid=support(a,w,h,5);
+  const valid=support(a,w,h,6);
   const {bright,dark,threshold,total}=contrast(a,w,valid);
   function trace(values) {
     const bits=new Uint8Array(a.length), d=offsets(w);
@@ -179,7 +201,7 @@ export function network(a, w, h) {
       queue.push(i);
     }
     for (const i of queue) for (const s of d) {
-      if (!bits[i+s] && values[i+s]>=threshold*.58) {
+      if (!bits[i+s] && values[i+s]>=threshold*.68) {
         bits[i+s]=1;
         queue.push(i+s);
       }

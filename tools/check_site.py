@@ -139,7 +139,7 @@ if "--live" in sys.argv:
                   "media/radar/B079-016-context.jpg", "media/radar/B079-016-refine.svg",
                   *["media/radar/"+Path(path).name for path in COMPARISONS],
                   "aufnahmen.html", "images.html", "verfahren.html", "methods.html", "radar-guide.css",
-                  "radar-gallery.css", "radar-gallery.js", "second-look.js", "media/radar/second-look.json", "media/radar/forecast.json", "radar-methods.js", "radar-methods.css",
+                  "radar-gallery.css", "radar-gallery.js", "radar-network.mjs", "network-view.js", "network-view.css", "second-look.js", "media/radar/second-look.json", "media/radar/forecast.json", "radar-methods.js", "radar-methods.css",
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
@@ -200,6 +200,15 @@ def check_gallery(p, w, lang):
         expect(p.locator(".second")).to_contain_text(extra["second"]["note"])
         expect(p.locator(".ring.secondary")).to_be_visible()
         p.keyboard.press("Escape")
+    # The local file stays in a blob URL and is discarded without touching the catalogue.
+    p.locator("#network summary").click()
+    p.locator("#net-file").set_input_files("site/media/radar/PIA00242.png")
+    expect(p.locator("#net-comparison canvas.net-overlay")).to_be_visible()
+    assert p.locator("#net-reference").get_attribute("src").startswith("blob:")
+    p.locator("#net-clear").click()
+    expect(p.locator("#net-comparison")).to_be_hidden()
+    assert not p.locator("#net-reference").get_attribute("src")
+    p.locator("#network summary").click()
     p.locator("#run").select_option("latest")
     expect(cards).to_have_count(sum(b["views"] for b in batches))
     p.locator("#flagged").check()
@@ -232,13 +241,24 @@ def check_gallery(p, w, lang):
     cards.first.locator("img").evaluate("img=>img.decode()")
     cards.first.locator("button").click()
     expect(p.locator("#viewer")).to_be_visible()
+    net = p.locator("#viewer .net-toggle")
+    expect(net).to_have_attribute("aria-pressed","false")
+    net.click()
     for i, row in ((0,left),(1,right),(0,left)):
         p.locator("#switch-image button").nth(i).click()
         expect(p.locator("#frame img")).to_have_attribute("src",row["image"])
         p.locator("#frame img").evaluate("img=>img.decode()")
         expect(p.locator("#explanation .original")).to_have_text(row["note"])
+        drawing = p.locator("#frame .net-overlay")
+        expect(drawing).to_be_visible()
+        assert drawing.evaluate("c=>c.width===c.parentNode.querySelector('img').naturalWidth*2")
+        expect(p.locator("#viewer .net-result")).to_contain_text("Knoten" if de else "Junctions")
         expect(p.locator("#related details")).to_have_count(len(row["keys"]))
         assert p.locator("#viewer-body").evaluate("e=>e.scrollWidth<=e.clientWidth")
+    p.locator("#viewer .net-scale").click()
+    assert drawing.evaluate("c=>Math.abs(c.width-c.parentNode.querySelector('img').naturalWidth)<=1")
+    net.click()
+    expect(drawing).to_have_count(0)
     p.keyboard.press("ArrowRight")
     expect(p.locator("#frame img")).to_have_attribute("src", right["image"])
     p.keyboard.press("Escape")
@@ -2369,11 +2389,18 @@ with sync_playwright() as pw:
         p.locator("#radar-lines-toggle").click()
         assert p.locator("#radar-lines").is_hidden()
         p.locator("#radar-lines-toggle").click()
+        network = p.locator("#radar-panel .net-toggle")
+        network.click()
+        expect(p.locator("#radar-plot .net-overlay")).to_be_visible()
         p.locator("#radar-jpl").click()
+        expect(p.locator("#radar-plot .net-overlay")).to_have_count(0)
+        expect(network).to_be_hidden()
         assert p.locator("#radar-lines").is_hidden() and p.locator("#radar-lines-toggle").is_disabled()
         p.locator("#radar-image").evaluate("e=>e.decode()")
         assert p.locator("#radar-image").get_attribute("src").endswith("PIA00205.jpg")
         p.locator("#radar-fmap").click()
+        expect(p.locator("#radar-plot .net-overlay")).to_be_visible()
+        network.click()
         p.locator("#radar-lines").wait_for()
         assert p.locator('.atlas-result[data-key^="radar:"][data-grade=green]').count()==sum(
             ratings["radar:"+r["id"]]["grade"]=="green" for r in radar["sites"])

@@ -36,10 +36,10 @@ def compare(nodes, other, grid, reference):
     if reference.shape != grid.shape:
         raise ValueError('Different look geometry')
     y, x = np.divmod(nodes, w)
-    # Node tolerance of two pixels, plus five pixels of filter support on every side.
-    invalid = maximum_filter(~np.isfinite(reference), size=15, mode='constant', cval=1)
+    # Node tolerance of two pixels, plus six pixels of filter support on every side.
+    invalid = maximum_filter(~np.isfinite(reference), size=17, mode='constant', cval=1)
     dx = np.array([0, -16, 16])[:, None]
-    inside = (x >= 23) & (x < w-23) & (y >= 7) & (y < h-7)
+    inside = (x >= 24) & (x < w-24) & (y >= 8) & (y < h-8)
     x, y = x[inside], y[inside]
     covered = ~invalid[y, x+dx].any(axis=0)
     if not covered.any():
@@ -68,7 +68,7 @@ def measure(name, grids, hashes):
 
 def controls():
     grids, hashes = radar_lines.load()
-    for name in radar_lines.TEST:
+    for name in radar_lines.TEST + radar_lines.TRAIN:
         yield from measure(name, {'Left': grids[name]}, {'Left': hashes[name]})
 
 
@@ -95,7 +95,7 @@ def reviewed(job, download):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument('--controls', action='store_true', help='Four independent FMAP windows, offline')
+    source.add_argument('--controls', action='store_true', help='Four development and seven comparison windows, offline')
     source.add_argument('--id', help='Sealed survey job')
     parser.add_argument('--download', action='store_true', help='Restore missing inputs for a sealed job')
     args = parser.parse_args()

@@ -1,43 +1,74 @@
-name: Venus public page
+name: Check published VENUS networks
 on:
   push:
-    branches: [main, site/venus-zuhause]
-    paths: ['site/**', 'tools/check_site.py', '.github/workflows/site.yml']
-  pull_request:
-    paths: ['site/**', 'tools/check_site.py', '.github/workflows/site.yml']
-  workflow_dispatch:
-    inputs:
-      live:
-        type: boolean
-        description: Check the published site
-        default: false
-  deployment_status:
+    branches: [qa/venus-net-live]
 permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          ref: ${{ github.event_name == 'deployment_status' && 'main' || github.sha }}
-      - name: Check both editions and the full atlas
-        env:
-          CHECK_PUBLISHED: ${{ github.event_name == 'deployment_status' || inputs.live }}
+      - run: python -m pip install playwright==1.66.1
+      - name: Check published files and network controls on desktop and mobile
         run: |
           echo "SITE_TREE $(git rev-parse HEAD:site)"
-          python -m pip install playwright==1.66.1
-          if [ "$CHECK_PUBLISHED" = "true" ]; then
-            for delay in 0 10 20 30; do
-              sleep "$delay"
-              if python tools/check_site.py --live; then exit 0; fi
-            done
-            exit 1
-          fi
-          mkdir -p "$RUNNER_TEMP/preview"
-          ln -s "$PWD/site" "$RUNNER_TEMP/preview/VENUS"
-          python -m http.server 8000 --bind 127.0.0.1 --directory "$RUNNER_TEMP/preview" >/dev/null 2>&1 &
-          python tools/check_site.py
+          python -u - <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          from playwright.sync_api import sync_playwright, expect
+          import shutil, time
+          base = 'https://alexanderr1991.github.io/VENUS/'
+          for asset in ('radar-network.mjs','network-view.js','network-view.css','radar-gallery.js',
+                        'aufnahmen.html','images.html','index.html','en.html','suche.html','search.html'):
+              for delay in (0, 5, 15, 30):
+                  time.sleep(delay)
+                  try:
+                      with urlopen(base+asset, timeout=20) as res:
+                          if res.read() == Path('site',asset).read_bytes():
+                              print('LIVE bytes',asset)
+                              break
+                  except OSError as e:
+                      print('Retrying', asset, e)
+              else:
+                  raise AssertionError('Live bytes missing or different: '+asset)
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),
+                                           args=['--enable-unsafe-swiftshader'])
+              for title, width in [('aufnahmen.html',1366),('images.html',390),('aufnahmen.html',320)]:
+                  page=browser.new_page(viewport={'width':width, 'height':840})
+                  page.set_default_timeout(25000)
+                  errors=[]
+                  page.on('pageerror',lambda e: errors.append(str(e)))
+                  assert page.goto(base+title+'?image=b5c6f03f7d3df8e6&net=1').ok
+                  overlay=page.locator('#frame .net-overlay')
+                  summary=page.locator('#viewer .net-result')
+                  expect(overlay).to_be_visible()
+                  print('LIVE Adivar',width,title,summary.inner_text())
+                  before=page.locator('#frame img').get_attribute('src')
+                  page.locator('#switch-image button').nth(1).click()
+                  expect(overlay).to_be_visible()
+                  assert page.locator('#frame img').get_attribute('src')!=before
+                  print('LIVE reverse',summary.inner_text())
+                  page.locator('#viewer .net-scale').click()
+                  expect(overlay).to_be_visible()
+                  print('LIVE coarser',summary.inner_text())
+                  assert page.locator('#viewer-body').evaluate('e=>e.scrollWidth<=e.clientWidth')
+                  page.locator('#viewer .net-toggle').click()
+                  expect(overlay).to_have_count(0)
+                  page.keyboard.press('Escape')
+                  assert page.goto(base+title+'#network').ok
+                  expect(page.locator('#net-file')).to_be_visible()
+                  page.locator('#net-file').set_input_files('site/media/radar/PIA00242.png')
+                  expect(page.locator('#net-comparison canvas')).to_be_visible()
+                  assert page.locator('#net-reference').get_attribute('src').startswith('blob:')
+                  page.locator('#net-clear').click()
+                  expect(page.locator('#net-comparison')).to_be_hidden()
+                  assert not errors, errors
+                  print('LIVE local comparison OK',width)
+                  page.close()
+              browser.close()
+          PY

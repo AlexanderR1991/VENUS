@@ -1,0 +1,10 @@
+{
+  "id": "069-dark-137",
+  "window": "V233-137",
+  "channel": "dark",
+  "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+  "control": "research/survey/B233-136-dark.json",
+  "note": "Die beiden Maxima liegen rund 1,27 km auseinander. Am jeweiligen Ort bleibt der Gegenwert mit 0,059022 und 0,051926 größer als in acht getrennten Kontrollflächen mit ähnlicher Streuung der äußeren Bildwerte. In einem Fall kommt die stärkste Kontrolle auf 0,044389.",
+  "limit": "Die Kontrollen wurden nach der Sichtung gewählt. Die beiden Kreise von 2,4 km Radius überlappen sich. Die Streuung der Bildwerte im Rahmen beschreibt die Textur und ist kein direktes Maß für die Rauheit der Oberfläche.",
+  "nextTest": "Bei neuen beidseitigen dunklen Maxima den Vergleich mit acht vollständigen Feldern vorab festlegen. Jeweils auch die stärksten dunklen Zentren innerhalb der Kontrollfelder suchen, um die Auswahl des Maximums nachzubilden."
+}

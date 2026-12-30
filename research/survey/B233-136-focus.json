@@ -1,0 +1,524 @@
+{
+  "job": "B233-136",
+  "source": "research/review/runs/second/B233-136-3b7d149fb4637e64.json",
+  "digest": "a83850e7c02de2ddc4f51d7c27820d023c80f22b5af6be6543ebdeaa8a13f946",
+  "basis": "Je Fenster und Blick. focus ist die Mitte in Rasterkantenkoordinaten, fields nennt Art und Ursprung der 384er-Felder. Paare nach Zusammenlegung identischer Quadrate. Getrennte Quadrate können dieselbe Flanke zeigen.",
+  "addedAreaKm2": 0,
+  "size": 48,
+  "control": {
+    "input": "384 × 768, x < 192: DN 80, x ≥ 192: DN 150",
+    "originsY": [
+      0,
+      192,
+      384
+    ],
+    "focus": [
+      [
+        192,
+        24
+      ],
+      [
+        192,
+        216
+      ],
+      [
+        192,
+        408
+      ]
+    ],
+    "summary": {
+      "boards": 3,
+      "distinct": 3,
+      "repeated": 0,
+      "pairs": 3,
+      "intersecting": 0,
+      "disjoint": 3
+    }
+  },
+  "summary": {
+    "boards": 14,
+    "distinct": 13,
+    "repeated": 1,
+    "pairs": 7,
+    "intersecting": 0,
+    "disjoint": 7
+  },
+  "overlaps": [],
+  "records": [
+    {
+      "window": "V233-136",
+      "look": "Left",
+      "focus": [
+        384,
+        576
+      ],
+      "fields": [
+        [
+          "unusual",
+          192,
+          384
+        ]
+      ],
+      "note": "Eine schmale helle Kante fällt nach rechts unten ab. Der dunkle Streifen daneben und ein zweiter heller Zug von links enden kurz vor einer schwachen, quer verlaufenden Spur."
+    },
+    {
+      "window": "V233-137",
+      "look": "Left",
+      "focus": [
+        528,
+        48
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          0
+        ],
+        [
+          "unusual",
+          192,
+          0
+        ]
+      ],
+      "note": "Beide Tafeln zeigen denselben Ausschnitt. Oben rechts liegt eine leicht aufgehellte, körnige Partie. Im markierten Quadrat ist keine einzelne Kante durchgehend zu verfolgen."
+    },
+    {
+      "window": "V233-138",
+      "look": "Left",
+      "focus": [
+        216,
+        24
+      ],
+      "fields": [
+        [
+          "unusual",
+          0,
+          0
+        ]
+      ],
+      "note": "Am oberen Bildrand liegt das Quadrat in einer breiten Aufhellung mit vielen feinen Sprenkeln. Die dünne helle Linie in der unteren Bildhälfte verläuft weit außerhalb des Feldes."
+    },
+    {
+      "window": "V233-138",
+      "look": "Left",
+      "focus": [
+        744,
+        120
+      ],
+      "fields": [
+        [
+          "baseline",
+          384,
+          0
+        ]
+      ],
+      "note": "Am rechten Bildrand ist die Körnung im Quadrat dunkler als in der Bildmitte. Die hellen Schrägen links davon lassen sich nicht bis ins Quadrat verfolgen."
+    },
+    {
+      "window": "V233-139",
+      "look": "Left",
+      "focus": [
+        1080,
+        696
+      ],
+      "fields": [
+        [
+          "unusual",
+          768,
+          384
+        ]
+      ],
+      "note": "Am Ende einer hellen, nach rechts unten gebogenen Linie mit dunklem Saum folgen mehrere kurze helle Striche. Im Quadrat sind sie gegeneinander versetzt."
+    },
+    {
+      "window": "V233-140",
+      "look": "Left",
+      "focus": [
+        24,
+        528
+      ],
+      "fields": [
+        [
+          "unusual",
+          0,
+          384
+        ]
+      ],
+      "note": "Eine schmale helle Linie knickt im Quadrat am linken Rand nach unten ab. Eine feinere Linie setzt schräg nach rechts oben an. Darunter kreuzen sich viele ähnliche Züge."
+    },
+    {
+      "window": "V233-141",
+      "look": "Left",
+      "focus": [
+        792,
+        360
+      ],
+      "fields": [
+        [
+          "unusual",
+          768,
+          0
+        ]
+      ],
+      "note": "Das Quadrat liegt ganz im grob gesprenkelten Streifen links. Dessen scharfe rechte Grenze läuft schräg nach unten und springt kurz vor dem unteren Bildrand um eine Stufe nach rechts."
+    },
+    {
+      "window": "V233-142",
+      "look": "Left",
+      "focus": [
+        240,
+        552
+      ],
+      "fields": [
+        [
+          "unusual",
+          192,
+          192
+        ]
+      ],
+      "note": "Am unteren Bildrand ist eine kleine helle Fläche zu sehen. Ein dunkler, nach rechts abfallender Streifen läuft dicht über dem Quadrat vorbei."
+    },
+    {
+      "window": "V233-142",
+      "look": "Left",
+      "focus": [
+        696,
+        288
+      ],
+      "fields": [
+        [
+          "offset",
+          576,
+          192
+        ]
+      ],
+      "note": "Das Quadrat liegt innerhalb einer großflächigen Aufhellung. Gleich unter seinem Rand beginnt ein kleiner dunkler Fleck. Weiter rechts verläuft ein deutlich breiteres dunkles Band."
+    },
+    {
+      "window": "V233-142",
+      "look": "Left",
+      "focus": [
+        1248,
+        744
+      ],
+      "fields": [
+        [
+          "offset",
+          960,
+          384
+        ]
+      ],
+      "note": "Das Quadrat am unteren Rand ist Teil eines breiteren dunklen Bereichs. In der starken Körnung zeichnet sich dort kein einzelner scharf begrenzter Zug ab."
+    },
+    {
+      "window": "V233-143",
+      "look": "Left",
+      "focus": [
+        216,
+        216
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          192
+        ]
+      ],
+      "note": "In der oberen linken Ecke liegt das Quadrat in einer dunkleren Partie mit kurzen hellen Sprenkeln. Die längeren Bögen rechts davon reichen nicht bis in die Ecke."
+    },
+    {
+      "window": "V233-143",
+      "look": "Left",
+      "focus": [
+        888,
+        408
+      ],
+      "fields": [
+        [
+          "recovered",
+          768,
+          384
+        ]
+      ],
+      "note": "Oben im Feld ist die Fläche dunkel und kleinteilig gesprenkelt. Der Übergang zur breiten Aufhellung darunter verläuft schräg und bleibt außerhalb der Markierung."
+    },
+    {
+      "window": "V233-143",
+      "look": "Left",
+      "focus": [
+        1272,
+        72
+      ],
+      "fields": [
+        [
+          "unusual",
+          960,
+          0
+        ]
+      ],
+      "note": "Ein sehr heller schmaler Strich läuft fast senkrecht durch das Quadrat. An dessen unterem Rand biegt er nach links ab und trifft weiter unten auf einen schwächeren Querzug."
+    }
+  ],
+  "reader": "Codex · Nachprüfung aller markierten 1:1-Tafeln nach der anonymen Erstlesung",
+  "boundaries": {
+    "exploratory": true,
+    "filterPx": [
+      3,
+      7,
+      15
+    ],
+    "percentile": [
+      25,
+      50,
+      75
+    ],
+    "method": "Nach Sichtung gewählt. box umfasst alle zugehörigen Felder, rechts und unten exklusiv. Zeilen nach Medianfilter, Spalten nach Perzentil der gefilterten Werte. Eine Zelle unter der Schwelle gehört zum Saum, wenn mindestens einer ihrer vier direkten Nachbarn die Schwelle erreicht oder übersteigt. shared zählt die über Kante oder Ecke verbundenen Säume, die beide Quadrate treffen. null bei Datenlücken. Auch Rauschen und Verzweigungen können Säume verbinden.",
+    "pairs": [
+      {
+        "window": "V233-138",
+        "look": "Left",
+        "a": [
+          216,
+          24
+        ],
+        "b": [
+          744,
+          120
+        ],
+        "box": [
+          0,
+          0,
+          768,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V233-142",
+        "look": "Left",
+        "a": [
+          240,
+          552
+        ],
+        "b": [
+          696,
+          288
+        ],
+        "box": [
+          192,
+          192,
+          960,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V233-142",
+        "look": "Left",
+        "a": [
+          240,
+          552
+        ],
+        "b": [
+          1248,
+          744
+        ],
+        "box": [
+          192,
+          192,
+          1344,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V233-142",
+        "look": "Left",
+        "a": [
+          696,
+          288
+        ],
+        "b": [
+          1248,
+          744
+        ],
+        "box": [
+          576,
+          192,
+          1344,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V233-143",
+        "look": "Left",
+        "a": [
+          216,
+          216
+        ],
+        "b": [
+          888,
+          408
+        ],
+        "box": [
+          192,
+          192,
+          1152,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V233-143",
+        "look": "Left",
+        "a": [
+          216,
+          216
+        ],
+        "b": [
+          1272,
+          72
+        ],
+        "box": [
+          192,
+          0,
+          1344,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V233-143",
+        "look": "Left",
+        "a": [
+          888,
+          408
+        ],
+        "b": [
+          1272,
+          72
+        ],
+        "box": [
+          768,
+          0,
+          1344,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  }
+}

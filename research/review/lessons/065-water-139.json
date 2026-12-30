@@ -1,0 +1,10 @@
+{
+  "id": "065-water-139",
+  "window": "V233-139",
+  "channel": "visual",
+  "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+  "control": "research/survey/B233-136-water.json",
+  "note": "Bei 310 m globaler Wasserschicht liegt die Höhenzelle der Rippen bei 829 m und damit nur 3,34 m unter dem Modellpegel. Alle acht Nachbarn liegen mit 836 bis 872 m darüber. Drei liegen außerhalb des Suchstreifens.",
+  "limit": "Eine isolierte Zelle unter dem Modellpegel kann aus der Rasterung entstehen. Sie belegt weder flüssiges Wasser noch eine Verbindung zu anderen Senken.",
+  "nextTest": "Bei der nächsten Modellküste vorab alle isolierten nassen und trockenen Zellmitten mit acht gültigen Nachbarn bei 300, 310 und 320 m zählen. Die Nachbarn auch jenseits der Paketgrenze lesen."
+}

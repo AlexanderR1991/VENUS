@@ -16,11 +16,12 @@
     "B079-008",
     "B079-016",
     "B219-160",
-    "B079-024"
+    "B079-024",
+    "B233-136"
   ],
-  "gallery": "29b790db19332ac64994a6c4848090a8ff624399e76d6b697fd86380fd620a69",
-  "priorities": "079de333edea0aa9a09a03cbde701af34f13382419a3bb6ca12f8bad8dce8805",
-  "previewHashes": "46df35f62ad45adceafc33e7501525ccc3f7aab6d70299835dd53f0c5637c721",
-  "views": 322,
+  "gallery": "4e5edf668290a461c5def71a47310a816d43428d78df069371d0fedcf6d7e904",
+  "priorities": "689a2f79a807c638fdb593b80cf64037984bb65bc3e205999876deacd2aeb0c5",
+  "previewHashes": "e86083f9f378f4499bdee42547e3cb15fb1e82aeeb1093b47740acf6fbd55ad1",
+  "views": 334,
   "addedAreaKm2": 0
 }

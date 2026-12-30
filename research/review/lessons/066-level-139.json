@@ -1,0 +1,10 @@
+{
+  "id": "066-level-139",
+  "window": "V233-139",
+  "channel": "visual",
+  "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+  "control": "research/survey/B233-136-scale.json",
+  "note": "Im 10-m-Raster ist der größte Wechsel im neuen Südprofil der Schritt von 300 auf 310 m globaler Wasserschicht. 39 von 207 Höhenzellen wechseln die Seite des Modellpegels. Im vorigen Südprofil sind es maximal 12 von 183 pro Schritt.",
+  "limit": "Die empfindlichste Stufe wurde nachträglich gewählt. Das Modell füllt alle Senken bei einem gemeinsamen Pegel. Die Zellen geben keine Radarfläche und keine zeitliche Abfolge an.",
+  "nextTest": "An neuen Profilen die feste Folge 300, 310, 320 m mit dem größten Schritt über alle 71 Reglerstellungen vergleichen und Gleichstände nennen."
+}

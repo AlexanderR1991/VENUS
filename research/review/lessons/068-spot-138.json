@@ -1,0 +1,10 @@
+{
+  "id": "068-spot-138",
+  "window": "V233-138",
+  "channel": "visual",
+  "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+  "control": "research/survey/B233-136-track.json",
+  "note": "Am kleinen hellen Fleck liegt der mittlere Grauwert in beiden Blicken bei 8, 16 und 24 Pixeln Kernradius über dem umgebenden Ring. An beiden Marken der Zweitlesung übertrifft der Kontrast jeweils alle acht Nachbarn. Die Form der unteren Kante wechselt.",
+  "limit": "Der Fleck wurde nach der Sichtung ausgewählt. Die Messkreise überlappen sich und nutzen dieselben Aufnahmen. Ein wiederkehrender Helligkeitsunterschied bestimmt weder Umriss noch Ursprung.",
+  "nextTest": "In neuen Gegenblicken alle vorab markierten hellen Flecken mit denselben drei Radien, Ringgrenzen und acht Nachbarn prüfen. Auch Fälle mit schwachem Kontrast oder unvollständiger Abdeckung melden."
+}

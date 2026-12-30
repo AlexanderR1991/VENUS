@@ -12,20 +12,20 @@
   "epoch": "3b7d149fb4637e649c42357925daa56e0c5bc43e0c12883d5c4fffff1938b18a",
   "protocol": "research/review/second-look.md",
   "summary": {
-    "windows": 212,
-    "views": 322,
-    "tested": 6927,
-    "valid": 6158,
-    "originalValid": 2251,
-    "stable": 593,
-    "baseline": 133,
-    "recovered": 79,
-    "offset": 381,
-    "missing": 226,
+    "windows": 220,
+    "views": 334,
+    "tested": 7183,
+    "valid": 6326,
+    "originalValid": 2314,
+    "stable": 599,
+    "baseline": 134,
+    "recovered": 80,
+    "offset": 385,
+    "missing": 232,
     "bothNine": 31,
     "bothFilters": 31,
-    "unusual": 315,
-    "extra": 460,
+    "unusual": 323,
+    "extra": 465,
     "addedAreaKm2": 0
   },
   "gallery": "site/media/radar/second-look.json",
@@ -109,6 +109,11 @@
       "job": "B219-160",
       "source": "research/review/runs/second/B219-160-3b7d149fb4637e64.json",
       "digest": "dd392c15d3364c27671ca87f598f63c34c939f81b4204e12353c91611330bb19"
+    },
+    {
+      "job": "B233-136",
+      "source": "research/review/runs/second/B233-136-3b7d149fb4637e64.json",
+      "digest": "a83850e7c02de2ddc4f51d7c27820d023c80f22b5af6be6543ebdeaa8a13f946"
     }
   ]
 }

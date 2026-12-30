@@ -251,15 +251,15 @@ def check_gallery(p, w, lang):
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
-    for batch in ("B078-232", "B079-008", "B079-016", "B219-160"):
+    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136"):
         second = read(Path(f"research/survey/{batch}-second.json"))
         for rec in second["records"]:
-            note = rec["views"]["Left"]
-            row, = [r for r in rows if r["id"] == note["sha256"][:16]]
-            assert row["second"]["note"] == note["observation"]["note"]
-            assert row["second"]["source"] == f"research/survey/{batch}-second.json"
-            assert row["second"].get("point") == ([note["observation"][k] for k in ("x", "y")]
-                                                   if "followUp" in note else None)
+            for note in rec["views"].values():
+                row, = [r for r in rows if r["id"] == note["sha256"][:16]]
+                assert row["second"]["note"] == note["observation"]["note"]
+                assert row["second"]["source"] == f"research/survey/{batch}-second.json"
+                assert row["second"].get("point") == ([note["observation"][k] for k in ("x", "y")]
+                                                       if "followUp" in note else None)
     if w in (1366, 390, 768):
         assert p.goto(base+gallery+"#second-look").ok
         panel=p.locator("#second-look")
@@ -974,7 +974,7 @@ def check_samples(panel, points, size, angle=0):
     layer = panel.locator(".stereo-window svg")
     photo = panel.locator(".stereo-window img")
     assert photo.evaluate("async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}") == [600, 300]
-    switch = panel.locator(".radar-tools button")
+    switch = panel.locator(".radar-tools:not(.terrain-comparison .radar-tools) button")
     expect(layer).to_be_hidden()
     switch.click()
     expect(layer).to_be_visible()
@@ -1013,6 +1013,44 @@ def check_corona(panel, de):
     toggle.click()
     expect(toggle).to_have_attribute("aria-pressed", "false")
     expect(overlay).to_be_hidden()
+
+
+def check_strip(p, panel, row):
+    proof = read(Path("research/survey/B233-136-water.json"))
+    mark = proof["marks"][row["id"]]
+    frame = panel.locator("a[href$='B233-136-water.svg']")
+    expect(frame.locator("svg rect").first).to_have_attribute("x", str(84+115*(int(row["window"][-3:])-136)))
+    assert frame.locator("svg circle").evaluate_all(
+        "cs=>cs.map(c=>[c.cx.baseVal.value,c.cy.baseVal.value].map(n=>Number(n.toFixed(2))))"
+    ) == [mark["profileXY"],mark["stripXY"]]
+    view = panel.locator(".terrain-comparison")
+    expect(view.locator(".terrain-line")).to_have_count(4)
+    if row["id"] != "0ac11bdb":
+        return
+    slider = p.locator("#water-depth")
+    initial = slider.input_value()
+    for depth in ("300", "310"):
+        btn = view.locator('button[value="'+depth+'"]')
+        btn.click()
+        expect(slider).to_have_value(depth)
+        expect(btn).to_have_attribute("aria-pressed", "true")
+        expect(view.locator('[data-job="B233-136"] span').last).to_have_text(
+            "109 / 207" if depth=="300" else "70 / 207")
+    # Drive the globe in the opposite direction and check every setting against the independent model.
+    counts = slider.evaluate("""(s,v)=>{
+        const set = n => {s.value=n;s.dispatchEvent(new Event('input',{bubbles:true}))};
+        const lines = [...document.querySelectorAll('.terrain-line')];
+        const rows = Array.from({length:71}, (_,i)=>{
+            set(10*i);
+            return Object.fromEntries(lines.map(l=>[l.dataset.job,l.querySelector('span+span').textContent]));
+        });
+        set(v);
+        return rows;
+    }""",initial)
+    model = read(Path("research/survey/B233-136-scale.json"))["strips"]
+    assert counts == [{k:f"{r['valid']-r['wet'][i]} / {r['valid']}" for k,r in model.items()} for i in range(71)]
+    expect(view.locator("button[aria-pressed=true]")).to_have_count(
+        int(initial in ("0","100","300","310","320","500","700")))
 
 
 def check_visual(p, w, de):
@@ -1065,7 +1103,13 @@ def check_visual(p, w, de):
             p.locator("#next").click()
         code = row["id"]
         batch = Path(row["source"]).name[:8]
-        if batch in ("B079-024", "B219-160"):
+        if batch == "B233-136":
+            check_strip(p, panel, row)
+            if row["look"] == "Right":
+                expect(panel.locator("a.patch-link")).to_have_count(0)
+                assert not any((r["id"],r["look"],r["kind"])==(row["window"],"Right","unusual")
+                               for r in details["items"])
+        if batch in ("B079-024", "B219-160") or (batch=="B233-136" and row["look"]=="Left"):
             item, = (r for r in details["items"] if (r["id"], r["look"], r["kind"]) ==
                      (row["window"], row["look"], "unusual"))
             patch = ".".join(str(item[k]) for k in ("id", "look", "x", "y", "kind"))
@@ -1387,7 +1431,7 @@ def check_expedition(p,w,de):
         assert p.evaluate("document.documentElement.scrollWidth")<=w
     for batch, proof in (("B079-000","refine"), ("B079-008","refine"),
                          ("B079-016","refine"), ("B079-016","strip"),
-                         ("B079-024","refine"), ("B219-160","refine")):
+                         ("B079-024","refine"), ("B219-160","refine"), ("B233-136","refine")):
         p.locator("#open-filters").click()
         refinement = read(Path(f"research/survey/{batch}-{proof}.json"))
         if proof == "strip":
@@ -1400,7 +1444,8 @@ def check_expedition(p,w,de):
         panel = p.locator("#research-panel")
         expect(panel.locator(".stereo-window img")).to_have_attribute("src", refinement["image"])
         expect(panel.locator(f'a[href$="/survey/{batch}-{proof}.json"]')).to_have_count(1)
-        check_samples(panel, [(best["x"]-u, best["y"]-v)], best["side_px"], best["deg"])
+        offsets = (0, 300) if batch == "B233-136" else (0,)
+        check_samples(panel, [(best["x"]-u+dx, best["y"]-v) for dx in offsets], best["side_px"], best["deg"])
         assert p.evaluate("document.documentElement.scrollWidth") <= w
     for key, name, size in (("pyramid:V079-015", "angles", [768,384]),
                             ("pyramid:V079-011", "second-a191abac", [600,300])):

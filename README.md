@@ -12,6 +12,8 @@ Jede geprüfte Blickrichtung hat eine Vorschau. Die Farbe zeigt die höchste Pr�
 
 ## Mit einer KI weitersuchen
 
+**[Wo liegt die dritte Reihe?](https://alexanderr1991.github.io/VENUS/verfahren.html#prediction)** · Im Linksblick von V161-236 passen neun dunkle Punkte. Schalte auf den Gegenblick und prüfe, welcher übrig bleibt. Daneben zeigt die Simulation Gizeh aus zwei Radarrichtungen. [Vorhersagen und Gegenproben](research/predict/) · [Gebietswahl](research/review/priority.md) · [English](https://alexanderr1991.github.io/VENUS/methods.html#prediction)
+
 [**Zweiter Blick**](https://alexanderr1991.github.io/VENUS/aufnahmen.html#second-look) · [So fiel Maxwell A3 auf](research/review/second-look.md) · [Gegenproben im Bild](research/review/paired-reading.md) · [Stand für KI-Systeme](research/review/second-look.json)
 
 Jedes Paket wird auch mit überlappenden Feldern geprüft. So können wir wiederkehrende Abstände und ungewohnte Bildstrukturen unabhängig voneinander untersuchen. Das rechte Bild auf der Startseite öffnet die Messung am kleinen dunklen Dreieck und drei Ausschnitte derselben Aufnahme. Die Filter ändern nur die Nahansicht.
@@ -46,7 +48,7 @@ Jedes Paket wird auch mit überlappenden Feldern geprüft. So können wir wieder
 
 **[B219-160 · Drei Bögen bei Inanna Corona](research/survey/B219-160.md)** · [Blende die Messpunkte ein](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Aef7bbdea&view=1&layers=visual&centre=-35.782837,37.042148#radar). Die Bögen liegen rund 7,02 und 6,24 km auseinander. Am [dunklen Keil](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A72c3068a&view=1&layers=visual&centre=-35.654298,39.627925#radar) wechselt die Modellküste bereits zwischen Nachbarzellen. Dieser Streifen ergänzte den Atlas um 53.084 km².
 
-**[Weltweite Auswahl](research/review/priority.md)** · Bei freier Gebietswahl nach dem regulären Wiederanlauf und erfolgreichem `check` mit `python -m tools.visual_priority --planet --count 1` einen Vorschlag für den nächsten Lauf abfragen. Die 48 Regionen verbinden Höhenlagen, mögliche Wassergrenzen, Relief und zufällige Kontrollen. Alle freien Pakete bleiben erreichbar.
+**[Weltweite Auswahl](research/review/priority.md)** · Bei freier Gebietswahl nach dem regulären Wiederanlauf und erfolgreichem `check` mit `python -m tools.visual_priority --predict --count 1` einen Vorschlag für den nächsten Lauf abfragen. Je zehn Vorschläge sind fünf weltweit verteilt, zwei an Modellküsten und in Hochlagen, zwei nahe früheren Hinweisen und einer zur zufälligen Kontrolle vorgesehen. Alle freien Pakete bleiben erreichbar.
 
 **[B079-016 · Vom hellen Haken zur Corona](research/survey/B079-016.md)** · Zwei Bildlesungen treffen [denselben Haken](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A7dade4b0&view=1&layers=visual&centre=40.480629,-147.676574#radar) mit 300 m Abstand. Im größeren Bild siehst du, wie sich die Linien im Osten um eine bekannte Ringstruktur biegen. Blende **Corona und Messstreifen** ein, um beide Stellen zu vergleichen.
 

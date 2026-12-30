@@ -67,3 +67,24 @@
   .scene-grade{font-size:.75rem}
   .scene-name h2{font-size:1.4rem}
 }
+#prediction{border-bottom:1px solid var(--line);margin-bottom:2.5rem;padding-bottom:2rem}
+#prediction h2{font-size:clamp(1.7rem,3vw,2.65rem);margin:.42rem 0 1.1rem}
+#prediction article{min-width:0}
+#prediction .kicker{color:var(--gold);font:500 .78rem var(--mono);margin:0}
+#prediction a{display:inline-block;font-size:.9rem;margin-top:.85rem}
+.experiment{position:relative;isolation:isolate;border-radius:.32rem;overflow:hidden;background:var(--bg)}
+.experiment canvas{width:100%;height:auto;image-rendering:pixelated}
+.experiment :is(span,output,button){position:absolute;bottom:.5rem;background:#08121bee;padding:.38rem .58rem;
+  font:500 .79rem var(--mono);border-radius:.2rem;color:var(--ink)}
+.experiment :is(output,span:first-of-type){left:.5rem;color:var(--aqua)}
+#marks,.experiment span+span{right:.5rem}
+#marks{min-height:36px;border:1px solid #ffffff50}
+#marks[aria-pressed=true]{color:var(--gold)}
+#marks:focus-visible{outline-offset:-3px}
+#prediction article+article .experiment::after{content:"";position:absolute;inset:0 auto 0 50%;width:2px;background:var(--bg)}
+.switches{margin:.65rem 0 .85rem;display:flex;gap:.22rem;flex-wrap:wrap}
+.switches button{flex:auto;min-height:42px;padding:.3rem .38rem;border:1px solid var(--line);border-radius:.24rem;font-size:clamp(.79rem,1.3vw,.9rem)}
+.switches button:hover{border-color:var(--gold)}
+.switches button[aria-pressed=true]{border-color:var(--aqua);color:var(--aqua);background:#90eee910}
+#prediction p[aria-live]{color:var(--ink);font-weight:550;min-height:3em}
+@media(max-width:420px){.switches button{font-size:.77rem;padding-inline:.18rem}}

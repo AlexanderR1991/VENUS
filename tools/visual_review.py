@@ -274,6 +274,11 @@ def process(action, job, rows, reader, download):
             matrix = point_report(data)
             (folder/'point-matrix.json').write_text(json.dumps(matrix, indent=2)+'\n', encoding='utf-8')
             print('Point matrix review:', folder/'point-matrix.json', flush=True)
+            from tools.predict import report as forecast
+            prediction = forecast(data)
+            (folder/'prediction.json').write_text(json.dumps(prediction, allow_nan=False,
+                                                  indent=2)+'\n', encoding='utf-8')
+            print('Predictions:', folder/'prediction.json', prediction['summary'], flush=True)
             results = measure(rows, data, notes, folder)
             (folder/'diagnostics.json').write_text(json.dumps(results, ensure_ascii=False,
                                                   allow_nan=False, indent=2)+'\n', encoding='utf-8')

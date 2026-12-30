@@ -7,11 +7,12 @@
 | Beobachtung | Prüffrage | Beispiel |
 | --- | --- | --- |
 | Bogen, Oval oder Doppelrand | Folgen die Kanten der Rundung auch auf der schwachen Seite? Wo laufen sie weiter? | [LADA-6 und V078-171](#bogen) |
+| Verzweigungen und benachbarte geschlossene Flächen | Wie viele Knoten bleiben im Gegenblick an derselben Stelle und wie viele bei Versatz? | [Liniennetze in Adivar und Maat Mons](networks.md) |
 | Zwei stabile Verschiebungsrichtungen | Erzeugt ein Bild ohne Kreuzung dieselben Wiederholungen? | [Artemis A27](#streifen) |
 | Heller Saum oder zentraler Fleck | Ist die Lage mit einem bekannten Einschlagkrater vereinbar? | [Mu Guiying](#krater) |
 | Viele Hinweise auf Modellland | Wie viel Land war im jeweiligen Fenster überhaupt sichtbar? | [Fenstervergleich](#wasser) |
 
-Die drei Werkzeuge lesen lokale Dateien und geben JSON aus. Sie laden nichts herunter, ändern keine Schwellen oder Farben und fügen der vermessenen Fläche nichts hinzu. Sie ersetzen keinen Teil der Sichtprüfung. Die Zahlen unten beziehen sich auf den [Stand bis B078-216](https://github.com/AlexanderR1991/VENUS/tree/d78b4530741507e3b3661df99ef882e335d34cd2) mit 148 Fenstern. Die Befehle lesen den zuletzt gebauten Prüfstand. Bei neueren Messungen können sich die Summen ändern.
+Die drei folgenden Werkzeuge lesen lokale Dateien und geben JSON aus. Sie laden nichts herunter, ändern keine Schwellen oder Farben und fügen der vermessenen Fläche nichts hinzu. Sie ersetzen keinen Teil der Sichtprüfung. Die Zahlen unten beziehen sich auf den [Stand bis B078-216](https://github.com/AlexanderR1991/VENUS/tree/d78b4530741507e3b3661df99ef882e335d34cd2) mit 148 Fenstern. Die Befehle lesen den zuletzt gebauten Prüfstand. Bei neueren Messungen können sich die Summen ändern.
 
 ## Bogen
 

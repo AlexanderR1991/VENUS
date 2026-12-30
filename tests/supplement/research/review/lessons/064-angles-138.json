@@ -1,0 +1,10 @@
+{
+  "id": "064-angles-138",
+  "window": "V233-138",
+  "channel": "directions",
+  "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+  "control": "research/survey/B233-136-transfer.json",
+  "note": "Das feste Paar 99° und 135° aus Lektion 059 erreicht in 63 vollständigen Feldern höchstens 1 von 9 Ausschnitten. Im lokal ausgewählten Feld V233-138 A2 bestehen 144° und 75° in 9 von 9, mit 72° nur in 8 von 9 und mit 78° wieder in 9 von 9.",
+  "limit": "Kein Rechtsfeld ist vollständig. Die Teilbilder überlappen sich. Die lokale Wahl erfolgte nach der Messung und liegt abseits des hellen Flecks.",
+  "nextTest": "Im nächsten Paket 144° und 75° bei 79 und 66 Pixeln festhalten. Zusätzlich 72° und 78° prüfen, die vollständigen Feldhäufigkeiten und die gemeinsamen Erfolge am gleichen Ort berichten."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "068-level-137",
+  "window": "V233-137",
+  "channel": "visual",
+  "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+  "control": "research/survey/B233-136-water.json",
+  "note": "Zwei Erstmarken am selben hellen Bereich liegen rund 0,74 km auseinander. Die zugehörigen GTDR-Zellen haben 821 und 840 m. Bei einem Modellpegel von 832,34 m liegen sie auf verschiedenen Seiten der Grenze.",
+  "limit": "Die Kante zwischen Höhenzellen ist gröber als der Abstand der Marken. Das Modell legt keine ehemalige Küste fest.",
+  "nextTest": "Für weitere beidseitig markierte Flecken den Pegel zwischen den beiden Zellhöhen variieren und die Zustände der acht Nachbarzellen separat prüfen."
+}

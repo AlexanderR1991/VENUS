@@ -1,0 +1,10 @@
+{
+  "id": "067-core-138",
+  "window": "V233-138",
+  "channel": "visual",
+  "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+  "control": "research/survey/B233-136-cross.json",
+  "note": "In V233-138 liegt der Median im Kreis mit Radius 12 Pixel in beiden Blicken über dem Außenring. Die kleinere Differenz ist an den beiden Erstmarken 18,00 und 18,27 DN. In je 562 Vergleichsfeldern ohne Überlappung mit der jeweiligen Marke ist sie stets kleiner. Das gilt auch bei 8 und 16 Pixeln Radius.",
+  "limit": "Kreise und Ring wurden nach Sichtung gewählt. Die Marken gehören zum selben Fleck. Das Raster erfasst nur vollständig auswertbare Bereiche beider Blicke. Ein starker Kontrast belegt weder Relief noch Herkunft.",
+  "nextTest": "Im nächsten doppelt abgedeckten Paket vor der Sichtung dasselbe Raster mit 65 Pixeln Schrittweite auswerten. Vorab 18 DN bei Radius 12 und einen positiven Kontrast zu allen acht Sektoren in beiden Blicken verlangen. Alle gültigen Felder und Überschreitungen zählen."
+}

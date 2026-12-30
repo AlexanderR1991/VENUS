@@ -1,0 +1,10 @@
+{
+  "id": "066-rims-143",
+  "window": "V233-143",
+  "channel": "visual",
+  "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+  "control": "research/survey/B233-136-transfer.json",
+  "note": "Bei einer Stufe mit 80 und 150 DN liefert eine 4 Pixel breite Unterbrechung für 0°, 30° und 60° nur bei Medianbreite 15 und dem 75. Perzentil einen gemeinsamen Saum. Bei 8, 16 und 32 Pixeln gelingt keine Verbindung.",
+  "limit": "Die synthetische Stufe hat nur zwei Helligkeiten. In den sieben realen Paaren getrennter Quadrate gibt es bei keiner der neun Einstellungen einen gemeinsamen Saum. Getrennte Säume belegen keine getrennten Ursachen.",
+  "nextTest": "Die Lücken von 2, 4 und 8 Pixeln bei festem Winkel mit und ohne reproduzierbares Rauschen prüfen. Zusätzlich eine ununterbrochene Stufe und ein gleichförmiges Feld als Kontrollen mitführen."
+}

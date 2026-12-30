@@ -1054,5 +1054,93 @@
     ],
     "Left": "812040d2bf5d920299048ff9b5dcc76ff848dd7b09e865bd1562dc2ec85a3601",
     "Right": "e6be926b3199aa725a614743c353af95dc025f79fbed025ba72cfc0045dc7b85"
+  },
+  {
+    "id": "V079-016",
+    "window": [
+      32384,
+      60672,
+      2024,
+      768
+    ],
+    "Left": "e19dc37d62b71c332b1bedc9a436c4e7b9c32ab8c89ec1a1b16757f812328dc1",
+    "Right": "e6be926b3199aa725a614743c353af95dc025f79fbed025ba72cfc0045dc7b85"
+  },
+  {
+    "id": "V079-017",
+    "window": [
+      34408,
+      60672,
+      2024,
+      768
+    ],
+    "Left": "4a32d3981151e4e924c984fe04cf4f3ea94b36888a36eb11ae64c62343278301",
+    "Right": "e6be926b3199aa725a614743c353af95dc025f79fbed025ba72cfc0045dc7b85"
+  },
+  {
+    "id": "V079-018",
+    "window": [
+      36432,
+      60672,
+      2024,
+      768
+    ],
+    "Left": "0b8a6105e1c6c659ff877ffebd2dfb5dcdfbc6d4b7c60b9e536ca2c82a102571",
+    "Right": "e6be926b3199aa725a614743c353af95dc025f79fbed025ba72cfc0045dc7b85"
+  },
+  {
+    "id": "V079-019",
+    "window": [
+      38456,
+      60672,
+      2024,
+      768
+    ],
+    "Left": "7f2cc45d3d990a68b24405a4fbf8716865ef20b57434377867508c9958e0b611",
+    "Right": "e6be926b3199aa725a614743c353af95dc025f79fbed025ba72cfc0045dc7b85"
+  },
+  {
+    "id": "V079-020",
+    "window": [
+      40480,
+      60672,
+      2024,
+      768
+    ],
+    "Left": "47b27a8cf7665da296dbbb12e27b95ff5400b03ff193bb7c644daa92d79d46d5",
+    "Right": "e6be926b3199aa725a614743c353af95dc025f79fbed025ba72cfc0045dc7b85"
+  },
+  {
+    "id": "V079-021",
+    "window": [
+      42504,
+      60672,
+      2024,
+      768
+    ],
+    "Left": "610468f28b9e748e1679e48fa27e47abea0d0344632447167166f25c9be7c012",
+    "Right": "e6be926b3199aa725a614743c353af95dc025f79fbed025ba72cfc0045dc7b85"
+  },
+  {
+    "id": "V079-022",
+    "window": [
+      44528,
+      60672,
+      2024,
+      768
+    ],
+    "Left": "7dade4b0f17adcffbe93d6880b65c0721b5ca5809c8552aa38e65bf568043550",
+    "Right": "e6be926b3199aa725a614743c353af95dc025f79fbed025ba72cfc0045dc7b85"
+  },
+  {
+    "id": "V079-023",
+    "window": [
+      46552,
+      60672,
+      2024,
+      768
+    ],
+    "Left": "b0ee626e9363551db9d22c2b5b547ec7abdb4a4cd3f2c401a8096d3497d8f3af",
+    "Right": "e6be926b3199aa725a614743c353af95dc025f79fbed025ba72cfc0045dc7b85"
   }
 ]

@@ -1,0 +1,10 @@
+{
+  "id": "053-arcs-023",
+  "window": "V079-023",
+  "channel": "visual",
+  "source": "research/review/runs/B079-016-3361b4008074b2fa.json",
+  "control": "research/survey/B079-016-arcs.json",
+  "note": "Im Abstand von 50 bis 75 km zur veröffentlichten Position der Corona entfallen im Osten bei zwei Glättungen rund 78 % der Gradientenenergie auf bogenparallele Kanten. Im Westen sind es rund 49 bis 51 %. Weiter außen fällt der östliche Anteil auf rund 54 bis 55 %.",
+  "limit": "Die Sektoren wurden nach Ansicht des Bildes gewählt. Starke Kontraste haben mehr Gewicht. Beide Glättungen beruhen auf derselben Aufnahme. Ein Ring muss sich dabei nicht schließen.",
+  "nextTest": "An anderen katalogisierten Coronae die Sektoren vorab festlegen und gleich große Vergleichsflächen abseits der Zentren einbeziehen. Die Lage der Zentren bei diesem Test nicht optimieren."
+}

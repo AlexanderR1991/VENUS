@@ -1,0 +1,10 @@
+{
+  "id": "052-open-010",
+  "window": "V079-010",
+  "channel": "visual",
+  "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+  "control": "research/survey/B079-016-calibration.json",
+  "note": "Die synthetische Kontrolle zum Oval in V079-010 zeigt, dass selbst eine Lücke von 60° die Randprobe bestehen lässt. Ein großer Halbkreis steigt durch schwaches Rauschen im Beispiel 8a von 7/12 auf 9/12 Sektoren bei beiden Drehungen und schlägt alle acht Kontrollen.",
+  "limit": "Die Probe vergleicht Helligkeit. Sie belegt keinen geschlossenen Rand. Die künstlichen Beispiele teilen Formen und Rauschfelder und liefern keine Fehlerrate für Magellan.",
+  "nextTest": "Die längste zusammenhängende Lücke und einen Mindestkontrast mit neuen simulierten Randformen und zurückgehaltenen realen Beispielen prüfen. Die bestehende Entscheidung getrennt berichten."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "048-corona-022",
+  "window": "V079-022",
+  "channel": "visual",
+  "source": "research/review/runs/B079-016-3361b4008074b2fa.json",
+  "control": "research/survey/B079-016-context.json",
+  "note": "Zwei getrennte Lesungen desselben Bildes treffen den hellen Haken mit 300 m Abstand. Die erste Marke liegt 2,78 km von der Position einer rund 150 km großen Corona bei Basilevsky und Head auf Seite 103 entfernt. Die Marke an den östlichen Bögen liegt 80,55 km von der Literaturposition entfernt.",
+  "limit": "Der Literaturpunkt ist auf Zehntelgrad angegeben. Der Vergleichskreis dient als Maßstab. Er bildet keine kartierte Grenze ab. Die größere Ansicht teilt dieselben Radardaten.",
+  "nextTest": "An unabhängig registrierten Höhenprofilen prüfen, ob der kleine Haken und die gebündelten Bögen im Osten verschiedene Geländestufen nachzeichnen."
+}

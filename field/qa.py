@@ -50,5 +50,10 @@ with sync_playwright() as pw:
         page.goto(base+name+'?run=B260-160', wait_until='domcontentloaded')
         expect(page.locator('#result-count')).to_contain_text('16')
         print('VERIFIED latest',name,page.locator('#result-count').inner_text())
+        latest = list(dict.fromkeys(r['job'] for r in gallery['rows']))[:2]
+        n=sum(r['job'] in latest for r in gallery['rows'])
+        page.goto(base+name+'?run=latest', wait_until='domcontentloaded')
+        expect(page.locator('#result-count')).to_contain_text(str(n))
+        print('VERIFIED latest two',latest,name,page.locator('#result-count').inner_text())
     browser.close()
 print('VERIFIED QA complete',flush=True)

@@ -47,6 +47,12 @@ Die drei Pakete enthalten unterschiedlich viele gültige Bildstellen. Rohe Anzah
 
 [Die vorab festgelegte Fortsetzung](../survey/B186-024.md) prüft beide Seiten von 71 Viererreihen. Rechts liegt die vierte Reihe mit 60 von 256 Plätzen vor den versetzten Kontrollen mit 43 und 37. Links liegen 70 von 312 zwischen 82 und 69. Der [nachträgliche Übertrag](../survey/B186-024-opposite.json) vergleicht dieselben Stellen im anderen Blick. Dort treffen bei 30 von rechts übertragenen Reihen 47 von 240 Plätzen gegenüber 45 und 54. Von 69 vergleichbaren Startreihen zeigen im Gegenbild null alle vier Spitzen. Der [nächste Test](lessons/131-four-030.json) soll den Bildversatz außerhalb der Muster bestimmen.
 
+## Vierte Reihe · B151-240
+
+Im [Hochland](../survey/B151-240.md) bleiben von 86 Viererreihen links und 40 rechts nach dem Filtervergleich 13 und 7 übrig. Alle 40 Seiten sind auswertbar. Nur links erfüllen drei Seiten die [Voraussetzung](../survey/B151-240-plan.md) von mindestens zwei nahen Spitzen in jeder der beiden nächsten Reihen. Die [vierte Reihe](../survey/B151-240-rows.json) erreicht diese Zahl an keiner der drei vorhergesagten Stellen. Um drei Pixel zurückversetzt gelingt das zweimal, vorwärts einmal. Rechts gibt es keine vierte Reihe zu prüfen.
+
+In V151-245 starten die vier Punkte bei (1494, 413) mit Schritt (0, 5). Die vierte Reihe liegt 15 Pixel weiter links. Beim nachträglichen Abgleich treffen beide Versätze dieselbe Spitze bei (1479, 425). Die Zielpunkte bei y = 425 und 426 liegen innerhalb der Toleranz von einem Pixel. Die Kontrollen sind also voneinander abhängig. Wiederholung nach der Punktmatrix mit `PYTHONPATH=. python research/survey/B151-240-rows.py`.
+
 ## Ablauf bei jedem weiteren Paket
 
 1. Zunächst auf den unmarkierten Tafeln Punkte, Reihen und Spalten beschreiben. Fehlende Stellen und durchgehende Streifen beachten. Die erste Notiz festhalten, bevor die Messung sichtbar wird.

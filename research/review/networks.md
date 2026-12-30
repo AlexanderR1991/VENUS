@@ -63,6 +63,23 @@ In Adivar liegt die erste Verschiebung nur einen Knoten hinter der Sollstelle. I
 
 [Acht neue Ansichten](../survey/B298-016-network.json) nach Abschluss beider anonymen Lesungen. 51 helle und 39 dunkle Verzweigungen, zwei geschlossene helle Flächen, kein benachbartes Paar. Die Flächen in V298-017 und V298-021 liegen auf körnigen Diagonalen. In V298-017 bleibt bei allen vier Startlagen einer 2 × 2-Mittelung am selben Ort keine geschlossene Fläche erhalten. Die Filterbreite in Metern verändert sich ebenfalls. [Beide Ausschnitte und die Maßstabsprobe](../survey/B298-016.md#zwei-geschlossene-linien) · [Linien im Atlas einblenden](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV298-021&view=1&layers=pyramid&pegel=370#radar).
 
+## Hochland am Äquator · B151-240
+
+Was bleibt, wenn der Detektor Lücken von einem Pixel offen lässt? Der [Prüfplan](../survey/B151-240-plan.md) verlangt für jede Fläche im Standardlauf eine feste Lage und dieselbe Helligkeitsrichtung. Die gemeinsamen Innenpixel müssen mindestens die Hälfte der Vereinigung beider Innenflächen ausmachen. Die größte relative Überdeckung bekommt zuerst einen Partner, bei Gleichstand entscheidet die Rasterfolge. Jede Fläche zählt höchstens einmal. Die Schwelle für den Linienkontrast bleibt in beiden Varianten je Bild gleich.
+
+| Linien in 16 Ansichten | Knoten | Geschlossene Flächen | Benachbarte Paare | Im Gegenblick wiedererkannt / prüfbar |
+| --- | ---: | ---: | ---: | ---: |
+| Hell, Standard | 5.349 | 182 | 15 | 0 / 165 |
+| Dunkel, Standard | 3.308 | 121 | 12 | 0 / 108 |
+| Hell, Lücken offen | 2.886 | 40 | 1 | 0 / 33 |
+| Dunkel, Lücken offen | 1.725 | 29 | 1 | 0 / 26 |
+
+**65 von 303** Standardflächen erfüllen die Regel auch ohne Lückenschluss im selben Bild, darunter 39 helle und 26 dunkle. In [V151-242 rechts](https://alexanderr1991.github.io/VENUS/aufnahmen.html?image=f3afe436d28ddddd&net=1) bleiben bei (1114, 216) alle 54 Innenpixel und 27 Randpixel erhalten. Im Linksblick überlappt dort keine erfasste helle Fläche. Die Galerie verwendet eine verkleinerte Vorschau. Die Koordinaten beziehen sich auf das metrische Raster.
+
+Der Gegenblick verlangt gültige Filterzentren auf der gesamten Ausgangsfläche. Das fehlt im [Standardlauf](../survey/B151-240-network.json) bei 30 Flächen und im [Lauf ohne Lückenschluss](../survey/B151-240-bridge.json) bei zehn. Die größte Überdeckung im Standardlauf findet sich nachträglich in [V151-244](https://alexanderr1991.github.io/VENUS/aufnahmen.html?image=bd9a5b1896ae34ff&net=1) bei (1139, 735). Beide hellen Flächen teilen 69 von 202 Pixeln der Vereinigung. Drei Randpixel stimmen überein. Ohne Lückenschluss überlappt in beiden Ansichten keine erfasste helle Fläche mehr die jeweilige Ausgangsfläche. Die beiden Blickrichtungen zählen als getrennte Prüfungen derselben Stelle.
+
+[Bericht](../survey/B151-240.md) · [Vergleich wiederholen](../survey/B151-240-bridge.py)
+
 ## Wiederholen
 
 Mit Node und den Python-Paketen aus `requirements-scan.txt` im Hauptverzeichnis ausführen.

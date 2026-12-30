@@ -12,6 +12,8 @@ Jede geprüfte Blickrichtung hat eine Vorschau. Die Farbe zeigt die höchste Pr�
 
 ## Mit einer KI weitersuchen
 
+[**Ebene bei 58° S · Bleiben die Kreuzungen am selben Ort?**](research/survey/B260-160.md) Zwei Radarbilder zeigen ähnliche Vierecke. Nach einer Lagekorrektur passen zwei von 14 Knoten, beide am selben Querzug. [Zum Linksblick mit Netz](https://alexanderr1991.github.io/VENUS/aufnahmen.html?image=8271a68bbc1ee591&net=1) · [Alle 16 Aufnahmen](https://alexanderr1991.github.io/VENUS/aufnahmen.html?run=B260-160)
+
 [**Menat Undae · Schließen sich die Linien auch ohne Hilfe?**](research/survey/B199-128.md) Im neuen Streifen verschwindet das einzige Paar geschlossener Flächen, sobald der Netzfilter Ein-Pixel-Lücken offen lässt. [Dünenfeld mit Netz ansehen](https://alexanderr1991.github.io/VENUS/aufnahmen.html?image=212b7c8fcdedf1f0&net=1)
 
 **[Wo liegt die dritte Reihe?](https://alexanderr1991.github.io/VENUS/verfahren.html#prediction)** · Im Linksblick von V161-236 passen neun dunkle Punkte. Schalte auf den Gegenblick und prüfe, welcher übrig bleibt. Daneben zeigt die Simulation Gizeh aus zwei Radarrichtungen. [Vorhersagen und Gegenproben](research/predict/) · [Gebietswahl](research/review/priority.md) · [English](https://alexanderr1991.github.io/VENUS/methods.html#prediction)

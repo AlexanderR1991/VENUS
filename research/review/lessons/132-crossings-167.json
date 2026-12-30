@@ -1,0 +1,10 @@
+{
+  "id": "132-crossings-167",
+  "window": "V260-167",
+  "channel": "network",
+  "source": "research/review/runs/B260-160-3361b4008074b2fa.json",
+  "control": "research/survey/B260-160-detail.json",
+  "note": "Im oberen Viereckfeld treffen 1.143 von 2.827 linken Linienpixeln eine rechte Spur im Umkreis von zwei Pixeln je Achse. Bei horizontalem Versatz treffen 608 und 1.042. Keiner der 14 linken Knoten trifft einen rechten Knoten. Auch in umgekehrter Richtung sind es null von 26.",
+  "limit": "Ausschnitt nach Bildsichtung ausgewählt. Parallele Linien können auch bei Versatz gut treffen. Eine fehlende Zuordnung kann durch Blickrichtung, Lagefehler oder Segmentierung entstehen.",
+  "nextTest": "Die Kreuzungen vor dem nächsten Bildvergleich von Hand markieren. Versatz an getrennten Landmarken schätzen, dann die Lage der zurückgehaltenen Knoten ohne Nachjustierung vergleichen."
+}

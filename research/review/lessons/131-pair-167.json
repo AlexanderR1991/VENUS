@@ -1,0 +1,10 @@
+{
+  "id": "131-pair-167",
+  "window": "V260-167",
+  "channel": "network",
+  "source": "research/review/runs/B260-160-3361b4008074b2fa.json",
+  "control": "research/survey/B260-160-transfer.json",
+  "note": "Das einzige benachbarte Paar im Streifen umfasst rechts 108 und 68 Innenpixel. Ohne Überbrückung von Ein-Pixel-Lücken stimmen die beiden Innenflächen zu 61,0 und 38,4 Prozent mit derselben größeren Fläche überein. Damit entfällt die Trennung. Links fehlt jede geschlossene Fläche im Fenster.",
+  "limit": "Der Vergleich betrifft extrahierte Konturen ab 48 Innenpixeln auf festem Raster. Im gesamten Streifen erreichen fünf von 24 Flächen die vorab gesetzte Überlappung ohne Lückenschluss. Keine erreicht sie im Gegenblick.",
+  "nextTest": "Bei der nächsten Suche zusätzlich prüfen, ob eine gemeinsame Grenze zwei Regionen dauerhaft trennt oder ob der Lückenschluss eine einzige größere Fläche teilt."
+}

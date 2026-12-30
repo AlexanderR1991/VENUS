@@ -47,7 +47,11 @@ def emit(key,raw):
 def evidence(path):
     emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
 
+planned=grid.SURVEY/(job+'-plan.md')
+assert planned.read_bytes()==(extra/'research/survey'/(job+'-plan.md')).read_bytes()
+planned.unlink()
 command('tools.survey','check')
+shutil.copyfile(extra/'research/survey'/(job+'-plan.md'),planned)
 plan=json.loads(command('tools.survey','next'))
 print('PLAN',plan['job'],plan.get('action'),plan.get('run'),flush=True)
 assert plan['job']==job and plan.get('run')=='python -m tools.survey work --id B079-016 --download --jobs 2'

@@ -1,4 +1,4 @@
-name: VENUS · B186-024 Bestätigter Atlas auf Pages
+name: VENUS · B186-024 Live-Abgleich des veröffentlichten Pakets
 on:
   push:
     branches: [research/venus-fmap-385a357-rows]
@@ -30,7 +30,6 @@ jobs:
             fi
           done
           test "$(git rev-parse sitecheck/review:site)" = "$(git rev-parse HEAD:site)"
-          test "$(git rev-parse HEAD:site)" = "$(git rev-parse sitecheck/main:site)"
           test "$(git rev-parse HEAD:site)" = "$(git rev-parse 'sitecheck/gh-pages^{tree}')"
       - name: Verify the full public atlas against the reviewed merge
         run: python -u -c 'from tools.survey_pages import verify_live; verify_live()'

@@ -1141,5 +1141,96 @@
       "en": "Compare the trace with columns on either side in the source image and follow it across the window boundary."
     },
     "input": "19c93bcbc77b691b05cd9f8e090ea7b786c7716ea8af431fd04fa3169b1fe97f"
+  },
+  "visual:0377643f": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Zwei Bündel mit verschiedenen Richtungen stoßen an einer schrägen Grenze aneinander. Der Knick leuchtet im Rechtsblick besonders stark. Mehrere Scharen von Bruchkanten können dieses Muster bilden.",
+      "en": "Two sets of differently oriented ridges meet at an oblique boundary. The bend is particularly bright in the right look. Several sets of fractures could form this pattern."
+    },
+    "test": {
+      "de": "Die Linien auf jeder Seite des Knicks unabhängig verlängern und die vorhergesagten Schnittpunkte im anderen Blick prüfen.",
+      "en": "Extend the traces on either side of the bend separately and test the predicted intersections in the other look."
+    },
+    "input": "1e4b418a1cc80c087942c75fa4eb3c1b64e4365a2cbb6ba9056b311bd7c18e3c"
+  },
+  "visual:562f3ab3": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die zwei hellen Striche an der Stufe sind im anderen Blick kaum zu trennen. Die breite dunkle Flanke trägt ebenfalls zur Korrelation bei. Eine einzelne geknickte Stufe bleibt eine gute Erklärung.",
+      "en": "The two bright strokes at the scarp are hard to separate in the other look. The broad dark flank also contributes to correlation. A single bent scarp remains plausible."
+    },
+    "test": {
+      "de": "Den breiten Saum auf beiden Seiten ausblenden und die Abstände der dünnen Linien erneut vergleichen.",
+      "en": "Mask the broad edge in both looks and compare the spacing of the thin lines again."
+    },
+    "input": "b72b206adf4a911f1a46fb4a68afbbe496eb08e07edbbbd28182ab4d5c69dde0"
+  },
+  "visual:791b908e": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Im schmalen dunklen Ausläufer wechseln die hellen Einschlüsse mit der Blickrichtung. Kleine geneigte Flanken können innerhalb einer breiten Senke helle Ränder erzeugen. Das Relief bleibt offen.",
+      "en": "The bright inclusions in the narrow dark extension change with the viewing direction. Small tilted slopes in a broad trough could produce bright edges. Relief remains uncertain."
+    },
+    "test": {
+      "de": "Querprofile am schmalen Ende mit den um 96 Pixel versetzten Nachbarprofilen vergleichen.",
+      "en": "Compare profiles across the narrow tip with neighbouring profiles offset by 96 pixels."
+    },
+    "input": "857fe066c22482e1b67bf33fbd3e162f958269264298df9988b09479f30ca819"
+  },
+  "visual:9f364d0c": {
+    "geology": "against",
+    "place": "against",
+    "geo": {
+      "de": "Am hellen Knoten des Linksblicks sind im Rechtsblick dunkle, versetzte Ränder zu sehen. Kreuzende Rippen mit wechselnden hellen Flanken erklären den Wechsel.",
+      "en": "The bright left-look junction becomes a set of offset dark margins in the right look. Crossing ridges with alternating bright flanks explain the reversal."
+    },
+    "test": {
+      "de": "Aus den vier äußeren Ästen den Schnittpunkt für beide Bilder vorhersagen und erst dann die Bildmitte aufdecken.",
+      "en": "Predict the intersection from the four outer branches in each image before revealing the centre."
+    },
+    "input": "a50538629e11d3e3cbb6e00929f2f0af797605470975dba57b0d0f24072b89c3"
+  },
+  "visual:afcfbd15": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Die dunkle Stelle läuft im Gegenblick nach links aus. Die rundlichen Ausbuchtungen bleiben nur in einem Blick klar umrissen. Eine gekrümmte Flanke kann die Helligkeitsverteilung beeinflussen.",
+      "en": "The dark feature extends to the left in the opposite look. The rounded lobes have sharp outlines in only one view. A curved slope could influence the brightness distribution."
+    },
+    "test": {
+      "de": "Den dunkelsten Abschnitt und die beiden Randpositionen an denselben Profilen in beiden Blicken getrennt markieren.",
+      "en": "Mark the darkest section and both edges separately along the same profiles in each look."
+    },
+    "input": "d23d3c4df8d688ce1a459ce0513709ac11d4464cd1083ec8359f3848a9451f77"
+  },
+  "visual:bf952718": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Das schmale Ende der dunklen Bahn ist in beiden Blicken vorhanden. Die hellen Ränder verschieben sich. Ein abfallender Hang ist möglich. Das schwarze Viereck liegt außerhalb der Bahn.",
+      "en": "The narrow end of the dark band persists in both views. The bright margins shift. A sloping surface is possible. The black quadrilateral lies outside this band."
+    },
+    "test": {
+      "de": "Die Grauwerte entlang der Bahn und an benachbarten Hängen mit gleicher Ausrichtung vergleichen. Das Viereck separat anhand der Datenmaske prüfen.",
+      "en": "Compare brightness along the band with nearby slopes of similar orientation. Test the quadrilateral separately against the data mask."
+    },
+    "input": "ff5e0ae17591fcf51c3b19a0c74226c8a5610f9a382d46b448c0e42d46470a7c"
+  },
+  "visual:ff4d1603": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "An der langen, leicht gebogenen Geländestufe liegen zwei dunkle Abschnitte mit einem hellen Vorsprung dazwischen. Die Form einer unterbrochenen Stufe passt zu beiden Blicken.",
+      "en": "Two dark segments flank a bright spur along a long, gently curved edge. An interrupted scarp fits both views."
+    },
+    "test": {
+      "de": "Die Lage des breiten Absatzes ohne den hellen Sporn bestimmen und mit dem Verlauf der dünnen Querlinien vergleichen.",
+      "en": "Locate the broad step without the bright spur and compare it with the course of the thin transverse lines."
+    },
+    "input": "d2cd3bc79fafbe89177fa461178afb21e2b971a281c226fa42b7a48a16f65aa3"
   }
 }

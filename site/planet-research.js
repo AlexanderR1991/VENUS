@@ -312,6 +312,57 @@ function researchRecords(data, lang, images, hydro) {
           a.append(image);
           box.append(a);
         }
+        if (/^V187-(?:29[6-9]|30[0-3])$/.test(id)) {
+          if (id === "V187-302") {
+            const panel = node("div"), link = southernImage("refine", 600, 300, t(
+              "Schablone an derselben Stelle, zuerst von rechts und dann von links gesehen.",
+              "The same location in the right and then the left look."), "B187-296");
+            panel.className = "relief-template";
+            panel.append(node("strong", t("Dasselbe Quadrat aus zwei Richtungen", "One square from two directions")),
+              node("p", t("Im Rechtsblick erreicht das 3 km breite Quadrat 0,628. Mit unveränderter Lage und Drehung bleiben links nur 0,012. Die Schwelle liegt bei 0,65.",
+                "The 3 km square scores 0.628 in the right look. At the same position and angle the left score is just 0.012. The threshold is 0.65.")), link);
+            sampleOverlay(panel, link, t("Beide Schablonen zeigen", "Show both templates"),
+              [[149.6,149.6,40,63.942],[449.6,149.6,40,63.942]]);
+            panel.append(links(["survey/B187-296-refine.json", t("Alle Varianten", "All trials")]));
+            box.append(panel);
+          }
+          if (id === "V187-303") {
+            const panel = node("div"), link = southernImage("side", 600, 300, t(
+              "Zweigeteilte Helligkeit zwischen schmalen Rippen in zwei Blickrichtungen.",
+              "Contrasting brightness between narrow ridges in two viewing directions."), "B187-296");
+            panel.className = "relief-side";
+            panel.append(node("strong", t("Warum 0,652 nicht genügt", "Why 0.652 falls short")),
+              node("p", t("Der Zusatztest findet zwei benachbarte helle Seiten. Für vier Flächen müsste auch die zweite Diagonale deutlich sein. Sie erreicht nur 0,33 von geforderten 0,75. Im Gegenblick sinkt der Formwert auf null.",
+                "The extra test picks up two adjacent bright sides. To distinguish four faces it also needs a clear second diagonal. That check scores 0.33 against a requirement of 0.75. The opposite shape score is zero.")), link);
+            sampleOverlay(panel, link, t("Quadrat zeigen", "Show square"), [[150.116,150.208,23.792,101.88],[450.116,150.208,23.792,101.88]]);
+            panel.append(links(["survey/B187-296-rotation.json", t("27 Lagen im Vergleich", "Compare 27 poses")]));
+            box.append(panel);
+          }
+          if (id === "V187-297") {
+            const link = southernImage("core", 600, 300, t(
+              "Stärkster gemeinsamer Helligkeitsunterschied des festen Rasters. Links und rechts derselbe Ort.",
+              "Highest paired contrast on the fixed grid. Both views show the same place."), "B187-296");
+            box.append(node("strong", t("Wie hell ist die Mitte?", "How bright is the centre?")), link,
+              node("p", t("Bei 1.957 vollständig gemessenen Bildpaaren erreicht kein Kern in beiden Blicken den festgelegten Abstand von 18 Grauwertstufen zum Ring. Hier liegt der höchste gemeinsame Wert bei 10,65. In beiden Bildern ist ein Teil des Rings heller als die Mitte.", "Of 1,957 fully measured pairs, no centre clears the required 18 grey levels above the ring in both looks. The highest shared difference is 10.65 here. Part of the ring is brighter than the centre in each view.")),
+              node("p", t("Türkis markiert 900 m Radius. Die gestrichelten Kreise begrenzen den Vergleichsring. Die Bilder sind einzeln aufgehellt. Gemessen wird vor der Darstellung.",
+                "Turquoise marks a radius of 900 m. The dashed circles enclose the comparison ring. Each image is stretched separately for display. Measurements use the original values."), "quiet"));
+            const {svg, overlay} = comparisonLayer(box, link, t("Messkreise anzeigen", "Show measuring circles"));
+            for (const x of [150.5,450.5]) {
+              for (const radius of [12,24,32]) {
+                const circle = svg("circle");
+                circle.setAttribute("cx", x);
+                circle.setAttribute("cy", 32.5);
+                circle.setAttribute("r", radius);
+                circle.setAttribute("stroke", radius === 12 ? "var(--aqua)" : "white");
+                if (radius !== 12) circle.setAttribute("stroke-dasharray", "4 2");
+                overlay.append(circle);
+              }
+            }
+          }
+          box.append(links(["survey/B187-296.md", t("Bericht zum Relief", "Relief report (German)")],
+            ["survey/B187-296-cross.json", t("Kreise und Vergleichsfelder", "Circles and control fields")],
+            ["survey/B187-296-transfer.json", t("Feste Richtungen", "Fixed directions")]));
+        }
         if (/^V233-1(?:3[6-9]|4[0-3])$/.test(id)) {
           if (id === "V233-136") {
             const link = southernImage("refine", 600, 300, t(
@@ -353,7 +404,8 @@ function researchRecords(data, lang, images, hydro) {
             box.append(node("strong", t("Ein heller Fleck in beiden Bildern", "A bright spot in both images")), link,
               node("p", t("Vergleiche den Fleck in der Bildmitte mit seiner Umgebung. In beiden Blicken hebt er sich stärker ab als alle acht Nachbarproben. Das gilt bei drei Radien von 0,6 bis 1,8 km. Die scheinbar gerade Unterkante verändert sich mit der Blickrichtung.",
                 "Compare the spot near the centre with its surroundings. In both looks it stands out more than all eight nearby samples at three radii from 0.6 to 1.8 km. The apparently straight lower edge changes with the viewing direction.")),
-              links(["survey/B233-136-track.json", t("Kontrast nachmessen", "Check the contrast")]));
+              links(["survey/B233-136-track.json", t("Kontrast nachmessen", "Check the contrast")],
+                ["survey/B233-136-third.md", t("Dritte Lesung und 562 Vergleiche", "Third reading and 562 comparisons (German)")]));
           }
           waterComparison(box, id);
           box.append(links(["survey/B233-136.md", t("Bericht zum Südprofil", "Southern strip report (German)")],
@@ -1151,6 +1203,7 @@ function researchRecords(data, lang, images, hydro) {
     const title = row.window+" · "+look;
     const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note,
       row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : "",
+      row.source.includes("/B187-296-") ? t("B187-296 Relief", "B187-296 relief") : "",
       profileMarks[row.id] ? t("B233-136 Wasser Land Modellküste", "B233-136 water land model coast") : "",
       southMarks[row.id] ? t("B219-160 Wasser Land Modellküste", "B219-160 water land model coast") : ""].join(" ");
     add("visual", row, title, keywords, box => {
@@ -1178,6 +1231,12 @@ function researchRecords(data, lang, images, hydro) {
         if (southMarks[row.id]) southernProfile(box, row);
         if (row.id === "9d1230cb") unitkak(box, link);
         if (row.id === "7d9c12c4") track025(box);
+        if (row.id === "bf952718") {
+          box.append(node("strong", t("Datenlücke oder dunkler Boden?", "Dark ground or a data gap?")),
+            node("p", t("Die schwarze Fläche liegt abseits der markierten Rinne. Im Linksblick fehlen 32.143 zusammenhängende Messwerte. Rechts sind alle 32.143 Stellen abgedeckt. Die Ursache der Datenlücke bleibt offen.", "The black area is separate from the marked trough. It is a data gap of 32,143 connected pixels in the left look. All 32,143 positions have data in the right look. The cause remains unknown.")),
+            southernImage("gap", 600, 300, t("Das schwarze Viereck im Linksblick und derselbe Ort im Rechtsblick.",
+              "The black quadrilateral in the left look and the same area in the right look."), "B187-296"));
+        }
         const arc = arcTests[row.id];
         if (arc) {
           sampleOverlay(box, link, t("Randpunkte anzeigen", "Show rim samples"),
@@ -1211,6 +1270,12 @@ function researchRecords(data, lang, images, hydro) {
         ringDetail(box, row, smallRings[row.id]);
         refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
       }
+      if (row.source === "review/runs/visual/B187-296-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B187-296.md", t("Bericht zum Relief", "Relief report (German)")],
+          ["survey/B187-296-offsets.json", t("Stereo und Kraterabgleich", "Stereo and crater checks")],
+          ["survey/B187-296-cross.json", t("Kreise und Vergleichsfelder", "Circles and control fields")]);
+        if (row.id === "bf952718") refs.push(["survey/B187-296-marks.json", t("Gültige Bildpunkte", "Valid pixels")]);
+      }
       if (row.source === "review/runs/visual/B079-024-eb38a0bf35b6cd13.json") {
         refs.push(["survey/B079-024.md", t("Bericht zur schmalen Spur", "Thin trace report (German)")],
           ["survey/B079-024-offsets.json", t("Gegenproben", "Controls")]);
@@ -1229,13 +1294,20 @@ function researchRecords(data, lang, images, hydro) {
           ["survey/B233-136-scale.json", t("Alle 71 Pegelstufen", "All 71 slider settings")],
           ["survey/B233-136-offsets.json", t("Beide Bildlesungen", "Both readings")]);
       }
-      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
       if (patchBatch) {
         const patches = {
           "2afb3696": "192.384",
           "0ac11bdb": "768.384",
           "98e34ed6": "768.0",
           "a81aa677": "192.192",
+          "ff4d1603": "0.0",
+          "562f3ab3": "0.384",
+          "bf952718": "768.384",
+          "791b908e": "192.0",
+          "9f364d0c": "1152.0",
+          "afcfbd15": "384.384",
+          "0377643f": "0.0",
           "e19dc37d": "0.384",
           "0b8a6105": "768.384",
           "7f2cc45d": "1152.384",

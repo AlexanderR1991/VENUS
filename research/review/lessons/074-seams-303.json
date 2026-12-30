@@ -1,0 +1,10 @@
+{
+  "id": "074-seams-303",
+  "window": "V187-303",
+  "channel": "sidelook",
+  "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+  "control": "research/survey/B187-296-rotation.json",
+  "note": "Der Zusatztest für zwei benachbarte helle Seiten erreicht in V187-303 rechts 0,65203. Die schwächere Nebendiagonale bleibt mit 0,33333 weit unter 0,75. Links ergibt dieselbe Schablone 0.",
+  "limit": "Ein diagonal zweigeteilter Helligkeitsverlauf allein genügt nicht für vier unterscheidbare Flächen. Das Maximum wurde aus vielen Lagen ausgewählt.",
+  "nextTest": "Für weitere lose Maxima vorab dieselben 27 Lagen in beiden Blicken prüfen. Die Lagen mit ausreichender zweiter Diagonale getrennt von jenen mit hohem Formwert zählen."
+}

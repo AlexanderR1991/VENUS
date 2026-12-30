@@ -129,3 +129,9 @@ Bei den [Rippenenden](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV2
 Der [kleine helle Fleck](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV233-138&view=1&layers=pyramid&pegel=310&centre=-43.45222,28.348696#radar) wurde in beiden Lesungen gesehen, aber erst in der zweiten hervorgehoben. An beiden Marken der zweiten Lesung ist sein Kern gegenüber der Umgebung kontrastreicher als acht Vergleichsproben, und zwar bei allen drei Radien in beiden Blicken. Der gerade untere Rand bleibt fraglich. [Bildvergleich und Kontrollen](../survey/B233-136.md)
 
 Im [Höhenprofil](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A0ac11bdb&view=1&layers=visual&pegel=310&centre=-43.52217,29.301244#radar) markiert der Kreis eine grobe GTDR-Zelle. Abweichende Farben beim Bewegen des Reglers sind eine Modellrechnung. Die zugehörigen Radarpixel ändern sich dabei nicht.
+
+## B187-296 · Was bedeutet Schwarz?
+
+Öffne die [dunkle Rinne in V187-297](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Abf952718&view=1&layers=visual&centre=-18.099831,161.367685#radar). Folge zuerst ihrem Verlauf im Bildpaar. Im zweiten Ausschnitt weiter unten siehst du ein scharf begrenztes schwarzes Viereck. Es liegt außerhalb der Marke. Im Linksblick fehlen in dieser Fläche 32.143 zusammenhängende Werte. Der Rechtsblick deckt alle 32.143 Stellen ab. Vergleiche bei ähnlichen Fällen zuerst die [Gültigkeitsmaske](../survey/B187-296-marks.json) mit der Helligkeit.
+
+Beim [hellen Knoten in V187-301](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A9f364d0c&view=1&layers=visual&centre=-18.128238,166.478352#radar) gibt es in beiden Blicken Werte. Decke die Mitte ab und verlängere die vier äußeren Äste gedanklich. Wo treffen sie sich? [Gegenprobe und Grenzen des Vergleichs](../survey/B187-296.md)

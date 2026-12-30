@@ -1,0 +1,10 @@
+{
+  "id": "075-core-138",
+  "window": "V233-138",
+  "channel": "visual",
+  "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+  "control": "research/survey/B187-296-cross.json",
+  "note": "In der dritten Lesung von B233-136 übertrifft der Fleck in V233-138 an beiden Marken je 562 Vergleichsfelder. Für den Übertrag nach B187-296 wurden die 18 DN Kernkontrast, der Außenring und das Raster vor der neuen Sichtung festgelegt.",
+  "limit": "Die alten Marken stammen aus denselben Bildern. Ein fester Rastermittelpunkt kann eine kompakte Stelle verfehlen. Die Gegenprobe ist auf vollständig abgedeckte Teilflächen beschränkt.",
+  "nextTest": "Beim nächsten Vergleich die Trefferquote eines festen Rasters an den bekannten Marken prüfen. Anschließend die Wiederfindung mit vorab festgelegten Rasterverschiebungen ausweisen und alle geprüften Orte mitzählen."
+}

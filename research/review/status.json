@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 176,
-  "questionsSHA256": "5258468eb84173f037d5aa4f934e571cb963a2ef147194cd384a919d200815c1",
+  "questionCount": 181,
+  "questionsSHA256": "43786f8c3f4eeef88f8b7f4fdb3b7e1873b95995f983990c58e497af74df4ded",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 260,
-    "views": 390,
-    "pairedTests": 1071307,
+    "windows": 268,
+    "views": 406,
+    "pairedTests": 1160518,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 153,
-    "reverseNine": 6,
-    "reverseMissing": 65,
+    "nine": 155,
+    "reverseNine": 7,
+    "reverseMissing": 66,
     "localRepeat": 1,
-    "standardTests": 1347076,
-    "standardHits": 3,
+    "standardTests": 1439713,
+    "standardHits": 4,
     "gridHits": 0,
-    "refineHits": 7,
-    "moduleTests": 51466402,
+    "refineHits": 10,
+    "moduleTests": 55229922,
     "moduleHits": 1,
-    "localPoses": 1762878,
-    "sideTests": 63636,
-    "fields": 3071,
-    "valid": 2671,
-    "eligible": 1160,
+    "localPoses": 1958979,
+    "sideTests": 68380,
+    "fields": 3199,
+    "valid": 2791,
+    "eligible": 1185,
     "reverseJoint0to9": [
       54,
       12,
@@ -62,26 +62,26 @@
       2,
       2,
       0,
-      6
+      7
     ],
     "contours": {
       "arc": {
-        "tested": 13719437,
-        "available": 242,
+        "tested": 14296578,
+        "available": 257,
         "positive": 0
       },
       "dark": {
-        "tested": 13719437,
-        "available": 245,
+        "tested": 14296578,
+        "available": 260,
         "positive": 16
       },
       "junction": {
-        "tested": 13719437,
-        "available": 239,
+        "tested": 14296578,
+        "available": 253,
         "positive": 0
       }
     },
-    "reverseNineFields": 5
+    "reverseNineFields": 6
   },
   "runs": [
     {
@@ -1010,6 +1010,64 @@
           }
         },
         "reverseNineFields": 0
+      }
+    },
+    {
+      "job": "B161-232",
+      "source": "research/review/runs/B161-232-3361b4008074b2fa.json",
+      "digest": "7d153ce08e570d58255b070e23540c0c2b313d0759bae46feb4bd45ced4740b2",
+      "summary": {
+        "windows": 8,
+        "views": 16,
+        "pairedTests": 89211,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 2,
+        "reverseNine": 1,
+        "reverseMissing": 1,
+        "localRepeat": 0,
+        "standardTests": 92637,
+        "standardHits": 1,
+        "gridHits": 0,
+        "refineHits": 3,
+        "moduleTests": 3763520,
+        "moduleHits": 0,
+        "localPoses": 196101,
+        "sideTests": 4744,
+        "fields": 128,
+        "valid": 120,
+        "eligible": 25,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "contours": {
+          "arc": {
+            "tested": 577141,
+            "available": 15,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 577141,
+            "available": 15,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 577141,
+            "available": 14,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 1
       }
     },
     {
@@ -2297,20 +2355,60 @@
       "note": "Drei der 54 Schablonen im stärksten Umfeld liefern denselben höchsten Wert 0,58621. Zwei Mittelpunkte liegen 60 m auseinander. Die Seiten messen 20 oder 21,5 Pixel. Keine Variante erreicht 0,65.",
       "limit": "Die Schablonen teilen Pixel. Ein Gleichstand kann durch diskrete Kantenzählung entstehen. Für den gewählten Platz fehlen alle 1.892 Stereowerte.",
       "nextTest": "Im nächsten Paket für alle Feinmaxima vor dem Vergleich die Zahl exakt gleich guter Schablonen, deren unterschiedliche Mittelpunkte und die Spannweite der Seiten zählen. Erst danach die gerundeten Werte vergleichen."
+    },
+    {
+      "id": "095-transfer-237",
+      "window": "V161-237",
+      "channel": "directions",
+      "source": "research/review/runs/B161-232-3361b4008074b2fa.json",
+      "control": "research/survey/B161-232-cross.json",
+      "note": "Zwei halb überlappende Felder enthalten dieselben 2.304 Detailpixel. Überträgt man vom südlichen zum nördlichen Feld nur die Winkel oder nur die Abstände, bestehen jeweils neun von neun Ausschnitten und beide Filter. Gemeinsam übertragen bestehen null von neun. Auch die gespiegelte Änderung um −5 und −8 Pixel besteht neun von neun.",
+      "limit": "Die Richtung der Abstandsänderung ist in diesem Feld nicht eindeutig. In Gegenrichtung läge der zweite Spiegelabstand bei 87 Pixeln und damit außerhalb des Suchbereichs. Keines der sieben Paare mit getrennten Details besteht einen vollständigen Transfer.",
+      "nextTest": "Im nächsten Paket pro Zielfeld die Abstände jeder Achse einzeln in beide Richtungen verändern. Erst danach die gepaarte Änderung prüfen und gemeinsame Pixel getrennt zählen."
+    },
+    {
+      "id": "096-tie-232",
+      "window": "V161-232",
+      "channel": "shapes",
+      "source": "research/review/runs/B161-232-3361b4008074b2fa.json",
+      "control": "research/survey/B161-232-refine.json",
+      "note": "Im Linksblick erreichen fünf Feinlagen an fünf Mittelpunkten exakt denselben Höchstwert von gerundet 0,58621. Vier Mittelpunkte liegen dicht beieinander, einer rund 18 km entfernt. Die Seiten spannen 7,5 Pixel auf. In allen 16 Ansichten ändert das Runden auf fünf Stellen die Menge der Höchstlagen nicht.",
+      "limit": "Alle fünf Werte bleiben unter 0,65. Mehrere gleich gute Mittelpunkte können im selben Suchumfeld liegen. Der im Register ausgewählte Ort ist nicht der einzige mit diesem Wert.",
+      "nextTest": "Vor der nächsten Suche für alle exakten Gleichstände das Ausgangsumfeld sichern. Entfernungen zur Blindmarke einmal zur ausgewählten und einmal zu allen gleich guten Lagen ausweisen."
+    },
+    {
+      "id": "097-crop-232",
+      "window": "V161-232",
+      "channel": "directions",
+      "source": "research/review/runs/B161-232-3361b4008074b2fa.json",
+      "control": "research/survey/B161-232-transfer.json",
+      "note": "Links und rechts bestehen in B1 dieselben Richtungen alle neun Teilprüfungen und beide Gesamtfilter. In einer nachträglichen Reihe von 81 gemeinsam verschobenen Feldern gelingt das nur am ursprünglichen Ort. Schon 24 Pixel nach rechts sinkt der Rechtsblick auf sieben von neun, 24 nach oben auf acht von neun.",
+      "limit": "Die Felder überlappen sich. Wir wählten den Ort nach dem Treffer aus und konnten vom Rand aus nur nach rechts und oben verschieben. Auch eine sichtbare Helligkeitsstufe im Rechtsblick kann mitwirken.",
+      "nextTest": "Vorab alle doppelt bestandenen Felder und ihre unmittelbaren Nachbarn festlegen. Dieselben Achsen an allen gültigen Verschiebungen um 24 Pixel prüfen und Bildnähte separat erfassen."
+    },
+    {
+      "id": "098-overlap-236",
+      "window": "V161-236",
+      "channel": "visual",
+      "source": "research/review/runs/B161-232-3361b4008074b2fa.json",
+      "control": "research/survey/B161-232-readings.json",
+      "note": "Bei sieben gemeinsamen Alarmen überdecken sich drei Messfeldpaare. Das größte gemeinsame Feld gehört zu zwei unterschiedlichen Urteilen in V161-236. Die Zentren liegen 474 m auseinander und 3.717 von 4.225 Pixeln sind beiden gemeinsam.",
+      "limit": "Beide Lesungen nutzen dieselben Bilder. Gemeinsame Pixel zeigen die räumliche Übereinstimmung. Sie entscheiden weder über die Bedeutung des Knicks noch über seine Ursache.",
+      "nextTest": "Vor der nächsten Lesung getrennt festlegen, ob ein markantes Merkmal wiedererkannt wird und ob es eine Nachprüfung verdient. Erst danach die Überdeckungen auswerten."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 260,
-      "views": 390,
-      "comparisons": 244,
-      "alerts": 103,
-      "alertWindows": 92,
-      "patches": 2702,
+      "windows": 268,
+      "views": 406,
+      "comparisons": 259,
+      "alerts": 112,
+      "alertWindows": 98,
+      "patches": 2822,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "5714c2ad07a92d4fede4db0cd19f072d04aa5438d2df0bca297a356bee1d9503"
+    "sha256": "229515ce2f5a182fb4e8042f5b5007f7c17fb63523c78624427aedf9231dbf33"
   }
 }

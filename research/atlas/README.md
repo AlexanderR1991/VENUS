@@ -9,7 +9,7 @@ Die Ebene **Wichtige Befunde** ist anfangs sichtbar. Der [Kartenexport](../../to
 
 Eine Null ist ein Messwert. Ein fehlender Gegenwert bleibt offen. Eine punktuelle Nachprüfung eines Einzelbilds erlaubt keine Rangliste aller Paare.
 
-Den bisher höchsten Paarwert der Standardsuche erreicht [V078-199](../survey/B078-192.md) mit 0,47785. Die Schwelle liegt bei 0,65. Im folgenden Beispiel A10 lässt sich gut sehen, wie sich die Lage beim Wechsel vom Einzelbild zum Paar verändert.
+Den bisher höchsten Paarwert der Standardsuche erreicht [V161-232](../survey/B161-232.md) mit 0,49124. Die Schwelle liegt bei 0,65. Im folgenden Beispiel A10 lässt sich gut sehen, wie sich die Lage beim Wechsel vom Einzelbild zum Paar verändert.
 
 ## Beispiel A10 bei Artemis
 
@@ -28,18 +28,18 @@ Im Explorer lässt sich unter den weiteren Ebenen **Frühere Messreihen** zuscha
 
 ## Welche Fläche lässt sich prüfen?
 
-Die 260 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 1.676.602 km² gültige Eingangsfläche. Für 232 Fenster wurden beide Richtungen angefordert. Der Rechtsblick fehlt in V078-168 und V078-169, in den 42 Fenstern von V078-206 bis V078-247, in den 32 Fenstern von V079-000 bis V079-031, in V151-320 bis V151-327, V194-104 bis V194-111 sowie in V219-160 bis V219-167, V233-140 bis V233-143 und V209-104 bis V209-111. In den übrigen 120 Fenstern liegen rund 708.149 km² mit gültigen Messwerten in beiden Ansichten.
+Die 268 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 1.729.686 km² gültige Eingangsfläche. Für 240 Fenster wurden beide Richtungen angefordert. Der Rechtsblick fehlt in V078-168 und V078-169, in den 42 Fenstern von V078-206 bis V078-247, in den 32 Fenstern von V079-000 bis V079-031, in V151-320 bis V151-327, V194-104 bis V194-111 sowie in V219-160 bis V219-167, V233-140 bis V233-143 und V209-104 bis V209-111. In den übrigen 128 Fenstern liegen rund 756.577 km² mit gültigen Messwerten in beiden Ansichten.
 
-Für einzelne Prüfstellen gibt es ergänzende Stereowerte in [B078-208](../survey/B078-208.md), [B078-216](../survey/B078-216.md), [B078-224](../survey/B078-224.md) und [B078-232](../survey/B078-232.md). In [B078-240](../survey/B078-240.md) fehlen gültige Stereovergleiche an allen acht Standardmaxima. In [B079-000](../survey/B079-000.md), [B079-008](../survey/B079-008.md), [B079-016](../survey/B079-016.md), [B219-160](../survey/B219-160.md) und [B079-024](../survey/B079-024.md) fehlen gültige Stereodaten in allen fünf Streifen. Auch [B233-136](../survey/B233-136.md) hat keine Stereodaten. Die vier teilweise verfügbaren Rechtsblicke stammen aus dem separaten FMAP-Rechtsmosaik. In [B187-296](../survey/B187-296.md) lassen sich vier der acht Standardmaxima des Linksblicks im Stereomosaik prüfen. An den sieben Sichtmarken fehlen dagegen alle Stereowerte im Messfeld. In [B151-320](../survey/B151-320.md) fehlt Stereo an den acht Standardmaxima, das abweichende Feinmaximum in V151-321 ist vollständig abgedeckt. [Suchregister](../survey/)
+Für einzelne Prüfstellen gibt es ergänzende Stereowerte in [B078-208](../survey/B078-208.md), [B078-216](../survey/B078-216.md), [B078-224](../survey/B078-224.md) und [B078-232](../survey/B078-232.md). In [B078-240](../survey/B078-240.md) fehlen gültige Stereovergleiche an allen acht Standardmaxima. In [B079-000](../survey/B079-000.md), [B079-008](../survey/B079-008.md), [B079-016](../survey/B079-016.md), [B219-160](../survey/B219-160.md) und [B079-024](../survey/B079-024.md) fehlen gültige Stereodaten in allen fünf Streifen. Auch [B233-136](../survey/B233-136.md) hat keine Stereodaten. Die vier teilweise verfügbaren Rechtsblicke stammen aus dem separaten FMAP-Rechtsmosaik. In [B187-296](../survey/B187-296.md) lassen sich vier der acht Standardmaxima des Linksblicks im Stereomosaik prüfen. An den sieben Sichtmarken fehlen dagegen alle Stereowerte im Messfeld. In [B151-320](../survey/B151-320.md) fehlt Stereo an den acht Standardmaxima, das abweichende Feinmaximum in V151-321 ist vollständig abgedeckt. In [B161-232](../survey/B161-232.md) sind zwölf der 16 lokalen Feinmaxima im Stereomosaik prüfbar. [Suchregister](../survey/)
 
 Die Pyramidensuche braucht einen vollständigen Rand um den Mittelpunkt. Für eine Schablone mit Seitenlänge `d` in Pixeln verlangt die [Prüfung](../../tools/pyramid_layers.py) einen Radius von `0,93 × d + 2` Pixeln. Für ganzzahlige Pixelzentren runden wir den Radius auf und ziehen diesen Rand an jeder Seite ab.
 
 | Seite | Rand je Seite | Mögliche Zentren, höchstens | Davon beidseitig, höchstens |
 | ---: | ---: | ---: | ---: |
-| 1,5 km | 21 px | 1.354.383 km² | 638.808 km² |
-| 3 km | 40 px | 1.250.550 km² | 598.719 km² |
-| 6 km | 77 px | 1.058.884 km² | 517.323 km² |
-| 12 km | 151 px | 714.885 km² | 355.776 km² |
+| 1,5 km | 21 px | 1.593.634 km² | 716.573 km² |
+| 3 km | 40 px | 1.473.146 km² | 673.686 km² |
+| 6 km | 77 px | 1.248.794 km² | 587.120 km² |
+| 12 km | 151 px | 844.270 km² | 407.147 km² |
 
 Die Werte sind geometrische Obergrenzen für Rasterzentren bei getrennter Auswertung der Fenster. Pro Fenster nehmen wir die kleinere Anzahl aus verbleibenden inneren Zellen und gültigen Zellen. Für beide Richtungen zählen nur gemeinsam gültige Zellen. Jede Zelle steht näherungsweise für 75 × 75 Meter. Die Lage interner Datenlücken ist in den Zählern unbekannt. Auch ihre Umgebung kann für die Prüfung entfallen. Der Detektor schlägt nur einen Teil aller denkbaren Positionen vor. Die Tabelle gibt weder die tatsächlich getestete Fläche noch eine Entdeckungsrate an.
 

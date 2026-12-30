@@ -1,0 +1,10 @@
+{
+  "id": "098-overlap-236",
+  "window": "V161-236",
+  "channel": "visual",
+  "source": "research/review/runs/B161-232-3361b4008074b2fa.json",
+  "control": "research/survey/B161-232-readings.json",
+  "note": "Bei sieben gemeinsamen Alarmen überdecken sich drei Messfeldpaare. Das größte gemeinsame Feld gehört zu zwei unterschiedlichen Urteilen in V161-236. Die Zentren liegen 474 m auseinander und 3.717 von 4.225 Pixeln sind beiden gemeinsam.",
+  "limit": "Beide Lesungen nutzen dieselben Bilder. Gemeinsame Pixel zeigen die räumliche Übereinstimmung. Sie entscheiden weder über die Bedeutung des Knicks noch über seine Ursache.",
+  "nextTest": "Vor der nächsten Lesung getrennt festlegen, ob ein markantes Merkmal wiedererkannt wird und ob es eine Nachprüfung verdient. Erst danach die Überdeckungen auswerten."
+}

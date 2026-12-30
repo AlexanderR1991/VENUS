@@ -1,8 +1,8 @@
 # VENUS · Was wurde wo untersucht?
 
-Am 30. Dezember 2026 umfasst die kombinierte Suche **1.676.602 km² gültige Eingangsfläche**. Das entspricht **0,36439 % der Venusoberfläche**. Davon lassen sich auf 708.149 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
+Am 30. Dezember 2026 umfasst die kombinierte Suche **1.729.686 km² gültige Eingangsfläche**. Das entspricht **0,37593 % der Venusoberfläche**. Davon lassen sich auf 756.577 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
 
-[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [21 Messpakete](runs/)
+[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [22 Messpakete](runs/)
 
 | Stand der Suche | Fenster mit Daten | Gültige Fläche | Vergleiche an gleicher Stelle |
 | --- | ---: | ---: | ---: |
@@ -27,11 +27,13 @@ Am 30. Dezember 2026 umfasst die kombinierte Suche **1.676.602 km² gültige Ein
 | [Mit B205-232](B205-232.md) | 244 | 1.576.758 km² | 989.987 |
 | [Mit B209-104](B209-104.md) | 252 | 1.625.189 km² | 989.987 |
 | [Mit B194-104](B194-104.md) | 260 | 1.676.602 km² | 989.987 |
+| [Mit B161-232](B161-232.md) | 268 | 1.729.686 km² | 1.079.198 |
 
-Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach dem Addieren der gültigen Zellen gerundet. Eine Stelle kann viele Schablonen, Drehungen und Größen erzeugen. Das stärkste Paar der Standardsuche liegt in [V078-199](B078-192.md) mit 0,47785. Bisher führte [Artemis A10](../atlas/) mit 0,44828. Die Schwelle beträgt 0,65. Die Formwerte sind keine Wahrscheinlichkeiten.
+Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach dem Addieren der gültigen Zellen gerundet. Eine Stelle kann viele Schablonen, Drehungen und Größen erzeugen. Das stärkste Paar der Standardsuche liegt in [V161-232](B161-232.md) mit 0,49124. Zuvor lagen [V078-199](B078-192.md) bei 0,47785 und [Artemis A10](../atlas/) bei 0,44828. Die Schwelle beträgt 0,65. Die Formwerte sind keine Wahrscheinlichkeiten.
 
 ## Was die neuen Werkzeuge verändert haben
 
+* **[B161-232 · V161-232 bis V161-239](B161-232.md).** 53.084 km² neu, davon 48.428 km² beidseitig. Drei Formmeldungen in zwei Fenstern scheitern am Gegenblick. In B1 halten zwei Richtungen nur bei einer von 81 überlappenden Feldlagen allen Prüfungen beider Ansichten stand.
 * **[B194-104 · V194-104 bis V194-111](B194-104.md).** 51.413 km² neue Fläche im Linksblick. Beide Lesungen treffen das T in V194-110 bis auf 75 m. Am identischen Punkt in V194-109 gehen die Urteile auseinander. Kein Rechtsblick, kein Stereo. Das [Modellprofil](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A27d6549e&view=1&layers=visual&pegel=310&centre=-22.171184,-54.779372#radar) vergleicht zwei gleich hohe Zellen mit unterschiedlichen Nachbarn.
 * **[B209-104 · V209-104 bis V209-111](B209-104.md).** 48.431 km² neue Fläche, nur im Linksblick. In V209-111 teilen zwei Suchfelder die Hälfte ihrer Pixel. Beim Tausch der beiden Richtungspaare bestehen vier von neun Teilprüfungen in der einen und keine in der anderen Richtung.
 * **[B205-232 · V205-232 bis V205-239](B205-232.md).** 53.084 km² neu im Kontrollgebiet, davon 32.544 km² mit beiden Blicken. In [V205-238](../../site/media/radar/B205-232-fields.svg) wählen zwei Felder dieselbe Rippe. Keines der beiden Richtungspaare besteht auch im Nachbarfeld. Beim [Liniennetz in V205-233](../../site/media/radar/B205-232-grid.svg) erreicht das Stereobild die Kreuzung nicht.
@@ -56,7 +58,7 @@ Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach de
 
 ![Vergleich der sechs Korrelationen und der 25 Nachbarlagen](A19.svg)
 
-In allen 260 Fenstern zusammen melden die Standardsuche drei und die Feinsuche einschließlich dieser drei sieben einseitige Pyramidenformen. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
+In allen 268 Fenstern meldet die Standardsuche vier einseitige Pyramidenformen. Zusammen mit den sechs zusätzlichen Meldungen der Feinsuche sind es zehn. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
 
 ## Erweiterte Nachprüfung
 
@@ -91,7 +93,7 @@ Bei den neuen Paketen gehören Rasterkennung, Prüfsummen der beiden Mosaikbesch
 
 ## Wie die Arbeit verteilt wird
 
-Nach Abschluss aller offenen Schritte kann `python -m tools.visual_priority --planet --count 1` die Arbeit über [48 Regionen verteilen](../review/priority.md). Nach 21 Paketen sind elf Regionen begonnen. 8.692 Pakete sind verfügbar, davon 54 mit möglicher historischer Überschneidung. Die Planung zählt keine zusätzliche Fläche.
+Nach Abschluss aller offenen Schritte kann `python -m tools.visual_priority --planet --count 1` die Arbeit über [48 Regionen verteilen](../review/priority.md). Nach 22 Paketen sind zwölf Regionen begonnen. 8.691 Pakete sind verfügbar, davon 54 mit möglicher historischer Überschneidung. Die Planung zählt keine zusätzliche Fläche.
 
 Der [Plan](../../tools/survey_grid.py) zerlegt die 506.928 × 230.948 Originalpixel in 301 Breitenstreifen und **68.627 Fenster**. Die Fensterbreite wächst zu den Polen. Bis zu acht benachbarte Fenster bilden ein Arbeitspaket. Alle 8.713 Pakete werden durch die Rasterregel bestimmt. Die 92 historischen Fenster liegen außerhalb dieser Zählung. Der [aktuelle Plan](status.json) zählt offene Rasterpakete unter `canonicalPlan.pendingJobs`. Die lokale Warteschlange berücksichtigt zusätzlich ausstehende Prüfungen und Exporte.
 

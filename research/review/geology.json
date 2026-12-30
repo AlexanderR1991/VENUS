@@ -1505,5 +1505,150 @@
       "en": "Compare ridge spacing on three predefined cross sections with spacing in the neighbouring fan."
     },
     "input": "6ffbae7d446b24b8bc087040d8c1a16b7bc7842a936bda57f1f458221f3475e8"
+  },
+  "finding:V161-237-pyramid": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Nahe dem unteren Bildrand endet ein heller, fast senkrechter Strich an einer schrägen Flanke. Der Rechtsblick erreicht 0,70. Im Linksblick verläuft die Flanke über die Schablone hinaus. Der zweite Treffer liegt weiter östlich.",
+      "en": "Near the bottom edge a bright, nearly vertical line meets an oblique slope. The right look scores 0.70. In the left look the slope extends beyond the template. The second hit is farther east."
+    },
+    "test": {
+      "de": "Die Lage im südlichen Nachbarstreifen kontrollieren und weitere Enden desselben Rippenzugs mit der festen 1,5-km-Schablone prüfen.",
+      "en": "Check the location in the adjoining strip to the south and test other ends of the same ridge set with the fixed 1.5 km template."
+    },
+    "input": "e21fa2f716ecfa7e17f939e0b5f19de125a17a864becf9d75e6fd35030fd56a5",
+    "vision": "mixed"
+  },
+  "finding:V161-235-pyramid": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Zwei schräge Rippenscharen kreuzen sich oben links. Die helle Spitze im Rechtsblick ergibt 0,68966. Auf der anderen Seite lösen sich die Flanken in lange Linien auf. Der feste Linksblick erreicht 0,04177, Stereo 0,18411.",
+      "en": "Two oblique ridge sets cross near the upper left. The bright tip scores 0.68966 in the right look. The flanks resolve into long lines in the opposite look. The fixed left score is 0.04177 and stereo scores 0.18411."
+    },
+    "test": {
+      "de": "Die 2,29-km-Schablone mit festem Winkel an benachbarte Kreuzungen legen und die Fortsetzungen über alle vier Seiten verfolgen.",
+      "en": "Apply the 2.29 km template at a fixed angle to nearby crossings and follow the ridges beyond all four sides."
+    },
+    "input": "5def770e9ae18aa6f8a272cf4bd8653929865541019bc0e1bad4a905c9a0978a",
+    "vision": "mixed"
+  },
+  "visual:2a0f36ca": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Der scharfe Knick bleibt am selben Ort. Seine beiden Schenkel gehen in einen Fächer gekrümmter Rippen über. Eine geschlossene Raute ist in keiner Ansicht eindeutig.",
+      "en": "The sharp bend persists at the same location. Both arms join a fan of curved ridges. Neither view resolves a closed diamond."
+    },
+    "test": {
+      "de": "Beide Schenkel und ihre Nachbarlinien bis zum vermuteten linken Abschluss verfolgen.",
+      "en": "Trace both arms and their neighbours to the proposed left closure."
+    },
+    "input": "624a8efbdea69d1be4da3e288be411ff4a0966ef8cfd638ec85c7852dbcb985a"
+  },
+  "visual:45b4e4e4": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Beide Lesungen treffen fast dieselbe Biegung und bewerten sie unterschiedlich. Auch der Gegenblick zeigt den Knick. Der Wechsel der hellen Seite passt zu einer Geländestufe.",
+      "en": "The readings pick nearly the same bend and disagree on its significance. It persists in the opposite look. The change in the bright side fits a scarp."
+    },
+    "test": {
+      "de": "Auf beiden Seiten des Knicks je drei Profile senkrecht zur Kante abgleichen.",
+      "en": "Compare three profiles normal to the edge on each side of the bend."
+    },
+    "input": "0971cabfcc371f57da47cf0e18114254d09382e00c4ec18b79737608dc915d9c"
+  },
+  "visual:5d7124e3": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Eine sehr dünne Linie durchzieht einen hellen Fächer. Ihr unterer Abschnitt bleibt sichtbar. Ein schmaler Bruch und eine Streifengrenze kommen infrage.",
+      "en": "A thin line cuts across a bright fan. The lower segment persists. A narrow fracture and a strip boundary are both plausible."
+    },
+    "test": {
+      "de": "Verlauf in den Einzelstreifen mit dem Verlauf der Naht vergleichen.",
+      "en": "Compare the trace in individual strips with the mapped seam."
+    },
+    "input": "7f3dc879957a92c700413401b4ee57feecc0350b36d07f0056dbca55dfd6fa0a"
+  },
+  "visual:a4c5c759": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Der schrägen hellen Linie entspricht im Gegenblick ein dunkles Band mit heller Unterkante. Die Rippen kreuzen es in beiden Bildern. Das passt zu einer längeren Geländestufe.",
+      "en": "The bright oblique line becomes a dark band with a bright lower edge. Ridges cross it in both views, as expected for an extended scarp."
+    },
+    "test": {
+      "de": "An drei Rippenkreuzungen den Abstand der hellsten Kante zur Bandmitte messen.",
+      "en": "Measure the distance from the brightest edge to the band centre at three ridge crossings."
+    },
+    "input": "0d13ac1b3bd28e4527b419d32d3238ee303c65af309ad61a3933e66d5c0a3742"
+  },
+  "visual:1190c0bf": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Beide Lesungen markieren das Band mit den Maschen. Der Gegenblick zeigt gewellte Steilkanten, lässt aber die schmalen Querstege offen. Zwei Bruchscharen könnten die Felder bilden.",
+      "en": "Both readings pick the mesh band. Wavy scarps persist in the other look, but the thin crossbars remain uncertain. Two fracture sets could form the cells."
+    },
+    "test": {
+      "de": "Vor dem Vergleich vier Ecken festlegen und jede Kante bis zur Nachbarmasche verfolgen.",
+      "en": "Fix four corners before comparing the looks and trace each edge to the next cell."
+    },
+    "input": "7fd673bc9e61412e8e6dc5822a5b0dbfefba992ea4a37b7909f16f4ba47befff"
+  },
+  "visual:fcbd7ece": {
+    "geology": "mixed",
+    "place": "missing",
+    "geo": {
+      "de": "Zwei gezackte Rücken begrenzen eine dunkle Fläche. Ob sie im Osten zusammenlaufen, lässt sich an der Datenlücke im Gegenbild nicht beurteilen.",
+      "en": "Two jagged ridges bound a dark area. A gap in the opposite view prevents checking whether they meet to the east."
+    },
+    "test": {
+      "de": "Die Enden getrennt in einer vollständigen Aufnahme prüfen und erst danach einen gemeinsamen Bogen anpassen.",
+      "en": "Check the ends separately in a complete look before fitting a common arc."
+    },
+    "input": "df25af8f1fd79af33b8f1bd3867410362c396523e42227afc32017aae8e7ee63"
+  },
+  "visual:0c451720": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Zwei gebogene Rippenzüge begrenzen ein dunkles Zwischenfeld. Im Gegenblick ragen ihre Enden über die vermeintlichen Ecken der Raute hinaus.",
+      "en": "Two curved ridge sets bound a dark area. Their ends extend past the apparent diamond corners in the opposite look."
+    },
+    "test": {
+      "de": "Jede Ecke einzeln auf die andere Ansicht übertragen und die Fortsetzungen nachzeichnen.",
+      "en": "Transfer each corner separately to the other view and trace the continuations."
+    },
+    "input": "7ca4cce9d3a89787897e90947cc95a898d6db246514ffa203783165a9e742c40"
+  },
+  "visual:2cfba272": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Kurze waagerechte Schwarzweißzeilen schneiden die schräge helle Flanke ab. Im anderen Blick enden die Rippen ohne entsprechende Abstufung. Ein Zeilenfehler ist plausibel.",
+      "en": "Short horizontal black and white rows cut across a bright slope. The ridges end without equivalent steps in the other look. An imaging artefact is plausible."
+    },
+    "test": {
+      "de": "Dieselben Bildzeilen vor dem Zusammenfügen der Radarstreifen prüfen.",
+      "en": "Check the same pixel rows in the source strips before mosaicking."
+    },
+    "input": "47c00873479d97219559c9131fdd8c01233480a99a685c301b38e2dadf22435b"
+  },
+  "visual:fd02e720": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Ein heller Block zerfällt im Gegenblick in einzelne gestaffelte Rippen. Einige Enden liegen versetzt. Der gerade Abschluss kann durch die beleuchteten Flanken entstehen.",
+      "en": "A bright block resolves into separate staggered ridges in the opposite view. Some ends are offset. Bright slopes could produce the straight boundary."
+    },
+    "test": {
+      "de": "Abweichungen der Rippenenden von derselben vorab fixierten Geraden in beiden Ansichten prüfen.",
+      "en": "Check ridge tips against the same predefined line in both looks."
+    },
+    "input": "91f03e488ca550e4e0b38606770183e743ae8198813e1fa92b90a5a360fa2192"
   }
 }

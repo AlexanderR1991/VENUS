@@ -1320,6 +1320,94 @@
     "Right": "a76c77fe203db862b48214c88fbdc1d5560655ccba2f7a2c7166baf6f846e856"
   },
   {
+    "id": "V161-232",
+    "window": [
+      357280,
+      123648,
+      1540,
+      768
+    ],
+    "Left": "fd02e7203b600efdde3e05139693b9de530d3325a8866c81c6ea511944244ccb",
+    "Right": "2cfba2727d1c20233a566f9bad1ba8db36dd528ada562501bab7a4b221c325e5"
+  },
+  {
+    "id": "V161-233",
+    "window": [
+      358820,
+      123648,
+      1540,
+      768
+    ],
+    "Left": "5d7124e35575045d81ab7205f0c68edca29efee19ac5f3aeaea1f393b257d4db",
+    "Right": "fcbd7eced90fd3c5b8c61d4e5c3f19a6cf2fb354ecb742b0cd5d7438e3138cb5"
+  },
+  {
+    "id": "V161-234",
+    "window": [
+      360360,
+      123648,
+      1540,
+      768
+    ],
+    "Left": "6349090a73e6f9faf8fd8f2682e27acc6626900fef0658ca1e357ca11e267770",
+    "Right": "23387abb528cd81a5472501660bfacabdbcb90f5bbc7fc3ddb2e62f642f9ee49"
+  },
+  {
+    "id": "V161-235",
+    "window": [
+      361900,
+      123648,
+      1540,
+      768
+    ],
+    "Left": "1190c0bf1a4fe7c3c28be20fdf24614daaa2c58c6fe97e760f5ed9b6f7ec4148",
+    "Right": "a4c5c759e6b59882a0ea4e99122e6690b02d5c3fb0321a8cbb45db2be61d8345"
+  },
+  {
+    "id": "V161-236",
+    "window": [
+      363440,
+      123648,
+      1540,
+      768
+    ],
+    "Left": "45b4e4e4c77741773ec69045984efccfa779878e1d47429ef7d621fe58b12e72",
+    "Right": "d22f5091efe94f3cd36143cb50e2c9787d7ffe3a0d6d5cf3268103e7dda7c7ca"
+  },
+  {
+    "id": "V161-237",
+    "window": [
+      364980,
+      123648,
+      1540,
+      768
+    ],
+    "Left": "f97800094b1b6f44b032e170cccf0b186923e3df3412610a59c403d4e42ae335",
+    "Right": "20321bf5e26cee51685dbe5c97743e4ff3c2621351974441e7d06bccb4f87039"
+  },
+  {
+    "id": "V161-238",
+    "window": [
+      366520,
+      123648,
+      1540,
+      768
+    ],
+    "Left": "1658f6b5ca2da8a015ca302216573519fb65622db4c7501af21a8d6e96a70e5e",
+    "Right": "0c4517203494a842dcaa6dead770e0ee8b087badc91840842e04fa2cb680d9c7"
+  },
+  {
+    "id": "V161-239",
+    "window": [
+      368060,
+      123648,
+      1540,
+      768
+    ],
+    "Left": "3daca27dae523771df966b18a906522448ecee7eb1fd8328825186bd050f9155",
+    "Right": "2a0f36ca16a87f67f77cf0ab1e7647a7d577777659f680a19536edc7ad8925a5"
+  },
+  {
     "id": "V187-296",
     "window": [
       478632,

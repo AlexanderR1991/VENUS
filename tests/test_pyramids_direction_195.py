@@ -10,6 +10,15 @@ study = runpy.run_path(str(survey_grid.SURVEY / 'B195-104-south.py'))
 
 
 class SouthTransfer(unittest.TestCase):
+    def test_receipts_use_the_original_plan(self):
+        batch = study['SOUTH']
+        plan = survey_grid.SURVEY / f'{batch}-plan.md'
+        expected = survey_grid.digest(plan.read_bytes())
+        for check in ('cross', 'south', 'offsets'):
+            with self.subTest(check=check):
+                receipt = survey_grid.read(survey_grid.SURVEY / f'{batch}-{check}.json')
+                self.assertEqual(receipt['plan'], expected)
+
     def test_longitude_from_source_pixel_edges(self):
         doc = survey_grid.read(study['OUTPUT'])
         north = survey_grid.windows(study['NORTH'])

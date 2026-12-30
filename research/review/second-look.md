@@ -17,18 +17,20 @@ Bei einer Verschiebung von A3 um ein oder acht Pixel nach links beendete ein unz
 3. **Jedes 9/9 genauer ansehen.** Für jedes Paar werden im Gegenblick dieselben Abstände und Winkel am selben Ort geprüft. Die [Detailmessung](../../tools/direction_details.py) vergleicht 225 Quadrate von 48 × 48 Pixeln im Abstand von 24 Pixeln. Sie kombiniert die Abweichungen von Helligkeit, Streuung und mittlerer absoluter Nachbardifferenz vom jeweiligen Median, geteilt durch das Maximum aus 1 und 1,4826 × MAD. Für das höchste Ergebnis bleiben Ort und acht um 48 Pixel versetzte Vergleiche in beiden Blicken fest. Fehlende Werte sind `null`. Eine 0 ist eine Messung. Das markierte Detail kann abseits der regelmäßigen Streifen liegen.
 4. **Ohne Formvorgabe suchen.** Unabhängig vom Richtungstest erhält jede geeignete Ansicht einen Texturvergleich. 15 [Merkmale](../../tools/visual_features.py) beschreiben unter anderem Helligkeit, Kanten und deren Orientierung. Als Skala dient die Standardabweichung über die 56 Ausgangsfelder. Von den Vergleichsnachbarn wird die eigene Kennung ausgeschlossen. Je Ansicht wird das Feld mit dem größten euklidischen Abstand zum fünftnächsten Vergleichsfeld als `unusual` gespeichert und ebenso im Detail geprüft. Das setzt keine Auffälligkeitsschwelle voraus. Die kleine Vergleichsgruppe ist keine repräsentative Stichprobe der Venus.
 
-## Nachprüfung bis einschließlich B052-016
+## Nachprüfung bis einschließlich B153-016
 
-Die 27 Rasterpakete und der historische Bestand umfassen 308 Fenster mit 446 Ansichten. Die zwei Prüfläufe je Paket lieferten identische Belege. 8.398 von 9.622 Feldpositionen waren auswertbar, davon 3.076 im alten Raster. 20 teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts, V078-197 bis V078-202 links, V233-136 bis V233-139 rechts, V205-232 bis V205-239 links und V180-052 links. Für die anderen 426 Ansichten liegt jeweils ein Texturvergleich vor.
+Die 28 Rasterpakete und der historische Bestand umfassen 316 Fenster mit 462 Ansichten. Die zwei Prüfläufe je Paket lieferten identische Belege. 8.730 von 9.970 Feldpositionen waren auswertbar, davon 3.198 im alten Raster. 20 teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts, V078-197 bis V078-202 links, V233-136 bis V233-139 rechts, V205-232 bis V205-239 links und V180-052 links. Für die anderen 442 Ansichten liegt jeweils ein Texturvergleich vor.
 
 | Messung | Anzahl |
 | --- | ---: |
-| Stabile Richtungspaare im bisherigen Verfahren | 166 |
-| Durch Vorfiltern im selben Raster hinzugekommen | 117 |
-| An versetzten Positionen hinzugekommen | 482 |
-| Zusammen | 765 |
-| Davon ohne gültigen Gegenblick am selben Ort | 356 |
+| Stabile Richtungspaare im bisherigen Verfahren | 173 |
+| Durch Vorfiltern im selben Raster hinzugekommen | 120 |
+| An versetzten Positionen hinzugekommen | 501 |
+| Zusammen | 794 |
+| Davon ohne gültigen Gegenblick am selben Ort | 358 |
 | Davon mit 9/9 und beiden Gesamtfiltern auch im Gegenblick | 32 |
+
+In [B153-016](../survey/B153-016-focus.json) betreffen 45 Tafeln 43 verschiedene Quadrate. In V153-018 wird in jedem Blick eine Detailstelle doppelt ausgewählt. Anschließend überlappt nur noch eines von 53 Paaren im selben Bild. Bei [V153-022](../survey/B153-016.md) kreuzt die schräge Punktkette mehrere Rippen. Die Reihe ist in beiden Blicken zu sehen. Ihre dunklen Stellen wiederholen sich auf der festen Messlinie bei keiner von drei Kontrastschwellen.
 
 In [B052-016](../survey/B052-016-focus.json) betreffen 17 Tafeln 16 verschiedene Detailquadrate. In V052-022 zeigen zwei Tafeln dieselbe Stelle. Nach der Zusammenlegung überschneidet sich keines der zwölf Paare im selben Bild. Die [Probe am Südrand](../survey/B052-016-track.json) zeigt, wie getrennte Stellen dennoch ein gemeinsames Bildmuster tragen können.
 

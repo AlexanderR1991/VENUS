@@ -1,0 +1,10 @@
+{
+  "id": "120-notch-019",
+  "window": "V153-019",
+  "channel": "visual",
+  "source": "research/review/runs/B153-016-3361b4008074b2fa.json",
+  "control": "research/survey/B153-016-dark.json",
+  "note": "Die beiden Sichtungen setzen ihre Marken nur 309 m auseinander. Trotzdem verbindet sich die dunkle Kerbe bei allen neun Einstellungen mit einem größeren Band. Im Gegenblick ist die Mitte heller als der Ring.",
+  "limit": "Ein gemeinsamer Prüfpunkt garantiert keine isolierte Kontur. Ein Formvergleich des ganzen Bands würde eine andere Frage beantworten.",
+  "nextTest": "Vor der nächsten Formprobe feststellen, ob der Bereich um die Marke begrenzt bleibt und das Vergleichsbild am festen Ort dieselbe Kontrastrichtung zeigt."
+}

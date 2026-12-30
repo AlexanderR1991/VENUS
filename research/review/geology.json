@@ -2015,5 +2015,135 @@
       "en": "Test the outline in another look with centre and shape parameters fixed in advance."
     },
     "input": "5c4f5657cd4629d35a5fc228a8f2ff40121705c1953dd825bade2c211963bffb"
+  },
+  "visual:0d0e3990": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die hellen Spitzen liegen in einem Fächer. Im Gegenbild enden die Rippen auf verschiedenen Höhen. Einzelne Hangflanken können je nach Blickrichtung stärker hervortreten.",
+      "en": "The bright tips lie in a fan. The ribs end at different heights in the opposite view. Different slope faces can stand out from either direction."
+    },
+    "test": {
+      "de": "Beide Endpunkte markieren und prüfen, ob sie auch im Gegenbild zusammenlaufen.",
+      "en": "Mark both endpoints and check whether they meet in the other view."
+    },
+    "input": "d009385a078dbe5c6dea06ce395a2a96f89a73a31df9291a0496b1c6c9006a6c"
+  },
+  "visual:1efbe522": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Der helle Fleck bleibt rechts der dunklen Rinne. Sein Rand folgt der Biegung der Rinne und wird im Gegenbild länglicher. Ein Wechsel der Oberflächenrauheit passt dazu.",
+      "en": "The bright patch stays to the right of the dark channel. Its rim follows the bend and looks longer in the reverse view, consistent with a change in surface roughness."
+    },
+    "test": {
+      "de": "Die Konturen getrennt zeichnen und die Überdeckung mit anderen hellen Flecken vergleichen.",
+      "en": "Trace the outlines separately and compare their overlap with other bright patches."
+    },
+    "input": "530b78e3b3a928fa281ef459bce8b466e0df00f1cc46f3efb229f8e763ce80ce"
+  },
+  "visual:56ebe929": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die schräg aufsteigende Kette kreuzt mehrere Rippen. Je nach Blick leuchten andere Flanken auf. Unterbrochene Grate entlang einer Bruchzone könnten eine solche Folge bilden.",
+      "en": "The rising chain crosses several ribs. Different flanks brighten in each look. Broken ridges along a fracture zone could produce this sequence."
+    },
+    "test": {
+      "de": "Auf einem neuen Abschnitt den Verlauf vorab festlegen. Prüfen, ob dunkle Stellen häufiger zusammenfallen als auf parallelen Linien.",
+      "en": "Fix a path on a new segment in advance. Test whether dark spots coincide more often than on parallel lines."
+    },
+    "input": "85d41e3f545765a239cf5d29fe8cff599e53150c1f2a6fee9207f2b2e8503518"
+  },
+  "visual:956591e9": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Links fließt die Kerbe bei allen neun Einstellungen in ein dunkles Band. Rechts sitzt der Fleck links oberhalb der Marke. Am festen Ort ist der Kern sogar heller als sein Umfeld. Die Spitze kann zur Flanke des Bands gehören.",
+      "en": "In all nine settings the notch merges into a dark band in the left look. On the right the patch lies above and left of the mark. The fixed centre is even brighter than its surroundings. The tip may be part of the flank."
+    },
+    "test": {
+      "de": "Zuerst den Versatz an getrennten Nachbarkanten messen. Erst danach die verdeckte Stelle mit dieser Korrektur testen.",
+      "en": "Measure displacement on separate neighbouring edges first. Apply that correction to the held-out location."
+    },
+    "input": "2fbb941e914f27f2e6b3f06d51d5907b5ae417d12d90d92ab44c780332f21420"
+  },
+  "visual:cc62f438": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die dunklen Ovale folgen einer Richtung im umgebenden Rippennetz. Im Gegenbild fallen helle Haken auf. Eine gegliederte Böschung kann so wirken. Die Einzelabstände sind nicht gesichert.",
+      "en": "The dark ovals follow one direction of the surrounding ribs. Bright hooks stand out in the opposite look. A segmented scarp could look like this. Individual spacings remain uncertain."
+    },
+    "test": {
+      "de": "Die Achse an einem Ende festlegen und die Folge am anderen Ende gegen benachbarte Rippen testen.",
+      "en": "Define the axis at one end and test the sequence at the other end against adjacent ribs."
+    },
+    "input": "b5950d83b9c605bc3023cd63172066daea354ae9d0d9d40598f68c32179868bc"
+  },
+  "visual:d69b1071": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Entlang der Biegung wechselt der helle Saum die Seite. Die Rippen rechts davon erreichen ihn an verschiedenen Stellen. Eine gekrümmte Geländestufe passt dazu.",
+      "en": "The bright rim switches sides along the bend. The ribs on its right reach it at different points, consistent with a curved scarp."
+    },
+    "test": {
+      "de": "Die Kontrastfolge an drei festen Querschnitten mit benachbarten Stufen vergleichen.",
+      "en": "Compare the contrast sequence on three fixed transects with nearby scarps."
+    },
+    "input": "505e828710f5cd32f0dc0f4200a0833cf3ace5a452a5a85db218d91e9f0093f3"
+  },
+  "visual:de4dbc6f": {
+    "geology": "against",
+    "place": "missing",
+    "geo": {
+      "de": "Die Marke sitzt am Rand einer großen Datenlücke. Im anderen Blick laufen die schrägen Rippen über den Rand hinweg. Die gerade Grenze entsteht durch die fehlende Abdeckung.",
+      "en": "The mark is at the edge of a large data gap. Diagonal ribs continue across that boundary in the other look. Missing coverage creates the straight edge."
+    },
+    "test": {
+      "de": "Die Gültigkeitsmaske auf beide Bilder legen und nur vollständige Nachbarfelder vergleichen.",
+      "en": "Apply the validity mask to both images and compare only complete adjacent patches."
+    },
+    "input": "434315b24c4d29035ec835851e5a4c0a66a6e0d0c74fb4ba5f39116f873f8eb9"
+  },
+  "visual:37335ca3": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der einzelne helle Strich liegt zwischen vielen ähnlich geneigten Rippen. Im Gegenbild ist die helle Flanke mehrfach unterbrochen. Der Knick kann beim Wechsel zwischen zwei Graten entstehen.",
+      "en": "The single bright line sits among many similarly inclined ribs. Its bright flank breaks up in the other look. Switching between two crests could account for the bend."
+    },
+    "test": {
+      "de": "Knick und Endpunkte festlegen. Im Gegenbild nach einer durchgehenden Kante durch alle drei Punkte suchen.",
+      "en": "Fix the bend and both endpoints. Look for a continuous edge through all three points in the opposite view."
+    },
+    "input": "89949a5e458ee870bb8f4cdd9f1463bb39c70d69e0bc621177ec564ff27a0b25"
+  },
+  "visual:b5d052a3": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die Gabel folgt dem Verlauf der übrigen Rippen. Im Gegenbild ist der Doppelknick in mehrere Abschnitte zerlegt. Ein verzweigter Bruch kann so aussehen.",
+      "en": "The fork follows the trend of nearby ribs. The double bend splits into segments in the other look, as a branching fracture might."
+    },
+    "test": {
+      "de": "Beide Knicke vorgeben und ihre Ausprägung mit benachbarten Verzweigungen vergleichen.",
+      "en": "Fix both bends and compare their prominence with nearby branches."
+    },
+    "input": "3875a6521211fc47fa03b5312fa1079ef7ba152f6560737e9d194b4d4c83ea1a"
+  },
+  "visual:ef3c0b05": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Das dunkle Feld liegt zwischen zwei steilen Rippen. Die scheinbar gerade Unterkante verliert sich im Gegenbild. Wechselnde Rückstreuung zwischen den Flanken passt dazu.",
+      "en": "The dark patch lies between two steep ribs. Its apparently straight lower edge fades in the other look, consistent with varying backscatter between the flanks."
+    },
+    "test": {
+      "de": "Die Unterkante bei drei Schwellenwerten in beiden Blicken verfolgen und die Streuung der Endpunkte messen.",
+      "en": "Trace the lower edge at three thresholds in both views and measure the spread of the endpoints."
+    },
+    "input": "14c74e4cbdaebbff98047b9d054102d2dc2ca6a44e485a83bc08ebde1dfe482f"
   }
 }

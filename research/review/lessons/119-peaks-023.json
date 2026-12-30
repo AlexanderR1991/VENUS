@@ -1,0 +1,10 @@
+{
+  "id": "119-peaks-023",
+  "window": "V153-023",
+  "channel": "predict",
+  "source": "research/review/runs/B153-016-3361b4008074b2fa.json",
+  "control": "research/survey/B153-016-controls.json",
+  "note": "Zwei vollständige Raster teilen drei Sollpositionen und verwenden dieselben neun dunklen Spitzen. Die Toleranz erlaubt verschiedene Beschreibungen desselben Punktsatzes.",
+  "limit": "Selbst zwei vollständig besetzte Raster im selben Bild können auf genau einer Gruppe von Punkten beruhen.",
+  "nextTest": "Bei der nächsten Gitterprobe vollständige Raster nach tatsächlich stützenden Punkten gruppieren und jede Gruppe einmal im Gegenblick prüfen."
+}

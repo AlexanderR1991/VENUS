@@ -530,6 +530,12 @@
 .relief-values span:last-child{color:var(--muted)}
 .relief-transect button{border:1px solid var(--line);min-height:44px;color:var(--aqua);padding:.45rem .8rem;border-radius:.5rem;font-size:.85rem;margin:.5rem 0}
 .relief-transect button:hover{border-color:var(--aqua)}
+.relief-clearance{color:var(--aqua);font:.8rem/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.relief-jumps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+.relief-jumps button{padding:.5rem .15rem;line-height:1.35;font-size:clamp(.74rem,1.3vw,.87rem);text-wrap:balance}
+.relief-jumps b{display:block;color:var(--ink);font:600 .85rem/1.7 var(--mono);font-variant-numeric:tabular-nums}
+.relief-jumps button[aria-pressed=true]{border-color:var(--aqua);background:#173436}
+.relief-values .relief-focus{background:#173436;border-radius:0 0 .45rem .45rem}
 .northern-edge .edge-grid .rim{border:1px dashed #dedad2}
 .northern-edge .edge-grid .hidden-rim{color:#ced9e1;background:repeating-linear-gradient(135deg,#10202b 0 5px,#142834 5px 9px)}
 .northern-edge>button{width:100%;background:#10232b}

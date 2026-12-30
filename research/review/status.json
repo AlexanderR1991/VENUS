@@ -1295,6 +1295,16 @@
       "note": "In Maxwell A3 genügen ein oder acht Pixel nach links, damit ein unzulässiger Spitzenwert die alte Auswahl beendet. Schließt man unzulässige Winkel und Abstände vor der Auswahl aus, bestehen 81° und 168° mit 4,950 und 4,800 km in beiden Fällen wieder 9/9. In B4 tritt ein anderes Paar hinzu.",
       "limit": "Acht Pixel nach rechts liefert auch die neue Suche kein stabiles Paar. Die Abstände beschreiben Helligkeitswiederholungen im ganzen Feld. Für den markierten Ausschnitt fehlt der Gegenblick.",
       "nextTest": "Bei neuen beidseitigen Paaren Winkel und Abstände einfrieren, dann beide Blicke auf denselben kleinen Verschiebungen prüfen und mit einer einzelnen parallelen Streifenschar vergleichen."
+    },
+    {
+      "id": "047-focus-010",
+      "window": "V079-010",
+      "channel": "directions",
+      "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+      "control": "research/review/runs/details/B079-008.json",
+      "note": "In B079-008 führen 24 Detailtafeln zu 20 verschiedenen 48er-Quadraten. In V079-010 wählen zwei um 192 Zeilen versetzte Richtungsfelder dasselbe Quadrat um (1248, 312). In V079-009, V079-011 und V079-014 treffen sich Richtungs- und Texturauswahl.",
+      "limit": "Identisch ist nur der Bildausschnitt. Die umgebenden Felder und die Messwerte können sich unterscheiden. Verschiedene Quadrate können außerdem Teile derselben Flanke enthalten.",
+      "nextTest": "Im nächsten Paket gleiche Ausschnitte je Fenster und Blick zusammenfassen. Überlappungen der übrigen Quadrate getrennt erfassen und an einer durchlaufenden Flanke kontrollieren."
     }
   ],
   "visual": {

@@ -25,6 +25,13 @@ export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,body}) {
      summary.stable!==stable.length || summary.unusual>rows.length || summary.unusual!==items.length-stable.length ||
      summary.extra!==stable.filter(i=>i.kind!=="baseline").length || !items.every(valid))
     throw Error("Inconsistent second look");
+  // Count selections of the same pixels across all filters, separately for each look.
+  const keyOf = i => JSON.stringify([i.id, i.look, ...i.focus]);
+  const uses = new Map();
+  for (const i of items) {
+    const key = keyOf(i);
+    uses.set(key, (uses.get(key) || 0) + 1);
+  }
   const groups=[
     ["stable",t("Alle Richtungspaare","All direction pairs"), stable],
     ["missing",t("Ohne Gegenwert","Missing opposite test"),stable.filter(i=>i.reverse===null)],
@@ -145,7 +152,12 @@ export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,body}) {
     const links=el("div","look-links");
     if(opposite) links.append(toggle);
     links.append(imageLink,atlasLink);
-    panel.append(key,links);
+    panel.append(key);
+    const count = uses.get(keyOf(item));
+    if (count > 1) panel.append(el("p","look-repeat",t(
+      `Das goldene Quadrat wurde in dieser Blickrichtung ${count}-mal ausgewählt. Alle Auswahlen zeigen dieselben 48 × 48 Pixel.`,
+      `The gold square was selected ${count} times in this look. All selections cover the same 48 × 48 pixels.`)));
+    panel.append(links);
     result.replaceChildren(figure,panel);
   }
   group.onchange=()=>refresh();

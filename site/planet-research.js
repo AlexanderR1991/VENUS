@@ -192,6 +192,24 @@ function researchRecords(data, lang, images) {
           box.append(menu);
           if (joint) values.splice(0,2,fmt(pair.left),fmt(pair.right));
         }
+        if (kind === "pyramid" && id === "PIA00149") {
+          box.append(node("strong", t("B3 · Messstelle der Pyramidensuche", "B3 · Pyramid search location")),
+            node("p", t("Die etwa 3,3 km lange Kontrastkante liegt in A3. Der folgende Formwert gehört zu einer anderen Stelle weiter südlich in B3.",
+              "The roughly 3.3 km contrast edge is in A3. The shape score below belongs to another location farther south in B3.")));
+          const link = node("a"), image = node("img");
+          image.src = link.href = "media/maxwell-montes.png";
+          image.alt = t("Maxwell Montes im Linksblick, Norden oben", "Maxwell Montes in the left look, north up");
+          image.style.aspectRatio = "2 / 1";
+          link.append(image);
+          box.append(link);
+          // research/layers/run.json · pixel centres start at 0. SVG uses pixel edges.
+          const k = 600 / 1536;
+          sampleOverlay(box, link, t("A3 und B3 vergleichen", "Compare A3 and B3"), [
+            [960*k, 192*k, 384*k, 0, true], [883*k, 695*k, side/.075*k, row.deg]
+          ]);
+          box.append(node("p", t("Weiß gestrichelt ist das Feld A3. Das kleine türkise Quadrat zeigt die Schablone in B3.",
+            "The white dashed outline marks field A3. The small teal square shows the template in B3."), "quiet"));
+        }
         box.append(stats([values[0], left], [values[1], right]));
         if (pair) box.append(positionChart(row,pair,joint,lang));
         if (joint) {

@@ -31,6 +31,14 @@ Die Suche nach diesen Abständen entstand am Ausgangsbild. Im Folgegebiet blieb 
 
 Von den 125 Reihen bleiben bei 26 alle vier Maxima unter beiden Filterkontrollen in der Nähe. Bei dreien davon treffen zudem die ersten beiden parallelen Linien auf derselben Seite jeweils mindestens zwei von vier erwarteten Positionen. Dies sind V194-104 bei (346, 344), V194-106 bei (657, 581) und V194-111 bei (1486, 615). Im südlichen Anschluss erfüllt keine Reihe diese Kombination. Das Kriterium wurde nach Sichtung gewählt. Es beschreibt eine Ähnlichkeit und liefert keine statistische Signifikanz.
 
+## Nachträgliche Gegenprobe in der Kontrollfläche
+
+Für [B180-048](../survey/B180-048.md) war die Bildsichtung bereits abgeschlossen, als der Punkttest hinzukam. Mit unverändertem Verfahren finden sich in den [acht Linksbildern](runs/matrix/B180-048.json) 36 Viererreihen. Bei acht liegen alle vier Spitzen auch ungeglättet und im Gauß-Filter innerhalb der Toleranz. Ein vollständiges 3 × 3-Quadrat findet sich bei den geprüften Schritten in keinem Bild.
+
+In V180-051 beginnt bei (328, 145) die einzige Reihe dieses Pakets, die zusätzlich auf derselben Seite in beiden Nachbarreihen mindestens zwei von vier erwarteten Positionen trifft. Im 3 × 3-Mittel folgen rechts von der ersten Spitze drei weitere in Schritten von sieben Pixeln, rund 525 m. Die beiden parallelen Reihen darunter besetzen jeweils nur die letzten beiden Positionen innerhalb der Toleranz. Im Gauß-Filter fehlt die zweite dieser Nachbarreihen ganz. Die nur teilweise gefüllten Reihen treten also auch im räumlich getrennten Kontrollgebiet auf.
+
+Die drei Pakete enthalten unterschiedlich viele gültige Bildstellen. Rohe Anzahlen sind keine Häufigkeiten pro Fläche. Die Zusatzprobe ändert weder die erste Lesung noch die Farbe oder die Flächenbilanz. Zur Wiederholung mit lokalem Cache dient `python -m tools.point_matrix --id B180-048 --check`.
+
 ## Ablauf bei jedem weiteren Paket
 
 1. Zunächst auf den unmarkierten Tafeln Punkte, Reihen und Spalten beschreiben. Fehlende Stellen und durchgehende Streifen beachten. Die erste Notiz festhalten, bevor die Messung sichtbar wird.

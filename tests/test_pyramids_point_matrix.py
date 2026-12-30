@@ -62,6 +62,23 @@ class TestPointMatrix(unittest.TestCase):
             with self.assertRaises(ValueError):
                 priority.targeted_review(records, {key:dict(case, **change)}, view)
 
+    def test_matrix_controls_use_the_same_method_without_new_area(self):
+        method = digest((ROOT/'tools/point_matrix.py').read_bytes().replace(b'\r\n', b'\n'))
+        for job, total, repeated, partial in [('B194-104', 60, 14, 3), ('B195-104', 65, 12, 0),
+                                              ('B180-048', 36, 8, 1)]:
+            with self.subTest(job=job):
+                record = read(priority.REVIEW/'runs/matrix'/f'{job}.json')
+                source = read(priority.REVIEW/'runs'/f'{job}-3361b4008074b2fa.json')
+                self.assertEqual(record['source'], source['payload_sha256'])
+                self.assertEqual(record['method'], method)
+                self.assertEqual(record['addedAreaKm2'], 0)
+                self.assertEqual(len(record['views']), 8)
+                self.assertFalse(any(v['squares'] for v in record['views']))
+                anchors = [a for v in record['views'] for a in v['anchors']]
+                near = [a for a in anchors if a['near']['raw'] == a['near']['gauss'] == 4]
+                pairs = [a for a in near if any(s and min(s) >= 2 for s in a['sides'])]
+                self.assertEqual((len(anchors), len(near), len(pairs)), (total, repeated, partial))
+
     def test_reference_is_a_partial_array(self):
         record = read(priority.REVIEW/'runs/matrix/B194-104.json')
         self.assertEqual(record['method'], digest((ROOT/'tools/point_matrix.py').read_bytes().replace(b'\r\n', b'\n')))

@@ -1,0 +1,10 @@
+{
+  "id": "051-line-020",
+  "window": "V079-020",
+  "channel": "visual",
+  "source": "research/review/runs/B079-016-3361b4008074b2fa.json",
+  "control": "research/survey/B079-016-line.json",
+  "note": "Beide Bildmarken liegen auf Spalte 388. In allen acht Höhenabschnitten ist der Kontrast am festen Ort stärker als an den beiden um 32 Pixel versetzten Kontrollstellen.",
+  "limit": "Die Spalte wurde durch Sichtung ausgewählt. Die Messung im selben Mosaik kann einen Anschluss von Aufnahmestreifen nicht von einer realen Linie trennen.",
+  "nextTest": "Grenzen der ursprünglichen Aufnahmestreifen registrieren und das Kontrastprofil an einer bekannten Naht und an einer kartierten Bruchkante vergleichen."
+}

@@ -312,6 +312,28 @@ function researchRecords(data, lang, images) {
           a.append(image);
           box.append(a);
         }
+        if (/^V079-0(?:1[6-9]|2[0-3])(?:-|$)/.test(id)) {
+          if (id === "V079-016") {
+            const link = node("a"), image = node("img");
+            link.href = image.src = "media/radar/B079-016-refine.svg";
+            image.alt = t("Links die Stelle der Feinsuche in V079-016, rechts die Lücke im Stereomosaik.",
+              "Refinement site in V079-016 on the left and a gap in the stereo mosaic on the right.");
+            image.width = 600;
+            image.height = 300;
+            link.append(image);
+            box.append(node("strong", t("Wie gut passt das Quadrat?", "How well does the square fit?")),
+              node("p", t("Bei 1,61 km Seitenlänge erreicht die beste Variante 0,51724. Keine der 54 zulässigen Varianten erreicht 0,65. Die übrigen 27 sind kleiner als die Mindestgröße von 20 Pixeln. Rechts fehlen Stereodaten.",
+                "At a side length of 1.61 km the best variant scores 0.51724. None of the 54 eligible variants reach 0.65. The other 27 fall below the 20-pixel minimum. Stereo data are missing on the right.")), link);
+            sampleOverlay(box, link, t("Schablone anzeigen", "Show template"), [[150,150.2,21.5,8.845]]);
+            box.append(links(["survey/B079-016-refine.json", t("Varianten der Feinsuche", "Refinement variants")]));
+          }
+          if (id === "V079-021") {
+            box.append(node("p", t("Zwei Linienrichtungen fallen in allen neun Ausschnitten auf. Drehen wir eine Suchrichtung um drei Grad, bleiben fünf oder sechs übrig. Die neun Ausschnitte überlappen sich.",
+              "Two line directions stand out in all nine crops. Turning one search direction by three degrees leaves five or six matches. The nine crops overlap.")));
+          }
+          box.append(links(["survey/B079-016.md", t("Bericht zur Corona", "Corona report (German)")],
+            ["survey/B079-016-transfer.json", t("Richtungen und Abstände", "Directions and distances")]));
+        }
         if (/^V079-0(?:0[89]|1[0-5])(?:-|$)/.test(id)) {
           if (id === "V079-009") {
             const link = node("a"), image = node("img");
@@ -681,12 +703,48 @@ function researchRecords(data, lang, images) {
     } else if (row.id === "2ba380e8") {
       box.append(node("p", t("Die beiden Prüfmitten liegen einen Pixel (75 m) auseinander. In der zweiten Sichtung liegt die Mitte weiter links. Beim ursprünglichen Radius von 7–12 Pixeln verfehlen beide den hellen Saum. Erst nach der Messung haben wir alle Radien halbiert. Das Ergebnis beschreibt den Kontrast im selben Bild.",
         "The two centres differ by one pixel (75 m). The second reading is farther left. Both miss the bright rim at 7–12 pixels. We halved all radii only after the original test. This measures contrast in the same image.")),
+        node("p", t("In der künstlichen Gegenprobe besteht auch ein Kreis mit einer 60° breiten Lücke. Die Helligkeitsprobe allein kann also offenlassen, ob der Rand geschlossen ist.",
+          "In a synthetic control even a circle with a 60° gap passes. The brightness test alone can leave rim closure unresolved.")),
+        links(["survey/B079-016-calibration.md", t("Kontrolle mit offenen Bögen", "Open-arc controls (German)")]),
         links(["survey/B079-008-second.md", t("Beide Sichtungen", "Both readings (German)")],
           ["survey/B079-008-scale.json", t("Alle drei Größen", "All three scales")]));
     } else {
       box.append(node("p", t("Gegenprobe an einer offenen Form. Mindestens neun Abschnitte müssten bei beiden Drehungen heller sein.",
         "Open-shape control. At least nine sectors would have to be brighter at both rotations."), "quiet"));
     }
+  }
+  function corona(box) {
+    const link = node("a"), img = node("img");
+    link.href = img.src = "media/radar/B079-016-context.jpg";
+    img.width = img.height = 1024;
+    img.alt = t("Magellan, rund 230 km Bildbreite. Ein heller Haken sitzt nahe der Mitte. Enge Bögen ziehen sich vor allem um die rechte Seite.",
+      "Magellan, about 230 km across. A bright hook lies near the centre with tight arcs curving around the right side.");
+    link.append(img);
+    box.append(node("strong", t("Vom Haken zur Corona", "From a hook to a corona")),
+      node("p", t("Zwei getrennte Lesungen dieses Radarbilds setzen ihre Marken am Haken nur 300 m auseinander. Im größeren Bild siehst du, wie sich die Linien rechts um die Mitte biegen. Öffne das Bild zum Vergrößern.",
+        "Two separate readings of the same radar image marked the hook just 300 m apart. In the wider view, the lines on the right bend around the centre. Open the image to enlarge it.")), link);
+    const {svg, overlay} = comparisonLayer(box, link, t("Corona und Messstreifen", "Corona and survey strip"));
+    overlay.setAttribute("viewBox", "0 0 1024 1024");
+    // Image-edge coordinates in B079-016-context.json. The literature diameter is approximate.
+    const mark = (shape, attrs) => {
+      const obj = svg(shape);
+      for (const [k,v] of Object.entries(attrs)) obj.setAttribute(k, v);
+      overlay.append(obj);
+    };
+    mark("path", {d:"M0 320 H1024 M0 576 H1024", stroke:"var(--aqua)", "stroke-width":3});
+    mark("ellipse", {cx:497.489, cy:513.741, rx:332.67, ry:333.333,
+      stroke:"white", "stroke-width":4, "stroke-dasharray":"14 10"});
+    mark("path", {d:"M478.489 513.741 h38 M497.489 494.741 v38", stroke:"#ffce70", "stroke-width":4});
+    for (const [cx,cy] of [[505.833,522.833],[843.833,423.833]]) {
+      mark("circle", {cx, cy, r:22, stroke:"var(--aqua)", "stroke-width":5});
+    }
+    const source = node("a", t("Basilevsky und Head · Seite 103 ↗", "Basilevsky and Head · page 103 ↗"));
+    source.href = "https://link.springer.com/content/pdf/10.1023/A%3A1006009531826.pdf#page=37";
+    box.append(node("p", t(
+      "Türkis zeigt den geprüften Streifen und beide Bildmarken. Das goldene Kreuz liegt an der veröffentlichten Position der Corona. Der gestrichelte Kreis zeigt ihren ungefähren Durchmesser von 150 km. Er dient als Maßstab. Die genaue Grenze bleibt offen.",
+      "Turquoise marks the surveyed strip and both visual picks. The gold cross marks the published location of the corona. The dashed circle shows its approximate diameter of 150 km for scale. The exact boundary is uncertain."), "quiet"),
+      node("p", t("Im Osten folgen die kräftigen Kanten dem Bogen besonders deutlich, im Westen kaum. Die größere Ansicht stammt aus demselben Linksblick.",
+        "Strong edges follow the arc most clearly in the east. There is little preference in the west. The wider image uses the same left look.")), source);
   }
   function unitkak(box, link) {
     const {svg, overlay} = comparisonLayer(box, link, t("Katalog einblenden", "Show catalogue"));
@@ -771,7 +829,8 @@ function researchRecords(data, lang, images) {
     const look = row.look === "Right" ? t("Rechtsblick", "Right look") : t("Linksblick", "Left look");
     const status = reviewStatus[row.status] || reviewStatus.open;
     const title = row.window+" · "+look;
-    const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note].join(" ");
+    const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note,
+      row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : ""].join(" ");
     add("visual", row, title, keywords, box => {
       if (/^media\/radar\/visual\/[\w-]+\.svg$/.test(row.image)) {
         const link = node("a"), image = node("img");
@@ -783,6 +842,7 @@ function researchRecords(data, lang, images) {
         const caption = t("Links die geprüfte Aufnahme, rechts der Gegenblick am selben Ort. Jedes Bild zeigt 22,5 km Breite. Schwarz markiert Datenlücken.",
           "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
         box.append(link, node("p", caption, "quiet"));
+        if (row.id === "7dade4b0" || row.id === "b0ee626e") corona(box);
         if (row.id === "9d1230cb") unitkak(box, link);
         const arc = arcTests[row.id];
         if (arc) {
@@ -816,6 +876,14 @@ function researchRecords(data, lang, images) {
       if (smallRings[row.id]) {
         ringDetail(box, row, smallRings[row.id]);
         refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
+      }
+      if (row.source === "review/runs/visual/B079-016-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B079-016.md", t("Bericht zur Corona", "Corona report (German)")],
+          ["survey/B079-016-offsets.json", t("Beide Bildlesungen", "Both readings")]);
+        if (row.id === "7dade4b0" || row.id === "b0ee626e")
+          refs.push(["survey/B079-016-context.json", t("Abstände zur Mitte", "Distances to centre")],
+            ["survey/B079-016-arcs.json", t("Ausrichtung der Bögen", "Arc orientation")]);
+        if (row.id === "47b27a8c") refs.push(["survey/B079-016-line.json", t("Kontrast der Spur", "Line contrast")]);
       }
       if (row.source === "review/runs/visual/B079-008-eb38a0bf35b6cd13.json") {
         refs.push(["survey/B079-008.md", t("Bericht zu Ganiki Planitia", "Ganiki Planitia report (German)")],

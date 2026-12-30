@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 141,
-  "questionsSHA256": "0d5bb6354415a15fefdc646222011773d75fd7b4000208894e08c3bb88ddb223",
+  "questionCount": 142,
+  "questionsSHA256": "95b7ee81485d26b38ef47ede441df3936065069efd5eefd79eed8f854735f05f",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 188,
-    "views": 298,
+    "windows": 196,
+    "views": 306,
     "pairedTests": 966043,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 123,
+    "nine": 124,
     "reverseNine": 6,
-    "reverseMissing": 41,
+    "reverseMissing": 42,
     "localRepeat": 1,
-    "standardTests": 1156971,
+    "standardTests": 1166905,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 43345658,
+    "moduleTests": 43834454,
     "moduleHits": 1,
-    "localPoses": 1637736,
-    "sideTests": 54213,
-    "fields": 2335,
-    "valid": 2063,
-    "eligible": 914,
+    "localPoses": 1640265,
+    "sideTests": 55345,
+    "fields": 2399,
+    "valid": 2127,
+    "eligible": 937,
     "reverseJoint0to9": [
       50,
       11,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 10550204,
+        "tested": 10852796,
         "available": 208,
         "positive": 0
       },
       "dark": {
-        "tested": 10550204,
+        "tested": 10852796,
         "available": 211,
         "positive": 11
       },
       "junction": {
-        "tested": 10550204,
+        "tested": 10852796,
         "available": 205,
         "positive": 0
       }
@@ -837,6 +837,64 @@
         },
         "reverseNineFields": 0
       }
+    },
+    {
+      "job": "B079-016",
+      "source": "research/review/runs/B079-016-3361b4008074b2fa.json",
+      "digest": "a1a32292791035d9468c69861529eaaf810e63a3bf7f2554227770da254d30fd",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 1,
+        "reverseNine": 0,
+        "reverseMissing": 1,
+        "localRepeat": 0,
+        "standardTests": 9934,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 488796,
+        "moduleHits": 0,
+        "localPoses": 2529,
+        "sideTests": 1132,
+        "fields": 64,
+        "valid": 64,
+        "eligible": 23,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
     }
   ],
   "archive": [],
@@ -1305,20 +1363,80 @@
       "note": "In B079-008 führen 24 Detailtafeln zu 20 verschiedenen 48er-Quadraten. In V079-010 wählen zwei um 192 Zeilen versetzte Richtungsfelder dasselbe Quadrat um (1248, 312). In V079-009, V079-011 und V079-014 treffen sich Richtungs- und Texturauswahl.",
       "limit": "Identisch ist nur der Bildausschnitt. Die umgebenden Felder und die Messwerte können sich unterscheiden. Verschiedene Quadrate können außerdem Teile derselben Flanke enthalten.",
       "nextTest": "Im nächsten Paket gleiche Ausschnitte je Fenster und Blick zusammenfassen. Überlappungen der übrigen Quadrate getrennt erfassen und an einer durchlaufenden Flanke kontrollieren."
+    },
+    {
+      "id": "048-corona-022",
+      "window": "V079-022",
+      "channel": "visual",
+      "source": "research/review/runs/B079-016-3361b4008074b2fa.json",
+      "control": "research/survey/B079-016-context.json",
+      "note": "Zwei getrennte Lesungen desselben Bildes treffen den hellen Haken mit 300 m Abstand. Die erste Marke liegt 2,78 km von der Position einer rund 150 km großen Corona bei Basilevsky und Head auf Seite 103 entfernt. Die Marke an den östlichen Bögen liegt 80,55 km von der Literaturposition entfernt.",
+      "limit": "Der Literaturpunkt ist auf Zehntelgrad angegeben. Der Vergleichskreis dient als Maßstab. Er bildet keine kartierte Grenze ab. Die größere Ansicht teilt dieselben Radardaten.",
+      "nextTest": "An unabhängig registrierten Höhenprofilen prüfen, ob der kleine Haken und die gebündelten Bögen im Osten verschiedene Geländestufen nachzeichnen."
+    },
+    {
+      "id": "049-focus-021",
+      "window": "V079-021",
+      "channel": "directions",
+      "source": "research/review/runs/B079-016-3361b4008074b2fa.json",
+      "control": "research/survey/B079-016-focus.json",
+      "note": "Die 17 Tafeln aus B079-016 zeigen 16 verschiedene 48er-Quadrate. Richtung und Textur treffen in V079-021 dasselbe Quadrat. Keines der neun übrigen Paare teilt Rasterzellen. In V079-020 schneiden zwei getrennte Quadrate dennoch dieselbe dunkle Ausbuchtung.",
+      "limit": "Die umgebenden 384er-Felder überlappen sich. Ob eine dunkle Fläche die beiden Quadrate verbindet, hängt von der Helligkeitsschwelle ab. Die Zusatzprobe entstand nach der Bildlesung.",
+      "nextTest": "Bei einem neuen Paket vorab die drei Glättungen und drei Quantile beibehalten. Verbindungen auch an getrennten künstlichen Flanken mit Zwischenraum prüfen."
+    },
+    {
+      "id": "050-pair-021",
+      "window": "V079-021",
+      "channel": "directions",
+      "source": "research/review/runs/B079-016-3361b4008074b2fa.json",
+      "control": "research/survey/B079-016-transfer.json",
+      "note": "Alle vier festgelegten Abstandspaare bei 75° und 39° erreichen in 64 Feldern höchstens 1/9. Ein lokal ausgewähltes Paar bei 117° und 72° erreicht in V079-021 A4 zunächst 9/9. Bei 69° bleiben 5/9, bei 75° 6/9.",
+      "limit": "Das lokale Paar wurde im selben Bild ausgewählt. Die neun Ausschnitte überlappen sich. Rechtsblick und Stereodaten fehlen.",
+      "nextTest": "In neuen Feldern die Abstände 4,575 und 5,625 km bei 117° und 72° vorab festsetzen. Für die zweite Richtung 69° und 75° getrennt als Kontrollen mitführen."
+    },
+    {
+      "id": "051-line-020",
+      "window": "V079-020",
+      "channel": "visual",
+      "source": "research/review/runs/B079-016-3361b4008074b2fa.json",
+      "control": "research/survey/B079-016-line.json",
+      "note": "Beide Bildmarken liegen auf Spalte 388. In allen acht Höhenabschnitten ist der Kontrast am festen Ort stärker als an den beiden um 32 Pixel versetzten Kontrollstellen.",
+      "limit": "Die Spalte wurde durch Sichtung ausgewählt. Die Messung im selben Mosaik kann einen Anschluss von Aufnahmestreifen nicht von einer realen Linie trennen.",
+      "nextTest": "Grenzen der ursprünglichen Aufnahmestreifen registrieren und das Kontrastprofil an einer bekannten Naht und an einer kartierten Bruchkante vergleichen."
+    },
+    {
+      "id": "052-open-010",
+      "window": "V079-010",
+      "channel": "visual",
+      "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+      "control": "research/survey/B079-016-calibration.json",
+      "note": "Die synthetische Kontrolle zum Oval in V079-010 zeigt, dass selbst eine Lücke von 60° die Randprobe bestehen lässt. Ein großer Halbkreis steigt durch schwaches Rauschen im Beispiel 8a von 7/12 auf 9/12 Sektoren bei beiden Drehungen und schlägt alle acht Kontrollen.",
+      "limit": "Die Probe vergleicht Helligkeit. Sie belegt keinen geschlossenen Rand. Die künstlichen Beispiele teilen Formen und Rauschfelder und liefern keine Fehlerrate für Magellan.",
+      "nextTest": "Die längste zusammenhängende Lücke und einen Mindestkontrast mit neuen simulierten Randformen und zurückgehaltenen realen Beispielen prüfen. Die bestehende Entscheidung getrennt berichten."
+    },
+    {
+      "id": "053-arcs-023",
+      "window": "V079-023",
+      "channel": "visual",
+      "source": "research/review/runs/B079-016-3361b4008074b2fa.json",
+      "control": "research/survey/B079-016-arcs.json",
+      "note": "Im Abstand von 50 bis 75 km zur veröffentlichten Position der Corona entfallen im Osten bei zwei Glättungen rund 78 % der Gradientenenergie auf bogenparallele Kanten. Im Westen sind es rund 49 bis 51 %. Weiter außen fällt der östliche Anteil auf rund 54 bis 55 %.",
+      "limit": "Die Sektoren wurden nach Ansicht des Bildes gewählt. Starke Kontraste haben mehr Gewicht. Beide Glättungen beruhen auf derselben Aufnahme. Ein Ring muss sich dabei nicht schließen.",
+      "nextTest": "An anderen katalogisierten Coronae die Sektoren vorab festlegen und gleich große Vergleichsflächen abseits der Zentren einbeziehen. Die Lage der Zentren bei diesem Test nicht optimieren."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 188,
-      "views": 298,
+      "windows": 196,
+      "views": 306,
       "comparisons": 208,
-      "alerts": 54,
-      "alertWindows": 49,
-      "patches": 2094,
+      "alerts": 61,
+      "alertWindows": 56,
+      "patches": 2158,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "24cba165fe0875c31751f8e7a7c87e12315b9f41efa31fbf8b091f72575466bc"
+    "sha256": "02c091ef1aa71938410d9228a6f9333d35ea0aed5ef0ffd5d8b83e15bf61b7f9"
   }
 }

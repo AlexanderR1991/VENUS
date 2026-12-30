@@ -103,3 +103,9 @@ Bei [V079-013](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A9d1230cb&v
 ### Zweite Sichtung · Gleiche Aufnahme, andere Stelle
 
 Vergleiche beim [Oval](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A2ba380e8&view=1&layers=visual&centre=40.651778,-165.242193#radar) die ursprünglichen Radien mit **Zusatzprobe · 3,5–6 px**. Wechsle zwischen **Atlas** und **Zweite Sichtung**. Die beiden Prüfmitten liegen nur einen Pixel auseinander. Bei den anderen gemeinsamen Alarmen sind es zum Teil über 50 km zwischen den Bildmarken. Vergleiche deshalb immer die Koordinaten und die [Detailbilder beider Lesungen](../survey/B079-008-second.md). Die zweite Lesung zählt keine zusätzliche Fläche.
+
+## B079-016 · Was liegt außerhalb des Ausschnitts?
+
+Öffne den [hellen Haken in V079-022](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A7dade4b0&view=1&layers=visual&centre=40.480629,-147.676574#radar). Folge einer der hellen Linien aus der Mitte nach außen. Im großen Bild rechts liegen viele feine Bögen. Erst jetzt **Corona und Messstreifen** einblenden. Die beiden türkisfarbenen Kreise gehören zu verschiedenen Fenstern. Der größere gestrichelte Kreis zeigt die ungefähre Größe der in der Literatur beschriebenen [Corona](../survey/B079-016.md). Er wurde vor dem Messen der Ausrichtung festgelegt.
+
+Die beiden Marken am Haken liegen 300 m auseinander. Sie stammen aus zwei Lesungen derselben Aufnahme. Für die östlichen Bögen wählte nur die erste Lesung einen Prüfhinweis. Halte auch solche Unterschiede fest. Die [synthetische Gegenprobe](../survey/B079-016-calibration.md) zeigt zudem, wie leicht selbst offene Bögen eine Helligkeitsprüfung bestehen.

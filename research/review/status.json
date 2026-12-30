@@ -24,38 +24,38 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 154,
-  "questionsSHA256": "30aeca47922cb0f943979901ba341dfef6bc823e8486689002fd054d524ba104",
+  "questionCount": 163,
+  "questionsSHA256": "bbf10fff8db384eef05591bfdd273c148c04b2ffb16a55dacd10b06ada03161b",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 220,
-    "views": 334,
-    "pairedTests": 968059,
+    "windows": 228,
+    "views": 350,
+    "pairedTests": 1041592,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 134,
+    "nine": 140,
     "reverseNine": 6,
     "reverseMissing": 52,
     "localRepeat": 1,
-    "standardTests": 1199724,
+    "standardTests": 1274935,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 45221806,
+    "moduleTests": 48070487,
     "moduleHits": 1,
-    "localPoses": 1651794,
-    "sideTests": 57133,
-    "fields": 2623,
-    "valid": 2314,
-    "eligible": 1017,
+    "localPoses": 1715217,
+    "sideTests": 60720,
+    "fields": 2751,
+    "valid": 2435,
+    "eligible": 1057,
     "reverseJoint0to9": [
-      50,
-      11,
-      2,
+      54,
+      12,
+      3,
       5,
       2,
       2,
@@ -66,18 +66,18 @@
     ],
     "contours": {
       "arc": {
-        "tested": 11826023,
-        "available": 213,
+        "tested": 12421286,
+        "available": 229,
         "positive": 0
       },
       "dark": {
-        "tested": 11826023,
-        "available": 218,
-        "positive": 13
+        "tested": 12421286,
+        "available": 234,
+        "positive": 16
       },
       "junction": {
-        "tested": 11826023,
-        "available": 211,
+        "tested": 12421286,
+        "available": 227,
         "positive": 0
       }
     },
@@ -955,6 +955,64 @@
       }
     },
     {
+      "job": "B187-296",
+      "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+      "digest": "1b367a808df4cd45983d428d33b5238135424da14ad610684a6240621712a58b",
+      "summary": {
+        "windows": 8,
+        "views": 16,
+        "pairedTests": 73533,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 6,
+        "reverseNine": 0,
+        "reverseMissing": 0,
+        "localRepeat": 0,
+        "standardTests": 75211,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 2848681,
+        "moduleHits": 0,
+        "localPoses": 63423,
+        "sideTests": 3587,
+        "fields": 128,
+        "valid": 121,
+        "eligible": 40,
+        "reverseJoint0to9": [
+          4,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 595263,
+            "available": 16,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 595263,
+            "available": 16,
+            "positive": 3
+          },
+          "junction": {
+            "tested": 595263,
+            "available": 16,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
+    },
+    {
       "job": "B219-160",
       "source": "research/review/runs/B219-160-3361b4008074b2fa.json",
       "digest": "2c717158e37b6ee0417f549fa3931b5d2dfbecdd4bbc319d5b4cebabf3d79518",
@@ -1757,20 +1815,80 @@
       "note": "Die beiden Maxima liegen rund 1,27 km auseinander. Am jeweiligen Ort bleibt der Gegenwert mit 0,059022 und 0,051926 größer als in acht getrennten Kontrollflächen mit ähnlicher Streuung der äußeren Bildwerte. In einem Fall kommt die stärkste Kontrolle auf 0,044389.",
       "limit": "Die Kontrollen wurden nach der Sichtung gewählt. Die beiden Kreise von 2,4 km Radius überlappen sich. Die Streuung der Bildwerte im Rahmen beschreibt die Textur und ist kein direktes Maß für die Rauheit der Oberfläche.",
       "nextTest": "Bei neuen beidseitigen dunklen Maxima den Vergleich mit acht vollständigen Feldern vorab festlegen. Jeweils auch die stärksten dunklen Zentren innerhalb der Kontrollfelder suchen, um die Auswahl des Maximums nachzubilden."
+    },
+    {
+      "id": "070-focus-302",
+      "window": "V187-302",
+      "channel": "visual",
+      "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+      "control": "research/survey/B187-296-focus.json",
+      "note": "An der Doppelkante im Rechtsblick von V187-302 landen Standardraster, versetztes Raster und Texturvergleich im selben Quadrat um (336, 264). In V187-298 liegen zwei getrennte Quadrate auf einem Streifen, dessen Saum in acht der neun Einstellungen beide trifft.",
+      "limit": "Die Auswahlverfahren verwenden dieselben Pixel. Gemeinsame Säume können auch durch benachbarte Linien oder Rauschen entstehen.",
+      "nextTest": "Bei künftigen Mehrfachtreffern erst die Quadrate zusammenfassen und dann prüfen, ob der Saum im Gegenblick an denselben beiden Quadraten wiederkehrt."
+    },
+    {
+      "id": "071-junction-301",
+      "window": "V187-301",
+      "channel": "visual",
+      "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+      "control": "research/survey/B187-296-offsets.json",
+      "note": "Der helle Knoten im Linksblick von V187-301 trifft im Gegenblick auf versetzte dunkle Säume. Die Korrelation am festen Ort beträgt −0,14171. Eine seitlich versetzte Kontrolle erreicht +0,25144.",
+      "limit": "Die Erstlesung weist auf einen Schnittpunkt hin. Eine Korrelation auf 65 mal 65 Pixeln mittelt über mehrere Flanken. Die günstigere Nachbarstelle darf die ursprüngliche Marke nicht ersetzen.",
+      "nextTest": "Die mittleren 65 Pixel verdecken. Aus den vier außerhalb des Quadrats sichtbaren Ästen je Blick einen Schnittpunkt vorhersagen und die beiden Vorhersagen gegen parallele Kontrollprofile prüfen."
+    },
+    {
+      "id": "072-gap-297",
+      "window": "V187-297",
+      "channel": "visual",
+      "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+      "control": "research/survey/B187-296-marks.json",
+      "note": "Das schräge schwarze Viereck in V187-297 enthält 32.143 über Kanten zusammenhängende ungültige Rasterwerte im Linksblick. An allen 32.143 Stellen liefert das Rechtsmosaik Werte. Die markierte dunkle Rinne liegt außerhalb dieser Lücke.",
+      "limit": "Die Maske beschreibt fehlende Messungen im entzerrten Raster. Sie gibt keine Auskunft über die Ursache des Ausfalls oder die Topografie im Linksblick.",
+      "nextTest": "Bei einem weiteren scharfkantigen dunklen Gebiet die Zusammenhangskomponente in der Gültigkeitsmaske bestimmen und echte niedrige Messwerte im selben Ausschnitt getrennt zählen."
+    },
+    {
+      "id": "073-directions-298",
+      "window": "V187-298",
+      "channel": "directions",
+      "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+      "control": "research/survey/B187-296-transfer.json",
+      "note": "Das feste Paar aus V233-138 A2 erreicht in 121 vollständigen Ansichten höchstens 4 von 9 Ausschnitten. Vier der sechs lokal gewählten 9/9-Paare behalten 9/9 bei beiden Drehungen. Keines der sechs erreicht im Gegenblick mehr als 2 von 9.",
+      "limit": "Die Drehungen nutzen dasselbe Feld. Eine örtlich stabile Richtungskombination muss in der zweiten Blickrichtung nicht wiederkehren.",
+      "nextTest": "Vor der nächsten Sichtung V187-298 A3 mit 168° und 132° bei zweimal 64 Pixeln festhalten. Zusätzlich 129° und 135° prüfen. Identische Anforderungen für die vollständigen Felder beider Blicke verwenden."
+    },
+    {
+      "id": "074-seams-303",
+      "window": "V187-303",
+      "channel": "sidelook",
+      "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+      "control": "research/survey/B187-296-rotation.json",
+      "note": "Der Zusatztest für zwei benachbarte helle Seiten erreicht in V187-303 rechts 0,65203. Die schwächere Nebendiagonale bleibt mit 0,33333 weit unter 0,75. Links ergibt dieselbe Schablone 0.",
+      "limit": "Ein diagonal zweigeteilter Helligkeitsverlauf allein genügt nicht für vier unterscheidbare Flächen. Das Maximum wurde aus vielen Lagen ausgewählt.",
+      "nextTest": "Für weitere lose Maxima vorab dieselben 27 Lagen in beiden Blicken prüfen. Die Lagen mit ausreichender zweiter Diagonale getrennt von jenen mit hohem Formwert zählen."
+    },
+    {
+      "id": "075-core-138",
+      "window": "V233-138",
+      "channel": "visual",
+      "source": "research/review/runs/B233-136-3361b4008074b2fa.json",
+      "control": "research/survey/B187-296-cross.json",
+      "note": "In der dritten Lesung von B233-136 übertrifft der Fleck in V233-138 an beiden Marken je 562 Vergleichsfelder. Für den Übertrag nach B187-296 wurden die 18 DN Kernkontrast, der Außenring und das Raster vor der neuen Sichtung festgelegt.",
+      "limit": "Die alten Marken stammen aus denselben Bildern. Ein fester Rastermittelpunkt kann eine kompakte Stelle verfehlen. Die Gegenprobe ist auf vollständig abgedeckte Teilflächen beschränkt.",
+      "nextTest": "Beim nächsten Vergleich die Trefferquote eines festen Rasters an den bekannten Marken prüfen. Anschließend die Wiederfindung mit vorab festgelegten Rasterverschiebungen ausweisen und alle geprüften Orte mitzählen."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 220,
-      "views": 334,
-      "comparisons": 215,
-      "alerts": 75,
-      "alertWindows": 69,
-      "patches": 2345,
+      "windows": 228,
+      "views": 350,
+      "comparisons": 230,
+      "alerts": 82,
+      "alertWindows": 73,
+      "patches": 2466,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "895ac322250874a0674bd3f9481a4a3f908cd62a501d0ad27c2a12ec495a0a56"
+    "sha256": "b65d31ad6f9ae0c6d9cdefb3ccc2bdd4979abf96f577095bc945e6ab02d7360c"
   }
 }

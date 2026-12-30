@@ -1,0 +1,10 @@
+{
+  "id": "070-focus-302",
+  "window": "V187-302",
+  "channel": "visual",
+  "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+  "control": "research/survey/B187-296-focus.json",
+  "note": "An der Doppelkante im Rechtsblick von V187-302 landen Standardraster, versetztes Raster und Texturvergleich im selben Quadrat um (336, 264). In V187-298 liegen zwei getrennte Quadrate auf einem Streifen, dessen Saum in acht der neun Einstellungen beide trifft.",
+  "limit": "Die Auswahlverfahren verwenden dieselben Pixel. Gemeinsame Säume können auch durch benachbarte Linien oder Rauschen entstehen.",
+  "nextTest": "Bei künftigen Mehrfachtreffern erst die Quadrate zusammenfassen und dann prüfen, ob der Saum im Gegenblick an denselben beiden Quadraten wiederkehrt."
+}

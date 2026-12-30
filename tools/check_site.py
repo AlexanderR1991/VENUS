@@ -1103,6 +1103,23 @@ def check_visual(p, w, de):
             p.locator("#next").click()
         code = row["id"]
         batch = Path(row["source"]).name[:8]
+        if batch == "B187-296":
+            patches = [r for r in details["items"] if (r["id"],r["look"],r["kind"]) ==
+                       (row["window"],row["look"],"unusual")]
+            expect(panel.locator("a.patch-link")).to_have_count(len(patches))
+            for item in patches:
+                patch = ".".join(str(item[k]) for k in ("id","look","x","y","kind"))
+                page = "aufnahmen.html" if de else "images.html"
+                expect(panel.locator("a.patch-link")).to_have_attribute("href",page+f"?run={batch}&patch={patch}#second-look")
+            for suffix in (".md","-cross.json","-offsets.json"):
+                expect(panel.locator(f'a[href$="/survey/{batch}{suffix}"]')).to_have_count(1)
+            if code == "bf952718":
+                gap = read(Path("research/survey/B187-296-marks.json"))
+                expect(panel.locator("img[src$='B187-296-gap.svg']")).to_have_count(1)
+                expect(panel.locator("a[href$='/survey/B187-296-marks.json']")).to_have_count(1)
+                expect(panel).to_contain_text("Datenlücke" if de else "data gap")
+                assert gap["window"] == row["window"] and gap["look"] == row["look"]
+            assert p.evaluate("document.documentElement.scrollWidth") <= w
         if batch == "B233-136":
             check_strip(p, panel, row)
             if row["look"] == "Right":
@@ -1431,7 +1448,8 @@ def check_expedition(p,w,de):
         assert p.evaluate("document.documentElement.scrollWidth")<=w
     for batch, proof in (("B079-000","refine"), ("B079-008","refine"),
                          ("B079-016","refine"), ("B079-016","strip"),
-                         ("B079-024","refine"), ("B219-160","refine"), ("B233-136","refine")):
+                         ("B079-024","refine"), ("B219-160","refine"), ("B233-136","refine"),
+                         ("B187-296","refine")):
         p.locator("#open-filters").click()
         refinement = read(Path(f"research/survey/{batch}-{proof}.json"))
         if proof == "strip":
@@ -1442,11 +1460,47 @@ def check_expedition(p,w,de):
         best = refinement["best"]
         u, v = refinement["origin"]
         panel = p.locator("#research-panel")
+        if batch == "B187-296":
+            panel = panel.locator(".relief-template")
         expect(panel.locator(".stereo-window img")).to_have_attribute("src", refinement["image"])
         expect(panel.locator(f'a[href$="/survey/{batch}-{proof}.json"]')).to_have_count(1)
-        offsets = (0, 300) if batch == "B233-136" else (0,)
+        offsets = (0, 300) if batch in ("B233-136","B187-296") else (0,)
         check_samples(panel, [(best["x"]-u+dx, best["y"]-v) for dx in offsets], best["side_px"], best["deg"])
         assert p.evaluate("document.documentElement.scrollWidth") <= w
+    side = read(Path("research/survey/B187-296-rotation.json"))
+    p.locator("#open-filters").click()
+    key = "pyramid:"+side["window"]
+    p.locator("#atlas-search").fill(key)
+    p.locator(f'.atlas-result[data-key="{key}"] button').click()
+    panel = p.locator("#research-panel .relief-side")
+    expect(panel.locator("img")).to_have_attribute("src",side["image"])
+    x,y,d,a = side["pose"]
+    u,v = side["origin"]
+    check_samples(panel,[(x-u,y-v),(x-u+300,y-v)],d,a)
+    core = read(Path("research/survey/B187-296-cross.json"))
+    best = core["target"]["grid"]["best"]
+    p.locator("#open-filters").click()
+    key = "pyramid:"+best["window"]
+    p.locator("#atlas-search").fill(key)
+    p.locator(f'.atlas-result[data-key="{key}"] button').click()
+    panel = p.locator("#research-panel")
+    proof = panel.locator("a[href$='B187-296-core.svg']")
+    expect(proof.locator("img")).to_have_attribute("src",best["image"])
+    expect(panel.locator('a[href$="/survey/B187-296-cross.json"]')).to_have_count(1)
+    layer = proof.locator("svg")
+    button = panel.get_by_role("button",name="Messkreise anzeigen" if de else "Show measuring circles")
+    expect(layer).to_be_hidden()
+    button.click()
+    expect(layer).to_be_visible()
+    expect(button).to_have_attribute("aria-pressed","true")
+    x,y = (best[k]-o+.5 for k,o in zip(("x","y"),best["origin"]))
+    circles = layer.locator("circle")
+    assert circles.evaluate_all("""els => els.map(el =>
+        ["cx","cy","r"].map(k=>Number(el.getAttribute(k))))""") == [
+            [cx,y,r] for cx in (x,x+300) for r in [core["primaryRadius"],*core["ring"]]]
+    button.click()
+    expect(layer).to_be_hidden()
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     for key, name, size in (("pyramid:V079-015", "angles", [768,384]),
                             ("pyramid:V079-011", "second-a191abac", [600,300])):
         p.locator("#open-filters").click()

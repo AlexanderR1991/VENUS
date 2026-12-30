@@ -19,7 +19,7 @@ prior = runpy.run_path(str(g.SURVEY/'B078-240-offsets.py'))
 registration = prior['registration']
 
 
-def run(job=JOB):
+def run(job=JOB, *, stereo_suffix='stereo'):
     cv.setNumThreads(1)
     rows = survey.batches(survey.products()[0])[job]
     method = review.method()
@@ -28,7 +28,7 @@ def run(job=JOB):
     spec = visual_review.method()
     visual = g.read(visual_review.path(job, spec))
     visual_review.validate(visual, rows, numeric, spec)
-    proof = g.read(g.SURVEY/f'{job}-stereo.json')
+    proof = g.read(g.SURVEY/f'{job}-{stereo_suffix}.json')
     tiles = g.windows(job)
     if (proof['job'] != job or proof['review'] != numeric['payload_sha256']
             or proof['window'] != survey_stereo.stereo_extent(tiles)):
@@ -68,11 +68,11 @@ def run(job=JOB):
                 addedAreaKm2=0, records=results), images
 
 
-def main(job=JOB):
+def main(job=JOB, *, stereo_suffix='stereo'):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true')
     write = parser.parse_args().write
-    results, images = run(job)
+    results, images = run(job, stereo_suffix=stereo_suffix)
     output = g.SURVEY/f'{job}-offsets.json'
     if write:
         publish_local(results, output)

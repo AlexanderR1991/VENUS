@@ -36,9 +36,9 @@ def references():
     if hit['joint'] != 9 or not all(hit[k] == v for k,v in tests[PRIMARY].items()):
         raise ValueError('Different registered direction pair')
     tests.update(sc.patterns())
-    provenance = dict(control=proof, window='V233-138', field='A2', look='Left',
+    provenance = dict(window='V233-138', field='A2', look='Left',
                       source=SOURCE, payload_sha256=data['payload_sha256'],
-                      transfer=lesson['control'], digest=g.identity(transfer), legacy=sc.REFERENCE)
+                      transfer=proof, digest=g.identity(transfer), legacy=sc.REFERENCE)
     return tests, provenance
 
 

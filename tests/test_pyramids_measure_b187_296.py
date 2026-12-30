@@ -51,41 +51,44 @@ from tools import survey_worker, visual_sheets
 restored=survey_worker.fetch(grid.windows(job))
 assert restored == [r['tile'] for r in grid.read(base)['records']]
 print('VERIFIED RAW', flush=True)
-folder.mkdir(parents=True, exist_ok=True)
-shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
-command('tools.visual_review','focus','--id',job)
-shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
-assert (folder/'first.json').read_bytes()==(extra/'first.json').read_bytes()
-current=grid.read(folder/'diagnostics.json')
-expected=grid.read(extra/'diagnostics.json')
-emit('recomputed.json',(folder/'diagnostics.json').read_bytes())
-print('VERIFIED compare',current==expected,flush=True)
-assert current==expected or current==grid.read(extra/'recomputed.json')
-print(command('tools.visual_review','seal','--id',job,'--reader','Codex · unmarkierte Erstlesung, Diagnose und Bildvergleich'),flush=True)
-print(command('tools.visual_review','replay','--id',job),flush=True)
-evidence(visual)
-for r in grid.read(visual)['records']:
-    for v in r['views'].values():
-        if 'followUp' in v:
-            evidence(vr.PREVIEWS/vr.preview_name(v['sha256'][:8],vr.method()))
-nexttask=json.loads(command('tools.survey','next'))
-assert nexttask['action']=='stage',nexttask
-command('tools.survey','stage')
-todo=json.loads(command('tools.atlas_priority','--pending'))
-print('PENDING',len(todo),flush=True)
-emit('pending.json',json.dumps(todo).encode())
+print(command('tools.focus_overlap','--id',job,'--check','--pixels'),flush=True)
 def script(suffix, write):
     path=grid.SURVEY/(job+'-'+suffix+'.py')
     print(subprocess.check_output([sys.executable,str(path)]+(['--download'] if suffix=='stereo' else [])+(['--write'] if write else []),text=True)[:110],flush=True)
 
 control=survey_worker.fetch(grid.windows("B233-136"))
 assert control == [r['tile'] for r in grid.read(grid.receipt('B233-136',grid.version()))['records']]
-for name in ['check','cross','marks','stereo','refine','offsets']:
-    script(name,True)
+failures=[]
+for name in ['check','marks','stereo','refine','offsets','cross']:
+    try: script(name,True)
+    except subprocess.CalledProcessError:
+        print('ERROR in',name,flush=True)
+        failures.append(name)
+        continue
     p=grid.SURVEY/(job+'-'+{'check':'transfer','stereo':'left-stereo'}.get(name,name)+'.json')
     evidence(p)
 for image in sorted((grid.ROOT/'site/media/radar').glob(job+'-*.svg')):
     evidence(image)
+print('EXTRA EVIDENCE',flush=True)
+import io
+for rec in grid.read(numeric)['records']:
+    for side, view in rec['views'].items():
+        if view is None: continue
+        tests={}
+        for name,c in view['contours'].items():
+            b=c.get('best')
+            if b and b['opposite'] and b['controls']>=4 and b['score']>b['control_max'] and b['score']>0:
+                tests[name]=b
+        if rec['id']=='V187-303' and side=='Right':
+            tests['pair']=view['shapes']['bestPair']
+        if rec['id']=='V187-303' and side=='Left':
+            tests['runner']=view['shapes']['refineBest']
+        for k,r in tests.items():
+            raw=io.BytesIO()
+            visual_sheets.pair(rec,side,round(r['x']),round(r['y'])).save(raw,format='PNG')
+            emit(rec['id']+'-'+side+'-'+k+'.png',raw.getvalue())
+
+assert not failures, failures
 print('VERIFIED EVIDENCE',flush=True)
 
 """

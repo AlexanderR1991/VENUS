@@ -1924,5 +1924,96 @@
       "en": "Apply the same 14.13° template at preselected crossings on adjacent ridges in both mosaics."
     },
     "input": "cb99520e99ccb34e3d4975b35d3778e17d67bc8a0c0a553d1287f1517903282b"
+  },
+  "visual:3183f6e2": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Zwei helle Rippen laufen unter der Spitze weiter. Rechts überragt die Linie den Knoten. Ein verzweigter Bruchzug kann diesen spitzen Winkel erzeugen.",
+      "en": "Two bright ridges continue below the tip. On the right the line extends beyond the junction. Branching fractures could produce this acute angle."
+    },
+    "test": {
+      "de": "Beide Schenkel fünf Kilometer über den Knoten hinaus verfolgen und weitere Verzweigungen zählen.",
+      "en": "Trace both arms five kilometres beyond the junction and count further branches."
+    },
+    "input": "873ef0982e766f451f7fdd7a1f955a5c5c3532b86b12b1ac1ea27f918a70c515"
+  },
+  "visual:47030914": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die Körnung springt knapp unter der Marke an einer geraden Grenze. Ähnliche Sprünge kehren in benachbarten Fenstern im Abstand von 322 Pixeln wieder. Das spricht für eine Bildspur.",
+      "en": "The grain changes abruptly along a straight edge just below the mark. Similar changes recur at 322-pixel intervals in neighbouring windows, suggesting an imaging effect."
+    },
+    "test": {
+      "de": "Originalbahnen mit den Grenzen der groben Bildblöcke abgleichen.",
+      "en": "Compare the original orbit footprints with the edges of the coarse blocks."
+    },
+    "input": "309c448bffc274e41089265be2462a7f1d0096b0817ab1676bdd32e16a526457"
+  },
+  "visual:69fc86dc": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die hellen Punkte folgen schrägen Rippen. Die Reihen reißen zwischen den Rippen ab. Das vollständige dunkle Neunerraster liegt an einer anderen Stelle.",
+      "en": "Bright dots follow oblique ridges. Rows break up between ridges. The complete nine-point dark grid is elsewhere."
+    },
+    "test": {
+      "de": "Punktabstände auf und zwischen den Rippen getrennt mit versetzten Reihen vergleichen.",
+      "en": "Compare dot spacing on and between ridges separately against shifted rows."
+    },
+    "input": "d622ddb810d80fa0e57095f5cebfc1a6102069da1198d6957291f4291f80dd74"
+  },
+  "visual:9bf874dd": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die hellen Sicheln öffnen sich zur gleichen Seite, ihre Radien unterscheiden sich. Einseitig beleuchtete runde Geländeformen passen dazu. Die zwei Markierungen liegen über sechs Kilometer auseinander.",
+      "en": "The bright crescents open to the same side but differ in radius. This is consistent with round features lit from one side. The two marks are over six kilometres apart."
+    },
+    "test": {
+      "de": "Für jeden Bogen vorab den Mittelpunkt festlegen. Bei neuer Blickrichtung prüfen, ob der helle Saum die Seite wechselt.",
+      "en": "Fix each centre in advance. With a new look direction, test whether the bright rim switches sides."
+    },
+    "input": "432949e9d3013c72f234b28455c563b20711cacec9e14ee5054184f2765cfc09"
+  },
+  "visual:9e68c8a8": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Eine helle Linie durchquert den dunklen Knick. Seine Ränder gehen allmählich in die Ebene über. Das passt zu einer schmalen Rippe neben Flächen unterschiedlicher Rauheit.",
+      "en": "A bright line crosses the dark bend. Its edges fade into the plain. A narrow ridge next to surfaces of varying roughness could explain this."
+    },
+    "test": {
+      "de": "Die Breite beider dunklen Arme an mehreren Querschnitten mit der Ebene daneben vergleichen.",
+      "en": "Compare the widths of both dark arms with the adjoining plain along several transects."
+    },
+    "input": "1b8477a337ee7852c22ac7b2a66a1fb36f2053ea099812595bdfde7fdf39782c"
+  },
+  "visual:c889aabb": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Zwei helle Punkte stehen fast waagerecht nebeneinander. Über und unter dem Paar fehlt eine regelmäßige Fortsetzung. Einzelne starke Radarreflexe im körnigen Umfeld reichen als Erklärung aus.",
+      "en": "Two bright points sit almost level with each other. No regular sequence continues above or below the pair. Isolated strong radar returns in the surrounding grain could account for it."
+    },
+    "test": {
+      "de": "Den Abstand des Paars als festen Schritt auf die Reihen darüber und darunter übertragen.",
+      "en": "Use the separation of the pair as a fixed step on rows above and below."
+    },
+    "input": "e3cf0c127db09ba04430d560c8d0dc92e863cb5838ac833028a63488bfadd7e6"
+  },
+  "visual:fddc5ca2": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Beide Sichtungen treffen denselben Pixel. Die flachen Seiten lassen den dunklen Fleck eckig wirken. In neun Varianten passt eine Ellipse am besten. Auch ein Kreis passt jedes Mal besser als das Quadrat. Die Ursache bleibt offen.",
+      "en": "Both readers marked the same pixel. Flat sides give the dark patch an angular appearance. An ellipse fits best in nine trials. A circle also beats the square every time. The origin remains open."
+    },
+    "test": {
+      "de": "Bei einem weiteren Blick die Kontur mit festem Zentrum und vorab festgelegten Formparametern vergleichen.",
+      "en": "Test the outline in another look with centre and shape parameters fixed in advance."
+    },
+    "input": "5c4f5657cd4629d35a5fc228a8f2ff40121705c1953dd825bade2c211963bffb"
   }
 }

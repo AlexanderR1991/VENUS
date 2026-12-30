@@ -530,3 +530,9 @@
 .relief-values span:last-child{color:var(--muted)}
 .relief-transect button{border:1px solid var(--line);min-height:44px;color:var(--aqua);padding:.45rem .8rem;border-radius:.5rem;font-size:.85rem;margin:.5rem 0}
 .relief-transect button:hover{border-color:var(--aqua)}
+.northern-edge .edge-grid .rim{border:1px dashed #dedad2}
+.northern-edge .edge-grid .hidden-rim{color:#ced9e1;background:repeating-linear-gradient(135deg,#10202b 0 5px,#142834 5px 9px)}
+.northern-edge>button{width:100%;background:#10232b}
+.northern-edge>button[aria-pressed=true]{border-color:var(--aqua)}
+.terrain-line[data-job="B052-016"] canvas{height:36px}
+#research-panel .spot-models button{min-height:44px;flex:auto}

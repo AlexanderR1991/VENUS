@@ -15,10 +15,13 @@ Die sieben bekannten Linksbilder dienen zur Entwicklung. Anschließend haben wir
 | [Sieben Ansichten](../review/runs/predict/atlas-seven-cbab2038eba78373.json) | 3.186 | 22 | 2 | 24 | 40 | 39 |
 | [B161-232, 16 Ansichten](../review/runs/predict/B161-232-cbab2038eba78373.json) | 3.907 | 43 | 2 | 45 | 44 | 27 |
 | [B166-280, 8 Ansichten](../review/runs/predict/B166-280-cbab2038eba78373.json) | 1.460 | 5 | 0 | 5 | 11 | 11 |
+| [B052-016, 8 Ansichten](../review/runs/predict/B052-016-cbab2038eba78373.json) | 3.908 | 41 | 2 | 43 | 50 | 51 |
 
 In B161-232 steht ein Kontrollwert fast gleichauf. Von 33 angezeigten Beispielen hatten 31 einen prüfbaren Gegenblick. Keines davon erreicht dort acht Punkte, auch bei getauschter Helligkeit. Für zwei fehlen gültige Rasterwerte. Eine höhere Fundrate oder eine künstliche Herkunft lässt sich daraus nicht ableiten. Die beiden Bildbeispiele wurden nach Sichtung der Messwerte ausgewählt.
 
 In [B166-280](../survey/B166-280.md) lagen die anonymen Notizen bereits vor, als das neue Verfahren hinzukam. Alle fünf Treffer sind dunkel. Bei drei ist das Stereomosaik vollständig genug für eine Zusatzprobe. Keines dieser drei Raster erreicht dort acht Punkte. Bei den anderen zwei fehlt die Abdeckung. Der Rechtsblick fehlt durchgehend. [Zwei Beispiele aus V166-280 verschieben](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV166-280&view=1&layers=pyramid#radar).
+
+In [B052-016](../survey/B052-016.md) treffen zwei dunkle Raster alle neun Stellen. Nur fünf und drei Punkte sitzen exakt. [Verschiebe die Reihe in V052-023](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV052-023&view=1&layers=pyramid#radar). Hier sinkt die Zahl auf sechs oder sieben. Im ganzen Paket liefern beide Verschiebungen dennoch je zwei vollständige Raster. Die [getrennten Kontrollen](../survey/B052-016-controls.json) zählen helle und dunkle Muster. Wie viele davon teilen Punkte miteinander?
 
 ## Welche Punkte zählen?
 

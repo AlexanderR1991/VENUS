@@ -1,8 +1,8 @@
 # VENUS · Was wurde wo untersucht?
 
-Am 30. Dezember 2026 umfasst die kombinierte Suche **1.937.523 km² gültige Eingangsfläche**. Das entspricht **0,42110 % der Venusoberfläche**. Davon lassen sich auf 756.577 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
+Am 30. Dezember 2026 umfasst die kombinierte Suche **1.987.999 km² gültige Eingangsfläche**. Das entspricht **0,43207 % der Venusoberfläche**. Davon lassen sich auf 756.577 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
 
-[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [26 Messpakete](runs/)
+[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [27 Messpakete](runs/)
 
 | Stand der Suche | Fenster mit Daten | Gültige Fläche | Vergleiche an gleicher Stelle |
 | --- | ---: | ---: | ---: |
@@ -32,11 +32,13 @@ Am 30. Dezember 2026 umfasst die kombinierte Suche **1.937.523 km² gültige Ein
 | [Mit B195-104](B195-104.md) | 284 | 1.832.485 km² | 1.079.198 |
 | [Mit B137-040](B137-040.md) | 292 | 1.884.439 km² | 1.079.198 |
 | [Mit B166-280](B166-280.md) | 300 | 1.937.523 km² | 1.079.198 |
+| [Mit B052-016](B052-016.md) | 308 | 1.987.999 km² | 1.079.198 |
 
 Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach dem Addieren der gültigen Zellen gerundet. Eine Stelle kann viele Schablonen, Drehungen und Größen erzeugen. Das stärkste Paar der Standardsuche liegt in [V161-232](B161-232.md) mit 0,49124. Zuvor lagen [V078-199](B078-192.md) bei 0,47785 und [Artemis A10](../atlas/) bei 0,44828. Die Schwelle beträgt 0,65. Die Formwerte sind keine Wahrscheinlichkeiten.
 
 ## Was die neuen Werkzeuge verändert haben
 
+* **[B052-016 · V052-016 bis V052-023](B052-016.md).** 50.476 km² im Norden. In V052-020 gewinnt die Ellipse alle neun Formvergleiche. Zwei vollständige Neunerraster stehen je zwei in den verschobenen Kontrollen gegenüber. Vier scheinbar einzelne Wasserzellen haben Nachbarn außerhalb des Profils.
 * **[B166-280 · V166-280 bis V166-287](B166-280.md).** 53.084 km² Hochland im Linksblick. In V166-287 passt ein Quadrat an einem einzigen Mittelpunkt. Das Stereomosaik bestätigt es nicht. Fünf dunkle Gitter erreichen acht von neun Punkten. Bei verschobener letzter Reihe sind es je elf Gitter.
 
 * **[B137-040 · V137-040 bis V137-047](B137-040.md).** 51.953 km² neue Fläche, nur Linksblick. In V137-041 erreicht eine von 81 lokalen Varianten 0,65. Drei Punktreihen zeigen Teile eines Musters auf Nachbarlinien, kein vollständiges 3 × 3. Das Paket fügt vier gültige Sichtmarken hinzu. Eine fünfte Marke liegt in einer Datenlücke.
@@ -67,7 +69,7 @@ Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach de
 
 ![Vergleich der sechs Korrelationen und der 25 Nachbarlagen](A19.svg)
 
-In allen 300 Fenstern meldet die Standardsuche fünf einseitige Pyramidenformen. Zusammen mit den sechs zusätzlichen Meldungen der Feinsuche sind es elf. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
+In allen 308 Fenstern meldet die Standardsuche fünf einseitige Pyramidenformen. Zusammen mit den sechs zusätzlichen Meldungen der Feinsuche sind es elf. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
 
 ## Erweiterte Nachprüfung
 
@@ -102,7 +104,7 @@ Bei den neuen Paketen gehören Rasterkennung, Prüfsummen der beiden Mosaikbesch
 
 ## Wie die Arbeit verteilt wird
 
-Nach Abschluss aller offenen Schritte kann `python -m tools.visual_priority --predict --count 1` die Arbeit über [48 Regionen verteilen](../review/priority.md). Nach 26 Paketen sind 15 Regionen begonnen. 8.687 Pakete sind verfügbar, davon 54 mit möglicher historischer Überschneidung. Die Planung zählt keine zusätzliche Fläche.
+Nach Abschluss aller offenen Schritte kann `python -m tools.visual_priority --predict --count 1` die Arbeit über [48 Regionen verteilen](../review/priority.md). Nach 27 Paketen sind 16 Regionen begonnen. 8.686 Pakete sind verfügbar, davon 54 mit möglicher historischer Überschneidung. Die Planung zählt keine zusätzliche Fläche.
 
 Der [Plan](../../tools/survey_grid.py) zerlegt die 506.928 × 230.948 Originalpixel in 301 Breitenstreifen und **68.627 Fenster**. Die Fensterbreite wächst zu den Polen. Bis zu acht benachbarte Fenster bilden ein Arbeitspaket. Alle 8.713 Pakete werden durch die Rasterregel bestimmt. Die 92 historischen Fenster liegen außerhalb dieser Zählung. Der [aktuelle Plan](status.json) zählt offene Rasterpakete unter `canonicalPlan.pendingJobs`. Die lokale Warteschlange berücksichtigt zusätzlich ausstehende Prüfungen und Exporte.
 

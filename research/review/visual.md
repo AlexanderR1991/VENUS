@@ -182,3 +182,9 @@ In V137-043 markierte die erste Lesung den [kleinen Ring](../../site/media/radar
 Vergleiche [die beiden Nahaufnahmen](../../site/media/radar/V166-287-detail.svg) am selben Ort. Jede Hälfte zeigt 4,5 km. Verfolge die schrägen Rippen an den beiden kurzen hellen Stegen vorbei. Öffne [die Umgebung](../../site/media/radar/V166-287-context.svg) und blende dann [im Atlas die Schablone ein](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV166-287&view=1&layers=pyramid&pegel=700#radar). Ein paar kurze Kanten können zu einem Quadrat passen, während die langen Linien darüber hinauslaufen. Die anonyme Sichtmarke im selben Fenster betrifft ein anderes Liniennetz.
 
 Prüfe für das Stereomosaik die Koordinaten der gemeldeten Schablone. Die Liste der Vorschläge unterhalb der Schwelle kann einen anderen Ort anführen. In [V166-287](../survey/B166-280.md) erreicht nur eine von 54 nachträglich geprüften Lagen den Grenzwert im Linksblick.
+
+## B052-016 · Eine Markierung, mehrere mögliche Formen
+
+![Dunkler Fleck mit abgeflachten Rändern, rechts fehlt der Gegenblick](../../site/media/radar/visual/fddc5ca2-eb38a0bf35b6cd13.svg)
+
+Lege in [V052-020](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Afddc5ca2&view=1&layers=visual&pegel=320#radar) zuerst den Umriss über die dunkle Fläche. Wo erwartest du die vier Ecken? Vergleiche dann Quadrat, Kreis und Ellipse. Die flachen Seiten fallen sofort auf. An den Ecken verliert das Quadrat mehr Fläche als der Kreis. [Zwei Lesungen](../survey/B052-016-readings.json) trafen denselben Pixel. Das belegt, dass die Stelle beiden aufgefallen ist. Für eine Prüfung aus einer zweiten Richtung fehlen die Daten. [Alle neun Formvergleiche](../survey/B052-016-dark.json)

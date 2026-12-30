@@ -1,0 +1,10 @@
+{
+  "id": "115-track-021",
+  "window": "V052-021",
+  "channel": "visual",
+  "source": "research/review/runs/B052-016-3361b4008074b2fa.json",
+  "control": "research/survey/B052-016-track.json",
+  "note": "Im Abstand von 322 Pixeln ist der Sprung der Grauwertstreuung an 10 von 12 prüfbaren Stellen größer als in beiden Zwischenfeldern. Außerhalb des Ausgangsfensters gilt das an 5 von 7 Stellen.",
+  "limit": "Abstand und Zeilen wurden am Bild gewählt. Weder Ursache noch Verallgemeinerbarkeit dieser Bildspur sind gesichert.",
+  "nextTest": "Dieselben Abstände und Messfenster vor dem Öffnen benachbarter Streifen festlegen und mit den Bahndaten vergleichen."
+}

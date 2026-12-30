@@ -1,0 +1,10 @@
+{
+  "id": "114-controls-023",
+  "window": "V052-023",
+  "channel": "predict",
+  "source": "research/review/runs/B052-016-3361b4008074b2fa.json",
+  "control": "research/survey/B052-016-controls.json",
+  "note": "Zwei dunkle Raster treffen mit einem Pixel Toleranz alle neun Punkte. Auch jede verschobene Suche findet zwei vollständige Raster. Ohne Toleranz bleiben bei den beiden ursprünglichen Rastern fünf und drei Punkte.",
+  "limit": "Die Beispiele sind ausgewählt. Verschiebungen und Raster können sich überschneiden. Der Rechtsblick fehlt.",
+  "nextTest": "Überlappende Raster und gemeinsame Punkte für jede Lage zählen. Erst auf getrennten Flächen die Häufigkeiten vergleichen."
+}

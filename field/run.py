@@ -22,16 +22,22 @@ second=sl.path(job,sl.method())
 visual=vr.path(job,vr.method())
 extra=grid.ROOT/'field'
 os.environ['PYTHONPATH']=str(grid.ROOT)
-plan=json.loads(command('tools.survey','next'))
-assert not plan.get('action') and plan['job'],plan
-command('tools.survey','check')
-choice=json.loads(command('tools.visual_priority','--predict','--count','1'))
-assert choice==grid.read(extra/(job+'-selection.json')) and choice['job']==job and not base.exists()
-print('VERIFIED baseline, next',plan['job'],flush=True)
-subprocess.run([sys.executable,'-m','tools.survey','work','--id',job,'--download','--jobs','2'],stdout=(extra/'work.txt').open('w'),check=True)
-print('VERIFIED measurements',flush=True)
-command('tools.visual_review','prepare','--id',job)
-for board in sorted(folder.glob('*.png')):
+assert base.exists() and numeric.exists() and second.exists(), "missing initial measurement cache"
+shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
+print(command('tools.visual_review','focus','--id',job))
+for name in ['diagnostics.json','first.json','point-matrix.json','prediction.json','follow.tsv']:
+    emit(name,(folder/name).read_bytes())
+emit('focus.json',command('tools.focus_overlap','--id',job,'--pixels').encode())
+for receipt in (base,numeric,second):
+    evidence(receipt)
+for board in sorted(folder.glob('????????.png')):
     emit(board.name,board.read_bytes())
-emit("notes.tsv",(folder/'notes.tsv').read_bytes())
-print("VERIFIED anonymous boards")
+plates=sorted((folder/'second-look').rglob('*.png'))
+print('VERIFIED',len(plates),'plates')
+command('tools.point_matrix','--id',job)
+command('tools.point_matrix','--id',job,'--check')
+matrix=grid.ROOT/'research/review/runs/matrix'/(job+'.json')
+assert grid.read(matrix)==grid.read(folder/'point-matrix.json')
+data=subprocess.check_output([sys.executable,str(extra/(job+'-four.py'))])
+emit('four.json',data)
+print('VERIFIED fixed comparison')

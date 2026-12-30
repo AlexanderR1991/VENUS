@@ -6,37 +6,19 @@ on:
 permissions:
   contents: read
 jobs:
-  measure:
+  verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 24
-    env:
-      OPENBLAS_NUM_THREADS: '1'
-      OMP_NUM_THREADS: '1'
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.11'
-          cache: pip
-          cache-dependency-path: requirements*.txt
-      - run: python -m pip install -q -r requirements-scan.txt
-      - uses: actions/cache@v4
-        with:
-          path: |
-            cache
-            research/survey/runs/B199-128-*.json
-            research/review/runs/B199-128-*.json
-            research/review/runs/second/B199-128-*.json
-          key: menat-v1-8ebeed49
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          path: latest
-          ref: e9c11dc0ec862d7dd2d93f62c2dc626a0d2773ed
+          path: checked
+          ref: 9a6ff2d8b8cf45ef27a969478841ba2fc38c077c
           persist-credentials: false
       - run: |
-          cp -r field latest/
-          if [ -d cache ]; then cp -r cache latest/; fi
-          cd latest
-          python -u -m field.run
+          python -m pip install -q playwright==1.66.1
+          python -m http.server 8000 --bind 127.0.0.1 --directory checked >/dev/null 2>&1 &
+          python -u field/qa.py preview

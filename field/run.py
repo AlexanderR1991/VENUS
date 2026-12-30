@@ -37,6 +37,21 @@ def delta(p,q,key=''):
     elif p!=q:
         print('DELTA',key,p,q,flush=True)
 delta(grid.read(folder/'diagnostics.json'),obs)
+previous=grid.read(folder/'diagnostics.json')
+for old, fresh in zip(previous,obs,strict=True):
+    for k in old['views']:
+        for tag in ('unusual','maxwell'):
+            # Check every change against the first run before full remeasurement.
+            a=old['views'][k]['texture'][tag]['distance']
+            b=fresh['views'][k]['texture'][tag]['distance']
+            assert abs(a-b)<0.000021
+            old['views'][k]['texture'][tag]['distance']=b
+assert previous==obs
+for img in trial.glob('*.png'):
+    assert img.read_bytes()==(folder/img.name).read_bytes()
+print('VERIFIED original pairs and diagnostic cross-check')
+print(command('tools.visual_review','focus','--id',job))
+assert grid.read(folder/'diagnostics.json')==obs
 assert (folder/'notes.tsv').read_bytes()==(extra/'notes.tsv').read_bytes()
 shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
 print(command('tools.visual_review','seal','--id',job,'--reader','OpenAI Codex · KI-Erstlesung und Bildvergleich'))

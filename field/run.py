@@ -32,7 +32,20 @@ if part==0:
     print(command('tools.visual_review','replay','--id',job))
     focus_overlap.check(job,True)
     result=subprocess.check_output([sys.executable,str(grid.SURVEY/(job+'-points.py'))])
+    datafile=grid.SURVEY/(job+'-points.json')
+    assert result==datafile.read_bytes()
     emit('points.json',result)
+    assert subprocess.check_output(['node',str(grid.SURVEY/(job+'-points.mjs'))])==datafile.with_suffix('.svg').read_bytes()
+    from xml.etree import ElementTree
+    xml=ElementTree.parse(datafile.with_suffix('.svg'))
+    assert len(xml.findall('.//{http://www.w3.org/2000/svg}circle'))==65
+    print('VERIFIED diagram')
+    try:
+        import cairosvg
+        emit('figure.png',cairosvg.svg2png(url=str(datafile.with_suffix('.svg'))))
+    except ImportError:
+        print('Optional chart renderer unavailable')
+
     assert subprocess.check_output(['node',str(grid.SURVEY/(job+'-matrix.mjs'))])==(grid.SURVEY/(job+'-matrix.json')).read_bytes()
     print('VERIFIED replays, matrix and points')
 catalogue=grid.read(image_catalogue.OUTPUT)

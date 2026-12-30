@@ -2237,6 +2237,97 @@
     },
     "input": "30566f2d5a9eab7bbb8944e0ae64c17512fbc9e708abb7c069e7462cc8d40ce1"
   },
+  "visual:020d5da9": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die feinen Bänder biegen rechts gemeinsam um. Die steileren Striche reichen unterschiedlich weit über sie hinaus. Zwei überlagerte Scharen von Rücken oder Brüchen passen zu diesem Muster.",
+      "en": "Fine bands bend together on the right. Steeper streaks extend beyond them by different distances. Two overlapping sets of ridges or fractures fit this pattern."
+    },
+    "test": {
+      "de": "Die geschlossenen Konturen im gesamten Fenster lokalisieren und prüfen, ob sie beim Weglassen des Lückenschlusses bestehen bleiben.",
+      "en": "Locate the closed contours across this window and test whether they survive without gap bridging."
+    },
+    "input": "d94b78c9c7ddc2b4daada7f897df1de2c458f5b1798063e601105cedb12cc89c"
+  },
+  "visual:15f5dcb8": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die Stufe verbindet zwei längere, ähnlich gerichtete Linien. Die Brücke weiter oben hat eine andere Länge. Solche Versätze passen zu gestaffelten Brüchen.",
+      "en": "A step connects two longer, similarly oriented lines. The bridge above it has a different length. En echelon fractures can produce such offsets."
+    },
+    "test": {
+      "de": "Versatz und Länge der Querzüge entlang beider Nachbarlinien messen.",
+      "en": "Measure the offsets and lengths of cross links along both neighbouring lines."
+    },
+    "input": "e96a43bd5d903d949e7c1b03495d2c31d52ccf935315fde54add66baa91be663"
+  },
+  "visual:212b7c8f": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die kurzen hellen Reihen fächern sich nahe dem Zentrum des Dünenfelds Menat Undae auf. Wechselnde Abstände und Lücken passen zu segmentierten Kämmen. Der Rechtsblick fehlt.",
+      "en": "Short bright rows fan out near the centre of the Menat Undae dune field. Variable spacing and gaps fit segmented crests. The right look is missing."
+    },
+    "test": {
+      "de": "Kammabstände senkrecht zur örtlichen Richtung auch in einem zweiten Dünenfeld prüfen. Die Richtung vor der Messung festlegen.",
+      "en": "Measure spacing normal to local crests in a second dune field. Set the direction before measuring."
+    },
+    "input": "722b65857a648d22dad0824730de4672ea64fa61487079fc53c475614e5f6cf0"
+  },
+  "visual:561be326": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Die steile Kante ist am schrägen Band versetzt. Weitere schwache Kanten verlaufen ähnlich. Neben möglichen Brüchen erschweren schmale Bildstreifen den Vergleich.",
+      "en": "The steep edge steps across the diagonal band. Other faint edges follow a similar path. Narrow image stripes complicate interpretation of possible fractures."
+    },
+    "test": {
+      "de": "Streifen maskieren und die Position der Kante auf beiden Seiten des Bands vergleichen.",
+      "en": "Mask the stripes and compare the edge position on either side of the band."
+    },
+    "input": "44ff78ff74f1b897164d2332f2a71dd448fa103b5e2e0d64bd1aa760c5d3a473"
+  },
+  "visual:b1b85ac8": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Am schiefen Kreuz setzen sich beide Linien über den Schnittpunkt fort. Die flachere Linie verblasst nach rechts. Zwei sich überlagernde Brüche passen zu dieser Form.",
+      "en": "Both lines continue beyond the oblique crossing. The flatter line fades to the right. Two overlapping fractures fit the shape."
+    },
+    "test": {
+      "de": "Linien bis zum nächsten Knick verfolgen und die Winkel an weiteren Kreuzungen vergleichen.",
+      "en": "Follow the lines to the next bend and compare angles at other crossings."
+    },
+    "input": "53bd80aad6e6d075db1a9e6100bc085ee6dcd6ab7f9ec5020e38645b998b0ceb"
+  },
+  "visual:cccac3b1": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Im hellen Fleck bleiben die feinen Maschen vielfach offen. Eine raue Oberfläche und Radarkörnung können den Netzeindruck verstärken. Die beiden Bildlesungen setzen den Schwerpunkt weit auseinander.",
+      "en": "Many small outlines in the bright patch remain open. Rough terrain and radar speckle may accentuate a mesh. The two readings picked widely separated locations."
+    },
+    "test": {
+      "de": "Bei fester Schwelle geschlossene Konturen um beide Marken mit ähnlich hellen Vergleichsflächen abgleichen.",
+      "en": "At a fixed threshold, compare closed contours near both marks with equally bright controls."
+    },
+    "input": "2e2d30bda476ac10ae84691f6473f01636974c664d3b2569718d5580653016aa"
+  },
+  "visual:e2bdeb07": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die steilen Kanten sind unterschiedlich lang. Eine Diagonale kreuzt den Zwischenraum. Die Querlinie läuft seitlich weiter. Ein Fächer gekreuzter Brüche erklärt das offene Rechteck.",
+      "en": "The steep edges differ in length. A diagonal crosses the gap and a transverse line extends past the side. Intersecting fractures can account for the open rectangle."
+    },
+    "test": {
+      "de": "Die vier vermuteten Ecken ohne Lückenschluss prüfen und die Flanken über den Ausschnitt hinaus verfolgen.",
+      "en": "Check the four apparent corners without bridging gaps and follow the sides beyond the crop."
+    },
+    "input": "18c51d501a3b3414a4b6167cb7b4f9b5e9146fb9f34a64929ee0dc539ab65334"
+  },
   "visual:02536f10": {
     "geology": "against",
     "place": "support",

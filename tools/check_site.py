@@ -251,7 +251,7 @@ def check_gallery(p, w, lang):
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
-    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296", "B151-320", "B194-104"):
+    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296", "B151-320", "B194-104", "B161-232"):
         second = read(Path(f"research/survey/{batch}-second.json"))
         for rec in second["records"]:
             for note in rec["views"].values():
@@ -970,6 +970,19 @@ def check_rectangles(layer, expected):
         assert all(abs(a-b)<.001 for a,b in zip(target, actual, strict=True))
 
 
+def check_highland_pairs(panel, names):
+    records = read(Path("research/survey/B161-232-controls.json"))["records"]
+    pairs = panel.locator(".highland-pair")
+    expect(pairs).to_have_count(len(names))
+    for i, name in enumerate(names):
+        source = records["V161-"+name]
+        expect(pairs.nth(i).locator("img")).to_have_attribute("src",source["image"])
+        x, y = source["origin"]
+        pose = source["pose"]
+        points = [(pose["x"]-x+dx,pose["y"]-y) for dx in (0,300)]
+        check_samples(pairs.nth(i), points, pose["side_px"], pose["deg"])
+
+
 def check_samples(panel, points, size, angle=0):
     layer = panel.locator(".stereo-window svg")
     photo = panel.locator(".stereo-window img")
@@ -1226,7 +1239,7 @@ def check_visual(p, w, de):
                 expect(panel).to_contain_text("Datenlücke" if de else "data gap")
                 assert gap["window"] == row["window"] and gap["look"] == row["look"]
             assert p.evaluate("document.documentElement.scrollWidth") <= w
-        if batch in ("B205-232", "B209-104"):
+        if batch in ("B205-232", "B209-104", "B161-232"):
             for suffix in (".md","-marks.json"):
                 expect(panel.locator(f'a[href$="/survey/{batch}{suffix}"]')).to_have_count(1)
             patches = [r for r in details["items"] if (r["id"],r["look"],r["kind"]) ==
@@ -1236,8 +1249,18 @@ def check_visual(p, w, de):
                 patch = ".".join(str(item[k]) for k in ("id","look","x","y","kind"))
                 page = "aufnahmen.html" if de else "images.html"
                 expect(panel.locator("a.patch-link")).to_have_attribute("href",page+f"?run={batch}&patch={patch}#second-look")
+            if batch == "B161-232":
+                for suffix in ("readings", "refine", "cross", "stereo-fields"):
+                    expect(panel.locator(f"a[href$='/survey/B161-232-{suffix}.json']")).to_have_count(1)
             if batch == "B209-104":
                 expect(panel.locator("a[href$='/survey/B209-104-coverage.json']")).to_have_count(1)
+            if code == "45b4e4e4":
+                overlap = read(Path("research/survey/B161-232-readings.json"))["records"][code]
+                first_mark, second_mark = (overlap["marks"][k] for k in ("first", "second"))
+                assert overlap["overlap65"]["validPx"] == 3717
+                dx, dy = (second_mark[k]-first_mark[k] for k in ("x","y"))
+                check_samples(panel, [(x+i,150+j) for x in (150,450) for i,j in ((0,0),(dx,dy))],65)
+                assert p.evaluate("document.documentElement.scrollWidth") <= w
             if code == "8015a23c":
                 for suffix in ("controls","cross"):
                     expect(panel.locator(f"a[href$='/survey/B209-104-{suffix}.json']")).to_have_count(1)
@@ -1602,6 +1625,10 @@ def check_expedition(p,w,de):
         assert pin.evaluate("el=>el.style.getPropertyValue('--dot')")==hue
         assert pin.evaluate("el=>getComputedStyle(el,'::before').backgroundColor")==f"rgb{tuple(bytes.fromhex(hue[1:]))}"
         assert p.locator("#research-panel a").first.get_attribute("href").endswith("/"+finding["source"])
+        if finding["id"] == "V161-235-pyramid":
+            check_highland_pairs(p.locator("#research-panel"),["235-Right-refine0"])
+        if finding["id"] == "V161-237-pyramid":
+            check_highland_pairs(p.locator("#research-panel"),["237-Right-standard0","237-Right-refine0"])
         if finding["id"] in {"A27-direction-B3", "LADA-7-dark"} and finding["source"].endswith("legacy-3361b4008074b2fa.json"):
             photo = p.locator('#research-panel img[src$="field-comparison.svg"]')
             photo.evaluate("el=>el.decode()")
@@ -1709,8 +1736,12 @@ def check_expedition(p,w,de):
     selection=p.locator("#selection")
     expect(selection).to_have_attribute("data-key","pyramid:T13")
     select_trial(p,"gegenblick")
-    p.locator('[data-pyramid="V078-199"]').click()
-    expect(selection).to_have_attribute("data-key","pyramid:V078-199")
+    p.locator('[data-pyramid="V161-232"]').click()
+    expect(selection).to_have_attribute("data-key","pyramid:V161-232")
+    check_highland_pairs(p.locator("#research-panel"),["232-Right-joint"])
+    field = p.locator('#research-panel img[src$="/B161-232-B1.svg"]')
+    assert field.evaluate("async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}") == [768,384]
+    expect(p.locator("#research-panel a[href$='/survey/B161-232-transfer.json']")).to_have_count(1)
     expect(p.locator('button[data-pose="joint"]')).to_have_attribute("aria-pressed","true")
     select_trial(p,"gegenblick")
     p.locator('[data-pyramid="A10"]').click()

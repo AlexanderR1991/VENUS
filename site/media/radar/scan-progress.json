@@ -1,10 +1,10 @@
 {
   "method": "pyramid-grid-v1",
-  "windows": 260,
-  "validPixels": 298062586,
-  "areaKm2": 1676602,
+  "windows": 268,
+  "validPixels": 307499770,
+  "areaKm2": 1729686,
   "surfaceKm2": 460112646,
-  "percent": 0.36438947,
+  "percent": 0.37592668,
   "reports": [
     "research/layers/run.json",
     "research/paired/artemis-run.json",
@@ -14,27 +14,27 @@
   ],
   "review": {
     "epoch": "3361b4008074b2facb30072c3f5c57ddfa1c616cd9ed5ff925f79f3d5e9a4d68",
-    "windows": 260,
-    "views": 390,
-    "pairedTests": 1071307,
+    "windows": 268,
+    "views": 406,
+    "pairedTests": 1160518,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 153,
-    "reverseNine": 6,
-    "reverseMissing": 65,
+    "nine": 155,
+    "reverseNine": 7,
+    "reverseMissing": 66,
     "localRepeat": 1,
-    "standardTests": 1347076,
-    "standardHits": 3,
+    "standardTests": 1439713,
+    "standardHits": 4,
     "gridHits": 0,
-    "refineHits": 7,
-    "moduleTests": 51466402,
+    "refineHits": 10,
+    "moduleTests": 55229922,
     "moduleHits": 1,
-    "localPoses": 1762878,
-    "sideTests": 63636,
-    "fields": 3071,
-    "valid": 2671,
-    "eligible": 1160,
+    "localPoses": 1958979,
+    "sideTests": 68380,
+    "fields": 3199,
+    "valid": 2791,
+    "eligible": 1185,
     "reverseJoint0to9": [
       54,
       12,
@@ -45,34 +45,34 @@
       2,
       2,
       0,
-      6
+      7
     ],
     "contours": {
       "arc": {
-        "tested": 13719437,
-        "available": 242,
+        "tested": 14296578,
+        "available": 257,
         "positive": 0
       },
       "dark": {
-        "tested": 13719437,
-        "available": 245,
+        "tested": 14296578,
+        "available": 260,
         "positive": 16
       },
       "junction": {
-        "tested": 13719437,
-        "available": 239,
+        "tested": 14296578,
+        "available": 253,
         "positive": 0
       }
     },
-    "reverseNineFields": 5
+    "reverseNineFields": 6
   },
   "visual": {
-    "windows": 260,
-    "views": 390,
-    "comparisons": 244,
-    "alerts": 103,
-    "alertWindows": 92,
-    "patches": 2702,
+    "windows": 268,
+    "views": 406,
+    "comparisons": 259,
+    "alerts": 112,
+    "alertWindows": 98,
+    "patches": 2822,
     "addedAreaKm2": 0
   }
 }

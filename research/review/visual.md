@@ -201,4 +201,10 @@ Vergleiche in V298-020 die [erste](../../site/media/radar/visual/8aa409a4-eb38a0
 
 Die [beiden Lesungen](../survey/B298-016-readings.json) empfehlen dieselben sieben von acht Bildern zur Nachprüfung. In V298-017 und V298-021 liegen die Marken auf gültigen Pixeln, doch die Prüffelder enthalten Lücken. Die [Messmaske](../survey/B298-016-mask.json) zeigt 1.577 von 2.915 und 974 von 990 gültigen Pixeln in den beiden Schnittflächen. Beide Vergleiche bleiben für die reguläre Auswertung offen. [Bericht und Gegenproben](../survey/B298-016.md)
 
-Das [Bildregister](visual.json) umfasst bis einschließlich B298-016 insgesamt 324 Fenster mit 470 Ansichten, 273 lokalen Vergleichen und 3.280 vollständigen Texturfeldern. Die 156 Hinweise verteilen sich auf 139 Fenster.
+## B151-240 · Wo schließt sich der Keil?
+
+Vergleiche bei [V151-245](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A2f8894e9&view=1&layers=visual#radar) zuerst die [erste](../../site/media/radar/visual/2f8894e9-eb38a0bf35b6cd13.svg) und die [zweite Lesung](../survey/B151-240/2f8894e9.svg) des Linksblicks. Zwei schräge Linien treffen auf ein gewundenes Band. Die Marken liegen nur 168 m auseinander, die Prüffelder teilen 4.032 von 4.225 Pixeln. Verfolge beide Linien im Gegenblick über das Band hinweg. Die hellen und dunklen Seiten wechseln. Wo müsste eine dritte Kante liegen, damit sich der Keil schließt? Die [vier Querprofile](../survey/B151-240-fork.json) prüfen, wie genau sich einzelne Helligkeitsspitzen wiederfinden lassen.
+
+Die [beiden anonymen Lesungen](../survey/B151-240-readings.json) empfehlen elf der 16 Ansichten übereinstimmend zur Nachprüfung. Nur bei vier davon überlappen die markierten Prüffelder. Die Übereinstimmung über ein Bild kann also verschiedene Stellen betreffen.
+
+Das [Bildregister](visual.json) umfasst bis einschließlich B151-240 insgesamt 364 Fenster mit 534 Ansichten, 318 lokalen Vergleichen und 3.724 vollständigen Texturfeldern. Die 204 Hinweise verteilen sich auf 170 Fenster.

@@ -1,0 +1,10 @@
+{
+  "id": "134-rows-245",
+  "window": "V151-245",
+  "channel": "matrix",
+  "source": "research/review/runs/B151-240-3361b4008074b2fa.json",
+  "control": "research/survey/B151-240-rows.json",
+  "note": "Nur drei von 40 geprüften Seiten stabiler Viererreihen liefern je zwei oder mehr nahe Spitzen in Reihe zwei und drei. In Reihe vier trifft keine, die verschobenen Kontrollen treffen zweimal und einmal.",
+  "limit": "Bei fünf Pixeln Schritt teilen die beiden um drei Pixel versetzten Kontrollen mögliche Stützpunkte. Drei Fälle erlauben keine Aussage über den ganzen Planeten.",
+  "nextTest": "Vor der nächsten Messung gemeinsame Stützpunkte zwischen Kontrollen und Sollreihe ausschließen oder separat ausweisen. Die verbleibenden Fälle als eigene Gruppe prüfen."
+}

@@ -25,12 +25,14 @@ def sample(img, x, y, rule, statistic):
     radii = rule['radiiPx']
     inner, edge = radii['outerInclusive']
     lo, hi = radii['rimInclusive']
-    if min(x, y, img.shape[0]-1-y, img.shape[1]-1-x) < edge:
+    # Keep the actual radial cut-off when the bounding square needs rounding.
+    extent = int(np.ceil(edge))
+    if min(x, y, img.shape[0]-1-y, img.shape[1]-1-x) < extent:
         return None
-    patch = img[y-edge:y+edge+1, x-edge:x+edge+1].astype(float)
+    patch = img[y-extent:y+extent+1, x-extent:x+extent+1].astype(float)
     if not np.isfinite(patch).all():
         return None
-    dy, dx = np.mgrid[-edge:edge+1, -edge:edge+1]
+    dy, dx = np.mgrid[-extent:extent+1, -extent:extent+1]
     d2 = dx*dx + dy*dy
     core = statistic(patch[d2 <= radii['coreMax']**2])
     rim = (lo**2 <= d2) & (d2 <= hi**2)

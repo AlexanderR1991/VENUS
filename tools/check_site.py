@@ -1,4 +1,5 @@
 """Verify the public landing page at the project subpath with a local server."""
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
@@ -2476,9 +2477,11 @@ def check_world(p,w,lang):
         p.locator("#beta-trace").wait_for()
 
 
-with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
-    for w,h,lang in [(1366,820,"index"),(390,850,"index"),(320,800,"index"),(1280,790,"en"),(768,900,"en"),(940,810,"index")]:
+def check_viewport(size):
+    # Each worker owns its Playwright driver, browser and page.
+    w, h, lang = size
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=shutil.which("google-chrome"))
         p=browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce")
         p.set_default_timeout(15000)
         errors=[]
@@ -2622,4 +2625,11 @@ with sync_playwright() as pw:
         check_gallery(p,w,lang)
         assert not errors,errors
         p.close()
-    browser.close()
+        browser.close()
+
+
+if __name__ == "__main__":
+    sizes = [(1366,820,"index"),(390,850,"index"),(320,800,"index"),(1280,790,"en"),(768,900,"en"),(940,810,"index")]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        # Consume every result so failed assertions propagate to CI.
+        list(pool.map(check_viewport, sizes))

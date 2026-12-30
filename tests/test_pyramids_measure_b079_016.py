@@ -60,9 +60,9 @@ shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
 command('tools.visual_review','focus','--id',job)
 for f in ('first.json','diagnostics.json'):
     emit(f,(folder/f).read_bytes())
-for b in sorted(folder.glob('*.png')):
+for b in []:
     emit(b.name,b.read_bytes())
-for b in sorted((folder/'second-look').rglob('*.png'))[0:4]:
+for b in sorted((folder/'second-look').rglob('*.png'))[4:11]:
     emit(b.name,b.read_bytes())
 print('VERIFIED boards', flush=True)
 

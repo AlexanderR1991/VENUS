@@ -66,6 +66,37 @@
     <div><dt>survey windows</dt><dd data-count="windows">—</dd></div>
     <div><dt>views inspected</dt><dd data-count="views">—</dd></div>
   </dl>
+  <section id="prediction" class="method-pair" hidden aria-label="Prediction and simulation">
+    <article>
+      <p class="kicker">01 · Measurement / V161-236</p>
+      <h2>Where is the third row?</h2>
+      <div class="experiment">
+        <canvas id="observed" width="1024" height="512" role="img" aria-label="Dark points in a radar window 4.8 km wide"></canvas>
+        <output id="hit-count" aria-live="polite"></output>
+        <button id="marks" type="button" aria-pressed="true">Marks</button>
+      </div>
+      <div class="switches" id="position" role="group" aria-label="Position and radar look">
+        <button type="button" aria-pressed="true">Prediction</button><button type="button" aria-pressed="false">Shift −</button><button type="button" aria-pressed="false">Shift +</button><button type="button" aria-pressed="false">Opposite</button>
+      </div>
+      <p id="observed-result" aria-live="polite"></p>
+      <p>Two rows in turquoise predict the gold row. A ring marks a match within one pixel on each axis, a cross a miss. Four of the nine points land exactly on target in the left look.</p>
+      <a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/predict">Measurements and controls →</a>
+    </article>
+    <article>
+      <p class="kicker">02 · Simulation / GIZA</p>
+      <h2>What would remain of Giza?</h2>
+      <div class="experiment">
+        <canvas id="simulated" width="384" height="192" role="img" aria-label="Two simulated radar views of the pyramids, each 14.4 km wide"></canvas>
+        <span>Left look · 35°</span><span>Right look · 25°</span>
+      </div>
+      <div class="switches" id="scenario" role="group" aria-label="Simulated relief model">
+        <button type="button" aria-pressed="false">1×</button><button type="button" aria-pressed="true">8×</button><button type="button" aria-pressed="false">8× worn</button><button type="button" aria-pressed="false">8× buried</button>
+      </div>
+      <p id="simulated-result" aria-live="polite"></p>
+      <p>Each view spans the same 14.4 km of model terrain. The 8× states share the same noise pattern for each look. Erosion and burial are simplified scenarios with no assigned age.</p>
+      <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/predict/virtual.md">The virtual Magellan probe →</a>
+    </article>
+  </section>
   <div class="method-pair method-rules">
     <section id="checks">
       <h2>Five questions to ask</h2>

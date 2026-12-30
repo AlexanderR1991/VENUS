@@ -1,4 +1,4 @@
-name: VENUS · FMAP Blindvergleich
+name: VENUS · B192-104 Messgrafik
 on:
   push:
     branches: [research/venus-fmap-3c58-alignment]
@@ -7,10 +7,6 @@ permissions:
   contents: read
 jobs:
   measure:
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [0, 1]
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     env:
@@ -19,19 +15,30 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          ref: a0418feb082fd7d70246ed970abd6ff21f59f918
           persist-credentials: false
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.11'
-          cache: pip
-          cache-dependency-path: requirements*.txt
-      - run: python -m pip install -q -r requirements-scan.txt
-      - uses: actions/cache@v4
-        with:
-          path: |
-            cache
-            research/survey/runs/B192-104-*.json
-            research/review/runs/B192-104-*.json
-            research/review/runs/second/B192-104-*.json
-          key: venus-alignment-3c58a-v2
-      - run: python -u -m field.run ${{ matrix.part }}
+      - run: python -m pip install -q playwright==1.66.1
+      - name: Live gallery and fixed marker
+        run: |
+          python - <<'PY'
+          import base64, json, shutil, tempfile, subprocess
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright,expect
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
+              p=browser.new_page(viewport={"width":1248,"height":625})
+              source=Path('research/survey/B192-104-four.svg')
+              assert subprocess.check_output(['node',str(source.with_suffix('.mjs'))])==source.read_bytes()
+              p.goto(source.resolve().as_uri())
+              assert p.locator("svg circle").count()==65
+              for el in p.locator("svg text").all():
+                  b=el.bounding_box()
+                  assert b['x']>=0 and b['x']+b['width']<=1248 and b['y']+b['height']<=625, b
+              result=p.screenshot()
+              raw=base64.b64encode(result).decode()
+              print('VENUSFILE figure.png graph',len(result))
+              for start in range(0,len(raw),4800):
+                  print('VENUSDATA figure.png',start,raw[start:start+4800])
+              browser.close()
+              print("VERIFIED chart",flush=True)
+          PY

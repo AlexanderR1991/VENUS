@@ -58,3 +58,5 @@ for (const [i,t] of external.entries()){
 }
 assert(fs.statSync('VENUS-01.html').size>10000000)
 console.log('VALID test panels, fixed shifts and nonoverlapping holdout windows')
+
+await import('./network.mjs')

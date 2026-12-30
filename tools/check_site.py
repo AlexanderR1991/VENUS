@@ -257,7 +257,8 @@ def check_gallery(p, w, lang):
     if w in (1366, 390, 768):
         assert p.goto(base+gallery+"#second-look").ok
         panel=p.locator("#second-look")
-        counts=read(Path("site/media/radar/second-look.json"))["summary"]
+        detail=read(Path("site/media/radar/second-look.json"))
+        counts=detail["summary"]
         group, crop = (panel.locator("select").nth(i) for i in (0,1))
         expect(crop.locator("option")).to_have_count(counts["stable"])
         expect(panel.locator(".look-readout")).to_contain_text("A3")

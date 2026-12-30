@@ -1,0 +1,10 @@
+{
+  "id": "125-points-023",
+  "window": "V298-023",
+  "channel": "predict",
+  "source": "research/review/runs/B298-016-3361b4008074b2fa.json",
+  "control": "research/survey/B298-016-controls.json",
+  "note": "Drei von 781 Prognosen erreichen acht Plätze, die beiden Versatzproben je eine. Für keine Lage sind neun Plätze belegt.",
+  "limit": "Die Toleranz erlaubt nahe statt exakt getroffener Punkte. Fünf unvollständige Muster ohne Gegenblick tragen keine Aussage über ein regelmäßiges Netz.",
+  "nextTest": "Bei der nächsten Gitterprobe auch für acht belegte Plätze die Zahl verschiedener Stützpunkte und die Überschneidung zwischen den Gruppen ausweisen."
+}

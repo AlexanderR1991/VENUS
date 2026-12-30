@@ -2145,5 +2145,96 @@
       "en": "Trace the lower edge at three thresholds in both views and measure the spread of the endpoints."
     },
     "input": "14c74e4cbdaebbff98047b9d054102d2dc2ca6a44e485a83bc08ebde1dfe482f"
+  },
+  "visual:0cd215b2": {
+    "geology": "against",
+    "place": "missing",
+    "geo": {
+      "de": "Die Querstege verbinden einige der steilen Rippen. Andere laufen über eine Ecke hinaus. Solche Kreuzungen können in zerbrochenem Gelände wie viereckige Felder wirken.",
+      "en": "Crossbars connect some of the steep ribs. Others run past a corner. These intersections in fractured terrain can look like four-sided fields."
+    },
+    "test": {
+      "de": "Die vier Ecken vorab festlegen. Schließen sich die Ränder in einem zweiten Blick an allen vier Stellen?",
+      "en": "Fix the four corners in advance. Do the edges meet at all four in a second look?"
+    },
+    "input": "3a509489cfb0a76b7229263acc19d8b4ea2a5afaec4ebca1707993815dfdc6c0"
+  },
+  "visual:4b042af2": {
+    "geology": "against",
+    "place": "missing",
+    "geo": {
+      "de": "Die Grenze zwischen Hell und Dunkel verläuft schräg durch das Bild. Mitten darin liegt eine gerade Stufe in Zeilenrichtung. Ein Helligkeitssprung zwischen Teilbildern könnte die Spitze erzeugen.",
+      "en": "The boundary between light and dark crosses the image diagonally. A step follows an image row. A change in brightness between mosaic tiles could produce the tip."
+    },
+    "test": {
+      "de": "Die Stufe in getrennten Aufnahmestreifen suchen. Bleibt sie an derselben Stelle im Gelände?",
+      "en": "Find the step in separate acquisition strips. Does it stay at the same place on the surface?"
+    },
+    "input": "80bba6194d7d844298438d3f26d495f17bddcda32e55c716ad6e2ddcf919233c"
+  },
+  "visual:736fa010": {
+    "geology": "against",
+    "place": "missing",
+    "geo": {
+      "de": "Unter der hellen Spitze verläuft eine waagerechte Helligkeitsstufe. Die rechte Seite setzt sich als schräges Band über die vermeintliche Ecke hinaus fort. So kann eine Dreiecksform entstehen.",
+      "en": "A horizontal brightness step runs below the bright tip. Its right side continues as a diagonal band beyond the apparent corner. Together they can suggest a triangle."
+    },
+    "test": {
+      "de": "Die drei Ecken vorab markieren und prüfen, ob sich die Basis auch in einer anderen Bildmontage verfolgen lässt.",
+      "en": "Mark the three corners in advance and trace the base in a separately assembled mosaic."
+    },
+    "input": "3bb5b9e7e507f7a039cf15d76f2998e57f74ee6e1dc65e9d8abd25c4b5ac55f3"
+  },
+  "visual:8827141a": {
+    "geology": "against",
+    "place": "missing",
+    "geo": {
+      "de": "Zwei steile Rippen schneiden einen längeren schrägen Rücken. Die Fortsetzungen sind sichtbar, einige untere Ränder bleiben offen. Mehrere Bruchrichtungen passen zu diesen Feldern.",
+      "en": "Two steep ribs cut across a longer diagonal ridge. They continue beyond it and some lower edges remain open. Fractures in several directions could account for these fields."
+    },
+    "test": {
+      "de": "Die Gabelung und beide Kreuzungen festhalten. Lassen sich in einem zweiten Bild dieselben Felder schließen?",
+      "en": "Fix the fork and both intersections. Do the same fields close in another image?"
+    },
+    "input": "5b1fb69821e5b4a7c3d6d6efbaadbce160633175afdeb5c120a7f0f1156ab706"
+  },
+  "visual:8aa409a4": {
+    "geology": "mixed",
+    "place": "missing",
+    "geo": {
+      "de": "Zwei helle Punkte haben beide rechts oben eine dunkle Seite. In V298-022 gibt es ähnliche Paare. Nahe Erhebungen oder Mulden könnten unter demselben Radarwinkel so aussehen. Die Höhenform bleibt offen.",
+      "en": "Both bright spots have a dark side at upper right. Similar pairs appear in V298-022. Nearby mounds or depressions viewed at the same radar angle could look like this. Their relief remains unclear."
+    },
+    "test": {
+      "de": "Beide Zentren festhalten. Wechseln die hellen und dunklen Seiten bei umgekehrter Blickrichtung gemeinsam?",
+      "en": "Keep both centres fixed. Do the bright and dark sides switch together when viewed from the opposite direction?"
+    },
+    "input": "67103958939518e766d02620bd4631ba97411a54e6fa5424ee25d2a9293b71ec"
+  },
+  "visual:9dc83aa5": {
+    "geology": "against",
+    "place": "missing",
+    "geo": {
+      "de": "Beide Markierungen liegen auf gültigen Pixeln am Rand einer Messlücke. In beiden Prüffeldern fehlt fast die Hälfte der Werte. Die Stufen am schwarzen Streifen zeigen die Grenze der Radaraufnahme. Die hellen Stege daneben lassen sich getrennt prüfen.",
+      "en": "Both marks are on valid pixels at the edge of a gap. Nearly half the values in each patch are missing. Steps along the black strip trace the edge of radar coverage. The bright ribs beside it can be checked separately."
+    },
+    "test": {
+      "de": "Den Ausfall ausblenden und dieselben Stege in einem überlappenden Streifen über die Lücke hinweg verfolgen.",
+      "en": "Mask the gap and trace the same ribs across it in an overlapping strip."
+    },
+    "input": "09d0e6927d64602c1015e4d2b2ba7f23de50882dedcceff6f09b1418e0c16903"
+  },
+  "visual:e9ff2f92": {
+    "geology": "against",
+    "place": "missing",
+    "geo": {
+      "de": "Zwei schwarze Keile folgen einer körnigen Diagonale. Die Marken selbst sind gültig. Im ersten Prüffeld fehlen 16 von 4.225 Messwerten, im zweiten 219. Die dunkle Zunge unterhalb liegt abseits der markierten Lücke.",
+      "en": "Two black wedges follow a grainy diagonal. Both marked pixels are valid. The first patch lacks 16 of 4,225 samples and the second lacks 219. The dark tongue below lies away from the marked gap."
+    },
+    "test": {
+      "de": "Die Lücke maskieren. Bleibt der Saum der Zunge in einem überlappenden Streifen auch abseits der Diagonale sichtbar?",
+      "en": "Mask the gap. Is the rim of the tongue visible away from the diagonal in an overlapping strip?"
+    },
+    "input": "30566f2d5a9eab7bbb8944e0ae64c17512fbc9e708abb7c069e7462cc8d40ce1"
   }
 }

@@ -1125,6 +1125,49 @@ def check_chain_153(panel, code):
     expect(layer).to_be_hidden()
 
 
+def check_polar_298(page, panel):
+    data = read(Path("research/survey/B298-016-water.json"))
+    for suffix in (".md", "-water.json", "-controls.json", "-network.json"):
+        expect(panel.locator(f'a[href$="/survey/B298-016{suffix}"]')).to_have_count(1)
+    view = panel.locator(".terrain-comparison")
+    rim = view.locator(".polar-rim")
+    expect(rim.locator(".polar-probe")).to_have_text(str(data["extremes"]["maximum"]["probeHeightM"]))
+    expected = data["southRim"]["heightsM"][-2:]
+    assert [int(h) for h in rim.locator(".polar-row span").all_text_contents()] == sum(expected, [])
+    actual = view.evaluate("""s => {
+        const input = document.querySelector('#water-depth'), start = input.value;
+        const set = v => {
+            input.value = v;
+            input.dispatchEvent(new Event('input',{bubbles:true}));
+        };
+        const dry = sel => Number(s.querySelector(sel).textContent.match(/[0-9]+/)[0]);
+        const values = Array.from({length:71}, (_,i) => {
+            set(i*10);
+            return [dry(".polar-sample"),dry('[data-job="B298-016"] span:last-of-type'),
+              ...Array.from(s.querySelectorAll('.polar-row'), r=>r.querySelectorAll('[data-state=dry]').length)];
+        });
+        set(start);
+        return values;
+    }""")
+    for i, (sample, strip, inside, outside) in enumerate(actual):
+        assert sample == data["probeCurve"]["dry"][i]
+        assert strip == data["scale"]["strips"]["B298-016"]["dry"][i]
+        assert outside == data["southRim"]["dryOutside"][i]
+        if i >= 31:
+            assert inside == strip
+    details = panel.locator(".polar-cells")
+    details.locator("summary").click()
+    toggle = details.locator("button")
+    image = details.locator("img")
+    for i, suffix in enumerate(("", "#lines", "")):
+        if i:
+            toggle.click()
+        expect(image).to_have_attribute("src", "media/radar/B298-016-cells.svg"+suffix)
+        expect(toggle).to_have_attribute("aria-pressed", "true" if suffix else "false")
+        image.evaluate("img => img.decode()")
+    details.locator("summary").click()
+
+
 def check_highland_153(page, panel):
     data = read(Path("research/survey/B153-016-water.json"))
     for suffix in (".md", "-water.json", "-controls.json"):
@@ -1961,6 +2004,12 @@ def check_expedition(p,w,de):
         p.locator(f'.atlas-result[data-key="{key}"] button').click()
         check_chain_153(p.locator("#research-panel"), code)
         assert p.evaluate("document.documentElement.scrollWidth") <= w
+    p.locator("#open-filters").click()
+    key = "pyramid:V298-021"
+    p.locator("#atlas-search").fill(key)
+    p.locator(f'.atlas-result[data-key="{key}"] button').click()
+    check_polar_298(p, p.locator("#research-panel"))
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     p.locator("#open-filters").click()
     key = "pyramid:V153-020"
     p.locator("#atlas-search").fill(key)

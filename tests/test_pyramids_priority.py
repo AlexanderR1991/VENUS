@@ -136,6 +136,40 @@ class RegisteredPriorities(unittest.TestCase):
         self.assertEqual(self.receipt['addedAreaKm2'], 0)
         self.assertEqual(self.receipt['grades'], {k: r['grade'] for k, r in self.records.items()})
 
+    def test_lada_comparison_preserves_measurements_and_opposite_look(self):
+        visual, patch = 'visual:ac59102a', 'finding:LADA-7-dark'
+        for key in (visual, patch):
+            if key == patch and key not in self.records:  # shortlist can change
+                continue
+            row = self.records[key]
+            self.assertEqual((row['grade'], row['automaticGrade']), ('green', 'blue'))
+            self.assertEqual(grade(row['evidence'], **row['rules']), 'blue')
+            self.assertEqual(row['targeted']['type'], 'manual-comparison')
+            self.assertNotEqual(row['automaticReason'], row['reason'])
+        gallery = priority.read(priority.ATLAS/'gallery.json')
+        views = {v['side']: v for v in gallery['rows'] if v['window'] == 'LADA-7'}
+        self.assertEqual((views['Left']['grade'], views['Left']['atlas']), ('green', visual))
+        self.assertIsNone(views['Right']['grade'])
+
+    def test_manual_comparison_stays_with_its_source(self):
+        key = 'finding:LADA-7-dark'
+        case = priority.read(priority.REVIEW/'targeted.json')[key]
+        views = {'LADA-7': {'views': {'Left': {'sha256': case['sha256']}}}}
+        finding = {'id': 'LADA-7-dark', 'look': 'Left'}
+        row = dict(window='LADA-7', grade='blue', input=case['input'],
+                   reason=priority.both('Messung', 'Measurement'),
+                   geo=priority.both('Ort', 'Place'), test=priority.both('Test', 'Test'))
+        for change in (dict(input='0'*64), dict(sha256='0'*64), dict(look='Right'),
+                       dict(grade='violet'), dict(automaticGrade='white'), dict(type='manual-review')):
+            with self.assertRaises(ValueError):
+                priority.targeted_review({key:row}, {key:dict(case, **change)}, views, [finding])
+        with self.assertRaises(ValueError):
+            priority.targeted_review({key:row}, {key:case}, views, [dict(finding, look='Right')])
+        # A new strongest contrast must never inherit the old marker's grade.
+        other = {'finding:other-dark':row}
+        priority.targeted_review(other, {key:case}, views, [dict(finding, id='other-dark')])
+        self.assertEqual(row['grade'], 'blue')
+
     def test_only_whole_maxwell_scene_qualifies_for_reference_exception(self):
         eligible = {k for k, r in self.records.items() if r['rules'].get('reference')}
         self.assertEqual(eligible, {'radar:PIA00149'})

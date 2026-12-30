@@ -332,16 +332,26 @@ def validated(entry):
     return entry
 
 
-def targeted_review(records, requests, visual):
-    """Keep the automated assessment intact when an image is queued by hand."""
+def targeted_review(records, requests, visual, findings=()):
+    """Bind each manual priority to one verified look and one original result."""
+    finding_looks = {'finding:' + p['id']: p['look'] for p in findings}
     for key, request in requests.items():
         row = records.get(key)
         view = visual.get(request['window'], {}).get('views', {}).get(request['look'])
-        if (not row or not view or request['type'] != 'manual-review' or
-                request['grade'] != 'blue' or request['automaticGrade'] != row['grade'] or
-                row['grade'] not in ('white', 'green') or row['input'] != request['input'] or
-                row['window'] != request['window'] or request['sha256'] != view['sha256'] or
-                key != 'visual:' + view['sha256'][:8]):
+        if not view or request['sha256'] != view['sha256']:
+            raise ValueError('Stale or invalid targeted review: ' + key)
+        is_visual = key == 'visual:' + view['sha256'][:8]
+        transition = request['type'], request['automaticGrade'], request['grade']
+        review = (is_visual and transition in (('manual-review', 'white', 'blue'),
+                                              ('manual-review', 'green', 'blue')))
+        comparison = transition == ('manual-comparison', 'blue', 'green')
+        # A later survey can displace a finding from the shortlist. Never transfer its colour.
+        if comparison and key.startswith('finding:') and key not in finding_looks and row is None:
+            continue
+        same_look = is_visual or finding_looks.get(key) == request['look']
+        if (not row or not (review or (comparison and same_look)) or
+                request['automaticGrade'] != row['grade'] or row['input'] != request['input'] or
+                row['window'] != request['window']):
             raise ValueError('Stale or invalid targeted review: ' + key)
         row.update(automaticGrade=row['grade'], automaticReason=row['reason'],
                    grade=request['grade'], reason=request['reason'], targeted=request)
@@ -444,7 +454,7 @@ def evaluate(context):
                                       test=test, window=win, input=fingerprint(p),
                                       firstNoteKm=local[1] if kind!='radar' else None,
                                       testRadiusKm=round(radius,3), craters=contact, rules=opts, **extra))
-    targeted_review(out, read(REVIEW/'targeted.json'), visual)
+    targeted_review(out, read(REVIEW/'targeted.json'), visual, context['finding'])
     return dict(schema=VERSION, scale=scale, records=out)
 
 

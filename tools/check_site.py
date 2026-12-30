@@ -1243,11 +1243,13 @@ def check_visual(p, w, de):
     check_priority(p,key)
     check_catalogue(p,["visual:"+r["id"] for r in rows])
     panel = p.locator("#research-panel")
-    image = panel.locator("img")
+    # The first result can include extra close-ups, overlays and report links.
+    comparison = panel.locator('a[href^="media/radar/visual/"]')
+    expect(comparison).to_have_attribute("href", first["image"])
+    image = comparison.locator("img")
     expect(image).to_have_attribute("src", first["image"])
-    expect(panel.locator("a:has(img)")).to_have_attribute("href", first["image"])
     assert image.evaluate("async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}") == [600, 300]
-    assert panel.locator(".radar-links a").get_attribute("href").endswith("/research/"+first["source"])
+    expect(panel.locator(f'.radar-links a[href$="/research/{first["source"]}"]')).to_have_count(1)
     assert panel.locator("[lang=de]").all_text_contents() == [first[k] for k in ("note", "assessment", "next")]
     values = panel.locator(".stats strong").all_text_contents()
     assert [v == "—" for v in values] == [first[k] is None for k in ("opposite", "heightM")]

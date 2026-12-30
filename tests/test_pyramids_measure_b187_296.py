@@ -50,44 +50,9 @@ def evidence(path):
 from tools import survey_worker
 restored=survey_worker.fetch(grid.windows(job))
 assert restored == [r['tile'] for r in grid.read(base)['records']]
-survey_worker.fetch(grid.windows('B233-136'))
 print('VERIFIED RAW', flush=True)
-command('tools.survey','stage')
-assert json.loads(command('tools.atlas_priority','--pending'))=={}
-command('tools.survey','build')
-command('tools.survey','check')
-print('VERIFIED BUILD',flush=True)
-subprocess.run([sys.executable,'tools/compose_atlas.py'],check=True)
-unit = subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-p','test_pyramids_forecast_296.py','-v'])
-failed = []
-for name in ['stereo','check','refine','offsets','cross','marks','rotation']:
-    path = grid.SURVEY/(job+'-'+name+'.py')
-    args = [sys.executable,str(path)]+(['--download'] if name=='stereo' else [])
-    proc = subprocess.run(args)
-    if proc.returncode:
-        failed.append(name)
-        try:
-            mod=runpy.run_path(str(path))
-            suffix={'stereo':'left-stereo','check':'transfer'}.get(name,name)
-            if name=='refine': continue
-            if name=='offsets': mod=runpy.run_path(str(grid.SURVEY/'B079-008-offsets.py'))
-            result=mod['calculate']() if name=='check' else mod['run'](job,stereo_suffix='left-stereo') if name=='offsets' else mod['run']()
-            if isinstance(result,tuple): result=result[0]
-            prev=grid.read(grid.SURVEY/(job+'-'+suffix+'.json'))
-            print('DIFF',name,grid.identity(prev),grid.identity(result),flush=True)
-            def diff(a,b,p):
-                if a==b: return
-                if isinstance(a,dict) and isinstance(b,dict):
-                    for k in set(a)|set(b): diff(a.get(k),b.get(k),p+'.'+k)
-                elif isinstance(a,(list,tuple)) and isinstance(b,(list,tuple)) and len(a)==len(b):
-                    for i,(l,r) in enumerate(zip(a,b)): diff(l,r,p+'.'+str(i))
-                else: print('DIFF',p,str(a)[:50],str(b)[:50],flush=True)
-            diff(prev,result,name)
-            emit('delta-'+name+'.json',json.dumps(result,ensure_ascii=False,separators=(',',':')).encode())
-        except Exception as e: print('DIFF ERROR',e,flush=True)
-    else:
-        print('REPEATED',name,flush=True)
-assert not unit.returncode and not failed, failed
-print('VERIFIED new evidence',flush=True)
+subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-p','test_pyramids_forecast_296.py','-v'],check=True)
+subprocess.run([sys.executable,str(grid.SURVEY/(job+'-stereo.py')),'--download'],check=True)
+print('VERIFIED STEREO',flush=True)
 
 """

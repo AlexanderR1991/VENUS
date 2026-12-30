@@ -17,7 +17,29 @@ from tools.survey_worker import publish_local
 JOB = 'B187-296'
 
 
-def run(download=False):
+def repeat_pose(rec, saved, raw, strip, width):
+    """Check a recovered float32 angle, then use the exact archived pose for both grids."""
+    pose = rec.get('evaluatedPose')
+    original = saved.get('evaluatedPose')
+    if pose == original:
+        return
+    if not pose or not original or rec['id'] != saved['id']:
+        raise ValueError('Different stereo proposal')
+    # A recovered OpenCV angle may differ by one representable float32 step.
+    a,b = (p['deg'] for p in (pose,original))
+    if (dict(pose,deg=b) != original or float(np.float32(b)) != b
+            or float(np.nextafter(np.float32(b),np.float32(a))) != a
+            or round(a,3) % 90 != round(b,3) % 90):
+        raise ValueError('Different stereo pose')
+    for key, image in [('left',raw),('stereo',strip)]:
+        fixed = stereo.check(square_pixels(image,width),original,0)
+        if fixed != rec[key] or fixed != saved[key]:
+            raise ValueError('Different diagnostics at archived pose')
+    print('Recovered angle',rec['id'],a,'rechecked at',b)
+    rec['evaluatedPose'] = original
+
+
+def run(download=False, saved=None):
     cv.setNumThreads(1)
     version = g.version()
     base = g.read(g.receipt(JOB, version))
@@ -43,6 +65,8 @@ def run(download=False):
         else:
             valid = int(np.isfinite(square_pixels(strip,row['shape'][1])).sum())
             rec = dict(id=tile['id'],valid=valid,sha256=g.digest(strip.tobytes()),pose=None)
+        if best and saved is not None:
+            repeat_pose(rec,saved['records'][len(records)],raw,strip,row['shape'][1])
         records.append(rec)
     return dict(job=JOB, method='fixed-left-stereo-v1', url=stereo.URL, etag=stereo.ETAG,
                 window=extent, sha256=g.digest(data.tobytes()), survey=base['payload_sha256'],
@@ -54,10 +78,11 @@ if __name__ == '__main__':
     parser.add_argument('--download', action='store_true')
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
-    evidence = run(args.download)
     target = g.SURVEY/f'{JOB}-left-stereo.json'
+    saved = None if args.write else g.read(target)
+    evidence = run(args.download,saved)
     if args.write:
         publish_local(evidence,target)
-    elif g.read(target) != evidence:
+    elif evidence != saved:
         raise SystemExit('Stereo diagnostics changed')
     print(JOB,g.identity(evidence))

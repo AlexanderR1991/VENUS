@@ -1715,5 +1715,70 @@
       "en": "Compare the upper edge with the two neighbouring areas at identical brightness thresholds."
     },
     "input": "dd37e972ee680e3711da1641647cb151fa9a6f753e12dd192275434d5b960a5d"
+  },
+  "visual:029c6ead": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Eine dunkle Einbuchtung trennt die hellen Lappen. Mehrere Detailfelder erfassen Teile desselben Flecks. Raues Material könnte den Kontrast erzeugen. Der obere Rand ist im Detail unregelmäßig.",
+      "en": "A dark notch separates the bright lobes. Several detail fields capture parts of the same patch. Rough material could explain the contrast. The upper edge looks irregular at full resolution."
+    },
+    "test": {
+      "de": "Die Einbuchtung und die beiden seitlichen Flanken bei fester Bildskalierung mit den Nachbarflecken und einem weiteren Blick vergleichen.",
+      "en": "Compare the notch and both flanks with neighbouring patches and a second look at a fixed display scale."
+    },
+    "input": "38da31cdde1fc492c7b8b2757aa48b1c53114899461ed76d94cf782443e8cc37"
+  },
+  "visual:63fb1bbd": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Die Marke trifft das Detailquadrat am hellen Sichelrand. Eine kleine Erhebung oder Senke kann den hellen Westsaum neben dem dunklen Kern erzeugen. Im verwendeten Kraterkatalog fehlt ein passender Eintrag.",
+      "en": "The mark falls inside the detail square at the bright crescent. A small mound or hollow could produce the bright western rim beside the dark core. The crater catalogue used here has no nearby match."
+    },
+    "test": {
+      "de": "Die Enden des hellen Bogens und den Umriss der dunklen Mitte im Gegenblick an derselben Stelle suchen. Wechselt die helle Flanke?",
+      "en": "Look for the two arc tips and the outline of the dark centre at the same position in an opposite look. Does the bright flank switch sides?"
+    },
+    "input": "ec8c5e0500ddbe5cdbbb84ec4d8980d04c4073598c11bbf6943d85f895d86b72"
+  },
+  "visual:86d30e28": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Der helle Knoten liegt 2,12 km vom gerundeten Katalogzentrum von LPI 222 entfernt. Zusammen mit dem Bogen in V195-107 passt er zu einem zentralen Kraterrelief. Die Höhe des Knotens bleibt offen.",
+      "en": "The bright knot lies 2.12 km from the rounded catalogue centre of LPI 222. Together with the arc in V195-107 it is consistent with central crater relief. Its height remains unknown."
+    },
+    "test": {
+      "de": "Den Westrand ohne Katalogkreis nachzeichnen und daraus vorhersagen, wo der Ostrand im benachbarten Fenster liegen müsste.",
+      "en": "Trace the western rim without the catalogue circle and predict where the eastern rim should lie in the adjacent window."
+    },
+    "input": "a7f825f3fc2f44a604c7268bef75118493ba48466842b50da9fdce009efeda23"
+  },
+  "visual:b45cd432": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Zwischen dem flachen Zug und der steilen Linie bleibt ein dunkler Spalt. Nahe Bruchspuren mit unterschiedlichen Richtungen können in der Übersicht wie ein einzelner Knick wirken.",
+      "en": "A dark gap separates the shallow trace from the steep line. Nearby fractures with different bearings may look like a single bend in the overview."
+    },
+    "test": {
+      "de": "Die Lücke entlang der vermuteten Verbindung mit gleich langen Abschnitten beider Linien und seitlich versetzten Kontrollen vergleichen.",
+      "en": "Compare the gap along the proposed connection with equal lengths of both lines and laterally shifted controls."
+    },
+    "input": "a837ca3fbddeefcc4bab57c262213b03395644aaf32384fc5238b21a3091b9b6"
+  },
+  "visual:f4ddccc8": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Der Doppelbogen liegt 12,58 km vom Katalogzentrum von LPI 222 entfernt. Der angegebene Radius beträgt 13,35 km. Der Bogen und die Flecken außen passen zu Rand und Auswurf desselben Kraters wie in V195-106.",
+      "en": "The double arc is 12.58 km from the catalogue centre of LPI 222, with a listed radius of 13.35 km. The arc and exterior patches fit the rim and ejecta of the crater seen in V195-106."
+    },
+    "test": {
+      "de": "Die hellen Flecken innerhalb und außerhalb des Saums in gleich großen Sektoren zählen. Konzentrieren sie sich am gebogenen Rand?",
+      "en": "Count bright patches in equal sectors inside and outside the rim. Do they cluster along the curved margin?"
+    },
+    "input": "cfbd24b933a578e7678edfa11ec17970059defa080aafd9a38640958fbcc62ce"
   }
 }

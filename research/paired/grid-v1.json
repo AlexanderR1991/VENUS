@@ -1672,6 +1672,94 @@
     "Right": "785a428c23e60d20af698049bbe3f2eb5e2a177b17dff4443de53b26b63ef457"
   },
   {
+    "id": "V195-104",
+    "window": [
+      173056,
+      149760,
+      1664,
+      768
+    ],
+    "Left": "fe1361ae6bb20a259abb3edb96d161550e5e083d1888cabccd34413275478b27",
+    "Right": "0ef3eb776a1352803614212e2e6fbc76bf8dc0e965f3db52a99ea4b399c72f09"
+  },
+  {
+    "id": "V195-105",
+    "window": [
+      174720,
+      149760,
+      1664,
+      768
+    ],
+    "Left": "63fb1bbd61520c77ebb84073501fa6bf24f3a9f4f5b4b93afec5dd20043dffd8",
+    "Right": "0ef3eb776a1352803614212e2e6fbc76bf8dc0e965f3db52a99ea4b399c72f09"
+  },
+  {
+    "id": "V195-106",
+    "window": [
+      176384,
+      149760,
+      1664,
+      768
+    ],
+    "Left": "86d30e28d8b4cebf16ba05b591eea756a52b9f4606969158e3ed9de8d8b5fe35",
+    "Right": "0ef3eb776a1352803614212e2e6fbc76bf8dc0e965f3db52a99ea4b399c72f09"
+  },
+  {
+    "id": "V195-107",
+    "window": [
+      178048,
+      149760,
+      1664,
+      768
+    ],
+    "Left": "f4ddccc8976e343c810fc2d1363d147042444a2930623a691d70dff253f57bf4",
+    "Right": "0ef3eb776a1352803614212e2e6fbc76bf8dc0e965f3db52a99ea4b399c72f09"
+  },
+  {
+    "id": "V195-108",
+    "window": [
+      179712,
+      149760,
+      1664,
+      768
+    ],
+    "Left": "739240c00cef111ffe0d91d20fe245488e94672fe4e33fbadf32d3d324a20158",
+    "Right": "0ef3eb776a1352803614212e2e6fbc76bf8dc0e965f3db52a99ea4b399c72f09"
+  },
+  {
+    "id": "V195-109",
+    "window": [
+      181376,
+      149760,
+      1664,
+      768
+    ],
+    "Left": "2aaa6ee38cea8c7f9fc0f6e52150e59ff673aa7cb21f7849871323f864b0bda5",
+    "Right": "0ef3eb776a1352803614212e2e6fbc76bf8dc0e965f3db52a99ea4b399c72f09"
+  },
+  {
+    "id": "V195-110",
+    "window": [
+      183040,
+      149760,
+      1664,
+      768
+    ],
+    "Left": "b45cd432eabeeae707f065363205715a775102392b67579d54c338dc66ad0a33",
+    "Right": "0ef3eb776a1352803614212e2e6fbc76bf8dc0e965f3db52a99ea4b399c72f09"
+  },
+  {
+    "id": "V195-111",
+    "window": [
+      184704,
+      149760,
+      1664,
+      768
+    ],
+    "Left": "029c6eadd0cf845caec01a7fa7637389083058e8fbc18d9511076208d8bfe06c",
+    "Right": "0ef3eb776a1352803614212e2e6fbc76bf8dc0e965f3db52a99ea4b399c72f09"
+  },
+  {
     "id": "V205-232",
     "window": [
       403912,

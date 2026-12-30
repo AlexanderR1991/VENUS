@@ -1327,7 +1327,7 @@ def check_visual(p, w, de):
                 expect(panel.locator("a.patch-link")).to_have_count(0)
                 assert not any((r["id"],r["look"],r["kind"])==(row["window"],"Right","unusual")
                                for r in details["items"])
-        if batch in ("B079-024", "B219-160", "B151-320", "B194-104", "B180-048") or (batch=="B233-136" and row["look"]=="Left"):
+        if batch in ("B079-024", "B219-160", "B151-320", "B194-104", "B180-048", "B195-104") or (batch=="B233-136" and row["look"]=="Left"):
             item, = (r for r in details["items"] if (r["id"], r["look"], r["kind"]) ==
                      (row["window"], row["look"], "unusual"))
             patch = ".".join(str(item[k]) for k in ("id", "look", "x", "y", "kind"))
@@ -1336,6 +1336,27 @@ def check_visual(p, w, de):
             expect(panel.locator(f'a[href$="/survey/{batch}.md"]')).to_have_count(1)
             suffix = "scale" if batch == "B180-048" else "offsets"
             expect(panel.locator(f'a[href$="/survey/{batch}-{suffix}.json"]')).to_have_count(1)
+            if code == "27d6549e":
+                item = panel.locator(".matrix-detail")
+                item.locator("summary").click()
+                marks, smooth = item.locator("button").all()
+                expect(item.locator("circle")).to_have_count(9)
+                expect(item.locator("svg")).to_be_hidden()
+                marks.click()
+                expect(item.locator("svg")).to_be_visible()
+                picks = read(Path("research/review/targeted.json"))["visual:27d6549e"]
+                cx, cy = picks["crop"][:2]
+                xy = item.locator("circle").evaluate_all("els=>els.map(e=>['cx','cy'].map(k=>+e.getAttribute(k)))")
+                assert xy == [[x-cx+.5, y-cy+.5] for x,y in picks["points"]]
+                for suffix in ("", "-raw"):
+                    if suffix:
+                        smooth.click()
+                    image = item.locator("img")
+                    expect(image).to_have_attribute("src", f"media/radar/matrix-27d6549e{suffix}.png")
+                    assert image.evaluate("async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}") == [64,64]
+                marks.click()
+                expect(item.locator("svg")).to_be_hidden()
+                item.locator("summary").click()
             if batch == "B180-048" and code in ("515da7f6", "d987dcb9"):
                 check_control_marks(panel, code)
             if batch in ("B194-104", "B180-048"):

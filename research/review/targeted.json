@@ -1,0 +1,19 @@
+{
+  "visual:27d6549e": {
+    "window": "V194-106",
+    "look": "Left",
+    "sha256": "27d6549eb82efebe65c176a1dcd08e74b58a13aa92af77652d14a24d016a7f32",
+    "input": "cab225d1285f6f2cf6b8b1c1cfc2251c1ce63f594bd918156c53eeaca126506e",
+    "automaticGrade": "green",
+    "grade": "blue",
+    "type": "manual-review",
+    "subject": "dot-matrix",
+    "crop": [620, 556, 64, 64],
+    "points": [[644,579],[651,581],[658,581],[645,586],[651,587],[658,588],[651,592],[658,593],[657,598]],
+    "source": "research/review/matrix.md",
+    "reason": {
+      "de": "Blau wurde für die mögliche Punktmatrix unten rechts von Hand gesetzt. Die neun markierten Stellen sind eine Suchfrage. Die automatische Bewertung der Doppellinie bleibt Grün.",
+      "en": "This image was manually marked blue to investigate a possible dot matrix at lower right. The nine marks are a visual lead. The original double line retains its automatic green rating."
+    }
+  }
+}

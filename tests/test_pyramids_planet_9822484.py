@@ -47,6 +47,10 @@ def emit(key,raw):
 def evidence(path):
     emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
 
+# This secondary coverage test uses the frozen visual points and refined maxima.
+# The separate -stereo.json suffix is reserved for standard maxima.
+for ext in ('.py','.json'):
+    (grid.SURVEY/(job+'-stereo'+ext)).rename(grid.SURVEY/(job+'-coverage'+ext))
 from tools import survey_worker, visual_sheets
 restored=survey_worker.fetch(grid.windows(job))
 assert restored == [r['tile'] for r in grid.read(base)['records']]

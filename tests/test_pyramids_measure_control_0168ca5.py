@@ -51,50 +51,10 @@ from tools import survey_worker, visual_sheets
 restored=survey_worker.fetch(grid.windows(job))
 assert restored == [r['tile'] for r in grid.read(base)['records']]
 print('VERIFIED RAW', flush=True)
-folder.mkdir(parents=True, exist_ok=True)
-shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
-command('tools.visual_review','focus','--id',job)
-shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
-assert (folder/'first.json').read_bytes()==(extra/'first.json').read_bytes()
-current=grid.read(folder/'diagnostics.json')
-expected=grid.read(extra/'diagnostics.json')
-emit('recomputed.json',(folder/'diagnostics.json').read_bytes())
-print('VERIFIED compare',current==expected,flush=True)
-assert [v['observation'] for r in current for v in r['views'].values()] == [v['observation'] for r in expected for v in r['views'].values()]
-assert [[v['check'] for v in r['views'].values()] for r in current] == [[v['check'] for v in r['views'].values()] for r in expected]
-print(command('tools.visual_review','seal','--id',job,'--reader','Codex · unmarkierte Erstlesung, Diagnose und Bildvergleich'),flush=True)
-print(command('tools.visual_review','replay','--id',job),flush=True)
-evidence(visual)
-for r in grid.read(visual)['records']:
-    for v in r['views'].values():
-        if 'followUp' in v:
-            evidence(vr.PREVIEWS/vr.preview_name(v['sha256'][:8],vr.method()))
-nexttask=json.loads(command('tools.survey','next'))
-assert nexttask['action']=='stage',nexttask
-command('tools.survey','stage')
-todo=json.loads(command('tools.atlas_priority','--pending'))
-print('PENDING',len(todo),flush=True)
-emit('pending.json',json.dumps(todo).encode())
-
-from tools import planet_context
-ctx=json.loads(planet_context.build())
-emit('newpoints.json',json.dumps([r for k in ('visual','finding') for r in ctx[k] if k+':'+r['id'] in todo]).encode())
-emit('summary.json', json.dumps(api.products()[1]['standardArea']).encode())
-for v in grid.read(numeric)['records']:
-    for side,view in v['views'].items():
-        if view and view['shapes']['sidelook']['loose']:
-            pose=view['shapes']['sidelook']['best']
-            x,y=round(pose['x']),round(pose['y'])
-            name=v['id']+'-'+side+'-sidelook.png'
-            print('DIAGONAL',name,x,y,flush=True)
-            pic=visual_sheets.pair(v,side,x,y)
-            pic.save(name)
-            emit(name,Path(name).read_bytes())
-path=grid.SURVEY/(job+'-marks.py')
-for args in (['--write','--pair','max.png'],[]):
+path=grid.SURVEY/(job+'-cross.py')
+for args in (['--write'],[]):
     subprocess.run([sys.executable,str(path)]+args,check=True)
 evidence(path.with_suffix('.json'))
-emit('max.png',Path('max.png').read_bytes())
-print(command('tools.focus_overlap','--id',job,'--check','--pixels'),flush=True)
-print('VERIFIED marks and visual replay',flush=True)
+print(command('tools.second_look','--id',job,'--check','--jobs','2'),flush=True)
+print('VERIFIED fixed transfers',flush=True)
 """

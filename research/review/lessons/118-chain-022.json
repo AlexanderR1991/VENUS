@@ -1,0 +1,10 @@
+{
+  "id": "118-chain-022",
+  "window": "V153-022",
+  "channel": "visual",
+  "source": "research/review/runs/B153-016-3361b4008074b2fa.json",
+  "control": "research/survey/B153-016-chain.json",
+  "note": "Beide Blicke zeigen eine schräge Kette. Auf derselben 43,77 km langen Linie fallen bei keiner von drei Schwellen Dunkelstellen innerhalb von zwei Spalten zusammen.",
+  "limit": "Die Gerade wurde nach der Sichtung gewählt. Ein gekrümmter Verlauf, andere beleuchtete Flanken oder Lageversatz können das Ergebnis ändern.",
+  "nextTest": "Auf einem neuen Abschnitt Verlauf und Toleranz vorher festlegen. Den Lageversatz an getrennten Nachbarrippen schätzen und die Vorhersage gegen parallele Linien testen."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "121-water-020",
+  "window": "V153-020",
+  "channel": "water",
+  "source": "research/review/runs/B153-016-3361b4008074b2fa.json",
+  "control": "research/survey/B153-016-water.json",
+  "note": "Alle 72 Planungsproben sagen trocken voraus. Alle 150 Zellmitten bleiben selbst am höchsten Modellpegel darüber. Die höchste Stichprobe verfehlt das Maximum im Profil um 140 m.",
+  "limit": "Die Auswahl nutzt dasselbe Höhenmodell. Gute Vorhersage der Klasse bedeutet keine genaue Kenntnis der Extremwerte.",
+  "nextTest": "Bei der nächsten trockenen Region vorab neben der Wasserklasse auch den Fehler an beiden Höhenextremen und deren Abstand zum nächsten Messpunkt festhalten."
+}

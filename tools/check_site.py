@@ -1071,6 +1071,98 @@ def check_control_marks(panel, code):
     check_samples(panel, [(150,150), (150+dx,150+dy)], 65)
 
 
+def check_chain_153(panel, code):
+    row = next(r for r in read(Path("site/media/radar/context.json"))["visual"] if r["id"] == code)
+    trace = read(Path("research/survey/B153-016-chain.json"))
+    (x0, y0), (x1, y1) = trace["segmentXY"]
+    view = panel.locator(".stereo-window").first
+    layer = view.locator("svg")
+    buttons = panel.locator(".radar-tools").first.locator("button")
+    expect(panel.locator('a[href$="/survey/B153-016-chain.json"]')).to_have_count(1)
+    expect(layer).to_be_hidden()
+    for i, level in enumerate(trace["prominenceDN"]):
+        buttons.nth(i+1).click()
+        expect(buttons.nth(i+1)).to_have_attribute("aria-pressed", "true")
+        expect(layer).to_be_visible()
+        points = []
+        sides = ["Left", "Right"] if row["look"] == "Left" else ["Right", "Left"]
+        for j, side in enumerate(sides):
+            for x in trace["profiles"][0][side][str(level)]["x"]:
+                if -150 <= x-row["x"] < 150:
+                    y = round(y0+(y1-y0)*(x-x0)/(x1-x0))
+                    points.append([300*j+150.5+x-row["x"], 150.5+y-row["y"]])
+        assert points == layer.locator("circle").evaluate_all(
+            "rings => rings.map(r=>[r.cx.baseVal.value, r.cy.baseVal.value])")
+    buttons.nth(0).click()
+    expect(layer).to_be_hidden()
+
+
+def check_highland_153(page, panel):
+    data = read(Path("research/survey/B153-016-water.json"))
+    for suffix in (".md", "-water.json", "-controls.json"):
+        expect(panel.locator(f'a[href$="/survey/B153-016{suffix}"]')).to_have_count(1)
+    view = panel.locator(".terrain-comparison")
+    profile = view.locator(".relief-transect")
+    slider = profile.locator("input")
+    globe = page.locator("#water-depth")
+    start = globe.input_value()
+    # Read the expected columns from the source grid, independently of the profile buttons.
+    probes = {tuple(p) for p in data["probes"]["centres"]}
+    heights = {(r, c): h for r, line in zip(data["rows"], data["heightsM"])
+               for c, h in zip(data["columns"], line)}
+    targets = [max(probes, key=heights.get), max(heights, key=heights.get), min(heights, key=heights.get)]
+    expect(slider).to_have_value(str(data["columns"].index(targets[1][1])))
+    buttons = profile.locator(".relief-jumps button")
+    expect(buttons).to_have_count(3)
+    for i, (row, column) in enumerate(targets):
+        btn = buttons.nth(i)
+        btn.click()
+        expect(btn).to_have_attribute("aria-pressed", "true")
+        expect(slider).to_have_value(str(data["columns"].index(column)))
+        focus = profile.locator(".relief-values div").nth(data["rows"].index(row))
+        expect(focus).to_have_class("relief-focus")
+        assert int("".join(c for c in btn.inner_text() if c.isdigit())) == heights[row, column]
+    # At the minimum, exercise every model level. At maximum water, traverse all 50 columns.
+    actual = view.evaluate("""s => {
+        const input = document.querySelector('#water-depth'), box = s.querySelector('.relief-transect');
+        const slider = box.querySelector('input'), set = (e,v) => {
+            e.value=v;
+            e.dispatchEvent(new Event('input',{bubbles:true}));
+        };
+        const num = str => Number(str.replace(/[^0-9-]/g,''));
+        const gap = () => num(box.querySelector('.relief-clearance').textContent.split('·').pop());
+        const levels = Array.from({length:71}, (_,i) => {
+            set(input,10*i);
+            return [gap(),Object.fromEntries([...s.querySelectorAll('.terrain-line')].map(r =>
+                [r.dataset.job,r.querySelector('span:last-of-type').textContent]))];
+        });
+        const columns = Array.from({length:Number(slider.max)+1}, (_,i) => {
+            set(slider,i);
+            const pos = box.querySelector('.relief-location b').textContent;
+            return [pos.slice(-8),Number(pos.split('° W')[0].replace(',','.')),
+                num(box.querySelector('.relief-location span').textContent),
+                [...box.querySelectorAll('.relief-values b')].map(el=>num(el.textContent)),gap()];
+        });
+        return {levels,columns};
+    }""")
+    scale = data["scale"]
+    for i, (gap, counts) in enumerate(actual["levels"]):
+        assert counts == {job: f"{v['dry'][i]} / {v['valid']}" for job, v in scale["strips"].items()}
+        assert gap == (round(min(heights.values())-scale["levelM"][i]) if i else 0)
+    assert len(actual["columns"]) == len(data["columns"])
+    for i, column in enumerate(data["columns"]):
+        window, = [name for name, info in data["windows"].items() if column in info["columns"]]
+        values = [heights[row, column] for row in data["rows"]]
+        assert actual["columns"][i] == [window, round(360-data["lonEastDeg"][i], 2),
+                                       max(values)-min(values), values, round(min(values)-scale["levelM"][-1])]
+    for button in view.locator(".radar-tools button").all():
+        button.click()
+        expect(globe).to_have_value(button.get_attribute("value"))
+        expect(button).to_have_attribute("aria-pressed", "true")
+    buttons.nth(1).click()
+    globe.evaluate("""(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}""", start)
+
+
 def check_north_profile(page, panel):
     data = read(Path("research/survey/B052-016-water.json"))
     expect(panel.locator('a[href$="/survey/B052-016.md"]')).to_have_count(1)
@@ -1834,6 +1926,19 @@ def check_expedition(p,w,de):
         offsets = (0, 300) if batch in ("B233-136","B187-296","B151-320") else (0,)
         check_samples(panel, [(best["x"]-u+dx, best["y"]-v) for dx in offsets], best["side_px"], best["deg"])
         assert p.evaluate("document.documentElement.scrollWidth") <= w
+    for code in ("56ebe929", "cc62f438"):
+        p.locator("#open-filters").click()
+        key = "visual:"+code
+        p.locator("#atlas-search").fill(key)
+        p.locator(f'.atlas-result[data-key="{key}"] button').click()
+        check_chain_153(p.locator("#research-panel"), code)
+        assert p.evaluate("document.documentElement.scrollWidth") <= w
+    p.locator("#open-filters").click()
+    key = "pyramid:V153-020"
+    p.locator("#atlas-search").fill(key)
+    p.locator(f'.atlas-result[data-key="{key}"] button').click()
+    check_highland_153(p, p.locator("#research-panel"))
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     p.locator("#open-filters").click()
     key = "pyramid:V052-019"
     p.locator("#atlas-search").fill(key)

@@ -1,0 +1,10 @@
+{
+  "id": "122-track-021",
+  "window": "V153-021",
+  "channel": "visual",
+  "source": "research/review/runs/B153-016-3361b4008074b2fa.json",
+  "control": "research/survey/B153-016-track.json",
+  "note": "Der in V052-021 gewählte Abstand von 322 Pixeln hebt sich im neuen Streifen an vier von 18 Stellen gegen beide Zwischenfelder ab. Im Norden waren es zehn von zwölf.",
+  "limit": "Benachbarte Vergleiche teilen Zwischenfelder. Ein schwächeres Ergebnis am Äquator klärt die Ursache der nördlichen Spur nicht.",
+  "nextTest": "Dieselbe Phase an einem angrenzenden Nordstreifen und in getrennten Kontrollfeldern prüfen. Falls verfügbar die Grenzen der Aufnahmestreifen hinzuziehen."
+}

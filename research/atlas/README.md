@@ -28,7 +28,9 @@ Im Explorer lässt sich unter den weiteren Ebenen **Frühere Messreihen** zuscha
 
 ## Welche Fläche lässt sich prüfen?
 
-Die 308 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 1.987.999 km² gültige Eingangsfläche. Für 280 Fenster wurden beide Richtungen angefordert. Der Rechtsblick fehlt in V052-016 bis V052-023, in V078-168 und V078-169, in den 42 Fenstern von V078-206 bis V078-247, in den 32 Fenstern von V079-000 bis V079-031, in V137-040 bis V137-047, V151-320 bis V151-327, V166-280 bis V166-287, V180-048 bis V180-055, V194-104 bis V194-111, V195-104 bis V195-111 sowie in V219-160 bis V219-167, V233-140 bis V233-143 und V209-104 bis V209-111. In den übrigen 128 Fenstern liegen rund 756.577 km² mit gültigen Messwerten in beiden Ansichten.
+Die 316 Rechtecke markieren die Außenkanten der registrierten FMAP-Fenster. Sie entstehen aus Pixelposition und Kartenprojektion in [den Quelldaten](../../atlas/sources.json). Die Auswertung zählt rund 2.041.083 km² gültige Eingangsfläche. Für 288 Fenster wurden beide Richtungen angefordert. Der Rechtsblick fehlt in V052-016 bis V052-023, in V078-168 und V078-169, in den 42 Fenstern von V078-206 bis V078-247, in den 32 Fenstern von V079-000 bis V079-031, in V137-040 bis V137-047, V151-320 bis V151-327, V166-280 bis V166-287, V180-048 bis V180-055, V194-104 bis V194-111, V195-104 bis V195-111 sowie in V219-160 bis V219-167, V233-140 bis V233-143 und V209-104 bis V209-111. In den übrigen 136 Fenstern liegen rund 808.710 km² mit gültigen Messwerten in beiden Ansichten.
+
+Im [Hochland am Äquator](../survey/B153-016.md) liegen in allen acht Fenstern beide Blickrichtungen vor. Von 53.084 km² neuer Fläche lassen sich 52.133 km² direkt vergleichen. In [V153-022](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A56ebe929&view=1&layers=visual&pegel=700&centre=0.247885,-155.329355#radar) ist der Verlauf der schrägen Kette in beiden Bildern zu sehen. Für die einzelnen Glieder bleibt die Zuordnung offen.
 
 Für einzelne Prüfstellen gibt es ergänzende Stereowerte in [B078-208](../survey/B078-208.md), [B078-216](../survey/B078-216.md), [B078-224](../survey/B078-224.md) und [B078-232](../survey/B078-232.md). In [B078-240](../survey/B078-240.md) fehlen gültige Stereovergleiche an allen acht Standardmaxima. In [B079-000](../survey/B079-000.md), [B079-008](../survey/B079-008.md), [B079-016](../survey/B079-016.md), [B219-160](../survey/B219-160.md) und [B079-024](../survey/B079-024.md) fehlen gültige Stereodaten in allen fünf Streifen. Auch [B233-136](../survey/B233-136.md) hat keine Stereodaten. Die vier teilweise verfügbaren Rechtsblicke stammen aus dem separaten FMAP-Rechtsmosaik. In [B187-296](../survey/B187-296.md) lassen sich vier der acht Standardmaxima des Linksblicks im Stereomosaik prüfen. An den sieben Sichtmarken fehlen dagegen alle Stereowerte im Messfeld. In [B151-320](../survey/B151-320.md) fehlt Stereo an den acht Standardmaxima, das abweichende Feinmaximum in V151-321 ist vollständig abgedeckt. In [B161-232](../survey/B161-232.md) sind zwölf der 16 lokalen Feinmaxima im Stereomosaik prüfbar. In [B052-016](../survey/B052-016.md), [B180-048](../survey/B180-048.md), [B195-104](../survey/B195-104.md) und [B137-040](../survey/B137-040.md) fehlen jeweils Stereodaten in allen acht Fenstern. In [B166-280](../survey/B166-280.md) deckt das Stereomosaik zwei der acht registrierten Standardlagen und eine der acht Feinlagen ab. Der Vergleich in V166-287 bezieht sich auf den gemeldeten Treffer. Der beste Vorschlag unterhalb der Schwelle sitzt an einer anderen Stelle. [Suchregister](../survey/)
 
@@ -36,10 +38,10 @@ Die Pyramidensuche braucht einen vollständigen Rand um den Mittelpunkt. Für ei
 
 | Seite | Rand je Seite | Mögliche Zentren, höchstens | Davon beidseitig, höchstens |
 | ---: | ---: | ---: | ---: |
-| 1,5 km | 21 px | 1.593.634 km² | 716.573 km² |
-| 3 km | 40 px | 1.473.146 km² | 673.686 km² |
-| 6 km | 77 px | 1.248.794 km² | 587.120 km² |
-| 12 km | 151 px | 844.270 km² | 407.147 km² |
+| 1,5 km | 21 px | 1.882.053 km² | 765.008 km² |
+| 3 km | 40 px | 1.741.383 km² | 718.764 km² |
+| 6 km | 77 px | 1.477.157 km² | 625.305 km² |
+| 12 km | 151 px | 999.532 km² | 433.024 km² |
 
 Die Werte sind geometrische Obergrenzen für Rasterzentren bei getrennter Auswertung der Fenster. Pro Fenster nehmen wir die kleinere Anzahl aus verbleibenden inneren Zellen und gültigen Zellen. Für beide Richtungen zählen nur gemeinsam gültige Zellen. Jede Zelle steht näherungsweise für 75 × 75 Meter. Die Lage interner Datenlücken ist in den Zählern unbekannt. Auch ihre Umgebung kann für die Prüfung entfallen. Der Detektor schlägt nur einen Teil aller denkbaren Positionen vor. Die Tabelle gibt weder die tatsächlich getestete Fläche noch eine Entdeckungsrate an.
 

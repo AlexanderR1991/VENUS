@@ -314,6 +314,10 @@
 #research-panel .second-reading summary{cursor:pointer;padding:.8rem 0;color:var(--aqua);min-height:44px}
 #research-panel .second-reading summary:hover{color:white}
 #research-panel .second-reading summary+p{margin-top:0}
+#research-panel .matrix-detail .stereo-window{margin:0 auto;max-width:320px}
+#research-panel .matrix-detail img{image-rendering:pixelated}
+#research-panel .matrix-detail circle{stroke:#ffce70;stroke-width:.4}
+#research-panel .matrix-detail button{min-height:44px}
 #research-panel strong{color:var(--aqua)}
 #water-panel h3{font-size:1.8rem}
 .field-notes{margin-top:2rem;border-top:1px solid var(--line)}
@@ -430,7 +434,7 @@
 .atlas-pin.has-finding{outline:1.5px dashed var(--aqua);outline-offset:1px}
 .atlas-pin.has-finding:focus-visible{outline:2px solid white;outline-offset:3px}
 #series label:has([value=finding]),.start-routes :is(#focus-findings,#focus-visual) span{color:var(--aqua)}
-#selection[data-key^="visual:"] ~ #research-panel img{cursor:zoom-in}
+#selection[data-key^="visual:"] ~ #research-panel a img{cursor:zoom-in}
 #focus-findings[hidden]{display:none}
 .start-routes:has(#focus-findings){flex-wrap:wrap;row-gap:0;max-width:100%}
 

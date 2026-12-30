@@ -812,6 +812,53 @@ function researchRecords(data, lang, images, hydro) {
       overlay.append(r);
     }
   }
+  function matrixDetail(box, pair) {
+    const details = node("details", "", "second-reading matrix-detail");
+    const inset = node("div"), image = node("img");
+    image.src = "media/radar/matrix-27d6549e.png";
+    image.width = image.height = 64;
+    image.alt = t("Vergrößerung aus dem linken Radarbild. Rechts stehen vier helle Flecken untereinander.",
+      "Enlargement from the left radar image. Four bright spots form a column on the right.");
+    inset.append(image);
+    details.append(node("summary", t("Punktmatrix unten rechts untersuchen", "Inspect the lower-right dot pattern")), inset);
+    const {svg, overlay, controls} = comparisonLayer(details, inset, t("Neun Markierungen", "Nine markers"));
+    const smooth = node("button", t("Glättung 3 × 3", "3 × 3 smoothing"));
+    smooth.type = "button";
+    smooth.setAttribute("aria-pressed", "true");
+    smooth.onclick = () => {
+      const active = smooth.getAttribute("aria-pressed") !== "true";
+      smooth.setAttribute("aria-pressed", String(active));
+      image.src = active ? "media/radar/matrix-27d6549e.png" : "media/radar/matrix-27d6549e-raw.png";
+    };
+    controls.append(smooth, node("span", t("4,8 km Breite", "4.8 km across")));
+    overlay.setAttribute("viewBox", "0 0 64 64");
+    // Approximate manual picks in the local 75 m grid, not fitted peaks.
+    for (const [x,y] of [[644,579],[651,581],[658,581],[645,586],[651,587],[658,588],[651,592],[658,593],[657,598]]) {
+      const circle = svg("circle");
+      circle.setAttribute("cx", x - 620 + .5);
+      circle.setAttribute("cy", y - 556 + .5);
+      circle.setAttribute("r", 1.8);
+      overlay.append(circle);
+    }
+    // The left half of the 600 × 300 comparison begins at (386, 360).
+    const locator = svg("svg"), frame = svg("rect");
+    locator.setAttribute("viewBox", "0 0 600 300");
+    locator.setAttribute("aria-hidden", "true");
+    frame.setAttribute("x", 620 - 386);
+    frame.setAttribute("y", 556 - 360);
+    frame.setAttribute("width", 64);
+    frame.setAttribute("height", 64);
+    frame.setAttribute("stroke", "var(--aqua)");
+    locator.append(frame);
+    pair.classList.add("stereo-window");
+    pair.append(locator);
+    details.ontoggle = () => pair.classList.toggle("show-offset", details.open);
+    details.append(node("p", t(
+      "Der türkise Rahmen zeigt den Ausschnitt. Die neun Kreise markieren die von Hand ausgewählten Stellen. Rechts liegen vier Helligkeitsspitzen nach Mittelung über 3 × 3 Pixel je 450 m auseinander. Ohne Glättung schwanken die Abstände. Ein regelmäßiges Gitter bleibt unbestätigt.",
+      "The teal frame locates the crop. The nine circles mark spots selected by hand. On the right, four brightness peaks are 450 m apart after averaging over 3 × 3 pixels. The gaps vary without smoothing. A regular grid remains unconfirmed.")),
+      links(["review/matrix.md", t("Messung und Gegenproben", "Measurements and controls (German)")]));
+    box.append(details);
+  }
   const arcTests = {
     "31cba070": {points:[[136,246],[179,186],[176,215],[159,234],[180,202],[145,205]], minimum:[19.6781,19.6781]},
     "48deed31": {points:[[95,50],[232,159],[182,155],[147,117],[206,159],[172,114]], minimum:[3.6478,2.4679]}
@@ -1579,9 +1626,11 @@ function researchRecords(data, lang, images, hydro) {
     const status = reviewStatus[row.status] || reviewStatus.open;
     const title = row.window+" · "+look;
     const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note,
+      row.id === "27d6549e" ? t("Punktmatrix Punktgitter Punktmuster", "Dot matrix grid pattern") : "",
       row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : "",
       row.source.includes("/B161-232-") ? t("B161-232 Hochland Messfelder", "B161-232 highlands test areas") : "",
       row.source.includes("/B180-048-") ? t("B180-048 Kontrollgebiet Wasser Land", "B180-048 control area water land") : "",
+      row.source.includes("/B195-104-") ? t("B195-104 Südlicher Anschluss", "B195-104 southern extension") : "",
       row.source.includes("/B194-104-") ? t("B194-104 Modellküste Wasser Land", "B194-104 model coast water land") : "",
       row.source.includes("/B151-320-") ? t("B151-320 Äquator Wasser Land Rand", "B151-320 equator water land edge") : "",
       row.source.includes("/B209-104-") ? t("B209-104 Modellküste", "B209-104 model coast") : "",
@@ -1612,6 +1661,7 @@ function researchRecords(data, lang, images, hydro) {
           sampleOverlay(box, link, t("Beide Messfelder zeigen", "Show both test areas"),
             [[150.5,150.5,65,0],[156.5,ladder ? 146.5 : 156.5,65,0,true]]);
         }
+        if (row.id === "27d6549e") matrixDetail(box, link);
         if (row.id === "45b4e4e4") {
           box.append(node("strong", t("Derselbe Knick, zwei Urteile", "One bend, two judgements")),
             node("p", t("Die erste Lesung markiert den Knick zur Nachprüfung. Die zweite hält ihn für unauffällig. Die Punkte liegen 474 m auseinander. Von 4.225 Pixeln je Messfeld teilen sie 3.717.",
@@ -1783,7 +1833,18 @@ function researchRecords(data, lang, images, hydro) {
           ["survey/B233-136-scale.json", t("Alle 71 Pegelstufen", "All 71 slider settings")],
           ["survey/B233-136-offsets.json", t("Beide Bildlesungen", "Both readings")]);
       }
-      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B209-104|B151-320|B194-104|B161-232|B180-048)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      if (row.source.includes("/B195-104-")) {
+        refs.push(["survey/B195-104.md", t("Südlicher Anschluss", "Southern extension (German)")],
+          ["survey/B195-104-offsets.json", t("Prüfung der Sichtmarken", "Sight mark checks")],
+          ["survey/B195-104-south.json", t("Vier Richtungsproben", "Four direction tests")]);
+        if (row.id === "86d30e28" || row.id === "f4ddccc8") {
+          box.append(node("strong", t("Zwei Marken, ein Krater?", "Two marks, one crater?")),
+            node("p", t("Der helle Knoten in V195-106 liegt 2,1 km vom Katalogzentrum von LPI 222 entfernt. Der Doppelbogen in V195-107 liegt 12,6 km davon entfernt, nahe dem erwarteten Rand. Beide dürften zum selben Krater gehören.",
+              "The bright knot in V195-106 is 2.1 km from the catalogue centre of LPI 222. The double arc in V195-107 lies 12.6 km from the centre, close to the expected rim. Both likely belong to one crater.")));
+          refs.push(["survey/B195-104-rim.svg", t("Beide Bilder zusammen", "See both images together")]);
+        }
+      }
+      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B209-104|B151-320|B194-104|B161-232|B180-048|B195-104)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
       if (patchBatch) {
         const patches = {
           "2a0f36ca": "576.0",
@@ -1835,7 +1896,9 @@ function researchRecords(data, lang, images, hydro) {
           "0d012da7": "768.192",
           "ac8bf093": "768.192",
           "d987dcb9": "768.384",
-          "6fa92e04": "0.192"
+          "6fa92e04": "0.192",
+          "63fb1bbd": "960.192", "86d30e28": "768.0", "f4ddccc8": "960.192",
+          "b45cd432": "768.384", "029c6ead": "384.384"
         };
         const origin = southMarks[row.id]?.patch || patches[row.id];
         if (origin) {
@@ -1942,12 +2005,15 @@ function planetPriorityPanel(lang) {
   const status = node("p", "priority-status");
   const reason = node("p", "priority-reason");
   const details = node("details", "priority-details");
+  const scope = node("p", "priority-scope", t(
+    "Die fünf Prüfungen unten gelten für die ursprüngliche Doppellinie. Ihre automatische Einstufung bleibt Grün.",
+    "The five checks below apply to the original double line. Its automatic priority remains green."));
   const evidence = node("dl", "priority-evidence");
   const geo = node("dd", "priority-geo"), test = node("dd", "priority-test");
   const notes = node("dl", "priority-notes");
   notes.append(node("dt", "", t("Geologische Einordnung", "Geological context")), geo,
     node("dt", "", t("Nächste Prüfung", "Next check")), test);
-  details.append(node("summary", "", t("Warum diese Farbe?", "Why this colour?")), evidence, notes,
+  details.append(node("summary", "", t("Warum diese Farbe?", "Why this colour?")), scope, evidence, notes,
     node("p", "", t("Die Farbe zeigt die Prüfpriorität. Sie gibt keine Wahrscheinlichkeit für einen künstlichen Ursprung an.",
       "The colour shows review priority. It gives no probability of an artificial origin.")));
   const rules = node("a", "", t("Farbregeln und Quellen ↗", "Colour rules and sources ↗"));
@@ -1995,6 +2061,7 @@ function planetPriorityPanel(lang) {
     status.hidden = !verdict;
     status.textContent = verdict || "";
     reason.textContent = priority.reason[lang];
+    scope.hidden = priority.window !== "V194-106" || priority.automaticGrade !== "green";
     geo.textContent = priority.geo[lang];
     test.textContent = priority.test[lang];
     dimensions.forEach(show => show(priority.evidence));

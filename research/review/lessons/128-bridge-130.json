@@ -1,0 +1,10 @@
+{
+  "id": "128-bridge-130",
+  "window": "V199-130",
+  "channel": "network",
+  "source": "research/review/runs/B199-128-3361b4008074b2fa.json",
+  "control": "research/survey/B199-128-pair.json",
+  "note": "In V199-130 haben zwei helle Konturen mit 74 und 75 Innenpixeln acht gemeinsame Randpixel. Ohne Überbrückung von Ein-Pixel-Lücken fällt die Zahl geschlossener heller Konturen bei gleicher Schwelle von sechs auf null. Auch mit Lückenschluss verschwindet das Paar bei Schwelle 10 statt 9.",
+  "limit": "Nachträgliche Prüfung des einzigen Paars unter acht Linksblicken. Der Segmentierungsschritt verändert die Linien. Das sagt nichts über eine physische Verbindung der Formen aus. Der Rechtsblick fehlt.",
+  "nextTest": "Bei der nächsten Suche für alle geschlossenen Konturen den Rand mit und ohne Überbrückung auf demselben Raster vergleichen. Die Übereinstimmung der Innenflächen vor dem Test definieren."
+}

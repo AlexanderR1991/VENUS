@@ -1,0 +1,55 @@
+{
+  "job": "B199-128",
+  "reader": "Codex · separate anonyme Bildlesung derselben Übersichtstafeln",
+  "units": "x, y in Promille relativ zu Breite und Höhe, Ursprung links oben",
+  "observations": [
+    {
+      "code": "020d5da9",
+      "x": 531,
+      "y": 818,
+      "note": "Mehrere kurze, helle Schrägstriche stehen in fast gleichen Abständen nebeneinander und treffen auf flachere Querlinien."
+    },
+    {
+      "code": "15f5dcb8",
+      "x": 781,
+      "y": 175,
+      "note": "Am oberen Rand fällt ein dichtes Bündel langer, fast paralleler heller Schräglinien auf, die weiter unten auseinanderlaufen."
+    },
+    {
+      "code": "212b7c8f",
+      "x": 691,
+      "y": 366,
+      "note": "Viele helle Punkte bilden deutlich erkennbare, annähernd parallele Reihen, die sich nach oben hin auffächern."
+    },
+    {
+      "code": "561be326",
+      "x": 790,
+      "y": 915,
+      "note": "Eine lange, fast senkrechte helle Linie kreuzt rechts unten ein schräg ansteigendes Band aus mehreren hellen Linien."
+    },
+    {
+      "code": "b1b85ac8",
+      "x": 474,
+      "y": 805,
+      "note": "Eine kurze, steile Diagonale schneidet eine längere, fast waagerechte helle Linie zu einem markanten schiefen Kreuz."
+    },
+    {
+      "code": "c917213f",
+      "x": 530,
+      "y": 752,
+      "note": "Mehrere dicht benachbarte helle Bögen verlaufen über eine längere Strecke nahezu parallel und laufen unten zusammen."
+    },
+    {
+      "code": "cccac3b1",
+      "x": 706,
+      "y": 450,
+      "note": "Rechts der Mitte bilden kurze helle Linien ein dichtes Netz kleiner, teils eckiger Maschen."
+    },
+    {
+      "code": "e2bdeb07",
+      "x": 237,
+      "y": 690,
+      "note": "Links unten stehen mehrere kurze, fast senkrechte helle Striche kammartig nebeneinander auf einer ansteigenden Diagonale."
+    }
+  ]
+}

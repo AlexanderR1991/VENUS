@@ -19,15 +19,15 @@ Bei einer Verschiebung von A3 um ein oder acht Pixel nach links beendete ein unz
 
 ## Nachprüfung bis einschließlich B193-104
 
-Die 30 Rasterpakete und der historische Bestand umfassen 332 Fenster mit 478 Ansichten. Die zwei Prüfläufe je Paket lieferten identische Belege. 9.023 von 10.331 Feldpositionen waren auswertbar, davon 3.305 im alten Raster. 20 teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts, V078-197 bis V078-202 links, V233-136 bis V233-139 rechts, V205-232 bis V205-239 links und V180-052 links. Für die anderen 458 Ansichten liegt jeweils ein Texturvergleich vor.
+Die 31 Rasterpakete und der historische Bestand umfassen 340 Fenster mit 486 Ansichten. Die zwei Prüfläufe je Paket lieferten identische Belege. 9.183 von 10.508 Feldpositionen waren auswertbar, davon 3.364 im alten Raster. 20 teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts, V078-197 bis V078-202 links, V233-136 bis V233-139 rechts, V205-232 bis V205-239 links und V180-052 links. Für die anderen 466 Ansichten liegt jeweils ein Texturvergleich vor.
 
 | Messung | Anzahl |
 | --- | ---: |
-| Stabile Richtungspaare im bisherigen Verfahren | 177 |
-| Durch Vorfiltern im selben Raster hinzugekommen | 124 |
-| An versetzten Positionen hinzugekommen | 518 |
-| Zusammen | 819 |
-| Davon ohne gültigen Gegenblick am selben Ort | 383 |
+| Stabile Richtungspaare im bisherigen Verfahren | 181 |
+| Durch Vorfiltern im selben Raster hinzugekommen | 126 |
+| An versetzten Positionen hinzugekommen | 525 |
+| Zusammen | 832 |
+| Davon ohne gültigen Gegenblick am selben Ort | 396 |
 | Davon mit 9/9 und beiden Gesamtfiltern auch im Gegenblick | 32 |
 
 Im [nördlichen Anschluss B193-104](../survey/B193-104-focus.json) betreffen 22 Tafeln 21 Detailquadrate. In V193-108 wählen Richtungs- und Texturtest dieselbe geknickte Linie. In [V193-107](../survey/B193-104.md) liegen beide anonymen Lesemarken in dem Quadrat um (408, 360). Für alle 14 stabilen Richtungspaare fehlt die Gegenansicht.

@@ -39,6 +39,10 @@ In V180-051 beginnt bei (328, 145) die einzige Reihe dieses Pakets, die zusätzl
 
 Die drei Pakete enthalten unterschiedlich viele gültige Bildstellen. Rohe Anzahlen sind keine Häufigkeiten pro Fläche. Die Zusatzprobe ändert weder die erste Lesung noch die Farbe oder die Flächenbilanz. Zur Wiederholung mit lokalem Cache dient `python -m tools.point_matrix --id B180-048 --check`.
 
+## Nördlicher Anschluss · B193-104
+
+[Die vorab festgelegte Probe und das Bild](../survey/B193-104.md) zeigen zwei Viererreihen mit lückenhaften Parallelreihen unter 88 Ausgangsreihen. Keine der beiden steht senkrecht. In V193-104 fallen elf von zwölf Plätzen im geglätteten Bild auf, davon fünf exakt. In der vierten Reihe bleibt nur ein naher Treffer. Die Filter verwenden dieselbe Aufnahme. Rechtsblick und Stereo fehlen.
+
 ## Ablauf bei jedem weiteren Paket
 
 1. Zunächst auf den unmarkierten Tafeln Punkte, Reihen und Spalten beschreiben. Fehlende Stellen und durchgehende Streifen beachten. Die erste Notiz festhalten, bevor die Messung sichtbar wird.

@@ -2327,5 +2327,70 @@
       "en": "Check the four apparent corners without bridging gaps and follow the sides beyond the crop."
     },
     "input": "18c51d501a3b3414a4b6167cb7b4f9b5e9146fb9f34a64929ee0dc539ab65334"
+  },
+  "visual:02536f10": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Beide Lesungen treffen die Biegung. An ihrer Innenseite liegen dunkle Kerben. Weiter nördlich und südlich setzen sich die Rippen fort. Das passt zu einer gekrümmten Bruchzone.",
+      "en": "Both readings pick the bend. Dark notches line its inner edge. The ribs continue north and south, consistent with a curved fracture zone."
+    },
+    "test": {
+      "de": "Lassen sich die inneren Ränder in einem weiteren Radarstreifen durch die beiden Kerben verfolgen?",
+      "en": "Can the inner edges be traced through both notches in another radar strip?"
+    },
+    "input": "805c67f19fce84c96ca64fef98a6cf491c6e7dceae2ad8904a0b46c986007c40"
+  },
+  "visual:4d110343": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Die beiden Marken liegen einen Rasterpunkt auseinander. Die hellen Rippen fächern nach unten auf. Eine Hangflanke könnte das erklären. Die dunkle Einfassung bleibt oben offen.",
+      "en": "The two marks are one grid cell apart. The bright ribs fan out toward the bottom. A slope could explain this. The dark rim stays open at the top."
+    },
+    "test": {
+      "de": "Die Rippen einzeln über das helle Bündel hinaus verfolgen und prüfen, ob sie an derselben Kante enden.",
+      "en": "Trace each rib beyond the bright cluster and check whether they end at the same edge."
+    },
+    "input": "753b441c4d862ce32c7d46edaf2aa8a61ed844018c0e7754aa44a74dbb21c865"
+  },
+  "visual:928fd107": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Beide Arme des V werden an der Spitze schwächer. Zwei sich überlagernde Bruchspuren könnten so aussehen. Die gestufte Datenlücke liegt südlich der Marke.",
+      "en": "Both arms of the V fade near the tip. Overlapping fractures could produce this pattern. The stepped data gap is south of the marker."
+    },
+    "test": {
+      "de": "Die Lücke maskieren und die Helligkeit beider Arme vor und hinter der Spitze in einer anderen Aufnahme vergleichen.",
+      "en": "Mask the gap and compare both arms before and beyond the tip in another acquisition."
+    },
+    "input": "4db4a2c4d0ca11296b78a3127c0505bdee2736915de8a71648ef37923898a9b8"
+  },
+  "visual:ea8df8a3": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Nur der gebogene Rand lässt sich durchgehend verfolgen. Das helle Band wird zum Knick hin schmaler. Ein auslaufender Geländerücken erklärt diese Form.",
+      "en": "Only the curved edge is continuous. The bright band narrows toward the bend, consistent with a tapering ridge."
+    },
+    "test": {
+      "de": "Im nächsten Radarstreifen den schwachen Gegenarm an seinen Unterbrechungen auf beidseitige Flanken prüfen.",
+      "en": "In another radar strip, test for flanks on both sides across the breaks in the faint arm."
+    },
+    "input": "e94dc82663d7a90cea8aabed9a9e3c1e0b88ce0a618adfdc94010206d2ab0232"
+  },
+  "visual:eb6e147c": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Der helle Knoten liegt in einem fleckigen Saum. Eine raue Flanke kann die Helligkeit erklären. Ob die äußeren Bogenstücke zusammengehören, bleibt offen.",
+      "en": "The bright knot lies in a mottled rim. A rough slope could explain the brightness. The outer arcs may be unrelated."
+    },
+    "test": {
+      "de": "Nur zwei gegenüberliegende Bögen anpassen und die Lage der restlichen Stücke vorhersagen.",
+      "en": "Fit two opposite arcs only and predict the positions of the remaining pieces."
+    },
+    "input": "b9d9bd6410bede348d6229eb739286bbf4c88187e479f9bba7146506b3c25f26"
   }
 }

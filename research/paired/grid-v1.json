@@ -1936,6 +1936,94 @@
     "Right": "c3d8483ed95ea5b11dc12a2ad5f57fad30945ba711475ca6479861b728badabb"
   },
   {
+    "id": "V193-104",
+    "window": [
+      171704,
+      148224,
+      1651,
+      768
+    ],
+    "Left": "15d44e05aa7d0ead9b980f00d8ba94a489d242f30db2f2f035c8861a0b75f13b",
+    "Right": "86e7c9988811fd7daef3b422232782b2f4f4b72840c948e09f2c6877d8bddcf9"
+  },
+  {
+    "id": "V193-105",
+    "window": [
+      173355,
+      148224,
+      1651,
+      768
+    ],
+    "Left": "6af2ec94956b3ea2061de588232a93a1b9aec191ac1e8b81dd9753feda9afac0",
+    "Right": "86e7c9988811fd7daef3b422232782b2f4f4b72840c948e09f2c6877d8bddcf9"
+  },
+  {
+    "id": "V193-106",
+    "window": [
+      175006,
+      148224,
+      1651,
+      768
+    ],
+    "Left": "ea8df8a3dde427f1e94c32ca424854f0863f485479602137fdb77c9be3c82958",
+    "Right": "86e7c9988811fd7daef3b422232782b2f4f4b72840c948e09f2c6877d8bddcf9"
+  },
+  {
+    "id": "V193-107",
+    "window": [
+      176657,
+      148224,
+      1651,
+      768
+    ],
+    "Left": "4d1103439348be361795dd088e4ea862ac0ffdec164758566ccdab2b8f816034",
+    "Right": "86e7c9988811fd7daef3b422232782b2f4f4b72840c948e09f2c6877d8bddcf9"
+  },
+  {
+    "id": "V193-108",
+    "window": [
+      178308,
+      148224,
+      1651,
+      768
+    ],
+    "Left": "928fd107fa5266941ae0b554c462ede9d7edf928b03613e6a4aa3925141cc69a",
+    "Right": "86e7c9988811fd7daef3b422232782b2f4f4b72840c948e09f2c6877d8bddcf9"
+  },
+  {
+    "id": "V193-109",
+    "window": [
+      179959,
+      148224,
+      1651,
+      768
+    ],
+    "Left": "02536f105bd763f1f575f1a5666ea97927ccbd80efdeeb79435a308b04b507ac",
+    "Right": "86e7c9988811fd7daef3b422232782b2f4f4b72840c948e09f2c6877d8bddcf9"
+  },
+  {
+    "id": "V193-110",
+    "window": [
+      181610,
+      148224,
+      1651,
+      768
+    ],
+    "Left": "eb6e147cb5426d41853f2756dbcb105426339d8b5fe28d8aa01561103025b239",
+    "Right": "86e7c9988811fd7daef3b422232782b2f4f4b72840c948e09f2c6877d8bddcf9"
+  },
+  {
+    "id": "V193-111",
+    "window": [
+      183261,
+      148224,
+      1651,
+      768
+    ],
+    "Left": "0a697191aa970b3cc5067a3aef792b0b86095f2dd777abe90ac8f9b327981138",
+    "Right": "86e7c9988811fd7daef3b422232782b2f4f4b72840c948e09f2c6877d8bddcf9"
+  },
+  {
     "id": "V194-104",
     "window": [
       172432,

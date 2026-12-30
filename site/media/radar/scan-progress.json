@@ -1,10 +1,10 @@
 {
   "method": "pyramid-grid-v1",
-  "windows": 332,
-  "validPixels": 381370361,
-  "areaKm2": 2145208,
+  "windows": 340,
+  "validPixels": 390277040,
+  "areaKm2": 2195308,
   "surfaceKm2": 460112646,
-  "percent": 0.46623545,
+  "percent": 0.47712411,
   "reports": [
     "research/layers/run.json",
     "research/paired/artemis-run.json",
@@ -14,27 +14,27 @@
   ],
   "review": {
     "epoch": "3361b4008074b2facb30072c3f5c57ddfa1c616cd9ed5ff925f79f3d5e9a4d68",
-    "windows": 332,
-    "views": 478,
+    "windows": 340,
+    "views": 486,
     "pairedTests": 1191050,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 179,
+    "nine": 181,
     "reverseNine": 7,
-    "reverseMissing": 84,
+    "reverseMissing": 86,
     "localRepeat": 1,
-    "standardTests": 1643567,
+    "standardTests": 1649032,
     "standardHits": 5,
     "gridHits": 0,
     "refineHits": 11,
-    "moduleTests": 64586266,
+    "moduleTests": 64944327,
     "moduleHits": 1,
-    "localPoses": 2278290,
-    "sideTests": 80287,
-    "fields": 3775,
-    "valid": 3308,
-    "eligible": 1404,
+    "localPoses": 2280639,
+    "sideTests": 80521,
+    "fields": 3839,
+    "valid": 3364,
+    "eligible": 1433,
     "reverseJoint0to9": [
       59,
       12,
@@ -49,17 +49,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 16926722,
+        "tested": 17206616,
         "available": 273,
         "positive": 0
       },
       "dark": {
-        "tested": 16926722,
+        "tested": 17206616,
         "available": 276,
         "positive": 16
       },
       "junction": {
-        "tested": 16926722,
+        "tested": 17206616,
         "available": 269,
         "positive": 0
       }
@@ -67,12 +67,12 @@
     "reverseNineFields": 6
   },
   "visual": {
-    "windows": 332,
-    "views": 478,
+    "windows": 340,
+    "views": 486,
     "comparisons": 273,
-    "alerts": 163,
-    "alertWindows": 146,
-    "patches": 3339,
+    "alerts": 168,
+    "alertWindows": 151,
+    "patches": 3395,
     "addedAreaKm2": 0
   }
 }

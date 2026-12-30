@@ -137,6 +137,26 @@ function researchRecords(data, lang, images, hydro) {
       if (followUp) refs.push([followUp.evidence.slice("research/".length), t("Nachprüfung", "Follow-up")]);
       refs.push(["survey/README.md", t("Auswahlregeln", "Selection rules")]);
       box.append(links(...refs));
+      if (row.id === "V161-235-pyramid" || row.id === "V161-237-pyramid") {
+        if (id === "V161-235") {
+          highlandPair(box, "235-Right-refine0", [59.82,100.5,30.525,40.437],
+            t("Wo treffen sich die Rippen?", "Where do the ridges meet?"),
+            t("Oben links kreuzen sich zwei Rippenscharen. Fünf von 81 feinen Varianten erreichen rechts die Schwelle. Am selben Ort erreicht der Linksblick 0,04177, das Stereomosaik 0,18411.",
+              "Two ridge sets cross near the upper left. Five of 81 local trials reach the threshold in the right look. The fixed left score is 0.04177 and stereo scores 0.18411."));
+        } else {
+          highlandPair(box, "237-Right-standard0", [150.5,260.5,20,28.255],
+            t("Am Kartenpunkt", "At the pin"),
+            t("Nahe dem unteren Rand trifft eine helle Linie auf eine schräge Flanke. Der Formwert fällt im Gegenblick von 0,70 auf 0,10.",
+              "A bright line meets an oblique slope near the bottom edge. The score drops from 0.70 to 0.10 in the opposite look."));
+          highlandPair(box, "237-Right-refine0", [150.42,234.5,21.275,35.283],
+            t("Zweiter Treffer im selben Fenster", "Second hit in the same window"),
+            t("Rund 23 km weiter östlich erreicht die Feinsuche 0,65517. Dort ergibt der Gegenblick ebenfalls 0,10. Die Karte zeigt pro Fenster nur die stärkste Meldung dieser Art.",
+              "About 23 km farther east the refined search scores 0.65517. The opposite score there is also 0.10. The map shows only the strongest result of this type per window."));
+        }
+        box.append(links(["survey/B161-232-controls.json", t("Alle Messstellen", "All locations")],
+          ["survey/B161-232/fixed-stereo.json", t("Stereotest an fünf Stellen", "Stereo checks at five locations")],
+          ["survey/B161-232.md", t("Bericht zum Hochland", "Highland report (German)")]));
+      }
     });
     const finding = result[result.length-1];
     finding.headline = place;
@@ -311,6 +331,24 @@ function researchRecords(data, lang, images, hydro) {
           image.height = 1150;
           a.append(image);
           box.append(a);
+        }
+        if (id === "V161-232" && joint) {
+          highlandPair(box, "232-Right-joint", [24.5,202.5,23,58.588],
+            t("Das stärkste Paar der Standardsuche", "Strongest pair in the standard search"),
+            t("Nahe dem linken Rand ziehen schmale Rippen durch das Quadrat. Rechts ergibt sich 0,50518 und links 0,49124. Beide Werte liegen unter 0,65.",
+              "Near the left edge, narrow ridges cross the square. The right look scores 0.50518 and the left 0.49124. Both values are below 0.65."));
+          const field = southernImage("B1", 768, 384, t(
+            "Richtungsfeld B1 im Linksblick und Rechtsblick. Eine Helligkeitsstufe durchquert das rechte Bild.",
+            "B1 in the left and right looks. A brightness step crosses the right image."), "B161-232");
+          box.append(node("strong", t("Wie viel hängt am Bildausschnitt?", "How much depends on the crop?")),
+            node("p", t("Eine eigene Prüfung im 28,8 km breiten Feld B1 vergleicht zwei Richtungen. Links und rechts passen beide in neun von neun Ausschnitten. Die senkrechte Helligkeitsstufe im rechten Bild könnte das Ergebnis beeinflussen.",
+              "A separate test in the 28.8 km wide B1 field compares two directions. Both match in nine of nine crops in each look. The vertical brightness step in the right image may affect the result.")), field,
+            node("p", t("Wir verschoben beide Bildausschnitte gemeinsam um jeweils 1,8 km. Nur die Ausgangslage bestand beidseitig alle Tests. Ein Schritt nach rechts senkte den Rechtsblick auf 7 von 9, ein Schritt nach oben auf 8 von 9. Die 81 Positionen überlappen sich.",
+              "We moved both crops together in 1.8 km steps. Only the initial position passed all tests in both looks. One step right reduced the right look to 7 of 9, one step up to 8 of 9. The 81 positions overlap.")),
+            links(["survey/B161-232.md", t("Bericht zum Hochland", "Highland report (German)")],
+              ["survey/B161-232-controls.json", t("Formvergleich", "Template check")],
+              ["survey/B161-232/fixed-stereo.json", t("Stereo am selben Ort", "Stereo at the same location")],
+              ["survey/B161-232-transfer.json", t("Alle 81 Positionen", "All 81 positions")]));
         }
         if (/^V194-(?:10[4-9]|11[01])$/.test(id)) {
           if (id === "V194-109") {
@@ -1245,6 +1283,21 @@ function researchRecords(data, lang, images, hydro) {
     "72c3068a": {patch:"1152.0", point:[482.74,235.34,501]},
     "db78df67": {patch:"0.0", point:[588.06,217.65,501]}
   };
+  function highlandPair(box, name, pose, label, explanation) {
+    const panel = node("div", "", "highland-pair");
+    const link = southernImage(name, 600, 300, t(
+      "Rechtsblick links, Linksblick rechts. Beide Bilder zeigen dieselbe Stelle.",
+      "Right look on the left and left look on the right, at the same location."), "V161");
+    panel.append(node("strong", label), node("p", explanation), link);
+    const [x,y,size,angle] = pose;
+    // The survey uses pixel centres, SVG uses the outer edge of pixel zero.
+    sampleOverlay(panel, link, t("Schablone in beiden Bildern zeigen", "Show template in both looks"),
+      [0,300].map(dx => [x+.5+dx, y+.5, size, angle]));
+    panel.append(node("p", t("Links der Rechtsblick, rechts der Linksblick. Je 22,5 km Bildbreite.",
+      "Right look on the left, left look on the right. Each image spans 22.5 km."), "quiet"));
+    box.append(panel);
+  }
+
   function southernImage(name, width, height, alt, batch = "B219-160") {
     const link = node("a"), img = node("img");
     link.href = img.src = "media/radar/"+batch+"-"+name+".svg";
@@ -1482,6 +1535,7 @@ function researchRecords(data, lang, images, hydro) {
     const title = row.window+" · "+look;
     const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note,
       row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : "",
+      row.source.includes("/B161-232-") ? t("B161-232 Hochland Messfelder", "B161-232 highlands test areas") : "",
       row.source.includes("/B194-104-") ? t("B194-104 Modellküste Wasser Land", "B194-104 model coast water land") : "",
       row.source.includes("/B151-320-") ? t("B151-320 Äquator Wasser Land Rand", "B151-320 equator water land edge") : "",
       row.source.includes("/B209-104-") ? t("B209-104 Modellküste", "B209-104 model coast") : "",
@@ -1500,6 +1554,15 @@ function researchRecords(data, lang, images, hydro) {
         const caption = t("Links die geprüfte Aufnahme, rechts der Gegenblick am selben Ort. Jedes Bild zeigt 22,5 km Breite. Schwarz markiert Datenlücken.",
           "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
         box.append(link, node("p", caption, "quiet"));
+        if (row.id === "45b4e4e4") {
+          box.append(node("strong", t("Derselbe Knick, zwei Urteile", "One bend, two judgements")),
+            node("p", t("Die erste Lesung markiert den Knick zur Nachprüfung. Die zweite hält ihn für unauffällig. Die Punkte liegen 474 m auseinander. Von 4.225 Pixeln je Messfeld teilen sie 3.717.",
+              "The first reading flags the bend for review. The second considers it ordinary. The marks are 474 m apart. The two test areas share 3,717 of their 4,225 pixels.")),
+            node("p", t("Türkis zeigt die erste Marke, weiß gestrichelt die zweite. Beide stammen aus dem linken Bild. Rechts siehst du dieselben Flächen im Gegenblick.",
+              "Teal marks the first reading and dashed white the second. Both used the image on the left. The same areas appear on the right in the opposite look."), "quiet"));
+          sampleOverlay(box, link, t("Beide Messfelder zeigen", "Show both test areas"),
+            [[150.5,150.5,65,0],[152.5,144.5,65,0,true],[450.5,150.5,65,0],[452.5,144.5,65,0,true]]);
+        }
         if (row.id === "8015a23c") {
           box.append(node("strong", t("Sind die schwarzen Sprenkel eine Lücke?", "Are the black speckles a data gap?")),
             node("p", t("Alle 2.304 Pixel im türkis umrandeten Quadrat liefern Werte. Beim Glätten dieses Ausschnitts bestehen acht von neun Richtungsprüfungen. Dasselbe passiert in zwei Vergleichsfeldern. Rechts fehlt die Aufnahme vollständig.",
@@ -1601,6 +1664,14 @@ function researchRecords(data, lang, images, hydro) {
         ringDetail(box, row, smallRings[row.id]);
         refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
       }
+      if (row.source === "review/runs/visual/B161-232-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B161-232.md", t("Bericht zum Hochland", "Highland report (German)")],
+          ["survey/B161-232-readings.json", t("Beide Bildlesungen", "Both readings")],
+          ["survey/B161-232-marks.json", t("Abstand zum Feinmaximum", "Distance to the local maximum")],
+          ["survey/B161-232-refine.json", t("Gleichstände", "Tied scores")],
+          ["survey/B161-232-cross.json", t("Winkel und Abstände", "Angles and spacings")],
+          ["survey/B161-232-stereo-fields.json", t("Stereoabdeckung", "Stereo coverage")]);
+      }
       if (row.source === "review/runs/visual/B194-104-eb38a0bf35b6cd13.json") {
         waterComparison(box, row.window);
         box.append(coastLinks());
@@ -1651,9 +1722,18 @@ function researchRecords(data, lang, images, hydro) {
           ["survey/B233-136-scale.json", t("Alle 71 Pegelstufen", "All 71 slider settings")],
           ["survey/B233-136-offsets.json", t("Beide Bildlesungen", "Both readings")]);
       }
-      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B209-104|B151-320|B194-104)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B209-104|B151-320|B194-104|B161-232)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
       if (patchBatch) {
         const patches = {
+          "2a0f36ca": "576.0",
+          "45b4e4e4": "768.0",
+          "5d7124e3": "384.0",
+          "a4c5c759": "192.0",
+          "1190c0bf": "384.0",
+          "fcbd7ece": "960.384",
+          "0c451720": "0.384",
+          "2cfba272": "768.384",
+          "fd02e720": "192.384",
           "76d33792": "768.384", "c24e180f": "0.192", "a6f46b54": "960.0",
           "a45aa6f4": "0.192", "8015a23c": "1152.384",
           "9251acd4": "960.0",

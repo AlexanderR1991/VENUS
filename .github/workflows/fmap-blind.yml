@@ -22,4 +22,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: python -m pip install -q -r requirements-scan.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            cache
+            research/survey/runs/B192-104-*.json
+            research/review/runs/B192-104-*.json
+            research/review/runs/second/B192-104-*.json
+          key: venus-alignment-3c58a-v1
       - run: python -u -m field.run

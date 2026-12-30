@@ -1,0 +1,10 @@
+{
+  "id": "089-streak-111",
+  "window": "V209-111",
+  "channel": "directions",
+  "source": "research/review/runs/B209-104-3361b4008074b2fa.json",
+  "control": "research/survey/B209-104-controls.json",
+  "note": "Im Feld (384,192) trifft die Erstmarke das auffälligste Detail. Das 48er-Quadrat enthält 2.304 gültige Werte und zeigt stärkere Grauwertsprünge als alle fünf Nachbarn. Glätten dieses Quadrats senkt die Richtungsprüfung von 9/9 auf 8/9. Dieselbe Änderung tritt bei zwei der fünf Kontrollquadrate auf.",
+  "limit": "Erkundender Test nach der Sichtung. Die versetzten Stellen betreffen unterschiedliche Ausschnitte. Der Filter glättet auch Gelände. Eine Störung als Ursache ist damit weder gesichert noch ausgeschlossen.",
+  "nextTest": "Bei einem neuen Streifen zuerst die Richtung aus den Quellbildgrenzen vorhersagen. Die Empfindlichkeit mit Kontrollquadraten in gleicher Randlage und mit derselben Zahl betroffener Teilfenster vergleichen."
+}

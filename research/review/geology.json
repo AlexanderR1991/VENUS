@@ -1388,5 +1388,122 @@
       "en": "Compare the order of branches on two cross sections with their junctions."
     },
     "input": "5c146fd398637e45186091b6f64f86ae200c5d4a50a95f7071ba49e9bfca46ec"
+  },
+  "visual:76d33792": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die Maschen werden nach unten enger. Die steilen Züge verlaufen auch jenseits der schrägen Bänder. Das passt zu zwei sich kreuzenden Bruchscharen.",
+      "en": "The mesh narrows towards the bottom. Steep strands continue beyond the oblique bands, consistent with two crossing sets of fractures."
+    },
+    "test": {
+      "de": "Beide Linienfamilien außerhalb der Maschen verfolgen und die Abstände auf beiden Seiten vergleichen.",
+      "en": "Trace both line families outside the mesh and compare spacing on either side."
+    },
+    "input": "7df85eacc38548ace1483dbaf92f9ad086662a125d0f50d899e81209effca270"
+  },
+  "visual:c24e180f": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Der kurze helle Saum umschließt den dunklen Fleck nur teilweise. Eine geneigte Flanke neben der steilen Linie könnte den Haken erklären.",
+      "en": "The short bright rim only partly encloses the dark spot. A slope beside the steep line could account for the hook."
+    },
+    "test": {
+      "de": "In acht Richtungen an derselben Mitte die Lage der stärksten Kante vergleichen und Lücken im Rand ausweisen.",
+      "en": "Compare the strongest edge in eight directions from the same centre and record missing sectors."
+    },
+    "input": "573c1c758323d724104e50ee966e3ce5cf2baa3c3559ff7858cdc15c7093f5b3"
+  },
+  "visual:a6f46b54": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Zwei dünne Linien nähern sich nach rechts an. Dort geht der Saum in einen helleren Fleck über. Die Flanken einer schmalen Rippe wären eine mögliche Erklärung.",
+      "en": "Two narrow lines converge to the right, where the edge merges into a bright spot. The flanks of a narrow ridge could account for the pair."
+    },
+    "test": {
+      "de": "Mit Querprofilen in festen Abständen prüfen, ob der Abstand der Kanten am hellen Ende stetig abnimmt.",
+      "en": "Use equally spaced transverse profiles to check whether the gap between the edges narrows steadily at the bright end."
+    },
+    "input": "3bc826c84695f46811731e6a851649e580c5e8eac7111bdc9852e14b2ff0d464"
+  },
+  "visual:a45aa6f4": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Mehrere Striche setzen sich oberhalb und unterhalb der langen Bänder fort. Die wechselnden Abstände sprechen für kreuzende Brüche.",
+      "en": "Several strokes continue above and below the long bands. Uneven spacing favours crossing fractures."
+    },
+    "test": {
+      "de": "Die Striche oberhalb der Bänder verlängern und die vorhergesagten Schnittpunkte unterhalb der Bänder prüfen.",
+      "en": "Extend the strokes from above the bands and test the predicted intersections below them."
+    },
+    "input": "c0f707ad1cdd5b68b58f50d7b02653cf71a1acce36f4ba3868125df262df9c16"
+  },
+  "visual:8015a23c": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Die schmale Spur enthält starke Helligkeitssprünge bei vollständig gültiger Maske. Eine Störung entlang eines Aufnahmestreifens ist möglich. Der Rechtsblick fehlt.",
+      "en": "The narrow trace contains sharp brightness changes despite a complete validity mask. An acquisition artefact is possible. The right look is absent."
+    },
+    "test": {
+      "de": "Den Verlauf im Quellmosaik mit den Aufnahmegrenzen vergleichen und in einer getrennten Aufnahme am selben Ort prüfen.",
+      "en": "Compare the trace with acquisition boundaries in the source mosaic and check the same position in a separate observation."
+    },
+    "input": "a65b59f02d3a8758bf247421de7a26b11704df8eb2053b6060134aafa41ec448"
+  },
+  "visual:27d6549e": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die beiden hellen Linien laufen ein Stück fast parallel. Am oberen Knick setzt sich nur ein Ast fort. Das passt zu einer verzweigten Geländerippe. Die zweite Lesung markiert die Linie 2,33 km weiter nördlich.",
+      "en": "The two bright lines are nearly parallel for part of their length. Only one arm continues at the upper bend, consistent with a branching ridge. The second reading marks the line 2.33 km farther north."
+    },
+    "test": {
+      "de": "Querprofile an beiden Marken und am Knick vergleichen. Bleiben zwei getrennte Helligkeitsspitzen im selben Abstand?",
+      "en": "Compare cross sections at both marks and at the bend. Do two distinct brightness peaks keep the same spacing?"
+    },
+    "input": "cab225d1285f6f2cf6b8b1c1cfc2251c1ce63f594bd918156c53eeaca126506e"
+  },
+  "visual:5033438a": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die vermeintliche Dreiecksseite links besteht aus zwei runden Bögen. Der rechte Ast läuft über die Spitze hinaus. Sich kreuzende Geländespuren erklären die Schleife. Die zweite Lesung setzt ihre Marke 37,46 km entfernt.",
+      "en": "Two rounded arcs form the apparent left side of the triangle. The right branch extends beyond the tip. Intersecting terrain traces could explain the loop. The other reading marks a point 37.46 km away."
+    },
+    "test": {
+      "de": "Bei neuer Abdeckung den linken Rand unabhängig nachzeichnen. Schließt sich die Schleife auch dort ohne Unterbrechung?",
+      "en": "Trace the left edge independently when another look becomes available. Does the loop close without a break?"
+    },
+    "input": "e78524709ecb01e17c1063e4c99d25895bcb8312823d762802ca62cecad5efa2"
+  },
+  "visual:616e5dca": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Beide Lesungen treffen das schräge T bis auf einen Bildpunkt. Direkt am vermeintlichen Anschluss bleibt eine schmale dunkle Lücke. Zwei benachbarte Bruchspuren könnten so eine Kreuzung vortäuschen.",
+      "en": "The two readings place the tilted T one pixel apart. A narrow dark gap remains at the apparent junction. Two nearby fractures could give the impression of a crossing."
+    },
+    "test": {
+      "de": "In einer weiteren Aufnahme die dunkle Lücke quer zur steilen Spur vermessen. Laufen beide hellen Kanten wirklich ineinander?",
+      "en": "Measure the dark gap across the steep trace in another acquisition. Do the two bright edges actually meet?"
+    },
+    "input": "291a81ef4b89090d463579d1a6c0493dc493b1c0281287d8530f7f00bff509dd"
+  },
+  "visual:70a373b6": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Beide Marken liegen im selben Fächer, 783 m voneinander entfernt. Die hellen Rippen laufen nach rechts auseinander. Der Eindruck gleicher Abstände entsteht nur in einem schmalen Bereich.",
+      "en": "Both marks lie within the fan, 783 m apart. The bright ridges spread toward the right. Their spacing appears uniform only across a narrow zone."
+    },
+    "test": {
+      "de": "Die Abstände entlang dreier vorab festgelegter Querschnitte mit denen im benachbarten Fächer vergleichen.",
+      "en": "Compare ridge spacing on three predefined cross sections with spacing in the neighbouring fan."
+    },
+    "input": "6ffbae7d446b24b8bc087040d8c1a16b7bc7842a936bda57f1f458221f3475e8"
   }
 }

@@ -251,7 +251,7 @@ def check_gallery(p, w, lang):
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
-    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296", "B151-320"):
+    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296", "B151-320", "B194-104"):
         second = read(Path(f"research/survey/{batch}-second.json"))
         for rec in second["records"]:
             for note in rec["views"].values():
@@ -1030,6 +1030,42 @@ def check_levels(slider, initial, model):
     assert counts == [{k:f"{r['valid']-r['wet'][i]} / {r['valid']}" for k,r in model.items()} for i in range(71)]
 
 
+def check_model_coast(page, panel):
+    evidence = read(Path("research/survey/B194-104-water.json"))
+    examples = [evidence["switches"][evidence["exampleIndex"]]]
+    examples.extend(s for s in evidence["switches"] if s["heightM"] == 817)
+    assert len(examples) == 3
+    section = panel.locator(".terrain-comparison")
+    globe = page.locator("#water-depth")
+    initial = globe.input_value()
+    contact = section.locator(".coast-contacts")
+    expect(contact.locator(".contact-picker button")).to_have_count(3)
+    # Each step changes the same globe state. Read the updated grids without extra animations.
+    steps = section.evaluate("""s => [100,110,300,310,320].map(depth=>{
+        s.querySelector('button[value="'+depth+'"]').click();
+        const panels=Array.from(s.querySelectorAll('.contact-picker button'), b=>{
+            b.click();
+            const cells=Array.from(s.querySelectorAll('.edge-grid div'));
+            return {heights:cells.map(c=>Number(c.querySelector('b').textContent.replace(/[^0-9-]/g,''))),
+                    wet:cells.map(c=>c.classList.contains('wet')),
+                    counts:s.querySelector('.coast-contacts [aria-live]').textContent.match(/[0-9]+/g).map(Number)};
+        });
+        return {depth:Number(document.querySelector('#water-depth').value),panels,
+                dry:s.querySelector('.terrain-line span:last-of-type').textContent};
+    })""")
+    for d, step in zip((100, 110, 300, 310, 320), steps, strict=True):
+        assert d == step["depth"]
+        wet = evidence["scale"]["strips"]["B194-104"]["wet"][d//10]
+        assert step["dry"] == f"{153-wet} / 153"
+        for cell, displayed in zip(examples, step["panels"], strict=True):
+            heights = [cell["adjacentM"][k] if k else cell["heightM"]
+                       for k in ("NW", "N", "NE", "W", "", "E", "SW", "S", "SE")]
+            states = [h < evidence["levelsM"][str(d)] for h in heights]
+            assert displayed["heights"] == heights and displayed["wet"] == states
+            assert displayed["counts"] == [sum(states[1::2]), 4, sum(states[::2])-states[4], 4]
+    globe.evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", initial)
+
+
 def check_equator(page, panel):
     evidence = read(Path("research/survey/B151-320-water.json"))
     example = evidence["switches"][evidence["exampleIndex"]]
@@ -1190,7 +1226,7 @@ def check_visual(p, w, de):
                 expect(panel).to_contain_text("Datenlücke" if de else "data gap")
                 assert gap["window"] == row["window"] and gap["look"] == row["look"]
             assert p.evaluate("document.documentElement.scrollWidth") <= w
-        if batch == "B205-232":
+        if batch in ("B205-232", "B209-104"):
             for suffix in (".md","-marks.json"):
                 expect(panel.locator(f'a[href$="/survey/{batch}{suffix}"]')).to_have_count(1)
             patches = [r for r in details["items"] if (r["id"],r["look"],r["kind"]) ==
@@ -1200,6 +1236,21 @@ def check_visual(p, w, de):
                 patch = ".".join(str(item[k]) for k in ("id","look","x","y","kind"))
                 page = "aufnahmen.html" if de else "images.html"
                 expect(panel.locator("a.patch-link")).to_have_attribute("href",page+f"?run={batch}&patch={patch}#second-look")
+            if batch == "B209-104":
+                expect(panel.locator("a[href$='/survey/B209-104-coverage.json']")).to_have_count(1)
+            if code == "8015a23c":
+                for suffix in ("controls","cross"):
+                    expect(panel.locator(f"a[href$='/survey/B209-104-{suffix}.json']")).to_have_count(1)
+                button = panel.locator(".radar-tools button")
+                layer = panel.locator(".stereo-window svg")
+                expect(layer).to_be_hidden()
+                button.click()
+                expect(layer).to_be_visible()
+                expect(button).to_have_attribute("aria-pressed","true")
+                xy = layer.locator("rect").evaluate_all("els=>els.map(e=>['x','y','width','height'].map(k=>+e.getAttribute(k)))")
+                assert sorted(xy) == [[x,y,48,48] for x in (81,129) for y in (80,128,176)]
+                button.click()
+                expect(layer).to_be_hidden()
             if code in ("32713f84", "44c17132"):
                 grid = code == "32713f84"
                 image = "grid" if grid else "fields"
@@ -1225,7 +1276,7 @@ def check_visual(p, w, de):
                 expect(panel.locator("a.patch-link")).to_have_count(0)
                 assert not any((r["id"],r["look"],r["kind"])==(row["window"],"Right","unusual")
                                for r in details["items"])
-        if batch in ("B079-024", "B219-160", "B151-320") or (batch=="B233-136" and row["look"]=="Left"):
+        if batch in ("B079-024", "B219-160", "B151-320", "B194-104") or (batch=="B233-136" and row["look"]=="Left"):
             item, = (r for r in details["items"] if (r["id"], r["look"], r["kind"]) ==
                      (row["window"], row["look"], "unusual"))
             patch = ".".join(str(item[k]) for k in ("id", "look", "x", "y", "kind"))
@@ -1233,6 +1284,10 @@ def check_visual(p, w, de):
             expect(panel.locator("a.patch-link")).to_have_attribute("href", page+f"?run={batch}&patch={patch}#second-look")
             expect(panel.locator(f'a[href$="/survey/{batch}.md"]')).to_have_count(1)
             expect(panel.locator(f'a[href$="/survey/{batch}-offsets.json"]')).to_have_count(1)
+            if batch == "B194-104":
+                expect(panel.locator(".terrain-line")).to_have_count(5)
+                for suffix in ("-water.json", "-readings.json", "-cross.json", "-stereo-fields.json"):
+                    expect(panel.locator(f'a[href$="/survey/{batch}{suffix}"]')).to_have_count(1)
             if batch == "B151-320":
                 expect(panel.locator(".terrain-line")).to_have_count(5)
                 for suffix in ("-water.json", "-readings.json", "-distance.json"):
@@ -1563,7 +1618,7 @@ def check_expedition(p,w,de):
     for batch, proof in (("B079-000","refine"), ("B079-008","refine"),
                          ("B079-016","refine"), ("B079-016","strip"),
                          ("B079-024","refine"), ("B219-160","refine"), ("B233-136","refine"),
-                         ("B187-296","refine"), ("B151-320","refine")):
+                         ("B187-296","refine"), ("B151-320","refine"), ("B194-104","refine")):
         p.locator("#open-filters").click()
         refinement = read(Path(f"research/survey/{batch}-{proof}.json"))
         if proof == "strip":
@@ -1574,6 +1629,9 @@ def check_expedition(p,w,de):
         best = refinement["best"]
         u, v = refinement["origin"]
         panel = p.locator("#research-panel")
+        if batch == "B194-104":
+            check_model_coast(p, panel)
+            panel = panel.locator(".coast-template")
         if batch == "B151-320":
             check_equator(p, panel)
             panel = panel.locator(".equator-template")

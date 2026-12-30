@@ -1,0 +1,10 @@
+{
+  "id": "094-tie-109",
+  "window": "V194-109",
+  "channel": "shapes",
+  "source": "research/review/runs/B194-104-3361b4008074b2fa.json",
+  "control": "research/survey/B194-104-refine.json",
+  "note": "Drei der 54 Schablonen im stärksten Umfeld liefern denselben höchsten Wert 0,58621. Zwei Mittelpunkte liegen 60 m auseinander. Die Seiten messen 20 oder 21,5 Pixel. Keine Variante erreicht 0,65.",
+  "limit": "Die Schablonen teilen Pixel. Ein Gleichstand kann durch diskrete Kantenzählung entstehen. Für den gewählten Platz fehlen alle 1.892 Stereowerte.",
+  "nextTest": "Im nächsten Paket für alle Feinmaxima vor dem Vergleich die Zahl exakt gleich guter Schablonen, deren unterschiedliche Mittelpunkte und die Spannweite der Seiten zählen. Erst danach die gerundeten Werte vergleichen."
+}

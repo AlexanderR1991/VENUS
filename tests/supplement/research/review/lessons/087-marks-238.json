@@ -1,0 +1,10 @@
+{
+  "id": "087-marks-238",
+  "window": "V205-238",
+  "channel": "visual",
+  "source": "research/review/runs/B205-232-3361b4008074b2fa.json",
+  "control": "research/survey/B205-232-marks.json",
+  "note": "Im vorab festgelegten Kilometertest liegen null von 15 Erstmarken und null von 120 versetzten Vergleichsmarken nahe der jeweils besten lokalen Schablone. Am nächsten liegt V205-238 rechts mit 5,36 km. V205-235 rechts hat kein lokales Maximum.",
+  "limit": "Ein Test mit ausschließlich großen Abständen vergleicht zwei Nullraten. Die 120 Kontrollen sind abhängig. Die Nullraten belegen weder Gleichwertigkeit noch das Fehlen anderer Formen.",
+  "nextTest": "Für eine neue Serie denselben Radius beibehalten, zusätzlich vorab die Abstände zu allen geprüften lokalen Vorschlägen sichern und mit denselben acht Versätzen vergleichen. Pro Fenster zusammenfassen."
+}

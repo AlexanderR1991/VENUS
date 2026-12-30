@@ -47,21 +47,50 @@ def emit(key,raw):
 def evidence(path):
     emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
 
-planned=grid.SURVEY/(job+'-plan.md')
-assert planned.read_bytes()==(extra/'research/survey'/(job+'-plan.md')).read_bytes()
-planned.unlink()
-command('tools.survey','check')
+from tools import survey_worker, visual_sheets
+restored=survey_worker.fetch(grid.windows('B079-016')+grid.windows(job))
+for group, target in [(restored[:8],grid.receipt('B079-016',grid.version())),(restored[8:],base)]:
+    assert group == [r['tile'] for r in grid.read(target)['records']]
+print('VERIFIED RAW', flush=True)
 plan=json.loads(command('tools.survey','next'))
-print('PLAN',plan['job'],plan.get('action'),plan.get('run'),flush=True)
-assert plan['job']==job and plan.get('run')=='python -m tools.survey work --id B079-024 --download --jobs 2'
-command('tools.survey','work','--id',job,'--download','--jobs','2')
-print('VERIFIED work',flush=True)
-shutil.copyfile(extra/'research/survey'/(job+'-plan.md'),planned)
-command('tools.visual_review','prepare','--id',job)
-for board in sorted(folder.glob('*.png')):
-    emit(board.name,board.read_bytes())
-for receipt in (base,numeric,second):
-    evidence(receipt)
-
+print('PLAN',plan['job'],plan.get('action'),flush=True)
+assert plan['job']==job and plan.get('action')=='visual'
+folder.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
+command('tools.visual_review','focus','--id',job)
+for f in ('first.json','diagnostics.json'):
+    emit(f,(folder/f).read_bytes())
+for b in sorted(folder.glob('*.png')):
+    emit(b.name,b.read_bytes())
+from tools import focus_overlap
+import io
+from PIL import Image
+import numpy as np
+doc=focus_overlap.report(job)
+doc['boundaries']=focus_overlap.boundaries(doc)
+emit('focus.json',json.dumps(doc,ensure_ascii=False).encode())
+def compress(plate):
+    # Use a palette only when it preserves every pixel of the source board.
+    im=Image.open(plate).convert('RGB')
+    colors=im.getcolors(256)
+    if not colors:return plate.read_bytes()
+    source=im.tobytes()
+    arr=np.array(im,dtype=np.uint32)
+    rgb=arr[:,:,0]*65536+arr[:,:,1]*256+arr[:,:,2]
+    pal,idx=np.unique(rgb.ravel(),return_inverse=True)
+    fitted=Image.fromarray(idx.astype('uint8').reshape(rgb.shape))
+    fitted.putpalette([int(k>>shift)&255 for k in pal for shift in (16,8,0)])
+    out=io.BytesIO()
+    fitted.save(out,format='PNG',optimize=True)
+    assert Image.open(io.BytesIO(out.getvalue())).convert('RGB').tobytes()==source
+    return out.getvalue()
+plates=sorted((folder/'second-look').rglob('*.png'))
+budget=2360000-sum(p.stat().st_size for p in folder.glob('*.png'))
+for j,b in enumerate(plates):
+    data=compress(b)
+    if len(data)>budget:break
+    budget-=len(data)
+    emit(b.name,data)
+print('VERIFIED boards',len(plates),budget,flush=True)
 
 """

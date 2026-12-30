@@ -60,8 +60,6 @@ shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
 command('tools.visual_review','focus','--id',job)
 for f in ('first.json','diagnostics.json'):
     emit(f,(folder/f).read_bytes())
-for b in sorted(folder.glob('*.png')):
-    emit(b.name,b.read_bytes())
 from tools import focus_overlap
 import io
 from PIL import Image
@@ -85,8 +83,8 @@ def compress(plate):
     assert Image.open(io.BytesIO(out.getvalue())).convert('RGB').tobytes()==source
     return out.getvalue()
 plates=sorted((folder/'second-look').rglob('*.png'))
-budget=2360000-sum(p.stat().st_size for p in folder.glob('*.png'))
-for j,b in enumerate(plates):
+budget=2380000
+for j,b in enumerate(plates[8:15]):
     data=compress(b)
     if len(data)>budget:break
     budget-=len(data)

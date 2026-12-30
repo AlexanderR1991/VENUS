@@ -22,9 +22,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: python -m pip install -q -r requirements-scan.txt
-      - name: Freie Gebiete und Gegenproben
-        run: |
-          set -eu
-          python -m tools.survey next
-          python -m tools.survey check > "$RUNNER_TEMP/check.txt"
-          python -m tools.visual_priority --predict --count 1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            cache
+            research/survey/runs/B186-024-*.json
+            research/review/runs/B186-024-*.json
+            research/review/runs/second/B186-024-*.json
+          key: venus-rows-b186-385a3-v1
+      - run: python -u -m field.run

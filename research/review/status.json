@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 202,
-  "questionsSHA256": "d7d86b2b2f091568c820e2162bfbcdcfef5b4bdd1d1062649827f3914b241e02",
+  "questionCount": 206,
+  "questionsSHA256": "fe762b41736125afa5ef98d93ec9ff21a06ffbcef21d447eda075033aa5e6d74",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 324,
-    "views": 470,
+    "windows": 332,
+    "views": 478,
     "pairedTests": 1191050,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 175,
+    "nine": 179,
     "reverseNine": 7,
-    "reverseMissing": 80,
+    "reverseMissing": 84,
     "localRepeat": 1,
-    "standardTests": 1632424,
+    "standardTests": 1643567,
     "standardHits": 5,
     "gridHits": 0,
     "refineHits": 11,
-    "moduleTests": 63861411,
+    "moduleTests": 64586266,
     "moduleHits": 1,
-    "localPoses": 2271378,
-    "sideTests": 79609,
-    "fields": 3711,
-    "valid": 3249,
-    "eligible": 1377,
+    "localPoses": 2278290,
+    "sideTests": 80287,
+    "fields": 3775,
+    "valid": 3308,
+    "eligible": 1404,
     "reverseJoint0to9": [
       59,
       12,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 16637340,
+        "tested": 16926722,
         "available": 273,
         "positive": 0
       },
       "dark": {
-        "tested": 16637340,
+        "tested": 16926722,
         "available": 276,
         "positive": 16
       },
       "junction": {
-        "tested": 16637340,
+        "tested": 16926722,
         "available": 269,
         "positive": 0
       }
@@ -1527,6 +1527,64 @@
           },
           "junction": {
             "tested": 302592,
+            "available": 0,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
+    },
+    {
+      "job": "B199-128",
+      "source": "research/review/runs/B199-128-3361b4008074b2fa.json",
+      "digest": "74e6b9b518736424c895bfe2f56e0d5661fbbb6a87438b39ca062caf0ec16c69",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 4,
+        "reverseNine": 0,
+        "reverseMissing": 4,
+        "localRepeat": 0,
+        "standardTests": 11143,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 724855,
+        "moduleHits": 0,
+        "localPoses": 6912,
+        "sideTests": 678,
+        "fields": 64,
+        "valid": 59,
+        "eligible": 27,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 289382,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 289382,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 289382,
             "available": 0,
             "positive": 0
           }
@@ -3092,20 +3150,40 @@
       "note": "Korrektur zu 124. Die vier Marken in V298-017 und V298-021 liegen auf gültigen Pixeln. Der Status gap bezieht sich auf das ganze Prüffeld. In den gemeinsamen Ausschnitten sind 1.577 von 2.915 und 974 von 990 Pixeln gültig.",
       "limit": "Auch ein einzelner fehlender Wert verhindert den Vergleich vollständiger Felder. Die Teilabdeckung erlaubt keine Aussage über den fehlenden Gegenblick.",
       "nextTest": "Bei neuen Lesungen zuerst den Mittelpunkt und danach das vollständige Prüffeld auf Lücken prüfen. Bei unvollständigen Feldern die gültige Schnittfläche getrennt zählen."
+    },
+    {
+      "id": "128-bridge-130",
+      "window": "V199-130",
+      "channel": "network",
+      "source": "research/review/runs/B199-128-3361b4008074b2fa.json",
+      "control": "research/survey/B199-128-pair.json",
+      "note": "In V199-130 haben zwei helle Konturen mit 74 und 75 Innenpixeln acht gemeinsame Randpixel. Ohne Überbrückung von Ein-Pixel-Lücken fällt die Zahl geschlossener heller Konturen bei gleicher Schwelle von sechs auf null. Auch mit Lückenschluss verschwindet das Paar bei Schwelle 10 statt 9.",
+      "limit": "Nachträgliche Prüfung des einzigen Paars unter acht Linksblicken. Der Segmentierungsschritt verändert die Linien. Das sagt nichts über eine physische Verbindung der Formen aus. Der Rechtsblick fehlt.",
+      "nextTest": "Bei der nächsten Suche für alle geschlossenen Konturen den Rand mit und ohne Überbrückung auf demselben Raster vergleichen. Die Übereinstimmung der Innenflächen vor dem Test definieren."
+    },
+    {
+      "id": "129-spacing-132",
+      "window": "V199-132",
+      "channel": "directions",
+      "source": "research/review/runs/B199-128-3361b4008074b2fa.json",
+      "control": "research/survey/B199-128-spacing.json",
+      "note": "Am Zentrum von Menat Undae ist die Ost-West-Korrelation bei 27 Pixeln um 0,0283 größer als bei der stärkeren Nachbarverschiebung. Bei freier Richtungswahl übertreffen vier der sechs vollständig auswertbaren Vergleichsfelder den besten Unterschied des Ziels.",
+      "limit": "Der Maßstab war vor dem Bildabruf bekannt. Die Wahl der Ost-West-Achse folgt der Sichtung. Die Korrelation misst Bildtextur, keinen direkten Abstand einzelner Kämme. Ein Vergleichsfeld enthält Lücken.",
+      "nextTest": "Bei einem zweiten Dünenfeld vorab den örtlichen Querwinkel und den erwarteten Abstand unabhängig vom Testbild festlegen und gegen Vergleichsflächen derselben Blickrichtung testen."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 324,
-      "views": 470,
+      "windows": 332,
+      "views": 478,
       "comparisons": 273,
-      "alerts": 156,
-      "alertWindows": 139,
-      "patches": 3280,
+      "alerts": 163,
+      "alertWindows": 146,
+      "patches": 3339,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "fd55d0c5b7fadfadb30ec3b9dc1f15d2372efea450b7c70ab41ed05e525200c7"
+    "sha256": "0d0a726a377cb4e13eb3be25b125f935f425e19fc83e55d39b6c92b34f5a4726"
   }
 }

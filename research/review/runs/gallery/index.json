@@ -30,11 +30,12 @@
     "B166-280",
     "B052-016",
     "B153-016",
-    "B298-016"
+    "B298-016",
+    "B199-128"
   ],
-  "gallery": "d78df47d839e62931278cc7a150584de9031d492b9d394697ad1caa08f3ad889",
-  "priorities": "9e078fe82ab23892747a3b90ea0cb2edc66e2134f6fa4dbc83d6a03446578668",
-  "previewHashes": "78339280c00c34dc4937646097363e06ee77327f18e4285633456b52038e0b39",
-  "views": 470,
+  "gallery": "719c00afe8987e9ba15442cca29ac911ce27d79dc4c4e8ca6b0466eba52fd2bd",
+  "priorities": "9c6ec6924afdf59d60ab7e67bbf401acd2ad92c8df8cefd37114ccaf2c2a2dc1",
+  "previewHashes": "6657c76aae37df50f11eadf147ac7c6cc1fd15431aff012d71bf76d902902554",
+  "views": 478,
   "addedAreaKm2": 0
 }

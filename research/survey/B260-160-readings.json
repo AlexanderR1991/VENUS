@@ -1,0 +1,104 @@
+{
+  "job": "B260-160",
+  "scope": "Zweite KI-Sichtung derselben 16 anonymen Übersichten ohne Messwerte, Zuordnung oder erste Notizen. Ein Motiv je Bild. Keine unabhängige Radaraufnahme. Der reguläre Bildbeleg enthält ausschließlich die erste Lesung.",
+  "coordinates": "x und y in Promille von links und von oben. Zuordnung durch die ersten acht Zeichen der SHA-256-Kennung.",
+  "first": "https://github.com/AlexanderR1991/VENUS/commit/16606cfb2087cb14d3c06fc0239d1cc2f74de9b6",
+  "observations": [
+    {
+      "code": "28fa67f7",
+      "x": 711,
+      "y": 815,
+      "note": "Im unteren rechten Viertel stehen mehrere kurze dunkle Streifen mit helleren Zwischenräumen nebeneinander. Die Reihe fächert sich zum unteren Bildrand hin auf."
+    },
+    {
+      "code": "2acb88e3",
+      "x": 379,
+      "y": 822,
+      "note": "Die hellen, annähernd parallelen Linien links der Mitte biegen unten aufeinander zu und umschließen einen länglichen dunkleren Kern. Links daneben endet ein kürzeres, ähnlich gestreiftes Bündel."
+    },
+    {
+      "code": "3045553a",
+      "x": 615,
+      "y": 222,
+      "note": "Im oberen Bilddrittel schneiden mehrere kurze Querlinien die langen, fast senkrechten hellen Linien. Dabei entstehen mehrere aneinandergrenzende, annähernd vierseitige Felder."
+    },
+    {
+      "code": "420ca4f7",
+      "x": 165,
+      "y": 352,
+      "note": "Links hebt sich ein kompakter, fast rautenförmiger heller Fleck ab. Im Inneren wechseln dicht nebeneinander liegende, leicht gebogene helle und dunkle Streifen ihre Richtung."
+    },
+    {
+      "code": "43f57eaa",
+      "x": 344,
+      "y": 258,
+      "note": "Ein schmaler, fast senkrechter schwarzer Streifen hat in seinem mittleren Abschnitt auffällig gerade, scharfe Ränder. Nach oben und unten geht er in eine unterbrochene dunkle Punktreihe über, die weiter unten leicht nach links versetzt ist."
+    },
+    {
+      "code": "4efc2b9c",
+      "x": 863,
+      "y": 301,
+      "note": "Rechts oben trennt ein schräg nach rechts ansteigendes dunkles Band zwei Gruppen gebogener heller Streifen. Am linken Ende des Bandes knicken mehrere kurze helle Linien in engem Abstand ab."
+    },
+    {
+      "code": "58f606a2",
+      "x": 146,
+      "y": 371,
+      "note": "Ein auffällig helles, oben abgerundetes Streifenfeld liegt links vor dunklem Grund. Ein breiterer dunkler Einschnitt trennt die dichten, fast senkrechten Streifen links von den schräg auslaufenden Reihen rechts."
+    },
+    {
+      "code": "5bcef4c3",
+      "x": 877,
+      "y": 286,
+      "note": "Rechts oben liegt zwischen zwei Gruppen kurzer heller Striche ein dunkler, nach links unten spitz zulaufender Zwischenraum. An seiner oberen Kante treffen zwei helle Linien unter einem engen Winkel zusammen."
+    },
+    {
+      "code": "61cdfc00",
+      "x": 452,
+      "y": 664,
+      "note": "Unterhalb der Mitte umgibt ein fast geschlossener ovaler Umriss einen dunklen, oben bogenförmig begrenzten Bereich. Der rechte obere Rand leuchtet als breiter Bogen auf, am unteren Rand stehen kurze helle Striche in einer Reihe."
+    },
+    {
+      "code": "6d867dfa",
+      "x": 277,
+      "y": 311,
+      "note": "Links oben zieht sich eine helle, gezackte Linie in einem flachen Bogen nach unten und dann wieder nach rechts oben. Über dem Bogen läuft eine zweite, ähnlich geknickte Linie mit wechselndem Abstand."
+    },
+    {
+      "code": "78a72b7d",
+      "x": 443,
+      "y": 665,
+      "note": "Unterhalb der Mitte liegen zwei ineinander geschachtelte Bögen um eine dunkle Fläche. Der äußere Bogen ist links oben besonders hell, der untere Rand besteht aus kurzen, annähernd regelmäßig gesetzten Strichen."
+    },
+    {
+      "code": "8271a68b",
+      "x": 613,
+      "y": 222,
+      "note": "Mehrere helle Querstreben verbinden im oberen Drittel zwei fast senkrechte Linienzüge zu einer Folge ungleich großer Vierecke. Eine weitere schräge Linie kreuzt das obere Ende der Folge."
+    },
+    {
+      "code": "829af3e9",
+      "x": 285,
+      "y": 310,
+      "note": "Im oberen linken Drittel verläuft eine helle gezackte Kante ein Stück fast waagerecht und biegt an beiden Enden nach oben. Darüber ist ein zweiter, weiter nach rechts reichender Stufenbogen zu erkennen."
+    },
+    {
+      "code": "b402acf8",
+      "x": 390,
+      "y": 826,
+      "note": "Links der Mitte laufen zahlreiche helle, gebogene Streifen nach unten in einer schmalen Spitze zusammen. Im unteren Teil umschließen sie eine längliche dunkle Fläche, links daneben liegt ein kleineres spitz endendes Bündel."
+    },
+    {
+      "code": "bcbb4743",
+      "x": 427,
+      "y": 409,
+      "note": "In einem schrägen dunklen Band wechseln kurze, ungewöhnlich helle kantige Flecken mit dunklen Zwischenräumen. Zwei schmale helle Kanten bilden darunter einen nach rechts offenen Winkel."
+    },
+    {
+      "code": "f4ee2ae4",
+      "x": 811,
+      "y": 340,
+      "note": "Rechts oben beschreibt eine dünne helle Linie am Rand eines dunklen Feldes eine markante Stufe mit fast senkrechtem Mittelstück. Darunter zieht eine zweite, weniger stark geknickte helle Kante schräg nach rechts oben."
+    }
+  ]
+}

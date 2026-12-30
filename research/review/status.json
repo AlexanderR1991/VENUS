@@ -24,64 +24,64 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 212,
-  "questionsSHA256": "46094d6b7903239b2f3f11603a5ff62d6b87272275219c10ebfd72e64ff576bd",
+  "questionCount": 222,
+  "questionsSHA256": "61ffaf3019cc301c59e0287d4b4df5f852634d3b0ed63baeb6eef4e68189ad32",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 348,
-    "views": 502,
-    "pairedTests": 1257222,
+    "windows": 356,
+    "views": 518,
+    "pairedTests": 1286222,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 184,
-    "reverseNine": 7,
+    "nine": 190,
+    "reverseNine": 8,
     "reverseMissing": 87,
     "localRepeat": 1,
-    "standardTests": 1717584,
+    "standardTests": 1746584,
     "standardHits": 5,
     "gridHits": 0,
     "refineHits": 11,
-    "moduleTests": 68126554,
+    "moduleTests": 69167660,
     "moduleHits": 1,
-    "localPoses": 2362251,
-    "sideTests": 83781,
-    "fields": 3967,
-    "valid": 3476,
-    "eligible": 1475,
+    "localPoses": 2383455,
+    "sideTests": 84998,
+    "fields": 4095,
+    "valid": 3602,
+    "eligible": 1530,
     "reverseJoint0to9": [
-      60,
+      62,
       12,
+      6,
       5,
-      5,
       2,
+      3,
       2,
-      2,
-      2,
+      3,
       0,
-      7
+      8
     ],
     "contours": {
       "arc": {
-        "tested": 17792544,
-        "available": 289,
-        "positive": 0
+        "tested": 18396287,
+        "available": 305,
+        "positive": 2
       },
       "dark": {
-        "tested": 17792544,
-        "available": 292,
-        "positive": 17
+        "tested": 18396287,
+        "available": 308,
+        "positive": 19
       },
       "junction": {
-        "tested": 17792544,
-        "available": 285,
+        "tested": 18396287,
+        "available": 301,
         "positive": 0
       }
     },
-    "reverseNineFields": 6
+    "reverseNineFields": 7
   },
   "runs": [
     {
@@ -1941,6 +1941,64 @@
       }
     },
     {
+      "job": "B260-160",
+      "source": "research/review/runs/B260-160-3361b4008074b2fa.json",
+      "digest": "67e6298442b4808c1b741af89d314a80995c521352d3063079a6a8490aa11a38",
+      "summary": {
+        "windows": 8,
+        "views": 16,
+        "pairedTests": 29000,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 6,
+        "reverseNine": 1,
+        "reverseMissing": 0,
+        "localRepeat": 0,
+        "standardTests": 29000,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 1041106,
+        "moduleHits": 0,
+        "localPoses": 21204,
+        "sideTests": 1217,
+        "fields": 128,
+        "valid": 126,
+        "eligible": 55,
+        "reverseJoint0to9": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "contours": {
+          "arc": {
+            "tested": 603743,
+            "available": 16,
+            "positive": 2
+          },
+          "dark": {
+            "tested": 603743,
+            "available": 16,
+            "positive": 2
+          },
+          "junction": {
+            "tested": 603743,
+            "available": 16,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 1
+      }
+    },
+    {
       "job": "B298-016",
       "source": "research/review/runs/B298-016-3361b4008074b2fa.json",
       "digest": "6dd8bf56c4a4b0aa99657dab020ed6839402acf69f0feaad7b12e57e15c48d51",
@@ -3306,20 +3364,40 @@
       "note": "Rechts ab (101, 342) mit sieben Pixeln Abstand treffen im Mittel 4, 2, 2 und 2 Plätze. In allen drei Filtern bleiben 4, 0, 0 und 0. Paketweit liegen rechts 60 von 256 Plätzen vor den versetzten Kontrollen mit 43 und 37. Im festen Gegenblick der 30 vergleichbaren rechten Reihen sind es 47 von 240 gegenüber 45 und 54. Keine der 69 beidseitig prüfbaren Ausgangsreihen trifft im Gegenblick alle vier Plätze.",
       "limit": "Der direkte Vergleich derselben Plätze im anderen Blick wurde nach dem ersten Ergebnis ergänzt. Reliefversatz und wechselnde helle Flanken erschweren die Zuordnung. Beide Seiten derselben Reihe hängen zusammen.",
       "nextTest": "Im nächsten Gebiet mit zwei Blickrichtungen vorab dieselben Reihen einschließlich der versetzten Kontrollen auf beide Raster übertragen. Die Lagekorrektur nur aus dem Umfeld außerhalb der geprüften Felder schätzen und getrennt vom unverschobenen Ergebnis berichten."
+    },
+    {
+      "id": "132-pair-167",
+      "window": "V260-167",
+      "channel": "network",
+      "source": "research/review/runs/B260-160-3361b4008074b2fa.json",
+      "control": "research/survey/B260-160-transfer.json",
+      "note": "Das einzige benachbarte Paar im Streifen umfasst rechts 108 und 68 Innenpixel. Ohne Überbrückung von Ein-Pixel-Lücken stimmen die beiden Innenflächen zu 61,0 und 38,4 Prozent mit derselben größeren Fläche überein. Damit entfällt die Trennung. Links fehlt jede geschlossene Fläche im Fenster.",
+      "limit": "Der Vergleich betrifft extrahierte Konturen ab 48 Innenpixeln auf festem Raster. Im gesamten Streifen erreichen fünf von 24 Flächen die vorab gesetzte Überlappung ohne Lückenschluss. Keine erreicht sie im Gegenblick.",
+      "nextTest": "Bei der nächsten Suche zusätzlich prüfen, ob eine gemeinsame Grenze zwei Regionen dauerhaft trennt oder ob der Lückenschluss eine einzige größere Fläche teilt."
+    },
+    {
+      "id": "133-crossings-167",
+      "window": "V260-167",
+      "channel": "network",
+      "source": "research/review/runs/B260-160-3361b4008074b2fa.json",
+      "control": "research/survey/B260-160-detail.json",
+      "note": "Im oberen Viereckfeld treffen 1.143 von 2.827 linken Linienpixeln eine rechte Spur im Umkreis von zwei Pixeln je Achse. Bei horizontalem Versatz treffen 608 und 1.042. Keiner der 14 linken Knoten trifft einen rechten Knoten. Auch in umgekehrter Richtung sind es null von 26.",
+      "limit": "Ausschnitt nach Bildsichtung ausgewählt. Auf festem Raster kann ein Lagefehler echte Kreuzungen verdecken. Eine nachträgliche Versatzschätzung aus fünf Außenfeldern bringt zwei Treffer am selben Querzug. Die Treffer können verschiedene Teile einer Struktur betreffen.",
+      "nextTest": "Die Kreuzungen vor dem nächsten Bildvergleich von Hand markieren. Die Lagekorrektur aus getrennten Außenfeldern vorab festlegen und an neuen Kreuzungen mit zwei Verschiebungskontrollen vergleichen."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 348,
-      "views": 502,
-      "comparisons": 289,
-      "alerts": 176,
-      "alertWindows": 155,
-      "patches": 3507,
+      "windows": 356,
+      "views": 518,
+      "comparisons": 305,
+      "alerts": 189,
+      "alertWindows": 162,
+      "patches": 3633,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "b2f09a1dc4e1eca8fdd4567ed72d16876f8fbadc160aa34c695788e0cee1420b"
+    "sha256": "6c9834cb186483280657746c84221856ed5a6c23b1ca6aa70308cbd25da00ffa"
   }
 }

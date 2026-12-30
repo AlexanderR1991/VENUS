@@ -1,0 +1,58 @@
+{
+  "job": "B260-160",
+  "window": "V260-167",
+  "source": {
+    "Left": "8271a68bbc1ee5911641a82df3500640ff3b578c7823a1e99572072c71d087b5",
+    "Right": "3045553a3ff8528d80cb787943bc16d87eeebc3254418a0d1d8c4e70db713c23"
+  },
+  "method": "489751943445c96a387b254395482160e84a407ab8d58f6ef21d6f519e682584",
+  "centreXY": [
+    935,
+    167
+  ],
+  "size": 300,
+  "tolerancePx": 2,
+  "dx": [
+    0,
+    -16,
+    16
+  ],
+  "results": {
+    "Left": {
+      "pixels": {
+        "total": 2827,
+        "hits": [
+          1143,
+          608,
+          1042
+        ]
+      },
+      "nodes": {
+        "total": 14,
+        "hits": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "Right": {
+      "pixels": {
+        "total": 3338,
+        "hits": [
+          1228,
+          1048,
+          591
+        ]
+      },
+      "nodes": {
+        "total": 26,
+        "hits": [
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  }
+}

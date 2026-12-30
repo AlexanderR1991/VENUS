@@ -1,0 +1,10 @@
+{
+  "id": "128-north-104",
+  "window": "V193-104",
+  "channel": "matrix",
+  "source": "research/review/runs/B193-104-3361b4008074b2fa.json",
+  "control": "research/survey/B193-104-points.json",
+  "note": "Die diagonale Viererreihe ab (759, 547) hat im 3 × 3-Mittel auf einer Seite vier und drei nahe Spitzen. Von zwölf Plätzen treffen fünf exakt und acht in allen drei Filtern mit je einem Pixel Toleranz pro Achse. In der vierten Reihe bleibt nur eine nahe Spitze im Mittel.",
+  "limit": "Erst nach der Sichtung aus 88 Reihen ausgewählt. Die Filter verwenden dieselben Pixel. Rechts- und Stereoblick fehlen.",
+  "nextTest": "Bei der nächsten Fläche für alle geeigneten Viererreihen beide Seiten und die vierte Reihe vorab festlegen. Vollständige Ränder und beide Versatzkontrollen verlangen."
+}

@@ -10,7 +10,7 @@ import time
 import numpy as np
 from PIL import Image
 
-from tools import survey
+from tools import predict_plan, survey
 
 VERSION = 'visual-priority-v1'
 PLANET = 'planet-priority-v1'
@@ -134,30 +134,40 @@ def sectors(transform):
         yield job, (i, j), box, [round(lat, 5), round(lon, 5)]
 
 
-def planet_rank(rows, capacity, complete, count, offset):
+def planet_rank(rows, capacity, complete, count, offset, points=None):
     """Spread consecutive jobs without changing the registered grid or its areas."""
-    pools = {g: defaultdict(list) for g in WEIGHTS}
+    predict = points is not None
+    periods = predict_plan.CYCLE if predict else tuple(cycle())
+    version = predict_plan.VERSION if predict else PLANET
+    fallback = 'world' if predict else 'control'
+    pools = {g: defaultdict(list) for g in periods}
     for r in rows:
         key, region = r['job'], r['sector']
-        for g in WEIGHTS:
-            if g == 'control' or r[g] > 0:
-                score = 0 if g == 'control' else -r[g]*r['samples']
-                order = survey.digest((PLANET+'/'+g+'/'+key).encode())
-                pools[g][region].append((score, order, key, r))
+        if predict:
+            candidates = predict_plan.candidates(r, points)
+        else:
+            candidates = ((g, 0 if g == 'control' else -r[g]*r['samples'], r)
+                          for g in WEIGHTS if g == 'control' or r[g] > 0)
+        for g, score, row in candidates:
+            order = survey.digest((version+'/'+g+'/'+key).encode())
+            pools[g][region].append((score, order, key, row))
     for pool in pools.values():
         for queue in pool.values():
             queue.sort(reverse=True)
-    periods, seen, used, picks = tuple(cycle()), set(), Counter(complete), []
+    seen, used, picks = set(), Counter(complete), []
     for i in range(min(count, len(rows))):
         target = periods[(offset+i) % len(periods)]
         # Never strand the last jobs just because an indicator has no support.
-        for group in dict.fromkeys((target, 'control')):
+        for group in dict.fromkeys((target, fallback)):
             choices = []
             for sector, queue in pools[group].items():
                 while queue and queue[-1][2] in seen:
                     queue.pop()
                 if queue:
-                    choices.append((used[sector]/capacity[sector], *queue[-1]))
+                    ratio = used[sector]/capacity[sector]
+                    if predict and group in ('control', 'follow'):
+                        ratio = 0
+                    choices.append((ratio, *queue[-1]))
             if choices:
                 break
         _, _, _, key, row = min(choices)
@@ -169,7 +179,7 @@ def planet_rank(rows, capacity, complete, count, offset):
     return picks
 
 
-def planet_plan(keys, done, z, levels, count, offset):
+def planet_plan(keys, done, z, levels, count, offset, predict=False):
     transform = survey.read(ROOT/'atlas/sources.json')['Left']['transform']
     layout = {key: (region, box, centre) for key, region, box, centre in sectors(transform)}
     capacity = Counter(v[0] for v in layout.values())
@@ -184,12 +194,15 @@ def planet_plan(keys, done, z, levels, count, offset):
         conflict = any(survey.overlaps(box, rect) for rect in legacy)
         row.update(sector=region, centreDeg=centre, legacyOverlap=conflict)
         overlaps += conflict
-    return dict(available=len(rows), withLegacyOverlap=overlaps,
+    points = predict_plan.targets(done) if predict else None
+    context = dict(followRadiusKm=predict_plan.LIMIT_KM, references=sorted(points),
+                   priorityDigest=survey.identity(points)) if predict else {}
+    return dict(available=len(rows), withLegacyOverlap=overlaps, **context,
                 sectors=len(capacity), sectorsStarted=len(complete),
-                picks=planet_rank(rows, capacity, complete, count, offset))
+                picks=planet_rank(rows, capacity, complete, count, offset, points))
 
 
-def recommend(count=20, slot=0, workers=1, exclude=(), planet=False):
+def recommend(count=20, slot=0, workers=1, exclude=(), planet=False, predict=False):
     if not 1 <= count <= 1000:
         raise ValueError('Expected 1..1000 recommendations')
     for key in exclude:
@@ -199,7 +212,9 @@ def recommend(count=20, slot=0, workers=1, exclude=(), planet=False):
     done = survey.batches(files)
     blocked = leases(survey.LOCKS, time.time()) | set(exclude)
     first = next(survey.queue(files, slot, workers), None)
-    info = dict(method=PLANET if planet else VERSION, epoch=state['epoch'], slot=slot, workers=workers, reserved=False)
+    planet = planet or predict
+    method = predict_plan.VERSION if predict else PLANET if planet else VERSION
+    info = dict(method=method, epoch=state['epoch'], slot=slot, workers=workers, reserved=False)
     if first in done:
         return dict(info, action='blocked' if first in blocked else 'resume',
                     job=None if first in blocked else first, picks=[])
@@ -211,7 +226,7 @@ def recommend(count=20, slot=0, workers=1, exclude=(), planet=False):
     offset = sum(key in done for key in survey.next_jobs({}, slot, workers)) % 20
     terrain, levels = load_terrain()
     if planet:
-        plan = planet_plan(keys, done, terrain, levels, count, offset)
+        plan = planet_plan(keys, done, terrain, levels, count, offset, predict)
         if plan['picks']:
             job = plan['picks'][0]['job']
             plan['run'] = survey.assignment(job, done, survey.version(), slot, workers)['run']
@@ -220,13 +235,16 @@ def recommend(count=20, slot=0, workers=1, exclude=(), planet=False):
         plan = dict(available=len(rows), picks=rank(rows, count, offset))
     picks = plan['picks']
     return dict(info, action='recommend', job=picks[0]['job'] if picks else None,
-                offset=offset, weightsPer20=WEIGHTS, requested=count,
+                offset=offset, weightsPer20=Counter(predict_plan.CYCLE*2) if predict else WEIGHTS,
+                requested=count,
                 gtdrSha256=survey.digest(TERRAIN.read_bytes()),
                 scenariosSha256=survey.digest(SCENARIOS.read_bytes()), levelsM=levels, **plan)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--predict', action='store_true',
+                        help='Planet-wide plan with published follow-ups and blind controls.')
     parser.add_argument('--planet', action='store_true',
                         help='Balance coverage in 48 equal-area regions, including legacy overlap jobs.')
     parser.add_argument('--count', type=int, default=20)

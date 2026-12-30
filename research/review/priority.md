@@ -2,7 +2,20 @@
 
 [visual_priority.py](../../tools/visual_priority.py) empfiehlt freie FMAP-Pakete für einen Vergleich verschiedener Geländearten. Die heutige Topografie und hypothetische Wasserstände bestimmen die Stichprobe. Daraus folgt weder eine historische Küstenlinie noch eine Aussage über Besiedlung oder die Herkunft einer Radarform.
 
-## Weltweit verteilt suchen
+## Vorhersagen prüfen und dabei die Welt abdecken
+
+Für neue Suchaufträge mit freier Wahl nach `next` und erfolgreichem `check` zuerst `python -m tools.visual_priority --predict --count 1` verwenden. Für eine Vorschau zehn Vorschläge anfordern. Den zugeteilten Slot und Ausschlüsse wie unten beibehalten. Offene Arbeiten haben Vorrang. Ein Vorschlag reserviert das Paket nicht.
+
+| Ziel je zehn Pakete | Auswahl |
+| --- | --- |
+| 5 weltweit | Möglichst wenig bearbeitete der 48 Regionen, dann feste pseudozufällige Reihenfolge. |
+| 1 Modellküste und 1 Hochlage | Dieselbe regionale Balance. Für die Küste zählt der vorhandene Küstenindikator, für die Hochlage der trockene Anteil selbst bei 700 m globaler Wasserschicht. |
+| 2 Nachbargebiete | Kleinster Großkreisabstand zwischen Paketmitte und Mitte eines aktuell orange, lila oder blau eingestuften Fensters. Höchstens 600 km bei 6.051 km Planetenradius. Mehrere Bewertungen desselben Fensters zählen einmal. |
+| 1 Zufallskontrolle | Feste pseudozufällige Reihenfolge der freien Pakete ohne Überschneidung mit historischen Fenstern, unabhängig von Relief und Priorität. |
+
+Der [Zyklus](../../tools/predict_plan.py) setzt beim Stand der erledigten Rasterpakete des eigenen Slots an. Die Gewichtung gilt für die angestrebten Paketzahlen. Fehlt ein geeignetes Paket, wird weltweit aufgefüllt. `target` und `group` zeigen Wunsch und tatsächliche Auswahl. Die Aufnahme der manuellen blauen Punktmatrix in die Nachbarsuche entspricht einer Prüfpriorität. Sie erhöht keinen Messwert. Die historische Auswahl bleibt für Vergleiche verfügbar.
+
+## Bisheriger Weltmodus für Vergleiche
 
 ```bash
 python -m tools.survey next

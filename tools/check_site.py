@@ -139,7 +139,7 @@ if "--live" in sys.argv:
                   "media/radar/B079-016-context.jpg", "media/radar/B079-016-refine.svg",
                   *["media/radar/"+Path(path).name for path in COMPARISONS],
                   "aufnahmen.html", "images.html", "verfahren.html", "methods.html", "radar-guide.css",
-                  "radar-gallery.css", "radar-gallery.js", "second-look.js", "media/radar/second-look.json", "radar-methods.js", "radar-methods.css",
+                  "radar-gallery.css", "radar-gallery.js", "second-look.js", "media/radar/second-look.json", "media/radar/forecast.json", "radar-methods.js", "radar-methods.css",
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
@@ -174,6 +174,18 @@ def check_gallery(p, w, lang):
         toggle.click()
         expect(group.locator("svg")).to_be_visible()
     assert p.evaluate("document.documentElement.scrollWidth")<=w
+    expect(p.locator("#prediction")).to_be_visible()
+    for i, count in enumerate([9, 6, 6, 1]):
+        p.locator("#position button").nth(i).click()
+        expect(p.locator("#hit-count")).to_have_text(f"{count} / 9")
+    p.locator("#marks").click()
+    expect(p.locator("#marks")).to_have_attribute("aria-pressed", "false")
+    scenes = set()
+    for i in range(4):
+        p.locator("#scenario button").nth(i).click()
+        scenes.add(p.locator("#simulated").evaluate("canvas => canvas.toDataURL()"))
+    assert len(scenes) == 4
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     expect(p.locator("#to-gallery")).to_have_attribute("href",gallery)
     p.locator("#to-gallery").click()
     cards=p.locator("#pictures > li")
@@ -1231,11 +1243,13 @@ def check_visual(p, w, de):
     check_priority(p,key)
     check_catalogue(p,["visual:"+r["id"] for r in rows])
     panel = p.locator("#research-panel")
-    image = panel.locator("img")
+    # The first result can include extra close-ups, overlays and report links.
+    comparison = panel.locator('a[href^="media/radar/visual/"]')
+    expect(comparison).to_have_attribute("href", first["image"])
+    image = comparison.locator("img")
     expect(image).to_have_attribute("src", first["image"])
-    expect(panel.locator("a:has(img)")).to_have_attribute("href", first["image"])
     assert image.evaluate("async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}") == [600, 300]
-    assert panel.locator(".radar-links a").get_attribute("href").endswith("/research/"+first["source"])
+    expect(panel.locator(f'.radar-links a[href$="/research/{first["source"]}"]')).to_have_count(1)
     assert panel.locator("[lang=de]").all_text_contents() == [first[k] for k in ("note", "assessment", "next")]
     values = panel.locator(".stats strong").all_text_contents()
     assert [v == "—" for v in values] == [first[k] is None for k in ("opposite", "heightM")]

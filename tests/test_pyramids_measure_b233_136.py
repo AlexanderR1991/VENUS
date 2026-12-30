@@ -51,55 +51,54 @@ from tools import survey_worker, visual_sheets
 restored=survey_worker.fetch(grid.windows(job))
 assert restored == [r['tile'] for r in grid.read(base)['records']]
 print('VERIFIED RAW', flush=True)
-plan=json.loads(command('tools.survey','next'))
-print('PLAN',plan['job'],plan.get('action'),flush=True)
-assert plan['job']==job and plan.get('action')=='visual'
 folder.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
 command('tools.visual_review','focus','--id',job)
-for f in ('first.json','diagnostics.json'):
-    emit(f,(folder/f).read_bytes())
-from tools import focus_overlap
+shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
+assert (folder/'first.json').read_bytes()==(extra/'first.json').read_bytes()
+current=grid.read(folder/'diagnostics.json')
+expected=grid.read(extra/'diagnostics.json')
+emit('recomputed.json',(folder/'diagnostics.json').read_bytes())
+print('VERIFIED compare',current==expected,flush=True)
+assert current==expected
+print(command('tools.visual_review','seal','--id',job,'--reader','Codex · unmarkierte Erstlesung, Diagnose und Bildvergleich'),flush=True)
+print(command('tools.visual_review','replay','--id',job),flush=True)
+evidence(visual)
+for r in grid.read(visual)['records']:
+    for v in r['views'].values():
+        if 'followUp' in v:
+            evidence(vr.PREVIEWS/vr.preview_name(v['sha256'][:8],vr.method()))
+nexttask=json.loads(command('tools.survey','next'))
+assert nexttask['action']=='stage',nexttask
+command('tools.survey','stage')
+todo=json.loads(command('tools.atlas_priority','--pending'))
+print('PENDING',len(todo),flush=True)
+emit('pending.json',json.dumps(todo).encode())
+def script(suffix, write):
+    path=grid.SURVEY/(job+'-'+suffix+'.py')
+    print(subprocess.check_output([sys.executable,str(path)]+(['--download'] if suffix=='stereo' else [])+(['--write'] if write else []),text=True)[:110],flush=True)
+
+for name in ['stereo','check','refine','offsets','cross','water']:
+    script(name,True)
+for name in ['stereo','transfer','refine','offsets','cross','water']:
+    evidence(grid.SURVEY/(job+'-'+name+'.json'))
+for image in sorted((grid.ROOT/'site/media/radar').glob(job+'-*.svg')):
+    evidence(image)
+print('VERIFIED EVIDENCE',flush=True)
 import io
-from PIL import Image
-import numpy as np
-doc=focus_overlap.report(job)
-doc['boundaries']=focus_overlap.boundaries(doc)
-emit('focus.json',json.dumps(doc,ensure_ascii=False).encode())
-def compress(plate):
-    # Use a palette only when it preserves every pixel of the source board.
-    im=Image.open(plate).convert('RGB')
-    colors=im.getcolors(256)
-    if not colors:return plate.read_bytes()
-    source=im.tobytes()
-    arr=np.array(im,dtype=np.uint32)
-    rgb=arr[:,:,0]*65536+arr[:,:,1]*256+arr[:,:,2]
-    pal,idx=np.unique(rgb.ravel(),return_inverse=True)
-    fitted=Image.fromarray(idx.astype('uint8').reshape(rgb.shape))
-    fitted.putpalette([int(k>>shift)&255 for k in pal for shift in (16,8,0)])
-    out=io.BytesIO()
-    fitted.save(out,format='PNG',optimize=True)
-    assert Image.open(io.BytesIO(out.getvalue())).convert('RGB').tobytes()==source
-    return out.getvalue()
-plates=sorted((folder/'second-look').rglob('*.png'))
+for rec in grid.read(numeric)['records'][0:1]:
+    for look, v in rec['views'].items():
+        if not v: continue
+        seen=set()
+        for key in ['best','refineBest','side','gridBest']:
+            item=v['shapes'][key] if key!='side' else v['shapes']['sidelook']['best']
+            if not item: continue
+            x,y=round(item['x']),round(item['y'])
+            if (x,y) in seen: continue
+            seen.add((x,y))
+            buf=io.BytesIO()
+            visual_sheets.pair(rec,look,x,y).save(buf,format='PNG')
+            emit(rec['id']+'-'+look+'-'+key+'.png',buf.getvalue())
 
-items = [(b.name,b.read_bytes()) for b in sorted(folder.glob('*.png'))] + [(b.name,compress(b)) for b in plates]
-print('ORDER',json.dumps([(key,len(data)) for key,data in items]),flush=True)
-budget=2440000
-for key,data in items[15:]:
-    if len(data)>budget: break
-    budget-=len(data)
-    emit(key,data)
-print('VERIFIED boards',len(plates),budget,flush=True)
-
-def compute(name):
-    script=grid.SURVEY/(job+'-'+name+'.py')
-    args=[sys.executable,str(script),'--write'] + (['--download'] if name=='stereo' else [])
-    print('MEASURED',name,subprocess.check_output(args,text=True)[:110],flush=True)
-
-for name, suffix in [('check','transfer'),('stereo','stereo'),('refine','refine')]:
-    compute(name)
-    evidence(grid.SURVEY/(job+'-'+suffix+'.json'))
-evidence(grid.ROOT/'site/media/radar'/(job+'-refine.svg'))
 
 """

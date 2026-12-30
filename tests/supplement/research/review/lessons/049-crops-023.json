@@ -1,0 +1,10 @@
+{
+  "id": "049-crops-023",
+  "window": "V079-023",
+  "channel": "directions",
+  "source": "research/review/runs/B079-016-3361b4008074b2fa.json",
+  "control": "research/survey/B079-016-transfer.json",
+  "note": "17 Tafeln aus B079-016 zeigen 16 unterschiedliche Quadrate mit zusammen 36.864 Pixeln. In V079-021 wählen Richtungs- und Texturprüfung dieselbe Mitte (1392, 24). In V079-023 trennen die Mitten (216, 312) und (192, 408) rund 99 Pixel. Auf den Tafeln sieht man in beiden Fällen die eng gestaffelten Bögen.",
+  "limit": "Auch ohne gemeinsame Pixel können zwei Quadrate zu einer einzigen Schar von Brüchen gehören. Ob es dieselbe Einzelkante ist, bleibt offen.",
+  "nextTest": "Im nächsten Paket benachbarte, getrennte Quadrate im gemeinsamen Bild zeigen. Jeweils vor dem Öffnen des Zwischenstücks die Austrittsrichtung der markantesten Linie festhalten und auf Anschluss prüfen."
+}

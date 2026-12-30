@@ -1,0 +1,10 @@
+{
+  "id": "050-corona-022",
+  "window": "V079-022",
+  "channel": "visual",
+  "source": "research/review/runs/B079-016-3361b4008074b2fa.json",
+  "control": "research/survey/B079-016-context.json",
+  "note": "Die unmarkiert gesetzte Bildmarke liegt 2,6 km von der publizierten Mitte der Corona entfernt. Bei 60 bis 90 km Radius entfallen östlich 74,1 % der Gradientenenergie auf die Radialrichtung und 67,3 % auf die Horizontale. Westlich liegen die Werte bei 53,9 und 55,3 %.",
+  "limit": "Die Referenz wurde nach der Sichtung gewählt. Der 57,6 km hohe Streifen schneidet nur Teile des 150-km-Kreises. Eine gemeinsame Blickrichtung kann den Kontrast prägen. Die kleine Sichel ist nicht der große Ring.",
+  "nextTest": "Den Referenzkreis vor jeder Erweiterung festhalten. In nördlichen und südlichen Anschlussfenstern die Richtung der Bögen in denselben Entfernungsbändern mit geraden und mit verschobenen Kontrollen vergleichen."
+}

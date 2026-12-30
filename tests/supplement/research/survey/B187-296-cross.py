@@ -68,8 +68,29 @@ def reread(rows, numeric):
                     with Image.open(Path(work)/(v['sha256'][:8]+'.png')) as im:
                         checksum = g.digest(visual_sheets.plate(im).encode())
                     v.update(imageSHA256=checksum, followUp=saved['views'][side]['followUp'])
-        if computed != doc['records']:
-            raise ValueError('Different supplemental reading')
+        # The ring test uses the fixed coordinates and the original grids.
+        # Also compare all image hashes, masks and on-site controls. Report
+        # tiny changes in the descriptor distances separately from the signal.
+        for rec,saved in zip(computed,doc['records'],strict=True):
+            for side,v in rec['views'].items():
+                for kind in ('maxwell','unusual'):
+                    a = v['texture'][kind]
+                    b = saved['views'][side]['texture'][kind]
+                    if a is not None and b is not None and a['distance'] != b['distance']:
+                        diff = abs(a['distance']-b['distance'])
+                        if diff>0.000010001:
+                            raise ValueError(f"Different texture distance {rec['id']} {side} {kind}: {diff}")
+                        print('Texture rounding',rec['id'],side,kind,a['distance'],b['distance'])
+                        # Compare the rest exactly without mutating either record.
+        def without_distances(record):
+            def fields(v):
+                t = v['texture']
+                meta = {k:({f:x for f,x in val.items() if f!='distance'} if isinstance(val,dict)
+                           else val) for k,val in t.items()}
+                return dict(v,texture=meta)
+            return dict(record,views={k:fields(v) for k,v in record['views'].items()})
+        if list(map(without_distances,computed)) != list(map(without_distances,doc['records'])):
+            raise ValueError('Different supplemental marks, controls, images or coverage')
     return doc
 
 

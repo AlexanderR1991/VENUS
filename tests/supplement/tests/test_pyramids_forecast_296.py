@@ -163,3 +163,22 @@ class MissingRectangle296(unittest.TestCase):
             describe(a,b,(1,1))
         with self.assertRaises(ValueError):
             describe(a,b[:5],(4,2))
+
+
+class LooseSide296(unittest.TestCase):
+    def test_registered_diagonal_and_joint_rule(self):
+        proof = g.read(g.SURVEY/'B187-296-rotation.json')
+        source = g.read(g.ROOT/'research/review/runs/B187-296-3361b4008074b2fa.json')
+        self.assertEqual(proof['review'],source['payload_sha256'])
+        row, = (r for r in source['records'] if r['id']==proof['window'])
+        hit = row['views'][proof['look']]['shapes']['sidelook']['best']
+        self.assertAlmostEqual(round(proof['pose'][3]+135,3)%180,hit['split_deg'])
+        self.assertEqual(len(proof['trials']),27)
+        self.assertEqual(len({(q['dx'],q['dy'],q['turn']) for q in proof['trials']}),27)
+        centre, = (q for q in proof['trials'] if q['dx']==q['dy']==q['turn']==0)
+        first = centre['looks'][proof['look']]
+        self.assertEqual(first['score'],hit['score'])
+        self.assertEqual(first['seams'],hit['side_seams'])
+        self.assertTrue(first['loose'])
+        self.assertFalse(first['strict'])
+        self.assertEqual(proof['addedAreaKm2'],0)

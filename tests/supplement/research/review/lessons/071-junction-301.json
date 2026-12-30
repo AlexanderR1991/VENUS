@@ -1,0 +1,10 @@
+{
+  "id": "071-junction-301",
+  "window": "V187-301",
+  "channel": "visual",
+  "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+  "control": "research/survey/B187-296-offsets.json",
+  "note": "Der helle Knoten im Linksblick von V187-301 trifft im Gegenblick auf versetzte dunkle Säume. Die Korrelation am festen Ort beträgt −0,14171. Eine seitlich versetzte Kontrolle erreicht +0,25144.",
+  "limit": "Die Erstlesung weist auf einen Schnittpunkt hin. Eine Korrelation auf 65 mal 65 Pixeln mittelt über mehrere Flanken. Die günstigere Nachbarstelle darf die ursprüngliche Marke nicht ersetzen.",
+  "nextTest": "Die mittleren 65 Pixel verdecken. Aus den vier außerhalb des Quadrats sichtbaren Ästen je Blick einen Schnittpunkt vorhersagen und die beiden Vorhersagen gegen parallele Kontrollprofile prüfen."
+}

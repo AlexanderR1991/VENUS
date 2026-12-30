@@ -1,0 +1,10 @@
+{
+  "id": "072-gap-297",
+  "window": "V187-297",
+  "channel": "visual",
+  "source": "research/review/runs/B187-296-3361b4008074b2fa.json",
+  "control": "research/survey/B187-296-marks.json",
+  "note": "Das schräge schwarze Viereck in V187-297 enthält 32.143 über Kanten zusammenhängende ungültige Rasterwerte im Linksblick. An allen 32.143 Stellen liefert das Rechtsmosaik Werte. Die markierte dunkle Rinne liegt außerhalb dieser Lücke.",
+  "limit": "Die Maske beschreibt fehlende Messungen im entzerrten Raster. Sie gibt keine Auskunft über die Ursache des Ausfalls oder die Topografie im Linksblick.",
+  "nextTest": "Bei einem weiteren scharfkantigen dunklen Gebiet die Zusammenhangskomponente in der Gültigkeitsmaske bestimmen und echte niedrige Messwerte im selben Ausschnitt getrennt zählen."
+}

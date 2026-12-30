@@ -31,9 +31,11 @@ if not base.exists():
 folder.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
 command('tools.visual_review','focus','--id',job)
-for f in ('first.json','diagnostics.json','follow.tsv','point-matrix.json','prediction.json'):
+part=int(os.environ['PART'])
+if not part:
+ for f in ('first.json','diagnostics.json','follow.tsv','point-matrix.json','prediction.json'):
     emit(f,(folder/f).read_bytes())
-for n in sorted(folder.glob('????????.png')):
+ for n in sorted(folder.glob('????????.png')):
     emit(n.name,n.read_bytes())
 import numpy as np
 from PIL import Image
@@ -54,6 +56,7 @@ def compress(plate):
     return out.getvalue()
 plates=sorted((folder/'second-look').rglob('*.png'))
 
-for n in plates:
+if not part:emit('plates.json',json.dumps([n.name for n in plates]).encode())
+for n in (plates[part-1::3] if part else []):
     emit(n.name,compress(n))
 print('VERIFIED boards',len(plates),flush=True)

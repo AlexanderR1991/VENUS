@@ -47,25 +47,49 @@ def emit(key,raw):
 def evidence(path):
     emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
 
-planned=grid.SURVEY/(job+'-plan.md')
-assert not planned.exists()
+from tools import survey_worker, visual_sheets
+restored=survey_worker.fetch(grid.windows(job))
+assert restored == [r['tile'] for r in grid.read(base)['records']]
+print('VERIFIED RAW', flush=True)
 plan=json.loads(command('tools.survey','next'))
-assert not plan.get('action') and plan['job']
-command('tools.survey','check')
-choice=command('tools.visual_priority','--planet','--count','1')
-choice_path=extra/'selection.json'
-choice_path.write_text(choice,encoding='utf-8')
-selected=json.loads(choice)
-print('PLAN',plan['job'],selected['job'],selected.get('run'),flush=True)
-assert selected.get('action')=='recommend' and selected['job']==job and selected['run']=='python -m tools.survey work --id B233-136 --download --jobs 2'
-command('tools.survey','work','--id',job,'--download','--jobs','2')
-print('VERIFIED work',flush=True)
-shutil.copyfile(extra/'pre.md',planned)
-shutil.copyfile(choice_path,grid.SURVEY/(job+'-selection.json'))
-command('tools.visual_review','prepare','--id',job)
-for board in sorted(folder.glob('*.png')):
-    emit(board.name,board.read_bytes())
-for receipt in (base,numeric,second,grid.SURVEY/(job+'-selection.json')):
-    evidence(receipt)
-emit("notes.tsv",(folder/'notes.tsv').read_bytes())
+print('PLAN',plan['job'],plan.get('action'),flush=True)
+assert plan['job']==job and plan.get('action')=='visual'
+folder.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
+command('tools.visual_review','focus','--id',job)
+for f in ('first.json','diagnostics.json'):
+    emit(f,(folder/f).read_bytes())
+from tools import focus_overlap
+import io
+from PIL import Image
+import numpy as np
+doc=focus_overlap.report(job)
+doc['boundaries']=focus_overlap.boundaries(doc)
+emit('focus.json',json.dumps(doc,ensure_ascii=False).encode())
+def compress(plate):
+    # Use a palette only when it preserves every pixel of the source board.
+    im=Image.open(plate).convert('RGB')
+    colors=im.getcolors(256)
+    if not colors:return plate.read_bytes()
+    source=im.tobytes()
+    arr=np.array(im,dtype=np.uint32)
+    rgb=arr[:,:,0]*65536+arr[:,:,1]*256+arr[:,:,2]
+    pal,idx=np.unique(rgb.ravel(),return_inverse=True)
+    fitted=Image.fromarray(idx.astype('uint8').reshape(rgb.shape))
+    fitted.putpalette([int(k>>shift)&255 for k in pal for shift in (16,8,0)])
+    out=io.BytesIO()
+    fitted.save(out,format='PNG',optimize=True)
+    assert Image.open(io.BytesIO(out.getvalue())).convert('RGB').tobytes()==source
+    return out.getvalue()
+plates=sorted((folder/'second-look').rglob('*.png'))
+
+items = [(b.name,b.read_bytes()) for b in sorted(folder.glob('*.png'))] + [(b.name,compress(b)) for b in plates]
+print('ORDER',json.dumps([(key,len(data)) for key,data in items]),flush=True)
+budget=2440000
+for key,data in items[0:]:
+    if len(data)>budget: break
+    budget-=len(data)
+    emit(key,data)
+print('VERIFIED boards',len(plates),budget,flush=True)
+
 """

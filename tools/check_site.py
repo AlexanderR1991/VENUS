@@ -251,7 +251,7 @@ def check_gallery(p, w, lang):
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
-    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296", "B151-320", "B194-104", "B161-232"):
+    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296", "B151-320", "B194-104", "B161-232", "B180-048"):
         second = read(Path(f"research/survey/{batch}-second.json"))
         for rec in second["records"]:
             for note in rec["views"].values():
@@ -1043,18 +1043,46 @@ def check_levels(slider, initial, model):
     assert counts == [{k:f"{r['valid']-r['wet'][i]} / {r['valid']}" for k,r in model.items()} for i in range(71)]
 
 
-def check_model_coast(page, panel):
-    evidence = read(Path("research/survey/B194-104-water.json"))
-    examples = [evidence["switches"][evidence["exampleIndex"]]]
-    examples.extend(s for s in evidence["switches"] if s["heightM"] == 817)
-    assert len(examples) == 3
+def check_control_marks(panel, code):
+    row = read(Path("research/survey/B180-048-readings.json"))["records"][code]
+    a, b = (row["marks"][k] for k in ("first", "second"))
+    dx, dy = (b[k]-a[k] for k in ("x", "y"))
+    assert row["overlap65"]["validPx"] == (65-abs(dx))*(65-abs(dy))
+    check_samples(panel, [(150,150), (150+dx,150+dy)], 65)
+
+
+def check_control_template(page, panel):
+    check_model_coast(page, panel, "B180-048")
+    record = read(Path("research/survey/B180-048-controls.json"))["records"]["V180-052-Left-strongest"]
+    sample = panel.locator(".control-template")
+    expect(sample.locator(".stereo-window img")).to_have_attribute("src", record["image"])
+    expect(sample.locator('a[href$="/survey/B180-048-controls.json"]')).to_have_count(1)
+    best = record["pose"]
+    u, v = record["origin"]
+    check_samples(sample, [(best["x"]-u, best["y"]-v)], best["side_px"], best["deg"])
+
+
+def check_model_coast(page, panel, batch="B194-104"):
+    control = batch == "B180-048"
+    evidence = read(Path(f"research/survey/{batch}-water.json"))
+    if control:
+        examples = [evidence["switches"][i] for i in evidence["exampleIndices"]]
+        examples.extend(s for s in evidence["switches"] if s["heightM"] == 831)
+        assert [x["heightM"] for x in examples] == [364, 364, 831, 831]
+        depths = [90,100,110,120,300,310,320]
+    else:
+        examples = [evidence["switches"][evidence["exampleIndex"]]]
+        examples.extend(s for s in evidence["switches"] if s["heightM"] == 817)
+        assert len(examples) == 3
+        depths = [100,110,300,310,320]
+    valid = evidence["summary"]["cells"] - evidence["summary"]["missing"]
     section = panel.locator(".terrain-comparison")
     globe = page.locator("#water-depth")
     initial = globe.input_value()
     contact = section.locator(".coast-contacts")
-    expect(contact.locator(".contact-picker button")).to_have_count(3)
+    expect(contact.locator(".contact-picker button")).to_have_count(len(examples))
     # Each step changes the same globe state. Read the updated grids without extra animations.
-    steps = section.evaluate("""s => [100,110,300,310,320].map(depth=>{
+    steps = section.evaluate("""(s,depths) => depths.map(depth=>{
         s.querySelector('button[value="'+depth+'"]').click();
         const panels=Array.from(s.querySelectorAll('.contact-picker button'), b=>{
             b.click();
@@ -1065,11 +1093,11 @@ def check_model_coast(page, panel):
         });
         return {depth:Number(document.querySelector('#water-depth').value),panels,
                 dry:s.querySelector('.terrain-line span:last-of-type').textContent};
-    })""")
-    for d, step in zip((100, 110, 300, 310, 320), steps, strict=True):
+    })""", depths)
+    for d, step in zip(depths, steps, strict=True):
         assert d == step["depth"]
-        wet = evidence["scale"]["strips"]["B194-104"]["wet"][d//10]
-        assert step["dry"] == f"{153-wet} / 153"
+        wet = evidence["scale"]["strips"][batch]["wet"][d//10]
+        assert step["dry"] == f"{valid-wet} / {valid}"
         for cell, displayed in zip(examples, step["panels"], strict=True):
             heights = [cell["adjacentM"][k] if k else cell["heightM"]
                        for k in ("NW", "N", "NE", "W", "", "E", "SW", "S", "SE")]
@@ -1299,15 +1327,18 @@ def check_visual(p, w, de):
                 expect(panel.locator("a.patch-link")).to_have_count(0)
                 assert not any((r["id"],r["look"],r["kind"])==(row["window"],"Right","unusual")
                                for r in details["items"])
-        if batch in ("B079-024", "B219-160", "B151-320", "B194-104") or (batch=="B233-136" and row["look"]=="Left"):
+        if batch in ("B079-024", "B219-160", "B151-320", "B194-104", "B180-048") or (batch=="B233-136" and row["look"]=="Left"):
             item, = (r for r in details["items"] if (r["id"], r["look"], r["kind"]) ==
                      (row["window"], row["look"], "unusual"))
             patch = ".".join(str(item[k]) for k in ("id", "look", "x", "y", "kind"))
             page = "aufnahmen.html" if de else "images.html"
             expect(panel.locator("a.patch-link")).to_have_attribute("href", page+f"?run={batch}&patch={patch}#second-look")
             expect(panel.locator(f'a[href$="/survey/{batch}.md"]')).to_have_count(1)
-            expect(panel.locator(f'a[href$="/survey/{batch}-offsets.json"]')).to_have_count(1)
-            if batch == "B194-104":
+            suffix = "scale" if batch == "B180-048" else "offsets"
+            expect(panel.locator(f'a[href$="/survey/{batch}-{suffix}.json"]')).to_have_count(1)
+            if batch == "B180-048" and code in ("515da7f6", "d987dcb9"):
+                check_control_marks(panel, code)
+            if batch in ("B194-104", "B180-048"):
                 expect(panel.locator(".terrain-line")).to_have_count(5)
                 for suffix in ("-water.json", "-readings.json", "-cross.json", "-stereo-fields.json"):
                     expect(panel.locator(f'a[href$="/survey/{batch}{suffix}"]')).to_have_count(1)
@@ -1669,6 +1700,12 @@ def check_expedition(p,w,de):
         offsets = (0, 300) if batch in ("B233-136","B187-296","B151-320") else (0,)
         check_samples(panel, [(best["x"]-u+dx, best["y"]-v) for dx in offsets], best["side_px"], best["deg"])
         assert p.evaluate("document.documentElement.scrollWidth") <= w
+    p.locator("#open-filters").click()
+    key = "pyramid:V180-052"
+    p.locator("#atlas-search").fill(key)
+    p.locator(f'.atlas-result[data-key="{key}"] button').click()
+    check_control_template(p, p.locator("#research-panel"))
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     side = read(Path("research/survey/B187-296-rotation.json"))
     p.locator("#open-filters").click()
     key = "pyramid:"+side["window"]

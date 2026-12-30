@@ -1,0 +1,10 @@
+{
+  "id": "099-contact-049",
+  "window": "V180-049",
+  "channel": "water",
+  "source": "research/review/runs/B180-048-3361b4008074b2fa.json",
+  "control": "research/survey/B180-048-water.json",
+  "note": "Zehn gleich hohe Paare wechseln gemeinsam. Bei sieben sind alle Nachbarn bekannt, bei fünf davon unterscheidet sich die Zahl nasser Kantennachbarn. Auf 364 m Höhe stehen bei 100 m globaler Wasserschicht null gegen zwei. Der Modellpegel liegt nur 18 cm darüber.",
+  "limit": "Eine lokale Erhöhung um 50 cm bei festem Pegel dreht beide Zuordnungen um. Die 71 Stufen des Modells zeigen keine historische Küste. Manche Paare teilen Zellen.",
+  "nextTest": "Vor dem nächsten Vergleich je Paar den Abstand zum Pegel sichern. Die Rangfolge bei festen Pegeln mit um einen halben Meter erhöhten und abgesenkten Zellhöhen neu bestimmen und fehlende Nachbarn gesondert zählen."
+}

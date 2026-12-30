@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 181,
-  "questionsSHA256": "43786f8c3f4eeef88f8b7f4fdb3b7e1873b95995f983990c58e497af74df4ded",
+  "questionCount": 182,
+  "questionsSHA256": "30b11fe018eee1229c90fe61c051d15080a0d2da6ebfffa34539245f1fb201e6",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 268,
-    "views": 406,
+    "windows": 276,
+    "views": 414,
     "pairedTests": 1160518,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 155,
+    "nine": 156,
     "reverseNine": 7,
-    "reverseMissing": 66,
+    "reverseMissing": 67,
     "localRepeat": 1,
-    "standardTests": 1439713,
+    "standardTests": 1474735,
     "standardHits": 4,
     "gridHits": 0,
     "refineHits": 10,
-    "moduleTests": 55229922,
+    "moduleTests": 56909200,
     "moduleHits": 1,
-    "localPoses": 1958979,
-    "sideTests": 68380,
-    "fields": 3199,
-    "valid": 2791,
-    "eligible": 1185,
+    "localPoses": 2006931,
+    "sideTests": 70758,
+    "fields": 3263,
+    "valid": 2836,
+    "eligible": 1201,
     "reverseJoint0to9": [
       54,
       12,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 14296578,
+        "tested": 14565596,
         "available": 257,
         "positive": 0
       },
       "dark": {
-        "tested": 14296578,
+        "tested": 14565596,
         "available": 260,
         "positive": 16
       },
       "junction": {
-        "tested": 14296578,
+        "tested": 14565596,
         "available": 253,
         "positive": 0
       }
@@ -1068,6 +1068,64 @@
           }
         },
         "reverseNineFields": 1
+      }
+    },
+    {
+      "job": "B180-048",
+      "source": "research/review/runs/B180-048-3361b4008074b2fa.json",
+      "digest": "b2af85725d571d12ec5ec50ae0898686306b46cd57cec9c5ec4ff3d7711b77d5",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 1,
+        "reverseNine": 0,
+        "reverseMissing": 1,
+        "localRepeat": 0,
+        "standardTests": 35022,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 1679278,
+        "moduleHits": 0,
+        "localPoses": 47952,
+        "sideTests": 2378,
+        "fields": 64,
+        "valid": 45,
+        "eligible": 16,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 269018,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 269018,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 269018,
+            "available": 0,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
       }
     },
     {
@@ -2395,20 +2453,60 @@
       "note": "Bei sieben gemeinsamen Alarmen überdecken sich drei Messfeldpaare. Das größte gemeinsame Feld gehört zu zwei unterschiedlichen Urteilen in V161-236. Die Zentren liegen 474 m auseinander und 3.717 von 4.225 Pixeln sind beiden gemeinsam.",
       "limit": "Beide Lesungen nutzen dieselben Bilder. Gemeinsame Pixel zeigen die räumliche Übereinstimmung. Sie entscheiden weder über die Bedeutung des Knicks noch über seine Ursache.",
       "nextTest": "Vor der nächsten Lesung getrennt festlegen, ob ein markantes Merkmal wiedererkannt wird und ob es eine Nachprüfung verdient. Erst danach die Überdeckungen auswerten."
+    },
+    {
+      "id": "099-contact-049",
+      "window": "V180-049",
+      "channel": "water",
+      "source": "research/review/runs/B180-048-3361b4008074b2fa.json",
+      "control": "research/survey/B180-048-water.json",
+      "note": "Zehn gleich hohe Paare wechseln gemeinsam. Bei sieben sind alle Nachbarn bekannt, bei fünf davon unterscheidet sich die Zahl nasser Kantennachbarn. Auf 364 m Höhe stehen bei 100 m globaler Wasserschicht null gegen zwei. Der Modellpegel liegt nur 18 cm darüber.",
+      "limit": "Eine lokale Erhöhung um 50 cm bei festem Pegel dreht beide Zuordnungen um. Die 71 Stufen des Modells zeigen keine historische Küste. Manche Paare teilen Zellen.",
+      "nextTest": "Vor dem nächsten Vergleich je Paar den Abstand zum Pegel sichern. Die Rangfolge bei festen Pegeln mit um einen halben Meter erhöhten und abgesenkten Zellhöhen neu bestimmen und fehlende Nachbarn gesondert zählen."
+    },
+    {
+      "id": "100-transfer-050",
+      "window": "V180-050",
+      "channel": "directions",
+      "source": "research/review/runs/B180-048-3361b4008074b2fa.json",
+      "control": "research/survey/B180-048-cross.json",
+      "note": "Vier Quellfelder liefern im selben Zielfeld ab (1152,192) dieselbe erfolgreiche Änderung des ersten Abstands von 76 auf 79 Pixel. Auch die Spiegelung auf 73 besteht viermal. Alle 40 vollständigen Übertragungen von Winkeln und Abständen scheitern.",
+      "limit": "Vier gleiche Proben zählen in der Übertragungstabelle als vier Wege zum Ziel. Sie nutzen dieselben Zielpixel und belegen den Abstand nur einmal. Der Gegenblick fehlt.",
+      "nextTest": "Beim nächsten Transfer vor der Messung gleiche Zielfelder mit gleichen Winkeln und Abständen zusammenfassen. Bestandene Wege sowie bestandene unterschiedliche Proben getrennt ausweisen."
+    },
+    {
+      "id": "101-tie-049",
+      "window": "V180-049",
+      "channel": "shapes",
+      "source": "research/review/runs/B180-048-3361b4008074b2fa.json",
+      "control": "research/survey/B180-048-readings.json",
+      "note": "Zwei Feinlagen haben vor der Rundung denselben Wert 0,51724. Für die erste Lesemarke ändert sich die Entfernung von 77,41 auf 20,31 km. Auch unter allen exakt gleich guten Lagen bleibt jede der 16 Marken außerhalb eines Kilometers.",
+      "limit": "Beide Lagen bleiben unter der Schwelle. Die nächstgelegene Lage nachträglich auszuwählen verkürzt den Abstand auch für zufällige Punkte. Die 128 versetzten Kontrollen beziehen sich auf die registrierten Lagen.",
+      "nextTest": "Im nächsten Paket für Marken und alle zugehörigen Kontrollen zusätzlich den jeweils kürzesten Abstand über alle exakt höchsten Lagen berechnen. Ergebnisse mit einer und mit mehreren Lagen getrennt melden."
+    },
+    {
+      "id": "102-rungs-053",
+      "window": "V180-053",
+      "channel": "visual",
+      "source": "research/review/runs/B180-048-3361b4008074b2fa.json",
+      "control": "research/survey/B180-048-readings.json",
+      "note": "Die zwei Lesungen markieren kurze Stege im Abstand von 541 m und teilen 3.599 Pixel. Am Knoten in V180-048 teilen sie 3.481 Pixel und benennen denselben Knick. Nur die erste Lesung wählt den Knick für eine Prüfung.",
+      "limit": "Sieben von acht Markenpaaren teilen Pixel, darunter alle drei mit unterschiedlichen Urteilen. Große Flächenüberschneidung allein trennt die Urteile hier nicht. Beide Lesungen sehen dasselbe Radarbild.",
+      "nextTest": "Ein drittes Urteil nur anhand der anonymisierten Beobachtungstexte einholen. Die acht echten Textpaare mit vorab vertauschten Paaren mischen und erst danach Lage und Prüfbedarf öffnen."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 268,
-      "views": 406,
+      "windows": 276,
+      "views": 414,
       "comparisons": 259,
-      "alerts": 112,
-      "alertWindows": 98,
-      "patches": 2822,
+      "alerts": 117,
+      "alertWindows": 103,
+      "patches": 2867,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "229515ce2f5a182fb4e8042f5b5007f7c17fb63523c78624427aedf9231dbf33"
+    "sha256": "ed1ef29077321ef2cd8d6dfffaaf3889c2392a643dc1423ccf5b72d014e905f0"
   }
 }

@@ -1,0 +1,10 @@
+{
+  "id": "101-tie-049",
+  "window": "V180-049",
+  "channel": "shapes",
+  "source": "research/review/runs/B180-048-3361b4008074b2fa.json",
+  "control": "research/survey/B180-048-readings.json",
+  "note": "Zwei Feinlagen haben vor der Rundung denselben Wert 0,51724. Für die erste Lesemarke ändert sich die Entfernung von 77,41 auf 20,31 km. Auch unter allen exakt gleich guten Lagen bleibt jede der 16 Marken außerhalb eines Kilometers.",
+  "limit": "Beide Lagen bleiben unter der Schwelle. Die nächstgelegene Lage nachträglich auszuwählen verkürzt den Abstand auch für zufällige Punkte. Die 128 versetzten Kontrollen beziehen sich auf die registrierten Lagen.",
+  "nextTest": "Im nächsten Paket für Marken und alle zugehörigen Kontrollen zusätzlich den jeweils kürzesten Abstand über alle exakt höchsten Lagen berechnen. Ergebnisse mit einer und mit mehreren Lagen getrennt melden."
+}

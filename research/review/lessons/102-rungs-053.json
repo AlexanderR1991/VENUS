@@ -1,0 +1,10 @@
+{
+  "id": "102-rungs-053",
+  "window": "V180-053",
+  "channel": "visual",
+  "source": "research/review/runs/B180-048-3361b4008074b2fa.json",
+  "control": "research/survey/B180-048-readings.json",
+  "note": "Die zwei Lesungen markieren kurze Stege im Abstand von 541 m und teilen 3.599 Pixel. Am Knoten in V180-048 teilen sie 3.481 Pixel und benennen denselben Knick. Nur die erste Lesung wählt den Knick für eine Prüfung.",
+  "limit": "Sieben von acht Markenpaaren teilen Pixel, darunter alle drei mit unterschiedlichen Urteilen. Große Flächenüberschneidung allein trennt die Urteile hier nicht. Beide Lesungen sehen dasselbe Radarbild.",
+  "nextTest": "Ein drittes Urteil nur anhand der anonymisierten Beobachtungstexte einholen. Die acht echten Textpaare mit vorab vertauschten Paaren mischen und erst danach Lage und Prüfbedarf öffnen."
+}

@@ -1650,5 +1650,70 @@
       "en": "Check ridge tips against the same predefined line in both looks."
     },
     "input": "91f03e488ca550e4e0b38606770183e743ae8198813e1fa92b90a5a360fa2192"
+  },
+  "visual:515da7f6": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Beide Lesungen erkennen den Knick am hellen Band. Die Strahlen laufen ein Stück nebeneinander und treffen das Band an verschiedenen Stellen. Das passt zu einer Kreuzung mehrerer Rippen.",
+      "en": "Both readings locate the bend in the bright band. Several rays run alongside each other and meet the band at different points, consistent with crossing ridges."
+    },
+    "test": {
+      "de": "Die Achsen der Strahlen vor der Kreuzung verlängern. Bündeln sie sich enger als an zwei benachbarten Kreuzungen?",
+      "en": "Extend the axes of the rays up to the crossing. Do they converge more tightly than at two nearby crossings?"
+    },
+    "input": "b9ff3db4eb772d7da5971c9e5ed008d72074a10101a919155911c56953f540d9"
+  },
+  "visual:0d012da7": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der Knick wandert von Rippe zu Rippe. Die beiden Marken liegen 2,35 km auseinander. Die gestaffelten Winkel passen zu gegeneinander versetzten Geländezügen.",
+      "en": "The bend shifts from ridge to ridge. The two marks are 2.35 km apart. The staggered angles fit a series of offset ridges."
+    },
+    "test": {
+      "de": "Je drei benachbarte Rippen beiderseits des Knicks verbinden und prüfen, ob der Versatz konstant bleibt.",
+      "en": "Trace three neighbouring ridges across each side of the bend and test whether the displacement stays constant."
+    },
+    "input": "c3b35faec974394fb5c6f8299256578df84e8a1efc34155153877cceef1f9b2a"
+  },
+  "visual:ac8bf093": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "An der Spitze liegen mehrere helle Schleifen eng zusammen. Die zwei Marken treffen unterschiedliche Teile des Bündels. Verzweigte Rücken können mehrere kleine dunkle Öffnungen einschließen.",
+      "en": "Several bright loops crowd together at the tip. The marks fall on different parts of the group. Branching ridges could enclose several small dark openings."
+    },
+    "test": {
+      "de": "Bei gleicher Kontrastspreizung die Flanken von der Spitze bis zur nächsten Öffnung auf beiden Seiten verfolgen.",
+      "en": "Use a fixed contrast stretch to trace both flanks from the tip to the next opening on either side."
+    },
+    "input": "df1c0b9a4f1a852e4d720d0b81d3e8602db4d5ba3e4ee18b3dbbea009a61c711"
+  },
+  "visual:d987dcb9": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Beide Lesungen wählen die kurzen Sprossen. Ihre Neigung und ihr Abstand ändern sich unterhalb des Bogens. Das passt zu zwei sich kreuzenden Familien von Geländerippen.",
+      "en": "Both readings select the short rungs. Their slope and spacing change below the arc, consistent with two crossing sets of ridges."
+    },
+    "test": {
+      "de": "Die Abstände auf drei parallelen Schnitten oberhalb, im Bogen und darunter vergleichen. Welche Stege lassen sich durchgehend verfolgen?",
+      "en": "Compare spacing across three parallel profiles above, through and below the arc. Which rungs can be traced continuously?"
+    },
+    "input": "f6ae0db3b8d5b6d7bee54d56dacced02fc5e1248b5a5faa843854517aa830af2"
+  },
+  "visual:6fa92e04": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die beiden Stege rahmen ein dunkles Feld ein. Am oberen Rand zerfällt der linke Steg, der rechte läuft weiter. Sich kreuzende Geländerippen können den Eindruck eines geschlossenen Vierecks erzeugen.",
+      "en": "Two struts frame a dark patch. The left one breaks up near the top while the right one continues. Crossing ridges can give the impression of a closed quadrilateral."
+    },
+    "test": {
+      "de": "Die obere Verbindung bei identischen Helligkeitsgrenzen mit den beiden benachbarten Feldern vergleichen.",
+      "en": "Compare the upper edge with the two neighbouring areas at identical brightness thresholds."
+    },
+    "input": "dd37e972ee680e3711da1641647cb151fa9a6f753e12dd192275434d5b960a5d"
   }
 }

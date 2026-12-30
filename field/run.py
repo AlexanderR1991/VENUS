@@ -21,78 +21,59 @@ numeric=sr.path_for(job,sr.method())
 second=sl.path(job,sl.method())
 visual=vr.path(job,vr.method())
 extra=grid.ROOT/'field'
-if not base.exists():
-    print('Cache missing, restore the pinned data',flush=True)
-    from tools.survey_worker import fetch
-    for target in (base,numeric,second):
-        target.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(extra/target.name.replace(job+'-',target.parent.name+'-'+job+'-'), target)
-    assert fetch(grid.windows(job)) == [r['tile'] for r in grid.read(base)['records']]
-folder.mkdir(parents=True, exist_ok=True)
-shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
-command('tools.visual_review','focus','--id',job)
 os.environ['PYTHONPATH']=str(grid.ROOT)
-shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
-assert (folder/'first.json').read_bytes()==(extra/'first.json').read_bytes()
-assert grid.read(folder/'diagnostics.json')==grid.read(extra/'diagnostics.json')
-print(command('tools.visual_review','seal','--id',job,'--reader','Codex · anonyme Bildlesung und Detailprüfung'))
-print(command('tools.visual_review','replay','--id',job))
-evidence(visual)
-for r in grid.read(visual)['records']:
-    for v in r['views'].values():
-        if 'followUp' in v:
-            evidence(vr.PREVIEWS/vr.preview_name(v['sha256'][:8],vr.method()))
-for args in ([],['--check']): print(command('tools.point_matrix','--id',job,*args))
-for arg in ('--save','--check'):print(command('tools.predict','--id',job,arg))
-for group in ('matrix','predict'):
-    for path in (grid.ROOT/'research/review/runs'/group).glob(job+'*.json'): evidence(path)
-print('VERIFIED visual, matrix, predict')
-print(command('tools.survey','stage')[:250])
-todo=json.loads(command('tools.atlas_priority','--pending'))
-emit('pending.json',json.dumps(todo).encode())
-from tools import planet_context
-ctx=json.loads(planet_context.build())
-emit('newpoints.json',json.dumps([r for k in ('visual','finding') for r in ctx[k] if k+':'+r['id'] in todo]).encode())
-emit('summary.json',json.dumps(api.products()[1]['standardArea']).encode())
-shutil.copyfile(extra/'coverage.json', grid.SURVEY/(job+'-selection.json'))
-network=grid.SURVEY/(job+'-network.json')
-network.write_text(command('tools.network_trial','--id',job),encoding='utf-8')
-evidence(network)
-assert network.read_text()==command('tools.network_trial','--id',job)
-print('VERIFIED network')
+shutil.copytree(extra/'supplement',grid.ROOT,dirs_exist_ok=True)
+from tools import atlas_priority,image_catalogue,view_previews,survey_worker
+from tools import survey_review
+geo=grid.ROOT/'research/review/geology.json'
+old=grid.read(geo)
+adds=grid.read(extra/'added.json')
+assert not (old.keys() & adds.keys())
+old.update(adds)
+geo.write_text(json.dumps(old,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+catalogue=grid.read(image_catalogue.OUTPUT)
+old_index=grid.read(image_catalogue.INDEX)
+previous=grid.read(atlas_priority.OUTPUT)
+restored=survey_worker.fetch(grid.windows(job))
+assert restored == [r['tile'] for r in grid.read(base)['records']]
+print('VERIFIED RAW',flush=True)
 script=grid.SURVEY/(job+'-transfer.py')
-shutil.copyfile(extra/script.name,script)
-for args in (['--write'],[]):
-    subprocess.run([sys.executable,str(script)]+args,check=True)
-evidence(script.with_suffix('.json'))
-print('VERIFIED transfer')
-script=grid.SURVEY/(job+'-detail.py')
-shutil.copyfile(extra/script.name,script)
-for args in (['--write','--pair','plot.png'],[]):
-    subprocess.run([sys.executable,str(script)]+args,check=True)
-evidence(script.with_suffix('.json'))
-emit('plot.png',Path('plot.png').read_bytes())
-from tools import network_trial as nt, visual_sheets
-from tools.edge_trial import bounds
-r=grid.read(numeric)['records'][7]
-assert r['id']=='V260-167'
-cx,cy=grid.read(script.with_suffix('.json'))['centreXY']
-def crop(a):
-    w=r['shape'][1]
-    return [[i%w-cx+150,i//w-cy+150] for i in a if cx-150<=i%w<cx+150 and cy-150<=i//w<cy+150]
-tracks={}
-for k in grid.LOOKS:
-    graph=nt.trace(visual_sheets.grid(r,k))
-    tracks[k]={t:crop(graph['bright'][t]+graph['dark'][t]) for t in ('pixels','nodes')}
-emit('coordinates.json',json.dumps(tracks).encode())
-for p in ctx['finding']:
-    if 'finding:'+p['id'] not in todo:continue
-    rec=next(t for t in grid.read(numeric)['records'] if t['id']==p['window'])
-    box=bounds(rec['window'])
-    h,w=rec['shape']
-    x=round(((p['lon']-box['west'])%360)/(box['east']-box['west'])*w-.5)
-    y=round((box['north']-p['lat'])/(box['north']-box['south'])*h-.5)
-    name=p['id']+'.png'
-    visual_sheets.pair(rec,p['look'],x,y).save(name)
-    emit(name,Path(name).read_bytes())
-print('VERIFIED details and pending')
+subprocess.run([sys.executable,str(script)],check=True)
+subprocess.run([sys.executable,str(grid.SURVEY/(job+'-detail.py'))],check=True)
+print(command('tools.visual_review','replay','--id',job))
+assert (grid.SURVEY/(job+'-network.json')).read_text()==command('tools.network_trial','--id',job)
+command('tools.point_matrix','--id',job,'--check')
+command('tools.predict','--id',job,'--check')
+print('VERIFIED replays',flush=True)
+command('tools.survey','stage')
+todo=json.loads(command('tools.atlas_priority','--pending'))
+print('PENDING',todo,flush=True)
+assert todo=={}
+print('BEFORE',command('tools.survey','next')[:210],flush=True)
+command('tools.survey','build')
+command('tools.survey','check')
+after=grid.read(image_catalogue.OUTPUT)
+index=grid.read(image_catalogue.INDEX)
+new=grid.read(atlas_priority.OUTPUT)
+assert index['oldestFirst']==old_index['oldestFirst']+[job]
+n=len(vr.entries(grid.read(numeric)))
+rows=after['rows'][:n]
+assert {r['id'] for r in rows}=={rec['sha256'][side][:16] for _,rec,side in vr.entries(grid.read(numeric))}
+assert all(r['job']==job for r in rows)
+assert [r['id'] for r in after['rows'][n:]] == [r['id'] for r in catalogue['rows']]
+assert all((r['window'],r['side']) == next((rec['id'],side) for _,rec,side in vr.entries(grid.read(numeric)) if rec['sha256'][side][:16]==r['id']) for r in rows)
+print("VERIFIED prior changes",[k for k,v in previous['records'].items() if v!=new['records'].get(k)],flush=True)
+print('VERIFIED atlas plus gallery',index['views'],index['oldestFirst'][-2:],len(new['records']),flush=True)
+print(command('tools.survey','next')[:330],flush=True)
+
+
+paths=subprocess.check_output(['git','ls-files','-mo','--exclude-standard','--','research','site'],text=True).splitlines()
+print('VERIFIED paths',len(paths),flush=True)
+for path in sorted(set(paths)):
+    other = extra/'supplement'/path
+    if not other.is_file() or other.read_bytes() != (grid.ROOT/path).read_bytes():
+        evidence(grid.ROOT/path)
+print("VERIFIED export",len(paths),flush=True)
+subprocess.run([sys.executable,'tools/compose_atlas.py'],check=True)
+subprocess.run(['node','tests/check.mjs'],check=True)
+print('VERIFIED web',flush=True)

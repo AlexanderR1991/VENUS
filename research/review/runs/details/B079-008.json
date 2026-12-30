@@ -1,0 +1,350 @@
+{
+  "job": "B079-008",
+  "source": "research/review/runs/second/B079-008-3b7d149fb4637e64.json",
+  "digest": "252163c364eacf038fc4937ae9c48d95eb74fc30600e9ac01ae77c78b0448ff7",
+  "reader": "Codex · nach der Erstlesung, markierte Detailtafeln",
+  "basis": "Linksblick, je Tafel dieselbe Stelle in zwei Kontrastdarstellungen. focus bezeichnet die Mitte der 48 × 48 Zellen in Rasterkantenkoordinaten. fields nennt Art und Ursprung der 384er-Felder.",
+  "addedAreaKm2": 0,
+  "records": [
+    {
+      "window": "V079-008",
+      "look": "Left",
+      "focus": [
+        312,
+        528
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          384
+        ]
+      ],
+      "note": "Feinkörnige Fläche über dem fast waagerechten hellen Zug. Der Zug selbst liegt außerhalb des kleinen Quadrats."
+    },
+    {
+      "window": "V079-008",
+      "look": "Left",
+      "focus": [
+        648,
+        576
+      ],
+      "fields": [
+        [
+          "baseline",
+          384,
+          384
+        ]
+      ],
+      "note": "Ein schmaler heller Zug läuft schräg durch die Markierung. Er lässt sich nach oben über den Ausschnitt hinaus verfolgen."
+    },
+    {
+      "window": "V079-008",
+      "look": "Left",
+      "focus": [
+        1296,
+        312
+      ],
+      "fields": [
+        [
+          "unusual",
+          1152,
+          0
+        ]
+      ],
+      "note": "Am unteren Ende einer gegabelten Flanke steht ein heller, fast senkrechter Strich neben dunklerem Grund."
+    },
+    {
+      "window": "V079-009",
+      "look": "Left",
+      "focus": [
+        312,
+        456
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          384
+        ]
+      ],
+      "note": "Schräg verlaufende Linien fächern unterhalb einer hellen Spitze auf. Eine dünne Linie zieht steiler nach unten."
+    },
+    {
+      "window": "V079-009",
+      "look": "Left",
+      "focus": [
+        408,
+        72
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          0
+        ],
+        [
+          "unusual",
+          384,
+          0
+        ]
+      ],
+      "note": "Die rechte Kante eines langen dunklen Bandes ist hell. Die schmale helle Linie ist weiter südlich kurz unterbrochen."
+    },
+    {
+      "window": "V079-010",
+      "look": "Left",
+      "focus": [
+        792,
+        24
+      ],
+      "fields": [
+        [
+          "unusual",
+          768,
+          0
+        ]
+      ],
+      "note": "Dunkle, körnige Ecke am oberen Bildrand. Die auffälligsten schrägen Bänder liegen weiter rechts."
+    },
+    {
+      "window": "V079-010",
+      "look": "Left",
+      "focus": [
+        1248,
+        312
+      ],
+      "fields": [
+        [
+          "recovered",
+          1152,
+          0
+        ],
+        [
+          "offset",
+          1152,
+          192
+        ]
+      ],
+      "note": "Die helle Flanke im Quadrat gehört zu einer Schar gebogener Linien. Eine dünne, gegabelte Spur verläuft links davon. Das kleine Oval liegt weit westlich."
+    },
+    {
+      "window": "V079-011",
+      "look": "Left",
+      "focus": [
+        528,
+        528
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          384
+        ],
+        [
+          "unusual",
+          384,
+          192
+        ]
+      ],
+      "note": "Am rechten Rand des Quadrats zieht eine helle Flanke schräg aufwärts. Die größere dunkle Zone links davon läuft nach unten schmal aus."
+    },
+    {
+      "window": "V079-011",
+      "look": "Left",
+      "focus": [
+        1320,
+        744
+      ],
+      "fields": [
+        [
+          "offset",
+          960,
+          384
+        ]
+      ],
+      "note": "Die Ecke am unteren Bildrand ist feinkörnig. Eine fast senkrechte, schwache Spur links davon verliert sich zum Rand."
+    },
+    {
+      "window": "V079-012",
+      "look": "Left",
+      "focus": [
+        240,
+        672
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          384
+        ]
+      ],
+      "note": "Kleine dunkle Stelle in der Körnung. Der schwache Bogen darüber erreicht die Markierung nicht."
+    },
+    {
+      "window": "V079-012",
+      "look": "Left",
+      "focus": [
+        1128,
+        360
+      ],
+      "fields": [
+        [
+          "unusual",
+          768,
+          0
+        ]
+      ],
+      "note": "In der unteren Ecke ist das Feld etwas dunkler. Die dünne, fast horizontale Spur liegt darüber."
+    },
+    {
+      "window": "V079-013",
+      "look": "Left",
+      "focus": [
+        984,
+        408
+      ],
+      "fields": [
+        [
+          "unusual",
+          960,
+          384
+        ]
+      ],
+      "note": "Eine helle, unregelmäßige Linie biegt am oberen Rand ab und setzt sich nach Süden fort. Der große Kraterrand liegt nördlich des Feldes."
+    },
+    {
+      "window": "V079-014",
+      "look": "Left",
+      "focus": [
+        120,
+        408
+      ],
+      "fields": [
+        [
+          "baseline",
+          0,
+          384
+        ],
+        [
+          "unusual",
+          0,
+          384
+        ]
+      ],
+      "note": "Zwei schmale helle Linien am oberen Rand nähern sich nach unten an. Dazwischen liegt ein dunkler Streifen."
+    },
+    {
+      "window": "V079-014",
+      "look": "Left",
+      "focus": [
+        840,
+        216
+      ],
+      "fields": [
+        [
+          "offset",
+          576,
+          0
+        ]
+      ],
+      "note": "Eine helle, leicht gestufte Linie zieht schräg durch das Quadrat und setzt sich nach beiden Seiten fort."
+    },
+    {
+      "window": "V079-014",
+      "look": "Left",
+      "focus": [
+        1320,
+        24
+      ],
+      "fields": [
+        [
+          "offset",
+          960,
+          0
+        ]
+      ],
+      "note": "Kurzer heller Fleck am oberen Rand. Die gekrümmte Linie nahe der Feldmitte verläuft deutlich links davon."
+    },
+    {
+      "window": "V079-014",
+      "look": "Left",
+      "focus": [
+        1440,
+        408
+      ],
+      "fields": [
+        [
+          "recovered",
+          1152,
+          384
+        ]
+      ],
+      "note": "Heller Abschnitt am oberen Rand. Weiter unten treffen mehrere schmale Züge an einer Gabelung zusammen."
+    },
+    {
+      "window": "V079-015",
+      "look": "Left",
+      "focus": [
+        360,
+        144
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          0
+        ]
+      ],
+      "note": "Eine helle, schmale Linie zieht durch den dunkleren Zwischenraum zweier Bänder."
+    },
+    {
+      "window": "V079-015",
+      "look": "Left",
+      "focus": [
+        744,
+        432
+      ],
+      "fields": [
+        [
+          "baseline",
+          384,
+          384
+        ]
+      ],
+      "note": "Ein kleiner heller Fleck am oberen rechten Rand. Zwei schwache, fast senkrechte Linien liegen weiter links."
+    },
+    {
+      "window": "V079-015",
+      "look": "Left",
+      "focus": [
+        1008,
+        72
+      ],
+      "fields": [
+        [
+          "baseline",
+          768,
+          0
+        ]
+      ],
+      "note": "Helle, fast parallele Streifen verlaufen nach unten rechts und biegen auseinander."
+    },
+    {
+      "window": "V079-015",
+      "look": "Left",
+      "focus": [
+        1416,
+        144
+      ],
+      "fields": [
+        [
+          "unusual",
+          1152,
+          0
+        ]
+      ],
+      "note": "Hinter einem kurzen Knick setzt sich die helle Flanke eines breiten dunklen Bands schräg nach unten fort."
+    }
+  ]
+}

@@ -260,6 +260,14 @@ def check_gallery(p, w, lang):
         group, crop = (panel.locator("select").nth(i) for i in (0,1))
         expect(crop.locator("option")).to_have_count(counts["stable"])
         expect(panel.locator(".look-readout")).to_contain_text("A3")
+        repeated=panel.locator(".look-repeat")
+        expect(repeated).to_have_count(0)
+        crop.select_option(label="V079-010 · L · 1152, 0")
+        expect(repeated).to_contain_text("48 × 48")
+        first=panel.locator(".look-focus").get_attribute("style")
+        crop.select_option(label="V079-010 · L · 1152, 192")
+        expect(repeated).to_contain_text("2-mal" if de else "2 times")
+        expect(panel.locator(".look-focus")).to_have_attribute("style",first)
         group.select_option("both")
         expect(crop.locator("option")).to_have_count(counts["bothNine"])
         expect(panel.locator("strong")).to_contain_text("9/9")
@@ -481,6 +489,22 @@ def check_research(p,w):
     expect(p.locator('#research-panel [data-pose="joint"]')).to_have_count(0)
     open_list(p)
     p.locator("#all-colours").click()
+    choose(p,"pyramid:PIA00149")
+    panel=p.locator("#research-panel")
+    expect(panel).to_contain_text("B3")
+    panel.locator(".radar-tools button").click()
+    frame=panel.locator(".stereo-window")
+    image=frame.locator("img")
+    image.evaluate("el=>el.decode()")
+    bounds=image.bounding_box()
+    assert abs(bounds["width"]-2*bounds["height"])<1
+    proof=read(Path("research/layers/run.json"))["scenes"]
+    best=next(i for i in proof if i["id"]=="PIA00149")["counts"]["pyramid"]["best"]
+    k=600/1536
+    expect(frame.locator("svg")).to_be_visible()
+    size=best["side_px"]*k
+    check_rectangles(frame, [(960*k,192*k,384*k,384*k,0),
+                             ((best["x"]+.5)*k,(best["y"]+.5)*k,size,size,best["deg"])])
     choose(p,"direction:PIA00149-A3")
     check_priority(p,"direction:PIA00149-A3")
     expect(p.locator("#research-panel rect")).to_have_attribute("x","201")
@@ -860,6 +884,15 @@ def check_opening(p,w,de):
     p.locator('.mast a[href="#radar"]').click()
 
 
+def check_rectangles(layer, expected):
+    frames = layer.locator("rect").evaluate_all("""rr=>rr.map(r=>[
+        r.x.baseVal.value+r.width.baseVal.value/2, r.y.baseVal.value+r.height.baseVal.value/2,
+        r.width.baseVal.value, r.height.baseVal.value, r.transform.baseVal.getItem(0).angle])""")
+    assert len(frames)==len(expected)
+    for target, actual in zip(expected, frames):
+        assert all(abs(a-b)<.001 for a,b in zip(target, actual, strict=True))
+
+
 def check_samples(panel, points, size, angle=0):
     layer = panel.locator(".stereo-window svg")
     photo = panel.locator(".stereo-window img")
@@ -869,12 +902,7 @@ def check_samples(panel, points, size, angle=0):
     switch.click()
     expect(layer).to_be_visible()
     expect(switch).to_have_attribute("aria-pressed", "true")
-    frames = layer.locator("rect").evaluate_all("""rr=>rr.map(r=>[
-        r.x.baseVal.value+r.width.baseVal.value/2, r.y.baseVal.value+r.height.baseVal.value/2,
-        r.width.baseVal.value, r.height.baseVal.value, r.transform.baseVal.getItem(0).angle])""")
-    assert len(frames) == len(points)
-    for (x, y), r in zip(points, frames):
-        assert all(abs(a-b) < .001 for a,b in zip([x+.5, y+.5, size, size, angle], r))
+    check_rectangles(layer, [(x+.5, y+.5, size, size, angle) for x,y in points])
     switch.click()
     expect(layer).to_be_hidden()
 

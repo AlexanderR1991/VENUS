@@ -49,3 +49,7 @@ Die ersten drei Ausschnitte entsprechen den oben beschriebenen Messfenstern. RX 
 **Daten** · NASA/JPL Magellan · [USGS FMAP](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m) · [Auflösung](https://pubs.usgs.gov/publication/70016575) · [Interpretation von Radarhelligkeit](https://www.lpi.usra.edu/publications/slidesets/venus/slide_6.shtml)
 
 [Weitere Messstrecken im benachbarten Gelände](overview.md)
+
+## A3 und B3 im selben Bild
+
+Unter [A3 und B3 vergleichen](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3APIA00149&view=1&layers=pyramid&centre=64.779849,6.192885#radar) umrahmt die weiße Linie das Feld A3. Das türkise Quadrat markiert den [stärksten Versuch der Standardsuche](../layers/run.json) in B3. Seine Mitte liegt bei (882,5 / 694,5) im korrigierten Raster. Die 1,95 km geben die Seitenlänge der Schablone an. Der Formwert von 0,51724 beschreibt ausschließlich diese südliche Stelle. Er erlaubt keine Aussage über die Kante in A3.

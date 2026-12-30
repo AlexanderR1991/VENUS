@@ -60,6 +60,8 @@ jobs:
                   page.locator('#viewer .net-toggle').click()
                   expect(overlay).to_have_count(0)
                   page.keyboard.press('Escape')
+                  # A same-document hash jump returns no HTTP response. Open as a fresh deep link.
+                  page.goto("about:blank")
                   assert page.goto(base+title+'#network').ok
                   expect(page.locator('#net-file')).to_be_visible()
                   page.locator('#net-file').set_input_files('site/media/radar/PIA00242.png')
@@ -69,6 +71,14 @@ jobs:
                   expect(page.locator('#net-comparison')).to_be_hidden()
                   assert not errors, errors
                   print('LIVE local comparison OK',width)
+                  if width==1366:
+                      assert page.goto(base+'?bild=PIA00205#radar').ok
+                      page.locator('#radar-panel .net-toggle').click()
+                      expect(page.locator('#radar-plot .net-overlay')).to_be_visible()
+                      print('LIVE explorer',page.locator('#radar-panel .net-result').inner_text())
+                      page.locator('#radar-jpl').click()
+                      expect(page.locator('#radar-plot .net-overlay')).to_have_count(0)
+                  assert not errors, errors
                   page.close()
               browser.close()
           PY

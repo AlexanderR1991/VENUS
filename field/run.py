@@ -22,6 +22,21 @@ second=sl.path(job,sl.method())
 visual=vr.path(job,vr.method())
 extra=grid.ROOT/'field'
 os.environ['PYTHONPATH']=str(grid.ROOT)
+print('Processor',next(line for line in Path('/proc/cpuinfo').read_text().splitlines() if 'model name' in line),flush=True)
+rows=api.batches(api.products()[0])[job]
+trial=extra/'trial'
+trial.mkdir(exist_ok=True)
+obs=vr.measure(rows,grid.read(numeric),vr.notes_file(folder/'notes.tsv'),trial)
+def delta(p,q,key=''):
+    if isinstance(p,list):
+        for i,(l,r) in enumerate(zip(p,q,strict=True)):
+            delta(l,r,key+'/'+str(i))
+    elif isinstance(p,dict):
+        for k in p:
+            delta(p[k],q[k],key+'/'+k)
+    elif p!=q:
+        print('DELTA',key,p,q,flush=True)
+delta(grid.read(folder/'diagnostics.json'),obs)
 assert (folder/'notes.tsv').read_bytes()==(extra/'notes.tsv').read_bytes()
 shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
 print(command('tools.visual_review','seal','--id',job,'--reader','OpenAI Codex · KI-Erstlesung und Bildvergleich'))

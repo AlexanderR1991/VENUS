@@ -889,6 +889,7 @@ def check_visual(p, w, de):
     assert [v == "—" for v in values] == [first[k] is None for k in ("opposite", "heightM")]
     assert p.evaluate("document.documentElement.scrollWidth") <= w
 
+    rims = read(Path("research/survey/B079-008-rims.json"))["records"]
     measurements = read(Path("research/survey/B078-224-offsets.json"))["reviews"]["registered"]["records"]
     # The compact reader hides the catalogue. Use the same navigation as the findings tour.
     examples = {"1af7378d": "228", "97724c2c": "230"}
@@ -897,6 +898,57 @@ def check_visual(p, w, de):
         if i:
             p.locator("#next").click()
         code = row["id"]
+        if row["source"].endswith("/B079-008-eb38a0bf35b6cd13.json"):
+            expect(panel.locator('a[href$="/survey/B079-008.md"]')).to_have_count(1)
+            expect(panel.locator('a[href$="/survey/B079-008-offsets.json"]')).to_have_count(1)
+            if code == "9d1230cb":
+                marks = read(Path("research/survey/B079-008-landmarks.json"))["unitkak"]
+                transect = read(Path("research/survey/B079-008-context.json"))
+                layers = panel.locator(".stereo-window svg")
+                expect(layers).to_have_count(2)
+                for k in range(2):
+                    btn = panel.locator(".radar-tools button").nth(k)
+                    expect(layers.nth(k)).to_be_hidden()
+                    btn.click()
+                    expect(layers.nth(k)).to_be_visible()
+                    btn.click()
+                    expect(layers.nth(k)).to_be_hidden()
+                ellipse = layers.first.locator("ellipse")
+                for attr in ("cx", "cy", "rx", "ry"):
+                    assert abs(float(ellipse.get_attribute(attr))-marks["lpi"][attr]) < .001
+                assert [float(layers.first.locator("circle").get_attribute(k)) for k in ("cx","cy")] == marks["sight"]
+                cross = layers.first.locator("path").get_attribute("d").split()
+                assert abs(float(cross[1])+6-marks["usgs"]["cx"]) < .001
+                assert abs(float(cross[2])-marks["usgs"]["cy"]) < .001
+                img = panel.locator(".stereo-window img").last
+                expect(img).to_have_attribute("src", transect["image"])
+                assert img.evaluate("async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}") == [1536,384]
+                for k,name in enumerate(("throughMarks","wsw")):
+                    line = layers.last.locator("line").nth(k)
+                    expected = transect["origin"]+transect[name]["lastPoint"]
+                    for attr,value in zip(("x1","y1","x2","y2"), expected):
+                        assert abs(float(line.get_attribute(attr))-(value+.5)/2) < .001
+            assert p.evaluate("document.documentElement.scrollWidth") <= w
+        if code in rims:
+            sample = panel.locator(".rim-sample")
+            proof = rims[code]
+            expect(panel.locator('a[href$="/survey/B079-008-rims.json"]')).to_have_count(1)
+            if "image" in proof:
+                expect(sample.locator("img")).to_have_attribute("src", proof["image"])
+                assert sample.locator("img").evaluate("async i=>{await i.decode();return i.naturalWidth}") == 486
+            btns = sample.locator("button")
+            for n,method in enumerate(("mean", "median"), 3):
+                btns.nth(n).click()
+                expect(btns.nth(n)).to_have_attribute("aria-pressed", "true")
+                for j,rot in enumerate(proof[method]["centre"]["rotations"], 1):
+                    btns.nth(j).click()
+                    assert sample.locator("svg path").evaluate_all("aa=>aa.map(e=>e.classList.contains('bright'))") == [
+                        seg["above"] for seg in rot["sectors"]]
+                best = max(c["minimum"] for c in proof[method]["controls"])
+                expect(panel.locator(".rim-sample + p")).to_contain_text(str(best)+"/12")
+            btns.nth(3).click()
+            btns.first.click()
+            assert p.evaluate("document.documentElement.scrollWidth") <= w
         if row["source"].endswith("/B079-000-eb38a0bf35b6cd13.json"):
             fixed = read(Path("research/survey/B079-000-offsets.json"))["records"][code]
             expect(panel.locator('a[href$="/survey/B079-000.md"]')).to_have_count(1)
@@ -1051,18 +1103,19 @@ def check_expedition(p,w,de):
         scores = p.locator("#research-panel .stats strong").all_text_contents()
         assert ("—" in scores) == (finding["opposite"] is None)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
-    p.locator("#open-filters").click()
-    refinement = read(Path("research/survey/B079-000-refine.json"))
-    key = "pyramid:"+refinement["id"]
-    p.locator("#atlas-search").fill(key)
-    p.locator(f'.atlas-result[data-key="{key}"] button').click()
-    best = refinement["best"]
-    u, v = refinement["origin"]
-    panel = p.locator("#research-panel")
-    expect(panel.locator(".stereo-window img")).to_have_attribute("src", refinement["image"])
-    expect(panel.locator('a[href$="/survey/B079-000-refine.json"]')).to_have_count(1)
-    check_samples(panel, [(best["x"]-u, best["y"]-v)], best["side_px"], best["deg"])
-    assert p.evaluate("document.documentElement.scrollWidth") <= w
+    for batch in ("B079-000","B079-008"):
+        p.locator("#open-filters").click()
+        refinement = read(Path(f"research/survey/{batch}-refine.json"))
+        key = "pyramid:"+refinement["id"]
+        p.locator("#atlas-search").fill(key)
+        p.locator(f'.atlas-result[data-key="{key}"] button').click()
+        best = refinement["best"]
+        u, v = refinement["origin"]
+        panel = p.locator("#research-panel")
+        expect(panel.locator(".stereo-window img")).to_have_attribute("src", refinement["image"])
+        expect(panel.locator(f'a[href$="/survey/{batch}-refine.json"]')).to_have_count(1)
+        check_samples(panel, [(best["x"]-u, best["y"]-v)], best["side_px"], best["deg"])
+        assert p.evaluate("document.documentElement.scrollWidth") <= w
     p.locator("#open-filters").click()
     p.locator("#atlas-search").fill("pyramid:V078-242")
     p.locator('.atlas-result[data-key="pyramid:V078-242"] button').click()

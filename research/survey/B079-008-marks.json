@@ -1,0 +1,11 @@
+{
+  "job": "B079-008",
+  "basis": "Nach der unmarkierten Lesung und den Detailpaaren, vor dem Sektorvergleich. Koordinaten ab null im korrigierten Raster. Je ein festgelegter Mittelpunkt pro Bild. Testregel und Radien aus B079-000 unverändert.",
+  "marks": {
+    "0a2c0881": {"window":"V079-008", "look":"Left", "centre":[1069,349], "kind":"flank", "why":"Im dunklen Keil neben einer schrägen Flanke, im Detail bei 141 und 165."},
+    "c19f2eff": {"window":"V079-009", "look":"Left", "centre":[1374,337], "kind":"flank", "why":"Die Sichtmarke liegt direkt links der schmalen, steilen Linie."},
+    "2ba380e8": {"window":"V079-010", "look":"Left", "centre":[409,366], "kind":"candidate", "why":"Dunkler Fleck im kleinen hellen Oval bei 149 und 149 im Detail. Erwartung wie in V079-000, obwohl der Saum schmaler wirkt."},
+    "a8064675": {"window":"V079-014", "look":"Left", "centre":[890,283], "kind":"open", "why":"An der Innenseite der Biegung bei 136 und 147 im Detail."}
+  },
+  "excluded": {"9d1230cb":"Der Radius der großen runden Form in V079-013 liegt deutlich über 12 Pixeln. Sichtmarke und Katalog unabhängig vergleichen. Kein Anpassen der kleinen Schablone."}
+}

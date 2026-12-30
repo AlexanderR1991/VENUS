@@ -1,0 +1,10 @@
+{
+  "id": "042-unitkak-013",
+  "window": "V079-013",
+  "channel": "visual",
+  "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+  "control": "research/survey/B079-008-landmarks.json",
+  "note": "Die Sichtmarke bei V079-013 liegt 6,02 km vom gerundeten LPI-Zentrum 704 entfernt und 3,39 km vom Schwerpunkt der USGS-Kartenfläche zu Unitkak. Der Nennradius im LPI-Katalog beträgt 4,15 km.",
+  "limit": "Die 442 km² große Kartenfläche umfasst eine geologische Einheit. Ihr Schwerpunkt ist kein gemessener Kratermittelpunkt. Der Abstand zur LPI-Breite überschreitet eine halbe Zehntelgradstufe.",
+  "nextTest": "Die digitalisierte Grenze und den Radarbildrand bei gleicher Projektion vergleichen. Keine der drei Positionen vorab an eine andere anpassen."
+}

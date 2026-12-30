@@ -294,6 +294,24 @@ function researchRecords(data, lang, images) {
           a.append(image);
           box.append(a);
         }
+        if (/^V079-0(?:0[89]|1[0-5])(?:-|$)/.test(id)) {
+          if (id === "V079-009") {
+            const link = node("a"), image = node("img");
+            link.href = image.src = "media/radar/B079-008-refine.svg";
+            image.alt = t("Die helle Rippe durchquert die Schablone. Rechts fehlen Stereodaten.",
+              "The bright ridge crosses the template. Stereo data are missing on the right.");
+            image.width = 600;
+            image.height = 300;
+            link.append(image);
+            box.append(node("strong", t("Feinsuche an der hellen Rippe", "Refinement on the bright ridge")),
+              node("p", t("Die 2,10 km breite Schablone erreicht 0,55172. Die Rippe läuft über das Quadrat hinaus. Keine der 81 Varianten erreicht 0,65. Die rechte Hälfte zeigt die Datenlücke im Stereomosaik.",
+                "The 2.10 km template scores 0.55172. The ridge extends beyond the square. None of the 81 variants reach 0.65. The right half shows the gap in the stereo mosaic.")), link);
+            sampleOverlay(box, link, t("Schablone anzeigen", "Show template"), [[169,149.96,27.95,54.536]]);
+            box.append(links(["survey/B079-008-refine.json", t("Alle 81 Varianten", "All 81 variants")]));
+          }
+          box.append(links(["survey/B079-008.md", t("Bericht zu Ganiki Planitia", "Ganiki Planitia report (German)")],
+            ["survey/B079-008-transfer.json", t("Richtungen und Abstände", "Directions and distances")]));
+        }
         if (/^V079-00[0-7](?:-|$)/.test(id)) {
           if (id === "V079-003") {
             const link = node("a"), image = node("img");
@@ -502,17 +520,21 @@ function researchRecords(data, lang, images) {
       "Gestrichelt siehst du denselben Kartenpunkt, durchgezogen die Vorhersage aus dem umliegenden Gelände. Der Versatz belegt keine Bewegung. ",
       "Dashed circles mark the same map position. The solid circle shows the prediction from surrounding terrain. The offset does not establish motion. ")+note, "quiet"));
   }
-  // Zero-based exceptions to the brightness test in clockwise order, at 0° and 15°.
+  // Clockwise sector flags at 0° and 15°, then best control. Checked against B079-008-rims.json.
   const smallRings = {
-    cf238a89: {gaps:[[], []], control:6, shifts:[8,8,4]},
-    d34e958b: {gaps:[[1], [1,8]], control:7, shifts:[8,7,3]}
+    "cf238a89": {mean:["111111111111", "111111111111", 6], median:["111111111111", "111111111111", 6], shifts:[8,8,4]},
+    "d34e958b": {mean:["101111111111", "101111110111", 7], median:["101111111111", "101111110111", 6], shifts:[8,7,3]},
+    "0a2c0881": {mean:["011011000100", "010110000000", 7], median:["001110000100", "010110000000", 5]},
+    "c19f2eff": {mean:["110000000011", "110000000011", 3], median:["110000000011", "100000000011", 4]},
+    "2ba380e8": {mean:["000000000000", "000000000000", 6], median:["000000000000", "000000000000", 6]},
+    "a8064675": {mean:["001111100000", "011111100001", 5], median:["001110100000", "011110100000", 5]}
   };
   function ringDetail(box, row, sample) {
     const fig = node("figure", "", "rim-sample"), frame = node("div"), img = node("img");
     const svg = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
     const overlay = svg("svg"), controls = node("div", "", "radar-tools");
     const status = node("figcaption");
-    img.src = "media/radar/B079-000-ring-"+row.id+".svg";
+    img.src = "media/radar/"+(sample.shifts ? "B079-000" : "B079-008")+"-ring-"+row.id+".svg";
     img.width = img.height = 486;
     img.alt = row.window+t(" · Vergrößerung des kleinen hellen Saums im Linksblick",
       " · Enlarged view of the small bright rim in the left look");
@@ -521,6 +543,18 @@ function researchRecords(data, lang, images) {
     status.setAttribute("aria-live", "polite");
     controls.setAttribute("role", "group");
     controls.setAttribute("aria-label", t("Einteilung des Randes", "Rim divisions"));
+    let angle = 0, method = "mean";
+    const methods = node("div", "", "radar-tools");
+    methods.setAttribute("role", "group");
+    methods.setAttribute("aria-label", t("Helligkeitsmaß", "Brightness statistic"));
+    const options = ["mean", "median"].map(key => {
+      const btn = node("button", key === "mean" ? t("Mittelwert", "Mean") : "Median");
+      btn.type = "button";
+      btn.onclick = () => { method = key; show(angle || 1); };
+      methods.append(btn);
+      return btn;
+    });
+    const check = node("p", "", "quiet");
     const buttons = [t("Bild", "Image"), "0°", "15°"].map((label, mode) => {
       const btn = node("button", label);
       btn.type = "button";
@@ -529,6 +563,10 @@ function researchRecords(data, lang, images) {
       return btn;
     });
     function show(mode) {
+      angle = mode;
+      options.forEach((b, i) => b.setAttribute("aria-pressed", String(i === (method === "mean" ? 0 : 1))));
+      check.textContent = t("Beste der acht versetzten Kontrollen im schwächeren Durchgang",
+        "Best of eight offset controls using the lower count")+" · "+sample[method][2]+"/12";
       buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(mode === i)));
       overlay.replaceChildren();
       if (!mode) {
@@ -536,7 +574,7 @@ function researchRecords(data, lang, images) {
           "Left look · 81 × 81 pixels · 6.075 km wide. Choose 0° or 15° to see two divisions of the same image.");
         return;
       }
-      const gaps = sample.gaps[mode-1];
+      const sectors = sample[method][mode-1];
       for (const radius of [4, 15, 21]) {
         const c = svg("circle");
         c.setAttribute("r", radius);
@@ -546,21 +584,75 @@ function researchRecords(data, lang, images) {
       for (let i=0; i<12; ++i) {
         const arc = svg("path"), start = (mode-1)*15 + i*30;
         arc.setAttribute("d","M "+xy(start+2)+" A 9.5 9.5 0 0 1 "+xy(start+28));
-        arc.setAttribute("class", gaps.includes(i) ? "weak" : "bright");
+        arc.setAttribute("class", sectors[i] === "1" ? "bright" : "weak");
         overlay.append(arc);
       }
-      status.textContent = (12-gaps.length)+t(" von 12 Abschnitten sind heller als der Kern und das äußere Band. Türkis markiert diese Abschnitte. ",
+      status.textContent = (sectors.split("1").length-1)+t(" von 12 Abschnitten sind heller als der Kern und das äußere Band. Türkis markiert diese Abschnitte. ",
         " of 12 sectors are brighter than the core and the outer band. These sectors are marked in turquoise. ")+
-        (gaps.length ? t("Gestrichelte Abschnitte verfehlen die Bedingung.", "Dashed sectors fall short.") : "");
+        (sectors.includes("0") ? t("Gestrichelte Abschnitte verfehlen die Bedingung.", "Dashed sectors fall short.") : "");
     }
     frame.append(img, overlay);
-    fig.append(node("strong", t("Wie weit reicht der helle Rand?", "How far does the bright rim extend?")), frame, controls, status);
+    fig.append(node("strong", t("Wie weit reicht der helle Rand?", "How far does the bright rim extend?")), frame, controls, methods, status);
     show(0);
-    box.append(fig, node("p", t("Beste von acht versetzten Kontrollen im schwächeren Durchgang",
-      "Best of eight offset controls using the lower count") + " · "+sample.control+"/12", "quiet"),
-      node("p", t("Zusatzprobe mit verschobener Mitte. Bei 1, 2 und 3 Pixeln je veränderter Achse bestehen ",
-        "Follow-up with shifted centres. At 1, 2 and 3 pixels along each shifted axis, the passing counts are ")+
+    box.append(fig, check);
+    if (sample.shifts) {
+      box.append(node("p", t("Verschobene Mitte beim Mittelwert. Bei 1, 2 und 3 Pixeln je veränderter Achse bestehen ",
+        "Shifting the centre with the mean test. At 1, 2 and 3 pixels along each shifted axis, the passing counts are ")+
         sample.shifts.map(k => k+"/8").join(" · ")+t(". Für einen zweiten Blick fehlen Daten.", ". No second look is available."), "quiet"));
+    } else if (row.id === "2ba380e8") {
+      box.append(node("p", t("Der Kern erreicht im Mittel 130,98 DN. Selbst der hellste Randabschnitt erreicht nur 117,35 DN. Die feste Schablone könnte für dieses Oval zu groß sein.",
+        "The core averages 130.98 DN. Even the brightest rim sector averages only 117.35 DN. The fixed template may be too large for this oval.")));
+    } else {
+      box.append(node("p", t("Gegenprobe an einer offenen Form. Mindestens neun Abschnitte müssten bei beiden Drehungen heller sein.",
+        "Open-shape control. At least nine sectors would have to be brighter at both rotations."), "quiet"));
+    }
+  }
+  function unitkak(box, link) {
+    const {svg, overlay} = comparisonLayer(box, link, t("Katalog einblenden", "Show catalogue"));
+    const mark = (shape, attrs) => {
+      const obj = svg(shape);
+      for (const [k,v] of Object.entries(attrs)) obj.setAttribute(k, v);
+      overlay.append(obj);
+    };
+    mark("circle", {cx:150.5, cy:78.5, r:6, stroke:"var(--aqua)"});
+    mark("ellipse", {cx:148.109742, cy:158.783769, rx:55.472086, ry:55.333334, stroke:"white", "stroke-dasharray":"6 4"});
+    mark("path", {d:"M 99.365 74.296 h12 M 105.365 68.296 v12", stroke:"#ffce70"});
+    box.append(node("p", t(
+      "Türkis zeigt die erste Bildmarke. Der gestrichelte Kreis zeigt Unitkak laut LPI mit 8,3 km Durchmesser. Seine Mitte liegt 6,02 km von der Marke entfernt. Das goldene Kreuz zeigt den Schwerpunkt der vom USGS kartierten Fläche, 3,39 km entfernt.",
+      "Turquoise marks the first visual pick. The dashed circle shows Unitkak at the LPI position with a diameter of 8.3 km. Its centre lies 6.02 km from the pick. The gold cross marks the centroid of the area mapped by the USGS, 3.39 km away."), "quiet"));
+    const pair = node("a"), img = node("img");
+    img.src = pair.href = "media/radar/B079-008-context.svg";
+    img.width = 1536;
+    img.height = 384;
+    img.alt = t("V079-012 links und V079-013 rechts. Ein dunkles Band zieht vom hellen Hof nach links unten.",
+      "V079-012 on the left and V079-013 on the right. A dark band extends down and left from the bright halo.");
+    pair.append(img);
+    box.append(node("strong", t("Wie weit zieht sich das dunkle Band?", "How far does the dark band extend?")), pair);
+    const layer = comparisonLayer(box, pair, t("Prüflinien einblenden", "Show test lines"));
+    layer.overlay.setAttribute("viewBox", "0 0 1536 384");
+    for (const [x,y,colour] of [[244.75,311.17638,"var(--aqua)"],[532.75,317.39441,"white"]]) {
+      const line = svg("line");
+      line.setAttribute("x1",1204.25);
+      line.setAttribute("y1",39.25);
+      line.setAttribute("x2",x);
+      line.setAttribute("y2",y);
+      line.setAttribute("stroke",colour);
+      line.setAttribute("stroke-width",4);
+      if (colour === "white") line.setAttribute("stroke-dasharray","12 9");
+      layer.overlay.append(line);
+    }
+    for (const [x,y] of [[616.75,205.75],[1204.25,39.25]]) {
+      const dot = svg("circle");
+      dot.setAttribute("cx",x);
+      dot.setAttribute("cy",y);
+      dot.setAttribute("r",13);
+      dot.setAttribute("stroke","var(--aqua)");
+      dot.setAttribute("stroke-width",4);
+      layer.overlay.append(dot);
+    }
+    box.append(node("p", t(
+      "Zwei benachbarte Aufnahmen, zusammen 230,4 km breit. Türkis verbindet die beiden Sichtmarken und verlängert die Linie nach Westen. Weiß zeigt Westsüdwest. In 5 von 18 bzw. 3 von 12 Abschnitten ist die Mitte dunkler als beide Vergleichsbänder. Keine der Linien trifft durchgehend einen dunklen Streifen.",
+      "Two adjacent images span 230.4 km. Turquoise joins the visual marks and extends the line westward. White shows west-southwest. The middle is darker than both flanks in 5 of 18 and 3 of 12 sections respectively. Neither line traces a continuously dark band."), "quiet"));
   }
   function secondReading(box, number) {
     const notes = {
@@ -610,6 +702,7 @@ function researchRecords(data, lang, images) {
         const caption = t("Links die geprüfte Aufnahme, rechts der Gegenblick am selben Ort. Jedes Bild zeigt 22,5 km Breite. Schwarz markiert Datenlücken.",
           "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
         box.append(link, node("p", caption, "quiet"));
+        if (row.id === "9d1230cb") unitkak(box, link);
         const arc = arcTests[row.id];
         if (arc) {
           sampleOverlay(box, link, t("Randpunkte anzeigen", "Show rim samples"),
@@ -639,11 +732,22 @@ function researchRecords(data, lang, images) {
         box.append(line);
       }
       const refs = [[row.source, t("Prüfprotokoll", "Review log")+" · "+row.id]];
+      if (smallRings[row.id]) {
+        ringDetail(box, row, smallRings[row.id]);
+        refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
+      }
+      if (row.source === "review/runs/visual/B079-008-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B079-008.md", t("Bericht zu Ganiki Planitia", "Ganiki Planitia report (German)")],
+          ["survey/B079-008-offsets.json", t("Gegenproben", "Controls")]);
+        if (smallRings[row.id]) refs.push(["survey/B079-008-marks.json", t("Prüfmitten", "Fixed centres")]);
+        if (row.id === "9d1230cb" || row.id === "c19f2eff")
+          refs.push(["survey/B079-008-landmarks.json", t("Lageprüfung", "Position check")]);
+        if (row.id === "9d1230cb") refs.push(["survey/B079-008-context.json", t("Zwei Prüfprofile", "Two profiles")]);
+      }
       if (row.source === "review/runs/visual/B079-000-eb38a0bf35b6cd13.json") {
         refs.push(["survey/B079-000.md", t("Bericht zur neuen Reihe", "Survey report (German)")],
           ["survey/B079-000-offsets.json", t("Gegenproben", "Controls")]);
         if (smallRings[row.id]) {
-          ringDetail(box, row, smallRings[row.id]);
           refs.push(["survey/B079-000-arcs.json", t("Festgelegte Sektoren", "Fixed sectors")],
             ["survey/B079-000-context.json", t("Verschobene Mittelpunkte", "Shifted centres")]);
         }

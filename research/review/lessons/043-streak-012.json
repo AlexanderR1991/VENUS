@@ -1,0 +1,10 @@
+{
+  "id": "043-streak-012",
+  "window": "V079-012",
+  "channel": "visual",
+  "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+  "control": "research/survey/B079-008-context.json",
+  "note": "Die Gerade durch die Erstmarken in V079-013 und V079-012 ist in fünf von 18 Blöcken dunkler als beide Vergleichsbänder. Westlich der zweiten Marke bestehen null von sieben. Auf der WSW-Geraden bestehen drei von zwölf.",
+  "limit": "Die Verbindung wurde nach der Lesung untersucht. Eine gerade Mittellinie kann einen breiteren, versetzten oder gekrümmten Streifen verfehlen. Beide Linien sind nur im Ausschnitt messbar.",
+  "nextTest": "Ein neues westliches oder südliches Fenster zurückhalten. Den Verlauf aus mehreren Querprofilen im bisherigen Bild vorhersagen und die korrigierten Bildkoordinaten vor dem Abruf festhalten."
+}

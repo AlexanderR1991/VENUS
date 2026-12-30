@@ -803,5 +803,70 @@
       "en": "Keep the geometry fixed and replace means with medians to test whether a few bright pixels drive the rim signal."
     },
     "input": "cbb763f12ec5cb081d0c8862c9f37db2099a33883125bc1e574430197049271e"
+  },
+  "visual:0a2c0881": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Im dunklen Keil liegen kurze, versetzte Rippen. Die Spitze trifft eine querende Linie. Eine Folge von Bruchkanten kann diesen Umriss erklären.",
+      "en": "The dark wedge contains short, offset ridges. Its tip meets a transverse line. A series of scarps could explain this outline."
+    },
+    "test": {
+      "de": "In Querprofilen bis über die Kreuzung verfolgen, ob die Ränder zusammenlaufen oder versetzt weiterziehen.",
+      "en": "Follow cross sections beyond the intersection to see whether the margins meet or continue with an offset."
+    },
+    "input": "1d8c2867c8fa255ac087a7c81dcef3840ab7d2ab8239f1c5e2e9bc3821cfc3d8"
+  },
+  "visual:2ba380e8": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Das kleine Oval hat helle Flanken und einen dunklen Fleck. Bei den festen Radien ist der Kern im Mittel heller als jeder Randabschnitt. Die Schablone könnte zu groß sein. Auch eine kleine Grube kommt infrage.",
+      "en": "The small oval has bright flanks and a dark spot. At the fixed radii the core is brighter on average than every rim sector. The template may be too large. A small pit is also possible."
+    },
+    "test": {
+      "de": "An neuen Bildern zuerst den sichtbaren Durchmesser unabhängig bestimmen. Dann vorab passende Radien für offene Bögen und kleine Ovale festlegen.",
+      "en": "Estimate visible diameters independently on new imagery. Select radii for open arcs and small ovals before testing them."
+    },
+    "input": "0399a891c5178f2f7344ed8c0d1d6e12b8cf9431857122b21f6c987c407260b4"
+  },
+  "visual:9d1230cb": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die helle Umrandung und der asymmetrische Hof passen zum Einschlagkrater Unitkak. Der Schwerpunkt der kartierten Fläche liegt 3,39 km von der Sichtmarke entfernt. Der Katalogkreis deckt sich nur teilweise mit dem sichtbaren Rand.",
+      "en": "The bright rim and asymmetric halo are consistent with the impact crater Unitkak. The mapped polygon centroid lies 3.39 km from the visual mark. The catalogue circle overlaps only part of the visible rim."
+    },
+    "test": {
+      "de": "Den kartierten Umriss mit den hellen Flanken vergleichen. Im Westen die dunkle Zone anhand mehrerer Querprofile verfolgen.",
+      "en": "Compare the mapped outline with the bright flanks. Follow the dark area westward with multiple transects."
+    },
+    "input": "0821feae1581bbdf1ca8a0c3c457d2ccd7d72188f7407839fe94229fd99c7507"
+  },
+  "visual:a8064675": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Eine helle Flanke zerfällt am Knick in versetzte Teilstücke. Eine gebogene Geländestufe mit Unterbrechungen erklärt den offenen Bogen.",
+      "en": "A bright flank breaks into offset segments at the bend. An interrupted, curved scarp can account for the open arc."
+    },
+    "test": {
+      "de": "Die Enden getrennt markieren und die Fortsetzung der Krümmung außerhalb des Detailbildes vorhersagen.",
+      "en": "Mark each end separately and predict how the curve should continue outside the detail image."
+    },
+    "input": "226de48a1b2c46f84a9634383281e4bcf005f6db045cd0419741c8f64d1031c5"
+  },
+  "visual:c19f2eff": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Die helle Linie hat mehrere Knicke. Die stärksten Streifen liegen über 49 Quellspalten verteilt. Das spricht gegen eine einzelne defekte Bildspalte. Auch eine Bruchkante kann so aussehen.",
+      "en": "The bright line bends several times. Peak positions span a difference of 49 source columns. A single faulty column is unlikely. A scarp could also produce this pattern."
+    },
+    "test": {
+      "de": "In einer weiteren Aufnahme den Verlauf relativ zu den Querlinien prüfen und die schwache Parallele links mitverfolgen.",
+      "en": "In another image, check its position against the crossing lines and trace the faint parallel line to the left."
+    },
+    "input": "a28e952ab9fe6055111b74371e1be70a212e9090ee2ce733237e63ea7f6d18c8"
   }
 }

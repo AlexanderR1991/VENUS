@@ -1,8 +1,8 @@
 # VENUS · Was wurde wo untersucht?
 
-Am 29. Dezember 2026 umfasst die kombinierte Suche **1.155.637 km² gültige Eingangsfläche**. Das entspricht **0,25116 % der Venusoberfläche**. Davon lassen sich auf 605.356 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
+Am 30. Dezember 2026 umfasst die kombinierte Suche **1.208.721 km² gültige Eingangsfläche**. Das entspricht **0,26270 % der Venusoberfläche**. Davon lassen sich auf 605.356 km² zwei Blickrichtungen grundsätzlich vergleichen. Die bisherige Suche bestätigt keine künstliche Struktur.
 
-[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [Elf Messpakete](runs/)
+[Arbeitsauftrag für KI-Systeme](../../AGENTS.md) · [Aktueller Stand](status.json) · [Fensterregister](windows.jsonl) · [42 frühere Auswertungen](history.json) · [Zwölf Messpakete](runs/)
 
 | Stand der Suche | Fenster mit Daten | Gültige Fläche | Vergleiche an gleicher Stelle |
 | --- | ---: | ---: | ---: |
@@ -17,11 +17,13 @@ Am 29. Dezember 2026 umfasst die kombinierte Suche **1.155.637 km² gültige Ein
 | [Mit B078-232](B078-232.md) | 164 | 1.047.002 km² | 884.723 |
 | [Mit B078-240](B078-240.md) | 172 | 1.102.553 km² | 884.723 |
 | [Mit B079-000](B079-000.md) | 180 | 1.155.637 km² | 884.723 |
+| [Mit B079-008](B079-008.md) | 188 | 1.208.721 km² | 884.723 |
 
 Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach dem Addieren der gültigen Zellen gerundet. Eine Stelle kann viele Schablonen, Drehungen und Größen erzeugen. Das stärkste Paar der Standardsuche liegt in [V078-199](B078-192.md) mit 0,47785. Bisher führte [Artemis A10](../atlas/) mit 0,44828. Die Schwelle beträgt 0,65. Die Formwerte sind keine Wahrscheinlichkeiten.
 
 ## Was die neuen Werkzeuge verändert haben
 
+* **[B079-008 · V079-008 bis V079-015](B079-008.md).** 53.084 km² im Linksblick. Zwei [Prüflinien bei Unitkak](B079-008-context.json) ergeben fünf von 18 und drei von zwölf dunklen Abschnitten. Das kleine Oval in V079-010 verfehlt die [feste Randprobe](B079-008-rims.json). Beide vorab festgelegten Richtungspaare scheitern in allen 64 Feldern, auch mit getauschtem Abstand. Rechtsblick und Stereo fehlen.
 * **[B079-000 · V079-000 bis V079-007](B079-000.md).** 53.084 km² im Linksblick. Beide kleinen Säume bestehen den [Sektorvergleich](B079-000-offsets.json). Verschiebt man die Mitte um drei Pixel je veränderter Achse, bestehen nur noch vier und drei von acht Positionen. Die festen Richtungspaare aus V078-240 bestehen in keinem der 64 Felder. Rechtsblick und Stereo fehlen.
 * **[B078-240 · V078-240 bis V078-247](B078-240.md).** 55.551 km² im Linksblick bis zum Mosaikrand. Ein [Maximum der Feinsuche](B078-240-refine.json) überschreitet die Schwelle nur in einer von 81 Varianten. Die zwei festen Richtungspaare aus V078-237 scheitern in allen 66 vollständigen Feldern. In V078-241 fehlt der [Stereoprobe](B078-240-offsets.json) genau ein Pixel.
 * **[B078-232 · V078-232 bis V078-239](B078-232.md).** 53.084 km² im Linksblick. Das feste Richtungspaar aus V078-227 erreicht höchstens 2/9 in 64 Feldern. In V078-234 bestehen drei vorab festgelegte helle Punkte den Vergleich mit acht versetzten Kontrollen im Stereomosaik. Die [Zweitsicht](B078-232-comparison.md) zeigt den Einfluss der Prüfmitte und prüft das Richtungspaar beider Nachbarfelder in V078-237.
@@ -36,7 +38,7 @@ Die Zeilen sind aufeinanderfolgende Gesamtstände. Die Fläche wird erst nach de
 
 ![Vergleich der sechs Korrelationen und der 25 Nachbarlagen](A19.svg)
 
-In allen 180 Fenstern zusammen melden die Standardsuche drei und die Feinsuche einschließlich dieser drei sieben einseitige Pyramidenformen. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
+In allen 188 Fenstern zusammen melden die Standardsuche drei und die Feinsuche einschließlich dieser drei sieben einseitige Pyramidenformen. Die Modulsuche meldet eine Reihe. Keine dieser Formen oder Reihen ist in einer zweiten Ansicht bestätigt.
 
 ## Erweiterte Nachprüfung
 

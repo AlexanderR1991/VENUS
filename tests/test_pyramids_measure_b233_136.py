@@ -86,10 +86,20 @@ plates=sorted((folder/'second-look').rglob('*.png'))
 items = [(b.name,b.read_bytes()) for b in sorted(folder.glob('*.png'))] + [(b.name,compress(b)) for b in plates]
 print('ORDER',json.dumps([(key,len(data)) for key,data in items]),flush=True)
 budget=2440000
-for key,data in items[0:]:
+for key,data in items[15:]:
     if len(data)>budget: break
     budget-=len(data)
     emit(key,data)
 print('VERIFIED boards',len(plates),budget,flush=True)
+
+def compute(name):
+    script=grid.SURVEY/(job+'-'+name+'.py')
+    args=[sys.executable,str(script),'--write'] + (['--download'] if name=='stereo' else [])
+    print('MEASURED',name,subprocess.check_output(args,text=True)[:110],flush=True)
+
+for name, suffix in [('check','transfer'),('stereo','stereo'),('refine','refine')]:
+    compute(name)
+    evidence(grid.SURVEY/(job+'-'+suffix+'.json'))
+evidence(grid.ROOT/'site/media/radar'/(job+'-refine.svg'))
 
 """

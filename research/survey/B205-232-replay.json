@@ -1,0 +1,57 @@
+{
+  "job": "B205-232",
+  "first": "2dcaa93d41216396954840a047f838b7150223f353f8c1c0d9c25f1a15e64241",
+  "repeat": "032574e2390f27c02e03cdcc072e818a7222da75773ff94dd2b6a048f9436412",
+  "records": [
+    {
+      "window": "V205-232",
+      "look": "Right",
+      "field": "texture.unusual.distance",
+      "first": 2.33442,
+      "repeat": 2.33443
+    },
+    {
+      "window": "V205-236",
+      "look": "Right",
+      "field": "texture.unusual.distance",
+      "first": 7.72661,
+      "repeat": 7.7266
+    },
+    {
+      "window": "V205-236",
+      "look": "Right",
+      "field": "texture.maxwell.distance",
+      "first": 6.2446,
+      "repeat": 6.24459
+    },
+    {
+      "window": "V205-237",
+      "look": "Right",
+      "field": "texture.unusual.distance",
+      "first": 6.89816,
+      "repeat": 6.89814
+    },
+    {
+      "window": "V205-237",
+      "look": "Right",
+      "field": "texture.maxwell.distance",
+      "first": 7.04479,
+      "repeat": 7.04478
+    },
+    {
+      "window": "V205-238",
+      "look": "Right",
+      "field": "texture.maxwell.distance",
+      "first": 4.86899,
+      "repeat": 4.86898
+    },
+    {
+      "window": "V205-239",
+      "look": "Right",
+      "field": "texture.unusual.distance",
+      "first": 3.6557,
+      "repeat": 3.65571
+    }
+  ],
+  "limit": "All differences between the two diagnostics. No tolerance added. The second version also matches a separate focus run and was reproduced by seal and replay."
+}

@@ -1284,5 +1284,109 @@
       "en": "Measure both branch angles along this line and compare them with other junctions in the same window."
     },
     "input": "d488b3a323ecb3c45fcc8cbbadaba5c2e6a33243ae9e552ed21f3da00c8bc4eb"
+  },
+  "visual:0287217f": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die steilen Striche stehen auch im Gegenbild zwischen schrägen Bändern. Mehrere Linien schneiden weitere Rippen. Zwei Bruchscharen erklären die scheinbaren Zellen.",
+      "en": "The steep strokes also appear among diagonal bands in the reverse look. Several lines cut across more ridges. Two sets of fractures can account for the apparent cells."
+    },
+    "test": {
+      "de": "Abstände und Endpunkte der steilen Striche auf beiden Seiten des Bündels messen.",
+      "en": "Measure the spacing and ends of the steep strokes on both sides of the bundle."
+    },
+    "input": "87096e211663d7838931d1d6064d6f04ae2adb36097d4da4217ddf1b19c603a4"
+  },
+  "visual:0529d240": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Ein kurzer Querzug reicht in beiden Bildern zwischen zwei schrägen Kanten. Seine Endpunkte erscheinen im Gegenbild tiefer. Möglich ist eine Querstörung im Rippenfeld.",
+      "en": "A short transverse line spans two sloping edges in both looks. Its ends appear lower in the reverse view. A cross fault within a ridge field is plausible."
+    },
+    "test": {
+      "de": "Nur aus der Umgebung den Versatz schätzen und die Lage beider Enden vorhersagen.",
+      "en": "Estimate the offset from surrounding terrain alone and predict both endpoints."
+    },
+    "input": "89b7bc153a00bcb42006e7b68cb95db6d5979328882d97cc8ad4e4a9770612e1"
+  },
+  "visual:2a317413": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die flache Kante bleibt erkennbar. Zwei Seiten laufen über die vermutete Zelle hinaus. Geneigte Brüche schneiden hier offenbar eine längere Geländestufe.",
+      "en": "The shallow edge remains visible. Two sides extend beyond the proposed cell. Oblique fractures appear to cut a longer scarp."
+    },
+    "test": {
+      "de": "Die nächste Kreuzung jeder Seitenlinie vor der Messung im zweiten Bild vorhersagen.",
+      "en": "Predict the next intersection along each side before measuring in the second view."
+    },
+    "input": "cebf378831cd056137239a34c2d41c2f0599f634b337d67271881153765745bf"
+  },
+  "visual:ed8cd3ab": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Der lange flache Zug ist im Gegenbild leicht versetzt. Die kurzen Zweige werden schwächer. Eine gewundene kleine Geländestufe kann den Verlauf erklären.",
+      "en": "The long shallow line is slightly displaced in the reverse look. Short branches fade. A gently winding scarp may explain the feature."
+    },
+    "test": {
+      "de": "Eine Gerade an die Außenabschnitte legen und den Abstand der Mitte in beiden Blicken vergleichen.",
+      "en": "Fit a line to the outer segments and compare the midpoint offset in both looks."
+    },
+    "input": "52ea710143ee03e0798e663708e5542f2dcd9885b91ff25f44c611829336430e"
+  },
+  "visual:6ba7b60d": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "An der vermeintlichen Raute laufen mehrere Rippen weiter. Ein Teil der Gegenseite fehlt im zweiten Bild. Kreuzende Brüche sind möglich, der Umriss bleibt offen.",
+      "en": "Several ridges extend beyond the apparent diamond. Part of the opposite side is missing in the second look. Intersecting fractures are plausible. The outline remains open."
+    },
+    "test": {
+      "de": "Jede Seite über beide Ecken verlängern und die acht Fortsetzungen getrennt an gültigen Pixeln prüfen.",
+      "en": "Extend each side past both corners and test all eight extensions separately on valid pixels."
+    },
+    "input": "0b8769879d5dee4d93e70104576fdbe1405fbbd89ac28388154b55d8edf4406b"
+  },
+  "visual:32713f84": {
+    "geology": "mixed",
+    "place": "missing",
+    "geo": {
+      "de": "Zwei gebogene Linienscharen bilden ein enges Netz. Der Linksblick enthält hier keine Daten. Auch das Stereomosaik lässt die markierte Kreuzung offen.",
+      "en": "Two curved line families form a tight mesh. The left look has no data here. The stereo mosaic also misses the marked crossing."
+    },
+    "test": {
+      "de": "Die Linien außerhalb des Ausfalls getrennt fortsetzen und die vorhergesagten Kreuzungen an einer vollständigen Aufnahme prüfen.",
+      "en": "Extrapolate the two line families separately and check the predicted crossings in a complete observation."
+    },
+    "input": "ed0bacbc52c5e7da991cc20c74c54a192cd18381f6cb9106402b284ab7c84352"
+  },
+  "visual:1206d1ed": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die dunkle Kerbe liegt zwischen gebogenen Rippen. Ihre Breite und der Kontrast am unteren Rand wechseln mit der Blickrichtung, wie an einem Hang zu erwarten.",
+      "en": "The dark notch lies between curved ridges. Its width and the contrast of the lower edge change with the look direction, consistent with a slope."
+    },
+    "test": {
+      "de": "Die beiden Randlinien unabhängig vom dunkelsten Fleck bis zur nächsten Biegung verfolgen.",
+      "en": "Trace both edges to the next bend independently of the darkest patch."
+    },
+    "input": "70388aa3edb02549f0dabd2756c6e4f4d4fb9be2b68a64cb18cbc218d35d2282"
+  },
+  "visual:44c17132": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die steilen Äste münden an verschiedenen Stellen in ein helles Doppelband. Ein aufgefächerter Bruchzug passt zu den versetzten Knicken.",
+      "en": "The steep branches meet a bright double band at different points. A splaying fracture zone fits the staggered bends."
+    },
+    "test": {
+      "de": "Die Reihenfolge der Äste auf zwei Querprofilen mit ihren Einmündungen abgleichen.",
+      "en": "Compare the order of branches on two cross sections with their junctions."
+    },
+    "input": "5c146fd398637e45186091b6f64f86ae200c5d4a50a95f7071ba49e9bfca46ec"
   }
 }

@@ -142,3 +142,7 @@ Bei der [zweiten Sichtung desselben Bildes](../survey/B187-296/bf952718.svg) lag
 ## B151-320 · Gleiche Aufnahme, gleicher Ort?
 
 Beim [Oval in V151-321](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A40036c4a&view=1&layers=visual&pegel=320&centre=1.425332,170.756635#radar) setzen zwei Lesungen ihre Marken nur 237 m auseinander. Öffne im Stereo die Messfelder. Sie erfassen einen kleinen Teil im Inneren. Das stärkste Quadrat des Fensters liegt fast 10 km entfernt am Saum. Vergleiche damit das [helle Dreieck](../../site/media/radar/visual/8dd9617e-eb38a0bf35b6cd13.svg) und die [Stufe der zweiten Lesung](../survey/B151-320/8dd9617e.svg) in V151-325. Dort liegen die Marken 46,55 km auseinander. Die [Abstandsprüfung](../survey/B151-320-readings.json) trennt Übereinstimmung bei der Bildauswahl von Übereinstimmung am Ort.
+
+## B205-232 · Was deckt der Gegenblick ab?
+
+Sieh dir [das Liniennetz in V205-233](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A32713f84&view=1&layers=visual&centre=-27.987401,108.402085#radar) an. Blende das Prüffeld ein. Das Stereobild enthält am Rand 25.218 gültige Pixel. Für die Kreuzung in der Mitte reicht das nicht. Am [Doppelbild in V205-238](../../site/media/radar/B205-232-fields.svg) ist es umgekehrt. Beide gelben Rahmen zeigen alle 2.304 Bildpunkte derselben Stelle im selben Blick. Erst durch das umliegende Gelände ändern sich die [Detailwerte und Richtungsprüfungen](../survey/B205-232.md).

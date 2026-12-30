@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="de" href="aufnahmen.html">
   <link rel="stylesheet" href="radar-guide.css">
   <link rel="stylesheet" href="radar-gallery.css">
-  <script defer src="radar-gallery.js?v=44b891fb"></script>
+  <script defer src="radar-gallery.js?v=26f11906"></script>
 </head>
 <body>
   <header class="guide-nav">
@@ -22,7 +22,7 @@
       <div>
         <div class="kicker">Magellan &nbsp; / &nbsp; NASA · JPL · USGS</div>
         <h1>Radar images</h1>
-        <p class="lead">The latest runs appear first. Open an image to inspect the site and compare viewing directions.</p>
+        <p class="lead">The colour shows the review priority. Open an image to inspect the site and compare viewing directions.</p>
       </div>
       <dl id="totals" hidden>
         <div><dt>Images</dt><dd id="total-views"></dd></div>
@@ -45,7 +45,8 @@
         </select>
         <select id="order" aria-label="Sort by">
           <option value="new">Newest first</option>
-          <option value="rank">By review priority</option>
+          <option value="rank">Orange → Grey</option>
+          <option value="rank-reverse">Grey → Orange</option>
         </select>
         <label class="alert-toggle"><input type="checkbox" id="flagged"> Visual alerts only</label>
       </div>

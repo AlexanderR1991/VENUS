@@ -200,9 +200,17 @@ def check_gallery(p, w, lang):
     p.locator("[data-key=violet]").click()
     expect(cards).to_have_count(sum(r["grade"]=="violet" for r in rows))
     p.locator("[data-key=all]").click()
-    p.locator("#order").select_option("rank")
-    assert cards.first.get_attribute("data-grade")==next(g for g in scale if any(r["grade"]==g for r in rows))
+    colours = ["orange", "violet", "blue", "green", "white", "gray"]
+    assert list(scale) == colours
+    for order, reverse in (("rank", False), ("rank-reverse", True)):
+        p.locator("#order").select_option(order)
+        expected = sorted(rows, key=lambda r: colours.index(r["grade"] or "gray"), reverse=reverse)
+        assert cards.evaluate_all("a=>a.map(x=>x.dataset.id)") == [r["id"] for r in expected]
+    assert p.locator("#language").get_attribute("href").endswith("?sort=rank-reverse")
+    p.reload()
+    expect(p.locator("#order")).to_have_value("rank-reverse")
     p.locator("#order").select_option("new")
+    assert cards.evaluate_all("a=>a.map(x=>x.dataset.id)") == [r["id"] for r in rows]
     sides={(r["window"],r["side"]):r for r in rows}
     left=next(r for r in rows if r["side"]=="Left" and (r["window"],"Right") in sides
               and sides[r["window"],"Right"]["grade"]!=r["grade"])

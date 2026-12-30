@@ -85,14 +85,15 @@ plates=sorted((folder/'second-look').rglob('*.png'))
 
 items = [(b.name,b.read_bytes()) for b in sorted(folder.glob('*.png'))] + [(b.name,compress(b)) for b in plates]
 print('ORDER',json.dumps([(key,len(data)) for key,data in items]),flush=True)
-budget=5550000
-seen=set()
-for key,data in items:
-    if data in seen:continue
-    seen.add(data)
-    if len(data)>budget: break
-    budget-=len(data)
-    emit(key,data)
-print('VERIFIED boards',len(plates),budget,flush=True)
 
+for key,data in items:
+    if key.startswith("V205-238-Right-offset-384-") or key.startswith("V205-238-Right-unusual") or key.startswith("V205-239-") or key.startswith('V205-234-Right-unusual'):
+        emit(key,data)
+print('VERIFIED boards',len(plates),flush=True)
+script=grid.SURVEY/(job+'-stereo.py')
+for args in (['--write','--download','--pair','stereo.png'],[]):
+    subprocess.run([sys.executable,str(script)]+args,check=True)
+evidence(script.with_suffix('.json'))
+evidence(grid.ROOT/'site/media/radar/B205-232-grid.svg')
+emit('stereo.png', Path('stereo.png').read_bytes())
 """

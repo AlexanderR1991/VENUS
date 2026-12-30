@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 164,
-  "questionsSHA256": "db3a45d0b7938d6b644aa5c0855b6f6066f8bfab770c597d12ac2a2b6b0fbbe4",
+  "questionCount": 167,
+  "questionsSHA256": "51d4f20e9561fee3969a398b2661eba36ef9e5ae8c79373fb85f20ac5881b45b",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 236,
-    "views": 358,
-    "pairedTests": 1041592,
+    "windows": 244,
+    "views": 374,
+    "pairedTests": 1071307,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 141,
+    "nine": 144,
     "reverseNine": 6,
-    "reverseMissing": 53,
+    "reverseMissing": 56,
     "localRepeat": 1,
-    "standardTests": 1285880,
+    "standardTests": 1331553,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 48809564,
+    "moduleTests": 50599389,
     "moduleHits": 1,
-    "localPoses": 1728096,
-    "sideTests": 61270,
-    "fields": 2815,
-    "valid": 2495,
-    "eligible": 1084,
+    "localPoses": 1756587,
+    "sideTests": 63070,
+    "fields": 2943,
+    "valid": 2559,
+    "eligible": 1107,
     "reverseJoint0to9": [
       54,
       12,
@@ -66,18 +66,18 @@
     ],
     "contours": {
       "arc": {
-        "tested": 12715129,
-        "available": 229,
+        "tested": 13158964,
+        "available": 242,
         "positive": 0
       },
       "dark": {
-        "tested": 12715129,
-        "available": 234,
+        "tested": 13158964,
+        "available": 245,
         "positive": 16
       },
       "junction": {
-        "tested": 12715129,
-        "available": 227,
+        "tested": 13158964,
+        "available": 239,
         "positive": 0
       }
     },
@@ -1071,6 +1071,64 @@
       }
     },
     {
+      "job": "B205-232",
+      "source": "research/review/runs/B205-232-3361b4008074b2fa.json",
+      "digest": "51fad3f902e2b08913a7c547ec51b8c3f7721b9a196174824a7d2f4b405ce55d",
+      "summary": {
+        "windows": 8,
+        "views": 16,
+        "pairedTests": 29715,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 3,
+        "reverseNine": 0,
+        "reverseMissing": 3,
+        "localRepeat": 0,
+        "standardTests": 45673,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 1789825,
+        "moduleHits": 0,
+        "localPoses": 28491,
+        "sideTests": 1800,
+        "fields": 128,
+        "valid": 64,
+        "eligible": 23,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 443835,
+            "available": 13,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 443835,
+            "available": 11,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 443835,
+            "available": 12,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
+    },
+    {
       "job": "B219-160",
       "source": "research/review/runs/B219-160-3361b4008074b2fa.json",
       "digest": "2c717158e37b6ee0417f549fa3931b5d2dfbecdd4bbc319d5b4cebabf3d79518",
@@ -2033,20 +2091,50 @@
       "note": "Die stärkste Feinschablone sitzt am westlichen Rand des Ovals. Der Wert für 2,012 km Seitenlänge fällt von 0,600 auf 0,01144 im Stereo. Alle 3.136 benötigten Stereopixel sind gültig, obwohl der größere Bildausschnitt eine Lücke zeigt.",
       "limit": "An keinem der acht Standardmaxima gibt es eine vollständige Stereo-Messung. Die Feinschablone liegt an einem anderen Ort. Die Auswahl nach dem höchsten Linkswert begünstigt hohe Erstwerte.",
       "nextTest": "Für das nächste Paket die Datenabdeckung an jedem Standardmaximum und jedem Feinmaximum getrennt prüfen, bevor die Werte verglichen werden."
+    },
+    {
+      "id": "086-mesh-233",
+      "window": "V205-233",
+      "channel": "visual",
+      "source": "research/review/runs/B205-232-3361b4008074b2fa.json",
+      "control": "research/survey/B205-232-coverage.json",
+      "note": "Bei 32713f84 deckt der Rechtsblick alle 90.000 Pixel ab, der Linksblick keines. Stereo liefert 25.218 Werte am Rand. Die markierte Kreuzung bleibt auch im 65 × 65 Pixel großen Prüffeld ohne vergleichbaren Wert.",
+      "limit": "Die Teilabdeckung gilt für den Ausschnitt. Die um 96 Pixel in beide Achsen versetzte Vergleichsstelle ist nicht die Kreuzung. Ihre Korrelation darf den fehlenden Gegenwert nicht ersetzen.",
+      "nextTest": "Bei allen neuen Lücken neben der Zahl gültiger Bildpixel zusätzlich prüfen, ob der feste 65er-Ausschnitt vollständig ist. In einer anderen Aufnahme dieselben Knoten vorab markieren."
+    },
+    {
+      "id": "087-marks-238",
+      "window": "V205-238",
+      "channel": "visual",
+      "source": "research/review/runs/B205-232-3361b4008074b2fa.json",
+      "control": "research/survey/B205-232-marks.json",
+      "note": "Im vorab festgelegten Kilometertest liegen null von 15 Erstmarken und null von 120 versetzten Vergleichsmarken nahe der jeweils besten lokalen Schablone. Am nächsten liegt V205-238 rechts mit 5,36 km. V205-235 rechts hat kein lokales Maximum.",
+      "limit": "Ein Test mit ausschließlich großen Abständen vergleicht zwei Nullraten. Die 120 Kontrollen sind abhängig. Die Nullraten belegen weder Gleichwertigkeit noch das Fehlen anderer Formen.",
+      "nextTest": "Für eine neue Serie denselben Radius beibehalten, zusätzlich vorab die Abstände zu allen geprüften lokalen Vorschlägen sichern und mit denselben acht Versätzen vergleichen. Pro Fenster zusammenfassen."
+    },
+    {
+      "id": "088-transfer-238",
+      "window": "V205-238",
+      "channel": "directions",
+      "source": "research/review/runs/B205-232-3361b4008074b2fa.json",
+      "control": "research/survey/B205-232-cross.json",
+      "note": "Zwei Felder mit 25 % gemeinsamer Fläche wählen dasselbe 48er-Quadrat bei (432,336). Beide Richtungs- und Abstandspaare bestehen lokal 9 von 9 Teilfeldern. Im jeweils anderen Feld bestehen beide 0 von 9. Von allen 28 Übertragungen im Paket erreicht nur eine 1 von 9.",
+      "limit": "Erkundung nach der Sichtung. Die Richtungsprüfung gilt für ganze Felder, der Detailwert hängt von der jeweiligen Umgebung ab. Im Linksblick fehlt jeder der 2.304 Pixel dieses Quadrats.",
+      "nextTest": "Im nächsten Paket vor der Sichtung für alle Feldpaare mit gemeinsamem Detail den Abstand der Feldmittelpunkte und den Überlappungsanteil sichern. Richtungen und Abstände separat sowie gemeinsam übertragen."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 236,
-      "views": 358,
-      "comparisons": 230,
-      "alerts": 86,
-      "alertWindows": 77,
-      "patches": 2526,
+      "windows": 244,
+      "views": 374,
+      "comparisons": 244,
+      "alerts": 94,
+      "alertWindows": 83,
+      "patches": 2590,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "3860012aaa4bfaaf7be390a248d704d633f7dcdafa50d3cad644842199efae09"
+    "sha256": "b272e6c46d3081d19d89da38243345484ad6a7bde560db7744b118ecc1990396"
   }
 }

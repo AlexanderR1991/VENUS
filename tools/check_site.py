@@ -1190,6 +1190,35 @@ def check_visual(p, w, de):
                 expect(panel).to_contain_text("Datenlücke" if de else "data gap")
                 assert gap["window"] == row["window"] and gap["look"] == row["look"]
             assert p.evaluate("document.documentElement.scrollWidth") <= w
+        if batch == "B205-232":
+            for suffix in (".md","-marks.json"):
+                expect(panel.locator(f'a[href$="/survey/{batch}{suffix}"]')).to_have_count(1)
+            patches = [r for r in details["items"] if (r["id"],r["look"],r["kind"]) ==
+                       (row["window"],row["look"],"unusual")]
+            expect(panel.locator("a.patch-link")).to_have_count(len(patches))
+            for item in patches:
+                patch = ".".join(str(item[k]) for k in ("id","look","x","y","kind"))
+                page = "aufnahmen.html" if de else "images.html"
+                expect(panel.locator("a.patch-link")).to_have_attribute("href",page+f"?run={batch}&patch={patch}#second-look")
+            if code in ("32713f84", "44c17132"):
+                grid = code == "32713f84"
+                image = "grid" if grid else "fields"
+                proof = "coverage" if grid else "cross"
+                expect(panel.locator(f'a[href$="/survey/{batch}-{proof}.json"]')).to_have_count(1)
+                frame = panel.locator(f"a[href$='{batch}-{image}.svg']")
+                image_size = frame.locator("img").evaluate("async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}")
+                assert image_size == ([600,300] if grid else [768,384])
+                switch = panel.locator(".radar-tools button")
+                layer = frame.locator("svg")
+                expect(layer).to_be_hidden()
+                switch.click()
+                expect(layer).to_be_visible()
+                expect(switch).to_have_attribute("aria-pressed","true")
+                xy = layer.locator("rect").evaluate_all("els=>els.map(e=>['x','y','width','height'].map(k=>+e.getAttribute(k)))")
+                assert xy == ([[118,118,65,65],[418,118,65,65]] if grid else [[150,150,150,150],[300,0,150,150]])
+                switch.click()
+                expect(layer).to_be_hidden()
+            assert p.evaluate("document.documentElement.scrollWidth") <= w
         if batch == "B233-136":
             check_strip(p, panel, row)
             if row["look"] == "Right":

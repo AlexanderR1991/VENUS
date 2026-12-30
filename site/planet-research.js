@@ -1395,6 +1395,7 @@ function researchRecords(data, lang, images, hydro) {
     const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note,
       row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : "",
       row.source.includes("/B151-320-") ? t("B151-320 Äquator Wasser Land Rand", "B151-320 equator water land edge") : "",
+      row.source.includes("/B205-232-") ? t("B205-232 Kontrollgebiet", "B205-232 control area") : "",
       row.source.includes("/B187-296-") ? t("B187-296 Relief Wasser Land Höhenprofil", "B187-296 relief water land elevation profile") : "",
       profileMarks[row.id] ? t("B233-136 Wasser Land Modellküste", "B233-136 water land model coast") : "",
       southMarks[row.id] ? t("B219-160 Wasser Land Modellküste", "B219-160 water land model coast") : ""].join(" ");
@@ -1423,6 +1424,29 @@ function researchRecords(data, lang, images, hydro) {
         if (southMarks[row.id]) southernProfile(box, row);
         if (row.id === "9d1230cb") unitkak(box, link);
         if (row.id === "7d9c12c4") track025(box);
+        if (row.id === "32713f84") {
+          const pair = southernImage("grid", 600, 300, t(
+            "Links das Netz im Rechtsblick. Rechts liefert Stereo nur einen Teil der unteren rechten Ecke.",
+            "The mesh in the right look, next to the partially covered stereo view."), "B205-232");
+          box.append(node("strong", t("Reicht Stereo bis zur Kreuzung?", "Does stereo reach the crossing?")),
+            pair, node("p", t("Links siehst du die gekrümmten Maschen. Rechts liefert das Stereomosaik 25.218 von 90.000 Bildpunkten. Am markierten Ort fehlen Daten für den Vergleich.",
+              "The curved mesh is on the left. On the right, the stereo mosaic covers 25,218 of 90,000 pixels. The marked location lacks the data needed for a comparison."), "quiet"));
+          sampleOverlay(box, pair, t("Prüffeld einblenden", "Show test area"),
+            [[150.5, 150.5, 65, 0, false], [450.5, 150.5, 65, 0, false]]);
+        }
+        if (row.id === "44c17132") {
+          const frames = southernImage("fields", 768, 384, t(
+            "Zwei Ausschnitte des Rechtsblicks mit derselben hellen Rippe im gelben Rahmen.",
+            "Two crops of the right look with the same bright ridge in each yellow frame."), "B205-232");
+          box.append(node("strong", t("Eine Rippe in zwei Suchfeldern", "One ridge in two search fields")),
+            node("p", t("Zum Vergleich eine andere Stelle in V205-238. Beide Felder stammen aus dem Rechtsblick. Die gelben Rahmen zeigen dieselben 48 × 48 Pixel. Der Kontrast ist pro Feld angepasst.",
+              "Compare another location in V205-238. Both fields come from the right look. The yellow frames enclose the same 48 × 48 pixels. Contrast is scaled per field.")),
+            frames);
+          sampleOverlay(box, frames, t("Gemeinsames Viertel zeigen", "Show shared quarter"),
+            [[225, 225, 150, 0, false], [375, 75, 150, 0, false]]);
+          box.append(node("p", t("Im eigenen Feld passen beide Richtungspaare jeweils in 9 von 9 Ausschnitten. Im jeweils anderen Feld passen sie in 0 von 9. Die Wiederholung hängt von der Umgebung ab.",
+            "Both direction pairs pass 9 of 9 local tests in their own field and 0 of 9 in the other field. The pattern depends on the surrounding terrain."), "quiet"));
+        }
         if (row.id === "bf952718") {
           box.append(node("strong", t("Datenlücke oder dunkler Boden?", "Dark ground or a data gap?")),
             node("p", t("Die schwarze Fläche liegt abseits der markierten Rinne. Im Linksblick fehlen 32.143 zusammenhängende Messwerte. Rechts sind alle 32.143 Stellen abgedeckt. Die Ursache der Datenlücke bleibt offen.", "The black area is separate from the marked trough. It is a data gap of 32,143 connected pixels in the left look. All 32,143 positions have data in the right look. The cause remains unknown.")),
@@ -1458,6 +1482,12 @@ function researchRecords(data, lang, images, hydro) {
         box.append(line);
       }
       const refs = [[row.source, t("Prüfprotokoll", "Review log")+" · "+row.id]];
+      if (row.source === "review/runs/visual/B205-232-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B205-232.md", t("Bericht zum Kontrollgebiet", "Control area report (German)")],
+          ["survey/B205-232-marks.json", t("Abstände zur Schablone", "Template distances")]);
+        if (row.id === "32713f84") refs.push(["survey/B205-232-coverage.json", t("Abdeckung im Stereobild", "Stereo coverage")]);
+        if (row.id === "44c17132") refs.push(["survey/B205-232-cross.json", t("Alle 28 Übertragungen", "All 28 transfers")]);
+      }
       if (smallRings[row.id]) {
         ringDetail(box, row, smallRings[row.id]);
         refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
@@ -1508,13 +1538,15 @@ function researchRecords(data, lang, images, hydro) {
           ["survey/B233-136-scale.json", t("Alle 71 Pegelstufen", "All 71 slider settings")],
           ["survey/B233-136-offsets.json", t("Beide Bildlesungen", "Both readings")]);
       }
-      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B151-320)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B151-320)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
       if (patchBatch) {
         const patches = {
           "9251acd4": "960.0",
           "40036c4a": "192.384",
           "af4c25d3": "576.384",
           "8dd9617e": "0.0",
+          "1206d1ed": "0.0", "32713f84": "576.384", "6ba7b60d": "192.0",
+          "ed8cd3ab": "960.384", "0529d240": "0.384",
           "2afb3696": "192.384",
           "0ac11bdb": "768.384",
           "98e34ed6": "768.0",

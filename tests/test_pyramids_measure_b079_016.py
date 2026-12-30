@@ -62,7 +62,7 @@ for f in ('first.json','diagnostics.json'):
     emit(f,(folder/f).read_bytes())
 for b in []:
     emit(b.name,b.read_bytes())
-for b in sorted((folder/'second-look').rglob('*.png'))[4:11]:
+for b in sorted((folder/'second-look').rglob('*.png'))[11:17]:
     emit(b.name,b.read_bytes())
 print('VERIFIED boards', flush=True)
 

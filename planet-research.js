@@ -92,7 +92,7 @@ function researchRecords(data, lang, images, hydro) {
       status === "both" ? t("Beide Blicke bestehen den Test", "Both looks pass the test") :
       status === "missing" ? t("Gegenblick fehlt", "Opposite look unavailable") :
       t("Gegenprobe nicht bestanden", "Opposite look fails the test");
-    add("finding", row, place+" · "+test, id+" "+verdict, box => {
+    add("finding", row, place+" · "+test, id+" "+verdict+highlandTerms(id), box => {
       const score = family === "direction" ? n => fmt(n)+" / 9" : contrast;
       const values = [score(primary), opposite == null ? "—" : score(opposite)];
       if (look === "Right") values.reverse();
@@ -111,6 +111,7 @@ function researchRecords(data, lang, images, hydro) {
           link.append(image);
           box.append(link);
         }
+        if (isHighland153(id)) highlandProfile(box, id);
         return;
       }
       const scale = fmt(row.side)+" km";
@@ -138,6 +139,7 @@ function researchRecords(data, lang, images, hydro) {
       refs.push(["survey/README.md", t("Auswahlregeln", "Selection rules")]);
       box.append(links(...refs));
       if (isNorthernStrip(id)) northernProfile(box, id);
+      if (isHighland153(id)) highlandProfile(box, id);
       if (row.id === "V166-287-pyramid") {
         dryTemplate(box);
         dryProfile(box,id);
@@ -189,7 +191,8 @@ function researchRecords(data, lang, images, hydro) {
     const hit = score >= 0.65;
     const record = {
       kind, id, name:area+" · "+id, lat:row.lat, lon:row.lon,
-      keywords:t("Pyramidensuche Schablone ", "Pyramid search template ") + (hit ? t("Schwelle", "threshold") : ""),
+      keywords:t("Pyramidensuche Schablone ", "Pyramid search template ") + (hit ? t("Schwelle", "threshold") : "") +
+        highlandTerms(id),
       mode:"single",
       setMode(mode) {
         this.mode = mode==="joint" && row.pair ? "joint" : "single";
@@ -338,6 +341,7 @@ function researchRecords(data, lang, images, hydro) {
           box.append(a);
         }
         if (isNorthernStrip(id)) northernProfile(box, id);
+        if (isHighland153(id)) highlandProfile(box, id);
         if (/^V166-28[0-7]$/.test(id)) {
           if (id === "V166-287") dryTemplate(box);
           dryProfile(box,id);
@@ -1069,9 +1073,10 @@ function researchRecords(data, lang, images, hydro) {
     return refs;
   }
   // Three measured GTDR rows at the same longitude. Horizontal positions are cell centres.
-  function reliefTransect(panel, windowId, rows) {
+  function reliefTransect(panel, windowId, rows, options = {}) {
+    const {firstColumn = 1934, topM = 5100, edges, jumps, start} = options;
     const n = rows.length/3, box = node("div", "", "relief-transect");
-    const width = 560, step = width/n, x = i => (i+.5)*step, y = z => 12+(5100-z)*.026;
+    const width = 560, step = width/n, x = i => (i+.5)*step, y = z => 12+(topM-z)*.026;
     const palette = ["#ffc17b", "#f0e2fa", "#9eb8ff"];
     const rowNames = [t("Nord", "North"), t("Mitte", "Middle"), t("Süd", "South")];
     const svg = (name, attrs = {}) => {
@@ -1101,29 +1106,53 @@ function researchRecords(data, lang, images, hydro) {
     const slider = node("input");
     Object.assign(slider, {type:"range", min:"0", max:String(n-1), step:"1"});
     slider.setAttribute("aria-label", t("Längengrad im Höhenprofil", "Longitude along the profile"));
-    const jump = node("button", t("Größter Höhenunterschied", "Largest elevation difference"));
-    jump.type = "button";
-    const lon = i => (1934+i+.5)*360/2048-180;
-    const tile = i => Math.floor((lon(i)-159.90573208)*8/(169.09237318-159.90573208));
+    const lon = i => (firstColumn+i+.5)*360/2048-180;
+    const tile = i => edges ? edges.findIndex(edge => edge > i)-1 :
+      Math.floor((lon(i)-159.90573208)*8/(169.09237318-159.90573208));
     const range = i => {
       const h = points.map(p=>p.data[i]);
       return Math.max(...h)-Math.min(...h);
     };
-    const index = Number(windowId.slice(-3))-296;
+    const label = i => edges ? "V153-"+String(16+tile(i)).padStart(3,"0") : "V187-"+(296+tile(i));
     const cols = Array.from({length:n}, (_,i)=>i);
     const widest = indices => indices.reduce((a,b)=>range(a)>=range(b)?a:b);
-    slider.value = widest(cols.filter(i=>tile(i)===index));
+    slider.value = start ?? widest(cols.filter(i=>label(i)===windowId));
     heading.append(at, readout);
     box.append(node("strong", t("Drei Höhen am selben Längengrad", "Three elevations at one longitude")),
-      heading, chart, slider, cells, jump, node("p", t(
+      heading, chart, slider, cells);
+    const jumpButtons = [];
+    const margin = node("p", "", "relief-clearance");
+    if (jumps) {
+      const picker = node("div", "", "relief-jumps");
+      picker.setAttribute("role", "group");
+      picker.setAttribute("aria-label", t("Höhen vergleichen", "Compare elevations"));
+      for (const [i, row, name] of jumps) {
+        const button = node("button", name);
+        button.type = "button";
+        button.append(node("b", fmt(points[row].data[i])+" m"));
+        button.onclick = () => { slider.value = i; inspect(); };
+        picker.append(button);
+        jumpButtons.push({button, i, row});
+      }
+      margin.setAttribute("aria-live", "polite");
+      box.append(margin, picker, node("p", t(
+        "Die Suche prüft 72 von 150 Zellmitten direkt. Springe von der höchsten Probe eine Spalte nach Osten zur höchsten Zelle. Sie liegt 140 m höher und zählt als Nachbar beim Reliefvergleich mit.",
+        "The search samples 72 of 150 cell centres directly. Jump one column east from the highest probe to the highest cell. It rises another 140 m and contributes to the relief comparison as a neighbour.")));
+    } else {
+      const jump = node("button", t("Größter Höhenunterschied", "Largest elevation difference"));
+      jump.type = "button";
+      jump.onclick = () => { slider.value = widest(cols); inspect(); };
+      box.append(jump);
+    }
+    box.append(node("p", t(
         "Ziehe den Regler von West nach Ost. Die drei Linien verbinden benachbarte Messpunkte. Nord und Süd liegen rund 37 km auseinander. Die gestrichelte Linie zeigt die Referenzhöhe, Türkis den Modellpegel.",
         "Drag from west to east. Lines connect adjacent samples. North and south are about 37 km apart. The dashed line marks zero elevation and turquoise shows the model water level."), "quiet"));
     panel.append(box);
     let level;
     function inspect() {
       const i = Number(slider.value);
-      at.textContent = fmt(+lon(i).toFixed(2))+t("° O", "° E")+" · V187-"+(296+tile(i));
-      readout.textContent = "Δ "+fmt(range(i))+" m";
+      at.textContent = fmt(+Math.abs(lon(i)).toFixed(2))+(lon(i) < 0 ? "° W" : t("° O", "° E"))+" · "+label(i);
+      readout.textContent = (jumps ? t("Spanne ", "Range ") : "Δ ")+fmt(range(i))+" m";
       cursor.setAttribute("x1", x(i));
       cursor.setAttribute("x2", x(i));
       const notes = [];
@@ -1135,10 +1164,19 @@ function researchRecords(data, lang, images, hydro) {
         p.state.textContent = level !== null && h < level ? t("Wasser","Water") : "Land";
         notes.push(rowNames[j]+" "+p.high.textContent+" "+p.state.textContent);
       }
+      if (jumps) {
+        const low = Math.min(...points.map(p => p.data[i]));
+        const gap = level === null ? t("Wasser aus", "Water off") :
+          fmt(Math.round(low-level))+t(" m über dem Pegel", " m above the waterline");
+        margin.textContent = t("Tiefste Zelle hier ", "Lowest cell here ")+fmt(low)+" m · "+gap;
+        const active = jumpButtons.find(b => b.i === i);
+        jumpButtons.forEach(b => b.button.setAttribute("aria-pressed", String(b === active)));
+        points.forEach((p, j) => p.high.parentElement.classList.toggle("relief-focus", j === active?.row));
+        notes.push(gap);
+      }
       slider.setAttribute("aria-valuetext", at.textContent+" · "+notes.join(", "));
     }
     slider.oninput = inspect;
-    jump.onclick = () => { slider.value = widest(cols); inspect(); };
     return current => {
       level = current;
       const top = level === null ? 192 : y(level);
@@ -1462,6 +1500,96 @@ function researchRecords(data, lang, images, hydro) {
       links(["survey/B052-016-dark.json",t("Sechs Formen im Vergleich","Compare six shapes")]));
   }
 
+  function isHighland153(id) {
+    return /^V153-0(1[6-9]|2[0-3])(?:-[LR]\d*)?$/.test(id);
+  }
+
+  function highlandTerms(id) {
+    return isHighland153(id) ? t(" B153-016 Äquator Hochland Höhenprofil Wasser Land Stichprobe Gitter",
+      " B153-016 equator highland elevation profile water land probe grid") : "";
+  }
+
+  function chainProfile(box, link, row) {
+    // Native x columns from B153-016-chain.json, fixed transect at dy = 0.
+    const left = [755,766,790,854,889,952,984,1001,1029,1040,1061,1087,1100,1113,1165];
+    const right = [751,801,837,894,912,959,993,1070,1156];
+    const levels = [
+      [10, left, right],
+      [15, [766,790,854,889,984,1001,1040,1061,1087,1100,1113], [751,837,959,1070,1156]],
+      [20, [766,790,854,984,1001,1040,1061,1087,1100,1113], [959]]
+    ];
+    const {svg, overlay, controls} = comparisonLayer(box, link, t("Messlinie", "Transect"));
+    const toggle = controls.firstElementChild;
+    const label = node("p", "", "quiet");
+    label.setAttribute("aria-live","polite");
+    const firstLeft = row.id === "56ebe929";
+    const x0 = row.x - 150, y0 = row.y - 150;
+    const height = x => 545 - (x - 730)*265/520;
+    const buttons = levels.map(([threshold]) => {
+      const button = node("button", threshold+" DN");
+      button.type = "button";
+      controls.append(button);
+      return button;
+    });
+    function set(i) {
+      const [threshold, l, r] = levels[i];
+      buttons.forEach((b,j) => b.setAttribute("aria-pressed", String(j === i)));
+      overlay.replaceChildren();
+      for (const [j, points] of (firstLeft ? [l,r] : [r,l]).entries()) {
+        const base = 300*j, colour = points === l ? "var(--aqua)" : "#ffcf8a";
+        const line = svg("path");
+        line.setAttribute("d", "M"+base+" "+(height(x0-.5)-y0+.5)+"l300 "+(-300*265/520));
+        line.setAttribute("stroke", colour);
+        line.setAttribute("stroke-dasharray", "4 4");
+        line.setAttribute("stroke-width", "1.5");
+        overlay.append(line);
+        for (const x of points) {
+          if (x < x0 || x >= x0+300) continue;
+          const ring = svg("circle");
+          ring.setAttribute("cx", base + x - x0 + .5);
+          ring.setAttribute("cy", Math.round(height(x)) - y0 + .5);
+          ring.setAttribute("r", "5");
+          ring.setAttribute("stroke", colour);
+          overlay.append(ring);
+        }
+      }
+      label.textContent = t("Gesamte Linie · "+threshold+" DN · Linksblick "+l.length+" (türkis), Rechtsblick "+r.length+" (gold). Hier siehst du einen Ausschnitt.",
+        "Full transect · "+threshold+" DN · Left look "+l.length+" (turquoise), right look "+r.length+" (gold). Only part of the line is shown.");
+    }
+    buttons.forEach((b,i) => { b.onclick = () => {
+      set(i);
+      if (!link.classList.contains("show-offset")) toggle.click();
+    }; });
+    set(1);
+    box.append(node("strong", t("Wie gleichmäßig ist die Kette?", "How regular is the chain?")), label,
+      node("p", t("Die Kreise zeigen dunkle Stellen auf einer 43,77 km langen Geraden. Erhöhe die Kontrastschwelle, um schwache Stellen auszublenden. Bei keiner der drei Schwellen trifft ein Kreis im anderen Blick auf dieselbe Stelle (±2 Bildspalten).",
+        "Circles mark dark dips along a 43.77 km line. Raise the contrast threshold to hide weaker dips. At none of the three settings does a circle match one in the opposite look within two image columns.")),
+      node("p", t("Die Gerade wurde nach der Sichtung gewählt. Sie kann eine gebogene Reihe verfehlen. Auch ein Wechsel der hellen Hangseite kann die Punkte verschieben.",
+        "The line was chosen after inspection. It can miss a curved row. A change in the bright side of a slope may also shift the dips."), "quiet"),
+      links(["survey/B153-016-chain.json", t("Messlinie und sechs Parallelproben", "Transect and six parallel controls")]));
+  }
+
+  function highlandProfile(box, id) {
+    if (id === "V153-020") {
+      const pair = southernImage("Right-peak", 600, 300, t("Rechtsblick und Gegenblick am stärksten Feinmaximum. Je 22,5 km.",
+        "Right look and opposite view at the strongest local peak. Each spans 22.5 km."), id);
+      box.append(node("strong", t("Zwischen schrägen Rippen", "Between diagonal ridges")), pair);
+      sampleOverlay(box, pair, t("Schablone", "Template"), [[161.3,211.3,20,56.637],[461.3,211.3,20,56.637]]);
+      box.append(node("p", t("Die stärkste Feinmessung bleibt mit 0,60558 unter der Schwelle von 0,65. Die Rippen ziehen über die Markierung hinaus. Im Gegenblick erhält dieselbe Schablone den Wert null.",
+        "The strongest refinement scores 0.60558, below the 0.65 threshold. The ridges continue past the outline. The same template scores zero in the opposite view.")),
+        links(["survey/B153-016-refine.json", t("Feinprüfung", "Refinement results")]));
+    }
+    if (id === "V153-023") {
+      box.append(node("strong",t("Neun Punkte, zwei Raster", "Nine points, two grids")),
+        node("p",t("Zwei vollständige Raster im Linksblick nutzen dieselben neun dunklen Punkte. Die erlaubte Abweichung von einem Pixel lässt beide Raster passen. Keines wiederholt sich im Gegenblick.",
+          "Two complete grids in the left look use the same nine dark points. A one-pixel tolerance allows both to fit. Neither repeats in the opposite view.")));
+    }
+    waterComparison(box, id.slice(0, 8));
+    box.append(links(["survey/B153-016.md", t("Bericht zum Äquatorhochland", "Equatorial highland report (German)")],
+      ["survey/B153-016-water.json", t("Höhen und 71 Wasserstände", "Elevations and 71 water settings")],
+      ["survey/B153-016-controls.json", t("Punktgitter und Gegenproben", "Point grids and controls")]));
+  }
+
   function isNorthernStrip(id) {
     return /^V052-0(1[6-9]|2[0-3])$/.test(id);
   }
@@ -1516,6 +1644,13 @@ function researchRecords(data, lang, images, hydro) {
   function waterComparison(box, windowId) {
     if (!hydro) return;
     const northern = isNorthernStrip(windowId);
+    // GTDR centres for B153-016. The probe and the neighbouring maximum both lie in the south row.
+    const highland = isHighland153(windowId) ? {
+      firstColumn:99, topM:5700, edges:[0,6,13,19,25,31,38,44,50],
+      start:windowId === "V153-020" ? 29 : windowId === "V153-023" ? 48 : null,
+      jumps:[[28, 2, t("Höchste Probe", "Highest probe")],
+        [29, 2, t("Höchste Zelle", "Highest cell")], [48, 1, t("Tiefste Zelle", "Lowest cell")]]
+    } : null;
     const dryProfileActive = /^V166-28[0-7]$/.test(windowId);
     const control = windowId.startsWith("V180-");
     const coast = windowId.startsWith("V194-");
@@ -1537,6 +1672,10 @@ function researchRecords(data, lang, images, hydro) {
         ["B194-104", 636, 697, 53, t("Modellküste", "Model coast")]);
     }
     if (northern) data.unshift(["B052-016", 195, 175, 87, t("Norden", "North"), 4]);
+    if (highland) data.splice(0, data.length,
+      ["B153-016", 509, highland.firstColumn, 50, t("Äquator", "Equator")],
+      ["B166-280", 549, 1750, 50, t("Hochland", "Highland")],
+      ["B052-016", 195, 175, 87, t("Norden", "North"), 4]);
     if (control) {
       data[3][4] = t("Äquator", "Equator");
       data.unshift(["B180-048", 593, 308, 51, t("Kontrolle", "Control")]);
@@ -1555,7 +1694,7 @@ function researchRecords(data, lang, images, hydro) {
     const group = t("Wassermenge am Globus einstellen", "Set water on the globe");
     buttons.setAttribute("role", "group");
     buttons.setAttribute("aria-label", group);
-    const steps = northern ? [40, 50, 100, 310, 320, 500, 700] : control ? [90, 100, 110, 120, 300, 310, 320] : coast ? [0, 100, 110, 300, 310, 320, 700] : [0, 100, 300, 310, 320, 500, 700];
+    const steps = highland ? [0, 50, 100, 310, 500, 640, 700] : northern ? [40, 50, 100, 310, 320, 500, 700] : control ? [90, 100, 110, 120, 300, 310, 320] : coast ? [0, 100, 110, 300, 310, 320, 700] : [0, 100, 300, 310, 320, 500, 700];
     const options = steps.map(depth => {
       const btn = node("button", depth+" m");
       btn.type = "button";
@@ -1581,7 +1720,8 @@ function researchRecords(data, lang, images, hydro) {
         hydro.z[2048*(y+Math.floor(i/width))+x+i%width]);
       if ((coast || control || northern) && job === data[0][0]) transect = coastContacts(panel, control, northern);
       if (equator && job === data[0][0]) transect = equatorEdge(panel);
-      if (relief && job === data[0][0]) transect = reliefTransect(panel, windowId, heights);
+      if ((relief || highland) && job === data[0][0])
+        transect = reliefTransect(panel, windowId, heights, highland || undefined);
       return level => {
         let dry = 0, known = 0;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1598,7 +1738,7 @@ function researchRecords(data, lang, images, hydro) {
           ctx.strokeStyle = "#fff";
           ctx.lineWidth = 2;
           // Column boundaries from the GTDR cell centres of each FMAP window.
-          const columns = northern ? [0,11,22,32,43,54,65,76,87] : dryProfileActive ? [0,6,12,19,25,31,37,44,50] : control ? [0,6,12,19,25,32,38,44,51] : coast ? [0,6,13,20,26,33,40,47,53] : equator ? [0,6,12,18,25,31,37,43,49] : null;
+          const columns = highland ? highland.edges : northern ? [0,11,22,32,43,54,65,76,87] : dryProfileActive ? [0,6,12,19,25,31,37,44,50] : control ? [0,6,12,19,25,32,38,44,51] : coast ? [0,6,13,20,26,33,40,47,53] : equator ? [0,6,12,18,25,31,37,43,49] : null;
           const x = columns ? 8*columns[i] : i*width;
           const span = columns ? 8*(columns[i+1]-columns[i]) : width;
           ctx.strokeRect(x+1, 1, span-2, canvas.height-2);
@@ -1620,7 +1760,9 @@ function researchRecords(data, lang, images, hydro) {
               "About "+Math.round(minimum-level)+" m above the water level."));
       };
     }
-    panel.append(note, node("p", northern ? t(
+    panel.append(note, node("p", highland ? t(
+      "Bei 700 m globaler Wasserschicht liegen alle 150 Zellmitten im Äquatorprofil noch über dem Pegel. Im Nordprofil B052-016 sind schon bei 640 m alle 348 Zellmitten unter Wasser.",
+      "With 700 m of global water, all 150 cell centres in the equatorial strip remain above the waterline. In the northern strip B052-016 all 348 centres are submerged at 640 m.") : northern ? t(
       "Bei 40 m liegen alle 348 Zellmitten über dem Pegel. Bei 50 m wechseln zuerst zwei Nachbarn auf 100 und 113 m Höhe in V052-022. Im Hochland B166-280 bleiben selbst bei 700 m alle Zellmitten trocken.",
       "At 40 m all 348 cell centres are above the water level. At 50 m the first two neighbours at elevations of 100 and 113 m in V052-022 go under. In the B166-280 highlands every centre stays dry even at 700 m.") : dryProfileActive ? t(
       "Bei 700 m globaler Wasserschicht bleiben hier alle 150 Zellmitten trocken. Schon eine Zelle weiter östlich liegt das Gelände 26 m tiefer, außerhalb dieses Profils.",
@@ -1908,6 +2050,7 @@ function researchRecords(data, lang, images, hydro) {
       row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : "",
       row.source.includes("/B161-232-") ? t("B161-232 Hochland Messfelder", "B161-232 highlands test areas") : "",
       row.source.includes("/B180-048-") ? t("B180-048 Kontrollgebiet Wasser Land", "B180-048 control area water land") : "",
+      highlandTerms(row.window),
       row.source.includes("/B052-016-") ? t("B052-016 Nordprofil Wasser Land Gitter", "B052-016 northern strip water land grid") : "",
       row.source.includes("/B166-280-") ? t("B166-280 Hochland Wasser Land Punktreihen", "B166-280 highland water land dot rows") : "",
       row.source.includes("/B137-040-") ? t("B137-040 Punktreihen und Rippen", "B137-040 dot patterns and ridges") : "",
@@ -1931,6 +2074,7 @@ function researchRecords(data, lang, images, hydro) {
           "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
         box.append(link, node("p", caption, "quiet"));
         if (row.id === "fddc5ca2") northernSpot(box, link);
+        if (row.id === "56ebe929" || row.id === "cc62f438") chainProfile(box, link, row);
         if (row.id === "47030914" || row.id === "69fc86dc" || row.id === "c889aabb") {
           box.append(node("strong", t("Körnige Blöcke am Bildrand", "Grainy blocks near the edge")),
             node("p", t("Bei 10 von 12 Vergleichen ändert sich die Körnung im Abstand von 322 Pixeln stärker als an den beiden Stellen dazwischen. Die regelmäßige Folge könnte beim Zusammensetzen des Radarbilds entstanden sein. Der Abstand wurde nach der Sichtung gewählt.",
@@ -2061,6 +2205,7 @@ function researchRecords(data, lang, images, hydro) {
         refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
       }
       if (isNorthernStrip(row.window)) northernProfile(box, row.window);
+      if (isHighland153(row.window)) highlandProfile(box, row.window);
       if (row.source === "review/runs/visual/B166-280-eb38a0bf35b6cd13.json") {
         dryProfile(box, row.window);
         refs.push(["survey/B166-280-marks.json", t("Abstände zum Feinmaximum", "Distances to the local maximum")],

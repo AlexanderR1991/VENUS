@@ -51,61 +51,54 @@ from tools import survey_worker, visual_sheets
 restored=survey_worker.fetch(grid.windows(job))
 assert restored == [r['tile'] for r in grid.read(base)['records']]
 print('VERIFIED RAW', flush=True)
-folder.mkdir(parents=True, exist_ok=True)
-shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
-command('tools.visual_review','focus','--id',job)
-shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
-assert (folder/'first.json').read_bytes()==(extra/'first.json').read_bytes()
-current=grid.read(folder/'diagnostics.json')
-expected=grid.read(extra/'diagnostics.json')
-emit('recomputed.json',(folder/'diagnostics.json').read_bytes())
-print('VERIFIED compare',current==expected,flush=True)
-assert [v['observation'] for r in current for v in r['views'].values()] == [v['observation'] for r in expected for v in r['views'].values()]
-assert [[v['check'] for v in r['views'].values()] for r in current] == [[v['check'] for v in r['views'].values()] for r in expected]
-print(command('tools.visual_review','seal','--id',job,'--reader','Codex · unmarkierte Erstlesung, Diagnose und Bildvergleich'),flush=True)
-print(command('tools.visual_review','replay','--id',job),flush=True)
-evidence(visual)
-for r in grid.read(visual)['records']:
-    for v in r['views'].values():
-        if 'followUp' in v:
-            evidence(vr.PREVIEWS/vr.preview_name(v['sha256'][:8],vr.method()))
-nexttask=json.loads(command('tools.survey','next'))
-assert nexttask['action']=='stage',nexttask
+print('BASE',grid.read(api.STATUS)['standardArea']['windows'],flush=True)
+
+from tools import focus_overlap
+for suffix in ['cross', 'marks', 'controls']:
+    path=grid.SURVEY/(job+'-'+suffix+'.py')
+    subprocess.run([sys.executable,str(path)],check=True)
+focus_overlap.check(job,True)
+from tools import atlas_priority,image_catalogue,view_previews
+catalogue=grid.read(image_catalogue.OUTPUT)
+old_index=grid.read(image_catalogue.INDEX)
+previous=grid.read(atlas_priority.OUTPUT)
+seen=set((grid.ROOT/'research/review/runs/priorities').glob('*.json'))
 command('tools.survey','stage')
 todo=json.loads(command('tools.atlas_priority','--pending'))
-print('PENDING',len(todo),flush=True)
-emit('pending.json',json.dumps(todo).encode())
+print('PENDING',todo,flush=True)
+assert todo=={}
+print('BEFORE',command('tools.survey','next')[:210],flush=True)
+command('tools.survey','build')
+command('tools.survey','check')
+files,state=api.products()
+groups=api.batches(files)
+files.update(sr.index(groups))
+files.update(sl.index(groups))
+paths=set(files) | {grid.ROOT/'site/media/radar'/p for p in ['footprints.json','context.json','scan-progress.json','priorities.json','gallery.json']}
+paths.add(image_catalogue.INDEX)
+paths.update(set((grid.ROOT/'research/review/runs/priorities').glob('*.json')) - seen)
+after=grid.read(image_catalogue.OUTPUT)
+index=grid.read(image_catalogue.INDEX)
+new=grid.read(atlas_priority.OUTPUT)
+for rec in grid.read(numeric)['records']:
+    for side, v in rec['views'].items():
+        if v:
+            paths.add(view_previews.path(rec['sha256'][side]))
 
-from tools import planet_context
-ctx=json.loads(planet_context.build())
-emit('newpoints.json',json.dumps([r for k in ('visual','finding') for r in ctx[k] if k+':'+r['id'] in todo]).encode())
-emit('summary.json', json.dumps(api.products()[1]['standardArea']).encode())
-for v in grid.read(numeric)['records']:
-    for side,view in v['views'].items():
-        if view and view['shapes']['sidelook']['loose']:
-            pose=view['shapes']['sidelook']['best']
-            x,y=round(pose['x']),round(pose['y'])
-            name=v['id']+'-'+side+'-sidelook.png'
-            print('DIAGONAL',name,x,y,flush=True)
-            pic=visual_sheets.pair(v,side,x,y)
-            pic.save(name)
-            emit(name,Path(name).read_bytes())
-path=grid.SURVEY/(job+'-marks.py')
-for args in (['--write','--pair','max.png'],[]):
-    subprocess.run([sys.executable,str(path)]+args,check=True)
-evidence(path.with_suffix('.json'))
-emit('max.png',Path('max.png').read_bytes())
-print(command('tools.focus_overlap','--id',job,'--check','--pixels'),flush=True)
-print('VERIFIED marks and visual replay',flush=True)
-script=grid.SURVEY/(job+'-controls.py')
-for args in (['--write'],[]):
-    subprocess.run([sys.executable,str(script)]+args,check=True)
-evidence(script.with_suffix('.json'))
-script=grid.SURVEY/(job+'-stereo.py')
-for args in (['--write','--download','--pairs','.'],[]):
-    subprocess.run([sys.executable,str(script)]+args,check=True)
-evidence(script.with_suffix('.json'))
-for pair in sorted(Path('.').glob('*-stereo.png')):
-    emit(pair.name,pair.read_bytes())
-print('VERIFIED stereo',flush=True)
+assert index['oldestFirst']==old_index['oldestFirst']+[job]
+n=len(vr.entries(grid.read(numeric)))
+rows=after['rows'][:n]
+assert {r['id'] for r in rows}=={rec['sha256'][side][:16] for _,rec,side in vr.entries(grid.read(numeric))}
+assert all(r['job']==job for r in rows)
+assert [r['id'] for r in after['rows'][n:]] == [r['id'] for r in catalogue['rows']]
+assert all((r['window'],r['side']) == next((rec['id'],side) for _,rec,side in vr.entries(grid.read(numeric)) if rec['sha256'][side][:16]==r['id']) for r in rows)
+print("VERIFIED prior changes",[k for k,v in previous['records'].items() if v!=new['records'].get(k)],flush=True)
+print('VERIFIED atlas plus gallery',index['views'],index['oldestFirst'][-2:],len(new['records']),flush=True)
+print(command('tools.survey','next')[:330],flush=True)
+print('RESULT',state['standardArea'],flush=True)
+for file in sorted(paths):
+    evidence(file)
+print('VERIFIED export',len(paths),flush=True)
+subprocess.run([sys.executable,'tools/compose_atlas.py'],check=True)
+subprocess.run(['node','tests/check.mjs'],check=True)
 """

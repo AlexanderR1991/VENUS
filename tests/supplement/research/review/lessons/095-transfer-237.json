@@ -1,0 +1,10 @@
+{
+  "id": "095-transfer-237",
+  "window": "V161-237",
+  "channel": "directions",
+  "source": "research/review/runs/B161-232-3361b4008074b2fa.json",
+  "control": "research/survey/B161-232-cross.json",
+  "note": "Zwei halb überlappende Felder enthalten dieselben 2.304 Detailpixel. Überträgt man vom südlichen zum nördlichen Feld nur die Winkel oder nur die Abstände, bestehen jeweils neun von neun Ausschnitten und beide Filter. Gemeinsam übertragen bestehen null von neun. Auch die gespiegelte Änderung um −5 und −8 Pixel besteht neun von neun.",
+  "limit": "Die Richtung der Abstandsänderung ist in diesem Feld nicht eindeutig. In Gegenrichtung läge der zweite Spiegelabstand bei 87 Pixeln und damit außerhalb des Suchbereichs. Keines der sieben Paare mit getrennten Details besteht einen vollständigen Transfer.",
+  "nextTest": "Im nächsten Paket pro Zielfeld die Abstände jeder Achse einzeln in beide Richtungen verändern. Erst danach die gepaarte Änderung prüfen und gemeinsame Pixel getrennt zählen."
+}

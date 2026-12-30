@@ -29,5 +29,6 @@ jobs:
             research/survey/runs/B192-104-*.json
             research/review/runs/B192-104-*.json
             research/review/runs/second/B192-104-*.json
-          key: venus-alignment-3c58a-v1
+          key: venus-alignment-3c58a-v2
+          restore-keys: venus-alignment-3c58a-v1
       - run: python -u -m field.run

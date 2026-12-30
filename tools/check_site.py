@@ -859,14 +859,30 @@ def check_opening(p,w,de):
         expect(box.locator("#original")).to_have_js_property("href",link.evaluate("a=>a.href"))
         expect(box.locator("#picture img")).to_be_visible()
         if plate=="mons":
-            expect(link.locator(".edge-length")).to_have_text("≈ 3,3 km" if de else "≈ 3.3 km")
+            expect(link.locator(".edge-length")).to_have_text("≈ 700 m")
             scene=box.locator(".maxwell-study")
-            expect(scene.locator('.mx-detail canvas[width="66"]')).to_have_count(1)
-            expect(scene.locator(".mx-frames button")).to_have_count(5)
+            expect(scene.locator('.mx-detail canvas[width="100"]')).to_have_count(1)
+            expect(scene.locator(".mx-frames button")).to_have_count(3)
+            expect(scene.locator(".mx-options button")).to_have_count(3)
             scene.locator(".mx-options button").nth(2).click()
-            expect(scene.locator(".mx-detail canvas")).to_have_attribute("width","47")
+            expect(scene.locator(".mx-detail canvas")).to_have_attribute("width","84")
+            if w in (1366,390,768):
+                def image(which):
+                    return scene.locator(which+" canvas").evaluate("c=>c.toDataURL()")
+                overview=image(".mx-scene")
+                modes={}
+                for mode in ("raw","smooth","edges","contrast"):
+                    scene.locator(f'.mx-filters [data-mode="{mode}"]').click()
+                    modes[mode]=image(".mx-detail")
+                    assert image(".mx-scene")==overview
+                assert len(set(modes.values()))==4
+                scene.locator(".mx-level input").fill("0")
+                assert image(".mx-detail")==modes["raw"]
+                scene.locator(".mx-level input").fill("70")
+                assert image(".mx-detail")==modes["contrast"]
             scene.locator(".mx-toggle").click()
             expect(scene.locator(".mx-frames")).to_be_hidden()
+            expect(box.locator(".edge-length")).to_be_hidden()
         if plate=="light":
             box.locator("#reframe").click()
             expect(box.locator("#picture.zoom > img")).to_be_visible()

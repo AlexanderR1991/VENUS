@@ -188,10 +188,10 @@ function drawSegments(c){
   }
   c.restore();
 }
-// The same five FMAP rectangles as in the Explorer, projected onto the globe.
+// The same three FMAP rectangles as in the Explorer, projected onto the globe.
 const maxwellLang=new URLSearchParams(location.search).get('lang')==='en'?'en':'de';
 $('mx-atlas').lang=maxwellLang;
-if(maxwellLang==='en')$('maxwell-overview').textContent='All five';
+if(maxwellLang==='en')$('maxwell-overview').textContent='All three';
 const maxwell=maxwellStudy($('mx-atlas'),maxwellLang,focusMaxwell,()=>schedule());
 let maxwellTargets=[];
 function maxwellPoint(x,y){
@@ -225,7 +225,7 @@ function drawMaxwell(c){
     c.closePath();
     c.strokeStyle='#030d19c4';c.lineWidth=3.5;c.stroke();
     c.strokeStyle=ink;c.lineWidth=1.5;c.stroke();
-    const label=zoom>=190&&i<3?(i+1)+' · '+maxwell.labels[i]:String(i+1);
+    const label=zoom>=190?(i+1)+' · '+maxwell.labels[i]:String(i+1);
     const width=Math.ceil(c.measureText(label).width)+10;
     const left=Math.max(0,a-width), top=left+width>a+1?(i===1?e:b-18):b;
     c.fillStyle=ink;c.fillRect(left,top,width,18);

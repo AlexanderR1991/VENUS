@@ -6,7 +6,7 @@
 
 ## Wie A3 auffiel
 
-Die [erste Suche](../../README.md#erste-suche--zwei-richtungen-im-selben-bild) verglich 56 Felder in sieben Magellan-Gebieten. Maxwell Montes A3 fiel durch zwei wiederkehrende Verschiebungen auf. Die roten Umrisse und die Namen der Formen kamen bei der Sichtung hinzu. Die Winkel 81° und 168° sowie 4,950 und 4,800 km beschreiben die Wiederholung der Radarhelligkeit über das Feld. Die [etwa 3,3 km lange Kante](../maxwell-scale/README.md) beruht auf zwei gesondert gewählten Bildpunkten. Ein unabhängiger Gegenblick fehlt dort.
+Die [erste Suche](../../README.md#erste-suche--zwei-richtungen-im-selben-bild) verglich 56 Felder in sieben Magellan-Gebieten. Maxwell Montes A3 fiel durch zwei wiederkehrende Verschiebungen auf. Die roten Umrisse und die Namen der Formen kamen bei der Sichtung hinzu. Die Winkel 81° und 168° sowie 4,950 und 4,800 km beschreiben die Wiederholung der Radarhelligkeit über das Feld. Die [rund 700 m lange Bildkante am kleinen Dreieck](../maxwell-scale/README.md) beruht auf zwei gesondert gewählten Bildpunkten. Ein unabhängiger Gegenblick fehlt dort.
 
 Bei einer Verschiebung von A3 um ein oder acht Pixel nach links beendete ein unzulässiges Maximum bei 90° die frühere Auswahl. Nach dem Vorfiltern bleibt dasselbe Paar in 9 von 9 Ausschnitten erhalten. Acht Pixel nach rechts liefert auch das neue Verfahren kein stabiles Paar. Das [Regressionsexperiment](../../tests/test_pyramids_second_look.py) hält beide Ergebnisse fest.
 

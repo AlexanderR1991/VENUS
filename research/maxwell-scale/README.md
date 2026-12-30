@@ -14,15 +14,17 @@ Die farbigen Ecken links zeigen die ungefähre Lage von drei Stellen. Die Aussch
 
 Die Zahlen messen nur die jeweils ausgewählte Bildfläche. In Bereich 1 lassen sich zwei dunkle Streifen über rund 2 und 3 km verfolgen. Das sind visuelle Schätzungen. Auf dieser Aufnahme sind weder ein geschlossener Gebäudeumriss noch eine eindeutige Schrift zu erkennen. Helligkeit und Dunkelheit hängen unter anderem von der Lage des Hangs zum Radar und der Rauheit der Oberfläche ab.
 
-## Maßlinie auf der Startseite
+## Maßlinie am kleinen Dreieck
 
-Die helle Klammer im roten Kreis markiert **etwa 3,3 km** entlang der rechten Kontrastkante des mittleren dunklen Streifens. Die beiden Punkte liegen im [Feld A3](../PIA00149-A3.jpg) bei (237, 192) und (251, 234), gezählt ab Pixelmitte (0, 0) links oben. Das Feld beginnt im korrigierten Raster bei (768, 0). Die Darstellung folgt der [Bildtafel](../../tools/stability.py) mit 1536 Spalten und dem BOX-Filter.
+Die helle Klammer auf der [Startseite](https://alexanderr1991.github.io/VENUS/) zeigt die **etwa 700 m lange linke Kante des kleinen dunklen Dreiecks**. Ein hellerer Zwischenraum trennt es vom langen Streifen darüber. Für die Messung zählen die beiden markierten Pixelmitten im [Feld A3](../PIA00149-A3.jpg). Sie liegen bei (241, 227) und (243, 236), gezählt ab (0, 0) links oben. Das Feld beginnt im korrigierten Raster bei (768, 0).
 
-Für die beiden Enden haben wir die Zeilen der längeren Messstrecke aus Bereich 1 beibehalten und am Übergang von dunkel nach hell die Spalten bestimmt. Nach Gauß-Glättung mit σ = 1,3 Rasterpunkten ist der horizontale Helligkeitsanstieg an beiden Punkten jeweils der stärkste innerhalb von drei Spalten nach links und rechts. Der [Test](../../tests/test_pyramids_maxwell_edge.py) prüft dies mit dem ursprünglichen Radarbild. Der direkte Abstand beträgt √(14² + 42²) × 75 m ≈ 3,32 km. Auf der Bildtafel sind das rund 66 von 100 Bildpunkten des 5-km-Balkens. Die Maßlinie ist etwas nach rechts versetzt, damit die Kante sichtbar bleibt.
+Die [Bildtafel](../../tools/stability.py) verwendet 1536 Spalten und den BOX-Filter. Nach Gauß-Glättung mit σ = 1,3 Rasterpunkten haben wir in den Spalten 238 bis 246 jeder Zeile den stärksten Helligkeitsabfall von links nach rechts gesucht. In den Zeilen 227 bis 236 übersteigt dieser Abfall fünf Grauwertstufen pro Rasterpunkt. In den direkt benachbarten Zeilen 226 und 237 fällt er schwächer aus. Der [Test am Radarbild](../../tests/test_pyramids_maxwell_edge.py) prüft diese Abgrenzung.
 
-Vor dem unteren Ende hellt der Streifen kurz auf. Endet die Messung schon dort bei (246, 224), beträgt die Spanne rund 2,5 km. Die Wahl der Enden beeinflusst die Schätzung stärker als die Rundung. Das Bild allein belegt weder einen Radarschatten noch eine Bauwerkskante. Der [Keil B](overview.md) liegt außerhalb des Kreises.
+Der direkte Abstand beträgt √(2² + 9²) × 75 m ≈ 691 m. Bei schwächerer Glättung mit σ = 1,0 oder 0,7 verschiebt sich der obere Punkt um eine Spalte nach links, auf (240, 227). Dann sind es rund 712 m. Die Wahl des Bildbereichs und der Schwelle beeinflusst das Ergebnis. Die gerundete Länge beschreibt den Helligkeitsübergang im Bild. Ob ein Radarschatten vorliegt und welche Form das Gelände hat, bleibt offen.
 
-## Messweg
+## Ursprüngliche Bildtafel
+
+Die folgenden Angaben beziehen sich auf die [statische Tafel oben](closeup.png). Die interaktive Ansicht zeigt inzwischen größere, teils verschobene Ausschnitte.
 
 Aus dem Magellan-FMAP-Streifen PIA00149-Left mit 3634 × 768 Rasterwerten wird bei 65° N ein Bild mit 1536 × 768 Punkten im lokalen 75-m-Raster. Werte werden in der Breite flächengewichtet gemittelt. Die Übersicht entspricht dem Teilfenster ab Spalte 885 und Zeile 120 mit 240 × 435 Punkten. In dieser Übersicht wurden vor der Vergrößerung folgende Koordinaten ab links oben verwendet (x, y, Breite, Höhe).
 
@@ -32,19 +34,27 @@ Aus dem Magellan-FMAP-Streifen PIA00149-Left mit 3634 × 768 Rasterwerten wird b
 
 Die Strecken in Bereich 1 laufen ungefähr von (93, 78) nach (99, 102) und von (117, 72) nach (128, 114). Die Wahl der Endpunkte ist subjektiv. Der erste Streifen verläuft nahe dem linken Rand der Auswahl. Die Grauwertspreizung 122 bis 208 ist in allen drei Bildern gleich. Die Vergrößerung wiederholt einzelne Rasterpunkte. Es wurden keine Konturen nachgezeichnet.
 
-## Die fünf Rahmen im Atlas
+## Die drei Rahmen im Atlas
 
-Die [interaktive Ansicht](../../site/maxwell.js) und der Offline-Atlas verwenden dieselben Ausschnitte. Ihr quadratisches Übersichtsbild beginnt bei (854, 124) im korrigierten Raster und umfasst 420 × 420 Punkte. Alle Koordinaten in der Tabelle beziehen sich auf das **gesamte korrigierte Raster** von 1536 × 768 Punkten, gezählt ab (0, 0) links oben. Die Namen beschreiben, woran die Muster erinnern.
+Die [interaktive Ansicht](../../site/maxwell.js) und der [3D-Atlas](https://alexanderr1991.github.io/VENUS/VENUS-01.html#PIA00149) zeigen dieselben drei Bereiche mit mehr Umgebung. Ihr quadratisches Übersichtsbild beginnt bei (854, 124) im korrigierten Raster und umfasst 420 × 420 Punkte. Alle Koordinaten in der Tabelle beziehen sich auf das **gesamte korrigierte Raster** von 1536 × 768 Punkten, gezählt ab (0, 0) links oben. Die Namen beschreiben, woran die Muster erinnern.
 
 | Nr. | Muster | Spalte, Zeile | Breite × Höhe in Rasterpunkten |
 | --- | --- | --- | --- |
-| 1 | Pyramidenform | 979, 154 | 66 × 83 |
-| 2 | Hörner | 922, 247 | 169 × 123 |
-| 3 | RX | 1023, 473 | 47 × 38 |
-| 4 | Keil | 1178, 257 | 54 × 54 |
-| 5 | Knick | 1149, 138 | 76 × 108 |
+| 1 | Pyramidenform | 964, 154 | 100 × 100 |
+| 2 | Hörner | 904, 270 | 184 × 144 |
+| 3 | RX | 998, 446 | 84 × 84 |
 
-Die ersten drei Ausschnitte entsprechen den oben beschriebenen Messfenstern. RX liegt südlich des Felds A3, das bei Zeile 383 endet. Die beiden östlichen Fenster zeigen [Keil B und den oberen Abschnitt des Streifens A](overview.md). In der Übersicht und in diesen beiden Fenstern werden die Grauwerte von 108 bis 221 gespreizt. Die Maßstäbe beziehen sich auf das lokale Raster.
+Im ersten Rahmen liegen die Messpunkte des kleinen Dreiecks bei (45, 73) und (47, 82), bezogen auf seine linke obere Ecke. Der zweite Rahmen reicht über den unteren Rand von A3 bei Zeile 383 hinaus. RX liegt vollständig südlich von A3. Die Übersicht spreizt die Grauwerte von 108 bis 221. Die Maßstäbe beziehen sich auf das lokale Raster.
+
+## Filter der Nahansicht
+
+Alle Modi verwenden dieselben flächengewichteten Rasterwerte der Aufnahme. Die Übersicht und die Messpunkte bleiben beim Wechsel unverändert. „Original“ zeigt die Grauwerte nach der Korrektur der Bildbreite. Bei 0 % Stärke liefert jeder Filter genau diese Ansicht.
+
+- **Kontrast** spreizt die Helligkeit um den Grauwert 165. Helle oder dunkle Einzelheiten können dabei an den Grenzen der Darstellung verschwinden.
+- **Glätten** mittelt in beiden Achsen mit den Gewichten 1, 4, 6, 4, 1 geteilt durch 16 und verstärkt den Kontrast. Das mindert die Körnung. Eng benachbarte Linien können dabei verschmelzen.
+- **Kanten** färbt starke Helligkeitsänderungen in der geglätteten Aufnahme türkis. Der Betrag des Gradienten stammt aus zentralen Differenzen. Die Anzeige verbindet keine getrennten Konturen. Auch Körnung und natürliche Hänge erzeugen deutliche Übergänge.
+
+Die Regler verändern nur das Bild rechts. Die Begriffe Pyramidenform, Hörner und RX beschreiben den visuellen Eindruck. Wer einer Linie folgen will, sollte denselben Abschnitt auch in der Originalansicht prüfen.
 
 **Daten** · NASA/JPL Magellan · [USGS FMAP](https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m) · [Auflösung](https://pubs.usgs.gov/publication/70016575) · [Interpretation von Radarhelligkeit](https://www.lpi.usra.edu/publications/slidesets/venus/slide_6.shtml)
 

@@ -12,7 +12,7 @@ Jede geprüfte Blickrichtung hat eine Vorschau. Die Farbe zeigt die höchste Pr�
 
 [**Zweiter Blick**](https://alexanderr1991.github.io/VENUS/aufnahmen.html#second-look) · [So fiel Maxwell A3 auf](research/review/second-look.md) · [Gegenproben im Bild](research/review/paired-reading.md) · [Stand für KI-Systeme](research/review/second-look.json)
 
-Jedes Paket wird auch mit überlappenden Feldern geprüft. So können wir wiederkehrende Abstände und ungewohnte Bildstrukturen unabhängig voneinander untersuchen. Das rechte Bild auf der Startseite öffnet die Messung der Kontrastkante und fünf Ausschnitte derselben Aufnahme.
+Jedes Paket wird auch mit überlappenden Feldern geprüft. So können wir wiederkehrende Abstände und ungewohnte Bildstrukturen unabhängig voneinander untersuchen. Das rechte Bild auf der Startseite öffnet die Messung am kleinen dunklen Dreieck und drei Ausschnitte derselben Aufnahme. Die Filter ändern nur die Nahansicht.
 
 > Analysiere VENUS, lies [AGENTS.md](AGENTS.md) und den [Bildkurs](research/review/). Suche ein freies Paket. Sieh jede Aufnahme selbst an, melde Auffälligkeiten, prüfe den Gegenblick, ergänze das Wissen und aktualisiere den Atlas über einen geprüften Pull Request.
 

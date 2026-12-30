@@ -1,0 +1,1018 @@
+[
+  {
+    "id": "V260-160",
+    "footprint": {
+      "valid": 1179648,
+      "shared": 1179648,
+      "land": {
+        "100": 0,
+        "310": 0,
+        "500": 0
+      },
+      "unknown": 0,
+      "mask": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "paired": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "views": {
+      "Left": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 0,
+            "y": 384,
+            "distance": 1.8465,
+            "nearest": [
+              "PIA00472",
+              "Left",
+              1152,
+              0
+            ],
+            "edgeFraction": 0.01556,
+            "corners": 890
+          },
+          "maxwell": {
+            "x": 0,
+            "y": 384,
+            "distance": 5.15921
+          }
+        },
+        "heightM": -200,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.51433,
+          "controls": [
+            -0.23002,
+            -0.15108,
+            -0.10128,
+            0.00656,
+            0.07544,
+            -0.14735,
+            0.34963,
+            -0.0694
+          ],
+          "offsetOpposite": [
+            -0.16654,
+            -0.1667,
+            0.14751,
+            -0.04195,
+            0.08008,
+            -0.08043,
+            0.49914,
+            -0.02218
+          ]
+        },
+        "sha256": "6d867dfa5eb8be59099c29c000d3f43beb4654e6d6eb94bed040225b2287dcac",
+        "observation": {
+          "x": 245,
+          "y": 317,
+          "status": "normal",
+          "note": "Im linken oberen Viertel folgen zwei unruhige helle Züge einer flachen Mulde. Der obere wird nach rechts breiter und knickt mehrfach nach oben. Der untere endet nach einem schmalen Bogen im körnigen Feld."
+        }
+      },
+      "Right": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 384,
+            "y": 0,
+            "distance": 1.52818,
+            "nearest": [
+              "PIA00472",
+              "Left",
+              384,
+              384
+            ],
+            "edgeFraction": 0.01428,
+            "corners": 1024
+          },
+          "maxwell": {
+            "x": 384,
+            "y": 384,
+            "distance": 4.83747
+          }
+        },
+        "heightM": -200,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.25019,
+          "controls": [
+            0.06907,
+            -0.01951,
+            0.01198,
+            0.09363,
+            -0.08129,
+            -0.01022,
+            -0.01249,
+            -0.01901
+          ],
+          "offsetOpposite": [
+            0.07762,
+            0.0139,
+            0.09932,
+            0.00274,
+            -0.20023,
+            -0.12768,
+            -0.06207,
+            -0.04032
+          ]
+        },
+        "sha256": "829af3e993da4e5ba627cc5a3495a4cb6df99d07599dba1ca3a37e41e3c3b147",
+        "observation": {
+          "x": 333,
+          "y": 605,
+          "status": "normal",
+          "note": "Unter der Mitte links trifft ein kurzer senkrechter heller Strich auf einen unregelmäßigen schrägen Saum. Eine zweite, fast parallele Linie verläuft knapp darunter weiter nach rechts. Breite und Helligkeit schwanken stark."
+        }
+      }
+    }
+  },
+  {
+    "id": "V260-161",
+    "footprint": {
+      "valid": 1179648,
+      "shared": 1177528,
+      "land": {
+        "100": 0,
+        "310": 0,
+        "500": 0
+      },
+      "unknown": 0,
+      "mask": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "paired": "222222222222222222222222222222222222222222222222222222221222222222222222222222221222222222222222222222221222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222212222222222222222222222212222222222222222222222212222222222222222222222212212222222222222"
+    },
+    "views": {
+      "Left": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 1152,
+            "y": 0,
+            "distance": 2.206,
+            "nearest": [
+              "PIA00205",
+              "Left",
+              0,
+              0
+            ],
+            "edgeFraction": 0.02724,
+            "corners": 847
+          },
+          "maxwell": {
+            "x": 1152,
+            "y": 0,
+            "distance": 4.87333
+          }
+        },
+        "heightM": -201,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.75884,
+          "controls": [
+            -0.02342,
+            0.05157,
+            0.03273,
+            -2e-05,
+            -0.02352,
+            -0.01628,
+            -0.25509,
+            0.03326
+          ],
+          "offsetOpposite": [
+            null,
+            0.21945,
+            0.10333,
+            0.09315,
+            0.14319,
+            -0.16423,
+            -0.10541,
+            0.06486
+          ]
+        },
+        "sha256": "bcbb4743750d10fcec350efa12c1dccd6173c46fd7b0681bb6624a41e0446b63",
+        "observation": {
+          "x": 382,
+          "y": 495,
+          "status": "alarm",
+          "note": "Am linken Rand des dunklen Streifens in der Bildmitte formt eine scharf abgeknickte weiße Linie einen offenen Winkel. Ein heller länglicher Fleck liegt darin. Unmittelbar darüber folgt eine fast rechteckige Gruppe heller Striche."
+        }
+      },
+      "Right": {
+        "texture": {
+          "patches": 6,
+          "unusual": {
+            "x": 1152,
+            "y": 0,
+            "distance": 2.27246,
+            "nearest": [
+              "PIA00205",
+              "Left",
+              0,
+              0
+            ],
+            "edgeFraction": 0.0309,
+            "corners": 842
+          },
+          "maxwell": {
+            "x": 1152,
+            "y": 0,
+            "distance": 4.68487
+          }
+        },
+        "heightM": -224,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.37248,
+          "controls": [
+            -0.17306,
+            -0.02479,
+            0.04193,
+            null,
+            0.09045,
+            -0.05104,
+            0.01113,
+            0.13078
+          ],
+          "offsetOpposite": [
+            0.01814,
+            0.00192,
+            -0.2204,
+            -0.0327,
+            0.15879,
+            0.15959,
+            0.1972,
+            0.0084
+          ]
+        },
+        "sha256": "43f57eaa51edac5c43d5650515bcdb02fd5fce3211bd55e89594ef51205ff9b3",
+        "observation": {
+          "x": 344,
+          "y": 476,
+          "status": "alarm",
+          "note": "Ein schwarzer unterbrochener Streifen mit zwei fast senkrechten, leicht gegeneinander versetzten Stücken schneidet links der Mitte ein helles schräges Linienpaar. An der Kreuzung geht eine zweite Linie schräg nach rechts unten ab."
+        }
+      }
+    }
+  },
+  {
+    "id": "V260-162",
+    "footprint": {
+      "valid": 1179648,
+      "shared": 1179648,
+      "land": {
+        "100": 0,
+        "310": 0,
+        "500": 0
+      },
+      "unknown": 0,
+      "mask": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "paired": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "views": {
+      "Left": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 0,
+            "y": 0,
+            "distance": 2.64619,
+            "nearest": [
+              "PIA00242",
+              "Left",
+              384,
+              128
+            ],
+            "edgeFraction": 0.06148,
+            "corners": 865
+          },
+          "maxwell": {
+            "x": 0,
+            "y": 0,
+            "distance": 4.49995
+          }
+        },
+        "heightM": 65,
+        "check": {
+          "centreValid": true,
+          "opposite": -0.04918,
+          "controls": [
+            -0.08254,
+            -0.17877,
+            0.17475,
+            -0.18621,
+            0.04451,
+            -0.11812,
+            0.12822,
+            0.22408
+          ],
+          "offsetOpposite": [
+            -0.08899,
+            -0.0848,
+            -0.01292,
+            -0.21147,
+            -0.00692,
+            0.12077,
+            0.00319,
+            0.19312
+          ]
+        },
+        "sha256": "58f606a257b263be5db9f74753f2ef69f92840ad918ee83154962ff4c2f95613",
+        "observation": {
+          "x": 140,
+          "y": 347,
+          "status": "alarm",
+          "note": "Links oben gliedert sich ein heller, fast viereckiger Fleck in mehrere steile weiße Striche. Ein dunkler Spalt in der Mitte weitet sich nach unten. Oberhalb liegt ein angeschnittener Bogen, weit rechts ein dünner dunkler Strich."
+        }
+      },
+      "Right": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 0,
+            "y": 0,
+            "distance": 2.29314,
+            "nearest": [
+              "PIA00147-B3-E",
+              "Left",
+              1152,
+              0
+            ],
+            "edgeFraction": 0.08713,
+            "corners": 870
+          },
+          "maxwell": {
+            "x": 1152,
+            "y": 384,
+            "distance": 4.20973
+          }
+        },
+        "heightM": 60,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.09942,
+          "controls": [
+            0.16319,
+            -0.16609,
+            0.04838,
+            -0.11921,
+            0.1414,
+            0.02959,
+            0.05232,
+            -0.04017
+          ],
+          "offsetOpposite": [
+            0.08802,
+            0.15475,
+            0.06577,
+            -0.06332,
+            0.00058,
+            0.00879,
+            0.24405,
+            0.06273
+          ]
+        },
+        "sha256": "420ca4f714f64bff69a9117e9ce7a7af4b515fdd1e074509216e4a4b11b5aa60",
+        "observation": {
+          "x": 164,
+          "y": 358,
+          "status": "alarm",
+          "note": "Links oben liegt eine ungewöhnlich helle, fast rautenförmige Insel aus dicht gestaffelten gebogenen Streifen. Sie steht abgesetzt vom übrigen Gelände. Rechts davon ziehen dünne, mehrfach abknickende Linien schräg nach oben."
+        }
+      }
+    }
+  },
+  {
+    "id": "V260-163",
+    "footprint": {
+      "valid": 1179648,
+      "shared": 1179648,
+      "land": {
+        "100": 0,
+        "310": 0,
+        "500": 0
+      },
+      "unknown": 0,
+      "mask": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "paired": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "views": {
+      "Left": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 1152,
+            "y": 0,
+            "distance": 1.65479,
+            "nearest": [
+              "BETA-N",
+              "Left",
+              382,
+              128
+            ],
+            "edgeFraction": 0.02162,
+            "corners": 909
+          },
+          "maxwell": {
+            "x": 0,
+            "y": 384,
+            "distance": 4.62419
+          }
+        },
+        "heightM": 41,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.47892,
+          "controls": [
+            0.11668,
+            0.08143,
+            0.12707,
+            -0.05167,
+            0.00046,
+            -0.1064,
+            0.08276,
+            -0.1458
+          ],
+          "offsetOpposite": [
+            0.14338,
+            0.03815,
+            0.06986,
+            -0.00352,
+            -0.10724,
+            -0.12754,
+            -0.00662,
+            -0.15106
+          ]
+        },
+        "sha256": "28fa67f702dd0a5d7d849b2385739e4a0c10c6d652d7a83f9e5d52269f7e0c3c",
+        "observation": {
+          "x": 801,
+          "y": 339,
+          "status": "alarm",
+          "note": "Oben rechts zieht eine dunkle fast gerade Kerbe vom Bildrand auf einen hellen, zweifach abgewinkelten Saum zu. Daneben ein dunkler keilförmiger Fleck. Unten wechseln helle und dunkle kurze Streifen."
+        }
+      },
+      "Right": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 1152,
+            "y": 0,
+            "distance": 1.49433,
+            "nearest": [
+              "BETA-N",
+              "Left",
+              382,
+              128
+            ],
+            "edgeFraction": 0.04239,
+            "corners": 938
+          },
+          "maxwell": {
+            "x": 0,
+            "y": 384,
+            "distance": 4.08144
+          }
+        },
+        "heightM": 41,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.4518,
+          "controls": [
+            0.23823,
+            -0.12082,
+            -0.10184,
+            -0.0786,
+            0.01658,
+            -0.1309,
+            -0.09062,
+            -0.10173
+          ],
+          "offsetOpposite": [
+            0.14727,
+            -0.06774,
+            0.0953,
+            -0.13617,
+            0.03991,
+            -0.03741,
+            0.04593,
+            -0.1286
+          ]
+        },
+        "sha256": "f4ee2ae4ccea4f34aa95a47d98f68c0907f0e0d2ad84caf4b3a832262a1449c4",
+        "observation": {
+          "x": 813,
+          "y": 346,
+          "status": "alarm",
+          "note": "Oben rechts steigt eine feine helle Linie von links an, knickt fast senkrecht ab und setzt sich als schmaler Strich fort. Darunter verläuft eine ähnliche Kante längs einer dunklen Zunge mit spitzem Ende."
+        }
+      }
+    }
+  },
+  {
+    "id": "V260-164",
+    "footprint": {
+      "valid": 1179648,
+      "shared": 1179648,
+      "land": {
+        "100": 512255,
+        "310": 0,
+        "500": 0
+      },
+      "unknown": 0,
+      "mask": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "paired": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "views": {
+      "Left": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 1152,
+            "y": 0,
+            "distance": 3.87657,
+            "nearest": [
+              "PIA00201",
+              "Left",
+              384,
+              128
+            ],
+            "edgeFraction": 0.06906,
+            "corners": 732
+          },
+          "maxwell": {
+            "x": 0,
+            "y": 384,
+            "distance": 4.21975
+          }
+        },
+        "heightM": 481,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.1187,
+          "controls": [
+            0.38143,
+            -0.02622,
+            -0.00716,
+            0.23809,
+            0.20698,
+            -0.41536,
+            0.36628,
+            0.06134
+          ],
+          "offsetOpposite": [
+            0.11027,
+            -0.00079,
+            -0.08509,
+            0.35475,
+            -0.31836,
+            -0.33321,
+            0.238,
+            0.38231
+          ]
+        },
+        "sha256": "4efc2b9c4516c5daf28f8e1dbd519b99b260daa9f641a6a6ae60e42139a8af6d",
+        "observation": {
+          "x": 849,
+          "y": 330,
+          "status": "alarm",
+          "note": "Rechts oben schneiden zwei enge helle Streifenbündel einen dunklen schrägen Keil ein. Feinere weiße Linien setzen sich links darunter über die Spitze hinaus fort und laufen bogenförmig zusammen."
+        }
+      },
+      "Right": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 768,
+            "y": 0,
+            "distance": 4.8085,
+            "nearest": [
+              "PIA00249",
+              "Left",
+              1152,
+              0
+            ],
+            "edgeFraction": 0.02287,
+            "corners": 516
+          },
+          "maxwell": {
+            "x": 0,
+            "y": 384,
+            "distance": 3.98501
+          }
+        },
+        "heightM": 414,
+        "check": {
+          "centreValid": true,
+          "opposite": -0.01848,
+          "controls": [
+            0.10062,
+            0.01763,
+            -0.0085,
+            0.17362,
+            -0.14421,
+            -0.1298,
+            0.18581,
+            -0.15158
+          ],
+          "offsetOpposite": [
+            -0.04641,
+            -0.09366,
+            0.19334,
+            0.18913,
+            -0.05724,
+            0.08435,
+            -0.03635,
+            0.16944
+          ]
+        },
+        "sha256": "5bcef4c3703a5295c4f3c9d805cf3a8a2b1b3017c90240578bae624ac9809bdc",
+        "observation": {
+          "x": 647,
+          "y": 496,
+          "status": "normal",
+          "note": "Oberhalb einer flachen hellen Kurve hebt sich rechts der Mitte ein kurzer weißer Haken ab. Seine beiden Zacken sind heller als die benachbarten gebogenen Linien. Der dunkle Bereich darunter ist schwach gestreift."
+        }
+      }
+    }
+  },
+  {
+    "id": "V260-165",
+    "footprint": {
+      "valid": 1179648,
+      "shared": 1179648,
+      "land": {
+        "100": 492926,
+        "310": 0,
+        "500": 0
+      },
+      "unknown": 0,
+      "mask": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "paired": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "views": {
+      "Left": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 1152,
+            "y": 384,
+            "distance": 4.05297,
+            "nearest": [
+              "PIA00201",
+              "Left",
+              384,
+              0
+            ],
+            "edgeFraction": 0.05657,
+            "corners": 936
+          },
+          "maxwell": {
+            "x": 0,
+            "y": 384,
+            "distance": 4.10579
+          }
+        },
+        "heightM": 222,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.24052,
+          "controls": [
+            0.28783,
+            -0.08428,
+            -0.14696,
+            -0.01717,
+            0.10564,
+            0.14027,
+            0.04061,
+            0.22293
+          ],
+          "offsetOpposite": [
+            0.00683,
+            -0.00875,
+            -0.02135,
+            0.03379,
+            0.17013,
+            -0.13321,
+            0.0183,
+            -0.09625
+          ]
+        },
+        "sha256": "2acb88e370bf31f7b5d3b5d1fbb2378a97292ed1746cb830eb58dca0a1970011",
+        "observation": {
+          "x": 699,
+          "y": 340,
+          "status": "alarm",
+          "note": "Rechts vom dichten hellen Bündel kreuzt ein schwacher Bogen ein Feld von feinen, ähnlich beabstandeten Diagonalen. Darunter bilden mehrere Striche ein schmales Rautenmuster. Der Bogen verschwindet nach unten."
+        }
+      },
+      "Right": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 0,
+            "y": 0,
+            "distance": 3.91035,
+            "nearest": [
+              "PIA00147-B3-E",
+              "Left",
+              384,
+              0
+            ],
+            "edgeFraction": 0.11888,
+            "corners": 717
+          },
+          "maxwell": {
+            "x": 768,
+            "y": 384,
+            "distance": 4.26136
+          }
+        },
+        "heightM": 319,
+        "check": {
+          "centreValid": true,
+          "opposite": -0.0769,
+          "controls": [
+            0.11058,
+            -0.0587,
+            0.28019,
+            -0.14341,
+            -0.18096,
+            -0.1299,
+            -0.22223,
+            0.10991
+          ],
+          "offsetOpposite": [
+            -0.06394,
+            0.09715,
+            -0.00073,
+            0.1331,
+            -0.19899,
+            0.01622,
+            -0.05649,
+            0.17221
+          ]
+        },
+        "sha256": "b402acf8e444ad7a23c02cc949d1eff67813c1bdba2ad2074a770e98da29657b",
+        "observation": {
+          "x": 394,
+          "y": 814,
+          "status": "alarm",
+          "note": "Ein dicht gestreiftes helles Band links der Mitte endet unten in einer spitzen, nahezu geschlossenen Schleife. Eine dünne Linie zieht aus der Spitze nach links unten. Rechts daneben liegen sehr feine, sich kreuzende schräge Linien."
+        }
+      }
+    }
+  },
+  {
+    "id": "V260-166",
+    "footprint": {
+      "valid": 1179648,
+      "shared": 1179648,
+      "land": {
+        "100": 0,
+        "310": 0,
+        "500": 0
+      },
+      "unknown": 0,
+      "mask": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "paired": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "views": {
+      "Left": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 0,
+            "y": 0,
+            "distance": 3.5458,
+            "nearest": [
+              "PIA00249",
+              "Left",
+              1152,
+              0
+            ],
+            "edgeFraction": 0.02619,
+            "corners": 629
+          },
+          "maxwell": {
+            "x": 1152,
+            "y": 384,
+            "distance": 4.15478
+          }
+        },
+        "heightM": 282,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.38184,
+          "controls": [
+            0.20022,
+            0.13139,
+            -0.07421,
+            0.20503,
+            -0.04997,
+            null,
+            null,
+            null
+          ],
+          "offsetOpposite": [
+            -0.05675,
+            0.08067,
+            0.06908,
+            -0.09821,
+            -0.10343,
+            null,
+            null,
+            null
+          ]
+        },
+        "sha256": "78a72b7dc841ecb8d5b74c8485c4a7e2840c32a4c49699f0c7d13f88c1a34500",
+        "observation": {
+          "x": 936,
+          "y": 211,
+          "status": "alarm",
+          "note": "Am rechten oberen Rand trifft ein fast senkrechter Strich auf zwei gebündelte, beinahe parallele helle Kurven. Sie bilden dort eine schmale eckige Zelle. Am großen dunklen Kreis links darunter liegt eine helle Sichel oben links."
+        }
+      },
+      "Right": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 1152,
+            "y": 384,
+            "distance": 3.1517,
+            "nearest": [
+              "PIA00147-B3-W",
+              "Left",
+              0,
+              384
+            ],
+            "edgeFraction": 0.09807,
+            "corners": 996
+          },
+          "maxwell": {
+            "x": 768,
+            "y": 384,
+            "distance": 3.96551
+          }
+        },
+        "heightM": -85,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.15251,
+          "controls": [
+            null,
+            0.16815,
+            0.10553,
+            null,
+            0.07493,
+            null,
+            -0.07376,
+            0.00598
+          ],
+          "offsetOpposite": [
+            null,
+            -0.23841,
+            0.19987,
+            null,
+            -0.0119,
+            null,
+            0.03639,
+            -0.03677
+          ]
+        },
+        "sha256": "61cdfc0040e7c439665c2c340c9b8212c1b664a287bc77b499c9ec4473fb9a66",
+        "observation": {
+          "x": 293,
+          "y": 102,
+          "status": "alarm",
+          "note": "Über dem großen runden Fleck fallen am oberen Rand mehrere versetzte Reihen kurzer weißer Punkte auf. Weiter unten wechseln sie die Richtung. Der runde Fleck selbst leuchtet besonders am rechten Rand. Rechts außen kreuzen sich scharfe Linien."
+        }
+      }
+    }
+  },
+  {
+    "id": "V260-167",
+    "footprint": {
+      "valid": 1179648,
+      "shared": 1179648,
+      "land": {
+        "100": 625936,
+        "310": 0,
+        "500": 0
+      },
+      "unknown": 0,
+      "mask": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "paired": "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "views": {
+      "Left": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 1152,
+            "y": 0,
+            "distance": 5.08256,
+            "nearest": [
+              "PIA00147-B3-W",
+              "Left",
+              384,
+              0
+            ],
+            "edgeFraction": 0.07315,
+            "corners": 666
+          },
+          "maxwell": {
+            "x": 0,
+            "y": 384,
+            "distance": 3.49323
+          }
+        },
+        "heightM": 415,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.52344,
+          "controls": [
+            -0.15735,
+            0.17969,
+            -0.26543,
+            0.03799,
+            0.3485,
+            -0.01777,
+            0.27193,
+            -0.03262
+          ],
+          "offsetOpposite": [
+            -0.02864,
+            0.12314,
+            0.24893,
+            -0.3104,
+            0.21415,
+            0.09636,
+            0.26638,
+            -0.13352
+          ]
+        },
+        "sha256": "8271a68bbc1ee5911641a82df3500640ff3b578c7823a1e99572072c71d087b5",
+        "observation": {
+          "x": 609,
+          "y": 218,
+          "status": "alarm",
+          "note": "Im oberen Drittel bildet ein Bündel nahezu senkrechter Kanten mit mehreren waagerecht bis schräg laufenden Querverbindungen eine Folge ungleich großer Vierecke. Nach unten fächern die langen Linien leicht auf. Links davon sehr feine Rauten."
+        }
+      },
+      "Right": {
+        "texture": {
+          "patches": 8,
+          "unusual": {
+            "x": 1152,
+            "y": 384,
+            "distance": 3.94248,
+            "nearest": [
+              "PIA00147-B3-W",
+              "Left",
+              384,
+              384
+            ],
+            "edgeFraction": 0.06888,
+            "corners": 812
+          },
+          "maxwell": {
+            "x": 0,
+            "y": 384,
+            "distance": 3.85425
+          }
+        },
+        "heightM": 415,
+        "check": {
+          "centreValid": true,
+          "opposite": 0.54552,
+          "controls": [
+            -0.04564,
+            0.19623,
+            0.04299,
+            -0.0513,
+            0.2721,
+            0.09825,
+            0.08872,
+            -0.07353
+          ],
+          "offsetOpposite": [
+            -0.11997,
+            0.01738,
+            -0.07253,
+            0.15019,
+            0.16944,
+            -0.0475,
+            0.25416,
+            0.04253
+          ]
+        },
+        "sha256": "3045553a3ff8528d80cb787943bc16d87eeebc3254418a0d1d8c4e70db713c23",
+        "observation": {
+          "x": 612,
+          "y": 217,
+          "status": "alarm",
+          "note": "Oben rechts der Mitte verbinden zwei Querzüge mehrere fast senkrechte helle Linien. Mehrere aneinanderliegende eckige Felder mit unterschiedlichen Breiten sind erkennbar. Ein langer schräger Strich schneidet oben quer durch das Muster."
+        }
+      }
+    }
+  }
+]

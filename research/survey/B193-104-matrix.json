@@ -1,0 +1,291 @@
+{
+  "method": "5deb93af538cb7cb18e98dddb66efa2a07b210ece4b69801cc3b1988b3ff19ac",
+  "addedAreaKm2": 0,
+  "columns": [
+    "mean3",
+    "alsoRawAndGaussNear",
+    "alsoTwoParallelsOnSameSide"
+  ],
+  "northPredictionMet": true,
+  "rows": [
+    {
+      "job": "B193-104",
+      "look": "Left",
+      "images": 8,
+      "eligible": 8145261,
+      "all": [
+        88,
+        20,
+        2
+      ],
+      "vertical": {
+        "5": [
+          8,
+          3,
+          0
+        ],
+        "6": [
+          11,
+          2,
+          0
+        ],
+        "7": [
+          8,
+          3,
+          0
+        ]
+      },
+      "squares": 0,
+      "examples": [
+        {
+          "id": "V193-104",
+          "start": [
+            759,
+            547
+          ],
+          "step": [
+            -5,
+            5
+          ],
+          "near": {
+            "raw": 4,
+            "mean3": 4,
+            "gauss": 4
+          },
+          "sides": [
+            [
+              4,
+              3
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "V193-105",
+          "start": [
+            1092,
+            657
+          ],
+          "step": [
+            6,
+            0
+          ],
+          "near": {
+            "raw": 4,
+            "mean3": 4,
+            "gauss": 4
+          },
+          "sides": [
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "job": "B194-104",
+      "look": "Left",
+      "images": 8,
+      "eligible": 8381241,
+      "all": [
+        60,
+        14,
+        3
+      ],
+      "vertical": {
+        "5": [
+          7,
+          1,
+          0
+        ],
+        "6": [
+          5,
+          2,
+          1
+        ],
+        "7": [
+          4,
+          1,
+          0
+        ]
+      },
+      "squares": 0,
+      "examples": [
+        {
+          "id": "V194-104",
+          "start": [
+            346,
+            344
+          ],
+          "step": [
+            5,
+            5
+          ],
+          "near": {
+            "raw": 4,
+            "mean3": 4,
+            "gauss": 4
+          },
+          "sides": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "V194-106",
+          "start": [
+            657,
+            581
+          ],
+          "step": [
+            0,
+            6
+          ],
+          "near": {
+            "raw": 4,
+            "mean3": 4,
+            "gauss": 4
+          },
+          "sides": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "V194-111",
+          "start": [
+            1486,
+            615
+          ],
+          "step": [
+            6,
+            0
+          ],
+          "near": {
+            "raw": 4,
+            "mean3": 4,
+            "gauss": 4
+          },
+          "sides": [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "job": "B195-104",
+      "look": "Left",
+      "images": 8,
+      "eligible": 8748320,
+      "all": [
+        65,
+        12,
+        0
+      ],
+      "vertical": {
+        "5": [
+          9,
+          1,
+          0
+        ],
+        "6": [
+          5,
+          2,
+          0
+        ],
+        "7": [
+          5,
+          0,
+          0
+        ]
+      },
+      "squares": 0,
+      "examples": []
+    },
+    {
+      "job": "B180-048",
+      "look": "Left",
+      "images": 8,
+      "eligible": 7940164,
+      "all": [
+        36,
+        8,
+        1
+      ],
+      "vertical": {
+        "5": [
+          5,
+          2,
+          0
+        ],
+        "6": [
+          4,
+          1,
+          0
+        ],
+        "7": [
+          1,
+          0,
+          0
+        ]
+      },
+      "squares": 0,
+      "examples": [
+        {
+          "id": "V180-051",
+          "start": [
+            328,
+            145
+          ],
+          "step": [
+            7,
+            0
+          ],
+          "near": {
+            "raw": 4,
+            "mean3": 4,
+            "gauss": 4
+          },
+          "sides": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

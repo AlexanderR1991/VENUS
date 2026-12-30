@@ -61,7 +61,8 @@ if (window === window.top && typeof HTMLDialogElement !== "undefined" &&
     } else if (url.origin === location.origin && url.pathname === local(t("index.html","en.html")).pathname &&
                !url.search && document.getElementById(url.hash.slice(1))) {
       desk.close();
-      document.getElementById(url.hash.slice(1)).scrollIntoView();
+      if (location.hash !== url.hash) location.hash = url.hash;
+      else document.getElementById(url.hash.slice(1)).scrollIntoView();
     } else {
       location.assign(url.href);
     }

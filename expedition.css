@@ -219,3 +219,81 @@
   #lightbox{padding-inline:.75rem}
   #lightbox .caption p{font-size:.85rem}
 }
+
+.book .skip:not(:focus){clip-path:inset(50%)}
+/* The radar stays mounted when a bookmark opens a notebook chapter. */
+main:not(.reading) #notebook,main.reading #story{display:none}
+@media (scripting:none){
+  main:not(.reading) #notebook:has(:target){display:block}
+  main:has(#notebook :target) #story{display:none}
+}
+#story{padding-block:clamp(1.25rem,3vw,2.4rem) 0}
+#hypothese,.memoir,#giza-entry{border:1px solid var(--line);border-radius:.7rem;overflow:clip}
+#hypothese{margin:0;padding:0;background:#0b141d}
+#hypothese>summary{
+  display:grid;grid-template-columns:6rem auto 1fr auto;align-items:center;
+  gap:clamp(1rem,2.2vw,2.35rem);padding:1.15rem clamp(1.2rem,2.6vw,2.6rem) 1.15rem 0;
+  position:relative;isolation:isolate;list-style:none;background:radial-gradient(ellipse at 4% 125%,#225a745c,transparent 58%),linear-gradient(115deg,#11222e,#0b131d)
+}
+#hypothese>summary::-webkit-details-marker{display:none}
+#hypothese>summary img{
+  position:absolute;z-index:-1;left:-3.8rem;top:50%;transform:translateY(-50%);
+  width:10rem;border-radius:50%;box-shadow:0 0 2.5rem #8feafa55
+}
+.climate-title{grid-column:2;max-width:16.5rem}
+.climate-title .folio{display:block;color:var(--aqua);margin-bottom:.3rem;font-size:.7rem}
+.climate-title strong{display:block;font:400 clamp(1.45rem,2.35vw,1.92rem)/1.07 var(--serif);letter-spacing:-.03em;text-wrap:balance;color:var(--ink)}
+.climate-copy{font:400 clamp(.89rem,1.16vw,1.02rem)/1.5 var(--sans);color:#ccdae1;text-wrap:pretty}
+.climate-action{display:flex;align-items:center;gap:.85rem;color:var(--aqua);font-size:.9rem}
+.climate-action span,.enter-arrow{display:grid;place-items:center;line-height:1;border:1px solid currentColor;border-radius:50%;flex:none}
+.climate-action span{width:2.4rem;height:2.4rem;font-size:1.32rem;font-weight:400}
+.climate-action span::before{content:"+"}
+#hypothese[open] .climate-action span::before{content:"−"}
+#hypothese>summary:is(:hover,:focus-visible) .climate-action span{background:var(--aqua);color:#07141a}
+#hypothese>summary:focus-visible,.memoir .sky-strip:focus-visible{outline-offset:-4px}
+.book #meere{padding:clamp(1rem,3vw,3rem);gap:clamp(2rem,5vw,5rem);border-top:1px solid var(--line)}
+.memoir,#giza-entry{margin-top:clamp(1.3rem,3vw,2.5rem)}
+.memoir{
+  --warm:#b0f3cb;--aqua:#a0f4d0;--muted:#bad0c6;--line:#9de9bb42;
+  background:radial-gradient(ellipse at 8% 0%,#1d5e414d,transparent 69%),linear-gradient(120deg,#0d241e,#081715)
+}
+.book .memoir #aufbruch{padding:clamp(1.4rem,4vw,3.8rem);column-gap:clamp(2rem,5vw,5.5rem)}
+.memoir .drawing img{border-radius:3px}
+.memoir p{color:#d2dfd8}
+.memoir .sky-strip{background:linear-gradient(90deg,#061814ee 12%,#09231bae 58%,#061814ed),url(media/hamburg.svg) center 56%/cover}
+#giza-entry{
+  position:relative;isolation:isolate;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;
+  min-height:clamp(15rem,25vw,23.5rem);padding:clamp(1.5rem,4vw,3.8rem);background:#201c18;color:var(--ink)
+}
+#giza-entry img,#giza-entry::before{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#giza-entry img{object-fit:cover;object-position:55% 18%}
+#giza-entry::before{content:"";z-index:-1;background:linear-gradient(90deg,#100e0bea,#171510b8 35%,#2116080d 78%),linear-gradient(0deg,#100d0899,transparent 55%)}
+#giza-entry h2{margin:.65rem 0 1rem;font:400 clamp(2.65rem,5.3vw,5rem)/1.04 var(--serif);letter-spacing:-.05em}
+#entry-note{max-width:min(38ch,47%);font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.48;text-wrap:pretty;color:#f0e5d7}
+.enter-arrow{position:absolute;right:5%;font-size:1.8rem;background:#11100cb3;width:3.85rem;height:3.85rem}
+#giza-entry:is(:hover,:focus-visible) .enter-arrow{background:var(--warm);color:#130e08}
+@media(prefers-reduced-motion:no-preference){
+  #giza-entry img{transition:transform .65s ease}
+  #giza-entry:is(:hover,:focus-visible) img{transform:scale(1.04)}
+}
+@media(max-width:980px){
+  #hypothese>summary{grid-template-columns:5rem 1fr auto;gap:.45rem 1.6rem}
+  #hypothese>summary img{left:-4.8rem}
+  .climate-title{max-width:none}
+  .climate-copy{grid-column:2}
+  .climate-action{grid-column:3;grid-row:1/3}
+}
+@media(max-width:740px){
+  #hypothese>summary{grid-template-columns:1fr auto;gap:.6rem 1rem;padding:1rem}
+  #hypothese>summary img{position:static;transform:none;width:4.15rem;grid-column:2;grid-row:1}
+  .climate-title{grid-column:1;grid-row:1}
+  .climate-copy,.climate-action{grid-area:auto/1/auto/-1}
+  .climate-action{justify-content:space-between}
+  .climate-action span{width:2rem;height:2rem}
+  .book .memoir #aufbruch{padding:1.35rem 1.05rem}
+  #giza-entry{min-height:19rem;justify-content:flex-end;padding:1.15rem}
+  #giza-entry::before{background:linear-gradient(0deg,#0c0b09fa,#1b130ca8 53%,transparent 100%)}
+  #giza-entry h2{font-size:clamp(2rem,8vw,2.9rem);margin-block:.45rem .7rem}
+  #entry-note{font-size:.95rem;max-width:32ch}
+  .enter-arrow{width:2.85rem;height:2.85rem;top:1rem}
+}

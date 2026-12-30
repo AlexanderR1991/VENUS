@@ -1,0 +1,818 @@
+{
+  "job": "B260-160",
+  "method": "489751943445c96a387b254395482160e84a407ab8d58f6ef21d6f519e682584",
+  "minIoU": 0.5,
+  "addedAreaKm2": 0,
+  "rows": [
+    {
+      "window": "V260-160",
+      "water": [
+        {
+          "gel": 100,
+          "levelM": 364.1841258147714,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 310,
+          "levelM": 832.3402658997894,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 500,
+          "levelM": 1121.695723189379,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        }
+      ],
+      "views": {
+        "Left": {
+          "bright": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        },
+        "Right": {
+          "bright": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        }
+      }
+    },
+    {
+      "window": "V260-161",
+      "water": [
+        {
+          "gel": 100,
+          "levelM": 364.1841258147714,
+          "valid": 33,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 310,
+          "levelM": 832.3402658997894,
+          "valid": 33,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 500,
+          "levelM": 1121.695723189379,
+          "valid": 33,
+          "land": 0,
+          "margin": 0
+        }
+      ],
+      "views": {
+        "Left": {
+          "bright": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        },
+        "Right": {
+          "bright": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [
+              {
+                "size": 49,
+                "xy": [
+                  516,
+                  280
+                ],
+                "unbridged": {
+                  "iou": 0.96,
+                  "match": [
+                    "dark",
+                    0
+                  ]
+                },
+                "reverse": {
+                  "iou": 0,
+                  "match": null
+                }
+              }
+            ],
+            "pairs": [],
+            "unbridgedCount": 1
+          }
+        }
+      }
+    },
+    {
+      "window": "V260-162",
+      "water": [
+        {
+          "gel": 100,
+          "levelM": 364.1841258147714,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 310,
+          "levelM": 832.3402658997894,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 500,
+          "levelM": 1121.695723189379,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        }
+      ],
+      "views": {
+        "Left": {
+          "bright": {
+            "areas": [
+              {
+                "size": 55,
+                "xy": [
+                  211,
+                  285
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              }
+            ],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        },
+        "Right": {
+          "bright": {
+            "areas": [
+              {
+                "size": 160,
+                "xy": [
+                  243,
+                  271
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              },
+              {
+                "size": 64,
+                "xy": [
+                  339,
+                  273
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              }
+            ],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [
+              {
+                "size": 62,
+                "xy": [
+                  277,
+                  270
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              }
+            ],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        }
+      }
+    },
+    {
+      "window": "V260-163",
+      "water": [
+        {
+          "gel": 100,
+          "levelM": 364.1841258147714,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 310,
+          "levelM": 832.3402658997894,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 500,
+          "levelM": 1121.695723189379,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        }
+      ],
+      "views": {
+        "Left": {
+          "bright": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        },
+        "Right": {
+          "bright": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        }
+      }
+    },
+    {
+      "window": "V260-164",
+      "water": [
+        {
+          "gel": 100,
+          "levelM": 364.1841258147714,
+          "valid": 33,
+          "land": 14,
+          "margin": 8
+        },
+        {
+          "gel": 310,
+          "levelM": 832.3402658997894,
+          "valid": 33,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 500,
+          "levelM": 1121.695723189379,
+          "valid": 33,
+          "land": 0,
+          "margin": 0
+        }
+      ],
+      "views": {
+        "Left": {
+          "bright": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        },
+        "Right": {
+          "bright": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        }
+      }
+    },
+    {
+      "window": "V260-165",
+      "water": [
+        {
+          "gel": 100,
+          "levelM": 364.1841258147714,
+          "valid": 36,
+          "land": 16,
+          "margin": 7
+        },
+        {
+          "gel": 310,
+          "levelM": 832.3402658997894,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 500,
+          "levelM": 1121.695723189379,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        }
+      ],
+      "views": {
+        "Left": {
+          "bright": {
+            "areas": [
+              {
+                "size": 122,
+                "xy": [
+                  539,
+                  79
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              },
+              {
+                "size": 483,
+                "xy": [
+                  642,
+                  243
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              }
+            ],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [
+              {
+                "size": 95,
+                "xy": [
+                  544,
+                  75
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              },
+              {
+                "size": 81,
+                "xy": [
+                  80,
+                  97
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              }
+            ],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        },
+        "Right": {
+          "bright": {
+            "areas": [
+              {
+                "size": 322,
+                "xy": [
+                  604,
+                  45
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              },
+              {
+                "size": 73,
+                "xy": [
+                  442,
+                  114
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              },
+              {
+                "size": 53,
+                "xy": [
+                  240,
+                  127
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              },
+              {
+                "size": 267,
+                "xy": [
+                  329,
+                  271
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              }
+            ],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [
+              {
+                "size": 62,
+                "xy": [
+                  397,
+                  56
+                ],
+                "unbridged": {
+                  "iou": 0.968254,
+                  "match": [
+                    "dark",
+                    0
+                  ]
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              },
+              {
+                "size": 91,
+                "xy": [
+                  490,
+                  64
+                ],
+                "unbridged": {
+                  "iou": 0.0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              },
+              {
+                "size": 54,
+                "xy": [
+                  668,
+                  99
+                ],
+                "unbridged": {
+                  "iou": 0.0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              },
+              {
+                "size": 176,
+                "xy": [
+                  451,
+                  141
+                ],
+                "unbridged": {
+                  "iou": 0.0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              },
+              {
+                "size": 118,
+                "xy": [
+                  343,
+                  331
+                ],
+                "unbridged": {
+                  "iou": 0.0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              },
+              {
+                "size": 62,
+                "xy": [
+                  593,
+                  459
+                ],
+                "unbridged": {
+                  "iou": 0.0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0.0,
+                  "match": null
+                }
+              }
+            ],
+            "pairs": [],
+            "unbridgedCount": 1
+          }
+        }
+      }
+    },
+    {
+      "window": "V260-166",
+      "water": [
+        {
+          "gel": 100,
+          "levelM": 364.1841258147714,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 310,
+          "levelM": 832.3402658997894,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 500,
+          "levelM": 1121.695723189379,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        }
+      ],
+      "views": {
+        "Left": {
+          "bright": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        },
+        "Right": {
+          "bright": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        }
+      }
+    },
+    {
+      "window": "V260-167",
+      "water": [
+        {
+          "gel": 100,
+          "levelM": 364.1841258147714,
+          "valid": 36,
+          "land": 18,
+          "margin": 12
+        },
+        {
+          "gel": 310,
+          "levelM": 832.3402658997894,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        },
+        {
+          "gel": 500,
+          "levelM": 1121.695723189379,
+          "valid": 36,
+          "land": 0,
+          "margin": 0
+        }
+      ],
+      "views": {
+        "Left": {
+          "bright": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          },
+          "dark": {
+            "areas": [],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        },
+        "Right": {
+          "bright": {
+            "areas": [
+              {
+                "size": 66,
+                "xy": [
+                  1394,
+                  318
+                ],
+                "unbridged": {
+                  "iou": 0.969697,
+                  "match": [
+                    "bright",
+                    0
+                  ]
+                },
+                "reverse": {
+                  "iou": 0,
+                  "match": null
+                }
+              },
+              {
+                "size": 108,
+                "xy": [
+                  980,
+                  401
+                ],
+                "unbridged": {
+                  "iou": 0.610169,
+                  "match": [
+                    "bright",
+                    1
+                  ]
+                },
+                "reverse": {
+                  "iou": 0,
+                  "match": null
+                }
+              },
+              {
+                "size": 68,
+                "xy": [
+                  982,
+                  414
+                ],
+                "unbridged": {
+                  "iou": 0.384181,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0,
+                  "match": null
+                }
+              },
+              {
+                "size": 87,
+                "xy": [
+                  792,
+                  624
+                ],
+                "unbridged": {
+                  "iou": 0.955556,
+                  "match": [
+                    "bright",
+                    2
+                  ]
+                },
+                "reverse": {
+                  "iou": 0,
+                  "match": null
+                }
+              }
+            ],
+            "pairs": [
+              {
+                "ids": [
+                  1,
+                  2
+                ],
+                "unbridged": false,
+                "reverse": false
+              }
+            ],
+            "unbridgedCount": 3
+          },
+          "dark": {
+            "areas": [
+              {
+                "size": 154,
+                "xy": [
+                  1257,
+                  151
+                ],
+                "unbridged": {
+                  "iou": 0,
+                  "match": null
+                },
+                "reverse": {
+                  "iou": 0,
+                  "match": null
+                }
+              }
+            ],
+            "pairs": [],
+            "unbridgedCount": 0
+          }
+        }
+      }
+    }
+  ]
+}

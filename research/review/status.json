@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 163,
-  "questionsSHA256": "bbf10fff8db384eef05591bfdd273c148c04b2ffb16a55dacd10b06ada03161b",
+  "questionCount": 164,
+  "questionsSHA256": "db3a45d0b7938d6b644aa5c0855b6f6066f8bfab770c597d12ac2a2b6b0fbbe4",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 228,
-    "views": 350,
+    "windows": 236,
+    "views": 358,
     "pairedTests": 1041592,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 140,
+    "nine": 141,
     "reverseNine": 6,
-    "reverseMissing": 52,
+    "reverseMissing": 53,
     "localRepeat": 1,
-    "standardTests": 1274935,
+    "standardTests": 1285880,
     "standardHits": 3,
     "gridHits": 0,
     "refineHits": 7,
-    "moduleTests": 48070487,
+    "moduleTests": 48809564,
     "moduleHits": 1,
-    "localPoses": 1715217,
-    "sideTests": 60720,
-    "fields": 2751,
-    "valid": 2435,
-    "eligible": 1057,
+    "localPoses": 1728096,
+    "sideTests": 61270,
+    "fields": 2815,
+    "valid": 2495,
+    "eligible": 1084,
     "reverseJoint0to9": [
       54,
       12,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 12421286,
+        "tested": 12715129,
         "available": 229,
         "positive": 0
       },
       "dark": {
-        "tested": 12421286,
+        "tested": 12715129,
         "available": 234,
         "positive": 16
       },
       "junction": {
-        "tested": 12421286,
+        "tested": 12715129,
         "available": 227,
         "positive": 0
       }
@@ -947,6 +947,64 @@
           },
           "junction": {
             "tested": 286384,
+            "available": 0,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
+    },
+    {
+      "job": "B151-320",
+      "source": "research/review/runs/B151-320-3361b4008074b2fa.json",
+      "digest": "4fa9d7548e4c742f12d41caa6c5094d34e28b2456a072562fae96badad35f066",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 1,
+        "reverseNine": 0,
+        "reverseMissing": 1,
+        "localRepeat": 0,
+        "standardTests": 10945,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 739077,
+        "moduleHits": 0,
+        "localPoses": 12879,
+        "sideTests": 550,
+        "fields": 64,
+        "valid": 60,
+        "eligible": 27,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 293843,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 293843,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 293843,
             "available": 0,
             "positive": 0
           }
@@ -1935,20 +1993,60 @@
       "note": "Nur in V187-297 rechts liegen die Marken der zweiten und dritten Lesung innerhalb eines Kilometers um das lokale Maximum, in 884 und 826 m Entfernung. Die Erstmarke liegt 22,18 km entfernt. Der Formwert fällt im Gegenblick von 0,58621 auf null.",
       "limit": "Drei Lesungen derselben Pixel. Für die Marke im schwarzen Block von V187-297 links fehlt das Messzentrum der zweiten Lesung. Der Vergleich der beiden Zusatzmarken wurde vorab festgelegt. Nähe bestätigt keine Form.",
       "nextTest": "Für neue Pakete den festen Abstand von 1 km vor der Auswertung zusätzlich an acht um jeweils 2 km pro Achse versetzten Vergleichsmarken prüfen. Ungültige Zentren und Randverluste getrennt ausweisen."
+    },
+    {
+      "id": "082-edge-321",
+      "window": "V151-321",
+      "channel": "water",
+      "source": "research/review/runs/B151-320-3361b4008074b2fa.json",
+      "control": "research/survey/B151-320-water.json",
+      "note": "Bei 320 m globaler Wasserschicht steht die Zelle mit 844 m im Profil zwischen fünf trockenen Nachbarn. Direkt südlich liegt außerhalb des Profils eine 309 m hohe Zelle, die schon bei 300 m überflutet ist. Bei allen elf Wechseln gibt es mindestens einen nassen Nachbarn.",
+      "limit": "Die Höhen stammen aus dem groben GTDR. Benachbarte nasse Zellmitten belegen weder eine durchgängige Verbindung noch eine frühere Küste.",
+      "nextTest": "Beim nächsten Profil alle Wechsel von 300 bis 320 m vorab mit vier und acht Nachbarn prüfen. Fälle mit ausschließlich diagonalen Kontakten getrennt melden."
+    },
+    {
+      "id": "083-oval-321",
+      "window": "V151-321",
+      "channel": "visual",
+      "source": "research/review/runs/B151-320-3361b4008074b2fa.json",
+      "control": "research/survey/B151-320-readings.json",
+      "note": "Beide Lesungen markieren dasselbe Oval in nur 237 m Abstand. Zum lokalen Formmaximum liegen die Punkte 9,97 und 9,74 km entfernt. Keine der 16 Bildmarken und keine der 128 versetzten Kontrollen kommt einem Maximum bis auf 1 km nahe.",
+      "limit": "Gleiche Bilddaten und abhängige Kontrollpunkte. In V151-325 markieren die Lesungen sogar 46,55 km voneinander entfernte Stellen derselben Aufnahme.",
+      "nextTest": "Im nächsten Paket zusätzlich die Abstände der beiden Lesungen zueinander vorab festlegen und für normale und beidseitig auffällige Ansichten getrennt berichten."
+    },
+    {
+      "id": "084-cross-326",
+      "window": "V151-326",
+      "channel": "directions",
+      "source": "research/review/runs/B151-320-3361b4008074b2fa.json",
+      "control": "research/survey/B151-320-distance.json",
+      "note": "Zwei Felder in V151-326 teilen 280 von 384 Spalten und zeigen denselben hellen Knick. Die jeweils eigenen Richtungen bestehen neun Ausschnitte. Wechselseitig übertragen bleibt in jeder Richtung nur einer von neun.",
+      "limit": "Dieser Vergleich entstand nach der Sichtung. Die übrigen sechs Übertragungen unter den vier Paaren ergaben null von neun. Gemeinsame Bildteile liefern keine unabhängige Bestätigung.",
+      "nextTest": "Vor dem nächsten Lauf Richtungen und Abstände aller lokal ausgewählten Feldpaare einer Ansicht wechselseitig übertragen und getrennt nach ihrem Überlappungsanteil melden."
+    },
+    {
+      "id": "085-stereo-321",
+      "window": "V151-321",
+      "channel": "shapes",
+      "source": "research/review/runs/B151-320-3361b4008074b2fa.json",
+      "control": "research/survey/B151-320-refine.json",
+      "note": "Die stärkste Feinschablone sitzt am westlichen Rand des Ovals. Der Wert für 2,012 km Seitenlänge fällt von 0,600 auf 0,01144 im Stereo. Alle 3.136 benötigten Stereopixel sind gültig, obwohl der größere Bildausschnitt eine Lücke zeigt.",
+      "limit": "An keinem der acht Standardmaxima gibt es eine vollständige Stereo-Messung. Die Feinschablone liegt an einem anderen Ort. Die Auswahl nach dem höchsten Linkswert begünstigt hohe Erstwerte.",
+      "nextTest": "Für das nächste Paket die Datenabdeckung an jedem Standardmaximum und jedem Feinmaximum getrennt prüfen, bevor die Werte verglichen werden."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 228,
-      "views": 350,
+      "windows": 236,
+      "views": 358,
       "comparisons": 230,
-      "alerts": 82,
-      "alertWindows": 73,
-      "patches": 2466,
+      "alerts": 86,
+      "alertWindows": 77,
+      "patches": 2526,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "b65d31ad6f9ae0c6d9cdefb3ccc2bdd4979abf96f577095bc945e6ab02d7360c"
+    "sha256": "3860012aaa4bfaaf7be390a248d704d633f7dcdafa50d3cad644842199efae09"
   }
 }

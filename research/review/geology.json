@@ -1232,5 +1232,57 @@
       "en": "Locate the broad step without the bright spur and compare it with the course of the thin transverse lines."
     },
     "input": "d2cd3bc79fafbe89177fa461178afb21e2b971a281c226fa42b7a48a16f65aa3"
+  },
+  "visual:40036c4a": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Im Stereomosaik ist der breite Bogen um das dunkle Innere wiederzuerkennen. Der helle Innenrand zerfällt in mehrere versetzte Rippen, die über das Oval hinauslaufen. Gebogene Geländerücken können diese Staffelung bilden.",
+      "en": "The broad arc around the dark interior is visible in the stereo mosaic. The bright inner rim splits into offset ridges extending beyond the oval. Curved ridges could produce these nested bands."
+    },
+    "test": {
+      "de": "Die Bogenstücke vorab an drei Stellen quer schneiden und prüfen, ob der Abstand auch jenseits der Öffnung erhalten bleibt.",
+      "en": "Fix three cross sections through the arcs and test whether the same spacing continues beyond the opening."
+    },
+    "input": "0a8dab883bd4f326cd9ed8ff7fbbe411c5392a3a2dc2846a10918fdf3624da9e"
+  },
+  "visual:8dd9617e": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die helle Insel zwischen den langen Säumen wirkt im Überblick dreieckig. In der Nahansicht ist die linke Ecke rund, und ein dunkler Spalt trennt den Fleck rechts von der schrägen Rippe. Ein Wechsel der rauen Oberfläche erklärt den Kontrast.",
+      "en": "A bright patch between long bands looks triangular in the overview. At full scale its left corner is rounded and a dark gap separates the patch from the ridge on the right. A change in surface roughness could explain the contrast."
+    },
+    "test": {
+      "de": "Bei neuer Blickabdeckung die drei Randstücke einzeln prüfen. Besonders wichtig ist der Spalt zur rechten Rippe.",
+      "en": "Check the three edge segments separately when a new look becomes available, especially the gap next to the right ridge."
+    },
+    "input": "f09ba8a87226d3fc09e770ee979b453cd7102d8fcaa2b2a7bfcf84fbf3c9feb1"
+  },
+  "visual:9251acd4": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Zwei helle Haken liegen in einem offenen Bogen. Der untere Bogen setzt sich quer über benachbarte Rippen fort. Überlagerte Bruchlinien passen dazu. Im Stereo fehlt ein Teil des vermeintlichen Rings.",
+      "en": "Two bright hooks sit within an open arc. Its lower edge continues across adjacent ridges. Intersecting fractures are plausible. Stereo coverage omits part of the apparent ring."
+    },
+    "test": {
+      "de": "Den offenen Abschnitt in einem vollständig abgedeckten zweiten Blick prüfen und die durchlaufenden Rippen vor dem Kreistest ausblenden.",
+      "en": "Examine the open section in a complete second look and mask the through-going ridges before testing for a circle."
+    },
+    "input": "2a16056a726e5410d52f5bb7636c0fdc1fe613e9b277b3ed06f91c9803ae56f7"
+  },
+  "visual:af4c25d3": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "An der Spitze des dunklen Feldes treffen drei helle Säume zusammen. Der untere Ast gabelt sich gleich noch einmal. Ein verzweigtes Bruchnetz erklärt auch den scheinbar geschlossenen Winkel.",
+      "en": "Three bright margins meet at the tip of the dark patch. The lower branch forks again just below it. A branching fracture network could also account for the apparently closed angle."
+    },
+    "test": {
+      "de": "Die Winkel an beiden Verzweigungen entlang derselben Linie messen und mit weiteren Gabelungen in diesem Fenster vergleichen.",
+      "en": "Measure both branch angles along this line and compare them with other junctions in the same window."
+    },
+    "input": "d488b3a323ecb3c45fcc8cbbadaba5c2e6a33243ae9e552ed21f3da00c8bc4eb"
   }
 }

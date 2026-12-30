@@ -138,3 +138,7 @@ Im [Höhenprofil](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A0ac11bd
 Beim [hellen Knoten in V187-301](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A9f364d0c&view=1&layers=visual&centre=-18.128238,166.478352#radar) gibt es in beiden Blicken Werte. Decke die Mitte ab und verlängere die vier äußeren Äste gedanklich. Wo treffen sie sich? [Gegenprobe und Grenzen des Vergleichs](../survey/B187-296.md)
 
 Bei der [zweiten Sichtung desselben Bildes](../survey/B187-296/bf952718.svg) lag der Prüfpunkt im schwarzen Viereck selbst. Die Erstmarke bleibt bei der Rinne, die zweite Notiz bei der Datenlücke. Beim [Vergleich der drei Lesungen](../survey/B187-296-relief.md) immer Bildcode, Lesung und Koordinaten gemeinsam betrachten.
+
+## B151-320 · Gleiche Aufnahme, gleicher Ort?
+
+Beim [Oval in V151-321](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A40036c4a&view=1&layers=visual&pegel=320&centre=1.425332,170.756635#radar) setzen zwei Lesungen ihre Marken nur 237 m auseinander. Öffne im Stereo die Messfelder. Sie erfassen einen kleinen Teil im Inneren. Das stärkste Quadrat des Fensters liegt fast 10 km entfernt am Saum. Vergleiche damit das [helle Dreieck](../../site/media/radar/visual/8dd9617e-eb38a0bf35b6cd13.svg) und die [Stufe der zweiten Lesung](../survey/B151-320/8dd9617e.svg) in V151-325. Dort liegen die Marken 46,55 km auseinander. Die [Abstandsprüfung](../survey/B151-320-readings.json) trennt Übereinstimmung bei der Bildauswahl von Übereinstimmung am Ort.

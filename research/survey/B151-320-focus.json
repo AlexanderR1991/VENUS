@@ -1,0 +1,777 @@
+{
+  "job": "B151-320",
+  "source": "research/review/runs/second/B151-320-3b7d149fb4637e64.json",
+  "digest": "e3f52e949708084334920a9ea9b1cb20881d8061e0ec428e4b301bd6aa7891c3",
+  "basis": "Je Fenster und Blick. focus ist die Mitte in Rasterkantenkoordinaten, fields nennt Art und Ursprung der 384er-Felder. Paare nach Zusammenlegung identischer Quadrate. Getrennte Quadrate können dieselbe Flanke zeigen.",
+  "addedAreaKm2": 0,
+  "size": 48,
+  "control": {
+    "input": "384 × 768, x < 192: DN 80, x ≥ 192: DN 150",
+    "originsY": [
+      0,
+      192,
+      384
+    ],
+    "focus": [
+      [
+        192,
+        24
+      ],
+      [
+        192,
+        216
+      ],
+      [
+        192,
+        408
+      ]
+    ],
+    "summary": {
+      "boards": 3,
+      "distinct": 3,
+      "repeated": 0,
+      "pairs": 3,
+      "intersecting": 0,
+      "disjoint": 3
+    }
+  },
+  "summary": {
+    "boards": 18,
+    "distinct": 17,
+    "repeated": 1,
+    "pairs": 12,
+    "intersecting": 1,
+    "disjoint": 11
+  },
+  "overlaps": [
+    {
+      "window": "V151-326",
+      "look": "Left",
+      "a": [
+        688,
+        192
+      ],
+      "b": [
+        696,
+        192
+      ],
+      "cells": 1920
+    }
+  ],
+  "records": [
+    {
+      "window": "V151-320",
+      "look": "Left",
+      "focus": [
+        1296,
+        48
+      ],
+      "fields": [
+        [
+          "unusual",
+          960,
+          0
+        ]
+      ],
+      "note": "Oben rechts durchqueren mehrere schmale helle Linien das Quadrat. Sie gehören zu einem Bündel, das sich darunter in versetzten Knicken nach rechts unten fortsetzt."
+    },
+    {
+      "window": "V151-321",
+      "look": "Left",
+      "focus": [
+        360,
+        264
+      ],
+      "fields": [
+        [
+          "offset",
+          0,
+          192
+        ]
+      ],
+      "note": "Am rechten Rand liegt eine dunkle körnige Stelle knapp über zwei kurzen schrägen Strichen. Die breiten, beinahe senkrechten hellen Bänder verlaufen weiter links."
+    },
+    {
+      "window": "V151-321",
+      "look": "Left",
+      "focus": [
+        552,
+        408
+      ],
+      "fields": [
+        [
+          "unusual",
+          192,
+          384
+        ]
+      ],
+      "note": "Das Quadrat in der oberen rechten Ecke zeigt dunkles Korn. Links davon trennt sich eine gebogene dünne Linie von einem hellen Streifen und schließt weiter unten wieder an."
+    },
+    {
+      "window": "V151-321",
+      "look": "Left",
+      "focus": [
+        984,
+        360
+      ],
+      "fields": [
+        [
+          "offset",
+          960,
+          0
+        ]
+      ],
+      "note": "In der unteren linken Ecke biegt eine kurze helle Rippe nach links zum Bildrand ab. Die längeren Schräglinien rechts davon laufen in die entgegengesetzte Richtung."
+    },
+    {
+      "window": "V151-322",
+      "look": "Left",
+      "focus": [
+        120,
+        456
+      ],
+      "fields": [
+        [
+          "baseline",
+          0,
+          384
+        ],
+        [
+          "unusual",
+          0,
+          384
+        ]
+      ],
+      "note": "Richtungstest und Texturvergleich markieren denselben Abschnitt einer hellen Diagonale. Sie folgt dem Rand eines dunkleren Bandes und knickt weiter unten nach rechts ab."
+    },
+    {
+      "window": "V151-322",
+      "look": "Left",
+      "focus": [
+        600,
+        216
+      ],
+      "fields": [
+        [
+          "offset",
+          576,
+          192
+        ]
+      ],
+      "note": "Im dunkel gekörnten Quadrat oben links bleibt ein feiner heller Strich unterbrochen. Deutlicher sind die gewellten Querlinien und die kurzen Verzweigungen in der Bildmitte."
+    },
+    {
+      "window": "V151-323",
+      "look": "Left",
+      "focus": [
+        720,
+        408
+      ],
+      "fields": [
+        [
+          "recovered",
+          384,
+          384
+        ]
+      ],
+      "note": "Am oberen Rand liegt der Rahmen über dunklerem Korn. Direkt darunter stößt eine dünne, nahezu senkrechte Linie auf einen hellen, mehrfach geknickten Querzug."
+    },
+    {
+      "window": "V151-323",
+      "look": "Left",
+      "focus": [
+        816,
+        600
+      ],
+      "fields": [
+        [
+          "unusual",
+          576,
+          384
+        ]
+      ],
+      "note": "Im Rahmen verbreitert sich eine helle schräge Linie zu einem kurzen Knick. Unterhalb laufen zwei dünnere Züge mit wachsendem Abstand auseinander."
+    },
+    {
+      "window": "V151-324",
+      "look": "Left",
+      "focus": [
+        408,
+        360
+      ],
+      "fields": [
+        [
+          "offset",
+          384,
+          192
+        ]
+      ],
+      "note": "Die Marke am linken Rand liegt in einer breiten helleren Zone. Deren schräge Grenze zur dunkleren Bildhälfte verläuft ungefähr parallel zum scharfen Strich rechts oben."
+    },
+    {
+      "window": "V151-324",
+      "look": "Left",
+      "focus": [
+        1128,
+        24
+      ],
+      "fields": [
+        [
+          "unusual",
+          768,
+          0
+        ]
+      ],
+      "note": "Die rechte obere Bildecke schneidet eine helle schräge Linie ab. Eine zweite, ähnlich gerichtete Linie liegt knapp links neben dem Rahmen."
+    },
+    {
+      "window": "V151-325",
+      "look": "Left",
+      "focus": [
+        264,
+        24
+      ],
+      "fields": [
+        [
+          "unusual",
+          0,
+          0
+        ]
+      ],
+      "note": "Die Markierung erfasst einen Teil der hellen körnigen Fläche oben rechts. Darunter grenzt ein dunkles rundliches Feld an zwei schmale, unregelmäßig gebogene Linien."
+    },
+    {
+      "window": "V151-326",
+      "look": "Left",
+      "focus": [
+        688,
+        192
+      ],
+      "fields": [
+        [
+          "offset",
+          472,
+          0
+        ]
+      ],
+      "note": "Ein heller Zug läuft von links oben in das Quadrat, knickt dort ab und teilt sich darunter in mehrere gewellte Striche. Die Markierung bei x = 696 erfasst denselben Knick."
+    },
+    {
+      "window": "V151-326",
+      "look": "Left",
+      "focus": [
+        696,
+        192
+      ],
+      "fields": [
+        [
+          "offset",
+          576,
+          0
+        ]
+      ],
+      "note": "Acht Pixel weiter rechts liegt derselbe helle Knick im Rahmen. Neben dem Strich, der fast senkrecht nach unten abbiegt, läuft eine zweite dünne Spur schräg weiter."
+    },
+    {
+      "window": "V151-326",
+      "look": "Left",
+      "focus": [
+        1104,
+        168
+      ],
+      "fields": [
+        [
+          "unusual",
+          768,
+          0
+        ]
+      ],
+      "note": "Zwei helle Streifen verlaufen im Rahmen dicht nebeneinander schräg nach rechts unten. Weiter oben lösen sich an ihrer linken Seite kurze Bögen ab."
+    },
+    {
+      "window": "V151-327",
+      "look": "Left",
+      "focus": [
+        456,
+        480
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          384
+        ]
+      ],
+      "note": "Rechts oben umfasst das Quadrat den hellen unteren Rand einer dunklen Einbuchtung. Unterhalb rücken zwei gewellte Linien zusammen und öffnen sich erneut."
+    },
+    {
+      "window": "V151-327",
+      "look": "Left",
+      "focus": [
+        528,
+        72
+      ],
+      "fields": [
+        [
+          "unusual",
+          192,
+          0
+        ]
+      ],
+      "note": "Im Quadrat wird eine breite weiße Diagonale steiler. Unter dem Knick läuft am rechten Rand kurz eine dünnere Linie mit."
+    },
+    {
+      "window": "V151-327",
+      "look": "Left",
+      "focus": [
+        1368,
+        360
+      ],
+      "fields": [
+        [
+          "recovered",
+          1152,
+          0
+        ]
+      ],
+      "note": "Der Rahmen am unteren Bildrand liegt auf einem breiten hellen Strich. Oberhalb laufen zwei ungleich helle Diagonalen zusammen und eine feine Querlinie zieht darüber hinweg."
+    }
+  ],
+  "boundaries": {
+    "exploratory": true,
+    "filterPx": [
+      3,
+      7,
+      15
+    ],
+    "percentile": [
+      25,
+      50,
+      75
+    ],
+    "method": "Nach Sichtung gewählt. box umfasst alle zugehörigen Felder, rechts und unten exklusiv. Zeilen nach Medianfilter, Spalten nach Perzentil der gefilterten Werte. Eine Zelle unter der Schwelle gehört zum Saum, wenn mindestens einer ihrer vier direkten Nachbarn die Schwelle erreicht oder übersteigt. shared zählt die über Kante oder Ecke verbundenen Säume, die beide Quadrate treffen. null bei Datenlücken. Auch Rauschen und Verzweigungen können Säume verbinden.",
+    "pairs": [
+      {
+        "window": "V151-321",
+        "look": "Left",
+        "a": [
+          360,
+          264
+        ],
+        "b": [
+          552,
+          408
+        ],
+        "box": [
+          0,
+          192,
+          576,
+          768
+        ],
+        "shared": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V151-321",
+        "look": "Left",
+        "a": [
+          360,
+          264
+        ],
+        "b": [
+          984,
+          360
+        ],
+        "box": [
+          0,
+          0,
+          1344,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V151-321",
+        "look": "Left",
+        "a": [
+          552,
+          408
+        ],
+        "b": [
+          984,
+          360
+        ],
+        "box": [
+          192,
+          0,
+          1344,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V151-322",
+        "look": "Left",
+        "a": [
+          120,
+          456
+        ],
+        "b": [
+          600,
+          216
+        ],
+        "box": [
+          0,
+          192,
+          960,
+          768
+        ],
+        "shared": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V151-323",
+        "look": "Left",
+        "a": [
+          720,
+          408
+        ],
+        "b": [
+          816,
+          600
+        ],
+        "box": [
+          384,
+          384,
+          960,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V151-324",
+        "look": "Left",
+        "a": [
+          408,
+          360
+        ],
+        "b": [
+          1128,
+          24
+        ],
+        "box": [
+          384,
+          0,
+          1152,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V151-326",
+        "look": "Left",
+        "a": [
+          688,
+          192
+        ],
+        "b": [
+          696,
+          192
+        ],
+        "box": [
+          472,
+          0,
+          960,
+          384
+        ],
+        "shared": [
+          [
+            15,
+            13,
+            16
+          ],
+          [
+            4,
+            6,
+            6
+          ],
+          [
+            2,
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "window": "V151-326",
+        "look": "Left",
+        "a": [
+          688,
+          192
+        ],
+        "b": [
+          1104,
+          168
+        ],
+        "box": [
+          472,
+          0,
+          1152,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V151-326",
+        "look": "Left",
+        "a": [
+          696,
+          192
+        ],
+        "b": [
+          1104,
+          168
+        ],
+        "box": [
+          576,
+          0,
+          1152,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V151-327",
+        "look": "Left",
+        "a": [
+          456,
+          480
+        ],
+        "b": [
+          528,
+          72
+        ],
+        "box": [
+          192,
+          0,
+          576,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V151-327",
+        "look": "Left",
+        "a": [
+          456,
+          480
+        ],
+        "b": [
+          1368,
+          360
+        ],
+        "box": [
+          192,
+          0,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V151-327",
+        "look": "Left",
+        "a": [
+          528,
+          72
+        ],
+        "b": [
+          1368,
+          360
+        ],
+        "box": [
+          192,
+          0,
+          1536,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "reader": "Codex · gesonderte Prüfung aller 18 Detailtafeln nach Festlegung der Bildnotizen. Nur der Linksblick ist verfügbar. Identische Quadrate sind gemeinsam beschrieben."
+}

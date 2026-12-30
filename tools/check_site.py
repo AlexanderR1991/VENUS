@@ -251,7 +251,7 @@ def check_gallery(p, w, lang):
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
-    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296"):
+    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296", "B151-320"):
         second = read(Path(f"research/survey/{batch}-second.json"))
         for rec in second["records"]:
             for note in rec["views"].values():
@@ -1030,6 +1030,37 @@ def check_levels(slider, initial, model):
     assert counts == [{k:f"{r['valid']-r['wet'][i]} / {r['valid']}" for k,r in model.items()} for i in range(71)]
 
 
+def check_equator(page, panel):
+    evidence = read(Path("research/survey/B151-320-water.json"))
+    example = evidence["switches"][evidence["exampleIndex"]]
+    heights = example["adjacentM"]
+    values = [heights[d] if d else example["heightM"]
+              for d in ("NW", "N", "NE", "W", "", "E", "SW", "S", "SE")]
+    section = panel.locator(".terrain-comparison")
+    globe = page.locator("#water-depth")
+    initial = globe.input_value()
+    edge = section.locator(".terrain-edge")
+    cells = edge.locator(".edge-grid div")
+    expect(cells).to_have_count(9)
+    assert cells.locator("b").evaluate_all(
+        "a=>a.map(e=>Number(e.textContent.replace(/[^0-9-]/g,'')))") == values
+    expect(cells.nth(7)).to_be_hidden()
+    for depth in ("300", "310", "320"):
+        section.locator(f'button[value="{depth}"]').click()
+        expect(globe).to_have_value(depth)
+        wet = evidence["scale"]["strips"]["B151-320"]["wet"][int(depth)//10]
+        expect(section.locator(".terrain-line").first.locator("span").last).to_have_text(f"{147-wet} / 147")
+        assert cells.evaluate_all("a=>a.map(e=>e.classList.contains('wet'))") == [
+            v < evidence["levelsM"][depth] for v in values]
+    expect(edge.locator(".wet:visible")).to_have_count(1)
+    edge.locator("button").click()
+    expect(edge.locator(".wet:visible")).to_have_count(2)
+    expect(cells.nth(7)).to_be_visible()
+    edge.locator("button").click()
+    expect(cells.nth(7)).to_be_hidden()
+    globe.evaluate("e=>{e.value='"+initial+"';e.dispatchEvent(new Event('input',{bubbles:true}))}")
+
+
 def check_transect(page, panel, window_id):
     water = read(Path("research/survey/B187-296-water.json"))
     ridge = read(Path("research/survey/B187-296-profile.json"))
@@ -1165,7 +1196,7 @@ def check_visual(p, w, de):
                 expect(panel.locator("a.patch-link")).to_have_count(0)
                 assert not any((r["id"],r["look"],r["kind"])==(row["window"],"Right","unusual")
                                for r in details["items"])
-        if batch in ("B079-024", "B219-160") or (batch=="B233-136" and row["look"]=="Left"):
+        if batch in ("B079-024", "B219-160", "B151-320") or (batch=="B233-136" and row["look"]=="Left"):
             item, = (r for r in details["items"] if (r["id"], r["look"], r["kind"]) ==
                      (row["window"], row["look"], "unusual"))
             patch = ".".join(str(item[k]) for k in ("id", "look", "x", "y", "kind"))
@@ -1173,6 +1204,15 @@ def check_visual(p, w, de):
             expect(panel.locator("a.patch-link")).to_have_attribute("href", page+f"?run={batch}&patch={patch}#second-look")
             expect(panel.locator(f'a[href$="/survey/{batch}.md"]')).to_have_count(1)
             expect(panel.locator(f'a[href$="/survey/{batch}-offsets.json"]')).to_have_count(1)
+            if batch == "B151-320":
+                expect(panel.locator(".terrain-line")).to_have_count(5)
+                for suffix in ("-water.json", "-readings.json", "-distance.json"):
+                    expect(panel.locator(f'a[href$="/survey/{batch}{suffix}"]')).to_have_count(1)
+                if code in ("9251acd4", "40036c4a"):
+                    source = read(Path("research/survey/B151-320-offsets.json"))["records"][code]
+                    expect(panel.locator(".stereo-window img")).to_have_attribute("src", source["image"])
+                    u, v = source["origin"]
+                    check_samples(panel, [(source["x"]-u+dx, source["y"]-v) for dx in (0, 300)], 65)
             if code == "7d9c12c4":
                 trace = read(Path("research/survey/B079-024-track.json"))
                 model = trace["model"]
@@ -1494,7 +1534,7 @@ def check_expedition(p,w,de):
     for batch, proof in (("B079-000","refine"), ("B079-008","refine"),
                          ("B079-016","refine"), ("B079-016","strip"),
                          ("B079-024","refine"), ("B219-160","refine"), ("B233-136","refine"),
-                         ("B187-296","refine")):
+                         ("B187-296","refine"), ("B151-320","refine")):
         p.locator("#open-filters").click()
         refinement = read(Path(f"research/survey/{batch}-{proof}.json"))
         if proof == "strip":
@@ -1505,11 +1545,14 @@ def check_expedition(p,w,de):
         best = refinement["best"]
         u, v = refinement["origin"]
         panel = p.locator("#research-panel")
+        if batch == "B151-320":
+            check_equator(p, panel)
+            panel = panel.locator(".equator-template")
         if batch == "B187-296":
             panel = panel.locator(".relief-template")
         expect(panel.locator(".stereo-window img")).to_have_attribute("src", refinement["image"])
         expect(panel.locator(f'a[href$="/survey/{batch}-{proof}.json"]')).to_have_count(1)
-        offsets = (0, 300) if batch in ("B233-136","B187-296") else (0,)
+        offsets = (0, 300) if batch in ("B233-136","B187-296","B151-320") else (0,)
         check_samples(panel, [(best["x"]-u+dx, best["y"]-v) for dx in offsets], best["side_px"], best["deg"])
         assert p.evaluate("document.documentElement.scrollWidth") <= w
     side = read(Path("research/survey/B187-296-rotation.json"))

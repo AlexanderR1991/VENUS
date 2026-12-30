@@ -1,0 +1,10 @@
+{
+  "id": "085-stereo-321",
+  "window": "V151-321",
+  "channel": "shapes",
+  "source": "research/review/runs/B151-320-3361b4008074b2fa.json",
+  "control": "research/survey/B151-320-refine.json",
+  "note": "Die stärkste Feinschablone sitzt am westlichen Rand des Ovals. Der Wert für 2,012 km Seitenlänge fällt von 0,600 auf 0,01144 im Stereo. Alle 3.136 benötigten Stereopixel sind gültig, obwohl der größere Bildausschnitt eine Lücke zeigt.",
+  "limit": "An keinem der acht Standardmaxima gibt es eine vollständige Stereo-Messung. Die Feinschablone liegt an einem anderen Ort. Die Auswahl nach dem höchsten Linkswert begünstigt hohe Erstwerte.",
+  "nextTest": "Für das nächste Paket die Datenabdeckung an jedem Standardmaximum und jedem Feinmaximum getrennt prüfen, bevor die Werte verglichen werden."
+}

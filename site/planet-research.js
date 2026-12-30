@@ -312,6 +312,23 @@ function researchRecords(data, lang, images, hydro) {
           a.append(image);
           box.append(a);
         }
+        if (/^V151-32[0-7]$/.test(id)) {
+          if (id === "V151-321") {
+            const panel = node("div", "", "equator-template");
+            const link = southernImage("refine", 600, 300, t(
+              "Westlicher Rand des Ovals im Linksblick und im Stereomosaik.",
+              "Western rim of the oval in the left look and stereo mosaic."), "B151-320");
+            panel.append(node("strong", t("Ein Quadrat am Rand des Ovals", "A square on the rim of the oval")),
+              node("p", t("Die 2,01 km breite Schablone erreicht links 0,600. Im Stereo fällt der Wert auf 0,011. Die schwarze Datenlücke rechts liegt außerhalb des Tests. Die Schwelle liegt bei 0,65.",
+                "The 2.01 km template scores 0.600 on the left. In stereo the score falls to 0.011. The black gap in the right image is outside the test area. The threshold is 0.65.")), link);
+            sampleOverlay(panel, link, t("Beide Schablonen zeigen", "Show both templates"),
+              [[150,149.84,26.825,5.989],[450,149.84,26.825,5.989]]);
+            panel.append(links(["survey/B151-320-refine.json", t("Alle Varianten", "All trials")]));
+            box.append(panel);
+          }
+          waterComparison(box, id);
+          box.append(equatorLinks());
+        }
         if (/^V187-(?:29[6-9]|30[0-3])$/.test(id)) {
           if (id === "V187-302") {
             const panel = node("div"), link = southernImage("refine", 600, 300, t(
@@ -992,8 +1009,58 @@ function researchRecords(data, lang, images, hydro) {
     };
   }
   // Three GTDR rows per area. Check against the frozen water receipts in research/survey.
+  function equatorEdge(panel) {
+    // The preselected V151-321 centre is in the last row of the strip.
+    const wrap = node("div", "", "terrain-edge");
+    const toggle = node("button");
+    toggle.type = "button";
+    const grid = node("div", "", "edge-grid");
+    const report = node("p", "", "quiet");
+    report.setAttribute("aria-live", "polite");
+    wrap.append(node("strong", t("Eine einzelne Wasserzelle?", "A single wet cell?")),
+      node("p", t("V151-321 · Stelle 320 m ein. Die Mitte liegt jetzt unter dem Modellpegel. Was liegt direkt südlich am Rand des Profils?",
+        "V151-321 · Set the depth to 320 m. The centre now lies below the model level. What lies just beyond the southern edge of the strip?")),
+      grid, toggle, report);
+    panel.append(wrap);
+    const cells = Array.from({length: 9}, (_, i) => {
+      const z = hydro.z[2048*(504+Math.floor(i/3))+1992+i%3];
+      const el = node("div"), state = node("span");
+      el.append(node("b", fmt(z)+" m"), state);
+      grid.append(el);
+      return {z, el, state};
+    });
+    let expanded = false;
+    function draw(level) {
+      toggle.setAttribute("aria-expanded", String(expanded));
+      toggle.textContent = expanded ? t("Südrand ausblenden", "Hide southern row") : t("Südrand zeigen", "Show southern row");
+      let wet = 0;
+      cells.forEach(({z, el, state}, i) => {
+        el.hidden = !expanded && i >= 6;
+        const water = level !== null && z < level;
+        el.className = water ? "wet" : "dry";
+        state.textContent = water ? t("Wasser", "Water") : t("Land", "Land");
+        if (i !== 4 && !el.hidden && water) wet++;
+      });
+      const n = expanded ? 8 : 5;
+      report.textContent = t("Nachbarn unter dem Pegel · "+wet+" von "+n+". Die Zahlen im Raster sind Geländehöhen.",
+        "Neighbours below the water level · "+wet+" of "+n+". Grid values show elevation.") +
+        (expanded ? t(" Die untere Zeile liegt außerhalb der 147 Profilzellen.", " The bottom row is outside the 147 cells in the strip.") : "");
+    }
+    toggle.onclick = () => { expanded = !expanded; draw(hydro.state().level); };
+    return draw;
+  }
+
+  function equatorLinks() {
+    return links(["survey/B151-320.md", t("Bericht zum Äquator", "Equatorial report (German)")],
+      ["survey/B151-320-water.json", t("Alle elf Pegelwechsel", "All eleven transitions")],
+      ["survey/B151-320-readings.json", t("Beide Bildlesungen", "Both readings")],
+      ["survey/B151-320-distance.json", t("Richtungen und Abstände", "Directions and distances")]);
+  }
+
+
   function waterComparison(box, windowId) {
     if (!hydro) return;
+    const equator = windowId.startsWith("V151-");
     const relief = windowId.startsWith("V187-");
     const panel = node("section", "", "terrain-comparison");
     const title = node("strong", t("Wie viel Land bleibt?", "How much land remains?"));
@@ -1005,6 +1072,11 @@ function researchRecords(data, lang, images, hydro) {
       ["B161-232", 534, 1443, 50, t("Hochland", "Highland")],
       ["B151-320", 503, 1986, 49, t("Zufall", "Random")]
     ];
+    if (equator) {
+      data.pop();
+      data.unshift(["B151-320", 503, 1986, 49, t("Äquator", "Equator")],
+        ["B187-296", 614, 1934, 52, "Relief"]);
+    }
     if (relief) data.unshift(["B187-296", 614, 1934, 52, "Relief"]);
     panel.append(title, description, buttons);
     const group = t("Wassermenge am Globus einstellen", "Set water on the globe");
@@ -1033,6 +1105,7 @@ function researchRecords(data, lang, images, hydro) {
       const ctx = canvas.getContext("2d");
       const heights = Array.from({length:3*width}, (_, i) =>
         hydro.z[2048*(y+Math.floor(i/width))+x+i%width]);
+      if (equator && job === data[0][0]) transect = equatorEdge(panel);
       if (relief && job === data[0][0]) transect = reliefTransect(panel, windowId, heights);
       return level => {
         let dry = 0, known = 0;
@@ -1049,14 +1122,19 @@ function researchRecords(data, lang, images, hydro) {
           const i = Number(windowId.slice(-3))-Number(job.slice(-3));
           ctx.strokeStyle = "#fff";
           ctx.lineWidth = 2;
-          ctx.strokeRect(i*width+1, 1, width-2, 22);
+          // GTDR centre ownership in B151-320. Only V151-323 includes seven columns.
+          const x = equator ? 8*(6*i+Number(i>3)) : i*width;
+          const span = equator ? 8*(6+Number(i===3)) : width;
+          ctx.strokeRect(x+1, 1, span-2, 22);
         }
         count.textContent = dry+" / "+known;
       };
     });
-    const note = node("p", t("Ocker zeigt trockene Zellen, Türkis überflutete. Der weiße Rahmen zeigt "+windowId+". Die Zahlen nennen die trockenen Zellen von allen gültigen. Für die beiden unteren Gebiete vergleichen wir nur Höhen. Eine frühere Küste ist damit nicht belegt.",
-      "Ochre shows dry cells and turquoise shows submerged cells. The white frame locates "+windowId+". Counts show dry cells out of all valid cells. The last two strips use elevations only. These simulations cannot establish a past coastline."), "quiet");
-    panel.append(note, node("p", relief ? t(
+    const note = node("p", t("Ocker zeigt trockene Zellen, Türkis überflutete. Der weiße Rahmen zeigt "+windowId+". Die Zahlen nennen die trockenen Zellen von allen gültigen. Die Gebiete vergleichen wir hier anhand ihrer Höhen. Eine frühere Küste ist damit nicht belegt.",
+      "Ochre shows dry cells and turquoise shows submerged cells. The white frame locates "+windowId+". Counts show dry cells out of all valid cells. The strips are compared by elevation here. These simulations cannot establish a past coastline."), "quiet");
+    panel.append(note, node("p", equator ? t(
+      "Bei 300, 310 und 320 m liegen hier 65, 71 und 76 von 147 Zellmitten unter dem Pegel. Mit allen acht Nachbarn hat jede der elf neu überfluteten Zellen mindestens einen nassen Nachbarn.",
+      "At 300, 310 and 320 m, 65, 71 and 76 of the 147 cell centres lie below the water level. Including all eight neighbours, each of the eleven newly submerged cells has at least one wet neighbour.") : relief ? t(
       "Bei 310 m liegen hier 45 von 156 Zellmitten unter dem Pegel. Von 300 auf 310 m wechselt nur eine Zelle, im Südprofil dagegen 39.",
       "At 310 m, 45 of 156 cell centres are below the water level here. From 300 to 310 m just one cell changes, compared with 39 on the southern strip.") : t(
       "Probiere 300 und 310 m. Im Südprofil wechseln dabei 39 von 207 Zellen von Land zu Wasser. Das ist der größte Sprung in diesem Profil bei Schritten von 10 m.",
@@ -1316,6 +1394,7 @@ function researchRecords(data, lang, images, hydro) {
     const title = row.window+" · "+look;
     const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note,
       row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : "",
+      row.source.includes("/B151-320-") ? t("B151-320 Äquator Wasser Land Rand", "B151-320 equator water land edge") : "",
       row.source.includes("/B187-296-") ? t("B187-296 Relief Wasser Land Höhenprofil", "B187-296 relief water land elevation profile") : "",
       profileMarks[row.id] ? t("B233-136 Wasser Land Modellküste", "B233-136 water land model coast") : "",
       southMarks[row.id] ? t("B219-160 Wasser Land Modellküste", "B219-160 water land model coast") : ""].join(" ");
@@ -1383,6 +1462,25 @@ function researchRecords(data, lang, images, hydro) {
         ringDetail(box, row, smallRings[row.id]);
         refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
       }
+      if (row.source === "review/runs/visual/B151-320-eb38a0bf35b6cd13.json") {
+        if (row.id === "40036c4a" || row.id === "9251acd4") {
+          const oval = row.id === "40036c4a";
+          const link = southernImage(row.id, 600, 300, t(
+            "Links die erste Ansicht, rechts das Stereomosaik. Schwarz kennzeichnet fehlende Daten.",
+            "Left look and stereo mosaic. Black areas indicate missing data."), "B151-320");
+          box.append(node("strong", t("Was zeigt das Stereomosaik?", "What does the stereo mosaic show?")),
+            node("p", oval ? t(
+              "Der breite Bogen bleibt sichtbar. Im kleinen Messfeld im Inneren stimmen die Helligkeiten kaum überein (r = −0,105). Beide Lesungen wählten Punkte im Abstand von 237 m.",
+              "The broad arc remains visible. Brightness in the small inner test area barely correlates (r = −0.105). The two readings picked points 237 m apart.") : t(
+              "Links unten läuft der helle Bogen weiter. Nur 933 von 4.225 Messpunkten sind im zweiten Bild gültig. Ob sich der Ring schließt, bleibt offen.",
+              "The bright arc continues at lower left. Only 933 of the 4,225 samples are valid in the second image. It remains unclear whether the ring closes.")), link);
+          sampleOverlay(box, link, t("Messfelder zeigen", "Show test areas"),
+            [[150.5,150.5,65,0],[450.5,150.5,65,0]]);
+        }
+        waterComparison(box, row.window);
+        box.append(equatorLinks());
+        refs.push(["survey/B151-320-offsets.json", t("Stereo und Kraterabgleich", "Stereo and crater checks")]);
+      }
       if (row.source === "review/runs/visual/B187-296-eb38a0bf35b6cd13.json") {
         waterComparison(box, row.window);
         box.append(reliefLinks());
@@ -1410,9 +1508,13 @@ function researchRecords(data, lang, images, hydro) {
           ["survey/B233-136-scale.json", t("Alle 71 Pegelstufen", "All 71 slider settings")],
           ["survey/B233-136-offsets.json", t("Beide Bildlesungen", "Both readings")]);
       }
-      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B151-320)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
       if (patchBatch) {
         const patches = {
+          "9251acd4": "960.0",
+          "40036c4a": "192.384",
+          "af4c25d3": "576.384",
+          "8dd9617e": "0.0",
           "2afb3696": "192.384",
           "0ac11bdb": "768.384",
           "98e34ed6": "768.0",

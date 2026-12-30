@@ -59,7 +59,7 @@
 .mons .edge-span path{vector-effect:non-scaling-stroke;stroke-width:1;stroke-linecap:round}
 .mons .edge-span circle{fill:#ffedc5;stroke:#1d1814;stroke-width:.7}
 .mons .edge-length{
-  position:absolute;left:63%;top:29.7%;transform:translate(-50%,-50%);white-space:nowrap;
+  position:absolute;left:47%;top:66.15%;transform:translate(-100%,-50%);white-space:nowrap;
   padding:.2em .42em;border-radius:.2em;background:#08121bd6;color:#ffedc5;
   font:500 clamp(.61rem,4cqw,.96rem)/1.1 var(--mono)
 }

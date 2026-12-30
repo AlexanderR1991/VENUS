@@ -130,6 +130,19 @@ aside>div{flex-shrink:0}
   #picture.mx-comparison{grid-template-columns:100%;padding:.55rem;gap:.8rem;align-items:start}
   #picture.mx-comparison>.film{width:min(100%,18rem);grid-row:2}
 }
+.mx-tools{display:flex;align-items:center;gap:.45rem 1rem;margin:.5rem 0 .65rem;flex-wrap:wrap}
+.mx-filters{display:flex;flex:1.55 1 17rem;min-width:0;gap:2px;background:#0d191e;border:1px solid #25373c;border-radius:6px;padding:3px}
+.maxwell-study .mx-filters button{flex:1 1 auto;padding:.47rem .22rem;border-radius:4px;font:500 clamp(.7rem,3.8cqw,.8rem)/1.2 system-ui,sans-serif;color:#c1d0d6}
+.maxwell-study .mx-filters button:hover{background:#193239;color:#fff}
+.maxwell-study .mx-filters [aria-pressed=true]{background:#24454b;color:#b9fffa;box-shadow:inset 0 0 0 1px #8ceadc40}
+.mx-level{flex:1 1 11rem;min-width:0;display:flex;align-items:center;gap:.55rem;font:400 .75rem/1.3 system-ui,sans-serif;color:#c3d3d9}
+.mx-level input[type=range]{width:0;min-width:0;flex:1;height:1.6rem;accent-color:var(--mx-cold);margin:0;padding:0;cursor:pointer}
+.mx-level output{width:3.1rem;text-align:right;font:500 .78rem/1.3 ui-monospace,monospace;color:var(--mx-cold)}
+.mx-level:has(input:disabled){opacity:.58}
+.mx-level input:disabled{cursor:default}
+.maxwell-study .mx-source{justify-content:flex-start;column-gap:1rem}
+.mx-hint{margin-right:auto}
+#picture.mx-comparison:has(.mx-toggle[aria-pressed=false]) .mons :is(svg,.edge-length){visibility:hidden}
 
 </style>
 </head>
@@ -144,7 +157,7 @@ aside>div{flex-shrink:0}
 <div class="segment"><button id="copper" aria-pressed="true">Kupfer</button><button id="radar" aria-pressed="false">Radar</button><button id="height" aria-pressed="false">Höhe</button></div></header>
 <div class="bottom"><div id="read"></div><div class="hint" id="source"></div><div id="legend" hidden>−3 <span id="key"></span> +12 km</div><div id="rule"></div><div id="distance" class="hint"></div></div>
 <div class="toolbar">
-<button id="maxwell-overview" hidden>Alle fünf</button>
+<button id="maxwell-overview" hidden>Alle drei</button>
 <button id="lines" hidden aria-pressed="true" aria-controls="marks">Linien</button>
 <button id="grid" aria-pressed="false" title="Koordinatennetz">Netz</button>
 <button id="home" title="Ganzer Planet">Globus</button>
@@ -189,21 +202,15 @@ function maxwellStudy(root, lang, focus, redraw) {
   "use strict";
   const t=(de,en)=>lang==="de"?de:en;
   const regions=[
-    {box:[979,154,66,83], label:t("Pyramidenform","Pyramid shape"),
-     note:t("Oben in A3 laufen zwei dunkle Streifen schräg nach unten. Die rechte Kontrastkante des längeren Streifens misst etwa 3,3 km. Ein Radarschatten ist unbestätigt.",
-       "At the top, two dark streaks in A3 slope down to the right. The right edge of the longer streak spans about 3.3 km. A radar shadow is unconfirmed.")},
-    {box:[922,247,169,123], label:t("Hörner","Horns"),
-     note:t("In der Mitte erinnern zwei gebogene Ränder an Hörner. Zwischen den hellen Abschnitten bleiben Lücken.",
-       "In the middle, two curved rims resemble horns. Look for gaps between the bright segments.")},
-    {box:[1023,473,47,38], label:"RX",
-     note:t("Südlich von A3 ähneln kurze schräge Striche einem R und einem X. Schrift lässt sich daraus nicht ableiten.",
-       "South of A3, short slanting marks resemble an R and an X. They do not establish the presence of writing.")},
-    {box:[1178,257,54,54], label:t("Keil","Wedge"),
-     note:t("Östlich von A3 liegt ein eigener dunkler Keil. Zwischen seinen äußersten Messpunkten liegen rund 3,5 km.",
-       "A separate dark wedge lies east of A3. Its two measurement points are about 3.5 km apart.")},
-    {box:[1149,138,76,108], label:t("Knick","Bend"),
-     note:t("Ein heller Streifen knickt oberhalb des Keils ab. Verfolge beide Ränder bis in die dunklere Umgebung.",
-       "A bright band bends above the wedge. Follow its edges into the darker terrain.")}
+    {box:[964,154,100,100], label:t("Pyramidenform","Pyramid shape"),
+     note:t("Am unteren Ende des langen Streifens liegt ein kleines dunkles Dreieck. Ein heller Zwischenraum trennt die beiden Formen. Ob es ein Radarschatten ist, bleibt offen.",
+       "A small dark triangle sits just below the long streak. A narrow bright gap separates them. A radar shadow is unconfirmed.")},
+    {box:[904,270,184,144], label:t("Hörner","Horns"),
+     note:t("Zwei helle Bögen erinnern an Hörner. Achte auf die Lücken im Verlauf und die feinen Linien daneben.",
+       "Two bright arcs resemble horns. Look for gaps along the arcs and the fine lines beside them.")},
+    {box:[998,446,84,84], label:"RX",
+     note:t("Weiter südlich erinnern kurze schräge Striche an ein R und ein X. Ob sie zusammengehören, ist unklar.",
+       "Farther south, short slanting marks resemble an R and an X. It is unclear whether they are connected.")}
   ];
   const extent=[854,124,420,420], side=extent[2];
   root.classList.add("maxwell-study");
@@ -225,8 +232,15 @@ function maxwellStudy(root, lang, focus, redraw) {
       </button>
     </div>
     <div class="mx-options" role="group" aria-label="${t("Ausschnitt wählen","Select a detail")}"></div>
+    <div class="mx-tools">
+      <div class="mx-filters" role="group" aria-label="${t("Filter der Nahansicht","Close-up filters")}"></div>
+      <label class="mx-level">${t("Stärke","Strength")}
+        <input type="range" min="0" max="100" step="1" value="70" aria-label="${t("Filterstärke","Filter strength")}">
+        <output></output>
+      </label>
+    </div>
     <p class="mx-note" aria-live="polite"></p>
-    <div class="mx-source"><span>${t("FMAP · Kontrast verstärkt","FMAP · Enhanced contrast")}</span>
+    <div class="mx-source"><span class="mx-hint"></span>
       <a target="_blank" rel="noopener" href="https://github.com/AlexanderR1991/VENUS/tree/main/research/maxwell-scale">${t("Messpunkte","Measurements")} ↗</a>
     </div>`;
   const get=selector=>root.querySelector(selector);
@@ -238,14 +252,20 @@ function maxwellStudy(root, lang, focus, redraw) {
   }
   const scene=get(".mx-scene"), detail=get(".mx-detail"), frames=get(".mx-frames");
   const mark=get(".mx-toggle"), options=get(".mx-options");
-  let raw, selected=0, marked=true, enlarged=false;
-  // Area-weighted horizontal sampling as in research/maxwell-scale.
-  function crop(target, [x,y,w,h], km) {
-    const canvas=target.querySelector("canvas");
-    canvas.width=w;canvas.height=h;
-    const g=canvas.getContext("2d"), image=g.createImageData(w,h);
-    const [lo,hi]=target===detail&&selected<3?[122,208]:[108,221];
-    const ratio=3634/1536;
+  const modes=[
+    ["raw",t("Original","Original"),t("Ungefilterte Grauwerte im korrigierten Raster","Unfiltered values on the corrected grid")],
+    ["contrast",t("Kontrast","Contrast"),t("Verstärkt Helligkeitsunterschiede","Increases brightness differences")],
+    ["smooth",t("Glätten","Smooth"),t("Dämpft die Körnung im Radarbild","Reduces radar speckle")],
+    ["edges",t("Kanten","Edges"),t("Türkis zeigt Helligkeitswechsel","Teal shows brightness changes")]
+  ];
+  const strength=get(".mx-level input"), percent=get(".mx-level output");
+  const filters=get(".mx-filters"), hint=get(".mx-hint");
+  let raw, selected=0, marked=true, enlarged=false, mode="contrast", analysis;
+
+  // All filters use the same local, area-weighted FMAP values. No overlay or
+  // result of a previous filter becomes input to another filter.
+  function sample([x,y,w,h]) {
+    const pixels=new Float32Array(w*h), ratio=3634/1536;
     for(let i=0;i<w;i++){
       const left=(x+i)*ratio, right=(x+i+1)*ratio;
       for(let j=0;j<h;j++){
@@ -254,17 +274,87 @@ function maxwellStudy(root, lang, focus, redraw) {
           const overlap=Math.min(right,u+1)-Math.max(left,u);
           grey+=overlap*raw[4*((y+j)*3634+u)];
         }
-        const index=4*(j*w+i);
-        const dn=(grey/ratio-lo)*255/(hi-lo);
-        image.data.fill(dn,index,index+3);
-        image.data[index+3]=255;
+        pixels[j*w+i]=grey/ratio;
       }
     }
-    g.putImageData(image,0,0);
+    return {pixels,w,h};
+  }
+  function analyse(box){
+    const patch=sample(box), {pixels,w,h}=patch;
+    // Separable binomial blur with replicated borders. Measure the gradient
+    // of the smoothed image, without thresholding or joining separate edges.
+    const kernel=[1,4,6,4,1], soft=new Float32Array(w*h), edge=new Float32Array(w*h);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      let total=0;
+      for(let k=-2;k<=2;k++){
+        total+=kernel[k+2]*pixels[y*w+Math.min(w-1,Math.max(0,x+k))];
+      }
+      edge[y*w+x]=total/16;
+    }
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      let total=0;
+      for(let k=-2;k<=2;k++){
+        total+=kernel[k+2]*edge[Math.min(h-1,Math.max(0,y+k))*w+x];
+      }
+      soft[y*w+x]=total/16;
+    }
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const i=y*w+x;
+      const dx=soft[x<w-1?i+1:i]-soft[x>0?i-1:i];
+      const dy=soft[y<h-1?i+w:i]-soft[y>0?i-w:i];
+      edge[i]=Math.hypot(dx,dy)/2;
+    }
+    return {...patch,soft,edge};
+  }
+  function paint(target, patch, km){
+    const {w,h,pixels,soft,edge}=patch;
+    const canvas=target.querySelector("canvas");
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    const ctx=canvas.getContext("2d"), image=ctx.createImageData(w,h);
+    const mix=mode==="raw"?0:Number(strength.value)/100;
+    for(let i=0;i<pixels.length;i++){
+      const dn=pixels[i];
+      let v=dn, tint=0;
+      if(target===scene)v=(dn-108)*255/113;
+      else if(mix){
+        const value=mode==="contrast"?dn:soft[i];
+        const enhanced=127.5+(value-165)*(mode==="contrast"?4:5);
+        v=dn+(enhanced-dn)*mix;
+        if(mode==="edges"){
+          tint=mix*Math.min(1,(edge[i]/8)**1.65);
+          v*=1-.48*mix;
+        }
+      }
+      const j=4*i;
+      image.data[j]=v*(1-tint)+92*tint;
+      image.data[j+1]=v*(1-tint)+248*tint;
+      image.data[j+2]=v*(1-tint)+237*tint;
+      image.data[j+3]=255;
+    }
+    ctx.putImageData(image,0,0);
     const scale=target.querySelector(".mx-scale");
     scale.style.width=(100*km/(.075*Math.max(w,h)))+"%";
     scale.textContent=km+" km";
   }
+  function updateFilter(){
+    strength.disabled=mode==="raw";
+    percent.textContent=strength.disabled?"—":strength.value+" %";
+    strength.setAttribute("aria-valuetext",strength.disabled?t("Aus","Off"):percent.textContent);
+    for(const button of filters.children)button.setAttribute("aria-pressed",String(button.dataset.mode===mode));
+    hint.textContent=modes.find(m=>m[0]===mode)[2];
+    if(analysis)paint(detail,analysis,1);
+  }
+  for(const [key,name,description] of modes){
+    const b=document.createElement("button");
+    b.type="button";
+    b.dataset.mode=key;
+    b.textContent=name;
+    b.title=description;
+    b.onclick=()=>{mode=key;updateFilter()};
+    filters.append(b);
+  }
+  strength.oninput=updateFilter;
+  updateFilter();
   function expand(value){
     enlarged=value;
     root.classList.toggle("mx-large",value);
@@ -278,7 +368,10 @@ function maxwellStudy(root, lang, focus, redraw) {
     for(const group of [frames,options]){
       [...group.children].forEach((el,k)=>el.setAttribute("aria-pressed",String(k===i)));
     }
-    if(raw)crop(detail,region.box,1);
+    if(raw){
+      analysis=analyse(region.box);
+      paint(detail,analysis,1);
+    }
     get(".mx-note").textContent=region.note;
     expand(enlarged);
     if(move)focus?.(region.box);
@@ -314,7 +407,7 @@ function maxwellStudy(root, lang, focus, redraw) {
     load(pixels){
       if(pixels.length!==3634*768*4)throw Error("Maxwell FMAP size");
       raw=pixels;
-      crop(scene,extent,5);
+      paint(scene,sample(extent),5);
       choose(selected,false);
     },
     setMarks,
@@ -566,10 +659,10 @@ function drawSegments(c){
   }
   c.restore();
 }
-// The same five FMAP rectangles as in the Explorer, projected onto the globe.
+// The same three FMAP rectangles as in the Explorer, projected onto the globe.
 const maxwellLang=new URLSearchParams(location.search).get('lang')==='en'?'en':'de';
 $('mx-atlas').lang=maxwellLang;
-if(maxwellLang==='en')$('maxwell-overview').textContent='All five';
+if(maxwellLang==='en')$('maxwell-overview').textContent='All three';
 const maxwell=maxwellStudy($('mx-atlas'),maxwellLang,focusMaxwell,()=>schedule());
 let maxwellTargets=[];
 function maxwellPoint(x,y){
@@ -603,7 +696,7 @@ function drawMaxwell(c){
     c.closePath();
     c.strokeStyle='#030d19c4';c.lineWidth=3.5;c.stroke();
     c.strokeStyle=ink;c.lineWidth=1.5;c.stroke();
-    const label=zoom>=190&&i<3?(i+1)+' · '+maxwell.labels[i]:String(i+1);
+    const label=zoom>=190?(i+1)+' · '+maxwell.labels[i]:String(i+1);
     const width=Math.ceil(c.measureText(label).width)+10;
     const left=Math.max(0,a-width), top=left+width>a+1?(i===1?e:b-18):b;
     c.fillStyle=ink;c.fillRect(left,top,width,18);

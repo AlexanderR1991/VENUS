@@ -946,6 +946,26 @@ def check_visual(p, w, de):
                         seg["above"] for seg in rot["sectors"]]
                 best = max(c["minimum"] for c in proof[method]["controls"])
                 expect(panel.locator(".rim-sample + p")).to_contain_text(str(best)+"/12")
+            if code == "2ba380e8":
+                readings = read(Path("research/survey/B079-008-scale.json"))["readings"]
+                for group, dx in (("second", -1), ("atlas", 0)):
+                    btns.nth(8 if dx else 7).click()
+                    rec = readings[group][code]
+                    assert rec["centre"] == [409+dx, 366]
+                    for k in (1, 0):
+                        btns.nth(5+k).click()
+                        test = rec["tests"][k]
+                        for n, method in enumerate(("mean", "median"), 3):
+                            btns.nth(n).click()
+                            for j, bits in enumerate(test[method]["bits"], 1):
+                                btns.nth(j).click()
+                                expect(sample.locator("svg g")).to_have_attribute(
+                                    "transform", f'translate({dx} 0) scale({test["factor"]})')
+                                assert sample.locator("svg path").evaluate_all(
+                                    "aa=>aa.map(e=>e.classList.contains('bright'))") == [b == '1' for b in bits]
+                            best = max(test[method]["controls"])
+                            expect(panel.locator(".rim-sample + p")).to_contain_text(str(best)+"/12")
+                expect(panel.locator('a[href$="/survey/B079-008-second.md"]')).to_have_count(1)
             btns.nth(3).click()
             btns.first.click()
             assert p.evaluate("document.documentElement.scrollWidth") <= w
@@ -1115,6 +1135,14 @@ def check_expedition(p,w,de):
         expect(panel.locator(".stereo-window img")).to_have_attribute("src", refinement["image"])
         expect(panel.locator(f'a[href$="/survey/{batch}-refine.json"]')).to_have_count(1)
         check_samples(panel, [(best["x"]-u, best["y"]-v)], best["side_px"], best["deg"])
+        assert p.evaluate("document.documentElement.scrollWidth") <= w
+    for key, name, size in (("pyramid:V079-015", "angles", [768,384]),
+                            ("pyramid:V079-011", "second-a191abac", [600,300])):
+        p.locator("#open-filters").click()
+        p.locator("#atlas-search").fill(key)
+        p.locator(f'.atlas-result[data-key="{key}"] button').click()
+        image = p.locator(f'#research-panel img[src="media/radar/B079-008-{name}.svg"]')
+        assert image.evaluate("async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}") == size
         assert p.evaluate("document.documentElement.scrollWidth") <= w
     p.locator("#open-filters").click()
     p.locator("#atlas-search").fill("pyramid:V078-242")

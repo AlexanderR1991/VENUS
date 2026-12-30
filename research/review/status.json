@@ -1265,6 +1265,26 @@
       "note": "Die Gerade durch die Erstmarken in V079-013 und V079-012 ist in fünf von 18 Blöcken dunkler als beide Vergleichsbänder. Westlich der zweiten Marke bestehen null von sieben. Auf der WSW-Geraden bestehen drei von zwölf.",
       "limit": "Die Verbindung wurde nach der Lesung untersucht. Eine gerade Mittellinie kann einen breiteren, versetzten oder gekrümmten Streifen verfehlen. Beide Linien sind nur im Ausschnitt messbar.",
       "nextTest": "Ein neues westliches oder südliches Fenster zurückhalten. Den Verlauf aus mehreren Querprofilen im bisherigen Bild vorhersagen und die korrigierten Bildkoordinaten vor dem Abruf festhalten."
+    },
+    {
+      "id": "044-scale-010",
+      "window": "V079-010",
+      "channel": "visual",
+      "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+      "control": "research/survey/B079-008-scale.json",
+      "note": "Die Prüfmitten zweier unmarkierter Lesungen liegen einen Pixel auseinander. Am kleinen Oval in V079-010 zählen beide bei 7–12 Pixeln Radius und bei doppelten Radien jeweils 0 von 12 hellen Sektoren. Halbiert man alle Radien, erreichen beide 12 von 12 bei beiden Drehungen und beiden Statistiken. Alle sechs offenen Vergleichsstellen scheitern bei allen drei Größen.",
+      "limit": "Die Zusatzgrößen wurden nach der ersten Messung gewählt. Die beiden Lesungen nutzen dasselbe Radarbild. Auch ein Bogen mit einer Lücke von 60° kann die Neun-von-zwölf-Regel bestehen.",
+      "nextTest": "Beide Größen vorab an weiteren synthetischen Ovalen mit unterschiedlichen Lücken, Rauschen und versetzten Mitten prüfen. Erst dann an zurückgehaltenen Säumen und Flanken testen und beide Größen getrennt zählen."
+    },
+    {
+      "id": "045-distance-015",
+      "window": "V079-015",
+      "channel": "directions",
+      "source": "research/review/runs/B079-008-3361b4008074b2fa.json",
+      "control": "research/survey/B079-008-scale.json",
+      "note": "Bei den Winkeln 75° und 39° kostet die Änderung des ersten Abstands um 75 m in V079-007 A1 einen von neun Ausschnitten, in V079-015 A3 keinen. Tauscht man den zweiten Abstand zwischen den Orten, bleiben an beiden Orten 0 von 9 für beide ersten Abstände.",
+      "limit": "Die beiden Felder sind nach der Suche gewählt. Die Abstände ändern sich um unterschiedliche Beträge (75 m und 1.725 m). Die Ausschnitte überlappen und es fehlt der Gegenblick.",
+      "nextTest": "Zusätzlich zur festen Prüfung aus Lektion 041 in neuen Feldern beide Abstände getrennt um je einen Rasterschritt in beide Richtungen verschieben. Auch Felder ohne Treffer und beide Ganzfeldfilter ausweisen."
     }
   ],
   "visual": {

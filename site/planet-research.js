@@ -312,6 +312,32 @@ function researchRecords(data, lang, images) {
           box.append(links(["survey/B079-008.md", t("Bericht zu Ganiki Planitia", "Ganiki Planitia report (German)")],
             ["survey/B079-008-transfer.json", t("Richtungen und Abstände", "Directions and distances")]));
         }
+        if (id === "V079-007" || id === "V079-015") {
+          const link = node("a"), image = node("img");
+          link.href = image.src = "media/radar/B079-008-angles.svg";
+          image.alt = t("Zwei verschiedene Felder im Linksblick. V079-007 A1 links und V079-015 A3 rechts.",
+            "Two separate fields in the left look. V079-007 A1 on the left and V079-015 A3 on the right.");
+          image.width = 768;
+          image.height = 384;
+          link.append(image);
+          box.append(node("strong", t("Gleiche Winkel, andere Abstände", "Same angles, different distances")),
+            link, node("p", t("Links V079-007 A1, rechts V079-015 A3. Beide Felder sind 28,8 km breit. In beiden wiederholen sich Helligkeiten bei 75° und 39°. Tauscht man den Abstand bei 39° zwischen den Feldern, sinkt der Wert in beiden von 9/9 auf 0/9.",
+              "V079-007 A1 on the left and V079-015 A3 on the right. Each field spans 28.8 km. Both feature recurring brightness at 75° and 39°. Swapping the distance at 39° reduces both scores from 9/9 to 0/9.")),
+            links(["survey/B079-008-scale.json", t("Vier Abstandspaare", "Four distance pairs")]));
+        }
+        if (id === "V079-011") {
+          const link = node("a"), image = node("img");
+          link.href = image.src = "media/radar/B079-008-second-a191abac.svg";
+          image.alt = t("Eine helle Flanke läuft spitz aus. Rechts fehlen Daten.",
+            "A bright slope tapers to a point. The right look is missing.");
+          image.width = 600;
+          image.height = 300;
+          link.append(image);
+          box.append(node("strong", t("Zweite Sichtung · Offene Spitze", "Second reading · Open tip")),
+            link, node("p", t("Die zweite Sichtung markiert eine helle Spitze zwischen gestaffelten Rücken. Bei 0° sind sieben von zwölf Sektoren im Mittel heller als Kern und Umgebung, beim Median nur drei. Beide verfehlen die Vorgabe.",
+              "The second reading picks out a bright tip among stepped ridges. At 0°, seven of twelve sectors are brighter than the core and surroundings by mean, only three by median. Both fall short.")),
+            links(["survey/B079-008-second.md", t("Beide Sichtungen", "Both readings (German)")]));
+        }
         if (/^V079-00[0-7](?:-|$)/.test(id)) {
           if (id === "V079-003") {
             const link = node("a"), image = node("img");
@@ -526,7 +552,14 @@ function researchRecords(data, lang, images) {
     "d34e958b": {mean:["101111111111", "101111110111", 7], median:["101111111111", "101111110111", 6], shifts:[8,7,3]},
     "0a2c0881": {mean:["011011000100", "010110000000", 7], median:["001110000100", "010110000000", 5]},
     "c19f2eff": {mean:["110000000011", "110000000011", 3], median:["110000000011", "100000000011", 4]},
-    "2ba380e8": {mean:["000000000000", "000000000000", 6], median:["000000000000", "000000000000", 6]},
+    "2ba380e8": {
+      mean:["000000000000","000000000000",6],median:["000000000000","000000000000",6],
+      half: {mean:["111111111111","111111111111",6],median:["111111111111","111111111111",6]},
+      second: {
+        mean:["000000000000","000000000000",6],median:["000000000000","000000000000",5],
+        half: {mean:["111111111111","111111111111",8],median:["111111111111","111111111111",9]}
+      }
+    },
     "a8064675": {mean:["001111100000", "011111100001", 5], median:["001110100000", "011110100000", 5]}
   };
   function ringDetail(box, row, sample) {
@@ -543,7 +576,7 @@ function researchRecords(data, lang, images) {
     status.setAttribute("aria-live", "polite");
     controls.setAttribute("role", "group");
     controls.setAttribute("aria-label", t("Einteilung des Randes", "Rim divisions"));
-    let angle = 0, method = "mean";
+    let angle = 0, method = "mean", half = false, secondary = false;
     const methods = node("div", "", "radar-tools");
     methods.setAttribute("role", "group");
     methods.setAttribute("aria-label", t("Helligkeitsmaß", "Brightness statistic"));
@@ -562,11 +595,35 @@ function researchRecords(data, lang, images) {
       controls.append(btn);
       return btn;
     });
+    const selectors = [];
+    function pairOfButtons(label, labels, change) {
+      const group = node("div", "", "radar-tools");
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", label);
+      for (const [i, text] of labels.entries()) {
+        const btn = node("button", text);
+        btn.type = "button";
+        btn.onclick = () => { change(Boolean(i)); show(angle || 1); };
+        group.append(btn);
+      }
+      selectors.push(group);
+    }
+    if (sample.half) {
+      pairOfButtons(t("Prüfradius", "Test radius"),
+        ["7–12 px", t("Zusatzprobe · 3,5–6 px", "Exploratory · 3.5–6 px")], value => { half = value; });
+      pairOfButtons(t("Prüfmitte", "Test centre"),
+        [t("Atlas", "Atlas"), t("Zweite Sichtung", "Second reading")], value => { secondary = value; });
+    }
     function show(mode) {
       angle = mode;
+      const reading = secondary ? sample.second : sample;
+      const band = half ? reading.half : reading;
+      selectors.forEach((group, i) => Array.from(group.children).forEach((btn, j) => {
+        btn.setAttribute("aria-pressed", String(Boolean(j) === (i ? secondary : half)));
+      }));
       options.forEach((b, i) => b.setAttribute("aria-pressed", String(i === (method === "mean" ? 0 : 1))));
       check.textContent = t("Beste der acht versetzten Kontrollen im schwächeren Durchgang",
-        "Best of eight offset controls using the lower count")+" · "+sample[method][2]+"/12";
+        "Best of eight offset controls using the lower count")+" · "+band[method][2]+"/12";
       buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(mode === i)));
       overlay.replaceChildren();
       if (!mode) {
@@ -574,25 +631,29 @@ function researchRecords(data, lang, images) {
           "Left look · 81 × 81 pixels · 6.075 km wide. Choose 0° or 15° to see two divisions of the same image.");
         return;
       }
-      const sectors = sample[method][mode-1];
+      const sectors = band[method][mode-1];
+      const marks = svg("g");
+      if (sample.half) marks.setAttribute("transform",
+        "translate("+(secondary ? -1 : 0)+" 0) scale("+(half ? 0.5 : 1)+")");
+      overlay.append(marks);
       for (const radius of [4, 15, 21]) {
         const c = svg("circle");
         c.setAttribute("r", radius);
-        overlay.append(c);
+        marks.append(c);
       }
       const xy = degrees => [9.5*Math.cos(degrees*Math.PI/180), 9.5*Math.sin(degrees*Math.PI/180)].join(" ");
       for (let i=0; i<12; ++i) {
         const arc = svg("path"), start = (mode-1)*15 + i*30;
         arc.setAttribute("d","M "+xy(start+2)+" A 9.5 9.5 0 0 1 "+xy(start+28));
         arc.setAttribute("class", sectors[i] === "1" ? "bright" : "weak");
-        overlay.append(arc);
+        marks.append(arc);
       }
       status.textContent = (sectors.split("1").length-1)+t(" von 12 Abschnitten sind heller als der Kern und das äußere Band. Türkis markiert diese Abschnitte. ",
         " of 12 sectors are brighter than the core and the outer band. These sectors are marked in turquoise. ")+
         (sectors.includes("0") ? t("Gestrichelte Abschnitte verfehlen die Bedingung.", "Dashed sectors fall short.") : "");
     }
     frame.append(img, overlay);
-    fig.append(node("strong", t("Wie weit reicht der helle Rand?", "How far does the bright rim extend?")), frame, controls, methods, status);
+    fig.append(node("strong", t("Wie weit reicht der helle Rand?", "How far does the bright rim extend?")), frame, controls, methods, ...selectors, status);
     show(0);
     box.append(fig, check);
     if (sample.shifts) {
@@ -600,8 +661,10 @@ function researchRecords(data, lang, images) {
         "Shifting the centre with the mean test. At 1, 2 and 3 pixels along each shifted axis, the passing counts are ")+
         sample.shifts.map(k => k+"/8").join(" · ")+t(". Für einen zweiten Blick fehlen Daten.", ". No second look is available."), "quiet"));
     } else if (row.id === "2ba380e8") {
-      box.append(node("p", t("Der Kern erreicht im Mittel 130,98 DN. Selbst der hellste Randabschnitt erreicht nur 117,35 DN. Die feste Schablone könnte für dieses Oval zu groß sein.",
-        "The core averages 130.98 DN. Even the brightest rim sector averages only 117.35 DN. The fixed template may be too large for this oval.")));
+      box.append(node("p", t("Die beiden Prüfmitten liegen einen Pixel (75 m) auseinander. In der zweiten Sichtung liegt die Mitte weiter links. Beim ursprünglichen Radius von 7–12 Pixeln verfehlen beide den hellen Saum. Erst nach der Messung haben wir alle Radien halbiert. Das Ergebnis beschreibt den Kontrast im selben Bild.",
+        "The two centres differ by one pixel (75 m). The second reading is farther left. Both miss the bright rim at 7–12 pixels. We halved all radii only after the original test. This measures contrast in the same image.")),
+        links(["survey/B079-008-second.md", t("Beide Sichtungen", "Both readings (German)")],
+          ["survey/B079-008-scale.json", t("Alle drei Größen", "All three scales")]));
     } else {
       box.append(node("p", t("Gegenprobe an einer offenen Form. Mindestens neun Abschnitte müssten bei beiden Drehungen heller sein.",
         "Open-shape control. At least nine sectors would have to be brighter at both rotations."), "quiet"));

@@ -1,0 +1,61 @@
+{
+  "job": "B079-008",
+  "basis": "Nach unmarkierter Erstlesung und Sichtung der Einzelbilder, vor der Sektormessung. Koordinaten ab null im linken 300er-Detail. Die Korrelation bleibt an der ursprünglichen Sichtmarke.",
+  "question": "Bleiben die beiden Treffer aus B079-000 auch bei Medianen bestehen? Liefert eine offene Flanke vergleichbare Ergebnisse? Der kleine Fleck in V079-010 wird bei unveränderten Radien geprüft, auch wenn sein Rand zu klein ist.",
+  "rule": "Beide Einteilungen der zwölf Sektoren wie in B079-000. Erst Mittelwert, dann Median für Kern, Rand und äußeres Band. Gleiche acht Kontrollen. Keine Anpassung an die Größe des Flecks. Die offenen Kanten und Linien dienen als Negativkontrollen.",
+  "radiiPx": {
+    "coreMax": 4,
+    "rimInclusive": [
+      7,
+      12
+    ],
+    "outerInclusive": [
+      15,
+      21
+    ]
+  },
+  "sectors": 12,
+  "turns": [
+    0,
+    0.5
+  ],
+  "required": 9,
+  "stepPx": 48,
+  "marks": {
+    "0a2c0881": {
+      "centre": [
+        160,
+        161
+      ],
+      "role": "control",
+      "feature": "Unter der fast geraden Querlinie"
+    },
+    "2ba380e8": {
+      "centre": [
+        150,
+        149
+      ],
+      "role": "target",
+      "feature": "Dunkle Mitte des kleinen hellen Flecks"
+    },
+    "a191abac": {
+      "centre": [
+        154,
+        147
+      ],
+      "role": "control",
+      "feature": "An der offenen Spitze des Rückens"
+    },
+    "c19f2eff": {
+      "centre": [
+        147,
+        163
+      ],
+      "role": "control",
+      "feature": "In der schmalen Rinne zwischen zwei Säumen"
+    }
+  },
+  "excluded": {
+    "9d1230cb": "Der große runde Saum übersteigt den festen Außenradius deutlich. Statt einer Anpassung wird der Katalogvergleich dokumentiert."
+  }
+}

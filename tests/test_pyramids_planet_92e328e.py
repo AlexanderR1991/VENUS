@@ -77,6 +77,6 @@ def compress(plate):
 plates=sorted((folder/'second-look').rglob('*.png'))
 
 assert len(plates)==31
-for plate in plates[1::3]:
+for plate in plates[2::3]:
     emit(plate.name,compress(plate))
 """

@@ -19,18 +19,20 @@ Bei einer Verschiebung von A3 um ein oder acht Pixel nach links beendete ein unz
 
 ## Nachprüfung bis einschließlich B079-024
 
-Die 14 Rasterpakete und der historische Bestand umfassen 204 Fenster mit 314 Ansichten. 5.990 von 6.759 Feldpositionen waren auswertbar, davon 2.187 im alten Raster. Sieben teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts und V078-197 bis V078-202 links. Für die anderen 307 Ansichten liegt jeweils ein Texturvergleich vor.
+Die 15 Rasterpakete und der historische Bestand umfassen 212 Fenster mit 322 Ansichten. Die zwei Prüfläufe je Paket lieferten identische Belege. 6.158 von 6.927 Feldpositionen waren auswertbar, davon 2.251 im alten Raster. Sieben teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts und V078-197 bis V078-202 links. Für die anderen 315 Ansichten liegt jeweils ein Texturvergleich vor.
 
 | Messung | Anzahl |
 | --- | ---: |
-| Stabile Richtungspaare im bisherigen Verfahren | 129 |
-| Durch Vorfiltern im selben Raster hinzugekommen | 75 |
-| An versetzten Positionen hinzugekommen | 367 |
-| Zusammen | 571 |
-| Davon ohne gültigen Gegenblick am selben Ort | 204 |
+| Stabile Richtungspaare im bisherigen Verfahren | 133 |
+| Durch Vorfiltern im selben Raster hinzugekommen | 79 |
+| An versetzten Positionen hinzugekommen | 381 |
+| Zusammen | 593 |
+| Davon ohne gültigen Gegenblick am selben Ort | 226 |
 | Davon mit 9/9 und beiden Gesamtfiltern auch im Gegenblick | 31 |
 
 In [B079-024](../survey/B079-024-focus.json) zeigen 22 Tafeln 18 verschiedene Quadrate. In V079-026 und V079-029 treffen jeweils drei Auswahlen dieselben Pixel. Bei V079-028 teilen zwei benachbarte Quadrate in fünf von neun Einstellungen einen Saum. Der [Kontrollversuch](../survey/B079-024.md) zeigt, wie ein breiter Medianfilter eine Lücke überbrücken kann.
+
+In [B219-160](../survey/B219-160-focus.json) liefern 22 Richtungsfelder und acht Texturfelder 26 verschiedene Detailquadrate. Vier werden doppelt getroffen. In V219-164 teilen zwei unterschiedliche Quadrate die Hälfte ihrer Pixel. Beim [Kreuzvergleich](../survey/B219-160-cross.json) wiederholt sich das Paar aus V219-166 A4 in V219-161 A4. Die umgekehrte Übertragung scheitert. Beide Stellen liegen am gleichen Fensterrand.
 
 In [B079-016](../survey/B079-016-focus.json) liefern neun Richtungsfelder und acht Texturfelder zusammen 16 verschiedene Ausschnitte. Bei V079-021 treffen Richtung und Textur dasselbe Quadrat. Zum Abgleich mit den Bilddaten im Projektstamm nach der Lesung `python -m tools.focus_overlap --id B079-016 --check --pixels` ausführen. Die Zusatzprüfung verändert keine Priorität.
 

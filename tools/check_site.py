@@ -120,6 +120,7 @@ assert survey["counts"]["310"]["all"]["inland"][:2]==[32,3]
 
 catalogue_data = read(Path("site/media/radar/gallery.json"))
 assert len(catalogue_data["rows"])==coverage["visual"]["views"]
+assert len({r["window"] for r in catalogue_data["rows"]}) == coverage["visual"]["windows"]
 
 if "--live" in sys.argv:
     for asset in [*["zawyet/"+f.name for f in sorted(Path("site/zawyet").iterdir()) if f.is_file()],
@@ -232,12 +233,17 @@ def check_gallery(p, w, lang):
         expect(p.locator("#run")).to_have_value("latest")
         expect(cards).to_have_count(len(expected))
         assert cards.evaluate_all("a=>a.map(x=>x.dataset.id)") == [r["id"] for r in expected]
-        newest = [r for r in expected if r["job"] == last[0]]
-        if newest:
-            target = next((r for r in newest if r.get("detail")), newest[0])
-            assert p.goto(base+gallery+"?run="+last[0]+"&image="+target["id"]).ok
-            expect(p.locator("#run")).to_have_value(last[0])
-            expect(cards).to_have_count(len(newest))
+        for job in last:
+            group = [r for r in expected if r["job"] == job]
+            if not Path(f"research/survey/{job}-second.json").is_file():
+                assert all("second" not in r for r in group)
+            if not group:
+                continue
+            target = next((r for r in group if r.get("detail")), group[0])
+            assert p.goto(base+gallery+"?run="+job+"&image="+target["id"]).ok
+            expect(p.locator("#run")).to_have_value(job)
+            expect(cards).to_have_count(len(group))
+            expect(p.locator("#explanation .second")).to_have_count(int("second" in target))
             expect(p.locator("#viewer")).to_be_visible()
             expect(p.locator("#frame img")).to_have_attribute("src",target["image"])
             p.locator("#frame img").evaluate("img=>img.decode()")
@@ -245,7 +251,7 @@ def check_gallery(p, w, lang):
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
-    for batch in ("B078-232", "B079-008", "B079-016"):
+    for batch in ("B078-232", "B079-008", "B079-016", "B219-160"):
         second = read(Path(f"research/survey/{batch}-second.json"))
         for rec in second["records"]:
             note = rec["views"]["Left"]
@@ -1053,19 +1059,20 @@ def check_visual(p, w, de):
     # The compact reader hides the catalogue. Use the same navigation as the findings tour.
     examples = {"1af7378d": "228", "97724c2c": "230"}
     assert set(examples) <= {r["id"] for r in rows}
+    details = read(Path("site/media/radar/second-look.json"))
     for i, row in enumerate(rows):
         if i:
             p.locator("#next").click()
         code = row["id"]
-        if row["source"].endswith("/B079-024-eb38a0bf35b6cd13.json"):
-            details = read(Path("site/media/radar/second-look.json"))
-            item, = (i for i in details["items"] if (i["id"], i["look"], i["kind"]) ==
+        batch = Path(row["source"]).name[:8]
+        if batch in ("B079-024", "B219-160"):
+            item, = (r for r in details["items"] if (r["id"], r["look"], r["kind"]) ==
                      (row["window"], row["look"], "unusual"))
             patch = ".".join(str(item[k]) for k in ("id", "look", "x", "y", "kind"))
             page = "aufnahmen.html" if de else "images.html"
-            expect(panel.locator("a.patch-link")).to_have_attribute("href", page+"?run=B079-024&patch="+patch+"#second-look")
-            expect(panel.locator('a[href$="/survey/B079-024.md"]')).to_have_count(1)
-            expect(panel.locator('a[href$="/survey/B079-024-offsets.json"]')).to_have_count(1)
+            expect(panel.locator("a.patch-link")).to_have_attribute("href", page+f"?run={batch}&patch={patch}#second-look")
+            expect(panel.locator(f'a[href$="/survey/{batch}.md"]')).to_have_count(1)
+            expect(panel.locator(f'a[href$="/survey/{batch}-offsets.json"]')).to_have_count(1)
             if code == "7d9c12c4":
                 trace = read(Path("research/survey/B079-024-track.json"))
                 model = trace["model"]
@@ -1095,6 +1102,27 @@ def check_visual(p, w, de):
                 switch.click()
                 expect(layer).to_be_hidden()
                 assert p.evaluate("document.documentElement.scrollWidth") <= w
+        if batch == "B219-160":
+            expect(panel.locator('a[href$="/survey/B219-160-water.json"]')).to_have_count(1)
+            water = panel.locator("a[href$='B219-160-water.svg']")
+            expect(water.locator("svg rect")).to_have_count(2)
+            x = 84 + 115*(int(row["window"][-3:])-160)
+            expect(water.locator("svg rect").first).to_have_attribute("x", str(x))
+            if code == "ef7bbdea":
+                expect(panel.locator('a[href$="/survey/B219-160-arcs.json"]')).to_have_count(1)
+                proof = read(Path("research/survey/B219-160-arcs.json"))
+                marks = panel.locator("a[href$='B219-160-arcs.svg'] svg circle")
+                assert marks.evaluate_all("els=>els.map(e=>[+e.getAttribute('cx'),+e.getAttribute('cy')])")==[
+                    m["svgXY"] for m in proof["anchors"].values()]
+            for k, layer in enumerate(panel.locator(".stereo-window").all()):
+                btn = panel.locator(".radar-tools button").nth(k)
+                assert layer.locator("img").evaluate("async i=>{await i.decode();return i.naturalWidth===+i.getAttribute('width')}")
+                expect(layer.locator("svg")).to_be_hidden()
+                btn.click()
+                expect(layer.locator("svg")).to_be_visible()
+                btn.click()
+                expect(layer.locator("svg")).to_be_hidden()
+            assert p.evaluate("document.documentElement.scrollWidth") <= w
         if code in checks:
             assert checks[code]["window"] == row["window"] and checks[code]["look"] == row["look"]
             expect(panel.locator('a[href$="/survey/B079-016-third.md"]')).to_have_count(1)
@@ -1358,7 +1386,8 @@ def check_expedition(p,w,de):
         assert ("—" in scores) == (finding["opposite"] is None)
         assert p.evaluate("document.documentElement.scrollWidth")<=w
     for batch, proof in (("B079-000","refine"), ("B079-008","refine"),
-                         ("B079-016","refine"), ("B079-016","strip"), ("B079-024","refine")):
+                         ("B079-016","refine"), ("B079-016","strip"),
+                         ("B079-024","refine"), ("B219-160","refine")):
         p.locator("#open-filters").click()
         refinement = read(Path(f"research/survey/{batch}-{proof}.json"))
         if proof == "strip":

@@ -110,6 +110,12 @@ Vergleiche beim [Oval](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A2b
 
 Die beiden Marken am Haken liegen 300 m auseinander. Sie stammen aus zwei Lesungen derselben Aufnahme. Für die östlichen Bögen wählte nur die erste Lesung einen Prüfhinweis. Halte auch solche Unterschiede fest. Die [synthetische Gegenprobe](../survey/B079-016-calibration.md) zeigt zudem, wie leicht selbst offene Bögen eine Helligkeitsprüfung bestehen.
 
+## B219-160 · Drei Bögen und zwei Arten von Genauigkeit
+
+Öffne die [Dreiergruppe](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Aef7bbdea&view=1&layers=visual&centre=-35.782837,37.042148#radar). Wähle auf jedem Bogen den am weitesten links liegenden hellen Rand, bevor du die Messpunkte einblendest. Drei Pixel je Achse reichen aus, um die Reihenfolge der beiden Abstände zu ändern. Der mittlere Punkt bleibt dabei mindestens rund 490 m seitlich der Verbindung der beiden äußeren Punkte. Ein regelmäßiger Abstand und eine gerade Linie sind zwei verschiedene Prüfungen.
+
+Vergleiche danach das [Höhenprofil am dunklen Keil](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A72c3068a&view=1&layers=visual&centre=-35.654298,39.627925#radar). Die Höhenzelle bleibt bei 310 m globaler Wasserschicht trocken. Im Osten und Südwesten liegen bereits zwei Nachbarn unter dem Modellpegel. Die Karte kann für eine einzelne helle Kante keinen Uferverlauf auflösen. [Messwerte und Grenzen](../survey/B219-160.md)
+
 ## B079-024 · Wie weit läuft eine Linie geradeaus?
 
 Öffne die [Kreuzung in V079-025](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A7d9c12c4&view=1&layers=visual&centre=40.555906,-143.133339#radar). Folge der schmalen Spur erst nach links, dann nach rechts. Wo würdest du ihre Fortsetzung einzeichnen? Blende erst danach mit **Gerade prüfen** die Messlinie ein. Gold markiert das Mittelstück, das die Richtung vorgibt. Von acht äußeren Abschnitten hebt sich nur der türkis markierte Teil stärker ab als alle acht seitlich versetzten Parallelen.

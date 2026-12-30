@@ -72,18 +72,18 @@
   "history": "research/survey/history.json",
   "historicalEntries": 42,
   "standardArea": {
-    "windows": 204,
+    "windows": 212,
     "viewStates": {
-      "complete": 246,
+      "complete": 254,
       "not_scanned": 18,
       "fixed_only": 10,
       "partial": 58,
-      "no_data": 76
+      "no_data": 84
     },
     "pairsWithSharedPixels": 100,
-    "attemptedPairs": 176,
-    "validPixels": 233329631,
-    "areaKm2": 1312479,
+    "attemptedPairs": 184,
+    "validPixels": 242766815,
+    "areaKm2": 1365563,
     "pairedAreaKm2": 605356,
     "pairedTests": 884723,
     "pairPass": 0,
@@ -91,10 +91,10 @@
     "standardHits": 3,
     "refineHits": 7,
     "refineConfirmed": 0,
-    "moduleTests": 42803885,
+    "moduleTests": 43145790,
     "moduleHits": 1,
     "moduleConfirmed": 0,
-    "percent": 0.28525171
+    "percent": 0.29678892
   },
   "legacy": {
     "windows": 92,
@@ -120,16 +120,16 @@
     "moduleConfirmed": 0
   },
   "canonical": {
-    "windows": 112,
+    "windows": 120,
     "viewStates": {
-      "complete": 117,
-      "no_data": 76,
+      "complete": 125,
+      "no_data": 84,
       "partial": 31
     },
     "pairsWithSharedPixels": 36,
-    "attemptedPairs": 112,
-    "validPixels": 131848218,
-    "areaKm2": 741646,
+    "attemptedPairs": 120,
+    "validPixels": 141285402,
+    "areaKm2": 794730,
     "pairedAreaKm2": 201370,
     "pairedTests": 262658,
     "pairPass": 0,
@@ -137,7 +137,7 @@
     "standardHits": 0,
     "refineHits": 0,
     "refineConfirmed": 0,
-    "moduleTests": 16600872,
+    "moduleTests": 16942777,
     "moduleHits": 0,
     "moduleConfirmed": 0
   },
@@ -145,11 +145,11 @@
   "previousEpochs": [],
   "canonicalPlan": {
     "jobs": 8713,
-    "completedJobs": 14,
-    "pendingJobs": 8699,
+    "completedJobs": 15,
+    "pendingJobs": 8698,
     "tiles": 68627,
-    "completedTiles": 112,
-    "remainingTiles": 68515,
+    "completedTiles": 120,
+    "remainingTiles": 68507,
     "completed": [
       "B078-168",
       "B078-176",
@@ -164,7 +164,8 @@
       "B079-000",
       "B079-008",
       "B079-016",
-      "B079-024"
+      "B079-024",
+      "B219-160"
     ],
     "next": {
       "job": "B079-032",
@@ -327,6 +328,7 @@
     "research/survey/B079-016-arcs.json": "2fbd8f90546efcc4328ece8eb86663673a9a4288a545d816fa70014dec71f6e0",
     "research/survey/B079-016-context.json": "64b9fd620b0101868a553cffe89c05278643e8a80f4ae27e092bba1acf2dadb2",
     "research/survey/B079-016-controls.json": "635f12d6f6c5d32af50ce51c5748c31e679d610bda3feca56bba9610de0f2757",
+    "research/survey/B079-016-focus.json": "b28f6662efdeadc611078140322d01d6946867a5b14ffde6680d763c1ff6eab6",
     "research/survey/B079-016-offsets.json": "2bc02a6d9e5ed3aa5d6c56c2ec90588ebb4a9710de1b4bad7833e40d846065aa",
     "research/survey/B079-016-plan.md": "45b2cf41e6121d6bee780a8c2a9dd54a30d03c2054333f046c8f26b97b05c254",
     "research/survey/B079-016-refine.json": "d657a71a097df80b814022ff1222bfd111171fa0c906bab2d34e108234d8dd91",
@@ -334,11 +336,23 @@
     "research/survey/B079-016-stereo.json": "08ac3961e5af32b128676bba2b732e82b31ae837ead9404e8121e3ab41dc8579",
     "research/survey/B079-016-transfer.json": "819cf8328263d3a5ef7d2a9de4b52748b2423c9c52b103495759b5bb9e775766",
     "research/survey/B079-024-controls.json": "1731ec357a6961df5c1f74f49ff384c846439b15ddba3aee4fcc1e581cc423e7",
+    "research/survey/B079-024-focus.json": "d4a2b0ce6ed1b3f569a0c03bb60e76f00e95f77687cc3fddb4704dc3a4264914",
     "research/survey/B079-024-offsets.json": "087c0699fb9e3246c2f771d4523648a0527e99df64aedecdf3b6754eac2349b4",
     "research/survey/B079-024-plan.md": "63c554ff08e06a4f27922b200f596690d29f379db416611d6305d4c87f1f450a",
     "research/survey/B079-024-refine.json": "034cb869d5e5153a945a9046510835ed8099e8757618f2d5f8e3e21f05522f7f",
     "research/survey/B079-024-stereo.json": "d7229a8f8ef757f11265504b3b331147c4290b44950255930b17c06253cbe307",
     "research/survey/B079-024-transfer.json": "bc08460656c9b75f5038e56f1a5eef911e17eb59acbba03596ec21f8563e2e77",
+    "research/survey/B219-160-arcs.json": "10f4957eb2a88ffa95129a589bf13b16a2d0921bed31af80620fe0390993f15a",
+    "research/survey/B219-160-cross.json": "38d9f4214b4cbfadeb42bb946eb13a3bac86f8bc1df373cb8194d62cac8902b1",
+    "research/survey/B219-160-focus.json": "c061cd8b091af73192f4413a605ddccd86e15ea977c3f858afb26c0e9659f96b",
+    "research/survey/B219-160-offsets.json": "538847368d48ad53d4dff67203b172880a9995010de513d0637a317c04f248a3",
+    "research/survey/B219-160-plan.md": "bad58a006e76848270acea8ebbf405063e981f44ed2338949ad5b8381b328d1f",
+    "research/survey/B219-160-refine.json": "b99cc49f7703b7ecd5c6d19633242fe9068455f20594c1c3b4b9368ae883f0eb",
+    "research/survey/B219-160-second.json": "f3220c0dd764604a1d3fe11ae6954f0444b96a635bb9c1ece3546742e5c6ed29",
+    "research/survey/B219-160-selection.json": "f5282c99c4907c699a32d38640d71fbf7d1331a06f1c445a868b34ab62a0587a",
+    "research/survey/B219-160-stereo.json": "7b4b5bd8cc5f86b6e11840586e27f5a7ca157930d5443822c451fb7540a46911",
+    "research/survey/B219-160-transfer.json": "7171a376ae685fa2c691a91de48d678d0d5a58759d55fd751e5e074e9dcc8a0e",
+    "research/survey/B219-160-water.json": "50e6e0da27f399792ad9206304e023c2f258307519fc3275521d2ccb83ad98b7",
     "research/survey/alpha.json": "5b658a476f1081c3560b25fcd5d56c48afdc17c160e4a4a51c3a33848551af79",
     "research/survey/band-seams.json": "c1ed6a08a267dc265e4ac29600f9bae7cc90c064f0905aeb1b00ede2d9c53ab1",
     "research/survey/history.json": "fd4af399abfe750ff0fa5e67eef5fd6215e319fba99466822d02d8adb7729aca",
@@ -357,9 +371,10 @@
     "research/survey/runs/B079-008-8ebeed49bc341d49.json": "4daa57322803135bb28979820e8a6b2d21a59152aefd31d054fe4296e3285fdf",
     "research/survey/runs/B079-016-8ebeed49bc341d49.json": "492fb6c42890b0aa980a0640cbdc31e58636424cbdd226cf4d2bf0d3e3bae9a1",
     "research/survey/runs/B079-024-8ebeed49bc341d49.json": "e56725097821c303122e69bd6f748de6d138fec064e392efc6b017eb5def0044",
+    "research/survey/runs/B219-160-8ebeed49bc341d49.json": "4b66c9d54c6cc0d233a91319d34ebb45b5833190aeca6a6bef6a753058502ab1",
     "research/survey/single-replay.json": "07c6a5e2f77ff3ef47acf40cc897ba6f67493063871aa17c44dfd08848e1bc3c"
   },
-  "ledgerSHA256": "d1b96def5fec34bb3e9f3ef55293da8bc2adc31accdb8572b97b4c86c6319b5c",
+  "ledgerSHA256": "77c5e9f7e7e9d92ece258cdcdd786857a69759b603cef4d3a899e809f83b4b4e",
   "limitations": [
     "Grid jobs tile the Left/Right FMAP product only. The poles extend beyond it.",
     "Completion records an attempted input, not full detection at every scale.",

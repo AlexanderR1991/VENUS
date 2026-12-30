@@ -57,6 +57,7 @@
       const first=records[r.keys[0]];
       if(r.detail) {
         const point = records["visual:"+r.id.slice(0,8)];
+        if(point.automaticGrade) return point.reason[lang];
         if(!de) return point.geo.en;
         const observation = sentence(r.note);
         if(point.grade==="white") return observation+" "+point.reason.de;
@@ -161,7 +162,8 @@
       $("colours").append(button);
     }
     const searchIndex = new Map(rows.map(r=>[r.id,words([r.window, r.name?.de,r.name?.en, r.id,r.job,
-        side(r),r.note,r.second?.note,r.second?.assessment,label(r),...r.keys.map(kind),...r.keys.map(k=>records[k].geo[lang])].join(" "))]));
+        side(r),r.note,r.second?.note,r.second?.assessment,label(r),...r.keys.map(kind),...r.keys.map(k=>records[k].geo[lang]),
+        ...r.keys.filter(k=>records[k].automaticGrade).map(k=>records[k].reason[lang])].join(" "))]));
     function render(scroll=false){
       const tokens=words(query.value.trim()).split(/\s+/);
       const pool=rows.filter(r=>(run.value==="all"||(run.value==="latest"?newest.has(r.job):r.job===run.value)) &&

@@ -270,6 +270,10 @@ def process(action, job, rows, reader, download):
             for old, new in zip(data['records'], extra['records'], strict=True):
                 render(old, new, details)
             print('Second look boards:', details, flush=True)
+            from tools.point_matrix import report as point_report
+            matrix = point_report(data)
+            (folder/'point-matrix.json').write_text(json.dumps(matrix, indent=2)+'\n', encoding='utf-8')
+            print('Point matrix review:', folder/'point-matrix.json', flush=True)
             results = measure(rows, data, notes, folder)
             (folder/'diagnostics.json').write_text(json.dumps(results, ensure_ascii=False,
                                                   allow_nan=False, indent=2)+'\n', encoding='utf-8')

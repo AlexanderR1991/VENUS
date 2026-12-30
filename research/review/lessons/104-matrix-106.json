@@ -1,0 +1,10 @@
+{
+  "id": "104-matrix-106",
+  "window": "V194-106",
+  "channel": "visual",
+  "source": "research/review/runs/B194-104-3361b4008074b2fa.json",
+  "control": "research/review/runs/matrix/B194-104.json",
+  "note": "Nahe neun von Hand markierten Stellen stehen vier helle Spitzen im 3 × 3-Mittel sechs Pixel auseinander. Ohne Glättung und bei Gauß-Filterung bleiben alle vier auf ein Pixel pro Achse nahe der Auswahl. Die zwei Nachbarspalten links treffen jeweils zwei von vier erwarteten Positionen.",
+  "limit": "Der exakte Abstand von 450 m hängt vom Filter ab. Die Auswahl ist nachträglich, der FMAP-Gegenblick fehlt und das blaue Prüfinteresse ist manuell gesetzt.",
+  "nextTest": "Bei neuen Bildern die Punkte vor der Messung beschreiben. Reihen und Spalten über das markierte Feld hinaus prüfen und benachbarte Linien, versetzte Maxima und Datenlücken getrennt zählen."
+}

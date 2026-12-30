@@ -29,6 +29,12 @@ Jede Markierung hat einen eigenen Schlüssel aus Ebene und Kennung. Jeder Eintra
 
 Im [Code](../../tools/atlas_priority.py) stehen das Trainingsbeispiel und die Eingangsschwelle vor den Gegenargumenten. Ein Gegenargument sperrt jeden Aufstieg. Fehlende Geologie oder fehlende Ortsprüfung begrenzt die Priorität auf Weiß. Bewertungen zu einem anderen Blick oder zu einer anderen Schablonengröße werden nicht übernommen. Modellküsten und der Küstenvergleich tragen eigene Symbole und bleiben unbewertet.
 
+### Manuelle Nachprüfung einer Aufnahme
+
+[Ausdrücklich vorgemerkte Aufnahmen](targeted.json) können für ein **weiteres Detail** eine blaue Prüfpriorität erhalten. Der Atlas nennt die manuelle Wahl und zeigt die automatische Bewertung der ersten Stelle getrennt. Die mathematischen Schwellen und die fünf Einzelurteile bleiben unverändert. Die Zuordnung prüft Bildkennung, vollständige Prüfsumme, Blickrichtung, Erstbefund und bisherige Farbe bei jedem Export. Eine Änderung braucht eine neue Prüfung.
+
+In [V194-106](matrix.md) betrifft Blau die mögliche Punktmatrix rechts unten. Das automatische Grün gehört zur Doppellinie rund 10,5 km nordwestlich davon. Die Aufnahme und ihre Fläche zählen je einmal.
+
 ## Drei Gegenproben zum Nachmachen
 
 ### [Jeanne](https://alexanderr1991.github.io/VENUS/?punkt=radar%3APIA00472#radar) · Grün

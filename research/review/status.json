@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 182,
-  "questionsSHA256": "30b11fe018eee1229c90fe61c051d15080a0d2da6ebfffa34539245f1fb201e6",
+  "questionCount": 185,
+  "questionsSHA256": "81ee963522859a45a3d3164936c07dafa8a1bfafefa054c53f126445e9f0250d",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 276,
-    "views": 414,
+    "windows": 284,
+    "views": 422,
     "pairedTests": 1160518,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 156,
+    "nine": 159,
     "reverseNine": 7,
-    "reverseMissing": 67,
+    "reverseMissing": 70,
     "localRepeat": 1,
-    "standardTests": 1474735,
+    "standardTests": 1482232,
     "standardHits": 4,
     "gridHits": 0,
     "refineHits": 10,
-    "moduleTests": 56909200,
+    "moduleTests": 57354720,
     "moduleHits": 1,
-    "localPoses": 2006931,
-    "sideTests": 70758,
-    "fields": 3263,
-    "valid": 2836,
-    "eligible": 1201,
+    "localPoses": 2012088,
+    "sideTests": 71007,
+    "fields": 3327,
+    "valid": 2900,
+    "eligible": 1229,
     "reverseJoint0to9": [
       54,
       12,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 14565596,
+        "tested": 14868188,
         "available": 257,
         "positive": 0
       },
       "dark": {
-        "tested": 14565596,
+        "tested": 14868188,
         "available": 260,
         "positive": 16
       },
       "junction": {
-        "tested": 14565596,
+        "tested": 14868188,
         "available": 253,
         "positive": 0
       }
@@ -1237,6 +1237,64 @@
           },
           "junction": {
             "tested": 288176,
+            "available": 0,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
+    },
+    {
+      "job": "B195-104",
+      "source": "research/review/runs/B195-104-3361b4008074b2fa.json",
+      "digest": "c546337cc107a0f8c8b045e2d782ae5487f733f4649bb9b26898bb3ab84c7b50",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 3,
+        "reverseNine": 0,
+        "reverseMissing": 3,
+        "localRepeat": 0,
+        "standardTests": 7497,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 445520,
+        "moduleHits": 0,
+        "localPoses": 5157,
+        "sideTests": 249,
+        "fields": 64,
+        "valid": 64,
+        "eligible": 28,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 302592,
             "available": 0,
             "positive": 0
           }
@@ -2493,20 +2551,40 @@
       "note": "Die zwei Lesungen markieren kurze Stege im Abstand von 541 m und teilen 3.599 Pixel. Am Knoten in V180-048 teilen sie 3.481 Pixel und benennen denselben Knick. Nur die erste Lesung wählt den Knick für eine Prüfung.",
       "limit": "Sieben von acht Markenpaaren teilen Pixel, darunter alle drei mit unterschiedlichen Urteilen. Große Flächenüberschneidung allein trennt die Urteile hier nicht. Beide Lesungen sehen dasselbe Radarbild.",
       "nextTest": "Ein drittes Urteil nur anhand der anonymisierten Beobachtungstexte einholen. Die acht echten Textpaare mit vorab vertauschten Paaren mischen und erst danach Lage und Prüfbedarf öffnen."
+    },
+    {
+      "id": "103-transfer-111",
+      "window": "V195-111",
+      "channel": "directions",
+      "source": "research/review/runs/B195-104-3361b4008074b2fa.json",
+      "control": "research/survey/B195-104-cross.json",
+      "note": "Im Norden von V195-111 bestehen die vollständigen Übertragungen zwischen den Feldanfängen (576, 0) und (768, 0) in beiden Richtungen alle neun Teilprüfungen und beide Gesamtfilter. Nur die Winkel zu tauschen ergibt 0 und 7 von 9. Die Detailquadrate berühren sich nicht. Am gleichen Detail in V195-104 schafft die vollständige Übertragung dagegen nur 1 und 0 von 9.",
+      "limit": "Beide Feldpaare teilen jeweils die Hälfte ihrer Pixel. Die zwei erfolgreichen Übertragungen unter 36 Versuchen betreffen ein einziges Paar desselben Linksblicks. In V195-111 sind schwache schräge Linien zu sehen. Für ein Gitter aus Einzelpunkten fehlt eine visuelle Entsprechung.",
+      "nextTest": "Beide Richtungspaare unverändert auf den südlich angrenzenden Streifen übertragen, sobald dieser regulär an der Reihe ist. Vor der dortigen Suche die zwei Feldmitten längentreu projizieren und die westlich und östlich angrenzenden Kontrollfelder festlegen."
+    },
+    {
+      "id": "104-matrix-106",
+      "window": "V194-106",
+      "channel": "visual",
+      "source": "research/review/runs/B194-104-3361b4008074b2fa.json",
+      "control": "research/review/runs/matrix/B194-104.json",
+      "note": "Nahe neun von Hand markierten Stellen stehen vier helle Spitzen im 3 × 3-Mittel sechs Pixel auseinander. Ohne Glättung und bei Gauß-Filterung bleiben alle vier auf ein Pixel pro Achse nahe der Auswahl. Die zwei Nachbarspalten links treffen jeweils zwei von vier erwarteten Positionen.",
+      "limit": "Der exakte Abstand von 450 m hängt vom Filter ab. Die Auswahl ist nachträglich, der FMAP-Gegenblick fehlt und das blaue Prüfinteresse ist manuell gesetzt.",
+      "nextTest": "Bei neuen Bildern die Punkte vor der Messung beschreiben. Reihen und Spalten über das markierte Feld hinaus prüfen und benachbarte Linien, versetzte Maxima und Datenlücken getrennt zählen."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 276,
-      "views": 414,
+      "windows": 284,
+      "views": 422,
       "comparisons": 259,
-      "alerts": 117,
-      "alertWindows": 103,
-      "patches": 2867,
+      "alerts": 122,
+      "alertWindows": 108,
+      "patches": 2931,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "ed1ef29077321ef2cd8d6dfffaaf3889c2392a643dc1423ccf5b72d014e905f0"
+    "sha256": "78a38789faea1e2472263a34a66c74a778541afcd6f60540d75accfdae73a11f"
   }
 }

@@ -332,6 +332,22 @@ def validated(entry):
     return entry
 
 
+def targeted_review(records, requests, visual):
+    """Keep the automated assessment intact when an image is queued by hand."""
+    for key, request in requests.items():
+        row = records.get(key)
+        view = visual.get(request['window'], {}).get('views', {}).get(request['look'])
+        if (not row or not view or request['type'] != 'manual-review' or
+                request['grade'] != 'blue' or request['automaticGrade'] != row['grade'] or
+                row['grade'] not in ('white', 'green') or row['input'] != request['input'] or
+                row['window'] != request['window'] or request['sha256'] != view['sha256'] or
+                key != 'visual:' + view['sha256'][:8]):
+            raise ValueError('Stale or invalid targeted review: ' + key)
+        row.update(automaticGrade=row['grade'], automaticReason=row['reason'],
+                   grade=request['grade'], reason=request['reason'], targeted=request)
+        validated(row)
+
+
 def evaluate(context):
     radar = read(ATLAS/'ratings.json')
     crossing = read(ATLAS/'crossings.json')
@@ -428,6 +444,7 @@ def evaluate(context):
                                       test=test, window=win, input=fingerprint(p),
                                       firstNoteKm=local[1] if kind!='radar' else None,
                                       testRadiusKm=round(radius,3), craters=contact, rules=opts, **extra))
+    targeted_review(out, read(REVIEW/'targeted.json'), visual)
     return dict(schema=VERSION, scale=scale, records=out)
 
 
@@ -436,7 +453,7 @@ def files(context):
     rows = doc['records']
     counts = Counter(v['grade'] for v in rows.values())
     doc['counts'] = {k:counts[k] for k in TITLES}
-    tracked = [REVIEW/x for x in ['visual.json','scenes.json','geology.json','craters.json']]
+    tracked = [REVIEW/x for x in ['visual.json','scenes.json','geology.json','craters.json','targeted.json']]
     tracked.extend([Path(__file__),Path(craters.__file__),ROOT/'research/results.json',
                     ROOT/'research/survey/windows.jsonl',REVIEW/'ridge-bearing.json',
                     ROOT/'tools/visual_context.py',ROOT/'tools/ridge_bearing.py',

@@ -51,6 +51,10 @@ Der alte [Viererreihen-Test](../survey/A19.md) liegt weiter östlich, ab Spalte 
 
 **Nach dem Festhalten der Erstnotizen** kannst du [Bögen, Streifen, bekannte Krater und Modellland gegenprüfen](counterchecks.md). Nutze für neue Meldungen zuerst die unveränderte Position. Ein nachträglich gesuchtes Maximum bleibt eine eigene Beobachtung. Die Hilfsprogramme lesen den zuletzt gebauten Prüfstand.
 
+## Kleine Punktmuster in jedem Bild prüfen
+
+Suche schon beim ersten Blick nach kleinen Punktgruppen. Prüfe Reihen und Spalten getrennt, auch bei Lücken und in der Nähe von Linien. Nach dem Festhalten der Erstnotizen erzeugt `focus` die [Messung zur Punktmatrix](matrix.md) mit Nachbarproben. Glättung kann einzelne Maxima verschieben. Auch dunkle Gruppen und gedrehte Anordnungen außerhalb der gemessenen Richtungen verdienen eine Sichtprüfung.
+
 ## Was die Zusatzwerte bedeuten
 
 - [Texturvergleich](../../tools/visual_features.py) nutzt vollständige Felder mit 384 × 384 Pixeln. Das letzte Feld je Achse darf überlappen. Aus Grauwerten, Glättung, Gradienten, Kanten, Ecken und acht Richtungsanteilen entstehen 15 Merkmale. Die Standardabweichung eines festen Referenzbestands skaliert die Abstände. Ecken werden ohne Obergrenze gezählt. Merkmale ohne messbare Streuung tragen nichts zum Abstand bei. `unusual` ist der größte Abstand zum fünftnächsten Vergleichsfeld anderer Fenster. `maxwell` ist der kleinste Abstand zum Maxwell-Feld A3, ausgenommen Maxwell selbst. Die Referenz besteht aus den im Repo abgelegten Atlasbildern der ersten Nachprüfung. Dies ist eine Ähnlichkeitssuche ohne trainiertes Klassifikationsmodell. Ein ungewöhnliches Feld kann eine Datenstörung sein.
@@ -158,6 +162,10 @@ Sieh dir [das Liniennetz in V205-233](https://alexanderr1991.github.io/VENUS/?pu
 ## B161-232 · Zwei Messfelder am selben Knick
 
 Öffne den [Knick in V161-236](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A45b4e4e4&view=1&layers=visual&centre=-4.001008,78.551227#radar) und verfolge den hellen Saum ohne Markierung. Blende dann beide Messfelder ein. Die Punkte liegen 474 m auseinander. Die Felder teilen 3.717 von 4.225 Pixeln. Nur die erste Lesung verlangte eine Nachprüfung. Im [anderen Beispiel](../../site/media/radar/visual/2cfba272-eb38a0bf35b6cd13.svg) melden beide Lesungen einen Alarm. Die [zweite Lesung](../survey/B161-232/2cfba272.svg) markiert aber eine 46,3 km entfernte Helligkeitsstufe. Prüfe deshalb zuerst die gemeinsame Fläche und dann die Frage, ob beide Lesungen dasselbe Merkmal meinen. [Belege und Grenzen](../survey/B161-232.md)
+
+## B195-104 · Ein Krater zwischen zwei Bildern
+
+Betrachte den [Knoten](../../site/media/radar/visual/86d30e28-eb38a0bf35b6cd13.svg) und den [Doppelbogen](../../site/media/radar/visual/f4ddccc8-eb38a0bf35b6cd13.svg) einzeln und dann [beide auf einer Karte](../survey/B195-104-rim.svg). Welche Teile hängen zusammen? Beim [Vergleich der Punktmuster mit B194-104](matrix.md) zunächst die Markierungen ausblenden und beide Achsen getrennt prüfen.
 
 ## B180-048 · Stege und ein heller Knoten
 

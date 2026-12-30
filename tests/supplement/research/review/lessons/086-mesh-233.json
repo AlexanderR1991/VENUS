@@ -1,0 +1,10 @@
+{
+  "id": "086-mesh-233",
+  "window": "V205-233",
+  "channel": "visual",
+  "source": "research/review/runs/B205-232-3361b4008074b2fa.json",
+  "control": "research/survey/B205-232-coverage.json",
+  "note": "Bei 32713f84 deckt der Rechtsblick alle 90.000 Pixel ab, der Linksblick keines. Stereo liefert 25.218 Werte am Rand. Die markierte Kreuzung bleibt auch im 65 × 65 Pixel großen Prüffeld ohne vergleichbaren Wert.",
+  "limit": "Die Teilabdeckung gilt für den Ausschnitt. Die um 96 Pixel in beide Achsen versetzte Vergleichsstelle ist nicht die Kreuzung. Ihre Korrelation darf den fehlenden Gegenwert nicht ersetzen.",
+  "nextTest": "Bei allen neuen Lücken neben der Zahl gültiger Bildpixel zusätzlich prüfen, ob der feste 65er-Ausschnitt vollständig ist. In einer anderen Aufnahme dieselben Knoten vorab markieren."
+}

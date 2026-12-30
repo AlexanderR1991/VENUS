@@ -182,3 +182,25 @@ class LooseSide296(unittest.TestCase):
         self.assertTrue(first['loose'])
         self.assertFalse(first['strict'])
         self.assertEqual(proof['addedAreaKm2'],0)
+
+
+class StereoPose296(unittest.TestCase):
+    def test_only_one_step_with_identical_measurements(self):
+        module = runpy.run_path(str(g.SURVEY/'B187-296-stereo.py'))
+        repeat = module['repeat_pose']
+        data = np.full((100,100),70,dtype=np.uint8)
+        row = g.read(g.SURVEY/'B187-296-left-stereo.json')['records'][6]
+        self.assertEqual(row['id'],'V187-302')
+        original = dict(row['evaluatedPose'],x=50,y=50)
+        fixed = module['stereo'].check(module['square_pixels'](data,100),original,0)
+        saved = dict(id=row['id'],evaluatedPose=original,left=fixed,stereo=fixed)
+        angle = np.float32(original['deg'])
+        shift = float(np.nextafter(angle,np.float32(90)))
+        new = dict(saved,evaluatedPose=dict(original,deg=shift))
+        for bad in [dict(new,evaluatedPose=dict(original,deg=float(angle+2*np.spacing(angle)))),
+                    dict(new,evaluatedPose=dict(original,x=51,deg=shift)),
+                    dict(new,stereo=dict(fixed,central=-1))]:
+            with self.assertRaises(ValueError):
+                repeat(bad,saved,data,data,100)
+        repeat(new,saved,data,data,100)
+        self.assertEqual(new,saved)

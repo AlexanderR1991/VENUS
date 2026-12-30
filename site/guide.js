@@ -51,6 +51,8 @@ export const shelves = [
   },
   {
     de: 'Gizeh und der Nil in 3D', en: 'Giza and the Nile in 3D', items: [
+      ['Gizeh erkunden · interaktive Karte', 'Explore Giza · interactive map', 'https://alexanderr1991.github.io/GIZA/', 'https://alexanderr1991.github.io/GIZA/en.html'],
+      ['Wo wäre die dritte Pyramide?', 'Where would the third pyramid be?', ...atlas('#versuche')],
       ['Die drei Pyramiden auf dem Plateau', 'The three pyramids on the plateau', ...plateau('#gizeh')],
       ['Mykerinos an der Verbindungslinie spiegeln', 'Reflect Menkaure across the line', ...plateau('#gizeh/spiegel')],
       ['Nildelta und historische Wasserwege', 'The Nile Delta and ancient waterways', ...plateau('#nil')],
@@ -101,6 +103,8 @@ export const shelves = [
   {
     de: 'Wasser, Küsten und Sonne', en: 'Water, coastlines and the Sun', items: [
       ['Eine Venus mit Wasser modellieren', 'Model a Venus with water', ...atlas('#wasser')],
+      ['War die Venus einst bewohnbar?', 'Was Venus once habitable?', ...atlas('#hypothese')],
+      ['Wo wäre die Küste?', 'Where would the coast be?', ...atlas('#meere')],
       ['Wie sich die Sonne verändert', 'How the Sun changes over time', ...atlas('#sonne')],
       ['Küsten und Inland in 389 Radarfeldern', 'Coast and inland across 389 radar fields', paper('water/README.md')],
       ['Dunkle Streifen und unterbrochene Bögen', 'Dark bands and broken arcs', ...atlas('?punkt=coast%3A3-3-2-2#radar')],

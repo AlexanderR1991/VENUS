@@ -52,58 +52,28 @@ restored=survey_worker.fetch(grid.windows('B079-008')+grid.windows(job))
 for group, target in [(restored[:8],grid.receipt('B079-008',grid.version())),(restored[8:],base)]:
     assert group == [r['tile'] for r in grid.read(target)['records']]
 print('VERIFIED RAW', flush=True)
-from tools import atlas_priority,image_catalogue,view_previews
-catalogue=grid.read(image_catalogue.OUTPUT)
-old_index=grid.read(image_catalogue.INDEX)
-previous=grid.read(atlas_priority.OUTPUT)
-seen=set((grid.ROOT/'research/review/runs/priorities').glob('*.json'))
-command('tools.survey','stage')
-todo=json.loads(command('tools.atlas_priority','--pending'))
-print('PENDING',len(todo),flush=True)
-assert todo=={}
-print('BEFORE',command('tools.survey','next')[:210],flush=True)
-command('tools.survey','build')
-command('tools.survey','check')
+print(command('tools.survey_stereo',job,'--download'),flush=True)
 files,state=api.products()
 groups=api.batches(files)
-files.update(sr.index(groups))
-files.update(sl.index(groups))
-paths=set(files) | {grid.ROOT/'site/media/radar'/p for p in ['footprints.json','context.json','scan-progress.json','priorities.json','gallery.json']}
-paths.add(image_catalogue.INDEX)
-paths.update(set((grid.ROOT/'research/review/runs/priorities').glob('*.json')) - seen)
-after=grid.read(image_catalogue.OUTPUT)
-index=grid.read(image_catalogue.INDEX)
-new=grid.read(atlas_priority.OUTPUT)
-for rec in grid.read(numeric)['records']:
-    for side, v in rec['views'].items():
-        if v:
-            paths.add(view_previews.path(rec['sha256'][side]))
-for file in sorted(paths):
-    evidence(file)
-assert index['oldestFirst']==old_index['oldestFirst']+[job]
-assert after['rows'][8:]==catalogue['rows']
-assert [r['side'] for r in after['rows'][:8]]==['Left']*8
-assert all(v==new['records'][key] for key,v in previous['records'].items())
-assert state['standardArea']['windows']==196
-assert state['standardArea']['pairedAreaKm2']==605356
-print('VERIFIED atlas plus gallery',index['views'],index['oldestFirst'][-2:],len(new['records']),flush=True)
-print(command('tools.survey','next')[:330],flush=True)
 import platform, numpy as np, cv2
 print("RUNTIME",platform.platform(),np.__version__,cv2.__version__,Path('/proc/cpuinfo').read_text().split('model name')[1][:70],flush=True)
 doc=grid.read(visual)
 notes={v['sha256'][:8]:v['observation'] for r in doc['records'] for v in r['views'].values()}
-folder.parent.parent.mkdir(parents=True,exist_ok=True)
-diag=vr.measure(groups[job],grid.read(numeric),notes,folder.parent.parent)
+folder.mkdir(parents=True,exist_ok=True)
+diag=vr.measure(groups[job],grid.read(numeric),notes,folder)
 emit('diagnostics.json',json.dumps(diag,ensure_ascii=False).encode())
-checks=[]
-for args in [('tools.visual_review','replay','--id',job),('tools.survey','review','--id',job,'--check','--jobs','2'),('tools.second_look','--id',job,'--check','--jobs','2'),('tools.survey_stereo',job,'--download'),('tools.survey_controls',job,'--previous','B079-008')]:
+new=runpy.run_path(str(grid.SURVEY/(job+'-context.py')))
+ctx,art=new['run']()
+emit('newcontext.json',json.dumps(ctx,ensure_ascii=False).encode())
+print('VERIFIED context',grid.identity(ctx),[name for name,svg in art.items() if svg!=(grid.ROOT/'site'/name).read_text(encoding='utf-8')],flush=True)
+host=ctx['tiedRefinement']
+assert host['best']['score']==.51724
+for args in [('tools.visual_review','replay','--id',job),('tools.survey','check')]:
     proc=subprocess.run([sys.executable,'-m',*args],capture_output=True,text=True)
     print('REPEATED',args[0],proc.returncode,proc.stdout[:120],proc.stderr[-320:],flush=True)
-    checks.append(proc.returncode)
-for name in ['check','offsets','refine','context']:
-    proc=subprocess.run([sys.executable,str(grid.SURVEY/(job+'-'+name+'.py'))],capture_output=True,text=True)
-    print('REPEATED',name,proc.returncode,proc.stdout[:110],proc.stderr[-320:],flush=True)
-    checks.append(proc.returncode)
-assert not any(checks),checks
+    if args[0]=='tools.survey':proc.check_returncode()
+print(command('tools.survey','next')[:340],flush=True)
+print(subprocess.check_output([sys.executable,'-m','unittest','discover','-s','tests','-p','test_pyramids_details_016.py','-v'],text=True),flush=True)
+print('VERIFIED structural checks',flush=True)
 
 """

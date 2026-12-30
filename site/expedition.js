@@ -8,7 +8,12 @@ document.querySelector(".return-globe").addEventListener("click",event => {
   if (globe.getAttribute("aria-pressed") === "false") globe.click();
 });
 
-// Keep all six experiments mounted. Switching preserves the trial, globe and sliders.
+// Bookmarks swap only the reading area below the atlas. Keep the globe, the
+// reader's current trial and the two independent water sliders mounted.
+const main = document.querySelector("main");
+const notebook = byId("notebook");
+const climate = byId("hypothese");
+
 const trials = [...document.querySelectorAll(".trials-nav a")];
 function activate(link) {
   for (const tab of trials) {
@@ -19,16 +24,25 @@ function activate(link) {
 }
 function route(initial = false) {
   const target = byId(location.hash.slice(1));
-  // The chapter starts with water. A link inside an experiment (e.g. #sonne)
-  // opens its own panel even when a different experiment is currently visible.
+  const swapped = main.classList.contains("reading") !== notebook.contains(target);
+  main.classList.toggle("reading",notebook.contains(target));
+  if (target !== climate && climate.contains(target)) climate.open = true;
   const panel = target?.closest(".panels > section");
   const match = trials.find(tab => tab.hash.slice(1) === panel?.id);
   if (match || initial || location.hash === "#versuche") activate(match || trials[0]);
   if (target?.matches(".source-note")) target.open = true;
-  if (!initial && match) (target === panel ? match.closest("nav") : target).scrollIntoView({block:"start"});
+  if (!initial && target && (swapped || match || climate.contains(target))) {
+    const destination = target === panel ? match.closest("nav") : target;
+    destination.scrollIntoView({block:"start"});
+  }
 }
 route(true);
 addEventListener("hashchange",() => route());
+// The atlas handles its own record links via pushState, without a hashchange.
+document.addEventListener("click",() => {
+  if (main.classList.contains("reading") && !notebook.contains(byId(location.hash.slice(1))))
+    main.classList.remove("reading");
+});
 // An already selected fragment does not emit another hashchange.
 for (const tab of trials) tab.addEventListener("click",event => {
   if (tab.hash !== location.hash || event.ctrlKey || event.metaKey || event.shiftKey) return;

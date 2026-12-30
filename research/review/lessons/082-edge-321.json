@@ -1,0 +1,10 @@
+{
+  "id": "082-edge-321",
+  "window": "V151-321",
+  "channel": "water",
+  "source": "research/review/runs/B151-320-3361b4008074b2fa.json",
+  "control": "research/survey/B151-320-water.json",
+  "note": "Bei 320 m globaler Wasserschicht steht die Zelle mit 844 m im Profil zwischen fünf trockenen Nachbarn. Direkt südlich liegt außerhalb des Profils eine 309 m hohe Zelle, die schon bei 300 m überflutet ist. Bei allen elf Wechseln gibt es mindestens einen nassen Nachbarn.",
+  "limit": "Die Höhen stammen aus dem groben GTDR. Benachbarte nasse Zellmitten belegen weder eine durchgängige Verbindung noch eine frühere Küste.",
+  "nextTest": "Beim nächsten Profil alle Wechsel von 300 bis 320 m vorab mit vier und acht Nachbarn prüfen. Fälle mit ausschließlich diagonalen Kontakten getrennt melden."
+}

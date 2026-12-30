@@ -1,0 +1,10 @@
+{
+  "id": "083-oval-321",
+  "window": "V151-321",
+  "channel": "visual",
+  "source": "research/review/runs/B151-320-3361b4008074b2fa.json",
+  "control": "research/survey/B151-320-readings.json",
+  "note": "Beide Lesungen markieren dasselbe Oval in nur 237 m Abstand. Zum lokalen Formmaximum liegen die Punkte 9,97 und 9,74 km entfernt. Keine der 16 Bildmarken und keine der 128 versetzten Kontrollen kommt einem Maximum bis auf 1 km nahe.",
+  "limit": "Gleiche Bilddaten und abhängige Kontrollpunkte. In V151-325 markieren die Lesungen sogar 46,55 km voneinander entfernte Stellen derselben Aufnahme.",
+  "nextTest": "Im nächsten Paket zusätzlich die Abstände der beiden Lesungen zueinander vorab festlegen und für normale und beidseitig auffällige Ansichten getrennt berichten."
+}

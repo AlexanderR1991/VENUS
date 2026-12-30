@@ -1,0 +1,1897 @@
+{
+  "job": "B151-320",
+  "addedAreaKm2": 0,
+  "boundsDeg": {
+    "west": 169.05828546,
+    "east": 177.78474231,
+    "north": 1.64370619,
+    "south": 1.09830264
+  },
+  "referenceLatitudeDeg": 1.371004415,
+  "lengthKm": 921.33617,
+  "summary": {
+    "cells": 147,
+    "missing": 0,
+    "minM": 85,
+    "maxM": 1848,
+    "scenarios": {
+      "100": {
+        "dry": 118,
+        "wet": 29,
+        "wetFraction": 0.197279
+      },
+      "300": {
+        "dry": 82,
+        "wet": 65,
+        "wetFraction": 0.442177
+      },
+      "310": {
+        "dry": 76,
+        "wet": 71,
+        "wetFraction": 0.482993
+      },
+      "320": {
+        "dry": 71,
+        "wet": 76,
+        "wetFraction": 0.517007
+      },
+      "500": {
+        "dry": 17,
+        "wet": 130,
+        "wetFraction": 0.884354
+      },
+      "700": {
+        "dry": 8,
+        "wet": 139,
+        "wetFraction": 0.945578
+      }
+    },
+    "dryToWet": {
+      "100-300": 36,
+      "300-310": 6,
+      "310-320": 5,
+      "320-500": 54,
+      "500-700": 9
+    }
+  },
+  "windows": {
+    "V151-320": {
+      "boundsDeg": {
+        "west": 169.05828546,
+        "east": 170.14909256,
+        "north": 1.64370619,
+        "south": 1.09830264
+      },
+      "columns": [
+        1986,
+        1987,
+        1988,
+        1989,
+        1990,
+        1991
+      ],
+      "cells": 18,
+      "missing": 0,
+      "minM": 751,
+      "maxM": 1422,
+      "scenarios": {
+        "100": {
+          "dry": 18,
+          "wet": 0,
+          "wetFraction": 0.0
+        },
+        "300": {
+          "dry": 15,
+          "wet": 3,
+          "wetFraction": 0.166667
+        },
+        "310": {
+          "dry": 14,
+          "wet": 4,
+          "wetFraction": 0.222222
+        },
+        "320": {
+          "dry": 14,
+          "wet": 4,
+          "wetFraction": 0.222222
+        },
+        "500": {
+          "dry": 2,
+          "wet": 16,
+          "wetFraction": 0.888889
+        },
+        "700": {
+          "dry": 1,
+          "wet": 17,
+          "wetFraction": 0.944444
+        }
+      },
+      "dryToWet": {
+        "100-300": 3,
+        "300-310": 1,
+        "310-320": 0,
+        "320-500": 12,
+        "500-700": 1
+      }
+    },
+    "V151-321": {
+      "boundsDeg": {
+        "west": 170.14909256,
+        "east": 171.23989967,
+        "north": 1.64370619,
+        "south": 1.09830264
+      },
+      "columns": [
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1997
+      ],
+      "cells": 18,
+      "missing": 0,
+      "minM": 844,
+      "maxM": 1848,
+      "scenarios": {
+        "100": {
+          "dry": 18,
+          "wet": 0,
+          "wetFraction": 0.0
+        },
+        "300": {
+          "dry": 18,
+          "wet": 0,
+          "wetFraction": 0.0
+        },
+        "310": {
+          "dry": 18,
+          "wet": 0,
+          "wetFraction": 0.0
+        },
+        "320": {
+          "dry": 17,
+          "wet": 1,
+          "wetFraction": 0.055556
+        },
+        "500": {
+          "dry": 12,
+          "wet": 6,
+          "wetFraction": 0.333333
+        },
+        "700": {
+          "dry": 7,
+          "wet": 11,
+          "wetFraction": 0.611111
+        }
+      },
+      "dryToWet": {
+        "100-300": 0,
+        "300-310": 0,
+        "310-320": 1,
+        "320-500": 5,
+        "500-700": 5
+      }
+    },
+    "V151-322": {
+      "boundsDeg": {
+        "west": 171.23989967,
+        "east": 172.33070678,
+        "north": 1.64370619,
+        "south": 1.09830264
+      },
+      "columns": [
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003
+      ],
+      "cells": 18,
+      "missing": 0,
+      "minM": 902,
+      "maxM": 1197,
+      "scenarios": {
+        "100": {
+          "dry": 18,
+          "wet": 0,
+          "wetFraction": 0.0
+        },
+        "300": {
+          "dry": 18,
+          "wet": 0,
+          "wetFraction": 0.0
+        },
+        "310": {
+          "dry": 18,
+          "wet": 0,
+          "wetFraction": 0.0
+        },
+        "320": {
+          "dry": 18,
+          "wet": 0,
+          "wetFraction": 0.0
+        },
+        "500": {
+          "dry": 1,
+          "wet": 17,
+          "wetFraction": 0.944444
+        },
+        "700": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        }
+      },
+      "dryToWet": {
+        "100-300": 0,
+        "300-310": 0,
+        "310-320": 0,
+        "320-500": 17,
+        "500-700": 1
+      }
+    },
+    "V151-323": {
+      "boundsDeg": {
+        "west": 172.33070678,
+        "east": 173.42151388,
+        "north": 1.64370619,
+        "south": 1.09830264
+      },
+      "columns": [
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010
+      ],
+      "cells": 21,
+      "missing": 0,
+      "minM": 828,
+      "maxM": 1206,
+      "scenarios": {
+        "100": {
+          "dry": 21,
+          "wet": 0,
+          "wetFraction": 0.0
+        },
+        "300": {
+          "dry": 21,
+          "wet": 0,
+          "wetFraction": 0.0
+        },
+        "310": {
+          "dry": 19,
+          "wet": 2,
+          "wetFraction": 0.095238
+        },
+        "320": {
+          "dry": 16,
+          "wet": 5,
+          "wetFraction": 0.238095
+        },
+        "500": {
+          "dry": 2,
+          "wet": 19,
+          "wetFraction": 0.904762
+        },
+        "700": {
+          "dry": 0,
+          "wet": 21,
+          "wetFraction": 1.0
+        }
+      },
+      "dryToWet": {
+        "100-300": 0,
+        "300-310": 2,
+        "310-320": 3,
+        "320-500": 14,
+        "500-700": 2
+      }
+    },
+    "V151-324": {
+      "boundsDeg": {
+        "west": 173.42151388,
+        "east": 174.51232099,
+        "north": 1.64370619,
+        "south": 1.09830264
+      },
+      "columns": [
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ],
+      "cells": 18,
+      "missing": 0,
+      "minM": 767,
+      "maxM": 990,
+      "scenarios": {
+        "100": {
+          "dry": 18,
+          "wet": 0,
+          "wetFraction": 0.0
+        },
+        "300": {
+          "dry": 9,
+          "wet": 9,
+          "wetFraction": 0.5
+        },
+        "310": {
+          "dry": 7,
+          "wet": 11,
+          "wetFraction": 0.611111
+        },
+        "320": {
+          "dry": 6,
+          "wet": 12,
+          "wetFraction": 0.666667
+        },
+        "500": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "700": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        }
+      },
+      "dryToWet": {
+        "100-300": 9,
+        "300-310": 2,
+        "310-320": 1,
+        "320-500": 6,
+        "500-700": 0
+      }
+    },
+    "V151-325": {
+      "boundsDeg": {
+        "west": 174.51232099,
+        "east": 175.6031281,
+        "north": 1.64370619,
+        "south": 1.09830264
+      },
+      "columns": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "cells": 18,
+      "missing": 0,
+      "minM": 373,
+      "maxM": 829,
+      "scenarios": {
+        "100": {
+          "dry": 18,
+          "wet": 0,
+          "wetFraction": 0.0
+        },
+        "300": {
+          "dry": 1,
+          "wet": 17,
+          "wetFraction": 0.944444
+        },
+        "310": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "320": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "500": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "700": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        }
+      },
+      "dryToWet": {
+        "100-300": 17,
+        "300-310": 1,
+        "310-320": 0,
+        "320-500": 0,
+        "500-700": 0
+      }
+    },
+    "V151-326": {
+      "boundsDeg": {
+        "west": 175.6031281,
+        "east": 176.6939352,
+        "north": 1.64370619,
+        "south": 1.09830264
+      },
+      "columns": [
+        2023,
+        2024,
+        2025,
+        2026,
+        2027,
+        2028
+      ],
+      "cells": 18,
+      "missing": 0,
+      "minM": 170,
+      "maxM": 589,
+      "scenarios": {
+        "100": {
+          "dry": 7,
+          "wet": 11,
+          "wetFraction": 0.611111
+        },
+        "300": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "310": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "320": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "500": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "700": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        }
+      },
+      "dryToWet": {
+        "100-300": 7,
+        "300-310": 0,
+        "310-320": 0,
+        "320-500": 0,
+        "500-700": 0
+      }
+    },
+    "V151-327": {
+      "boundsDeg": {
+        "west": 176.6939352,
+        "east": 177.78474231,
+        "north": 1.64370619,
+        "south": 1.09830264
+      },
+      "columns": [
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034
+      ],
+      "cells": 18,
+      "missing": 0,
+      "minM": 85,
+      "maxM": 218,
+      "scenarios": {
+        "100": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "300": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "310": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "320": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "500": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        },
+        "700": {
+          "dry": 0,
+          "wet": 18,
+          "wetFraction": 1.0
+        }
+      },
+      "dryToWet": {
+        "100-300": 0,
+        "300-310": 0,
+        "310-320": 0,
+        "320-500": 0,
+        "500-700": 0
+      }
+    }
+  },
+  "rows": [
+    503,
+    504,
+    505
+  ],
+  "latDeg": [
+    1.494140625,
+    1.318359375,
+    1.142578125
+  ],
+  "columns": [
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034
+  ],
+  "lonEastDeg": [
+    169.189453125,
+    169.365234375,
+    169.541015625,
+    169.716796875,
+    169.892578125,
+    170.068359375,
+    170.244140625,
+    170.419921875,
+    170.595703125,
+    170.771484375,
+    170.947265625,
+    171.123046875,
+    171.298828125,
+    171.474609375,
+    171.650390625,
+    171.826171875,
+    172.001953125,
+    172.177734375,
+    172.353515625,
+    172.529296875,
+    172.705078125,
+    172.880859375,
+    173.056640625,
+    173.232421875,
+    173.408203125,
+    173.583984375,
+    173.759765625,
+    173.935546875,
+    174.111328125,
+    174.287109375,
+    174.462890625,
+    174.638671875,
+    174.814453125,
+    174.990234375,
+    175.166015625,
+    175.341796875,
+    175.517578125,
+    175.693359375,
+    175.869140625,
+    176.044921875,
+    176.220703125,
+    176.396484375,
+    176.572265625,
+    176.748046875,
+    176.923828125,
+    177.099609375,
+    177.275390625,
+    177.451171875,
+    177.626953125
+  ],
+  "heightsM": [
+    [
+      865,
+      751,
+      824,
+      973,
+      974,
+      998,
+      1266,
+      1327,
+      1149,
+      937,
+      1243,
+      1060,
+      915,
+      902,
+      951,
+      1004,
+      1032,
+      1025,
+      1042,
+      1013,
+      966,
+      919,
+      896,
+      843,
+      828,
+      798,
+      802,
+      806,
+      785,
+      792,
+      767,
+      651,
+      461,
+      379,
+      373,
+      505,
+      628,
+      573,
+      396,
+      276,
+      265,
+      217,
+      170,
+      153,
+      140,
+      176,
+      188,
+      150,
+      142
+    ],
+    [
+      786,
+      930,
+      865,
+      955,
+      952,
+      1069,
+      1402,
+      1448,
+      1616,
+      1496,
+      1209,
+      1106,
+      991,
+      951,
+      966,
+      1029,
+      1106,
+      1086,
+      1113,
+      1094,
+      1035,
+      975,
+      942,
+      846,
+      829,
+      799,
+      801,
+      863,
+      930,
+      880,
+      818,
+      752,
+      540,
+      416,
+      414,
+      487,
+      621,
+      582,
+      427,
+      319,
+      274,
+      251,
+      211,
+      155,
+      135,
+      133,
+      122,
+      122,
+      141
+    ],
+    [
+      763,
+      920,
+      1012,
+      1029,
+      1255,
+      1422,
+      1080,
+      844,
+      1708,
+      1848,
+      1431,
+      1075,
+      1071,
+      1023,
+      996,
+      1025,
+      1089,
+      1197,
+      1206,
+      1173,
+      1114,
+      1056,
+      1013,
+      897,
+      849,
+      822,
+      809,
+      845,
+      934,
+      990,
+      963,
+      829,
+      646,
+      421,
+      489,
+      492,
+      561,
+      589,
+      488,
+      372,
+      326,
+      290,
+      273,
+      218,
+      177,
+      135,
+      118,
+      85,
+      116
+    ]
+  ],
+  "group": "control",
+  "method": "gtdr-cell-centres-v1",
+  "referenceRadiusKm": 6051,
+  "inputSHA256": {
+    "atlas/gtdr.png": "b53b1560aa0f6b507612e0eaea4757d965e21fec13d5448dc48d228fff116fe0",
+    "research/water/scenarios.json": "1bc90bab6a86a44a0dd52995378446893a0c79c3957143b376527c98b35ace5f",
+    "atlas/sources.json": "99f91c08f59a798d95a2cc4cd3883eaf1fa1a3ed93e30d9b56ada3a2ccf73c12",
+    "research/survey/B219-160-water.py": "f6cf9ff2392e6b990b9aecfa58a47e772625cdf7d676d3536f7b47242ac0c14e",
+    "research/survey/B233-136-water.py": "e8dc387622751f47ad03884e579adc0f4a7cbc3f9e7543363610089635d749c2",
+    "research/survey/B233-136-scale.py": "a58dc32d95251404ab85b3a48ffd3ca5dbfcde98cefa38bee55be862f9264e61",
+    "research/survey/B187-296-water.py": "d9481d10f3f7ac09ad34d93965e43a1cf83dd11d3a6ad132e4aff89bd10a45aa",
+    "research/survey/B187-296-water.json": "d8ad671bc8be27a008d8e9adb118c0e3e84c1fb81461a43174cb44a0de2605d3",
+    "research/survey/B151-320-plan.md": "1f4e733172f678a238eff0c92b2ab2131054436a6dbc7121159b17391a7bae2d"
+  },
+  "levelsM": {
+    "100": 364.1841258147714,
+    "300": 815.1941307417796,
+    "310": 832.3402658997894,
+    "320": 849.2245652591652,
+    "500": 1121.695723189379,
+    "700": 1385.1654442108586
+  },
+  "primaryGELm": 310,
+  "scale": {
+    "method": "volume-at-distinct-elevations-v1",
+    "stepGELm": 10,
+    "strips": {
+      "B151-320": {
+        "valid": 147,
+        "wet": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          13,
+          18,
+          22,
+          27,
+          29,
+          29,
+          33,
+          36,
+          37,
+          38,
+          43,
+          43,
+          44,
+          46,
+          48,
+          49,
+          50,
+          52,
+          52,
+          52,
+          52,
+          52,
+          54,
+          56,
+          59,
+          65,
+          71,
+          76,
+          79,
+          80,
+          82,
+          83,
+          88,
+          91,
+          95,
+          101,
+          103,
+          106,
+          109,
+          116,
+          117,
+          119,
+          122,
+          125,
+          128,
+          130,
+          130,
+          131,
+          131,
+          132,
+          132,
+          133,
+          135,
+          135,
+          136,
+          137,
+          138,
+          138,
+          138,
+          138,
+          138,
+          139,
+          139,
+          139,
+          139,
+          139
+        ],
+        "peakChange": 12,
+        "intervalsGELm": [
+          [
+            40,
+            50
+          ]
+        ],
+        "firstWetGELm": 40,
+        "allWetGELm": null,
+        "peakFraction": 0.081633,
+        "fixedChanges": {
+          "300-310": 6,
+          "310-320": 5
+        }
+      }
+    },
+    "levelM": [
+      null,
+      -245.984283,
+      -86.396536,
+      15.663587,
+      91.804183,
+      153.303584,
+      205.547394,
+      251.30953,
+      292.322797,
+      329.683177,
+      364.184126,
+      396.361506,
+      426.61732,
+      455.236047,
+      482.421958,
+      508.371828,
+      533.249491,
+      557.187884,
+      580.301487,
+      602.67544,
+      624.386226,
+      645.501342,
+      666.066774,
+      686.123632,
+      705.713961,
+      724.87088,
+      743.6266,
+      762.010601,
+      780.049681,
+      797.769523,
+      815.194131,
+      832.340266,
+      849.224565,
+      865.859665,
+      882.260503,
+      898.446013,
+      914.42682,
+      930.212689,
+      945.813853,
+      961.24109,
+      976.50326,
+      991.613209,
+      1006.575753,
+      1021.397315,
+      1036.083359,
+      1050.641112,
+      1065.076975,
+      1079.395768,
+      1093.602621,
+      1107.700588,
+      1121.695723,
+      1135.591282,
+      1149.392532,
+      1163.103994,
+      1176.728148,
+      1190.266824,
+      1203.724689,
+      1217.106045,
+      1230.413723,
+      1243.650335,
+      1256.818229,
+      1269.919339,
+      1282.956106,
+      1295.931072,
+      1308.845926,
+      1321.701927,
+      1334.50098,
+      1347.244861,
+      1359.936467,
+      1372.576232,
+      1385.165444
+    ]
+  },
+  "checkedPositions": 71,
+  "switches": [
+    {
+      "window": "V151-320",
+      "latDeg": 1.494140625,
+      "lonEastDeg": 169.541015625,
+      "fromGELm": 300,
+      "toGELm": 310,
+      "profile": {
+        "wet": [
+          "W"
+        ],
+        "dry": [
+          "E",
+          "SE",
+          "S",
+          "SW"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "full": {
+        "wet": [
+          "N",
+          "NE",
+          "W",
+          "NW"
+        ],
+        "dry": [
+          "E",
+          "SE",
+          "S",
+          "SW"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "row": 503,
+      "column": 1988,
+      "heightM": 824,
+      "adjacentM": {
+        "N": 816,
+        "NE": 792,
+        "E": 973,
+        "SE": 955,
+        "S": 865,
+        "SW": 930,
+        "W": 751,
+        "NW": 574
+      },
+      "scenarios": {
+        "300": {
+          "state": "dry",
+          "different": [
+            "NE",
+            "W",
+            "NW"
+          ]
+        },
+        "310": {
+          "state": "wet",
+          "different": [
+            "E",
+            "SE",
+            "S",
+            "SW"
+          ]
+        },
+        "320": {
+          "state": "wet",
+          "different": [
+            "E",
+            "SE",
+            "S",
+            "SW"
+          ]
+        }
+      },
+      "outsideStrip": [
+        "N",
+        "NE",
+        "NW"
+      ]
+    },
+    {
+      "window": "V151-323",
+      "latDeg": 1.494140625,
+      "lonEastDeg": 173.232421875,
+      "fromGELm": 310,
+      "toGELm": 320,
+      "profile": {
+        "wet": [
+          "E",
+          "SE",
+          "S"
+        ],
+        "dry": [
+          "SW",
+          "W"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "full": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S"
+        ],
+        "dry": [
+          "SW",
+          "W",
+          "NW"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "row": 503,
+      "column": 2009,
+      "heightM": 843,
+      "adjacentM": {
+        "N": 830,
+        "NE": 817,
+        "E": 828,
+        "SE": 829,
+        "S": 846,
+        "SW": 942,
+        "W": 896,
+        "NW": 916
+      },
+      "scenarios": {
+        "300": {
+          "state": "dry",
+          "different": []
+        },
+        "310": {
+          "state": "dry",
+          "different": [
+            "N",
+            "NE",
+            "E",
+            "SE"
+          ]
+        },
+        "320": {
+          "state": "wet",
+          "different": [
+            "SW",
+            "W",
+            "NW"
+          ]
+        }
+      },
+      "outsideStrip": [
+        "N",
+        "NE",
+        "NW"
+      ]
+    },
+    {
+      "window": "V151-323",
+      "latDeg": 1.494140625,
+      "lonEastDeg": 173.408203125,
+      "fromGELm": 300,
+      "toGELm": 310,
+      "profile": {
+        "wet": [
+          "E",
+          "SE",
+          "S"
+        ],
+        "dry": [
+          "SW",
+          "W"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "full": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "S",
+          "NW"
+        ],
+        "dry": [
+          "SW",
+          "W"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "row": 503,
+      "column": 2010,
+      "heightM": 828,
+      "adjacentM": {
+        "N": 817,
+        "NE": 782,
+        "E": 798,
+        "SE": 799,
+        "S": 829,
+        "SW": 846,
+        "W": 843,
+        "NW": 830
+      },
+      "scenarios": {
+        "300": {
+          "state": "dry",
+          "different": [
+            "NE",
+            "E",
+            "SE"
+          ]
+        },
+        "310": {
+          "state": "wet",
+          "different": [
+            "SW",
+            "W"
+          ]
+        },
+        "320": {
+          "state": "wet",
+          "different": []
+        }
+      },
+      "outsideStrip": [
+        "N",
+        "NE",
+        "NW"
+      ]
+    },
+    {
+      "window": "V151-323",
+      "latDeg": 1.318359375,
+      "lonEastDeg": 173.232421875,
+      "fromGELm": 310,
+      "toGELm": 320,
+      "profile": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "SE"
+        ],
+        "dry": [
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "full": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "SE"
+        ],
+        "dry": [
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "row": 504,
+      "column": 2009,
+      "heightM": 846,
+      "adjacentM": {
+        "N": 843,
+        "NE": 828,
+        "E": 829,
+        "SE": 849,
+        "S": 897,
+        "SW": 1013,
+        "W": 942,
+        "NW": 896
+      },
+      "scenarios": {
+        "300": {
+          "state": "dry",
+          "different": []
+        },
+        "310": {
+          "state": "dry",
+          "different": [
+            "NE",
+            "E"
+          ]
+        },
+        "320": {
+          "state": "wet",
+          "different": [
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        }
+      },
+      "outsideStrip": []
+    },
+    {
+      "window": "V151-323",
+      "latDeg": 1.318359375,
+      "lonEastDeg": 173.408203125,
+      "fromGELm": 300,
+      "toGELm": 310,
+      "profile": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "SE"
+        ],
+        "dry": [
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "full": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "SE"
+        ],
+        "dry": [
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "row": 504,
+      "column": 2010,
+      "heightM": 829,
+      "adjacentM": {
+        "N": 828,
+        "NE": 798,
+        "E": 799,
+        "SE": 822,
+        "S": 849,
+        "SW": 897,
+        "W": 846,
+        "NW": 843
+      },
+      "scenarios": {
+        "300": {
+          "state": "dry",
+          "different": [
+            "NE",
+            "E"
+          ]
+        },
+        "310": {
+          "state": "wet",
+          "different": [
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        "320": {
+          "state": "wet",
+          "different": [
+            "SW"
+          ]
+        }
+      },
+      "outsideStrip": []
+    },
+    {
+      "window": "V151-324",
+      "latDeg": 1.318359375,
+      "lonEastDeg": 174.462890625,
+      "fromGELm": 300,
+      "toGELm": 310,
+      "profile": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "NW"
+        ],
+        "dry": [
+          "S",
+          "SW",
+          "W"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "full": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "NW"
+        ],
+        "dry": [
+          "S",
+          "SW",
+          "W"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "row": 504,
+      "column": 2016,
+      "heightM": 818,
+      "adjacentM": {
+        "N": 767,
+        "NE": 651,
+        "E": 752,
+        "SE": 829,
+        "S": 963,
+        "SW": 990,
+        "W": 880,
+        "NW": 792
+      },
+      "scenarios": {
+        "300": {
+          "state": "dry",
+          "different": [
+            "N",
+            "NE",
+            "E",
+            "NW"
+          ]
+        },
+        "310": {
+          "state": "wet",
+          "different": [
+            "S",
+            "SW",
+            "W"
+          ]
+        },
+        "320": {
+          "state": "wet",
+          "different": [
+            "S",
+            "SW",
+            "W"
+          ]
+        }
+      },
+      "outsideStrip": []
+    },
+    {
+      "window": "V151-321",
+      "latDeg": 1.142578125,
+      "lonEastDeg": 170.419921875,
+      "fromGELm": 310,
+      "toGELm": 320,
+      "profile": {
+        "wet": [],
+        "dry": [
+          "N",
+          "NE",
+          "E",
+          "W",
+          "NW"
+        ],
+        "missing": [],
+        "isolated": true
+      },
+      "full": {
+        "wet": [
+          "S"
+        ],
+        "dry": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "row": 505,
+      "column": 1993,
+      "heightM": 844,
+      "adjacentM": {
+        "N": 1448,
+        "NE": 1616,
+        "E": 1708,
+        "SE": 1338,
+        "S": 309,
+        "SW": 1149,
+        "W": 1080,
+        "NW": 1402
+      },
+      "scenarios": {
+        "300": {
+          "state": "dry",
+          "different": [
+            "S"
+          ]
+        },
+        "310": {
+          "state": "dry",
+          "different": [
+            "S"
+          ]
+        },
+        "320": {
+          "state": "wet",
+          "different": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "SW",
+            "W",
+            "NW"
+          ]
+        }
+      },
+      "outsideStrip": [
+        "SE",
+        "S",
+        "SW"
+      ]
+    },
+    {
+      "window": "V151-323",
+      "latDeg": 1.142578125,
+      "lonEastDeg": 173.408203125,
+      "fromGELm": 310,
+      "toGELm": 320,
+      "profile": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "NW"
+        ],
+        "dry": [
+          "W"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "full": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "NW"
+        ],
+        "dry": [
+          "SE",
+          "S",
+          "SW",
+          "W"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "row": 505,
+      "column": 2010,
+      "heightM": 849,
+      "adjacentM": {
+        "N": 829,
+        "NE": 799,
+        "E": 822,
+        "SE": 866,
+        "S": 900,
+        "SW": 966,
+        "W": 897,
+        "NW": 846
+      },
+      "scenarios": {
+        "300": {
+          "state": "dry",
+          "different": [
+            "NE"
+          ]
+        },
+        "310": {
+          "state": "dry",
+          "different": [
+            "N",
+            "NE",
+            "E"
+          ]
+        },
+        "320": {
+          "state": "wet",
+          "different": [
+            "SE",
+            "S",
+            "SW",
+            "W"
+          ]
+        }
+      },
+      "outsideStrip": [
+        "SE",
+        "S",
+        "SW"
+      ]
+    },
+    {
+      "window": "V151-324",
+      "latDeg": 1.142578125,
+      "lonEastDeg": 173.583984375,
+      "fromGELm": 300,
+      "toGELm": 310,
+      "profile": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "NW"
+        ],
+        "dry": [
+          "W"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "full": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "NW"
+        ],
+        "dry": [
+          "S",
+          "SW",
+          "W"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "row": 505,
+      "column": 2011,
+      "heightM": 822,
+      "adjacentM": {
+        "N": 799,
+        "NE": 801,
+        "E": 809,
+        "SE": 829,
+        "S": 866,
+        "SW": 900,
+        "W": 849,
+        "NW": 829
+      },
+      "scenarios": {
+        "300": {
+          "state": "dry",
+          "different": [
+            "N",
+            "NE",
+            "E"
+          ]
+        },
+        "310": {
+          "state": "wet",
+          "different": [
+            "S",
+            "SW",
+            "W"
+          ]
+        },
+        "320": {
+          "state": "wet",
+          "different": [
+            "S",
+            "SW"
+          ]
+        }
+      },
+      "outsideStrip": [
+        "SE",
+        "S",
+        "SW"
+      ]
+    },
+    {
+      "window": "V151-324",
+      "latDeg": 1.142578125,
+      "lonEastDeg": 173.935546875,
+      "fromGELm": 310,
+      "toGELm": 320,
+      "profile": {
+        "wet": [
+          "W",
+          "NW"
+        ],
+        "dry": [
+          "N",
+          "NE",
+          "E"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "full": {
+        "wet": [
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "dry": [
+          "N",
+          "NE",
+          "E",
+          "SE"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "row": 505,
+      "column": 2013,
+      "heightM": 845,
+      "adjacentM": {
+        "N": 863,
+        "NE": 930,
+        "E": 934,
+        "SE": 893,
+        "S": 829,
+        "SW": 829,
+        "W": 809,
+        "NW": 801
+      },
+      "scenarios": {
+        "300": {
+          "state": "dry",
+          "different": [
+            "W",
+            "NW"
+          ]
+        },
+        "310": {
+          "state": "dry",
+          "different": [
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        "320": {
+          "state": "wet",
+          "different": [
+            "N",
+            "NE",
+            "E",
+            "SE"
+          ]
+        }
+      },
+      "outsideStrip": [
+        "SE",
+        "S",
+        "SW"
+      ]
+    },
+    {
+      "window": "V151-325",
+      "latDeg": 1.142578125,
+      "lonEastDeg": 174.638671875,
+      "fromGELm": 300,
+      "toGELm": 310,
+      "profile": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "NW"
+        ],
+        "dry": [
+          "W"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "full": {
+        "wet": [
+          "N",
+          "NE",
+          "E",
+          "SE",
+          "NW"
+        ],
+        "dry": [
+          "S",
+          "SW",
+          "W"
+        ],
+        "missing": [],
+        "isolated": false
+      },
+      "row": 505,
+      "column": 2017,
+      "heightM": 829,
+      "adjacentM": {
+        "N": 752,
+        "NE": 540,
+        "E": 646,
+        "SE": 646,
+        "S": 886,
+        "SW": 1048,
+        "W": 963,
+        "NW": 818
+      },
+      "scenarios": {
+        "300": {
+          "state": "dry",
+          "different": [
+            "N",
+            "NE",
+            "E",
+            "SE"
+          ]
+        },
+        "310": {
+          "state": "wet",
+          "different": [
+            "S",
+            "SW",
+            "W"
+          ]
+        },
+        "320": {
+          "state": "wet",
+          "different": [
+            "S",
+            "SW",
+            "W"
+          ]
+        }
+      },
+      "outsideStrip": [
+        "SE",
+        "S",
+        "SW"
+      ]
+    }
+  ],
+  "switchCounts": {
+    "300-310": {
+      "changes": 6,
+      "profile": {
+        "isolated": 0,
+        "incomplete": 0,
+        "missingNeighbours": 0
+      },
+      "full": {
+        "isolated": 0,
+        "incomplete": 0,
+        "missingNeighbours": 0
+      }
+    },
+    "310-320": {
+      "changes": 5,
+      "profile": {
+        "isolated": 1,
+        "incomplete": 0,
+        "missingNeighbours": 0
+      },
+      "full": {
+        "isolated": 0,
+        "incomplete": 0,
+        "missingNeighbours": 0
+      }
+    }
+  },
+  "exampleIndex": 6,
+  "limits": [
+    "Zero-based GTDR centres in [west,east) and (south,north]. No radar validity mask.",
+    "Counts use known centres without area weighting. Equality is dry. GEL zero has no surface.",
+    "The 71 positions (index \u00d7 10 m GEL) were already available in B187-296.",
+    "Switches are ordered by row and column. Compare neighbours at the end of each step.",
+    "Profile uses only directions inside the strip. Full uses all eight. Missing heights give null isolation. Missing neighbour counts are per switch.",
+    "Example is the first loss of apparent isolation, otherwise the first switch.",
+    "One hypothetical level on present relief, regardless of connectivity. Neither actual water nor a historical shoreline is established."
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "method": "planet-priority-v1",
+  "epoch": "8ebeed49bc341d4932e2356798ac260d6375090e8650dcf59d71e68d9d353bfc",
+  "slot": 0,
+  "workers": 1,
+  "reserved": false,
+  "action": "recommend",
+  "job": "B151-320",
+  "offset": 17,
+  "weightsPer20": {
+    "coast": 7,
+    "dry": 6,
+    "relief": 3,
+    "control": 4
+  },
+  "requested": 10,
+  "gtdrSha256": "b53b1560aa0f6b507612e0eaea4757d965e21fec13d5448dc48d228fff116fe0",
+  "scenariosSha256": "1bc90bab6a86a44a0dd52995378446893a0c79c3957143b376527c98b35ace5f",
+  "levelsM": {
+    "10": -245.98428255577147,
+    "100": 364.1841258147714,
+    "310": 832.3402658997894,
+    "500": 1121.695723189379,
+    "700": 1385.1654442108586
+  },
+  "available": 8696,
+  "withLegacyOverlap": 54,
+  "sectors": 48,
+  "sectorsStarted": 7,
+  "picks": [
+    {
+      "job": "B151-320",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.109342,
+      "dry": 0.041667,
+      "relief": 0.055556,
+      "sector": [
+        3,
+        7
+      ],
+      "centreDeg": [
+        1.371,
+        173.42151
+      ],
+      "legacyOverlap": false,
+      "group": "control",
+      "target": "control",
+      "sectorBefore": 0,
+      "sectorJobs": 199
+    },
+    {
+      "job": "B161-232",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.583333,
+      "sector": [
+        2,
+        5
+      ],
+      "centreDeg": [
+        -4.08303,
+        78.10088
+      ],
+      "legacyOverlap": false,
+      "group": "dry",
+      "target": "dry",
+      "sectorBefore": 0,
+      "sectorJobs": 176
+    },
+    {
+      "job": "B209-104",
+      "samples": 72,
+      "valid": 0.986111,
+      "coast": 0.20679,
+      "dry": 0.0,
+      "relief": 0.0,
+      "sector": [
+        1,
+        3
+      ],
+      "centreDeg": [
+        -30.2624,
+        -43.63206
+      ],
+      "legacyOverlap": false,
+      "group": "coast",
+      "target": "coast",
+      "sectorBefore": 0,
+      "sectorJobs": 178
+    },
+    {
+      "job": "B194-104",
+      "samples": 72,
+      "valid": 0.958333,
+      "coast": 0.206785,
+      "dry": 0.0,
+      "relief": 0.0,
+      "sector": [
+        1,
+        2
+      ],
+      "centreDeg": [
+        -22.08135,
+        -52.83574
+      ],
+      "legacyOverlap": false,
+      "group": "coast",
+      "target": "coast",
+      "sectorBefore": 0,
+      "sectorJobs": 177
+    },
+    {
+      "job": "B166-280",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.263889,
+      "sector": [
+        2,
+        6
+      ],
+      "centreDeg": [
+        -6.81005,
+        132.00777
+      ],
+      "legacyOverlap": false,
+      "group": "dry",
+      "target": "dry",
+      "sectorBefore": 0,
+      "sectorJobs": 175
+    },
+    {
+      "job": "B205-232",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.222222,
+      "sector": [
+        1,
+        6
+      ],
+      "centreDeg": [
+        -28.08079,
+        111.78807
+      ],
+      "legacyOverlap": false,
+      "group": "control",
+      "target": "control",
+      "sectorBefore": 0,
+      "sectorJobs": 178
+    },
+    {
+      "job": "B157-024",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.066493,
+      "dry": 0.25,
+      "relief": 0.902778,
+      "sector": [
+        2,
+        0
+      ],
+      "centreDeg": [
+        -1.90142,
+        -149.43751
+      ],
+      "legacyOverlap": false,
+      "group": "relief",
+      "target": "relief",
+      "sectorBefore": 0,
+      "sectorJobs": 175
+    },
+    {
+      "job": "B137-040",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.204003,
+      "dry": 0.0,
+      "relief": 0.194444,
+      "sector": [
+        3,
+        1
+      ],
+      "centreDeg": [
+        9.00665,
+        -131.41078
+      ],
+      "legacyOverlap": false,
+      "group": "coast",
+      "target": "coast",
+      "sectorBefore": 0,
+      "sectorJobs": 180
+    },
+    {
+      "job": "B141-016",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.347222,
+      "sector": [
+        3,
+        0
+      ],
+      "centreDeg": [
+        6.82504,
+        -158.02761
+      ],
+      "legacyOverlap": false,
+      "group": "dry",
+      "target": "dry",
+      "sectorBefore": 0,
+      "sectorJobs": 180
+    },
+    {
+      "job": "B158-040",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.198933,
+      "dry": 0.083333,
+      "relief": 0.097222,
+      "sector": [
+        2,
+        1
+      ],
+      "centreDeg": [
+        -2.44682,
+        -131.97323
+      ],
+      "legacyOverlap": false,
+      "group": "coast",
+      "target": "coast",
+      "sectorBefore": 0,
+      "sectorJobs": 175
+    }
+  ],
+  "run": "python -m tools.survey work --id B151-320 --download --jobs 2"
+}

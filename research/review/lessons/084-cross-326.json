@@ -1,0 +1,10 @@
+{
+  "id": "084-cross-326",
+  "window": "V151-326",
+  "channel": "directions",
+  "source": "research/review/runs/B151-320-3361b4008074b2fa.json",
+  "control": "research/survey/B151-320-distance.json",
+  "note": "Zwei Felder in V151-326 teilen 280 von 384 Spalten und zeigen denselben hellen Knick. Die jeweils eigenen Richtungen bestehen neun Ausschnitte. Wechselseitig übertragen bleibt in jeder Richtung nur einer von neun.",
+  "limit": "Dieser Vergleich entstand nach der Sichtung. Die übrigen sechs Übertragungen unter den vier Paaren ergaben null von neun. Gemeinsame Bildteile liefern keine unabhängige Bestätigung.",
+  "nextTest": "Vor dem nächsten Lauf Richtungen und Abstände aller lokal ausgewählten Feldpaare einer Ansicht wechselseitig übertragen und getrennt nach ihrem Überlappungsanteil melden."
+}

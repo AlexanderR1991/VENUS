@@ -8,6 +8,8 @@ Könnten wir auf einem fremden Planeten die Form von Gizeh erkennen? Wir suchen 
 
 Jede geprüfte Blickrichtung hat eine Vorschau. Die Farbe zeigt die höchste Prüfpriorität in diesem Bild. Pro Ort kann es mehrere Messungen und zwei Blickrichtungen geben. Ein zweites Urteil zur gleichen Aufnahme vergrößert die gescannte Fläche nicht.
 
+[**Gizeh erkunden**](https://alexanderr1991.github.io/GIZA/) führt zur eigenständigen Karte. Das [GIZA-Projekt](https://github.com/AlexanderR1991/GIZA) pflegt die Ägyptenstudien, das Ortsregister, mathematische Vergleiche und 3D-Modelle. VENUS behält die Messreihen und früheren Direktlinks zur Reproduktion der Radartests. Beide Projekte sind mit [Vera](https://alexanderr1991.github.io/Vera/de/) verbunden.
+
 ## Mit einer KI weitersuchen
 
 [**Zweiter Blick**](https://alexanderr1991.github.io/VENUS/aufnahmen.html#second-look) · [So fiel Maxwell A3 auf](research/review/second-look.md) · [Gegenproben im Bild](research/review/paired-reading.md) · [Stand für KI-Systeme](research/review/second-look.json)

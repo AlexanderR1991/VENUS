@@ -1,4 +1,4 @@
-import {shelves} from "./guide.js?v=f05306c0";
+import {shelves} from "./guide.js?v=a10a5dee";
 
 const lang = document.documentElement.lang;
 const en = lang === "en";
@@ -8,7 +8,7 @@ const get = id => document.getElementById(id);
 // until the reader takes over. Never override history scroll restoration.
 function landAtChapter() {
   const target = get(location.hash.slice(1));
-  if (!target?.matches(".chapter, #blindtest, #register, #zuhause, #bildquellen, #radar, #sonne") ||
+  if (!target?.matches(".chapter, #blindtest, #register, #zuhause, #bildquellen, #radar, #sonne, #hypothese, #giza-entry") ||
       performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
   const controller = new AbortController();
   const observer = new ResizeObserver(() => {
@@ -66,7 +66,7 @@ new ResizeObserver(() => {
   }
 }).observe(sky);
 
-const chapters = Array.from(document.querySelectorAll(".spine a"),link =>
+const chapters = Array.from(document.querySelectorAll('.spine a[href^="#"]'),link =>
   [link,document.querySelector(link.hash)]);
 function track() {
   const current = chapters.filter(([,element]) =>

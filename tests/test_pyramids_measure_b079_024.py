@@ -84,7 +84,7 @@ def compress(plate):
     return out.getvalue()
 plates=sorted((folder/'second-look').rglob('*.png'))
 budget=2380000
-for j,b in enumerate(plates[8:15]):
+for j,b in enumerate(plates[15:22]):
     data=compress(b)
     if len(data)>budget:break
     budget-=len(data)

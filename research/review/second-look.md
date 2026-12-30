@@ -17,18 +17,20 @@ Bei einer Verschiebung von A3 um ein oder acht Pixel nach links beendete ein unz
 3. **Jedes 9/9 genauer ansehen.** Für jedes Paar werden im Gegenblick dieselben Abstände und Winkel am selben Ort geprüft. Die [Detailmessung](../../tools/direction_details.py) vergleicht 225 Quadrate von 48 × 48 Pixeln im Abstand von 24 Pixeln. Sie kombiniert die Abweichungen von Helligkeit, Streuung und mittlerer absoluter Nachbardifferenz vom jeweiligen Median, geteilt durch das Maximum aus 1 und 1,4826 × MAD. Für das höchste Ergebnis bleiben Ort und acht um 48 Pixel versetzte Vergleiche in beiden Blicken fest. Fehlende Werte sind `null`. Eine 0 ist eine Messung. Das markierte Detail kann abseits der regelmäßigen Streifen liegen.
 4. **Ohne Formvorgabe suchen.** Unabhängig vom Richtungstest erhält jede geeignete Ansicht einen Texturvergleich. 15 [Merkmale](../../tools/visual_features.py) beschreiben unter anderem Helligkeit, Kanten und deren Orientierung. Als Skala dient die Standardabweichung über die 56 Ausgangsfelder. Von den Vergleichsnachbarn wird die eigene Kennung ausgeschlossen. Je Ansicht wird das Feld mit dem größten euklidischen Abstand zum fünftnächsten Vergleichsfeld als `unusual` gespeichert und ebenso im Detail geprüft. Das setzt keine Auffälligkeitsschwelle voraus. Die kleine Vergleichsgruppe ist keine repräsentative Stichprobe der Venus.
 
-## Nachprüfung bis einschließlich B193-104
+## Nachprüfung bis einschließlich B186-024
 
-Die 31 Rasterpakete und der historische Bestand umfassen 340 Fenster mit 486 Ansichten. Die zwei Prüfläufe je Paket lieferten identische Belege. 9.183 von 10.508 Feldpositionen waren auswertbar, davon 3.364 im alten Raster. 20 teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts, V078-197 bis V078-202 links, V233-136 bis V233-139 rechts, V205-232 bis V205-239 links und V180-052 links. Für die anderen 466 Ansichten liegt jeweils ein Texturvergleich vor.
+Die 32 Rasterpakete und der historische Bestand umfassen 348 Fenster mit 502 Ansichten. Die zwei Prüfläufe je Paket lieferten identische Belege. 9.481 von 10.858 Feldpositionen waren auswertbar, davon 3.476 im alten Raster. 20 teilweise abgedeckte Ansichten erlaubten kein vollständiges Prüffeld. Das betrifft V078-170 rechts, V078-197 bis V078-202 links, V233-136 bis V233-139 rechts, V205-232 bis V205-239 links und V180-052 links. Für die anderen 482 Ansichten liegt jeweils ein Texturvergleich vor.
 
 | Messung | Anzahl |
 | --- | ---: |
-| Stabile Richtungspaare im bisherigen Verfahren | 181 |
-| Durch Vorfiltern im selben Raster hinzugekommen | 126 |
-| An versetzten Positionen hinzugekommen | 525 |
-| Zusammen | 832 |
-| Davon ohne gültigen Gegenblick am selben Ort | 396 |
-| Davon mit 9/9 und beiden Gesamtfiltern auch im Gegenblick | 32 |
+| Stabile Richtungspaare im bisherigen Verfahren | 184 |
+| Durch Vorfiltern im selben Raster hinzugekommen | 131 |
+| An versetzten Positionen hinzugekommen | 540 |
+| Zusammen | 855 |
+| Davon ohne gültigen Gegenblick am selben Ort | 402 |
+| Davon mit 9/9 und beiden Gesamtfiltern auch im Gegenblick | 37 |
+
+In [B186-024](../survey/B186-024.md) treffen 39 Tafeln 35 verschiedene [Detailquadrate](../survey/B186-024-focus.json). Von 23 stabilen Richtungspaaren halten fünf im Gegenblick beiden Ganzfeldprüfungen und allen neun Verschiebungen stand. Drei liegen in überlappenden Feldern von V186-026. Dort kreuzt eine schräge Doppellinie flache gebogene Bänder. Die Zahl der Tests übersteigt deshalb die Zahl räumlich getrennter Stellen.
 
 Im [nördlichen Anschluss B193-104](../survey/B193-104-focus.json) betreffen 22 Tafeln 21 Detailquadrate. In V193-108 wählen Richtungs- und Texturtest dieselbe geknickte Linie. In [V193-107](../survey/B193-104.md) liegen beide anonymen Lesemarken in dem Quadrat um (408, 360). Für alle 14 stabilen Richtungspaare fehlt die Gegenansicht.
 

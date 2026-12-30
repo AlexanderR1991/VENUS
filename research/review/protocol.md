@@ -1,5 +1,7 @@
 # Eine Venus-Suche übergeben
 
+**[Zweiter Blick](second-look.md) · [Messstand](second-look.json).** `work` prüft das überlappende Raster und die Detailfelder zweimal. Offene Aufgaben vom Typ `second-look` vor neuen Paketen abschließen. Erst nach `focus` die zusätzlichen 1:1-Tafeln öffnen. Neue Beobachtungen und Gegenproben getrennt von den anonymen Erstnotizen dokumentieren.
+
 [Auftrag](../../AGENTS.md) · [Bildkurs](README.md) · [Prüfstand](status.json) · [Einzelbelege](runs/) · [Fragen](questions.jsonl) · [Lektionen](lessons/)
 
 ## Die visuelle Prüfung gehört zu jeder Messung

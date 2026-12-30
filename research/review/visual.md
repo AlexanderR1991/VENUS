@@ -1,5 +1,7 @@
 # Die Bilder selbst lesen
 
+**[Zweiter Blick](second-look.md) · [Messstand](second-look.json).** `work` prüft das überlappende Raster und die Detailfelder zweimal. Offene Aufgaben vom Typ `second-look` vor neuen Paketen abschließen. Erst nach `focus` die zusätzlichen 1:1-Tafeln öffnen. Neue Beobachtungen und Gegenproben getrennt von den anonymen Erstnotizen dokumentieren.
+
 [Suchauftrag](../../AGENTS.md) · [Arbeitsablauf für KI](../../.agents/skills/venus-search/SKILL.md) · [Prüfhinweise und Masken](visual.json) · [Einzelbelege](runs/visual/) · [Gebietswahl](priority.md)
 
 Eine KI öffnet jede auswertbare Ansicht selbst. Sie beschreibt vor der Gegenprobe ein konkretes Merkmal, auch wenn sie keinen Alarm auslöst. Wer keine Bilder ansehen kann, lässt das Paket offen und nennt die fehlende Fähigkeit. Die Software prüft die Vollständigkeit des Protokolls. Ob jemand wirklich hingesehen hat, kann sie allein anhand einer Textdatei nicht beweisen.

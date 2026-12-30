@@ -36,6 +36,12 @@
     "protocol": "research/review/protocol.md",
     "examples": "research/review/README.md"
   },
+  "secondLook": {
+    "status": "research/review/second-look.json",
+    "epoch": "3b7d149fb4637e649c42357925daa56e0c5bc43e0c12883d5c4fffff1938b18a",
+    "protocol": "research/review/second-look.md",
+    "required": true
+  },
   "priority": {
     "status": "site/media/radar/priorities.json",
     "protocol": "research/review/colours.md",
@@ -45,6 +51,7 @@
     "stage": "python -m tools.survey stage",
     "pending": "python -m tools.atlas_priority --pending",
     "replay": "python -m tools.survey review --all --check --jobs 2",
+    "secondLook": "python -m tools.second_look --all --check --jobs 2",
     "status": "python -m tools.survey status",
     "view": "python -m tools.survey show --id A19",
     "next": "python -m tools.survey next",
@@ -236,6 +243,8 @@
       ],
       "reviewEpoch": "3361b4008074b2facb30072c3f5c57ddfa1c616cd9ed5ff925f79f3d5e9a4d68",
       "rules": "AGENTS.md",
+      "secondLookEpoch": "3b7d149fb4637e649c42357925daa56e0c5bc43e0c12883d5c4fffff1938b18a",
+      "detailGuide": "research/review/second-look.md",
       "visualEpoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
       "prepare": "python -m tools.visual_review prepare --id B079-016",
       "run": "python -m tools.survey work --id B079-016 --download --jobs 2",

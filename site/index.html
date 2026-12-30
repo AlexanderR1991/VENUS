@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="blind.css">
 <link rel="stylesheet" href="research-desk.css?v=aea7af04">
 <link rel="stylesheet" href="solar.css">
-<link rel="stylesheet" href="expedition.css?v=56cd7e07">
+<link rel="stylesheet" href="expedition.css?v=d1ed8853">
 <script type="module" src="giza-scale.js"></script>
 <script defer src="blind.js"></script>
 <script>
@@ -45,11 +45,13 @@
 <script defer src="planet-research.js?v=fcfd9671"></script>
 <script defer src="planet-atlas.js?v=de1e8a60"></script>
 <script defer src="atlas-view.js?v=9ebf2f64"></script>
+<script defer src="maxwell.js?v=6e415574"></script>
 <script defer src="planet.js?v=1bbede50"></script>
-<script type="module" src="expedition.js?v=12f22bb6"></script>
+<script type="module" src="expedition.js?v=6fb95039"></script>
 <script type="module" src="book.js?v=4e63b63d"></script>
 <script type="module" src="research-desk.js?v=e056e06d"></script>
 <script type="module" src="tellus.js"></script>
+<link rel="stylesheet" href="maxwell.css?v=4bcd3e38">
 </head>
 <body class="book" id="atlas">
 <a class="skip" href="#aufbruch">Direkt zur Geschichte</a>
@@ -90,8 +92,19 @@
         <span class="film-label"><b>Gizeh</b><span>SIR-C · Radar</span><i aria-hidden="true">⤢</i></span>
       </a>
       <a class="exposure" href="media/a3.jpg" data-plate="mons">
-        <span class="film mons"><img fetchpriority="high" src="media/a3.jpg" width="1410" height="785" alt="Ein roter Kreis markiert die fragliche Form bei Maxwell Montes auf der Venus (A3)"><svg viewBox="0 0 384 384" aria-hidden="true"><ellipse cx="244" cy="211" rx="55" ry="53" fill="none" stroke="#461615" stroke-width="4"/><ellipse cx="244" cy="211" rx="55" ry="53" fill="none" stroke="#ff514c" stroke-width="2.8"/></svg></span>
-        <span class="film-label"><b>Venus</b><span>Magellan · A3</span><i aria-hidden="true">⤢</i></span>
+        <span class="film mons" title="Geschätzte Strecke im Radarbild. Ob es ein Radarschatten ist, bleibt offen.">
+          <img fetchpriority="high" src="media/a3.jpg" width="1410" height="785" alt="Maxwell Montes A3. Der rote Kreis markiert einen dunklen Streifen. Seine rechte Kante misst im Radarbild etwa 3,3 km.">
+          <svg viewBox="0 0 384 384" aria-hidden="true">
+            <ellipse cx="244" cy="211" rx="55" ry="53" fill="none" stroke="#461615" stroke-width="4"/>
+            <ellipse cx="244" cy="211" rx="55" ry="53" fill="none" stroke="#ff514c" stroke-width="2.8"/>
+            <g class="edge-span">
+              <path d="M242 114L247.5 189.17L261.5 231.17M237.5 192.5l13.5-4.5M251.5 234.5l13.5-4.5"/>
+              <circle cx="237.5" cy="192.5" r="1.7"/><circle cx="251.5" cy="234.5" r="1.7"/>
+            </g>
+          </svg>
+          <span class="edge-length" aria-hidden="true">≈ 3,3 km</span>
+        </span>
+        <span class="film-label"><b>Venus</b><span>A3 · Muster erkunden</span><i aria-hidden="true">⤢</i></span>
       </a>
     </div>
     <figcaption>Die ersten beiden Bilder zeigen dieselben drei Pyramiden. Würden wir sie auch auf der Venus erkennen? Bisher ist dort kein Bauwerk nachgewiesen. <a href="#bildquellen">Bildquellen ↓</a></figcaption>
@@ -132,6 +145,10 @@
               <a href="aufnahmen.html">
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>
                 Alle Aufnahmen <span id="gallery-count"></span>
+              </a>
+              <a href="aufnahmen.html#second-look">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="11" height="11" rx="1"/><rect x="7" y="7" width="11" height="11" rx="1"/></svg>
+                Zweiter Blick
               </a>
             </div>
           </div>
@@ -602,7 +619,7 @@
       <summary>Bildquellen der Expedition</summary>
       <p><a href="https://www.flickr.com/photos/sentinelhub/51672229979/">The Great Pyramids of Giza, Egypt · Sentinel Hub · 03.11.2021 · True Color Script by Sabina Dolenc · © CNES (2021), Distribution AIRBUS DS [2021], contains Pleiades data processed by Sentinel Hub</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
       <p><a href="https://www.jpl.nasa.gov/images/pia01793-space-radar-image-of-giza-egypt-with-enlargement/">Giza · NASA/JPL · Endeavour · SIR-C/X-SAR · 19.04.1994 · PIA01793</a> · Ausschnitt einer Vergrößerung</p>
-      <p><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/PIA00149-A3.jpg">Maxwell Montes · Magellan · NASA/JPL · USGS · PIA00149-A3</a> · Ausschnitt und rote Markierung von VENUS</p>
+      <p><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/PIA00149-A3.jpg">Maxwell Montes · Magellan · NASA/JPL · USGS · PIA00149-A3</a> · Ausschnitt und rote Markierung von VENUS · <a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/maxwell-scale/README.md">Maßlinie und Messweg ↗</a></p>
       <p><a href="https://commons.wikimedia.org/wiki/File:The_Nile._Notes_for_travellers_in_Egypt_(1893)_(14576716448).jpg">Horustempel · Edfu</a> · E. A. Wallis Budge · <i>The Nile</i> (1893) · Internet Archive Book Images · Keine bekannten Urheberrechtsbeschränkungen</p>
       <p><a href="https://commons.wikimedia.org/wiki/File:ST-TL072CDT-HD.jpg">Mikrochip · TL072</a> · ZeptoBars · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
       <p><a href="https://commons.wikimedia.org/wiki/File:Dendera_1999_02.jpg">Säulen · Dendera</a> · LBM1948 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>

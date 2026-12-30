@@ -1285,6 +1285,16 @@
       "note": "Bei den Winkeln 75° und 39° kostet die Änderung des ersten Abstands um 75 m in V079-007 A1 einen von neun Ausschnitten, in V079-015 A3 keinen. Tauscht man den zweiten Abstand zwischen den Orten, bleiben an beiden Orten 0 von 9 für beide ersten Abstände.",
       "limit": "Die beiden Felder sind nach der Suche gewählt. Die Abstände ändern sich um unterschiedliche Beträge (75 m und 1.725 m). Die Ausschnitte überlappen und es fehlt der Gegenblick.",
       "nextTest": "Zusätzlich zur festen Prüfung aus Lektion 041 in neuen Feldern beide Abstände getrennt um je einen Rasterschritt in beide Richtungen verschieben. Auch Felder ohne Treffer und beide Ganzfeldfilter ausweisen."
+    },
+    {
+      "id": "046-maxwell-filter",
+      "window": "PIA00149",
+      "channel": "directions",
+      "source": "research/review/runs/legacy-3361b4008074b2fa.json",
+      "control": "research/review/runs/second/legacy-3b7d149fb4637e64.json",
+      "note": "In Maxwell A3 genügen ein oder acht Pixel nach links, damit ein unzulässiger Spitzenwert die alte Auswahl beendet. Schließt man unzulässige Winkel und Abstände vor der Auswahl aus, bestehen 81° und 168° mit 4,950 und 4,800 km in beiden Fällen wieder 9/9. In B4 tritt ein anderes Paar hinzu.",
+      "limit": "Acht Pixel nach rechts liefert auch die neue Suche kein stabiles Paar. Die Abstände beschreiben Helligkeitswiederholungen im ganzen Feld. Für den markierten Ausschnitt fehlt der Gegenblick.",
+      "nextTest": "Bei neuen beidseitigen Paaren Winkel und Abstände einfrieren, dann beide Blicke auf denselben kleinen Verschiebungen prüfen und mit einer einzelnen parallelen Streifenschar vergleichen."
     }
   ],
   "visual": {

@@ -256,6 +256,16 @@ def process(action, job, rows, reader, download):
             publish_local(stamp, first)
         require(first.exists() and read(first) == stamp, 'first observations or inputs changed')
         if action == 'focus':
+            # Only expose scored detail plates after the unmarked observations are frozen.
+            from tools import second_look
+            from tools.second_scan import render
+            spec2 = second_look.method()
+            extra = read(second_look.path(job, spec2))
+            second_look.validate(extra, data, spec2)
+            details = folder/'second-look'/identity(spec2)[:16]
+            for old, new in zip(data['records'], extra['records'], strict=True):
+                render(old, new, details)
+            print('Second look boards:', details, flush=True)
             results = measure(rows, data, notes, folder)
             (folder/'diagnostics.json').write_text(json.dumps(results, ensure_ascii=False,
                                                   allow_nan=False, indent=2)+'\n', encoding='utf-8')

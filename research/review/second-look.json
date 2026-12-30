@@ -1,0 +1,99 @@
+{
+  "method": {
+    "schema": "venus-second-look-v1",
+    "review": "3361b4008074b2facb30072c3f5c57ddfa1c616cd9ed5ff925f79f3d5e9a4d68",
+    "inputs": {
+      "tools/second_scan.py": "74cd13febf6636b5ea0af455698eefb95400df5c0882e672c5e9117bed3946e1",
+      "tools/direction_details.py": "ea5804682c7e539c61dd295eb5c1d31c2c42cd892fe140b209dcf9b52924b7ea",
+      "tools/visual_features.py": "0e1996bda443c1d28452c34d955c455b3208570b3b16b9d615fd023f147ded81",
+      "atlas/registered.json": "615a5654b0c827ac490bf780e727a530002635aa0061c09f1acd7185fe6d1fe6"
+    }
+  },
+  "epoch": "3b7d149fb4637e649c42357925daa56e0c5bc43e0c12883d5c4fffff1938b18a",
+  "protocol": "research/review/second-look.md",
+  "summary": {
+    "windows": 188,
+    "views": 298,
+    "tested": 6420,
+    "valid": 5663,
+    "originalValid": 2063,
+    "stable": 548,
+    "baseline": 123,
+    "recovered": 74,
+    "offset": 351,
+    "missing": 181,
+    "bothNine": 31,
+    "bothFilters": 31,
+    "unusual": 291,
+    "extra": 425,
+    "addedAreaKm2": 0
+  },
+  "gallery": "site/media/radar/second-look.json",
+  "runs": [
+    {
+      "job": "legacy",
+      "source": "research/review/runs/second/legacy-3b7d149fb4637e64.json",
+      "digest": "4ff93969c936eddd7f16fae6f0690a52ce20fb35b482c573c3ce4907f571a9c4"
+    },
+    {
+      "job": "B078-168",
+      "source": "research/review/runs/second/B078-168-3b7d149fb4637e64.json",
+      "digest": "510a68c3757d4edb616d8f95e064c3d6a864fd4e647f63fe667f1aa3567ef954"
+    },
+    {
+      "job": "B078-176",
+      "source": "research/review/runs/second/B078-176-3b7d149fb4637e64.json",
+      "digest": "5910a35a17540eadcd83e21d3850d7f11e2961b01c3711d31c9df4e075fa28be"
+    },
+    {
+      "job": "B078-184",
+      "source": "research/review/runs/second/B078-184-3b7d149fb4637e64.json",
+      "digest": "2439701e44d31b90a63c039caa5480a670a32bedb25398d8c2d0c38daf2bcf59"
+    },
+    {
+      "job": "B078-192",
+      "source": "research/review/runs/second/B078-192-3b7d149fb4637e64.json",
+      "digest": "2547f895a335e4051aeff83d32249cfad06927098e03de82dae3d675bea0dd7c"
+    },
+    {
+      "job": "B078-200",
+      "source": "research/review/runs/second/B078-200-3b7d149fb4637e64.json",
+      "digest": "0ef364c3db3b0d93c38810bcaf6f867271071f74e1bd5416bd014aa5d7066465"
+    },
+    {
+      "job": "B078-208",
+      "source": "research/review/runs/second/B078-208-3b7d149fb4637e64.json",
+      "digest": "a32667a9ce1b90c9746b676b9df5a7882104d0a78364601154b27ed6b09240cc"
+    },
+    {
+      "job": "B078-216",
+      "source": "research/review/runs/second/B078-216-3b7d149fb4637e64.json",
+      "digest": "66dc9248ea095ddfb79515c422b63fea9815a086c6d38a2c25bfe47823ce8b67"
+    },
+    {
+      "job": "B078-224",
+      "source": "research/review/runs/second/B078-224-3b7d149fb4637e64.json",
+      "digest": "974dbd1f8025183a8596cbf2d137274227c747af2fdc10c58b04362925fe6b9b"
+    },
+    {
+      "job": "B078-232",
+      "source": "research/review/runs/second/B078-232-3b7d149fb4637e64.json",
+      "digest": "1c2a2123340d8b828359eb39e1abd12979fc1efb11a568ac1a64805fbd23ac55"
+    },
+    {
+      "job": "B078-240",
+      "source": "research/review/runs/second/B078-240-3b7d149fb4637e64.json",
+      "digest": "4d126597f49790565220366d06827f255914820bc0ce7a3fd0ec4c878c81c1f2"
+    },
+    {
+      "job": "B079-000",
+      "source": "research/review/runs/second/B079-000-3b7d149fb4637e64.json",
+      "digest": "694956bb34b49fef322fc79aa4716b3e0545a6ad61bc45044c014d5e332bdbba"
+    },
+    {
+      "job": "B079-008",
+      "source": "research/review/runs/second/B079-008-3b7d149fb4637e64.json",
+      "digest": "252163c364eacf038fc4937ae9c48d95eb74fc30600e9ac01ae77c78b0448ff7"
+    }
+  ]
+}

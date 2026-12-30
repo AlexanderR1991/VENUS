@@ -54,7 +54,15 @@
 .film{position:relative;display:block;overflow:hidden;background:#131e25}
 .film.light{aspect-ratio:2048/1350}
 .film.echo{aspect-ratio:284/207}
-.film.mons{aspect-ratio:1}
+.film.mons{aspect-ratio:1;container-type:inline-size}
+.mons .edge-span{fill:none;stroke:#ffedc5;filter:drop-shadow(0 1px 1px #000)}
+.mons .edge-span path{vector-effect:non-scaling-stroke;stroke-width:1;stroke-linecap:round}
+.mons .edge-span circle{fill:#ffedc5;stroke:#1d1814;stroke-width:.7}
+.mons .edge-length{
+  position:absolute;left:63%;top:29.7%;transform:translate(-50%,-50%);white-space:nowrap;
+  padding:.2em .42em;border-radius:.2em;background:#08121bd6;color:#ffedc5;
+  font:500 clamp(.61rem,4cqw,.96rem)/1.1 var(--mono)
+}
 .film img{position:absolute;height:auto;max-width:none}
 .film.echo img{width:352.113%;left:-3.52%;top:-6.77%}
 .film.mons img{width:244.791667%;left:-8.159722%;top:-28.125%}

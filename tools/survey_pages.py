@@ -61,8 +61,9 @@ def verify_live():
         time.sleep(delay)
         try:
             for name in ('media/radar/gallery.json', gallery['rows'][0]['image'],
+                         'expedition.css', 'expedition.js', 'maxwell.css', 'maxwell.js', 'VENUS-01.html',
                          'aufnahmen.html', 'images.html', 'verfahren.html', 'methods.html',
-                         'radar-guide.css', 'radar-gallery.js', 'radar-gallery.css',
+                         'radar-guide.css', 'radar-gallery.js', 'second-look.js', 'media/radar/second-look.json', 'radar-gallery.css',
                          'radar-methods.js', 'radar-methods.css', 'planet.js', 'planet.css',
                          'media/radar/priorities.json', 'planet-atlas.js',
                          'media/radar/context.json', 'media/radar/scan-progress.json',

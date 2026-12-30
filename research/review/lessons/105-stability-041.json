@@ -1,0 +1,10 @@
+{
+  "id": "105-stability-041",
+  "window": "V137-041",
+  "channel": "shapes",
+  "source": "research/review/runs/B137-040-3361b4008074b2fa.json",
+  "control": "research/survey/B137-040-scale.json",
+  "note": "Ein Standardvorschlag mit Wert 0,60 steigt in der Feinsuche auf 0,65344. Nur eine von 81 Varianten an einem einzigen Mittelpunkt erreicht 0,65. Die Regel verlangt mindestens drei Varianten an mindestens zwei Mittelpunkten. Die schrägen Rippen laufen durch das Prüffeld.",
+  "limit": "Die 1,725 km sind die Seitenlänge der Schablone. Die Feinsuche testet viele verwandte Varianten. Weder der Rechtsblick noch das Stereomosaik decken die Lage ab.",
+  "nextTest": "Bei allen überschwelligen Einzelvarianten die Zahl der erfolgreichen Mittelpunkte und den Abstand zum zweitbesten Mittelpunkt vor dem Öffnen der Bildausschnitte festhalten. Quellen mit anderem Blickwinkel am festen Ort prüfen."
+}

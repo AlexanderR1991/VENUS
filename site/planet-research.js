@@ -332,6 +332,22 @@ function researchRecords(data, lang, images, hydro) {
           a.append(image);
           box.append(a);
         }
+        if (id === "V137-041") {
+          const panel = node("div", "", "control-template");
+          const link = southernImage("041", 600, 300, t(
+            "Links ein 22,5 km breites Radarbild mit schrägen Rippen. Rechts die 4,5 km breite Mitte derselben Aufnahme.",
+            "A 22.5 km radar view of oblique ridges on the left. The right panel enlarges 4.5 km of the same image."), "B137-040");
+          panel.append(node("strong", t("Wie stabil ist das Quadrat?", "How stable is the square?")),
+            node("p", t("Nur eine von 81 Varianten erreicht 0,65. Für eine Meldung braucht die Feinsuche drei Varianten an mindestens zwei Mittelpunkten. Der höchste Wert liegt bei 0,65344.",
+              "Only one of 81 trials reaches 0.65. The refined search requires three trials at two or more centres. The highest score is 0.65344.")), link);
+          sampleOverlay(panel, link, t("Schablone zeigen", "Show template"),
+            [[150.08,150.92,23,16.682],[450.4,149.6,115,16.682]]);
+          panel.append(node("p", t("Rechts siehst du dieselbe Stelle fünffach vergrößert. Die Schablone hat 1,725 km Seitenlänge. Die hellen Rippen laufen weiter. Gegenblick und Stereodaten fehlen.",
+            "The right panel shows the same spot at 5× magnification. The template is 1.725 km wide. Bright ridges continue beyond it. Opposite and stereo coverage are missing."), "quiet"),
+            links(["survey/B137-040-scale.json", t("Alle 81 Varianten", "All 81 trials")],
+              ["survey/B137-040.md", t("Bericht zur Formprüfung", "Shape report (German)")]));
+          box.append(panel);
+        }
         if (id === "V161-232" && joint) {
           highlandPair(box, "232-Right-joint", [24.5,202.5,23,58.588],
             t("Das stärkste Paar der Standardsuche", "Strongest pair in the standard search"),
@@ -1630,6 +1646,7 @@ function researchRecords(data, lang, images, hydro) {
       row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : "",
       row.source.includes("/B161-232-") ? t("B161-232 Hochland Messfelder", "B161-232 highlands test areas") : "",
       row.source.includes("/B180-048-") ? t("B180-048 Kontrollgebiet Wasser Land", "B180-048 control area water land") : "",
+      row.source.includes("/B137-040-") ? t("B137-040 Punktreihen und Rippen", "B137-040 dot patterns and ridges") : "",
       row.source.includes("/B195-104-") ? t("B195-104 Südlicher Anschluss", "B195-104 southern extension") : "",
       row.source.includes("/B194-104-") ? t("B194-104 Modellküste Wasser Land", "B194-104 model coast water land") : "",
       row.source.includes("/B151-320-") ? t("B151-320 Äquator Wasser Land Rand", "B151-320 equator water land edge") : "",
@@ -1772,6 +1789,13 @@ function researchRecords(data, lang, images, hydro) {
         ringDetail(box, row, smallRings[row.id]);
         refs.push(["survey/B079-008-rims.json", t("Mittelwert und Median", "Mean and median")]);
       }
+      if (row.source === "review/runs/visual/B137-040-eb38a0bf35b6cd13.json") {
+        refs.push(["survey/B137-040.md", t("Bericht zur Formprüfung", "Shape report (German)")],
+          ["survey/B137-040-marks.json", t("Abstände zum Feinmaximum", "Distances to the local maximum")],
+          ["survey/B137-040-readings.json", t("Vergleich beider Lesungen", "Both readings")],
+          ["survey/B137-040-cross.json", t("Übertragung der Richtungen", "Direction transfers")],
+          ["survey/B137-040-parallel.json", t("Punktreihen und Nachbarlinien", "Dot patterns and adjacent lines")]);
+      }
       if (row.source === "review/runs/visual/B161-232-eb38a0bf35b6cd13.json") {
         refs.push(["survey/B161-232.md", t("Bericht zum Hochland", "Highland report (German)")],
           ["survey/B161-232-readings.json", t("Beide Bildlesungen", "Both readings")],
@@ -1844,9 +1868,10 @@ function researchRecords(data, lang, images, hydro) {
           refs.push(["survey/B195-104-rim.svg", t("Beide Bilder zusammen", "See both images together")]);
         }
       }
-      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B209-104|B151-320|B194-104|B161-232|B180-048|B195-104)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
+      const patchBatch = /^review\/runs\/visual\/(B079-(?:016|024)|B219-160|B233-136|B187-296|B205-232|B209-104|B151-320|B194-104|B161-232|B180-048|B195-104|B137-040)-eb38a0bf35b6cd13\.json$/.exec(row.source)?.[1];
       if (patchBatch) {
         const patches = {
+          "bb89ca80": "768.192", "054574f5": "0.384", "adc914c2": "768.0", "2815c75f": "0.0",
           "2a0f36ca": "576.0",
           "45b4e4e4": "768.0",
           "5d7124e3": "384.0",

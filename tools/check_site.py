@@ -259,7 +259,7 @@ def check_gallery(p, w, lang):
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
-    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296", "B151-320", "B194-104", "B161-232", "B180-048"):
+    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296", "B151-320", "B194-104", "B161-232", "B180-048", "B137-040"):
         second = read(Path(f"research/survey/{batch}-second.json"))
         for rec in second["records"]:
             for note in rec["views"].values():
@@ -1275,7 +1275,7 @@ def check_visual(p, w, de):
                 expect(panel).to_contain_text("Datenlücke" if de else "data gap")
                 assert gap["window"] == row["window"] and gap["look"] == row["look"]
             assert p.evaluate("document.documentElement.scrollWidth") <= w
-        if batch in ("B205-232", "B209-104", "B161-232"):
+        if batch in ("B205-232", "B209-104", "B161-232", "B137-040"):
             for suffix in (".md","-marks.json"):
                 expect(panel.locator(f'a[href$="/survey/{batch}{suffix}"]')).to_have_count(1)
             patches = [r for r in details["items"] if (r["id"],r["look"],r["kind"]) ==
@@ -1729,6 +1729,27 @@ def check_expedition(p,w,de):
         offsets = (0, 300) if batch in ("B233-136","B187-296","B151-320") else (0,)
         check_samples(panel, [(best["x"]-u+dx, best["y"]-v) for dx in offsets], best["side_px"], best["deg"])
         assert p.evaluate("document.documentElement.scrollWidth") <= w
+    p.locator("#open-filters").click()
+    key = "pyramid:V137-041"
+    p.locator("#atlas-search").fill(key)
+    p.locator(f'.atlas-result[data-key="{key}"] button').click()
+    panel = p.locator("#research-panel .control-template")
+    image = panel.locator("img")
+    expect(image).to_have_attribute("src", "media/radar/B137-040-041.svg")
+    assert image.evaluate("async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}") == [600,300]
+    switch = panel.locator(".radar-tools button")
+    layer = panel.locator(".stereo-window svg")
+    expect(layer).to_be_hidden()
+    switch.click()
+    expect(layer).to_be_visible()
+    pose = read(Path("research/survey/B137-040-refine.json"))["strongest"]["selected"]
+    x, y, d, a = pose[:4]
+    x, y = x-370+.5, y-241+.5
+    check_rectangles(layer, [(x,y,d,d,a), (300+5*(x-120),5*(y-121),5*d,5*d,a)])
+    switch.click()
+    expect(layer).to_be_hidden()
+    expect(panel.locator('a[href$="/survey/B137-040-scale.json"]')).to_have_count(1)
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     p.locator("#open-filters").click()
     key = "pyramid:V180-052"
     p.locator("#atlas-search").fill(key)

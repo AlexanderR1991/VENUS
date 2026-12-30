@@ -1780,5 +1780,57 @@
       "en": "Count bright patches in equal sectors inside and outside the rim. Do they cluster along the curved margin?"
     },
     "input": "cfbd24b933a578e7678edfa11ec17970059defa080aafd9a38640958fbcc62ce"
+  },
+  "visual:054574f5": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Ein kleiner runder Saum sitzt in einer größeren, unregelmäßig hellen Fläche. Ein schräger Bruch kreuzt ihren Rand. Ein Krater oder eine vulkanische Senke mit rauem Umfeld kommt infrage. Die Form allein entscheidet das nicht.",
+      "en": "A small circular rim sits in a larger irregular bright patch. An oblique fracture crosses its edge. A crater or volcanic depression with rough surroundings could account for it. Shape alone is inconclusive."
+    },
+    "test": {
+      "de": "Den Innenring in Winkelsektoren prüfen und den schrägen Zug auf beiden Seiten des Ovals weiterverfolgen. Bleibt ein vom Bruch unabhängiger Rand?",
+      "en": "Trace the inner ring by angular sector and follow the oblique line beyond both sides of the oval. Does a rim persist independently of the fracture?"
+    },
+    "input": "47331be9334e4d9e6b3f2c363cdba297ba4a9a53259ef87d9c0ee011a5dd10cd"
+  },
+  "visual:2815c75f": {
+    "geology": "against",
+    "place": "against",
+    "geo": {
+      "de": "Die vermeintliche Spitze entsteht, wo mehrere parallele helle Rippen unterschiedlich weit reichen. Der linke Zug läuft über die Basis hinaus. Die querende Linie und das Bündel schließen keine gemeinsame Fläche ein.",
+      "en": "Parallel bright ridges of unequal length create the apparent tip. The left ridge continues past the base. The crossing line and the bundle do not enclose a shared area."
+    },
+    "test": {
+      "de": "Die Rippenenden quer zum Bündel vergleichen und zwischen den Enden nach einer durchgehenden Kante suchen. Den hellen Haken weiter südlich getrennt prüfen.",
+      "en": "Compare ridge tips across the bundle and check for a continuous edge between them. Test the bright hook farther south separately."
+    },
+    "input": "971c022dcaae42c4b0c4b611c18da38b338133637b47bccc1a495402a2df1250"
+  },
+  "visual:adc914c2": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Eine gerade Helligkeitsstufe geht in einen flachen unregelmäßigen Vorsprung über. Die Datenmaske ist vollständig. Eine Mosaiknaht und ein Wechsel der Oberflächenrauheit bleiben plausible Erklärungen.",
+      "en": "A straight brightness step fades into a shallow irregular projection. The data mask is complete. A mosaic seam and a change in surface roughness are both plausible."
+    },
+    "test": {
+      "de": "Mehrere Querprofile neben den dünnen Rippen vergleichen. Folgt die Stufe einer Streifengrenze oder dem Verlauf der Oberfläche?",
+      "en": "Compare several profiles across the step away from the narrow ridges. Does it follow a strip boundary or the terrain?"
+    },
+    "input": "0fc7dab2783468e391f0250fd94c0f2815ec4bfbef4a2d751b13e7ebb6081ce3"
+  },
+  "visual:bb89ca80": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die scheinbaren Sprossen setzen sich über den Rand des schmalen Bündels fort. Die steilen Flanken knicken versetzt ab. Sich kreuzende Bruchzüge erklären die Winkel und die wechselnden Abstände.",
+      "en": "The apparent rungs continue past the narrow bundle. The steep flanks bend at different positions. Intersecting fracture sets explain the angles and changing spacing."
+    },
+    "test": {
+      "de": "Die beiden Flanken unabhängig verfolgen. Enden die Querrippen an ihnen oder setzen sie sich mit gleichen Richtungen außerhalb fort?",
+      "en": "Trace the two flanks independently. Do the transverse ridges stop at them or continue outside with the same directions?"
+    },
+    "input": "c3edfdf67766a71693752b22156f02dda93b42f678d6df210b58606f06dbe1bb"
   }
 }

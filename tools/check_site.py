@@ -1125,6 +1125,55 @@ def check_chain_153(panel, code):
     expect(layer).to_be_hidden()
 
 
+def check_ridge_151(page, panel):
+    data = read(Path("research/survey/B151-240-water.json"))
+    comparison = read(Path("research/survey/B151-320-water.json"))
+    for suffix in (".md", "-water.json", "-rows.json", "-bridge.json"):
+        expect(panel.locator(f'a[href$="/survey/B151-240{suffix}"]')).to_have_count(1)
+    view = panel.locator(".terrain-comparison")
+    profile = view.locator(".relief-transect")
+    slider = profile.locator("input")
+    buttons = profile.locator(".relief-jumps button")
+    expect(buttons).to_have_count(3)
+    for i, column, row in ((2, 1536, 1), (1, 1523, 2), (0, 1515, 1)):
+        buttons.nth(i).click()
+        expect(buttons.nth(i)).to_have_attribute("aria-pressed", "true")
+        expect(slider).to_have_value(str(data["columns"].index(column)))
+        expect(profile.locator(".relief-values div").nth(row)).to_have_class("relief-focus")
+    actual = view.evaluate("""s => {
+        const input = document.querySelector('#water-depth'), start = input.value;
+        const slider = s.querySelector('.relief-transect input'), column = slider.value;
+        const set = (e,v) => { e.value=v; e.dispatchEvent(new Event('input',{bubbles:true})); };
+        const num = str => Number(str.replace(/[^0-9-]/g,''));
+        const levels = Array.from({length:71}, (_,i) => {
+            set(input,10*i);
+            const clearance = num(s.querySelector('.relief-clearance').textContent.split('·').pop());
+            return [clearance,...[...s.querySelectorAll('.terrain-line')].map(e =>
+               [e.dataset.job,e.querySelector('span:last-of-type').textContent])];
+        });
+        const columns = Array.from({length:Number(slider.max)+1}, (_,i) => {
+            set(slider,i);
+            const heights = selector => [...s.querySelectorAll(selector)].map(e=>num(e.textContent));
+            const rim = heights('.ridge-neighbours b');
+            return [s.querySelector('.relief-location b').textContent.slice(-8),
+                    [rim[0],...heights('.relief-values b'),rim[1]]];
+        });
+        set(slider,column);
+        set(input,start);
+        return {levels, columns};
+    }""")
+    low = min(map(min, data["heightsM"]))
+    other = comparison["scale"]["strips"]["B151-320"]
+    for i, (gap, local, opposite) in enumerate(actual["levels"]):
+        assert gap == (round(low-data["scale"]["levelM"][i]) if i else 0)
+        assert local == ["B151-240", str(data["scale"]["strips"]["B151-240"]["dry"][i])+" / 150"]
+        assert opposite == ["B151-320", str(other["valid"]-other["wet"][i])+" / "+str(other["valid"])]
+    assert len(actual["columns"]) == len(data["columns"])
+    for i, col in enumerate(data["columns"]):
+        name, = [id for id, info in data["windows"].items() if col in info["columns"]]
+        assert actual["columns"][i] == [name, [line[i] for line in data["extended"]["heightsM"]]]
+
+
 def check_polar_298(page, panel):
     data = read(Path("research/survey/B298-016-water.json"))
     for suffix in (".md", "-water.json", "-controls.json", "-network.json"):
@@ -2004,6 +2053,32 @@ def check_expedition(p,w,de):
         p.locator(f'.atlas-result[data-key="{key}"] button').click()
         check_chain_153(p.locator("#research-panel"), code)
         assert p.evaluate("document.documentElement.scrollWidth") <= w
+    p.locator("#open-filters").click()
+    for key, asset, tag, count in (("pyramid:V151-240", "B151-240-A4.svg", None, 0),
+                                   ("pyramid:V151-242", "V151-242-Right-peak.svg", "rect", 2),
+                                   ("visual:2f8894e9", "2f8894e9-eb38a0bf35b6cd13.svg", "circle", 4)):
+        p.locator("#atlas-search").fill(key)
+        p.locator(f'.atlas-result[data-key="{key}"] button').click()
+        panel = p.locator("#research-panel")
+        pair = panel.locator(f'a[href$="/{asset}"]')
+        pair.locator("img").evaluate("img=>img.decode()")
+        if tag:
+            toggle = panel.locator(".radar-tools button").first
+            toggle.click()
+            expect(pair.locator("svg")).to_be_visible()
+            expect(pair.locator(tag)).to_have_count(count)
+            if tag == "circle":
+                expect(pair.locator("path")).to_have_count(8)
+                expect(panel.locator('a[href$="/survey/B151-240-fork.json"]')).to_have_count(1)
+            toggle.click()
+            expect(pair.locator("svg")).to_be_hidden()
+        assert p.evaluate("document.documentElement.scrollWidth") <= w
+        p.locator("#open-filters").click()
+    key = "pyramid:V151-244"
+    p.locator("#atlas-search").fill(key)
+    p.locator(f'.atlas-result[data-key="{key}"] button').click()
+    check_ridge_151(p, p.locator("#research-panel"))
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     p.locator("#open-filters").click()
     key = "pyramid:V298-021"
     p.locator("#atlas-search").fill(key)

@@ -553,3 +553,5 @@
 @media(max-width:370px){.polar-row{font-size:.54rem}}
 #research-panel .polar-cells img{display:block;width:100%;height:auto;margin:.5rem 0}
 .polar-cells>a{color:var(--aqua)}
+.ridge-neighbours{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.45rem;padding:.7rem 0;border-block:1px dashed var(--line);font:.8rem/1.6 var(--mono);color:var(--muted)}
+.ridge-neighbours b{margin-left:.5rem;color:var(--ink)}

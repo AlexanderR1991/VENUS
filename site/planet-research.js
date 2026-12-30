@@ -113,6 +113,7 @@ function researchRecords(data, lang, images, hydro) {
         }
         if (isHighland153(id)) highlandProfile(box, id);
         if (isPolar298(id)) polarProfile(box, id);
+        if (isRidge151(id)) ridgeProfile(box, id);
         return;
       }
       const scale = fmt(row.side)+" km";
@@ -142,6 +143,7 @@ function researchRecords(data, lang, images, hydro) {
       if (isNorthernStrip(id)) northernProfile(box, id);
       if (isHighland153(id)) highlandProfile(box, id);
       if (isPolar298(id)) polarProfile(box, id);
+      if (isRidge151(id)) ridgeProfile(box, id);
       if (row.id === "V166-287-pyramid") {
         dryTemplate(box);
         dryProfile(box,id);
@@ -345,6 +347,7 @@ function researchRecords(data, lang, images, hydro) {
         if (isNorthernStrip(id)) northernProfile(box, id);
         if (isHighland153(id)) highlandProfile(box, id);
         if (isPolar298(id)) polarProfile(box, id);
+        if (isRidge151(id)) ridgeProfile(box, id);
         if (/^V166-28[0-7]$/.test(id)) {
           if (id === "V166-287") dryTemplate(box);
           dryProfile(box,id);
@@ -1116,13 +1119,23 @@ function researchRecords(data, lang, images, hydro) {
       const h = points.map(p=>p.data[i]);
       return Math.max(...h)-Math.min(...h);
     };
-    const label = i => edges ? "V153-"+String(16+tile(i)).padStart(3,"0") : "V187-"+(296+tile(i));
+    const label = i => options.outside ? "V151-"+(240+tile(i)) : edges ? "V153-"+String(16+tile(i)).padStart(3,"0") : "V187-"+(296+tile(i));
     const cols = Array.from({length:n}, (_,i)=>i);
     const widest = indices => indices.reduce((a,b)=>range(a)>=range(b)?a:b);
     slider.value = start ?? widest(cols.filter(i=>label(i)===windowId));
     heading.append(at, readout);
     box.append(node("strong", t("Drei Höhen am selben Längengrad", "Three elevations at one longitude")),
       heading, chart, slider, cells);
+    const adjacent = options.outside?.map((row, i) => {
+      const col = node("div"), high = node("b");
+      col.append(node("span", i ? t("Südlich", "South") : t("Nördlich", "North")), high);
+      return {col, high, row};
+    });
+    if (adjacent) {
+      const rim = node("div", "", "ridge-neighbours");
+      rim.append(...adjacent.map(a=>a.col));
+      box.append(node("p", t("Je eine Reihe außerhalb des Suchstreifens", "One row beyond each edge of the survey"), "quiet"), rim);
+    }
     const jumpButtons = [];
     const margin = node("p", "", "relief-clearance");
     if (jumps) {
@@ -1138,7 +1151,9 @@ function researchRecords(data, lang, images, hydro) {
         jumpButtons.push({button, i, row});
       }
       margin.setAttribute("aria-live", "polite");
-      box.append(margin, picker, node("p", t(
+      box.append(margin, picker, node("p", adjacent ? t(
+        "Wähle die höchste Probe. Direkt südlich davon liegt das Gelände weitere 763 m höher. Die beiden äußeren Reihen zählen nur zum Vergleich.",
+        "Select the highest probe. The next cell to its south rises another 763 m. Both outer rows are shown for comparison only.") : t(
         "Die Suche prüft 72 von 150 Zellmitten direkt. Springe von der höchsten Probe eine Spalte nach Osten zur höchsten Zelle. Sie liegt 140 m höher und zählt als Nachbar beim Reliefvergleich mit.",
         "The search samples 72 of 150 cell centres directly. Jump one column east from the highest probe to the highest cell. It rises another 140 m and contributes to the relief comparison as a neighbour.")));
     } else {
@@ -1166,6 +1181,11 @@ function researchRecords(data, lang, images, hydro) {
         p.high.textContent = fmt(h)+" m";
         p.state.textContent = level !== null && h < level ? t("Wasser","Water") : "Land";
         notes.push(rowNames[j]+" "+p.high.textContent+" "+p.state.textContent);
+      }
+      for (const p of adjacent || []) {
+        const height = hydro.z[2048*p.row+firstColumn+i];
+        p.high.textContent = height === -32768 ? "—" : fmt(height)+" m";
+        notes.push(p.col.firstChild.textContent+" "+p.high.textContent);
       }
       if (jumps) {
         const low = Math.min(...points.map(p => p.data[i]));
@@ -1503,6 +1523,64 @@ function researchRecords(data, lang, images, hydro) {
       links(["survey/B052-016-dark.json",t("Sechs Formen im Vergleich","Compare six shapes")]));
   }
 
+  function isRidge151(id) {
+    return /^V151-24[0-7](?:-[LR]\d*)?$/.test(id);
+  }
+
+  function forkProfile(box, link) {
+    // B151-240-fork.json, 15 DN prominence. Both crops start at raster index (903,62).
+    const {svg, overlay} = comparisonLayer(box, link, t("Vier Messlinien zeigen", "Show four profiles"));
+    for (const dx of [0,300]) {
+      for (const y of [113.5,133.5,153.5,173.5]) {
+        const line = svg("path");
+        line.setAttribute("d", "M"+(97.5+dx)+" "+y+"h120");
+        line.setAttribute("stroke", "white");
+        line.setAttribute("stroke-width", "1.25");
+        line.setAttribute("stroke-dasharray", "3 4");
+        overlay.append(line);
+      }
+      for (const [x,y,colour] of [[131.5,113.5,"var(--aqua)"],[dx ? 175.5 : 173.5,173.5,"#ffcf8a"]]) {
+        const ring = svg("circle");
+        ring.setAttribute("cx", dx+x);
+        ring.setAttribute("cy", y);
+        ring.setAttribute("r", "7");
+        ring.setAttribute("stroke", colour);
+        overlay.append(ring);
+      }
+    }
+    box.append(node("strong", t("Die Gabel aus zwei Blickrichtungen", "The fork in opposite radar looks")),
+      node("p", t("Oben im türkisen Kreis liegt links eine helle Spitze und rechts ein dunkler Einschnitt am selben Ort. Unten im goldenen Kreis liegen zwei dunkle Stellen fast genau übereinander. Die übrigen Linien zeigen, wie schnell die Ähnlichkeit abreißt.",
+        "The upper teal circle marks a bright peak in the left image and a dark notch at the same spot on the right. In the lower gold circle two dark spots nearly coincide. The other lines show how quickly the match fades.")),
+      node("p", t("Die vier Messlinien wurden nach der Sichtung gewählt. Bei 15 Graustufen Mindestkontrast und zwei Pixeln Toleranz finden auch verschobene Linien mindestens so viele Treffer.",
+        "The four profiles were chosen after inspection. At a minimum prominence of 15 grey levels and a tolerance of two pixels, shifted profiles yield at least as many matches."), "quiet"),
+      links(["survey/B151-240-fork.json",t("Messwerte der Gabel", "Fork measurements")]));
+  }
+
+  function ridgeProfile(box, id) {
+    if (id === "V151-240") {
+      const pair = southernImage("A4", 768, 384, t("A4 aus zwei Richtungen. Die gebogenen Rippen ziehen durch beide je 28,8 km breiten Aufnahmen.",
+        "A4 from both radar directions. Curved ridges cross each 28.8 km wide image."), "B151-240");
+      box.append(node("strong", t("Zwei Abstände in beiden Blicken", "Two spacings in both looks")), pair,
+        node("p", t("Im Feld oben rechts wiederholt sich die Radarhelligkeit nach 4,350 und 4,425 km in zwei verschiedenen Richtungen. Das Muster bleibt in drei von 81 überlappenden Ausschnitten stabil. In den sieben weiteren Fenstern besteht es in keinem von 75 prüfbaren Feldern.",
+          "In the upper-right field, radar brightness repeats at 4.350 and 4.425 km in two different directions. The pattern holds in three of 81 overlapping crops. None of the 75 usable fields in the other seven windows passes the same test.")),
+        links(["survey/B151-240-transfer.json",t("Die festen Abstände nachprüfen","Check the fixed spacings")]));
+    }
+    if (id === "V151-242") {
+      const pair = southernImage("Right-peak", 600, 300, t("Links der Rechtsblick auf helle Rippen, rechts dieselbe Stelle aus dem Linksblick. Je 22,5 km breit.",
+        "Right-looking radar on the left and left-looking radar on the right, each spanning 22.5 km."), id);
+      box.append(node("strong",t("Eine Form zwischen langen Rippen", "A shape between long ridges")),pair);
+      sampleOverlay(box,pair,t("Schablone zeigen","Show template"),[[150.5,263.58,24.725,56.412],[450.5,263.58,24.725,56.412]]);
+      box.append(node("p",t("Mit 0,68541 übersteigt die Form im Rechtsblick die Schwelle von 0,65. Nur eine von 81 Varianten erreicht diese Schwelle. Im Gegenbild erzielt dieselbe Schablone 0,01524. Die Rippen setzen sich außerhalb des Quadrats fort.",
+        "At 0.68541 the shape exceeds the 0.65 threshold in the right look. Only one of 81 variants reaches that threshold. The same template scores 0.01524 in the opposite look. The ridges continue outside the square.")),
+        links(["survey/B151-240-refine.json",t("Feinprüfung","Refinement results")]));
+    }
+    waterComparison(box, id.slice(0,8));
+    box.append(links(["survey/B151-240.md", t("Bericht zur Hochlage", "Highland report (German)")],
+      ["survey/B151-240-water.json", t("Höhen und Nachbarreihen", "Elevations and adjacent rows")],
+      ["survey/B151-240-rows.json", t("Die vierte Punktreihe", "The fourth row")],
+      ["survey/B151-240-bridge.json", t("Netz mit und ohne Lückenschluss", "Network with and without bridging")]));
+  }
+
   function isPolar298(id) {
     return /^V298-0(1[6-9]|2[0-3])(?:-[LR]\d*)?$/.test(id);
   }
@@ -1596,6 +1674,7 @@ function researchRecords(data, lang, images, hydro) {
   }
 
   function highlandTerms(id) {
+    if (isRidge151(id)) return t(" B151-240 Hochland Wasser Land Punktreihe", " B151-240 highland water land points");
     if (isPolar298(id)) return t(" B298-016 Südpol Wasser Land Südrand Netz", " B298-016 South pole water land rim network");
     return isHighland153(id) ? t(" B153-016 Äquator Hochland Höhenprofil Wasser Land Stichprobe Gitter",
       " B153-016 equator highland elevation profile water land probe grid") : "";
@@ -1738,7 +1817,12 @@ function researchRecords(data, lang, images, hydro) {
     const northern = isNorthernStrip(windowId);
     const polar = isPolar298(windowId);
     // GTDR centres for B153-016. The probe and the neighbouring maximum both lie in the south row.
-    const highland = isHighland153(windowId) ? {
+    const ridge = isRidge151(windowId);
+    const highland = ridge ? {
+      firstColumn:1489, topM:5500, edges:[0,7,13,19,25,31,38,44,50], outside:[502,506],
+      jumps:[[26,1,t("Tiefste Zelle", "Lowest cell")], [34,2,t("Höchste Probe", "Highest probe")],
+        [47,1,t("Höchste Zelle", "Highest cell")]]
+    } : isHighland153(windowId) ? {
       firstColumn:99, topM:5700, edges:[0,6,13,19,25,31,38,44,50],
       start:windowId === "V153-020" ? 29 : windowId === "V153-023" ? 48 : null,
       jumps:[[28, 2, t("Höchste Probe", "Highest probe")],
@@ -1747,7 +1831,7 @@ function researchRecords(data, lang, images, hydro) {
     const dryProfileActive = /^V166-28[0-7]$/.test(windowId);
     const control = windowId.startsWith("V180-");
     const coast = windowId.startsWith("V194-");
-    const equator = windowId.startsWith("V151-");
+    const equator = /^V151-32[0-7]$/.test(windowId);
     const relief = windowId.startsWith("V187-");
     const panel = node("section", "", "terrain-comparison");
     const title = node("strong", t("Wie viel Land bleibt?", "How much land remains?"));
@@ -1767,7 +1851,9 @@ function researchRecords(data, lang, images, hydro) {
     if (northern) data.unshift(["B052-016", 195, 175, 87, t("Norden", "North"), 4]);
     if (polar) data.splice(0, data.length, ["B298-016", 959, 511, 256, t("Südpolregion", "South polar region")],
       ["B153-016", 509, 99, 50, t("Äquator", "Equator")]);
-    if (highland) data.splice(0, data.length,
+    if (ridge) data.splice(0, data.length, ["B151-240", 503, highland.firstColumn, 50, t("Hochlage", "Highlands")],
+      ["B151-320", 503, 1986, 49, t("Gleiche Breite", "Same latitude")]);
+    else if (highland) data.splice(0, data.length,
       ["B153-016", 509, highland.firstColumn, 50, t("Äquator", "Equator")],
       ["B166-280", 549, 1750, 50, t("Hochland", "Highland")],
       ["B052-016", 195, 175, 87, t("Norden", "North"), 4]);
@@ -1856,7 +1942,9 @@ function researchRecords(data, lang, images, hydro) {
               "About "+Math.round(minimum-level)+" m above the water level."));
       };
     }
-    panel.append(note, node("p", polar ? t(
+    panel.append(note, node("p", ridge ? t(
+      "Die beiden Streifen liegen gleich weit vom Äquator entfernt. Stelle 700 m ein. Im Hochland bleibt selbst die tiefste Stelle noch 832 m über dem Modellpegel.",
+      "Both strips are at the same latitude. Set the global layer to 700 m. Even the lowest point in this highland strip remains 832 m above the model waterline.") : polar ? t(
       "Bei 340 m liegen alle 72 Stichproben unter dem Modellpegel, sechs der 768 Zellmitten bleiben noch trocken. Bei 380 m verschwindet die letzte trockene Stelle aus dem Streifen. Südlich davon ragen weitere Höhen aus dem Wasser.",
       "At 340 m all 72 samples are below the model waterline, while six of the 768 cell centres remain dry. At 380 m the last dry spot disappears from the strip. Higher terrain still emerges just south of it.") : highland ? t(
       "Bei 700 m globaler Wasserschicht liegen alle 150 Zellmitten im Äquatorprofil noch über dem Pegel. Im Nordprofil B052-016 sind schon bei 640 m alle 348 Zellmitten unter Wasser.",
@@ -2171,6 +2259,7 @@ function researchRecords(data, lang, images, hydro) {
         const caption = t("Links die geprüfte Aufnahme, rechts der Gegenblick am selben Ort. Jedes Bild zeigt 22,5 km Breite. Schwarz markiert Datenlücken.",
           "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
         box.append(link, node("p", caption, "quiet"));
+        if (row.id === "2f8894e9") forkProfile(box, link);
         if (row.id === "fddc5ca2") northernSpot(box, link);
         if (row.id === "56ebe929" || row.id === "cc62f438") chainProfile(box, link, row);
         if (row.id === "47030914" || row.id === "69fc86dc" || row.id === "c889aabb") {
@@ -2305,6 +2394,7 @@ function researchRecords(data, lang, images, hydro) {
       if (isNorthernStrip(row.window)) northernProfile(box, row.window);
       if (isHighland153(row.window)) highlandProfile(box, row.window);
       if (isPolar298(row.window)) polarProfile(box, row.window);
+      if (isRidge151(row.window)) ridgeProfile(box, row.window);
       if (row.source === "review/runs/visual/B166-280-eb38a0bf35b6cd13.json") {
         dryProfile(box, row.window);
         refs.push(["survey/B166-280-marks.json", t("Abstände zum Feinmaximum", "Distances to the local maximum")],

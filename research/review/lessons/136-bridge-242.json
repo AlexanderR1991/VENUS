@@ -1,0 +1,10 @@
+{
+  "id": "136-bridge-242",
+  "window": "V151-242",
+  "channel": "network",
+  "source": "research/review/runs/B151-240-3361b4008074b2fa.json",
+  "control": "research/survey/B151-240-bridge.json",
+  "note": "65 von 303 geschlossenen Flächen bestehen ohne Lückenschluss am selben Ort. Bei keiner der 273 prüfbaren Flächen im Standardlauf erreicht der Gegenblick derselben Polarität eine Überdeckung von 0,5.",
+  "limit": "Eine stabile Kontur im selben Bild sagt wenig darüber aus, ob sich die Helligkeit der Kante im Gegenblick umkehrt. Bei 30 Flächen fehlt die Abdeckung.",
+  "nextTest": "Beim nächsten Streifen auch umgekehrte Polarität mit derselben Überdeckungsgrenze und festgelegten räumlichen Versätzen prüfen."
+}

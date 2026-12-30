@@ -1,0 +1,10 @@
+{
+  "id": "135-height-247",
+  "window": "V151-247",
+  "channel": "water",
+  "source": "research/review/runs/B151-240-3361b4008074b2fa.json",
+  "control": "research/survey/B151-240-water.json",
+  "note": "Alle 150 Zellmitten bleiben im Modell trocken. Die höchste von 72 Proben liegt 188 m unter dem Maximum. Eine Zelle südlich der höchsten Probe steigt das Gelände bereits auf 5134 m außerhalb des Streifens.",
+  "limit": "Die Auswahl bevorzugte hohe Proben desselben Modells. Die Höhe der Zellmitte beschreibt keine durchgehend trockene Fläche.",
+  "nextTest": "In einem neuen Streifen mit wechselnder Wasserklasse die niedrigste und höchste Zelle auf jeder Seite des Randes vorab getrennt erfassen."
+}

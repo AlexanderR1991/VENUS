@@ -12,20 +12,20 @@
   "epoch": "3b7d149fb4637e649c42357925daa56e0c5bc43e0c12883d5c4fffff1938b18a",
   "protocol": "research/review/second-look.md",
   "summary": {
-    "windows": 340,
-    "views": 486,
-    "tested": 10508,
-    "valid": 9183,
-    "originalValid": 3364,
-    "stable": 832,
-    "baseline": 181,
-    "recovered": 126,
-    "offset": 525,
-    "missing": 396,
-    "bothNine": 32,
-    "bothFilters": 32,
-    "unusual": 466,
-    "extra": 651,
+    "windows": 364,
+    "views": 534,
+    "tested": 11569,
+    "valid": 10094,
+    "originalValid": 3693,
+    "stable": 909,
+    "baseline": 197,
+    "recovered": 136,
+    "offset": 576,
+    "missing": 408,
+    "bothNine": 41,
+    "bothFilters": 41,
+    "unusual": 514,
+    "extra": 712,
     "addedAreaKm2": 0
   },
   "gallery": "site/media/radar/second-look.json",
@@ -116,6 +116,11 @@
       "digest": "80f52aa9bad83b89e5e83596e653ee9bfaf0bfe0c9d62a3ce8c8171a71b63d51"
     },
     {
+      "job": "B151-240",
+      "source": "research/review/runs/second/B151-240-3b7d149fb4637e64.json",
+      "digest": "17c39f3221510c023e5b8338ac40df5c4752cf8c217ad5183462f4e44213a035"
+    },
+    {
       "job": "B151-320",
       "source": "research/review/runs/second/B151-320-3b7d149fb4637e64.json",
       "digest": "e3f52e949708084334920a9ea9b1cb20881d8061e0ec428e4b301bd6aa7891c3"
@@ -139,6 +144,11 @@
       "job": "B180-048",
       "source": "research/review/runs/second/B180-048-3b7d149fb4637e64.json",
       "digest": "8d72f67d87caa4f0c59e8bdce072f96859b508d0d0b06ee234478698069db286"
+    },
+    {
+      "job": "B186-024",
+      "source": "research/review/runs/second/B186-024-3b7d149fb4637e64.json",
+      "digest": "ab50307e29d1cb1be2abc049607c7c17d9e13130c5aed31ea6f1d038fe65f81f"
     },
     {
       "job": "B187-296",
@@ -184,6 +194,11 @@
       "job": "B233-136",
       "source": "research/review/runs/second/B233-136-3b7d149fb4637e64.json",
       "digest": "a83850e7c02de2ddc4f51d7c27820d023c80f22b5af6be6543ebdeaa8a13f946"
+    },
+    {
+      "job": "B260-160",
+      "source": "research/review/runs/second/B260-160-3b7d149fb4637e64.json",
+      "digest": "c62c97d2c39caedb15815b09455e5b8d789f7232d8906a70a26159242504b37e"
     },
     {
       "job": "B298-016",

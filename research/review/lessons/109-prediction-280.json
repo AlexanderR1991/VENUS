@@ -1,0 +1,10 @@
+{
+  "id": "109-prediction-280",
+  "window": "V166-280",
+  "channel": "visual",
+  "source": "research/review/runs/B166-280-3361b4008074b2fa.json",
+  "control": "research/survey/B166-280-hit.json",
+  "note": "In V166-280 fallen bei beiden Verschiebungen der letzten Reihe alle prognostizierten Punkte des ersten Beispiels weg. Doch im ganzen Paket erreichen nur fünf von 1.460 Prognosen acht oder neun Punkte. Beide Versatzkontrollen schaffen das je elfmal.",
+  "limit": "Die fünf Beispiele wurden nach der Trefferzahl ausgesucht. Drei sind im Stereomosaik prüfbar, zwei fehlen. Keine unabhängige Bestätigung.",
+  "nextTest": "Im nächsten vorab bestimmten Paket Vorhersagen und beide Kontrollen getrennt für helle und dunkle Punkte zählen. Auch die besten versetzten Raster mit derselben Regel auswählen und am festen Ort nachprüfen."
+}

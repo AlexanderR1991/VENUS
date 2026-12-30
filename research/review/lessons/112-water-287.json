@@ -1,0 +1,10 @@
+{
+  "id": "112-water-287",
+  "window": "V166-287",
+  "channel": "visual",
+  "source": "research/review/runs/B166-280-3361b4008074b2fa.json",
+  "control": "research/survey/B166-280-water.json",
+  "note": "Alle 150 Zellmitten bleiben bei 71 Wasserständen trocken. Die tiefste Stelle im Profil liegt noch rund 1.515 m über dem höchsten Modellpegel. Schon die erste Zelle östlich außerhalb des Streifens liegt 26 m tiefer.",
+  "limit": "Die Angabe gilt für GTDR-Zellmitten im gewählten Profil. Sie beschreibt weder ein regionales Minimum noch eine historische Wasserfläche.",
+  "nextTest": "Beim nächsten trockenen Paket vorab die niedrigste Randzelle und ihre direkten Nachbarn außerhalb des Profils vergleichen. Fehlende Höhen getrennt zählen."
+}

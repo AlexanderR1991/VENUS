@@ -271,7 +271,7 @@ def check_gallery(p, w, lang):
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
-    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296", "B151-320", "B194-104", "B161-232", "B180-048", "B137-040"):
+    for batch in ("B078-232", "B079-008", "B079-016", "B219-160", "B233-136", "B187-296", "B151-320", "B194-104", "B161-232", "B180-048", "B137-040", "B166-280"):
         second = read(Path(f"research/survey/{batch}-second.json"))
         for rec in second["records"]:
             for note in rec["views"].values():
@@ -1071,6 +1071,57 @@ def check_control_marks(panel, code):
     check_samples(panel, [(150,150), (150+dx,150+dy)], 65)
 
 
+def check_dry_template(page, panel):
+    evidence = read(Path("research/survey/B166-280-hit.json"))
+    pose = evidence["pose"]
+    for i, key in enumerate(("context","detail")):
+        sample = panel.locator(".dry-sample").nth(i)
+        frame = evidence["images"][key]
+        expect(sample.locator("img")).to_have_attribute("src",frame["source"].removeprefix("site/"))
+        check_samples(sample, [(149.5,149.5),(449.5,149.5)], 300*pose["side_px"]/frame["width"], pose["deg"])
+    grid = panel.locator(".grid-forecast")
+    grid.locator("summary").click()
+    canvas = grid.locator("canvas")
+    expect(canvas).to_be_visible()
+    controls = grid.locator("button")
+    samples = read(Path("site/media/radar/B166-280-grids.json"))["fields"]["V166-287"][0]
+    for i,trial in enumerate(samples["trials"]):
+        controls.nth(i).click()
+        expect(controls.nth(i)).to_have_attribute("aria-pressed","true")
+        count = sum(bool(p[2]) for p in trial)
+        expect(grid.locator("[aria-live]")).to_contain_text(f"{count} / 9")
+    image = canvas.evaluate("e => e.toDataURL()")
+    controls.last.click()
+    assert image != canvas.evaluate("e => e.toDataURL()")
+    grid.locator("summary").click()
+
+
+def check_dry_profile(page, panel):
+    evidence = read(Path("research/survey/B166-280-water.json"))
+    section = panel.locator(".terrain-comparison")
+    expect(panel.locator('a[href$="/survey/B166-280-water.json"]')).to_have_count(1)
+    results = section.evaluate("""s => {
+        const input = document.querySelector('#water-depth'), start = input.value;
+        function set(d) {
+            input.value = d;
+            input.dispatchEvent(new Event('input',{bubbles:true}));
+        }
+        try {
+            return Array.from({length:71}, (_,i) => {
+                set(10*i);
+                return [s.querySelector('[data-job="B166-280"] span:last-of-type').textContent,
+                        s.querySelector('.terrain-margin').textContent];
+            });
+        } finally { set(start); }
+    }""")
+    scale = evidence["scale"]
+    for i, (count, text) in enumerate(results):
+        assert count == f"{150-scale['strips']['B166-280']['wet'][i]} / 150"
+        if i:
+            assert f"{round(2900-scale['levelM'][i])} m" in text
+    assert "1515 m" in results[-1][1]
+
+
 def check_control_template(page, panel):
     check_model_coast(page, panel, "B180-048")
     record = read(Path("research/survey/B180-048-controls.json"))["records"]["V180-052-Left-strongest"]
@@ -1289,7 +1340,7 @@ def check_visual(p, w, de):
                 expect(panel).to_contain_text("Datenlücke" if de else "data gap")
                 assert gap["window"] == row["window"] and gap["look"] == row["look"]
             assert p.evaluate("document.documentElement.scrollWidth") <= w
-        if batch in ("B205-232", "B209-104", "B161-232", "B137-040"):
+        if batch in ("B205-232", "B209-104", "B161-232", "B137-040", "B166-280"):
             for suffix in (".md","-marks.json"):
                 expect(panel.locator(f'a[href$="/survey/{batch}{suffix}"]')).to_have_count(1)
             patches = [r for r in details["items"] if (r["id"],r["look"],r["kind"]) ==
@@ -1743,6 +1794,13 @@ def check_expedition(p,w,de):
         offsets = (0, 300) if batch in ("B233-136","B187-296","B151-320") else (0,)
         check_samples(panel, [(best["x"]-u+dx, best["y"]-v) for dx in offsets], best["side_px"], best["deg"])
         assert p.evaluate("document.documentElement.scrollWidth") <= w
+    p.locator("#open-filters").click()
+    key = "pyramid:V166-287"
+    p.locator("#atlas-search").fill(key)
+    p.locator(f'.atlas-result[data-key="{key}"] button').click()
+    check_dry_profile(p, p.locator("#research-panel"))
+    check_dry_template(p, p.locator("#research-panel"))
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
     p.locator("#open-filters").click()
     key = "pyramid:V137-041"
     p.locator("#atlas-search").fill(key)

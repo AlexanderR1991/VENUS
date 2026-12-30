@@ -22,7 +22,9 @@ Jedes Paket wird auch mit überlappenden Feldern geprüft. So können wir wieder
 
 **[Suchauftrag und Regeln](AGENTS.md) · [Aktueller Flächenstand](research/survey/status.json) · [Messverfahren und Lektionen](research/review/status.json) · [Nächste Gegenproben](research/review/questions.jsonl)**
 
-**[V137-041 · Passt das Quadrat auch nebenan?](research/survey/B137-040.md)** · [Schablone im Atlas einblenden](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV137-041#radar). Von 81 Varianten erreicht nur eine den Grenzwert. Schon 69 m weiter nördlich sinkt der Formwert von 0,65344 auf 0,60. Im Paket B137-040 fehlen Rechtsblick und Stereo. Der Atlas umfasst **1.884.439 km²** gültige Eingangsfläche.
+**[V166-287 · Hält das Quadrat einem zweiten Blick stand?](research/survey/B166-280.md)** · [Beide Radarbilder und das Höhenprofil öffnen](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV166-287&view=1&layers=pyramid&pegel=700#radar). Im Linksblick liegt eine 1,5 km breite Schablone knapp über der Schwelle. An derselben Stelle sinkt der Wert im Stereomosaik von 0,65517 auf 0,13037. Im neuen Hochland bleiben alle 150 untersuchten Zellmitten selbst beim höchsten Modellpegel trocken. Der Atlas umfasst **1.937.523 km²** gültige Eingangsfläche.
+
+**[V137-041 · Passt das Quadrat auch nebenan?](research/survey/B137-040.md)** · [Schablone im Atlas einblenden](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV137-041#radar). Von 81 Varianten erreicht nur eine den Grenzwert. Schon 69 m weiter nördlich sinkt der Formwert von 0,65344 auf 0,60. Im Paket B137-040 fehlen Rechtsblick und Stereo. Der Atlas umfasste damit **1.884.439 km²** gültige Eingangsfläche.
 
 **[V194-106 · Die neun Punkte](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A27d6549e&view=1&layers=visual&centre=-22.171184,-54.779372#radar)** · Öffne „Punktmatrix unten rechts untersuchen“. Schalte die Glättung aus und prüfe, welche Abstände bleiben. Die [Nachprüfung](research/review/matrix.md) ist manuell blau markiert. Im [südlichen Anschluss B195-104](research/survey/B195-104.md) treffen zwei Markierungen wahrscheinlich denselben Krater. Damals waren 1.832.485 km² erfasst.
 
@@ -62,7 +64,7 @@ Jedes Paket wird auch mit überlappenden Feldern geprüft. So können wir wieder
 
 **[B078-224 · Warum zwei Richtungen eine einzige Streifenschar sein können](research/survey/B078-224.md)** · [Die helle Sichel in V078-228](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A1af7378d&view=1&layers=visual&centre=41.407389,151.673687#radar) lässt sich mit dem Stereomosaik vergleichen. Die [Nachprüfung der Sichel](research/survey/B078-224-registration.md) zeigt, wie die Umgebung ihre Lage im zweiten Bild vorhersagt. Die Zuordnung bleibt offen.
 
-**[Visuelle Nachprüfung bis B137-040](research/review/visual.md)** · 292 Fenster, 430 gesichtete Ansichten, 126 Prüfhinweise in 112 Fenstern. Beim [Doppelring in V078-171](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Ac87d2061&view=1&layers=visual&centre=41.237661,68.526316#radar) wechselt die helle Flanke. Die Form bleibt trotz negativer lokaler Helligkeitskorrelation erkennbar. Der Atlas zeigt die gescannten Flächen standardmäßig und trennt die [Prüfhinweise](research/review/visual.json) von den ausgewählten Befunden.
+**[Visuelle Nachprüfung bis B166-280](research/review/visual.md)** · 300 Fenster, 438 gesichtete Ansichten, 132 Prüfhinweise in 118 Fenstern. Beim [Doppelring in V078-171](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Ac87d2061&view=1&layers=visual&centre=41.237661,68.526316#radar) wechselt die helle Flanke. Die Form bleibt trotz negativer lokaler Helligkeitskorrelation erkennbar. Der Atlas zeigt die gescannten Flächen standardmäßig und trennt die [Prüfhinweise](research/review/visual.json) von den ausgewählten Befunden.
 
 [B078-208 im Atlas](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV078-211#radar) · **140 Fenster mit 250 auswertbaren Ansichten**. In acht neuen Fenstern finden wir drei lokale Richtungspaare. Keines der zwei vorab festgelegten Paare aus Maxwell und Artemis wiederholt sich vollständig. Die [Gegenprobe mit dem Stereomosaik](research/survey/B078-208.md) zeigt, was eine Null von einer Datenlücke unterscheidet.
 
@@ -72,7 +74,7 @@ Der [erste vollständige Nachtest](research/review/protocol.md) umfasst 132 Fens
 
 ## Musterlabor · Welche Form hält der Gegenprobe stand?
 
-Auf die [acht Fenster nördlich von Tellus](research/structure/) folgten 192 weitere im [weltweiten Raster](research/survey/). Die acht Fenster im [Paket B078-200](research/survey/B078-200.md) ergänzen 11.963 Paarvergleiche. In den 1.079.198 Paarvergleichen der Standardsuche erreichte keine Schablone in beiden Ansichten die Schwelle. Der höchste Paarwert liegt bei [0,49124 im Fenster V161-232](research/survey/B161-232.md). Auf der Erde prüfen wir die Werkzeuge an bekannten Orten.
+Auf die [acht Fenster nördlich von Tellus](research/structure/) folgten 208 weitere im [weltweiten Raster](research/survey/). Die acht Fenster im [Paket B078-200](research/survey/B078-200.md) ergänzen 11.963 Paarvergleiche. In den 1.079.198 Paarvergleichen der Standardsuche erreichte keine Schablone in beiden Ansichten die Schwelle. Der höchste Paarwert liegt bei [0,49124 im Fenster V161-232](research/survey/B161-232.md). Auf der Erde prüfen wir die Werkzeuge an bekannten Orten.
 
 * [Eigene GeoTIFFs prüfen und das Musterlabor öffnen](research/structure/README.md#eigene-ausschnitte-untersuchen) · Zwei Ansichten direkt vergleichen oder Erhebungen im eigenen Höhenraster suchen.
 * [Pyramiden nachmessen](research/refine/paired.md) · Bei schwachen Testmustern stieg die Erkennung in beiden Blicken von 28 auf 30 von 56. Zugleich gab es mehr einseitige Meldungen im Original.

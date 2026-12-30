@@ -8,6 +8,7 @@ import numpy as np
 from tools import survey_directions as direction
 from tools import survey_review as review
 from tools.edge_trial import load_strip
+from tools.planet_context import template_poses
 from tools.pyramid_layers import metrics, pyramid_scan
 from tools.pyramid_north_stereo import check
 from tools.pyramid_strip import check_layout
@@ -87,8 +88,9 @@ def recover_pose(left, best):
             if saved.items() <= best.items():
                 matches.append(dict(x=x, y=y, side_px=d, deg=angle, via=via))
 
-    _, counts = pyramid_scan(left, observe=observe)
-    if len(matches) != 1 or not counts['best'] or not counts['best'].items() <= best.items():
+    kept, counts = pyramid_scan(left, observe=observe)
+    registered = kept if best.get('kind') == 'pyramid' else [counts['best']]
+    if len(matches) != 1 or not any(p and p.items() <= best.items() for p in registered):
         raise ValueError('Recorded pose has no unique matching left maximum')
     return matches[0]
 
@@ -143,8 +145,11 @@ def run(job, download=False):
             raise ValueError('Mismatched registered geometry')
         raw = load_strip(CACHE/(key+'-Left.png'), dict(window=t['window'], sha256=t['Left']))
         view = measured['views']['Left']
-        best = source['standard']['Left']['counts']['pyramid']['best']
-        records.append(compare_tile(raw, stereo, row, best, view['directions']['hits']))
+        # Use the same identifiers and poses as the atlas, including retained hits.
+        # counts.pyramid.best is only the strongest subthreshold proposal.
+        for marker, _, pose in template_poses(key, {'Left': source['standard']['Left']}):
+            result = compare_tile(raw, stereo, row, pose, view['directions']['hits'])
+            records.append(dict(result, id=marker))
     return dict(job=job, method='fixed-left-stereo-v1', url=URL, etag=ETAG, window=extent,
                 sha256=digest(a.tobytes()), survey=base['payload_sha256'],
                 review=follow['payload_sha256'], addedAreaKm2=0, records=records)

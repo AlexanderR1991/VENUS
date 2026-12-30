@@ -1,10 +1,10 @@
 {
   "method": "pyramid-grid-v1",
-  "windows": 292,
-  "validPixels": 335011320,
-  "areaKm2": 1884439,
+  "windows": 300,
+  "validPixels": 344448504,
+  "areaKm2": 1937523,
   "surfaceKm2": 460112646,
-  "percent": 0.40956029,
+  "percent": 0.4210975,
   "reports": [
     "research/layers/run.json",
     "research/paired/artemis-run.json",
@@ -14,27 +14,27 @@
   ],
   "review": {
     "epoch": "3361b4008074b2facb30072c3f5c57ddfa1c616cd9ed5ff925f79f3d5e9a4d68",
-    "windows": 292,
-    "views": 430,
+    "windows": 300,
+    "views": 438,
     "pairedTests": 1160518,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 161,
+    "nine": 165,
     "reverseNine": 7,
-    "reverseMissing": 72,
+    "reverseMissing": 76,
     "localRepeat": 1,
-    "standardTests": 1506355,
-    "standardHits": 4,
+    "standardTests": 1569212,
+    "standardHits": 5,
     "gridHits": 0,
-    "refineHits": 10,
-    "moduleTests": 58402026,
+    "refineHits": 11,
+    "moduleTests": 60670112,
     "moduleHits": 1,
-    "localPoses": 2038287,
-    "sideTests": 72348,
-    "fields": 3391,
-    "valid": 2959,
-    "eligible": 1249,
+    "localPoses": 2227548,
+    "sideTests": 75302,
+    "fields": 3455,
+    "valid": 3023,
+    "eligible": 1276,
     "reverseJoint0to9": [
       54,
       12,
@@ -49,17 +49,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 15161358,
+        "tested": 15463950,
         "available": 257,
         "positive": 0
       },
       "dark": {
-        "tested": 15161358,
+        "tested": 15463950,
         "available": 260,
         "positive": 16
       },
       "junction": {
-        "tested": 15161358,
+        "tested": 15463950,
         "available": 253,
         "positive": 0
       }
@@ -67,12 +67,12 @@
     "reverseNineFields": 6
   },
   "visual": {
-    "windows": 292,
-    "views": 430,
+    "windows": 300,
+    "views": 438,
     "comparisons": 259,
-    "alerts": 126,
-    "alertWindows": 112,
-    "patches": 2990,
+    "alerts": 132,
+    "alertWindows": 118,
+    "patches": 3054,
     "addedAreaKm2": 0
   }
 }

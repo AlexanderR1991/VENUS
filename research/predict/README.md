@@ -4,7 +4,7 @@
 
 **V161-236** zeigt neun dunkle Punkte im Linksblick. Vier sitzen genau auf ihrem Rasterplatz, fünf in der direkten Nachbarschaft. Beim Verschieben der letzten Reihe um vier Spalten und eine Zeile in beide Richtungen fallen alle drei vorhergesagten Punkte weg. Der Rechtsblick findet am selben Raster nur einen der neun dunklen Punkte. In V161-239 bleibt von neun keiner. Das schwächt die beiden Bildmuster. Eine andere Blickrichtung kann reale Hänge anders abbilden.
 
-## Zwei getrennte Versuche
+## Entwicklung und räumlich getrennte Vergleiche
 
 Die [bisherige Punktsuche](../review/matrix.md) bleibt der feste Vergleich. Sie erkennt vier von 20 idealen hellen Quadraten mit ganzzahligen Schritten von fünf bis sieben Pixeln. Die [Erweiterung](../../tools/lattice_predict.py) erkennt alle 20, einschließlich des Schritts (4, 3) bei 36,87°. Diese künstlichen Felder ohne Hintergrundkörnung testen, ob der Suchweg die Orientierung erfasst.
 
@@ -14,8 +14,11 @@ Die sieben bekannten Linksbilder dienen zur Entwicklung. Anschließend haben wir
 |---|---:|---:|---:|---:|---:|---:|
 | [Sieben Ansichten](../review/runs/predict/atlas-seven-cbab2038eba78373.json) | 3.186 | 22 | 2 | 24 | 40 | 39 |
 | [B161-232, 16 Ansichten](../review/runs/predict/B161-232-cbab2038eba78373.json) | 3.907 | 43 | 2 | 45 | 44 | 27 |
+| [B166-280, 8 Ansichten](../review/runs/predict/B166-280-cbab2038eba78373.json) | 1.460 | 5 | 0 | 5 | 11 | 11 |
 
 In B161-232 steht ein Kontrollwert fast gleichauf. Von 33 angezeigten Beispielen hatten 31 einen prüfbaren Gegenblick. Keines davon erreicht dort acht Punkte, auch bei getauschter Helligkeit. Für zwei fehlen gültige Rasterwerte. Eine höhere Fundrate oder eine künstliche Herkunft lässt sich daraus nicht ableiten. Die beiden Bildbeispiele wurden nach Sichtung der Messwerte ausgewählt.
+
+In [B166-280](../survey/B166-280.md) lagen die anonymen Notizen bereits vor, als das neue Verfahren hinzukam. Alle fünf Treffer sind dunkel. Bei drei ist das Stereomosaik vollständig genug für eine Zusatzprobe. Keines dieser drei Raster erreicht dort acht Punkte. Bei den anderen zwei fehlt die Abdeckung. Der Rechtsblick fehlt durchgehend. [Zwei Beispiele aus V166-280 verschieben](https://alexanderr1991.github.io/VENUS/?punkt=pyramid%3AV166-280&view=1&layers=pyramid#radar).
 
 ## Welche Punkte zählen?
 
@@ -41,4 +44,4 @@ python -m tools.virtual_magellan
 
 Der Pilot nutzt nur Dateien aus dem Repository. Der dritte Befehl lädt bei Bedarf die registrierten Radarstreifen und prüft die gespeicherten Grauwert-Prüfsummen. Der vierte vergleicht danach die Zahlen für die Website. Die 64 × 32 realen Werte ab (1339, 64) werden für die Anzeige gerundet. Die Messung selbst nutzt die ungerundeten Werte. Die simulierten Ansichten zeigen je 192 × 192 Werte aus dem [Modelllauf](virtual.json). Das Datenformat für beide Ansichten ist ein zeilenweise kodiertes Graustufenfeld mit 8 Bit pro Wert.
 
-**Nächste Probe.** Schrittweiten und Regeln vor einem weiteren räumlich getrennten Paket festhalten. Je Paket die beiden Kontrollen, die Menge der tatsächlich prüfbaren Vorhersagen und die Zahl der wiedergefundenen Beispiele getrennt ausweisen. Einzeltreffer ändern keine Schwelle.
+**Nächste Probe.** Schrittweiten und Regeln vor einem weiteren räumlich getrennten Paket festhalten. Je Paket die beiden Kontrollen, die Menge der tatsächlich prüfbaren Vorhersagen und die Zahl der wiedergefundenen Beispiele getrennt ausweisen. Dabei auch die besten verschobenen Raster nach derselben Regel auswählen und am festen Ort prüfen. Einzeltreffer ändern keine Schwelle.

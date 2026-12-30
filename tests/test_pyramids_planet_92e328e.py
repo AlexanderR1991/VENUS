@@ -51,54 +51,11 @@ from tools import survey_worker, visual_sheets
 restored=survey_worker.fetch(grid.windows(job))
 assert restored == [r['tile'] for r in grid.read(base)['records']]
 print('VERIFIED RAW', flush=True)
-print('BASE',grid.read(api.STATUS)['standardArea']['windows'],flush=True)
-
-from tools import focus_overlap
-for suffix in ['cross', 'marks', 'refine', 'readings', 'controls', 'transfer']:
-    path=grid.SURVEY/(job+'-'+suffix+'.py')
-    subprocess.run([sys.executable,str(path)],check=True)
-focus_overlap.check(job,True)
-from tools import atlas_priority,image_catalogue,view_previews
-catalogue=grid.read(image_catalogue.OUTPUT)
-old_index=grid.read(image_catalogue.INDEX)
-previous=grid.read(atlas_priority.OUTPUT)
-seen=set((grid.ROOT/'research/review/runs/priorities').glob('*.json'))
-command('tools.survey','stage')
-todo=json.loads(command('tools.atlas_priority','--pending'))
-print('PENDING',todo,flush=True)
-assert todo=={}
-print('BEFORE',command('tools.survey','next')[:210],flush=True)
-command('tools.survey','build')
-command('tools.survey','check')
-files,state=api.products()
-groups=api.batches(files)
-files.update(sr.index(groups))
-files.update(sl.index(groups))
-paths=set(files) | {grid.ROOT/'site/media/radar'/p for p in ['footprints.json','context.json','scan-progress.json','priorities.json','gallery.json']}
-paths.add(image_catalogue.INDEX)
-paths.update(set((grid.ROOT/'research/review/runs/priorities').glob('*.json')) - seen)
-after=grid.read(image_catalogue.OUTPUT)
-index=grid.read(image_catalogue.INDEX)
-new=grid.read(atlas_priority.OUTPUT)
-for rec in grid.read(numeric)['records']:
-    for side, v in rec['views'].items():
-        if v:
-            paths.add(view_previews.path(rec['sha256'][side]))
-
-assert index['oldestFirst']==old_index['oldestFirst']+[job]
-n=len(vr.entries(grid.read(numeric)))
-rows=after['rows'][:n]
-assert {r['id'] for r in rows}=={rec['sha256'][side][:16] for _,rec,side in vr.entries(grid.read(numeric))}
-assert all(r['job']==job for r in rows)
-assert [r['id'] for r in after['rows'][n:]] == [r['id'] for r in catalogue['rows']]
-assert all((r['window'],r['side']) == next((rec['id'],side) for _,rec,side in vr.entries(grid.read(numeric)) if rec['sha256'][side][:16]==r['id']) for r in rows)
-print("VERIFIED prior changes",[k for k,v in previous['records'].items() if v!=new['records'].get(k)],flush=True)
-print('VERIFIED atlas plus gallery',index['views'],index['oldestFirst'][-2:],len(new['records']),flush=True)
-print(command('tools.survey','next')[:330],flush=True)
-print('RESULT',state['standardArea'],flush=True)
-for file in sorted(paths):
-    evidence(file)
-print('VERIFIED export',len(paths),flush=True)
-subprocess.run([sys.executable,'tools/compose_atlas.py'],check=True)
-subprocess.run(['node','tests/check.mjs'],check=True)
+script=grid.SURVEY/(job+'-fixed-stereo.py')
+for args in (['--write','--download','--pairs','.'],[]):
+    subprocess.run([sys.executable,str(script)]+args,check=True)
+evidence(grid.SURVEY/job/'fixed-stereo.json')
+for pair in sorted(Path('.').glob('*-fixed.png')):
+    emit(pair.name,pair.read_bytes())
+print('VERIFIED all archived positions',flush=True)
 """

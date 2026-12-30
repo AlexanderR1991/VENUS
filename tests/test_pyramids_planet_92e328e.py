@@ -51,38 +51,14 @@ from tools import survey_worker, visual_sheets
 restored=survey_worker.fetch(grid.windows(job))
 assert restored == [r['tile'] for r in grid.read(base)['records']]
 print('VERIFIED RAW', flush=True)
-plan=json.loads(command('tools.survey','next'))
-print('PLAN',plan['job'],plan.get('action'),flush=True)
-assert plan['job']==job and plan.get('action')=='visual'
-folder.mkdir(parents=True, exist_ok=True)
-shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
-command('tools.visual_review','focus','--id',job)
-for f in ('first.json','diagnostics.json'):
-    emit(f,(folder/f).read_bytes())
+from tools.second_scan import render
+platesdir=folder/'second-look'
+for r,v in zip(grid.read(numeric)['records'],grid.read(second)['records'],strict=True):
+    render(r,v,platesdir)
 
-# Use a separate cache and separate evidence targets for the second reader.
-prior_paths=vr.CACHE,vr.RUNS,vr.PREVIEWS
-vr.CACHE=grid.ROOT/'cache'/'reader2'
-vr.RUNS=vr.CACHE/'runs'
-vr.PREVIEWS=vr.CACHE/'pairs'
-other=vr.CACHE/grid.identity(vr.method())[:16]/job
-other.mkdir(parents=True,exist_ok=True)
-shutil.copyfile(extra/'notes2.tsv',other/'notes.tsv')
-rows=api.batches(api.products()[0])[job]
-vr.process('focus',job,rows,None,False)
-
-for name in ['diagnostics.json','first.json']:
-    emit('two-'+name,(other/name).read_bytes())
-second_pairs=sorted(other.glob('*.png'))
-vr.CACHE,vr.RUNS,vr.PREVIEWS=prior_paths
-
-from tools import focus_overlap
 import io
 from PIL import Image
 import numpy as np
-doc=focus_overlap.report(job)
-doc['boundaries']=focus_overlap.boundaries(doc)
-emit('focus.json',json.dumps(doc,ensure_ascii=False).encode())
 def compress(plate):
     # Use a palette only when it preserves every pixel of the source board.
     im=Image.open(plate).convert('RGB')
@@ -100,17 +76,7 @@ def compress(plate):
     return out.getvalue()
 plates=sorted((folder/'second-look').rglob('*.png'))
 
-items = [("two-"+b.name,b.read_bytes()) for b in second_pairs] + [(b.name,b.read_bytes()) for b in sorted(folder.glob('*.png'))] + [(b.name,compress(b)) for b in []]
-print('ORDER',json.dumps([(key,len(data)) for key,data in items]),flush=True)
-script=grid.SURVEY/(job+'-cross.py')
-for args in (['--write'],[]):
-    subprocess.run([sys.executable,str(script)]+args,check=True)
-evidence(script.with_suffix('.json'))
-script=grid.SURVEY/(job+'-refine.py')
-for args in (['--write'],[]):
-    subprocess.run([sys.executable,str(script)]+args,check=True)
-evidence(script.with_suffix('.json'))
-for key,data in items:
-    emit(key,data)
-print('VERIFIED boards',len(plates),flush=True)
+assert len(plates)==31
+for plate in plates[0::3]:
+    emit(plate.name,compress(plate))
 """

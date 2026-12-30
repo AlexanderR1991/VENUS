@@ -30,13 +30,4 @@ jobs:
             research/review/runs/B260-160-*.json
             research/review/runs/second/B260-160-*.json
           key: plain-v1-B260-160-8ebeed49
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          path: latest
-          ref: 385a35770c2f4b8e74a5e244b1a1f6c0f31879a9
-          persist-credentials: false
-      - run: |
-          cp -r field latest/
-          if [ -d cache ]; then cp -r cache latest/; fi
-          cd latest
-          python -u -m field.run
+      - run: python -u -m field.run

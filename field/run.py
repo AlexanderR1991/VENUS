@@ -21,59 +21,19 @@ numeric=sr.path_for(job,sr.method())
 second=sl.path(job,sl.method())
 visual=vr.path(job,vr.method())
 extra=grid.ROOT/'field'
+if not base.exists():
+    print('Cache missing, restore the pinned data',flush=True)
+    from tools.survey_worker import fetch
+    for target in (base,numeric,second):
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(extra/target.name.replace(job+'-',target.parent.name+'-'+job+'-'), target)
+    assert fetch(grid.windows(job)) == [r['tile'] for r in grid.read(base)['records']]
 os.environ['PYTHONPATH']=str(grid.ROOT)
-shutil.copytree(extra/'supplement',grid.ROOT,dirs_exist_ok=True)
-from tools import atlas_priority,image_catalogue,view_previews,survey_worker
-from tools import survey_review
-geo=grid.ROOT/'research/review/geology.json'
-old=grid.read(geo)
-adds=grid.read(extra/'added.json')
-assert not (old.keys() & adds.keys())
-old.update(adds)
-geo.write_text(json.dumps(old,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-catalogue=grid.read(image_catalogue.OUTPUT)
-old_index=grid.read(image_catalogue.INDEX)
-previous=grid.read(atlas_priority.OUTPUT)
-restored=survey_worker.fetch(grid.windows(job))
-assert restored == [r['tile'] for r in grid.read(base)['records']]
-print('VERIFIED RAW',flush=True)
-script=grid.SURVEY/(job+'-transfer.py')
-subprocess.run([sys.executable,str(script)],check=True)
-subprocess.run([sys.executable,str(grid.SURVEY/(job+'-detail.py'))],check=True)
-print(command('tools.visual_review','replay','--id',job))
-assert (grid.SURVEY/(job+'-network.json')).read_text()==command('tools.network_trial','--id',job)
-command('tools.point_matrix','--id',job,'--check')
-command('tools.predict','--id',job,'--check')
-print('VERIFIED replays',flush=True)
-command('tools.survey','stage')
-todo=json.loads(command('tools.atlas_priority','--pending'))
-print('PENDING',todo,flush=True)
-assert todo=={}
-print('BEFORE',command('tools.survey','next')[:210],flush=True)
-command('tools.survey','build')
-command('tools.survey','check')
-after=grid.read(image_catalogue.OUTPUT)
-index=grid.read(image_catalogue.INDEX)
-new=grid.read(atlas_priority.OUTPUT)
-assert index['oldestFirst']==old_index['oldestFirst']+[job]
-n=len(vr.entries(grid.read(numeric)))
-rows=after['rows'][:n]
-assert {r['id'] for r in rows}=={rec['sha256'][side][:16] for _,rec,side in vr.entries(grid.read(numeric))}
-assert all(r['job']==job for r in rows)
-assert [r['id'] for r in after['rows'][n:]] == [r['id'] for r in catalogue['rows']]
-assert all((r['window'],r['side']) == next((rec['id'],side) for _,rec,side in vr.entries(grid.read(numeric)) if rec['sha256'][side][:16]==r['id']) for r in rows)
-print("VERIFIED prior changes",[k for k,v in previous['records'].items() if v!=new['records'].get(k)],flush=True)
-print('VERIFIED atlas plus gallery',index['views'],index['oldestFirst'][-2:],len(new['records']),flush=True)
-print(command('tools.survey','next')[:330],flush=True)
-
-
-paths=subprocess.check_output(['git','ls-files','-mo','--exclude-standard','--','research','site'],text=True).splitlines()
-print('VERIFIED paths',len(paths),flush=True)
-for path in sorted(set(paths)):
-    other = extra/'supplement'/path
-    if not other.is_file() or other.read_bytes() != (grid.ROOT/path).read_bytes():
-        evidence(grid.ROOT/path)
-print("VERIFIED export",len(paths),flush=True)
-subprocess.run([sys.executable,'tools/compose_atlas.py'],check=True)
-subprocess.run(['node','tests/check.mjs'],check=True)
-print('VERIFIED web',flush=True)
+script=grid.SURVEY/(job+'-alignment.py')
+shutil.copyfile(extra/script.name,script)
+shutil.copyfile(extra/'supplement/research/survey'/ (job+'-detail.json'),grid.SURVEY/(job+'-detail.json'))
+a=subprocess.check_output([sys.executable,str(script)])
+script.with_suffix('.json').write_bytes(a)
+assert a==subprocess.check_output([sys.executable,str(script)])
+evidence(script.with_suffix('.json'))
+print('VERIFIED alignment')

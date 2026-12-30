@@ -51,12 +51,12 @@ planned=grid.SURVEY/(job+'-plan.md')
 assert planned.read_bytes()==(extra/'research/survey'/(job+'-plan.md')).read_bytes()
 planned.unlink()
 command('tools.survey','check')
-shutil.copyfile(extra/'research/survey'/(job+'-plan.md'),planned)
 plan=json.loads(command('tools.survey','next'))
 print('PLAN',plan['job'],plan.get('action'),plan.get('run'),flush=True)
 assert plan['job']==job and plan.get('run')=='python -m tools.survey work --id B079-024 --download --jobs 2'
 command('tools.survey','work','--id',job,'--download','--jobs','2')
 print('VERIFIED work',flush=True)
+shutil.copyfile(extra/'research/survey'/(job+'-plan.md'),planned)
 command('tools.visual_review','prepare','--id',job)
 for board in sorted(folder.glob('*.png')):
     emit(board.name,board.read_bytes())

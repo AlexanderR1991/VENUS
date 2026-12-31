@@ -848,7 +848,7 @@ function researchRecords(data, lang, images, hydro, gallery) {
       overlay.append(r);
     }
   }
-  function matrixDetail(box, pair) {
+  function matrixDetail(box, pair, row) {
     const details = node("details", "", "second-reading matrix-detail");
     const inset = node("div"), image = node("img");
     image.src = "media/radar/matrix-27d6549e.png";
@@ -856,7 +856,10 @@ function researchRecords(data, lang, images, hydro, gallery) {
     image.alt = t("Vergrößerung aus dem linken Radarbild. Rechts stehen vier helle Flecken untereinander.",
       "Enlargement from the left radar image. Four bright spots form a column on the right.");
     inset.append(image);
-    if(gallery?.scales) inset.append(gallery.scales.scaleBar(64*gallery.scales.cellKm));
+    if(gallery?.scales){
+      inset.append(gallery.scales.scaleBar(64*gallery.scales.cellKm));
+      gallery.scales.orientation?.(inset,{centre:[row.lat,row.lon],side:row.look});
+    }
     details.append(node("summary", t("Punktmatrix unten rechts untersuchen", "Inspect the lower-right dot pattern")), inset);
     const {svg, overlay, controls} = comparisonLayer(details, inset, t("Neun Markierungen", "Nine markers"));
     const smooth = node("button", t("Glättung 3 × 3", "3 × 3 smoothing"));
@@ -2266,7 +2269,7 @@ function researchRecords(data, lang, images, hydro, gallery) {
         image.alt = title+t(" · Radarvergleich in voller Größe öffnen", " · Open full-size radar comparison");
         link.append(image);
         link.classList.add("detail-pair");
-        gallery?.scales?.detailScales(link);
+        gallery?.scales?.detailScales(link,{centre:[row.lat,row.lon],side:row.look});
         const caption = t("Links die geprüfte Aufnahme, rechts der Gegenblick am selben Ort. Jedes Bild zeigt 22,5 km Breite. Schwarz markiert Datenlücken.",
           "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
         box.append(link, node("p", caption, "quiet"));
@@ -2300,7 +2303,7 @@ function researchRecords(data, lang, images, hydro, gallery) {
           sampleOverlay(box, link, t("Beide Messfelder zeigen", "Show both test areas"),
             [[150.5,150.5,65,0],[156.5,ladder ? 146.5 : 156.5,65,0,true]]);
         }
-        if (row.id === "27d6549e") matrixDetail(box, link);
+        if (row.id === "27d6549e") matrixDetail(box, link, row);
         if (row.id === "45b4e4e4") {
           box.append(node("strong", t("Derselbe Knick, zwei Urteile", "One bend, two judgements")),
             node("p", t("Die erste Lesung markiert den Knick zur Nachprüfung. Die zweite hält ihn für unauffällig. Die Punkte liegen 474 m auseinander. Von 4.225 Pixeln je Messfeld teilen sie 3.717.",

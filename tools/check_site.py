@@ -140,7 +140,7 @@ if "--live" in sys.argv:
                   "media/radar/B079-016-context.jpg", "media/radar/B079-016-refine.svg",
                   *["media/radar/"+Path(path).name for path in COMPARISONS],
                   "aufnahmen.html", "images.html", "verfahren.html", "methods.html", "radar-guide.css",
-                  "jpl-comparison.mjs", "midr-index.mjs", "jpl-comparison.css",
+                  "radar-orientation.mjs", "jpl-comparison.mjs", "midr-index.mjs", "jpl-comparison.css",
                   "media/radar/jpl/PIA00255.jpg", "media/radar/jpl/PIA00256.jpg", "media/radar/jpl/PIA00086.jpg",
                   "media/radar/jpl/PIA00234.jpg", "media/radar/jpl/PIA00093.png",
                   "radar-scale.css", "radar-scale.mjs", "specials.mjs",
@@ -148,6 +148,8 @@ if "--live" in sys.argv:
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
                   "water-model.js", "water-native.js", "media/gtdr-v2/manifest.json", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
+                  "radar-lab.html", "radar-lab.css", "radar-lab.mjs", "terrain-model.mjs", "terrain-view.mjs",
+                  "media/radar/echo-fields.json",
                   "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
                   "jelitto.css", "jelitto.js", "media/hamburg.svg", "media/jelitto.json",
                   "VENUS-01.html", "media/radar/ratings.json", "media/radar/lines.json",
@@ -213,6 +215,16 @@ def check_gallery(p, w, lang):
     assert cards.evaluate_all("a=>a.map(x=>x.dataset.grade)")==[r["grade"] or "gray" for r in rows]
     # Check every thumbnail against the underlying grid, including nonstandard widths.
     expect(cards.locator(".radar-scale")).to_have_count(len(rows))
+    gyros=cards.locator(".radar-gyro")
+    expect(gyros).to_have_count(len(rows))
+    assert gyros.evaluate_all("a=>a.map(e=>e.dataset.look)")==[r["side"] for r in rows]
+    assert gyros.evaluate_all("""all=>all.every(e=>{
+        const ring=e.parentElement.querySelector('.ring')
+        if(!ring) return true
+        const a=e.getBoundingClientRect(), b=ring.getBoundingClientRect()
+        return a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top
+    })""")
+    expect(p.locator("#jpl .radar-gyro")).to_have_count(0)
     spans=cards.locator(".radar-scale").evaluate_all("""bars=>bars.map(b=>
         100*parseFloat(b.textContent)/parseFloat(b.style.width))""")
     assert all(abs(n-.075*r["shape"][1])<.01 for n,r in zip(spans,rows,strict=True))
@@ -323,6 +335,21 @@ def check_gallery(p, w, lang):
         assert p.goto(base+gallery+"?colour=blue&image="+diagonal["id"]).ok
         expect(p.locator("#frame .distance-label")).to_have_text("≈ 19,5 km" if de else "≈ 19.5 km")
         expect(p.locator("#frame .distance-line circle")).to_have_count(2)
+        gyro=p.locator("#frame .radar-gyro")
+        expect(gyro).to_have_attribute("data-look","Left")
+        # Decode the rendered SVG, including the orientation on the southern hemisphere.
+        picture=gyro.evaluate("""async e=>{
+            const url=getComputedStyle(e).backgroundImage.slice(5,-2)
+            const img=new Image()
+            img.src=url
+            await img.decode()
+            return decodeURIComponent(url)
+        }""")
+        assert "scale(1 1)" in picture and "NaN" not in picture
+        p.locator("#gyro-toggle").click()
+        expect(gyro).to_be_hidden()
+        p.locator("#gyro-toggle").click()
+        expect(gyro).to_be_visible()
         expect(bars).to_have_text("20 km")
         assert bars.evaluate("""e=>{const r=e.getBoundingClientRect(),b=e.parentElement.getBoundingClientRect();
             return Math.abs(r.width-b.width*20/115.2)<1 && r.left-b.left<15 && b.bottom-r.bottom<15}""")
@@ -331,9 +358,13 @@ def check_gallery(p, w, lang):
         switches.nth(1).click()
         expect(p.locator("#frame .distance-line")).to_have_count(0)
         expect(p.locator("#frame img")).to_have_attribute("src",sides[("V260-161","Right")]["image"])
+        expect(gyro).to_have_attribute("data-look","Right")
+        reverse=gyro.evaluate("e=>decodeURIComponent(getComputedStyle(e).backgroundImage.slice(5,-2))")
+        assert reverse==picture.replace("scale(1 1)", "scale(-1 1)")
         expect(bars).to_have_text("20 km")
         switches.nth(2).click()
         expect(bars).to_have_text(["5 km","5 km"])
+        assert gyro.evaluate_all("a=>a.map(e=>e.dataset.look)")==["Left","Right"]
         assert bars.first.evaluate("e=>Math.abs(e.offsetWidth-e.parentElement.clientWidth/9)<1")
         p.keyboard.press("Escape")
         if w==1366:
@@ -344,6 +375,7 @@ def check_gallery(p, w, lang):
                 p.locator("#switch-image button").nth(2).click()
                 p.locator("#frame img").evaluate("img=>img.decode()")
                 expect(bars).to_have_count(count)
+                expect(gyro).to_have_count(count)
                 p.keyboard.press("Escape")
         # The manual high-priority field uses the whole preview, not the clipped detail pair.
         field = next(r for r in rows if r["id"] == "7c262083c1af71c7")
@@ -353,6 +385,7 @@ def check_gallery(p, w, lang):
         expect(crop).to_be_visible()
         expect(crop.locator("img")).to_have_attribute("src", field["image"])
         expect(crop.locator(".radar-scale")).to_have_text("5 km")
+        expect(gyro).to_be_visible()
         assert crop.locator("img").evaluate("async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]}") == [608,304]
         labels = ["≈ 11.9 km", "≈ 4.0 km", "≈ 11.4 km", "≈ 4.8 km"]
         expect(crop.locator("text")).to_have_text([s.replace(".", ",") if de else s for s in labels])
@@ -392,6 +425,7 @@ def check_gallery(p, w, lang):
             expect(p.locator("#frame img")).to_have_attribute("src",target["image"])
             p.locator("#frame img").evaluate("img=>img.decode()")
             expect(p.locator("#explanation .original")).to_have_text(target["note"])
+            assert p.locator("#explanation .lab-link").get_attribute("href").endswith("&image="+target["id"])
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
@@ -416,10 +450,19 @@ def check_gallery(p, w, lang):
         expect(preview.locator(".radar-scale")).to_have_text("20 km")
         preview.click()
         expect(preview.locator(".radar-scale")).to_have_text("5 km")
+        expect(preview.locator(".radar-gyro")).to_be_visible()
         preview.click()
         expect(preview.locator(".radar-scale")).to_have_text("20 km")
         repeated=panel.locator(".look-repeat")
         expect(repeated).to_have_count(0)
+        # A focus near the centre moves to the top right when enlarged.
+        crop.select_option(label="PIA00205 · L · 0, 0")
+        preview.click()
+        expect(preview.locator(".radar-gyro.gyro-left")).to_be_visible()
+        assert preview.evaluate("""e=>e.querySelector('.radar-gyro').getBoundingClientRect().right <
+            e.querySelector('.look-focus').getBoundingClientRect().left""")
+        preview.click()
+        expect(preview.locator(".radar-gyro.gyro-left")).to_have_count(0)
         crop.select_option(label="V079-010 · L · 1152, 0")
         expect(repeated).to_contain_text("48 × 48")
         first=panel.locator(".look-focus").get_attribute("style")
@@ -2689,11 +2732,13 @@ def check_viewport(size):
         expect(p.locator("#radar-plot .net-overlay")).to_be_visible()
         p.locator("#radar-jpl").click()
         expect(p.locator("#radar-plot .net-overlay")).to_have_count(0)
+        expect(p.locator("#radar-plot .radar-gyro")).to_have_count(0)
         expect(network).to_be_hidden()
         assert p.locator("#radar-lines").is_hidden() and p.locator("#radar-lines-toggle").is_disabled()
         p.locator("#radar-image").evaluate("e=>e.decode()")
         assert p.locator("#radar-image").get_attribute("src").endswith("PIA00205.jpg")
         p.locator("#radar-fmap").click()
+        expect(p.locator("#radar-plot .radar-gyro")).to_have_attribute("data-look","Left")
         expect(p.locator("#radar-plot .net-overlay")).to_be_visible()
         network.click()
         p.locator("#radar-lines").wait_for()
@@ -2783,6 +2828,9 @@ def check_viewport(size):
             p.go_back()
         check_jelitto(p,w,lang)
         check_gallery(p,w,lang)
+        if w in (1366, 320, 1280):
+            from check_terrain import verify
+            verify(p, base, w, lang == "en")
         assert not errors,errors
         p.close()
         browser.close()

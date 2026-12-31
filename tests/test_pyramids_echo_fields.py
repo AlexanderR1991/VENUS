@@ -75,13 +75,21 @@ class ContrastFields(unittest.TestCase):
         self.assertEqual(len(doc['windows']), s['windows'])
         hits = Counter()
         for key, w in doc['windows'].items():
-            print('ECHO_DATA', key, ef.encode(w).strip())
             self.assertEqual('transfer' in w, w['kind'] == 'joint')
             if 'transfer' in w:
                 line = ''.join(w['transfer'])
                 for sign in '+-':
                     hits[sign] += int(sign in line)
                 hits['both'] += int('+' in line and '-' in line)
-
-
         print('ECHO_WINDOWS', dict(hits))
+        frozen = ef.read(ef.ROOT/'research/review/runs/echo/fields-1-B062-016.json')
+        self.assertEqual(frozen['schema'], doc['schema'])
+        for key, w in frozen['windows'].items():
+            self.assertEqual(doc['windows'][key], w, key)
+        if len(frozen['windows']) == s['windows']:
+            self.assertEqual(frozen['summary'], s)
+        overlays = ef.read(ef.RADAR/'echo-fields.json')
+        current = ef.overlay(doc)
+        for key, layer in overlays.items():
+            self.assertEqual(layer, current[key], key)
+        self.assertTrue(ef.overlay(frozen).keys() <= overlays.keys())

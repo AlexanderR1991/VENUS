@@ -68,6 +68,8 @@ def verify_live():
                          'radar-methods.js', 'radar-methods.css', 'media/radar/forecast.json', 'planet.js', 'planet.css',
                          'media/radar/priorities.json', 'planet-atlas.js',
                          'media/radar/context.json', 'media/radar/scan-progress.json',
+                         'radar-lab.html', 'radar-lab.css', 'radar-lab.mjs', 'terrain-model.mjs', 'terrain-view.mjs',
+                         'media/radar/echo-fields.json',
                          'media/radar/footprints.json', 'index.html', 'en.html', 'planet-research.js'):
                 expected = (Path('site')/name).read_bytes()
                 with urlopen(SITE+name, timeout=20) as res:

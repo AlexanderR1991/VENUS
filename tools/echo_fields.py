@@ -216,6 +216,11 @@ def build(*, decoys=False):
     return dict(schema=SCHEMA, summary=summary, windows=output)
 
 
+def overlay(doc):
+    return {key: dict(views=[w['views'][side]['id'] for side in ('Left', 'Right')], grid=w['transfer'])
+            for key, w in doc['windows'].items() if 'transfer' in w}
+
+
 def encode(doc):
     return json.dumps(doc, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(',', ':'))+'\n'
 
@@ -224,7 +229,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--window', help='Print one window, keeping the complete inventory check')
     parser.add_argument('--summary', action='store_true')
+    parser.add_argument('--write-overlay', action='store_true', help='Refresh only the optional lab layer')
     args = parser.parse_args()
     doc = build(decoys=True)
+    if args.write_overlay:
+        (RADAR/'echo-fields.json').write_text(encode(overlay(doc)), encoding='utf-8')
     print(encode(doc['summary'] if args.summary else doc['windows'][args.window] if args.window else doc),
           end='')

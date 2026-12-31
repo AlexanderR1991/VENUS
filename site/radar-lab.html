@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VENUS · 3D-Radarlabor</title>
+  <link rel="icon" href="media/globe.webp">
+  <link rel="stylesheet" href="radar-lab.css">
+  <script type="module" src="radar-lab.mjs"></script>
+</head>
+<body>
+  <header><a id="home" href="./#radar">VENUS</a><span data-en="Radar lab / 3D">Radarlabor / 3D</span><a id="gallery" href="aufnahmen.html" data-en="Images ↗">Aufnahmen ↗</a><a id="language" href="?lang=en">EN</a></header>
+  <main>
+    <div class="heading">
+      <div><small id="position">MAGELLAN / FMAP + GTDR</small><h1 id="title" data-en="Terrain in 3D">Gelände in 3D</h1></div>
+      <label class="picker"><span data-en="Choose an image">Aufnahme wählen</span><select id="views" disabled></select></label>
+    </div>
+    <div id="examples" class="examples">
+      <button data-place="PIA00149">Maxwell Montes</button><button data-place="LADA-7">LADA-7</button><button data-place="V187-302" data-en="Steep relief">Steilhang</button><button data-place="V187-301" data-en="Reversing contrast">Kontrastwechsel</button><button data-place="A09">A09</button>
+    </div>
+    <div class="workspace">
+      <section class="viewer">
+        <div class="stage">
+          <canvas id="surface" tabindex="0" aria-label="3D"></canvas>
+          <div class="stamp"><span id="heightScale"></span><span id="viewAngle"></span></div>
+          <p id="status" role="status" data-en="Loading Magellan data …">Magellan-Daten werden geladen …</p>
+          <div class="zoom"><button id="minus" aria-label="−">−</button><button id="plus" aria-label="+">+</button></div>
+        </div>
+        <div class="strip">
+          <div class="group"><button id="reset" data-en="Reset">Ausgangslage</button><button id="top" data-en="Top view">Draufsicht</button><button id="spin" aria-pressed="false" data-en="Orbit">Umlauf</button></div>
+          <span class="hint" data-en="Drag to rotate and tilt · Click to probe">Ziehen zum Drehen und Kippen · Klick zum Messen</span>
+        </div>
+      </section>
+      <aside>
+        <small data-en="Surface">Oberfläche</small>
+        <div id="modes" class="group"><button data-mode="mix" data-en="Combined">Kombiniert</button><button data-mode="radar">Radar</button><button data-mode="height" data-en="Elevation">Höhe</button><button data-mode="transfer" data-en="Contrast">Kontrast</button></div>
+        <div class="comparison"><b id="look"></b><button id="peer" data-en="Opposite look ⇄">Gegenblick ⇄</button></div>
+        <p id="interpretation"></p>
+        <div class="rangeLabel"><label for="ex" data-en="Vertical exaggeration">Höhenüberhöhung</label><output id="factor"></output></div>
+        <input type="range" min="1" max="15" value="6" step="1" id="ex">
+        <div class="ends"><button id="true" data-en="1× true scale">1× Originalmaß</button><span>15×</span></div>
+        <dl><div><dt data-en="Map extent">Kartenausschnitt</dt><dd id="extent"></dd></div><div><dt data-en="GTDR range">Höhenbereich</dt><dd id="range"></dd></div><div><dt data-en="Vertical span">Höhenspanne</dt><dd id="relief"></dd></div></dl>
+      </aside>
+    </div>
+    <section class="profile">
+      <div class="profileTop"><h2 data-en="West–east profile">Profil von West nach Ost</h2><label><input id="line" type="checkbox" checked> <span data-en="Show section">Schnitt anzeigen</span></label></div>
+      <div class="readout"><strong id="value"></strong><span id="distance"></span><span id="spread"></span></div>
+      <canvas id="chart" aria-label="Profil"></canvas>
+      <div class="sliders"><label><span data-en="North → south">Nord → Süd</span><input id="cut" type="range" min="0" max="1000" value="500"></label><label><span data-en="West → east (km)">West → Ost (km)</span><input id="cursor" type="range" min="0" max="1000" value="500"></label></div>
+      <p data-en="The chart rescales vertically. Heights in metres relative to the 6,051 km reference radius. The line interpolates between grid samples.">Die Kurve passt ihre Höhe dem Profil an. Höhen in Metern über dem Bezugsradius von 6.051 km. Zwischen den Rasterwerten wird interpoliert.</p>
+    </section>
+    <section class="reading">
+      <div><small data-en="How to read this view">So liest du das Bild</small><h2 id="lesson"></h2><p id="guide"></p></div>
+      <div class="measures">
+        <div><b>75 m</b><span id="pixels"></span></div>
+        <div><b>120–300 m</b><span data-en="Approximate resolution of the original radar imagery.">Ungefähre Auflösung der ursprünglichen Radaraufnahme.</span></div>
+        <div><b id="step"></b><span data-en="GTDR sample spacing here, east–west × north–south.">Abstand der Höhenrasterpunkte hier, Ost–West × Nord–Süd.</span></div>
+        <div><b>10–30 km</b><span data-en="Approximate diameter of one altimeter footprint. Small bright edges have no separate measured height.">Ungefährer Durchmesser einer Höhenmessung. Für einzelne feine Kanten fehlt eine eigene Höhenmessung.</span></div>
+      </div>
+    </section>
+    <p id="gaps"></p>
+    <footer><span>Magellan · NASA / JPL / USGS</span><a href="https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_gxdr/document/gxdr_userguide.pdf">GxDR ↗</a><a href="https://github.com/AlexanderR1991/VENUS/blob/main/research/review/echo-fields.md" data-en="Method and limits ↗">Methode und Grenzen ↗</a></footer>
+  </main>
+</body>
+</html>

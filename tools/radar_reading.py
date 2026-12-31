@@ -25,7 +25,7 @@ ACROSS = np.array([0., -.3, .3, -.6, .6, -1.2, 1.2])
 OFFSETS = [(0, 0)] + [(x, y) for x in (-7.2, 0, 7.2) for y in (-7.2, 0, 7.2) if x or y]
 # Explicit readings of the cited local geology notes. No parsing translated prose at runtime.
 SEAMS = {'79cb8111', 'adc914c2', '8015a23c', 'a81aa677', '27d1969f', '47b27a8c'}
-FLOWS = {'054574f5', '0b8a6105', '7f2cc45d', 'cf238a89', 'cdf915e8', 'ac59102a', '2ca011f3'}
+FLOWS = {'054574f5', '0b8a6105', '7f2cc45d', 'cf238a89', 'cdf915e8', 'ac59102a', '2ca011f3', '32381c5c'}
 GROUPS = ('paired', 'local', 'open', 'terrain', 'flow', 'strip', 'reference', 'background')
 
 
@@ -245,6 +245,9 @@ def build():
     for r in read(RADAR/'second-look.json')['items']:
         items[r['id'], r['look']].append(r)
     region = {key: relief(b) for key, b in windows.items()}
+    # A legacy fixed-only look can have a locally registered opposite without a
+    # joint survey area. Use it only at its independently validated original mark.
+    fixed = {v['id'] for v in read(RADAR/'context.json')['visual'] if v['opposite'] is not None}
     original = Counter()
     result = {}
     for r in rows:
@@ -263,7 +266,9 @@ def build():
         a = image(r['image'])
         b = windows[key]
         peer = sides.get((key, 'Left' if side == 'Right' else 'Right'))
-        other = image(peer['image']) if peer and (b['sharedPixels'] or 0) > 0 else None
+        paired = (b['sharedPixels'] or 0) > 0
+        local = b['sharedPixels'] is None and source == 'mark' and code in fixed
+        other = image(peer['image']) if peer and (paired or local) else None
         size = np.array(r['shape'][::-1])
         if list(size) != [b['width'], b['height']] or (other is not None and a.shape != other.shape):
             raise ValueError('Different geometry '+key)

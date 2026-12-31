@@ -71,6 +71,8 @@ class ReadRadar(unittest.TestCase):
         self.assertEqual(doc['rows']['96635d1dee262e09']['group'], 'background')
         self.assertEqual(doc['rows']['56ebe929add78935']['box']['reverse'], 0)
         self.assertIsNotNone(doc['rows']['bd9a5b1896ae34ff']['echo']['other'])
+        self.assertIsNotNone(doc['rows']['ac59102a5c270979']['echo']['other'])
+        self.assertEqual(doc['rows']['32381c5ca4589565']['group'], 'flow')
         import json
         for key in ('schema','groups','original'):
             print('READING', key, json.dumps(doc[key], separators=(',',':')))

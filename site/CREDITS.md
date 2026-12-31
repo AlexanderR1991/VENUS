@@ -99,3 +99,23 @@ The map uses 20 registered FMAP windows and two opposite looks. The PNG copies r
 Der Edfu-Plan ist der Scan aus dem Buch von 1893, die anderen drei Dateien sind die 960-Pixel-Fassungen von Wikimedia Commons. Alle vier sind unverändert. Die Abbildungen haben unterschiedliche Maßstäbe und dienen dem Formenvergleich.
 
 The Edfu plan is the scan from the 1893 book. The other three images are the 960-pixel versions from Wikimedia Commons. All four files are unmodified. They are shown at different scales to compare shapes.
+
+### NASA/JPL · Bildvergleich / Image comparison
+
+Die Galerie vergleicht die Bildmitte, der Atlas den gewählten Prüfpunkt. Die zehn Beispielorte sind Näherungen und haben keine eigene Bewertung. Nur Karten mit bekannter Projektion erhalten einen Positionsring. Er kann auch in einer Datenlücke liegen. Eine andere Darstellung derselben Magellan-Messung liefert keine unabhängige Bestätigung.
+
+The gallery uses the centre of each view and the atlas uses the selected point. The ten examples are approximate locations without grades. Only projected maps get a marker. A marker can fall in a data gap. Reprocessing the same Magellan measurements does not provide independent confirmation.
+
+Local previews in `media/radar/jpl/` · NASA/JPL. The source pages provide the original images and processing notes.
+
+- [PIA00255 · western map](https://www.jpl.nasa.gov/images/pia00255-venus-simple-cylindrical-map-of-surface-western-half/) and [PIA00256 · eastern map](https://www.jpl.nasa.gov/images/pia00256-venus-simple-cylindrical-map-of-surface-eastern-half/) use simple cylindrical coordinates. Longitude spans 187.5° from 240° E and 52.5° E respectively. North is up. Both use simulated colours and filled gaps.
+- [PIA00086 · Lavinia](https://www.jpl.nasa.gov/images/pia00086-mosaic-of-large-impact-craters/) shows the region of Aglaonice. [PIA00234 · Gula Mons](https://www.jpl.nasa.gov/images/pia00234-venus-3-d-perspective-view-of-gula-mons/) is a rendered perspective. [PIA00093 · Ishtar Terra](https://www.jpl.nasa.gov/images/pia00093-perspective-view-of-ishtar-terra/) uses Pioneer Venus altimetry and shows only broad relief.
+- The regional list in [jpl-comparison.mjs](jpl-comparison.mjs) uses existing scene IDs and reference points. The proximity fallback within 0.45° is a regional suggestion only. The three extra reference points refer to comparison sites, not image centres. Add reviewed regional publications to this list with their reference point, source URL and local preview.
+
+#### Magellan · MIDR
+
+[User guide](https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_midr/document/midr_userguide.pdf) · [PDS cumulative index](https://pds-geosciences.wustl.edu/mgn/mgn-v-rdrs-5-midr-full-res-v1/mg_0124/index/mcumdir.tab) · [F-MIDR](https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_midr/browse/fmidr/) · [C1-MIDR](https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_midr/browse/cmidr/).
+
+[midr-index.mjs](midr-index.mjs) is a subset of the archive. Every new view is checked against it at display time, irrespective of grade. To extend it, verify the browse filename, mode and volume against the PDS catalogues. Read CENTER_LONGITUDE and X_AXIS_PROJECTION_OFFSET from the first framelet label on that volume. The common Y_AXIS_PROJECTION_OFFSET is 4096. Entries flagged `frame` approximate the central meridian from framelet 05 and the line offset from the northern boundary in FRAME.TAB. Preserve the flag when updating those records.
+
+For a latitude in degrees use 1408.13045 pixels/degree for F and one third for C1. Subtract latitude times this scale from the line offset. Add the shortest signed longitude difference times the scale and the cosine of latitude to sample 4096. Divide sample and line by 8192 and 7168 respectively. The 4096 × 3584 JPEG uses the same fractions at 150 or 450 m/pixel. Small rounding and registration errors are possible. Rank covering frames by sampling, matching acquisition mode when known, then distance from the edge. The browser requests archive JPEGs only after explicit selection.

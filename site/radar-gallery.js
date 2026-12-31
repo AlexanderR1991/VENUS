@@ -125,6 +125,14 @@
       patchLink=link;
       sync(modal.open ? visible[position]?.id : null);
     }
+    let place=/^(?:[1-9]|10)$/.test(initial.get("jpl")) ? Number(initial.get("jpl")) : 0;
+    const comparison=import("./jpl-comparison.mjs").then(module=>{
+      module.mount($("network"),t,{series:true,initial:place,onChange:value=>{
+        place=value;
+        sync(modal.open ? visible[position]?.id : null);
+      }});
+      return module.mount($("image-label"),t);
+    }).catch(error=>console.warn("JPL comparison unavailable",error));
     let network=initial.get("net")==="1";
     $("frame").dataset.network=network?"1":"0";
     $("frame").addEventListener("networkchange",e=>{
@@ -143,6 +151,7 @@
         if(test) params.set("test",test);
         if(patchLink) patchLink.href="?"+params.toString()+"#second-look";
       }
+      if(place) params.set("jpl",place);
       if(id) params.set("image",id);
       if(id && network) params.set("net","1");
       const suffix=(params.size?"?"+params.toString():"")+(secondLook.open?"#second-look":"");
@@ -299,6 +308,7 @@
           a.href=atlas(r.atlas);
           related.append(a);
         }
+        comparison.then(show=>show?.({lat:r.centre[0],lon:r.centre[1],window:r.window,side:r.side}));
         $("log").href=repo+source.get(r.job);
       }
       function mode(i){
@@ -339,7 +349,7 @@
     $("next").onclick=()=>inspect(visible[position+1]);
     $("close").onclick=()=>modal.close();
     modal.addEventListener("keydown",event=>{
-      if(!["ArrowLeft","ArrowRight"].includes(event.key)) return;
+      if(event.target.matches("select") || !["ArrowLeft","ArrowRight"].includes(event.key)) return;
       event.preventDefault();
       inspect(visible[position+(event.key==="ArrowLeft"?-1:1)]);
     });

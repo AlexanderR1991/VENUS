@@ -29,5 +29,6 @@ jobs:
             research/survey/runs/B062-016-*.json
             research/review/runs/B062-016-*.json
             research/review/runs/second/B062-016-*.json
-          key: venus-nested-0c729-v1
+          key: venus-nested-0c729-v2
+          restore-keys: venus-nested-0c729-v1
       - run: python -u -m field.run

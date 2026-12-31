@@ -98,7 +98,7 @@ const venusTerrain=(async function(){
     let water=model.flood(0),waterEdited=false;
     const lang=de?"de":"en";
     const [scales,collection]=await Promise.all([
-      import("./radar-scale.mjs").catch(()=>null),import("./specials.mjs").catch(()=>null)
+      import("./radar-scale.mjs?v=gyro1").catch(()=>null),import("./specials.mjs").catch(()=>null)
     ]);
     const survey=scanView(lang,()=>draw());
     const fingers=t("Ziehen oder Pfeiltasten zum Drehen","Drag or use arrow keys to rotate");
@@ -332,6 +332,9 @@ const venusTerrain=(async function(){
         ruler.className="image-ruler";
         plot.append(ruler);
         if(fmap){
+          // The primary FMAP rasters come from the left-looking mosaic.
+          scales.orientation(ruler,{centre:[current.lat,current.lon],side:"Left",
+            point:area==="A4"?[875,250]:null});
           survey.windowFor(current.id).then(w=>{
             if(w && ruler.isConnected) ruler.append(scales.scaleBar(w.width*scales.cellKm));
           });
@@ -473,7 +476,12 @@ const venusTerrain=(async function(){
       const left=Math.max(0,Math.min(x-w/2,width-w)),top=Math.max(0,Math.min(y-h/2,height-h));
       crossPlot.style.aspectRatio=w+" / "+h;
       crossPlot.querySelector(".radar-scale")?.remove();
-      if(scales) crossPlot.append(scales.scaleBar(w*scales.cellKm));
+      crossPlot.querySelector(".radar-gyro")?.remove();
+      if(scales){
+        crossPlot.append(scales.scaleBar(w*scales.cellKm));
+        scales.orientation(crossPlot,{centre:[site.lat,site.lon],side:crossRight?"Right":"Left",
+          point:[1000*(x-left)/w,1000*(y-top)/h]});
+      }
       Object.assign(crossImage.style,{left:-100*left/w+"%",top:-100*top/h+"%",width:100*width/w+"%",height:100*height/h+"%"});
       const src=crossRight?site.rightImage:site.image;
       if(crossImage.getAttribute("src")!==src)crossImage.src=src;

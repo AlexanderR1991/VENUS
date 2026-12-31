@@ -1,4 +1,4 @@
-import {cellKm, scaleBar} from "./radar-scale.mjs";
+import {cellKm, scaleBar, orientation} from "./radar-scale.mjs?v=gyro1";
 
 /* Each selection addresses one crop in one look. The opposite look keeps its coordinates. */
 export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,patch,test,selectPatch,body}) {
@@ -126,6 +126,7 @@ export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,patch,test
       toggle.setAttribute("aria-pressed",String(target!==row));
       preview.replaceChildren(canvas,scaleBar((preview.classList.contains("zoomed")?384:w)*cellKm));
       canvas.replaceChildren(img,field,local);
+      orientation(preview,{...target,point:[1000*focus[0]/w,1000*focus[1]/h]});
       imageLink.href="?image="+target.id;
       atlasLink.href=atlas(target.atlas);
       img.alt=item.id+" · "+side(target);

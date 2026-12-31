@@ -452,6 +452,14 @@ def check_gallery(p, w, lang):
         expect(preview.locator(".radar-scale")).to_have_text("20 km")
         repeated=panel.locator(".look-repeat")
         expect(repeated).to_have_count(0)
+        # A focus near the centre moves to the top right when enlarged.
+        crop.select_option(label="PIA00205 · L · 0, 0")
+        preview.click()
+        expect(preview.locator(".radar-gyro.gyro-left")).to_be_visible()
+        assert preview.evaluate("""e=>e.querySelector('.radar-gyro').getBoundingClientRect().right <
+            e.querySelector('.look-focus').getBoundingClientRect().left""")
+        preview.click()
+        expect(preview.locator(".radar-gyro.gyro-left")).to_have_count(0)
         crop.select_option(label="V079-010 · L · 1152, 0")
         expect(repeated).to_contain_text("48 × 48")
         first=panel.locator(".look-focus").get_attribute("style")

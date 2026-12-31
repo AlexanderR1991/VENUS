@@ -380,7 +380,7 @@ import {specials} from "./specials.mjs";
         describe(chosen||r);
         const paired=!chosen && opposite && !(measure && i===options.length-1);
         const fromWest=(chosen||r).side==="Left";
-        gyroCaption.textContent=t("Weißer Punkt am Bildort, goldener Äquator. ","White dot at the site, gold equator. ")+
+        gyroCaption.textContent=t("Der weiße Punkt zeigt den Bildort, Gold den Äquator. ","The white dot marks the site, the gold line the equator. ")+
           (paired ? t("Die Pfeile zeigen die ungefähren Radarrichtungen.","Arrows show approximate radar directions.") :
            fromWest ? t("Radar etwa von West nach Ost →","Radar roughly west to east →") :
                       t("Radar etwa von Ost nach West ←","Radar roughly east to west ←"));

@@ -858,7 +858,7 @@ function researchRecords(data, lang, images, hydro, gallery) {
     inset.append(image);
     if(gallery?.scales){
       inset.append(gallery.scales.scaleBar(64*gallery.scales.cellKm));
-      gallery.scales.orientation(inset,{centre:[row.lat,row.lon],side:row.look});
+      gallery.scales.orientation?.(inset,{centre:[row.lat,row.lon],side:row.look});
     }
     details.append(node("summary", t("Punktmatrix unten rechts untersuchen", "Inspect the lower-right dot pattern")), inset);
     const {svg, overlay, controls} = comparisonLayer(details, inset, t("Neun Markierungen", "Nine markers"));

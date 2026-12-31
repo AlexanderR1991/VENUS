@@ -32,6 +32,8 @@ def verify(p, base, width, english):
     expect(p.locator('[data-mode="transfer"]')).to_be_disabled()
     p.locator('[data-place="V187-301"]').click()
     expect(view).to_have_attribute('data-image', '9f364d0c9b27c922', timeout=30000)
+    expect(p.locator('#distance')).to_contain_text('61.2' if english else '61,2')
+    expect(p.locator('#distance')).to_contain_text('25.2' if english else '25,2')
     p.locator('[data-mode="transfer"]').click()
     expect(p.locator('#interpretation')).to_contain_text('Reversed 2' if english else 'Umgekehrt 2')
     p.locator('#peer').click()

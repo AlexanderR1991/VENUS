@@ -89,7 +89,7 @@ function lesson(){
     'PIA00149':[t('Wie hoch ist das dunkle Dreieck?','How tall is the dark triangle?'),t('Verfolge das Gefälle von West nach Ost. Der Höhenmesser erfasst den Gebirgszug. Für das kleine Dreieck reicht seine Auflösung nicht. Hier fehlt auch der Gegenblick.','Follow the west to east descent. The altimeter resolves the mountain range. It cannot resolve the small triangle. An opposite look is also missing.')],
     'LADA-7':[t('Ein helles Band auf flachem Gelände','A bright ribbon on low relief'),t('Wechsle von Radar zu Höhe. Der helle Strom zieht durch einen Ausschnitt mit nur 80 m Höhenunterschied im Raster. Rauheit oder Material könnten zu seinem Kontrast beitragen. Kleine Stufen bleiben offen.','Switch from radar to elevation. The bright flow crosses a frame with just 80 m of gridded relief. Roughness or material could contribute to its contrast. Small steps remain unresolved.')],
     'V187-302':[t('Was ändert die Überhöhung?','What does exaggeration change?'),t('Schalte auf 1×. Die gemessene Höhenspanne bleibt gleich. Nur die Darstellung des Hangs ändert sich. Vergleiche den Maßstab mit LADA-7.','Select 1×. The measured span stays the same. Only the displayed slope changes. Compare this scale with LADA-7.')],
-    'V187-301':[t('Ein Bild, zwei Antworten','One image, two responses'),t('Wähle Kontrast und dann den Gegenblick. Zwei Felder in der Mitte wechseln ihre Hell-Dunkel-Verteilung. Weiter links unten bleibt sie ähnlich. Eine Flanke kann sich so verhalten. Auch Lagefehler kommen infrage.','Select Contrast and switch looks. Two central fields reverse light and dark. A field lower left remains similar. A slope can cause reversal, as can misregistration.')],
+    'V187-301':[t('Ein Bild, zwei Antworten','One image, two responses'),t('Beim Öffnen liegt der Schnitt 25,2 km südlich des Nordrands. Im orange markierten Bereich bei 61,2 km fällt das Höhenprofil in eine breite Senke. Wechsle zwischen Kontrast, Gegenblick und Höhe. Das passt zu einer Flanke. Auch Lagefehler können den Kontrast umkehren.','The initial section lies 25.2 km south of the north edge. At 61.2 km the orange field lies in a broad dip in the profile. Switch between Contrast, the opposite look and Elevation. A slope could explain the reversal, as could misregistration.')],
     A09:[t('Wo wechselt die helle Seite?','Where does the bright side swap?'),t('Vergleiche das orange Feld rechts oberhalb der Mitte mit den türkisen Feldern links. Beide Reaktionen treten im selben Geflecht auf. Mit dem Gegenblick wechselst du nur die Radaraufnahme.','Compare the orange field above and right of centre with the teal ones on the left. Both responses occur in one network. Switching looks changes only the radar observation.')]
   };
   const entry=cues[current.window] || [t('Was verrät die helle Linie?','What does a bright line tell us?'),t('Suche in der Draufsicht eine Kante und setze den Schnitt darauf. Wechsle zur Höhe. Ein breiter Hang kann ein Echo erklären. Eine einzelne helle Linie genügt zur Höhenbestimmung nicht.','Find an edge from above and place the section on it. Switch to elevation. A broad slope can explain a return. A single bright line is insufficient to determine height.')];
@@ -128,6 +128,11 @@ async function select(row,keep=false){
       cursor:retained?previous.cursor:.5,cut:retained?previous.cut:.5,foot:+$('foot').value,section:$('line').checked};
     if(!retained && row.window==='V187-302')data.camera.ex=3;
     if(token===1 && query.get('mode')==='transfer' && transfer)data.mode='transfer';
+    if(!retained && row.window==='V187-301' && transfer){
+      // Cross the two reversing fields. Easting 61.2 km, southing 25.2 km.
+      data.cursor=8.5/16;data.cut=3.5/8;
+      data.section=$('line').checked=true;
+    }
     document.querySelectorAll('aside, .profile, .reading, #gaps').forEach(el=>el.style.visibility='');
     lesson();present();
     $('status').hidden=true;

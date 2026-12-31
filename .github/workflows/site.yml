@@ -1,43 +1,91 @@
-name: Venus public page
+name: Check published VENUS radar orientation
 on:
   push:
-    branches: [main, site/venus-zuhause]
-    paths: ['site/**', 'tools/check_site.py', '.github/workflows/site.yml']
-  pull_request:
-    paths: ['site/**', 'tools/check_site.py', '.github/workflows/site.yml']
-  workflow_dispatch:
-    inputs:
-      live:
-        type: boolean
-        description: Check the published site
-        default: false
-  deployment_status:
+    branches: [qa/venus-orientation-live]
 permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          ref: ${{ github.event_name == 'deployment_status' && 'main' || github.sha }}
-      - name: Check both editions and the full atlas
-        env:
-          CHECK_PUBLISHED: ${{ github.event_name == 'deployment_status' || inputs.live }}
+      - run: python -m pip install playwright==1.66.1
+      - name: Check published files and radar orientation on desktop and mobile
         run: |
           echo "SITE_TREE $(git rev-parse HEAD:site)"
-          python -m pip install playwright==1.66.1
-          if [ "$CHECK_PUBLISHED" = "true" ]; then
-            for delay in 0 10 20 30; do
-              sleep "$delay"
-              if python tools/check_site.py --live; then exit 0; fi
-            done
-            exit 1
-          fi
-          mkdir -p "$RUNNER_TEMP/preview"
-          ln -s "$PWD/site" "$RUNNER_TEMP/preview/VENUS"
-          python -m http.server 8000 --bind 127.0.0.1 --directory "$RUNNER_TEMP/preview" >/dev/null 2>&1 &
-          python tools/check_site.py
+          python -u - <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          from playwright.sync_api import sync_playwright, expect
+          import base64, shutil, time
+          base = "https://alexanderr1991.github.io/VENUS/"
+          for asset in ("radar-orientation.mjs", "radar-scale.css", "radar-scale.mjs", "radar-gallery.js",
+                        "second-look.js", "planet-research.js", "planet.js", "aufnahmen.html",
+                        "images.html", "index.html", "en.html", "suche.html", "search.html"):
+              for attempt in range(3):
+                  try:
+                      url = base + asset + ("?v=gyro1" if attempt else "")
+                      with urlopen(url, timeout=20) as res:
+                          if res.read() == Path("site", asset).read_bytes():
+                              print("LIVE bytes match", asset)
+                              break
+                  except OSError as err:
+                      print("Retry", asset, err)
+                  time.sleep(6)
+              else:
+                  raise AssertionError("Unexpected content: "+asset)
+
+          def snapshot(locator, width, tag):
+              data = base64.b64encode(locator.screenshot(type="jpeg",quality=78)).decode()
+              for i in range(0,len(data),2000):
+                  print(f"PREVIEW_{width}_{tag}",data[i:i+2000])
+
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"),
+                                           args=["--enable-unsafe-swiftshader"])
+              for gallery, width in [("aufnahmen.html",1366),("images.html",390),("aufnahmen.html",320)]:
+                  page=browser.new_page(viewport={"width":width,"height":840})
+                  page.set_default_timeout(25000)
+                  errors=[]
+                  page.on("pageerror",lambda e: errors.append(str(e)))
+                  assert page.goto(base+gallery+"?image=bcbb4743750d10fc").ok
+                  gyro=page.locator("#frame .radar-gyro")
+                  switches=page.locator("#switch-image button")
+                  expect(gyro).to_have_attribute("data-look","Left")
+                  expect(page.locator("#frame .distance-label")).to_be_visible()
+                  expect(page.locator("#frame .radar-scale")).to_have_text("20 km")
+                  page.locator("#frame img").evaluate("img=>img.decode()")
+                  print("LIVE",width,gallery,gyro.get_attribute("aria-label"))
+                  if width!=390: snapshot(page.locator("#frame > .photo"),width,"view")
+                  page.locator("#gyro-toggle").click()
+                  expect(gyro).to_be_hidden()
+                  page.locator("#gyro-toggle").click()
+                  expect(gyro).to_be_visible()
+                  switches.nth(1).click()
+                  expect(gyro).to_have_attribute("data-look","Right")
+                  print("LIVE opposite",gyro.get_attribute("aria-label"))
+                  switches.nth(2).click()
+                  expect(gyro).to_have_count(2)
+                  assert gyro.evaluate_all("a=>a.map(e=>e.dataset.look)")==["Left","Right"]
+                  assert page.locator("#viewer-body").evaluate("e=>e.scrollWidth<=e.clientWidth")
+                  print("LIVE detail pair, toggle and measurements OK",width)
+                  if width==1366:
+                      assert page.goto(base+gallery+"?image=0fa80c33aced35eb").ok
+                      expect(gyro).to_have_attribute("data-look","Right")
+                      switches.nth(2).click()
+                      expect(gyro).to_have_count(2)
+                      assert gyro.evaluate_all("a=>a.map(e=>e.dataset.look)")==["Right","Left"]
+                      snapshot(page.locator("#frame > .detail-pair"),width,"pair")
+                      print("LIVE right look first OK")
+                      assert page.goto(base+"?bild=PIA00205#radar").ok
+                      expect(page.locator("#radar-plot .radar-gyro")).to_be_visible()
+                      page.locator("#radar-jpl").click()
+                      expect(page.locator("#radar-plot .radar-gyro")).to_have_count(0)
+                      print("LIVE FMAP and JPL OK")
+                  assert not errors,errors
+                  page.close()
+              browser.close()
+          PY

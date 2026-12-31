@@ -63,7 +63,7 @@ def verify_live():
             for name in ('media/radar/gallery.json', gallery['rows'][0]['image'],
                          'expedition.css', 'expedition.js', 'maxwell.css', 'maxwell.js', 'VENUS-01.html',
                          'aufnahmen.html', 'images.html', 'verfahren.html', 'methods.html',
-                         'radar-guide.css', 'radar-gallery.js', 'network-view.js', 'network-view.css', 'radar-network.mjs',
+                         'radar-guide.css', 'radar-gallery.js', 'radar-reading.mjs', 'media/radar/reading.json', 'network-view.js', 'network-view.css', 'radar-network.mjs',
                          'second-look.js', 'media/radar/second-look.json', 'radar-gallery.css',
                          'radar-methods.js', 'radar-methods.css', 'media/radar/forecast.json', 'planet.js', 'planet.css',
                          'media/radar/priorities.json', 'planet-atlas.js',

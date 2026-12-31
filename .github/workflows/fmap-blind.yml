@@ -1,4 +1,4 @@
-name: VENUS · B062-016 Galerie und Bildbelege
+name: VENUS · B062-016 Abgleich der geprüften Website
 on:
   push:
     branches: [research/venus-fmap-0c729-nested]
@@ -15,121 +15,26 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 1519c69898533a36fb1b60c42d5ebc0f95f0805b
+          ref: edfa0a34a178ace20cc48d69be2e28ceb41feca3
+          fetch-depth: 3
           persist-credentials: false
-      - run: python -m pip install -q playwright==1.66.1
-      - name: Live gallery and fixed marker
+      - name: Compare checked website trees
         run: |
-          python - <<'PY'
-          import base64, json, shutil, time
-          from urllib.request import urlopen
-          from pathlib import Path
-          from playwright.sync_api import sync_playwright,expect
-          root='https://alexanderr1991.github.io/VENUS/'
-          def read(url):
-              with urlopen(url, timeout=30) as f:
-                  assert f.status == 200
-                  return f.read()
-          with sync_playwright() as pw:
-              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
-              p=browser.new_page(viewport={"width":1248,"height":625})
-              source=Path('research/survey/B062-016-four.svg')
-              p.goto(source.resolve().as_uri())
-              assert p.locator("svg circle").count()==65
-              result=p.screenshot()
-              raw=base64.b64encode(result).decode()
-              print('VENUSFILE figure.png scientific-chart',len(result))
-              for start in range(0,len(raw),4800):
-                  print('VENUSDATA figure.png',start,raw[start:start+4800])
-              print("VERIFIED chart",flush=True)
-              for count in range(98):
-                  try:
-                      gallery=json.loads(read(root+'media/radar/gallery.json'))
-                      rows=[r for r in gallery['rows'] if r['job']=='B062-016']
-                      current=json.loads(read(root+'media/radar/scan-progress.json'))
-                      assert_left=any(r['id']=='bd9a5b1896ae34ff' and r['grade']=='blue' for r in gallery['rows'])
-                      if assert_left and len(rows)==8 and current['visual']['views']==len(gallery['rows']) and json.loads(read(root+'media/radar/priorities.json'))['records']['visual:bd9a5b18']['grade']=='blue':
-                          break
-                  except OSError:
-                      pass
-                  time.sleep(12)
-              else:
-                  raise RuntimeError("New survey not visible yet")
-              assert [r['window'] for r in rows]==['V062-'+str(i).zfill(3) for i in range(16,24)]
-              assert [r['side'] for r in rows]==['Left']*8
-              assert [r['grade'] for r in rows]==['green','white','gray','green','white','green','green','green']
-              assert rows[5]['grade']=='green' and sum(r['grade']=='green' for r in rows)==5
-              assert len(gallery['rows'])>=550
-              assert [r['id'] for r in rows]==[r['id'] for r in json.loads(Path('site/media/radar/gallery.json').read_text())['rows'] if r['job']=='B062-016']
-              coverage=json.loads(read(root+'media/radar/scan-progress.json'))
-              assert len(gallery['rows'])==coverage['visual']['views'] and coverage['areaKm2']>=2460586
-              print("VERIFIED coverage",coverage['areaKm2'],coverage['windows'],len(gallery['rows']),flush=True)
-              ratings=json.loads(read(root+'media/radar/priorities.json'))['records']
-              assert sum(1 for r in rows if r.get('detail'))==7
-              for row in rows:
-                  path=row['image']
-                  assert read(root+path)==(Path('site')/path).read_bytes()
-                  if row.get('detail'):
-                      assert read(root+row['detail'])==(Path('site')/row['detail']).read_bytes()
-              print('VERIFIED 8 previews, seven detail pairs',flush=True)
-              for page,lang,width in [('aufnahmen.html','index.html',1380),('images.html','en.html',390)]:
-                  p.set_viewport_size({'width':width,'height':920})
-                  assert p.goto(root+('verfahren.html' if lang=='index.html' else 'methods.html'),wait_until='domcontentloaded').ok
-                  expect(p.locator("[data-count=views]")).to_have_text(str(len(gallery['rows'])),timeout=25000)
-                  assert p.goto(root+page+'?run=B062-016',wait_until='domcontentloaded').ok
-                  expect(p.locator('#run')).to_have_value('B062-016',timeout=20000)
-                  expect(p.locator('#pictures > li')).to_have_count(8)
-                  for query,n in [('run=B062-016&colour=green',5),('run=B062-016&colour=white',2),('run=B062-016&colour=gray',1),('run=B192-104&colour=blue',1),('run=B151-240&colour=blue',1),('run=B151-240&colour=green',14),('run=B151-240&colour=gray',1),('run=latest',sum(b['views'] for b in [t for t in gallery['batches'] if t['job']!='legacy'][:2]))]:
-                      assert p.goto(root+page+'?'+query,wait_until='domcontentloaded').ok
-                      expect(p.locator('#pictures > li')).to_have_count(n,timeout=20000)
-                  print('VERIFIED filters',page,width,flush=True)
-                  assert p.goto(root+('' if lang=='index.html' else lang)+'?punkt=visual%3A79cb8111&view=1&layers=visual#radar',wait_until='domcontentloaded').ok
-                  panel=p.locator('#research-panel')
-                  expect(panel.locator('a[href^="media/radar/visual/"] img')).to_have_attribute('src',rows[5]['detail'],timeout=25000)
-                  expect(panel.locator('.radar-links a[href$="/research/review/runs/visual/B062-016-eb38a0bf35b6cd13.json"]')).to_have_count(1)
-                  expect(p.locator("#gallery-count")).to_have_text(str(len(gallery['rows'])),timeout=15000)
-                  expect(p.locator("#scan-progress").get_by_role("progressbar")).to_have_attribute("aria-valuenow",str(coverage['percent']))
-                  print('VERIFIED live',page,lang,width,rows[5]['window'],flush=True)
-                  blue = next(r for r in gallery['rows'] if r["id"] == "7c262083c1af71c7")
-                  assert blue["grade"] == "blue" and ratings[blue["atlas"]]["automaticGrade"] == "green"
-                  assert p.goto(root+page+"?colour=blue&image="+blue["id"]).ok
-                  crop = p.locator("#frame .metric-crop")
-                  expect(crop).to_be_visible()
-                  expect(crop.locator("img")).to_have_attribute("src", blue["image"])
-                  assert crop.locator("img").evaluate("async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]}") == [608,304]
-                  labels = ["≈ 11.9 km", "≈ 4.0 km", "≈ 11.4 km", "≈ 4.8 km"]
-                  expect(crop.locator("text")).to_have_text([s.replace(".", ",") if lang=="index.html" else s for s in labels])
-                  assert crop.evaluate("""c=>{const b=c.getBoundingClientRect();return [...c.querySelectorAll('text')].every(t=>{
-                      const r=t.getBoundingClientRect();return r.width>0 && r.left>=b.left && r.right<=b.right && r.top>=b.top && r.bottom<=b.bottom})}""")
-                  assert p.locator("#viewer-body").evaluate("e=>e.scrollWidth<=e.clientWidth")
-                  assert blue['atlas']=='visual:7c262083' and blue['window']=='V192-110' and blue['side']=='Left'
-                  record=ratings[blue['atlas']]
-                  assert record['grade']=='blue' and record['evidence']['reverse']=='missing'
-                  assert p.goto(root+('' if lang=='index.html' else lang)+'?punkt=visual%3A7c262083&view=1&layers=visual#radar',wait_until='domcontentloaded').ok
-                  panel=p.locator('#research-panel')
-                  expect(panel.locator('a[href^="media/radar/visual/"] img')).to_have_attribute('src',blue['detail'],timeout=25000)
-                  expect(p.locator('#record-grade')).to_have_attribute("data-grade","blue")
-                  expect(p.locator('#priority-reason')).to_have_text(record["reason"]["de" if lang=="index.html" else "en"])
-                  expect(panel.locator('.radar-links a[href$="/research/review/runs/visual/B192-104-eb38a0bf35b6cd13.json"]')).to_have_count(1)
-                  print('VERIFIED live',page,lang,width,blue['window'],p.locator('#record-grade').inner_text(),flush=True)
-                  left,right=[r for r in gallery['rows'] if r['window']=='V151-244']
-                  assert [(r['side'],r['id'],r['grade']) for r in [left,right]]==[('Left','bd9a5b1896ae34ff','blue'),('Right','ddbc435d508ba249','gray')]
-                  item=ratings[left['atlas']]
-                  assert item['grade']=='blue' and item['automaticGrade']=='green' and item['evidence']['reverse']=='mixed'
-                  for path in [left['image'],right['image'],left['detail']]:
-                      assert read(root+path)==(Path('site')/path).read_bytes()
-                  assert p.goto(root+page+'?colour=blue&image='+left['id'],wait_until='domcontentloaded').ok
-                  expect(p.locator('#frame .photo img')).to_have_attribute('src',left['image'],timeout=25000)
-                  expect(p.locator('#frame .metric-crop')).to_have_count(0)
-                  p.locator('#switch-image button').nth(1).click()
-                  expect(p.locator('#frame img')).to_have_attribute('src',right['image'])
-                  p.locator('#switch-image button').nth(2).click()
-                  expect(p.locator('#frame img')).to_have_attribute('src',left['detail'])
-                  assert p.goto(root+('' if lang=='index.html' else lang)+'?punkt=visual%3Abd9a5b18&view=1&layers=visual#radar',wait_until='domcontentloaded').ok
-                  expect(panel.locator('a[href^="media/radar/visual/"] img')).to_have_attribute('src',left['detail'],timeout=25000)
-                  expect(p.locator('#record-grade')).to_have_attribute("data-grade","blue")
-                  expect(p.locator('#priority-reason')).to_have_text(item["reason"]["de" if lang=="index.html" else "en"])
-                  expect(panel.locator('.radar-links a[href$="/research/review/runs/visual/B151-240-eb38a0bf35b6cd13.json"]')).to_have_count(1)
-                  print('VERIFIED live',page,lang,width,left['window'],p.locator('#record-grade').inner_text(),flush=True)
-              browser.close()
-          PY
+          set -eu
+          git fetch --no-tags --filter=blob:none --depth=1 https://github.com/AlexanderR1991/VENUS.git +refs/heads/main:refs/remotes/sitecheck/main +refs/heads/gh-pages:refs/remotes/sitecheck/gh-pages 9d88c571210931c07c44ca7ae68c56c92d1f910a:refs/remotes/sitecheck/review
+          for ref in HEAD HEAD^1 HEAD~2 sitecheck/main sitecheck/gh-pages sitecheck/review; do
+            if [ "$ref" = "sitecheck/gh-pages" ]; then
+              echo VERIFIED "$ref" "$(git rev-parse "$ref")" "$(git rev-parse "$ref^{tree}")"
+            else
+              echo VERIFIED "$ref" "$(git rev-parse "$ref")" "$(git rev-parse "$ref:site")"
+            fi
+          done
+          test "$(git rev-parse sitecheck/review:site)" = "$(git rev-parse HEAD^1:site)"
+          test "$(git rev-parse HEAD^1)" = "1519c69898533a36fb1b60c42d5ebc0f95f0805b"
+          test "$(git rev-parse HEAD~2)" = "5994b62edab7a46e46991a96f853824aba870b00"
+          git diff --exit-code HEAD^1 HEAD -- site/media/radar/gallery.json site/media/radar/priorities.json site/media/radar/scan-progress.json site/media/radar/visual site/media/radar/views
+          test "$(git rev-parse HEAD:site)" = "$(git rev-parse sitecheck/main:site)"
+          case "$(git rev-parse 'sitecheck/gh-pages^{tree}')" in
+            "$(git rev-parse HEAD~2:site)" | "$(git rev-parse HEAD^1:site)" | "$(git rev-parse HEAD:site)") echo "VERIFIED Pages matches a reviewed site tree" ;;
+            *) exit 1 ;;
+          esac

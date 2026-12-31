@@ -73,6 +73,8 @@ class ReadRadar(unittest.TestCase):
         self.assertIsNotNone(doc['rows']['bd9a5b1896ae34ff']['echo']['other'])
         self.assertIsNotNone(doc['rows']['ac59102a5c270979']['echo']['other'])
         self.assertEqual(doc['rows']['32381c5ca4589565']['group'], 'flow')
+        self.assertEqual(doc['rows']['7c262083c1af71c7']['near'],
+                         [2041,1846,1674,1958,1663,1586,1626,1539,1513])
         self.assertEqual(doc, rr.read(rr.OUTPUT),
                          'Update radar context with python -m tools.radar_reading --write')
 

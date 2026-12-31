@@ -325,6 +325,7 @@ def check_gallery(p, w, lang):
         expected = [r["id"] for _,r in sorted(zip(ranks,rows), key=lambda x:x[0])]
         assert cards.evaluate_all("a=>a.map(x=>x.dataset.id)") == expected
         echo = p.locator(".echo-reading")
+        expect(echo.locator(".echo-heights span")).to_have_count(9)
         expect(echo.locator(".echo-edges strong")).to_have_count(4)
         expect(echo.locator(".echo-tile")).to_have_count(1)
         expect(echo.locator(".echo-chart")).to_be_visible()

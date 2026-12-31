@@ -130,6 +130,22 @@ export function reader(data, {t,el,side,lang,repo}) {
       t("Am Prüfpunkt liegt kein stabiles Richtungsfeld. ","No stable directional field covers the test point. "))+
       (b.distance==null?"":t("Abstand zum nächsten Texturschwerpunkt dieser Felder ","Distance to the nearest texture focus of these fields ")+number(b.distance)+" km.")+
       (b.reverse==null?"":t(" Bestes Feld im Gegenblick "," Best field in the opposite look ")+b.reverse+"/9."));
+    if(d.near){
+      box.append(el("h3","",t("Gelände um den Prüfpunkt","Terrain around the test point")));
+      const grid=el("div","echo-heights");
+      const valid=d.near.filter(z=>z!=null);
+      const lo=Math.min(...valid), span=Math.max(1,Math.max(...valid)-lo);
+      p(t("45 × 45 km · Norden oben · Medianhöhe je 15-km-Feld in Metern. Die Markierung liegt in der Mitte.",
+        "45 × 45 km · North up · Median elevation per 15 km square in metres. The test point is at the centre."),"meta");
+      d.near.forEach((v,i)=>{
+        const cell=el("span",i===4?"echo-centre":"",v==null?"—":number(v));
+        if(v!=null) cell.style.backgroundColor="hsl(202 38% "+(12+21*(v-lo)/span)+"%)";
+        grid.append(cell);
+      });
+      box.append(grid);
+      p(t("Das Höhenraster hat etwa 4,64 km Zeilenabstand. Die Messungen mitteln über größere Flächen. Heller bedeutet hier höher. Im Radarbild bedeutet heller ein stärkeres Echo.",
+        "Elevation rows are about 4.64 km apart. Each measurement averages a larger area. Lighter cells here mean higher terrain. In the radar image they mean a stronger echo."),"meta");
+    }
     if(region.n){
       box.append(el("h3","",t("Relief der ganzen Aufnahme","Relief across the full scene")));
       p(number(region.low)+" – "+number(region.high)+" m · "+region.n+"/"+region.cells+t(" Höhenzellen"," elevation cells"));

@@ -6,6 +6,8 @@ from functools import lru_cache
 import json
 import math
 import re
+from hashlib import sha256
+import zlib
 
 import cv2 as cv
 import numpy as np
@@ -64,6 +66,63 @@ def registration(p, shape, items):
     scores = [n for n in boxes if n is not None]
     return dict(fields=len(boxes), details=details, reverse=max(scores, default=None),
                 distance=round(float(min(distances)), 1) if distances else None)
+
+
+@lru_cache(maxsize=1)
+def native_heights():
+    """Recover the verified GTDR v2 grid without resampling radar pixels as heights."""
+    folder = SITE/'media/gtdr-v2'
+    info = read(folder/'manifest.json')
+    source = read(ROOT/'atlas/sources.json')['Venus_Magellan_Topography_Global_4641m_v02.tif']
+    if info['source'] != source['sha256'] or len(info['blocks']) != 8:
+        raise ValueError('Different GTDR source')
+    result = np.empty((4096, 8192), dtype='<i2')
+    for i, block in enumerate(info['blocks']):
+        raw = (folder/f'{i}.bin').read_bytes()
+        if sha256(raw).hexdigest() != block['sha256']:
+            raise ValueError('Changed GTDR block')
+        delta = np.frombuffer(zlib.decompress(raw), '<i2').reshape(512, 8192)
+        result[i*512:(i+1)*512] = np.cumsum(delta, axis=1, dtype='<i2')
+    if np.count_nonzero(result != -32768) != info['cells']:
+        raise ValueError('Different GTDR coverage')
+    return result
+
+
+def near_heights(b, xy):
+    """3 by 3 aligned neighbourhood. One value per 15 km tile, north first."""
+    lon = b['west']+(xy[0]+.5)/b['width']*(b['east']-b['west'])
+    lat = b['north']-(xy[1]+.5)/b['height']*(b['north']-b['south'])
+    dy = math.degrees(15/6051)
+    dx = dy/math.cos(math.radians(lat))
+    def edges(v, d):
+        return [math.ceil((v+k*d)*(4096/180)-.5) for k in (-1.5, -.5, .5, 1.5)]
+    x, y = edges(180+lon, dx), edges(90-lat, dy)
+    grid = native_heights()
+    heights = []
+    for top, bottom in zip(y, y[1:]):
+        for left, right in zip(x, x[1:]):
+            patch = grid[max(0, top):max(0, bottom), np.arange(left, right) % 8192]
+            valid = patch[patch != -32768]
+            enough = valid.size*2 >= (bottom-top)*(right-left)
+            heights.append(int(np.median(valid)) if enough else None)
+    return heights
+
+
+@lru_cache(maxsize=1)
+def archived_heights():
+    snapshot = read(ROOT/'research/review/runs/reading/near-1-B062-016.json')
+    source = read(ROOT/'atlas/sources.json')['Venus_Magellan_Topography_Global_4641m_v02.tif']
+    if snapshot['source'] != source['sha256'] or snapshot['cellKm'] != 15:
+        raise ValueError('Different archived GTDR source')
+    return snapshot['locations']
+
+
+def neighbourhood(key, window, point):
+    if (SITE/'media/gtdr-v2/manifest.json').exists():
+        return near_heights(window, point)
+    # Portable checkouts can replay the signed-off pilot. Never borrow a nearby profile.
+    old = archived_heights().get(key)
+    return old[1] if old and old[0] == point else None
 
 
 def relief(b):
@@ -282,6 +341,7 @@ def build():
             if list(a.shape[::-1]) != request['previewSize']:
                 raise ValueError('Preview changed')
             item['edges'] = perimeter(a, step, request['previewCorners'])
+        item['near'] = neighbourhood(r['id'], b, item['point'])
         result[r['id']] = item
     counts = Counter(v['group'] for v in result.values())
     return dict(schema=SCHEMA, groups={k:counts[k] for k in GROUPS}, original=dict(original),

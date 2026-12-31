@@ -36,11 +36,12 @@
     "B186-024",
     "B260-160",
     "B151-240",
-    "B192-104"
+    "B192-104",
+    "B062-016"
   ],
-  "gallery": "cdf856c17f549763056279c41547c6ceb9456044aed03022b20c9d688561f52e",
-  "priorities": "078c130d1d10986be5dfca4da825ccbe18fee4ae0b9a256ac569560f9f9ad09f",
-  "previewHashes": "d029a3ce3b72338e5e67ce71c0877bf6d7ec8fad6a504ce3f1bffe8d95c96da4",
-  "views": 542,
+  "gallery": "a65a0d736a1d41fa12bf3eae51c13a21ab81ce86dafa1430ef4555208c8ec89d",
+  "priorities": "7160e4c7e5d47620568bae7567ae14df7a44357edbcec8899b880aabe016d84e",
+  "previewHashes": "ad636816a155d8b82fa0e8b36af6fd976777dce30c658ecb0768beddc96581dd",
+  "views": 550,
   "addedAreaKm2": 0
 }

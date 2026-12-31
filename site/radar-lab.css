@@ -88,3 +88,5 @@ button{padding:7px 9px}
 .profileTop{gap:6px}
 .readout{font-size:12px}
 }
+.footprint{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--sand);gap:8px;margin-top:8px}
+.footprint select{width:auto;min-height:36px;font-size:13px;margin:0;padding:4px 8px}

@@ -39,6 +39,9 @@
         <div class="rangeLabel"><label for="ex" data-en="Vertical exaggeration">Höhenüberhöhung</label><output id="factor"></output></div>
         <input type="range" min="1" max="15" value="6" step="1" id="ex">
         <div class="ends"><button id="true" data-en="1× true scale">1× Originalmaß</button><span>15×</span></div>
+        <div class="footprint"><label for="foot" data-en="Altimeter footprint · example">Höhenmessung · Beispiel</label><select id="foot">
+          <option value="0" data-en="Off">Aus</option><option value="10">Ø 10 km</option><option value="20">Ø 20 km</option><option value="30">Ø 30 km</option>
+        </select></div>
         <dl><div><dt data-en="Map extent">Kartenausschnitt</dt><dd id="extent"></dd></div><div><dt data-en="GTDR range">Höhenbereich</dt><dd id="range"></dd></div><div><dt data-en="Vertical span">Höhenspanne</dt><dd id="relief"></dd></div></dl>
       </aside>
     </div>
@@ -47,7 +50,7 @@
       <div class="readout"><strong id="value"></strong><span id="distance"></span><span id="spread"></span></div>
       <canvas id="chart" aria-label="Profil"></canvas>
       <div class="sliders"><label><span data-en="North → south">Nord → Süd</span><input id="cut" type="range" min="0" max="1000" value="500"></label><label><span data-en="West → east (km)">West → Ost (km)</span><input id="cursor" type="range" min="0" max="1000" value="500"></label></div>
-      <p data-en="The chart rescales vertically. Heights in metres relative to the 6,051 km reference radius. The line interpolates between grid samples.">Die Kurve passt ihre Höhe dem Profil an. Höhen in Metern über dem Bezugsradius von 6.051 km. Zwischen den Rasterwerten wird interpoliert.</p>
+      <p data-en="The chart rescales vertically. Heights in metres relative to the 6,051 km reference radius. The line interpolates between grid samples.">Die Kurve passt ihre Höhe dem Profil an. Höhen in Metern relativ zum Bezugsradius von 6.051 km. Zwischen den Rasterwerten wird interpoliert.</p>
     </section>
     <section class="reading">
       <div><small data-en="How to read this view">So liest du das Bild</small><h2 id="lesson"></h2><p id="guide"></p></div>

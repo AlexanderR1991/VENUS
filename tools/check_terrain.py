@@ -17,6 +17,8 @@ def verify(p, base, width, english):
         return c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data[3] > 0;
     }""")
     view.press('ArrowDown')
+    p.locator('#foot').select_option('20')
+    expect(p.locator('#heightScale')).to_contain_text('Ø 20 km')
     p.locator('#true').click()
     expect(p.locator('#ex')).to_have_value('1')
     p.locator('#top').click()

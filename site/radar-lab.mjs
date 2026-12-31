@@ -66,6 +66,7 @@ function present(){
   if(location.search!==search) history.replaceState(null,'',search);
   $('language').href=search.replace('lang='+lang,'lang='+(en?'de':'en'));
   $('heightScale').textContent=camera.ex===1?t('1× Originalmaß','1× true scale'):t('Höhen × ','Height × ')+camera.ex;
+  if(data.foot)$('heightScale').textContent+=' · Ø '+data.foot+' km';
   $('ex').value=camera.ex;$('factor').textContent=camera.ex+'×';
   $('look').textContent=side(current);
   $('peer').disabled=!other;
@@ -101,7 +102,7 @@ async function select(row,keep=false){
   orbit(false);drag=null;quick=false;data=null;pick=null;
   $('status').hidden=false;$('status').textContent=t('Magellan-Daten werden geladen …','Loading Magellan data …');
   $('views').value=row.id;
-  view.width=view.width;chart.width=chart.width;
+  view.getContext('2d').clearRect(0,0,view.width,view.height);
   $('title').textContent=name(row);
   $('position').textContent=[row.window,fmt(Math.abs(row.centre[0]),3)+(row.centre[0]<0?'° S':'° N'),fmt(row.centre[1],3)+'° E'].join('  /  ');
   $('gallery').href=gal+'?image='+row.id;
@@ -124,9 +125,9 @@ async function select(row,keep=false){
     const retained=keep&&previous;
     data={model,texture,geometry:retained?previous.geometry:mesh(model),transfer,
       camera:retained?previous.camera:defaults(),mode:retained?previous.mode:'mix',
-      cursor:retained?previous.cursor:.5,cut:retained?previous.cut:.5,section:$('line').checked};
+      cursor:retained?previous.cursor:.5,cut:retained?previous.cut:.5,foot:+$('foot').value,section:$('line').checked};
     if(!retained && row.window==='V187-302')data.camera.ex=3;
-    if(new URLSearchParams(location.search).get('image')===row.id && !previous && query.get('mode')==='transfer' && transfer)data.mode='transfer';
+    if(token===1 && query.get('mode')==='transfer' && transfer)data.mode='transfer';
     document.querySelectorAll('aside, .profile, .reading, #gaps').forEach(el=>el.style.visibility='');
     lesson();present();
     $('status').hidden=true;
@@ -147,11 +148,12 @@ function rotate(dx,dy){
 }
 function zoom(k){if(data){data.camera.zoom=clamp(data.camera.zoom*k,.52,3.8);schedule();}}
 $('plus').onclick=()=>zoom(1.2);$('minus').onclick=()=>zoom(1/1.2);
-$('reset').onclick=()=>{if(data){orbit(false);data.camera=defaults();present();}};
+$('reset').onclick=()=>{if(data){orbit(false);data.camera=defaults();if(current.window==='V187-302')data.camera.ex=3;present();}};
 $('top').onclick=()=>{if(data){orbit(false);Object.assign(data.camera,{yaw:0,tilt:Math.PI/2,zoom:1});schedule();}};
 $('spin').onclick=()=>{if(data)orbit(!spin);};
 $('ex').oninput=()=>{if(data){data.camera.ex=+$('ex').value;present();}};
 $('true').onclick=()=>{if(data){$('ex').value=1;$('ex').oninput();}};
+$('foot').onchange=()=>{if(data){data.foot=+$('foot').value;present();}};
 $('line').onchange=()=>{if(data){data.section=$('line').checked;schedule();}};
 $('cut').oninput=$('cursor').oninput=()=>{if(data)move(+$('cursor').value/1000,+$('cut').value/1000);};
 chart.onclick=e=>{if(data)move((e.offsetX-10)/(chart.clientWidth-20),data.cut);};

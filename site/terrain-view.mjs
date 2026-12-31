@@ -26,7 +26,7 @@ export function mesh(model) {
 export function paint(canvas, state, quick=false) {
   const {model:m, geometry, texture:t, camera, cut, cursor, mode, transfer}=state;
   const {pts,faces}=geometry;
-  const dpr=quick?.76:Math.min(devicePixelRatio,1.65);
+  const dpr=quick ? .76 : Math.min(devicePixelRatio,1.65);
   const w=Math.round(canvas.clientWidth*dpr), h=Math.round(canvas.clientHeight*dpr);
   if(!w||!h) return;
   if(canvas.width!==w) canvas.width=w;
@@ -88,6 +88,12 @@ export function paint(canvas, state, quick=false) {
             red=g*.55+(sign==='+'?16:128);green=g*.55+(sign==='+'?112:70);blue=g*.55+(sign==='+'?124:20);
           }else if(sign===':'||sign==='?'){red*=.52;green*=.52;blue*=.52;}
         }
+      }
+      if(state.foot){
+        // Illustrative horizontal footprint diameter. Do not infer the original beam pattern.
+        const d=Math.hypot((u-cursor)*m.width,(v-cut)*m.depth)-state.foot/2;
+        if(Math.abs(d)*scale<1.6*dpr) {red=255;green=190;blue=105;}
+        else if(d<0){red=red*.77+58;green=green*.77+37;blue=blue*.77+12;}
       }
       if(state.section && Math.abs(v-cut)<profileWidth){red=84;green=246;blue=223;}
       if(state.section && Math.hypot((u-cursor)*m.width,(v-cut)*m.depth)*scale<4*dpr){red=255;green=249;blue=215;}

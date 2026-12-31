@@ -55,6 +55,12 @@ python tools/compose_atlas.py
 node tests/check.mjs
 ```
 
+## Gelände und Radarecho nach der Sichtprüfung
+
+Erst nach den Blindnotizen den [flächigen Gegenblick](research/review/echo-fields.md) und das [3D-Radarlabor](https://alexanderr1991.github.io/VENUS/radar-lab.html) öffnen. Für jedes auffällige Detail Ort, Maßstab, Verlauf im Umfeld und eine prüfbare Vorhersage zum Gegenblick benennen. Prüfe dieselbe Stelle mit beiden Blickseiten, bei 1× im Höhenprofil und gegen versetzte Felder. Fehlende Daten, Bildnähte, mögliche Lagefehler und den Größenunterschied zwischen Radar und Höhenmessung angeben. Aus der Helligkeit keine Temperatur, Objekthöhe oder Herkunft ableiten.
+
+`build` erzeugt die Vergleichsebene für alle registrierten Paare in `site/media/radar/echo-fields.json`. Mitliefern und mit `python -m tools.echo_fields --summary` gegen die verschobene Kontrolle prüfen. Die ursprünglichen Notizen und Farben bleiben eigenständig.
+
 ## Verbindliche Sichtprüfung
 
 Öffne jede auswertbare Aufnahme zuerst ohne Treffer, Ortsnamen und Gegenscores. Beschreibe im [festen Format](research/review/visual.md) eine konkrete Stelle und ihren Kontext. Auch niedrig bewertete Bilder können überraschen. Ohne Bildzugriff das Paket sichtbar offenlassen. Keine Beobachtungen aus Zahlen ableiten oder pauschale Negativmeldungen erzeugen. Bereits bestätigte Notizen bleiben erhalten.

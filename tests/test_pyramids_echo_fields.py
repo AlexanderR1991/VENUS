@@ -92,4 +92,4 @@ class ContrastFields(unittest.TestCase):
         current = ef.overlay(doc)
         for key, layer in overlays.items():
             self.assertEqual(layer, current[key], key)
-        self.assertTrue(ef.overlay(frozen).keys() <= overlays.keys())
+        self.assertEqual(overlays.keys(), current.keys())

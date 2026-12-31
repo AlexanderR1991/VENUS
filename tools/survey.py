@@ -526,6 +526,11 @@ def main():
             result['priorityCounts'] = read(ATLAS/'priorities.json')['counts']
     else:
         state = refresh(opt.action in ('stage','build'), stage=opt.action == 'stage')
+        if opt.action == 'build':
+            from tools import echo_fields
+            fields = echo_fields.build()
+            (echo_fields.RADAR/'echo-fields.json').write_text(
+                echo_fields.encode(echo_fields.overlay(fields)), encoding='utf-8', newline='\n')
         if opt.action == 'stage':
             # The stored grid plan only tracks coverage. Do not send a reader to new ground yet.
             state['canonicalPlan']['next'] = dict(job=None, action='priority',

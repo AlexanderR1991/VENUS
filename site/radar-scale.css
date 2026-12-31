@@ -31,3 +31,28 @@
   width:min(100%,calc(clamp(12rem,30vh,22rem) * var(--aspect)));transform:translate(-50%,-50%)
 }
 .atlas-result.special-result button:before,.atlas-pin.special-pin:before{background:var(--spectrum)}
+
+/* North-up locator, independent of image zoom and measurement overlays. */
+.radar-gyro {
+  position:absolute;z-index:2;top:clamp(5px,1.5%,10px);right:clamp(5px,1.5%,10px);
+  display:block;width:clamp(44px,14%,82px);aspect-ratio:1;border-radius:50%;
+  background:#061520e8 center/contain no-repeat;pointer-events:none;user-select:none;
+  box-shadow:0 0 0 1px #e4faff55,0 1px 5px #0007;
+}
+.radar-gyro.gyro-left {left:clamp(5px,1.5%,10px);right:auto}
+.open-view .radar-gyro {width:clamp(36px,17%,48px)}
+.radar-gyro.gyro-pair {width:clamp(36px,11%,64px)}
+.open-view .radar-gyro.gyro-wide {width:clamp(23px,10%,32px);top:4px}
+.metric-crop .radar-gyro {width:min(14%,72px)}
+#viewer.gyro-off .radar-gyro {display:none}
+.gyro-key {
+  display:flex;align-items:center;gap:.45rem .8rem;flex-wrap:wrap;
+  margin:.65rem 0 0;color:var(--muted);font:.83rem/1.45 var(--sans);
+}
+.gyro-key button {
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line);border-radius:1.6rem;
+  font:500 .84rem/1.2 var(--sans);color:var(--ink);
+}
+.gyro-key button[aria-pressed=true] {background:#9be4de15;color:#adf9ef;border-color:#9be4deaf}
+.gyro-key span {flex:1 1 13rem}
+.gyro-key button[aria-pressed=false]+span {visibility:hidden}

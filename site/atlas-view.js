@@ -268,6 +268,7 @@ function scanView(lang, redraw) {
     paint(paths, panel.hidden ? .85 : 1.15);
     if (selected) paint(selected, 1.7);
   }
-  load();
-  return {draw, value: () => !layer.checked ? "off" : panel.hidden ? null : select.value, restore};
+  const ready=load();
+  const windowFor=async id=>{await ready;return data?.windows.find(w=>w.id===id)};
+  return {draw, windowFor, value: () => !layer.checked ? "off" : panel.hidden ? null : select.value, restore};
 }

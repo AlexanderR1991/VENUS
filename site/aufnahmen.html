@@ -8,11 +8,12 @@
   <link rel="icon" href="media/globe.webp">
   <link rel="alternate" hreflang="en" href="images.html">
   <link rel="stylesheet" href="radar-guide.css">
-  <link rel="stylesheet" href="radar-gallery.css">
+  <link rel="stylesheet" href="radar-gallery.css?v=echo2">
   <link rel="stylesheet" href="jpl-comparison.css">
-<script defer src="radar-gallery.js?v=echo1"></script>
+<script type="module" src="radar-gallery.js?v=echo2"></script>
 <link rel="stylesheet" href="network-view.css">
-<script type="module" src="network-view.js"></script>
+<link rel="stylesheet" href="radar-scale.css">
+<script type="module" src="network-view.js?v=scale1"></script>
 </head>
 <body>
   <header class="guide-nav">
@@ -76,8 +77,8 @@
     <div id="empty" hidden><p>Keine passende Aufnahme.</p><button class="guide-button" type="button" id="reset">Alle anzeigen</button></div>
     <ol id="pictures"></ol>
     <footer>
-      <p>Jede verfügbare Blickrichtung bekommt eine Zeile. Die Farbe zeigt die höchste Prüfpriorität in diesem Blick. Grau umfasst auch Vergleichsbilder ohne eigene Markierung. Goldene Ringe markieren die gezählten Sichthinweise. Eine zusätzliche Sichtung steht im Bilddetail. Ihre Markierung ist türkis gestrichelt.</p>
-      <p>Magellan FMAP · Norden oben · Kontrast für die Vorschau angepasst · Schwarz kennzeichnet Datenlücken. <a href="CREDITS.md">Bildquellen</a></p>
+      <p>Jede verfügbare Blickrichtung bekommt eine Zeile. Die Farbe zeigt die höchste Prüfpriorität in diesem Blick. Grau umfasst auch Vergleichsbilder ohne eigene Markierung. Goldene Ringe markieren Sichthinweise. Ein bunter Ring kennzeichnet die Sammlung „Besonderheiten“. Die Prüfpriorität bleibt davon unabhängig. Eine zusätzliche Sichtung steht im Bilddetail. Ihre Markierung ist türkis gestrichelt.</p>
+      <p>Die Maßstäbe links unten gelten für den jeweiligen Ausschnitt. Bei Bildern ohne Bodenmaßstab steht „px“ für Bildpixel. Magellan FMAP · Norden oben · Kontrast für die Vorschau angepasst · Schwarz kennzeichnet Datenlücken. <a href="CREDITS.md">Bildquellen</a></p>
       <a href="#gallery">Nach oben ↑</a>
     </footer>
   </main>

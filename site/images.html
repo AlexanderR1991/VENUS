@@ -8,11 +8,12 @@
   <link rel="icon" href="media/globe.webp">
   <link rel="alternate" hreflang="de" href="aufnahmen.html">
   <link rel="stylesheet" href="radar-guide.css">
-  <link rel="stylesheet" href="radar-gallery.css">
+  <link rel="stylesheet" href="radar-gallery.css?v=echo2">
   <link rel="stylesheet" href="jpl-comparison.css">
-<script defer src="radar-gallery.js?v=echo1"></script>
+<script type="module" src="radar-gallery.js?v=echo2"></script>
 <link rel="stylesheet" href="network-view.css">
-<script type="module" src="network-view.js"></script>
+<link rel="stylesheet" href="radar-scale.css">
+<script type="module" src="network-view.js?v=scale1"></script>
 </head>
 <body>
   <header class="guide-nav">
@@ -76,8 +77,8 @@
     <div id="empty" hidden><p>No matching images.</p><button class="guide-button" type="button" id="reset">Show all</button></div>
     <ol id="pictures"></ol>
     <footer>
-      <p>Each available look gets its own row. The colour shows the highest review priority in that look. Grey also includes comparison images without a marker. Gold rings mark counted visual alerts. Open the image to see any additional reading. Its marker is a dashed turquoise ring.</p>
-      <p>Magellan FMAP · North up · Contrast adjusted for browsing · Black marks data gaps. <a href="CREDITS.md">Credits</a></p>
+      <p>Each available look gets its own row. The colour shows the highest review priority in that look. Grey also includes comparison images without a marker. Gold rings mark visual alerts. A multicoloured ring marks the Curiosities collection, independently of review priority. Open the image to see any additional reading. Its marker is a dashed turquoise ring.</p>
+      <p>Scale bars at the lower left apply to each crop. For images without a ground scale, “px” denotes image pixels. Magellan FMAP · North up · Contrast adjusted for browsing · Black marks data gaps. <a href="CREDITS.md">Credits</a></p>
       <a href="#gallery">Back to top ↑</a>
     </footer>
   </main>

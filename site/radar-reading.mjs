@@ -14,6 +14,7 @@ export function reader(data, {t,el,side,lang,repo}) {
   };
   const names={
     field:t("Mitte des Vierecks","Centre of the quadrilateral"),
+    span:t("Mitte der markierten Diagonale","Midpoint of the marked diagonal"),
     dots:t("Mitte der neun Punkte","Centre of the nine points"),
     mark:t("Erste Sichtmarke","First visual marker"),
     maxwell:t("Kleine Dreieckskante in A3","Small triangle edge in A3"),

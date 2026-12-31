@@ -1,3 +1,4 @@
+import {scaleBar,pixelScale} from "./radar-scale.mjs";
 import {mosaics} from "./midr-index.mjs";
 
 const jpl = "https://www.jpl.nasa.gov/images/";
@@ -106,6 +107,17 @@ function render(body,result,t){
     line.append(link(title+" · "+data.id,data.url),node("p",note));
     figure.append(view,line);
     view.append(img);
+    // MIDR browse JPEGs cover 4096 samples. On cylindrical maps use the parallel
+    // through the pin and state the latitude, since the horizontal scale varies.
+    if(data.metres){
+      view.append(scaleBar(4096*data.metres/1000));
+    }else if(data===map && Math.abs(lat)<89.99){
+      const parallel=187.5*Math.PI/180*6051*Math.cos(lat*Math.PI/180);
+      const suffix=" · "+Math.abs(lat).toFixed(1).replace(".",t(",","."))+"° "+(lat<0?"S":"N");
+      view.append(scaleBar(parallel,{suffix}));
+    }else{
+      img.onload=()=>pixelScale(img);
+    }
     if(data.x!==undefined){
       const cross=node("span",null,"jpl-mark");
       cross.setAttribute("aria-hidden","true");

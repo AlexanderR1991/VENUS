@@ -37,9 +37,10 @@ def subject(row, request):
     if request:
         if not request['sha256'].startswith(row['id']) or request['look'] != row['side']:
             raise ValueError('Different source or side')
-        if request['subject'] == 'quadrilateral':
-            p = np.mean(request['previewCorners'], axis=0)
-            return 'field', (p+.5)*[w, h]/request['previewSize']-.5
+        if request['subject'] in ('quadrilateral', 'diagonal'):
+            field = request['subject'] == 'quadrilateral'
+            p = np.mean(request['previewCorners' if field else 'previewEndpoints'], axis=0)
+            return ('field' if field else 'span'), (p+.5)*[w, h]/request['previewSize']-.5
         if request['subject'] == 'dot-matrix':
             return 'dots', np.mean(request['points'], axis=0)
     if row['id'] == '68c56e152c6399af':  # research/maxwell-scale/README.md
@@ -273,7 +274,7 @@ def group(source, code, evidence, e, fine):
     """Order the next comparisons. No automatic changes to the grades or original notes."""
     if source == 'centre':
         return 'background'
-    if source in ('maxwell', 'dots', 'field'):
+    if source in ('maxwell', 'dots', 'field', 'span'):
         return 'reference'
     if code in SEAMS:
         return 'strip'

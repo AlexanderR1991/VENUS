@@ -1,3 +1,6 @@
+import {cellKm, scaleBar, detailScales} from "./radar-scale.mjs";
+import {specials} from "./specials.mjs";
+
 /* One row per available look. Priorities belong to measurements in that look. */
 (async function(){
   "use strict";
@@ -40,6 +43,8 @@
     const palette = new Map(scale.map(g=>[g.key,g]));
     const peers = new Map(rows.map(r=>[r.window+"/"+r.side,r]));
     const newest = new Set(batches.filter(b=>b.job!=="legacy").slice(0,2).map(b=>b.job));
+    const specialLabel=t("Besonderheiten","Curiosities");
+    const special=r=>specials.get(r.id)?.[lang];
     const grade = r => palette.get(r.grade||"gray");
     const rank = r => scale.indexOf(grade(r));
     if(gallery.schema!=="venus-browse-v1" || rows.length!==progress.visual.views ||
@@ -80,7 +85,7 @@
       image.loading=large?"eager":"lazy";
       image.decoding="async";
       image.onerror=()=>frame.replaceChildren(el("span","unavailable",t("Vorschau fehlt","Preview unavailable")));
-      frame.append(image);
+      frame.append(image,scaleBar(r.shape[1]*cellKm));
       if(r.point) {
         const mark=el("span","ring");
         mark.style.left=(r.point[0]/10)+"%";
@@ -88,6 +93,7 @@
         mark.setAttribute("aria-hidden","true");
         frame.append(mark);
       }
+      if(special(r)) frame.classList.add("special-photo");
       image.src=r.image;
       return frame;
     }
@@ -102,11 +108,15 @@
       const meta=[jobName(r.job),r.name?r.window:null,side(r)].filter(Boolean);
       if(r.detail) meta.push(t("Sichthinweis","Visual alert"));
       if(r.second) meta.push(t("Zweitsicht","Second reading"));
-      copy.append(el("span","meta",meta.join(" · ")),el("span","heading",title(r)),el("span","reason",overview(r)));
+      const feature=special(r);
+      copy.append(el("span","meta",meta.join(" · ")),
+        el("span","heading",feature ? feature.title+" · "+title(r) : title(r)),
+        el("span","reason",feature?.question || overview(r)));
       open.type="button";
       open.append(photo(r),copy);
       open.addEventListener("click",()=>inspect(r));
       const links=el("div","row-links");
+      if(feature) links.append(el("span","special-badge",specialLabel));
       links.append(tag(r));
       if(r.atlas) {
         const a=el("a","atlas-link",r.keys.length ? t("Im Atlas öffnen →","Open in atlas →") :
@@ -126,7 +136,7 @@
       sync(modal.open ? visible[position]?.id : null);
     }
     let place=/^(?:[1-9]|10)$/.test(initial.get("jpl")) ? Number(initial.get("jpl")) : 0;
-    const comparison=import("./jpl-comparison.mjs").then(module=>{
+    const comparison=import("./jpl-comparison.mjs?v=scale1").then(module=>{
       module.mount($("network"),t,{series:true,initial:place,onChange:value=>{
         place=value;
         sync(modal.open ? visible[position]?.id : null);
@@ -145,7 +155,8 @@
       if(run.value!=="all") params.set("run",run.value);
       if(order.value!=="new") params.set("sort",order.value);
       if(flagged.checked) params.set("alerts","1");
-      if(filter!=="all") params.set("colour",filter);
+      if(filter==="special") params.set("category","special");
+      else if(filter!=="all") params.set("colour",filter);
       if(secondLook.open && patch){
         params.set("patch",patch);
         if(test) params.set("test",test);
@@ -165,9 +176,15 @@
     if(sort==="rank" || sort==="rank-reverse") order.value=sort;
     query.value=(initial.get("q")||"").slice(0,96);
     flagged.checked=initial.get("alerts")==="1";
-    let filter=palette.has(initial.get("colour")) ? initial.get("colour") : "all";
+    let filter=initial.get("category")==="special" ? "special" :
+      palette.has(initial.get("colour")) ? initial.get("colour") : "all";
+    const intro=el("section","special-intro");
+    intro.append(el("h2","special-badge",specialLabel),el("p","",t(
+      "Manchmal sehen wir in einer Landschaft etwas Vertrautes. Was erkennst du auf den ersten Blick? Öffne ein Bild und vergleiche deinen Eindruck mit den Radardaten.",
+      "Sometimes a landscape reminds us of something familiar. What do you see at first glance? Open an image to compare your impression with the radar evidence.")));
+    $("result-head").before(intro);
     let visible=[], position=-1;
-    for(const g of [{key:"all",de:"Alle",en:"All"},...scale]){
+    for(const g of [{key:"all",de:"Alle",en:"All"},...scale,{key:"special",[lang]:specialLabel}]){
       const button=el("button","colour");
       button.type="button";
       button.dataset.key=g.key;
@@ -179,6 +196,7 @@
       $("colours").append(button);
     }
     const searchIndex = new Map(rows.map(r=>[r.id,words([r.window, r.name?.de,r.name?.en, r.id,r.job,
+        special(r) && [specialLabel,special(r).title,special(r).question].join(" "),
         side(r),r.note,r.second?.note,r.second?.assessment,label(r),...r.keys.map(kind),...r.keys.map(k=>records[k].geo[lang]),
         ...r.keys.filter(k=>records[k].automaticGrade).map(k=>records[k].reason[lang])].join(" "))]));
     function render(scroll=false){
@@ -186,11 +204,12 @@
       const pool=rows.filter(r=>(run.value==="all"||(run.value==="latest"?newest.has(r.job):r.job===run.value)) &&
         (!flagged.checked||r.detail) && tokens.every(term=>searchIndex.get(r.id).includes(term)));
       for(const [key,button] of buttons){
-        const n=key==="all"?pool.length:pool.filter(r=>grade(r).key===key).length;
+        const n=key==="all"?pool.length:pool.filter(r=>key==="special"?special(r):grade(r).key===key).length;
         button.querySelector("b").textContent=fmt(n);
         button.setAttribute("aria-pressed",filter===key);
       }
-      visible=pool.filter(r=>filter==="all"||grade(r).key===filter);
+      intro.hidden=filter!=="special";
+      visible=pool.filter(r=>filter==="special" ? special(r) : filter==="all" || grade(r).key===filter);
       // Sort groups only, retaining the newest runs first within each colour.
       if(order.value==="rank") visible.sort((a,b)=>rank(a)-rank(b));
       else if(order.value==="rank-reverse") visible.sort((a,b)=>rank(b)-rank(a));
@@ -202,20 +221,43 @@
       sync();
       if(scroll&&$("filters").getBoundingClientRect().top<=1) $("filters").scrollIntoView();
     }
+    function svgNode(name,attrs){
+      const n=document.createElementNS("http://www.w3.org/2000/svg",name);
+      for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v);
+      return n;
+    }
+    function distance(r,pick,[x,y],[u,v]){
+      const [width,height]=pick.previewSize, [rows,cols]=r.shape;
+      const km=cellKm*Math.hypot((u-x)*cols/width,(v-y)*rows/height);
+      return "≈ "+km.toFixed(1).replace(".",t(",","."))+" km";
+    }
+    // A user-selected span in the full preview. The dots are picks, not detected corners.
+    function measuredSpan(r,pick){
+      const frame=photo(r,true), [width,height]=pick.previewSize;
+      const [a,b]=pick.previewEndpoints, [x1,y1]=a, [x2,y2]=b;
+      const svg=svgNode("svg",{viewBox:[-.5,-.5,width,height].join(" "),class:"distance-line","aria-hidden":"true"});
+      for(const [stroke,size] of [["#021222",3.3],["#94daff",1.7]]){
+        svg.append(svgNode("line",{x1,y1,x2,y2,stroke,"stroke-width":size,"stroke-dasharray":"5 3"}));
+      }
+      for(const [cx,cy] of [a,b]){
+        svg.append(svgNode("circle",{cx,cy,r:3.1,fill:"#9bdcff",stroke:"#001725","stroke-width":1.4}));
+      }
+      const label=el("span","distance-label",distance(r,pick,a,b));
+      label.style.left=100*((x1+x2+1)/2/width+0.045)+"%";
+      label.style.top=100*(y1+y2+1)/2/height+"%";
+      frame.append(svg,label);
+      return frame;
+    }
     // This quadrilateral was picked on the full browse image. The 1:1 pair cuts off its west side.
     function measuredField(r, pick){
-      const [width,height]=pick.previewSize, [rows,cols]=r.shape;
+      const [width]=pick.previewSize, [,cols]=r.shape;
       const p=pick.previewCorners, crop=el("div","metric-crop"), img=el("img");
       const [left,top,w,h]=[16,36,164,94];
       img.alt=alt(r);
       img.src=r.image;
       Object.assign(img.style,{left:(-100*left/w)+"%",top:(-100*top/h)+"%",width:(100*width/w)+"%"});
       crop.style.aspectRatio=w+" / "+h;
-      const node=(name,attrs)=>{
-        const n=document.createElementNS("http://www.w3.org/2000/svg",name);
-        for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v);
-        return n;
-      };
+      const node=svgNode;
       // The coordinate origin of the stored picks is the centre of pixel (0, 0).
       const svg=node("svg",{viewBox:[left-.5,top-.5,w,h].join(" "),role:"img"});
       const outline=p.map(xy=>xy.join(",")).join(" ");
@@ -225,8 +267,7 @@
       const offsets=[[0,-19],[26,0],[0,20],[-26,0]];
       const labels=p.map(([x,y],i)=>{
         const [u,v]=p[(i+1)%4], [dx,dy]=offsets[i];
-        const km=.075*Math.hypot((u-x)*cols/width,(v-y)*rows/height);
-        const label="≈ "+km.toFixed(1).replace(".",t(",","."))+" km";
+        const label=distance(r,pick,[x,y],[u,v]);
         const group=node("g",{transform:"translate("+((x+u)/2)+" "+((y+v)/2)+")"});
         const box=node("g",{transform:"translate("+dx+" "+dy+")"});
         const text=node("text",{y:2.1,fill:"#e0f5ff","text-anchor":"middle"});
@@ -237,7 +278,7 @@
         return label;
       });
       svg.setAttribute("aria-label",t("Von oben im Uhrzeigersinn · ","Clockwise from the top · ")+labels.join(" · "));
-      crop.append(img,svg);
+      crop.append(img,svg,scaleBar(w/width*cols*cellKm));
       return crop;
     }
     function inspect(r){
@@ -255,14 +296,23 @@
       if(opposite) options.push([t("Gegenblick","Opposite look"),opposite]);
       if(r.detail) options.push([opposite ? t("Detailpaar","Detail pair") : t("Ausschnitt","Close-up"),null]);
       const pick=records["visual:"+r.id.slice(0,8)]?.targeted;
-      const measure=pick?.subject==="quadrilateral" && pick.sha256.startsWith(r.id);
+      const measure=["quadrilateral","diagonal"].includes(pick?.subject) && pick.sha256.startsWith(r.id);
       if(measure) options.push([t("Maße","Lengths"),null]);
       controls.replaceChildren();
       function describe(r){
         $("picture-title").textContent=alt(r);
         const note=el("p","original",r.note);
         note.lang="de";
-        explanation.replaceChildren(tag(r));
+        explanation.replaceChildren();
+        const feature=special(r);
+        if(feature){
+          const box=el("section","special-note");
+          const link=el("a","special-badge",specialLabel);
+          link.href="?category=special";
+          box.append(link,el("h3","",feature.title),el("p","question",feature.question),el("p","",feature.context));
+          explanation.append(box);
+        }
+        explanation.append(tag(r));
         if(!de) explanation.append(el("p","meta","Original observation · German"));
         explanation.append(note);
         if(r.second){
@@ -316,6 +366,13 @@
         describe(chosen||r);
         for(const [j,button] of [...controls.children].entries()) button.setAttribute("aria-pressed",j===i);
         if(measure && i===options.length-1){
+          if(pick.subject==="diagonal"){
+            frame.replaceChildren(measuredSpan(r,pick));
+            $("image-label").textContent=alt(r)+" · "+coords+" · "+t(
+              "Die gestrichelte Strecke verbindet zwei gewählte Punkte. Eine durchgehende Kante ist ungewiss.",
+              "The dashed line joins two selected points. A continuous edge is uncertain.");
+            return;
+          }
           frame.replaceChildren(measuredField(r,pick));
           $("image-label").textContent=t(
             "Oben links · Geschätzte Luftlinien zwischen vier gewählten Punkten. Die Ecke unten links ist unscharf. Kein Gegenblick.",
@@ -327,8 +384,12 @@
           const zoom=el("img");
           zoom.alt=opposite ? t("Dieselbe Stelle in beiden Blickrichtungen","The same position in both looks") :
             t("Ausschnitt links, rechts fehlen die Daten","Detail on the left, missing data on the right");
+          const pair=el("div","detail-pair");
+          zoom.onerror=()=>pair.replaceChildren(el("span","unavailable",t("Vorschau fehlt","Preview unavailable")));
           zoom.src=r.detail;
-          frame.replaceChildren(zoom);
+          pair.append(zoom);
+          detailScales(pair);
+          frame.replaceChildren(pair);
           $("image-label").textContent=side(r)+" / "+(opposite ?
             t("Gegenblick · Schwarz zeigt Datenlücken","Opposite look · Black marks data gaps") :
             t("Kein Gegenblick · Rechts fehlen die Daten","No opposite look · Data missing on the right"));
@@ -371,7 +432,7 @@
       if(!secondLook.open || loaded) return;
       loaded=true;
       try{
-        const [module, data]=await Promise.all([import("./second-look.js"),get("second-look")]);
+        const [module, data]=await Promise.all([import("./second-look.js?v=scale1"),get("second-look")]);
         module.mount(data,{t,el,fmt,side,peers,atlas,rows,patch,test,selectPatch,body:$("look-body")});
       }catch{
         loaded=false;

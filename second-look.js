@@ -1,3 +1,5 @@
+import {cellKm, scaleBar} from "./radar-scale.mjs";
+
 /* Each selection addresses one crop in one look. The opposite look keeps its coordinates. */
 export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,patch,test,selectPatch,body}) {
   const view=(item,reverse=false)=>{
@@ -104,6 +106,7 @@ export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,patch,test
     preview.onclick=()=>{
       const zoomed=preview.classList.toggle("zoomed");
       preview.setAttribute("aria-pressed",String(zoomed));
+      preview.querySelector(".radar-scale")?.replaceWith(scaleBar((zoomed?384:w)*cellKm));
       canvas.style.width=zoomed?100*w/384+"%":"100%";
       canvas.style.transform=zoomed?"translate("+(-100*x/w)+"%,"+(-100*y/h)+"%)":"";
     };
@@ -121,7 +124,7 @@ export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,patch,test
     const atlasLink=el("a","",t("Gebiet im Atlas →","Area in atlas →"));
     const display=target=>{
       toggle.setAttribute("aria-pressed",String(target!==row));
-      preview.replaceChildren(canvas);
+      preview.replaceChildren(canvas,scaleBar((preview.classList.contains("zoomed")?384:w)*cellKm));
       canvas.replaceChildren(img,field,local);
       imageLink.href="?image="+target.id;
       atlasLink.href=atlas(target.atlas);

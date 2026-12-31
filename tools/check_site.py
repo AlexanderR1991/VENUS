@@ -140,6 +140,9 @@ if "--live" in sys.argv:
                   "media/radar/B079-016-context.jpg", "media/radar/B079-016-refine.svg",
                   *["media/radar/"+Path(path).name for path in COMPARISONS],
                   "aufnahmen.html", "images.html", "verfahren.html", "methods.html", "radar-guide.css",
+                  "jpl-comparison.mjs", "midr-index.mjs", "jpl-comparison.css",
+                  "media/radar/jpl/PIA00255.jpg", "media/radar/jpl/PIA00256.jpg", "media/radar/jpl/PIA00086.jpg",
+                  "media/radar/jpl/PIA00234.jpg", "media/radar/jpl/PIA00093.png",
                   "radar-gallery.css", "radar-gallery.js", "radar-network.mjs", "network-view.js", "network-view.css", "second-look.js", "media/radar/second-look.json", "media/radar/forecast.json", "radar-methods.js", "radar-methods.css",
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
@@ -189,6 +192,18 @@ def check_gallery(p, w, lang):
     assert p.evaluate("document.documentElement.scrollWidth") <= w
     expect(p.locator("#to-gallery")).to_have_attribute("href",gallery)
     p.locator("#to-gallery").click()
+    expect(p.locator("#jpl > select option")).to_have_count(10)
+    p.locator("#jpl summary").click()
+    p.locator("#jpl > select").select_option(index=3)
+    expect(p.locator("#jpl .jpl-grid a").first).to_contain_text("PIA00234")
+    assert "jpl=4" in p.locator("#language").get_attribute("href")
+    p.reload()
+    expect(p.locator("#jpl .jpl-grid a").first).to_contain_text("PIA00234")
+    p.locator("#jpl .jpl-grid img").evaluate_all("imgs=>Promise.all(imgs.map(img=>img.decode()))")
+    expect(p.locator("#jpl .jpl-mark")).to_be_visible()
+    assert p.evaluate("document.documentElement.scrollWidth") <= w
+    p.locator("#jpl summary").click()
+    expect(p.locator("#language")).to_have_attribute("href","images.html" if de else "aufnahmen.html")
     cards=p.locator("#pictures > li")
     expect(cards).to_have_count(len(rows))
     assert cards.evaluate_all("a=>a.map(x=>x.dataset.id)")==[r["id"] for r in rows]
@@ -242,6 +257,13 @@ def check_gallery(p, w, lang):
     cards.first.locator("img").evaluate("img=>img.decode()")
     cards.first.locator("button").click()
     expect(p.locator("#viewer")).to_be_visible()
+    jpl = p.locator("#viewer .jpl-comparison")
+    jpl.locator("summary").click()
+    expect(jpl.locator(".jpl-mark")).to_be_visible()
+    expect(jpl.locator(".jpl-actions select")).to_be_visible()
+    assert jpl.locator("a[href*='pds-geosciences']").get_attribute("href").endswith("_brw.jpg")
+    assert p.locator("#viewer-body").evaluate("e=>e.scrollWidth<=e.clientWidth")
+    jpl.locator("summary").click()
     net = p.locator("#viewer .net-toggle")
     expect(net).to_have_attribute("aria-pressed","false")
     net.click()
@@ -2536,6 +2558,7 @@ def check_viewport(size):
         check_filters(p,w)
         assert p.locator("#radar-field").is_hidden()
         choose(p,"radar:PIA00205")
+        expect(p.locator("#selection + .jpl-comparison summary")).to_contain_text("PIA00205")
         p.locator("#radar-lines").wait_for()
         assert p.locator("#radar-atlas").get_attribute("href")=="VENUS-01.html#PIA00205"
         assert p.locator("#radar-lines line").count()==len(lines["PIA00205"])

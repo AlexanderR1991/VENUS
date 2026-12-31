@@ -469,6 +469,7 @@ def check_radar_water(p, lang):
     water.fill("-246")
     expect(p.locator("#water-cover")).to_contain_text("4,6" if lang=="index" else "4.6")
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert p.locator(".tide-track button").evaluate_all("bs=>bs.every(b=>b.scrollWidth <= b.clientWidth+1)")
     if p.viewport_size["width"]==1366:
         p.locator("#native-grid").click()
         expect(p.locator("#grid-status")).to_contain_text("4,64 km",timeout=90000)
@@ -495,12 +496,13 @@ def check_radar_water(p, lang):
         address = p.locator("#share-status input").input_value()
         assert "niveau=11688" in address and "gtdr=8192" in address and "regler=niveau" in address
         print("GTDR native last summit",p.locator("#depth").inner_text(),address)
-        restored = p.context.new_page()
+        restored = p.context.browser.new_page(viewport={"width":390,"height":850},reduced_motion="reduce")
         try:
             assert restored.goto(address).ok
             expect(restored.locator("#grid-status")).to_contain_text("4,64 km",timeout=90000)
             expect(restored.locator("#water-depth")).to_have_value("11688")
             expect(restored.locator("#summit-gap")).to_contain_text("1 m")
+            assert restored.evaluate("document.documentElement.scrollWidth <= innerWidth")
         finally:
             restored.close()
         p.locator("#native-grid").click()

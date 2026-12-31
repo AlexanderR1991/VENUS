@@ -57,9 +57,9 @@
 #summit-position{display:block;color:var(--ink);font-weight:500}
 #summit-step{color:var(--aqua);padding:.35rem 0;min-height:34px;text-decoration:underline;text-underline-offset:.25em}
 .tide-track{display:flex;gap:.75rem;align-items:center}
-.tide-track button{font:.79rem var(--mono);white-space:nowrap;color:var(--muted);padding:0;min-width:36px}
+.tide-track button{flex:none;font:.79rem var(--mono);white-space:nowrap;color:var(--muted);padding:0;min-width:36px}
 .tide-track button:hover,.tide-track button[aria-pressed=true]{color:var(--aqua)}
-#water-depth{width:100%;height:44px;min-width:0;margin:0;accent-color:var(--aqua);appearance:none;cursor:pointer;background:transparent;
+#water-depth{flex:1 1 0%;width:100%;height:44px;min-width:0;margin:0;accent-color:var(--aqua);appearance:none;cursor:pointer;background:transparent;
   --track:linear-gradient(to right,var(--aqua) var(--filled,0%),#506369 var(--filled,0%))}
 #water-depth:focus-visible{outline:2px solid var(--aqua);outline-offset:0}
 #water-depth::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--track)}
@@ -68,8 +68,8 @@
 #water-depth::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border-radius:50%;border:0;background:var(--aqua)}
 @media(max-width:410px){
   .tide{width:100%;margin-bottom:.55rem}
-  .tide .readout{gap:.3rem;grid-template-columns:1fr 1fr}
-  .tide .readout button{padding:.38rem .5rem}
+  .tide .readout{gap:.3rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tide .readout button{padding:.38rem .5rem;min-width:0;font-size:.76rem}
   #water-cover{grid-column:1/-1;text-align:center;margin-top:.3rem}
   .tide-track{gap:.48rem}
 }

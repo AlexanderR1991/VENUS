@@ -279,6 +279,12 @@ def process(action, job, rows, reader, download):
             (folder/'prediction.json').write_text(json.dumps(prediction, allow_nan=False,
                                                   indent=2)+'\n', encoding='utf-8')
             print('Predictions:', folder/'prediction.json', prediction['summary'], flush=True)
+            from tools.nested_edges import report as nested_report
+            nested = nested_report(data)
+            (folder/'nested-edges.json').write_text(json.dumps(nested, allow_nan=False,
+                                                   indent=2)+'\n', encoding='utf-8')
+            print('Nested edges:', folder/'nested-edges.json',
+                  sum(len(v['candidates']) for v in nested['views']), 'candidates', flush=True)
             results = measure(rows, data, notes, folder)
             (folder/'diagnostics.json').write_text(json.dumps(results, ensure_ascii=False,
                                                   allow_nan=False, indent=2)+'\n', encoding='utf-8')

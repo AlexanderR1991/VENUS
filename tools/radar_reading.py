@@ -88,8 +88,8 @@ def image(path):
         raise ValueError(path)
     a = layers[0].astype('f')
     if len(layers) == 2:
-        # view_previews stores 0 (transparent) on valid pixels, 255 on gaps.
-        a[layers[1] != 0] = np.nan
+        # view_previews stores 255 (transparent) on valid pixels, 0 on gaps.
+        a[layers[1] == 0] = np.nan
     if '/visual/' in path:
         a[a < 8] = np.nan
     return cv.GaussianBlur(a, (5, 5), .95)
@@ -122,9 +122,10 @@ def differences(samples):
 
 def best(a, step, origin):
     # Repeat the complete selection at each control to account for angle and width search.
-    scans = differences(probes(a, step, origin, ANGLES, OFFSETS))
+    samples = probes(a, step, origin, ANGLES, OFFSETS)
+    scans = differences(samples)
     strengths = np.abs(np.median(scans, axis=2))
-    good = np.isfinite(strengths).all(axis=(1, 2))
+    good = np.isfinite(samples).all(axis=(1, 2, 3))
     if not good[0]:
         return None
     i, j = np.unravel_index(strengths[0].argmax(), strengths[0].shape)
@@ -140,7 +141,7 @@ def response(a, step, origin, angle, j):
     q = probes(a, step, origin, np.array([angle]), [(0, 0)], across=cross)[0, 0]
     k = (1, 2, 4)[j]
     local = q[:, 8+k]-q[:, 8-k]
-    if not np.isfinite(local).all():
+    if not np.isfinite(q[:, 8-k:9+k]).all():
         return None
     d = float(np.median(local))
     profile = [round(float(z)) if np.isfinite(z) else None for z in np.median(q, axis=0)]
@@ -161,6 +162,8 @@ def read_echo(a, peer, step, origin):
     here = response(a, step, origin, angle, j)
     other = response(peer, step, origin, angle, j)
     relation = 'missing' if other is None else 'weak'
+    if here is None:
+        return None
     if here['sign'] and other and other['sign']:
         relation = 'swap' if here['sign'] != other['sign'] else 'same'
     return dict(angle=angle, width=(.6, 1.2, 2.4)[j], contrast=round(peak, 1),

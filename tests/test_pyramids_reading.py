@@ -31,6 +31,12 @@ class ReadRadar(unittest.TestCase):
         self.assertEqual(rr.read_echo(self.local, gap, self.step, self.origin)['relation'], 'missing')
         self.assertIsNone(rr.read_echo(self.local, None, self.step, [1, 150]))
 
+    def test_real_partial_coverage(self):
+        # The western third is blank. The original upper-right mark has measurements.
+        a = rr.image('media/radar/views/bd9a5b1896ae34ff.svg')
+        self.assertTrue(np.isnan(a[129,20]))
+        self.assertTrue(np.isfinite(a[129,497]))
+
     def test_spatial_gate(self):
         hit = dict(w=1536, h=768, x=192, y=384, angles=[78,114], focus=[504,720], reverse=9)
         def check(x, y):
@@ -61,9 +67,10 @@ class ReadRadar(unittest.TestCase):
         self.assertEqual(doc['rows']['68c56e152c6399af']['point'], [1010.,231.5])
         self.assertEqual(doc['rows']['7c262083c1af71c7']['box']['fields'], 0)
         self.assertEqual(doc['rows']['27d6549eb82efebe']['source'], 'dots')
-        # A separate eight-look packet and a two-look control outside the design examples.
+        # Fixed comparison cases outside the three manually blue subjects.
         self.assertEqual(doc['rows']['96635d1dee262e09']['group'], 'background')
         self.assertEqual(doc['rows']['56ebe929add78935']['box']['reverse'], 0)
+        self.assertIsNotNone(doc['rows']['bd9a5b1896ae34ff']['echo']['other'])
         import json
         for key in ('schema','groups','original'):
             print('READING', key, json.dumps(doc[key], separators=(',',':')))

@@ -62,5 +62,20 @@
       "de": "Das dunkle Feld zwischen den beiden hellen Stegen oben links ist für eine gezielte Nachprüfung blau markiert. Unten links ist die Ecke unscharf. Für den hellen Knoten bleibt die automatische Bewertung Grün. Ein Gegenblick fehlt.",
       "en": "The dark area between the two bright ridges at upper left was manually marked blue for closer review. Its lower left corner is unclear. The bright junction retains its automatic green rating. There is no opposite look."
     }
+  },
+  "visual:bd9a5b18": {
+    "window": "V151-244",
+    "look": "Left",
+    "sha256": "bd9a5b1896ae34ff7a06054d22af976706085c97fbbc6d9caf7f2f30cf8bbb01",
+    "input": "bb56a4b608a5364adf315932f816d7d21aad70d661883aae2aa81077b61fe4f9",
+    "automaticGrade": "green",
+    "grade": "blue",
+    "type": "manual-review",
+    "subject": "angular-trough",
+    "source": "research/review/colours.md",
+    "reason": {
+      "de": "Der Knick rechts oben, an dem zwei dunkle Rinnen auf eine helle Querkante treffen, ist manuell zur Nachprüfung blau markiert. Im Gegenblick reichen die Kanten über die Ecken hinaus. Die automatische Bewertung bleibt Grün.",
+      "en": "The bend at upper right, where two dark troughs meet a bright crosswise edge, was manually marked blue for closer review. In the opposite look the edges extend beyond the corners. The automatic rating remains green."
+    }
   }
 }

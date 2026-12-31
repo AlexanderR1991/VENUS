@@ -193,6 +193,44 @@
       sync();
       if(scroll&&$("filters").getBoundingClientRect().top<=1) $("filters").scrollIntoView();
     }
+    // This quadrilateral was picked on the full browse image. The 1:1 pair cuts off its west side.
+    function measuredField(r, pick){
+      const [width,height]=pick.previewSize, [rows,cols]=r.shape;
+      const p=pick.previewCorners, crop=el("div","metric-crop"), img=el("img");
+      const [left,top,w,h]=[16,36,164,94];
+      img.alt=alt(r);
+      img.src=r.image;
+      Object.assign(img.style,{left:(-100*left/w)+"%",top:(-100*top/h)+"%",width:(100*width/w)+"%"});
+      crop.style.aspectRatio=w+" / "+h;
+      const node=(name,attrs)=>{
+        const n=document.createElementNS("http://www.w3.org/2000/svg",name);
+        for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v);
+        return n;
+      };
+      // The coordinate origin of the stored picks is the centre of pixel (0, 0).
+      const svg=node("svg",{viewBox:[left-.5,top-.5,w,h].join(" "),role:"img"});
+      const outline=p.map(xy=>xy.join(",")).join(" ");
+      for(const [stroke,size] of [["#031120",1.25],["#78ceff",.7]]){
+        svg.append(node("polygon",{points:outline,fill:"none",stroke,"stroke-width":size,"stroke-dasharray":"2 1.4"}));
+      }
+      const offsets=[[0,-19],[26,0],[0,20],[-26,0]];
+      const labels=p.map(([x,y],i)=>{
+        const [u,v]=p[(i+1)%4], [dx,dy]=offsets[i];
+        const km=.075*Math.hypot((u-x)*cols/width,(v-y)*rows/height);
+        const label="≈ "+km.toFixed(1).replace(".",t(",","."))+" km";
+        const group=node("g",{transform:"translate("+((x+u)/2)+" "+((y+v)/2)+")"});
+        const box=node("g",{transform:"translate("+dx+" "+dy+")"});
+        const text=node("text",{y:2.1,fill:"#e0f5ff","text-anchor":"middle"});
+        text.textContent=label;
+        box.append(node("rect",{x:-19,y:-5.5,width:38,height:11,rx:2,fill:"#081b2d",stroke:"#7ed0ff","stroke-width":.42}),text);
+        group.append(node("line",{x2:dx,y2:dy,stroke:"#83d6ff","stroke-width":.55}),box);
+        svg.append(group,node("circle",{cx:x,cy:y,r:1.15,fill:"#92ddff",stroke:"#001727","stroke-width":.55}));
+        return label;
+      });
+      svg.setAttribute("aria-label",t("Von oben im Uhrzeigersinn · ","Clockwise from the top · ")+labels.join(" · "));
+      crop.append(img,svg);
+      return crop;
+    }
     function inspect(r){
       if(!r) return;
       position=visible.indexOf(r);
@@ -207,6 +245,9 @@
       const options=[[t("Übersicht","Overview"),r]];
       if(opposite) options.push([t("Gegenblick","Opposite look"),opposite]);
       if(r.detail) options.push([opposite ? t("Detailpaar","Detail pair") : t("Ausschnitt","Close-up"),null]);
+      const pick=records["visual:"+r.id.slice(0,8)]?.targeted;
+      const measure=pick?.subject==="quadrilateral" && pick.sha256.startsWith(r.id);
+      if(measure) options.push([t("Maße","Lengths"),null]);
       controls.replaceChildren();
       function describe(r){
         $("picture-title").textContent=alt(r);
@@ -264,7 +305,12 @@
         const chosen=options[i][1];
         describe(chosen||r);
         for(const [j,button] of [...controls.children].entries()) button.setAttribute("aria-pressed",j===i);
-        if(chosen){
+        if(measure && i===options.length-1){
+          frame.replaceChildren(measuredField(r,pick));
+          $("image-label").textContent=t(
+            "Oben links · Geschätzte Luftlinien zwischen vier gewählten Punkten. Die Ecke unten links ist unscharf. Kein Gegenblick.",
+            "Upper left · Estimated straight-line distances between four selected points. The lower left corner is unclear. No opposite look.");
+        }else if(chosen){
           frame.replaceChildren(photo(chosen,true));
           $("image-label").textContent=[chosen.window,side(chosen),coords,opposite?null:t("Kein Gegenblick","No opposite look")].filter(Boolean).join(" · ");
         }else{
@@ -284,7 +330,7 @@
         controls.append(btn);
       });
       controls.hidden=options.length<2;
-      mode(0);
+      mode(measure && !network ? options.length-1 : 0);
       sync(r.id);
       if(!modal.open) modal.showModal();
       $("viewer-body").scrollTop=0;

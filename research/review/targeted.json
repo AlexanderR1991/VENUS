@@ -45,5 +45,22 @@
       "de": "Die dunkle Fläche hebt sich in beiden Blicken ab. Ihr Kontrast ist kein zweiter Nachweis für die 23,2 km entfernte Gabel. Manuell als grüner Vergleich markiert.",
       "en": "The dark patch stands out in both looks. Its contrast does not independently confirm the fork 23.2 km away. Manually marked green for comparison."
     }
+  },
+  "visual:7c262083": {
+    "window": "V192-110",
+    "look": "Left",
+    "sha256": "7c262083c1af71c7918e7bbd48800a65c2dd9700181e3e71f24ad7f1539034e4",
+    "input": "7147624c7f6d0ddebccfad703999ba446a6cbc38b9f1546427f2df9f20d386cc",
+    "automaticGrade": "green",
+    "grade": "blue",
+    "type": "manual-review",
+    "subject": "quadrilateral",
+    "previewSize": [608, 304],
+    "previewCorners": [[63,79],[125,69],[132,89],[73,102]],
+    "source": "research/review/colours.md",
+    "reason": {
+      "de": "Das dunkle Feld zwischen den beiden hellen Stegen oben links ist für eine gezielte Nachprüfung blau markiert. Unten links ist die Ecke unscharf. Für den hellen Knoten bleibt die automatische Bewertung Grün. Ein Gegenblick fehlt.",
+      "en": "The dark area between the two bright ridges at upper left was manually marked blue for closer review. Its lower left corner is unclear. The bright junction retains its automatic green rating. There is no opposite look."
+    }
   }
 }

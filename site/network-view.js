@@ -1,3 +1,5 @@
+import {pixelScale} from "./radar-scale.mjs";
+
 // A deliberately separate, optional layer. No analysis of thumbnails or annotated pairs.
 const byId=id=>document.getElementById(id);
 const t=(de,en)=>document.documentElement.lang==="de"?de:en;
@@ -152,6 +154,7 @@ if(local){
   function reset(){
     show(null,false);
     box.hidden=true;
+    box.querySelector(".radar-scale")?.remove();
     image.removeAttribute("src");
     if(url) URL.revokeObjectURL(url);
     url=null;
@@ -172,6 +175,7 @@ if(local){
     try{
       await image.decode();
       if(source!==url) return;
+      pixelScale(image);
       box.hidden=false;
       show(image,true);
     }catch{

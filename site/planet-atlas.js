@@ -83,7 +83,8 @@ function planetAtlas(records,priorities,lang,onSelect,legacyScale){
     row.dataset.key=r.key;
     row.style.setProperty("--dot",r.rating?.hex||"var(--aqua)");
     if(r.grade)row.dataset.grade=r.grade;
-    const summary=[labels[r.kind],r.rating?.[lang]||r.id,r.verdict].filter(Boolean).join(" · ");
+    if(r.special)row.classList.add("special-result");
+    const summary=[r.special,labels[r.kind],r.rating?.[lang]||r.id,r.verdict].filter(Boolean).join(" · ");
     button.append(el("span","",r.name),el("small","",summary));
     button.onclick=()=>{
       open(r.key);
@@ -306,6 +307,7 @@ function planetAtlas(records,priorities,lang,onSelect,legacyScale){
       if(!pin){
         pin=el("button","atlas-pin");
         pin.dataset.key=r.key;
+        if(r.special)pin.classList.add("special-pin");
         if(r.grade)pin.dataset.grade=r.grade;
         pin.style.setProperty("--dot",r.rating?.hex||"var(--aqua)");
         pin.onclick=()=>select(r);
@@ -321,7 +323,7 @@ function planetAtlas(records,priorities,lang,onSelect,legacyScale){
       const ring=hues.map((hex,i)=>hex+" "+100*i/hues.length+"% "+100*(i+1)/hues.length+"%");
       pin.style.setProperty("--rim","conic-gradient("+ring.join(",")+")");
       pin.textContent=n>1?n:"";
-      pin.title=[r.name,labels[r.kind],r.rating?.[lang],r.verdict,hasFinding&&r.kind!=="finding"&&labels.finding,n>1?t(n+" in der Gruppe",n+" in group"):""].filter(Boolean).join(" · ");
+      pin.title=[r.name,r.special,labels[r.kind],r.rating?.[lang],r.verdict,hasFinding&&r.kind!=="finding"&&labels.finding,n>1?t(n+" in der Gruppe",n+" in group"):""].filter(Boolean).join(" · ");
       pin.setAttribute("aria-label",pin.title);
       pin.style.left=x+"px";pin.style.top=y+"px";
     }

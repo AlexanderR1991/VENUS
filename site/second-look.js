@@ -1,4 +1,4 @@
-import {cellKm, scaleBar} from "./radar-scale.mjs";
+import {cellKm, scaleBar, orientation} from "./radar-scale.mjs?v=gyro1";
 
 /* Each selection addresses one crop in one look. The opposite look keeps its coordinates. */
 export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,patch,test,selectPatch,body}) {
@@ -103,8 +103,14 @@ export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,patch,test
     preview.style.setProperty("--frame",w+" / "+h);
     preview.setAttribute("aria-label",t("Prüffeld vergrößern","Enlarge field"));
     preview.setAttribute("aria-pressed","false");
+    // The focus can cross into the corner when the 384 px crop fills the frame.
+    function placeGyro(){
+      const u=preview.classList.contains("zoomed")?(focus[0]-x)/384:focus[0]/w;
+      preview.querySelector(".radar-gyro")?.classList.toggle("gyro-left",u>.7);
+    }
     preview.onclick=()=>{
       const zoomed=preview.classList.toggle("zoomed");
+      placeGyro();
       preview.setAttribute("aria-pressed",String(zoomed));
       preview.querySelector(".radar-scale")?.replaceWith(scaleBar((zoomed?384:w)*cellKm));
       canvas.style.width=zoomed?100*w/384+"%":"100%";
@@ -126,6 +132,8 @@ export function mount({summary,items},{t,el,fmt,side,peers,atlas,rows,patch,test
       toggle.setAttribute("aria-pressed",String(target!==row));
       preview.replaceChildren(canvas,scaleBar((preview.classList.contains("zoomed")?384:w)*cellKm));
       canvas.replaceChildren(img,field,local);
+      orientation(preview,target);
+      placeGyro();
       imageLink.href="?image="+target.id;
       atlasLink.href=atlas(target.atlas);
       img.alt=item.id+" · "+side(target);

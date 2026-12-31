@@ -1,0 +1,27 @@
+name: Build verified Magellan relief
+on:
+  push:
+    branches: [atlas/water-11000-gtdr]
+    paths: ['tools/water_native.py', '.github/workflows/build-water-native.yml']
+permissions:
+  contents: write
+jobs:
+  relief:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          python -m pip install numpy==2.2.6 tifffile==2025.5.10
+          python tools/water_native.py
+      - name: Save verified relief on the feature branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- site/media/gtdr-v2
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Store lossless GTDR v2 blocks for the optional 8192 × 4096 globe"
+          gh auth setup-git
+          git push origin HEAD:refs/heads/atlas/water-11000-gtdr

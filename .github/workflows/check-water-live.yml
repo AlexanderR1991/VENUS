@@ -1,0 +1,62 @@
+name: Check published water controls
+on:
+  push:
+    branches: [atlas/water-11000-gtdr]
+    paths: ['.github/workflows/check-water-live.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Confirm live GTDR data, shared link and last dry cell
+        run: |
+          python -m pip install -q playwright==1.66.1
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright,expect
+          from pathlib import Path
+          import shutil, time
+          from urllib.request import urlopen
+          base = 'https://alexanderr1991.github.io/VENUS/'
+          query = '?punkt=water%3A1&view=1&layers=water&gtdr=8192&regler=niveau&niveau=11687&centre=64.97314,0.46143#wasser'
+          for path in ('water-native.js','water-model.js','media/gtdr-v2/manifest.json','planet.css'):
+              with urlopen(base+path,timeout=30) as r:
+                  assert r.read()==Path('site',path).read_bytes(),path
+                  print('LIVE bytes',path)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
+              for path,w,de in [('',390,True),('en.html',1366,False),('suche.html',320,True),('search.html',768,False)]:
+                  page=browser.new_page(viewport={'width':w,'height':860},reduced_motion="reduce")
+                  errors=[]
+                  page.on('pageerror', lambda e:errors.append(str(e)))
+                  page.on('response', lambda r: print('HTTP',r.status,r.url) if r.status>=400 else None)
+                  assert page.goto(base+path+query,timeout=60000,wait_until="domcontentloaded").ok
+                  expect(page.locator('#grid-status')).to_contain_text('4,64 km' if de else '4.64 km',timeout=90000)
+                  step=page.locator('#summit-step')
+                  expect(step).to_be_visible()
+                  def state():
+                      text=[page.locator('#'+key).inner_text() for key in ('depth','waterline','water-cover','summit-position','summit-gap')]
+                      px=page.locator('#summit-view').evaluate("c=>[...c.getContext('2d').getImageData(72,72,1,1).data]")
+                      print('LIVE',path,w,text,px)
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                      return px[0]>px[2]
+                  assert state()
+                  step.click()
+                  assert not state()
+                  expect(page.locator('#water-depth')).to_have_value('11688')
+                  expect(page.locator('#water-cover')).to_contain_text('100')
+                  page.locator('#mode-layer').click()
+                  page.locator('#water-depth').fill('11000')
+                  expect(page.locator('#waterline')).to_have_text('+11884 m')
+                  page.locator('[data-gel="700"]').click()
+                  expect(page.locator('#waterline')).to_have_text('+1383 m')
+                  page.locator('#native-grid').click()
+                  expect(page.locator('#waterline')).to_have_text('+1385 m')
+                  assert not errors,errors
+                  page.close()
+              browser.close()
+          PY

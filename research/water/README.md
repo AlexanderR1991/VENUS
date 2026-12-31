@@ -8,6 +8,18 @@
 
 **Kurzantwort.** Bei 310 m globaler Wasserschicht liegen 58,8 % der erfassten Fläche unter Wasser. Nahe der Modellküste erreichen 10 von 102 Radarfeldern den festgelegten Ähnlichkeitswert. Im Inland sind es 3 von 32. Die beobachteten Anteile liegen nahe beieinander. Die Suche liefert keinen Hinweis auf Städte. Frühere Ozeane sind ungeklärt und frühere Landschaften könnten völlig anders ausgesehen haben.
 
+## Zwei Reglergrößen, zwei Raster
+
+Am Globus lässt sich die globale Wasserschicht zwischen 0 und 11.000 m einstellen. Ein Klick auf **Meeresspiegel** wechselt zum Pegel über der Referenzkugel. Der Regler beginnt an der tiefsten gültigen Zelle und endet beim letzten ganzen Meter, den 11.000 m Schicht erreichen. Die Umrechnung erfolgt ohne Zwischenrundung. Erst eine Bewegung des Reglers setzt einen neuen Wert. Eine Zelle auf Höhe des Pegels zählt als trocken.
+
+Das **Vergleichsraster** (2.048 × 1.024) ist die Grundlage der folgenden Tabellen, Messreihen und Forschungsprofile. **Originalraster** lädt auf Wunsch 31,6 MB in acht verlustfrei komprimierten Blöcken. Es verwendet alle 30.773.408 gültigen Werte des USGS-Rasters (8.192 × 4.096, −2.951 bis +11.687 m). Die Gitterweite von 4,64 km am Äquator beschreibt den Abstand der Rasterpunkte. Eine einzelne Höhenmessung erfasste eine größere Fläche.
+
+Der Globus berechnet Wasserfläche, Pegel und örtliche Höhen im gewählten Raster. Die drei Orte bleiben an denselben Koordinaten. Die veröffentlichten Profile zeigen weiterhin ihre ursprünglichen Höhenzellen mit der aktuellen Wasserlinie. Die Küsteneinteilung der 389 Felder bleibt an die ursprünglichen Vergleichsszenarien gebunden. Die getrennte Küstenübung und der Sonnenzeitraffer verwenden das Vergleichsraster.
+
+Im Originalraster liegt der Pegel bei 310 m globaler Wasserschicht bei +829 m (58,7 % bedeckt). Bei 10.800 m bleibt eine Zelle trocken (64,97° N, 0,46° O). Die Detailansicht zeigt die Umgebung dieser Zelle. Bei +11.687 m erreicht der Pegel die höchste gemessene Stelle. Ab +11.688 m sind alle gültigen Zellen überflutet. Die Ein-Meter-Schritte sind Rechenschritte im Modell. Sie beschreiben keine Messgenauigkeit.
+
+[Letzte trockene Zelle im Originalraster](https://alexanderr1991.github.io/VENUS/?punkt=water%3A1&view=1&layers=water&gtdr=8192&regler=niveau&niveau=11687&centre=64.97314,0.46143#wasser) · [Datenaufbereitung](../../tools/water_native.py) · [Prüfsummen](../../site/media/gtdr-v2/manifest.json)
+
 ## Wie die Karte entsteht
 
 Die [Magellan-Höhenmessungen, GTDR v2](https://astrogeology.usgs.gov/search/map/venus_magellan_global_topography_4641m) beziehen sich auf einen Radius von 6.051 km. [Aufbereitung](../../tools/collect.py) auf 2.048 × 1.024 Zellen mittels Mittelwert und Gültigkeitsmaske. Die Zeilen liegen rund 18,56 km auseinander. Die Radaraltimetrie mittelt bereits über große Flächen, siehe [GXDR-Handbuch](https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_gxdr/document/gxdr_userguide.pdf). 1.923.317 gültige Zellen repräsentieren flächengewichtet 97,4 % der Oberfläche. Schraffuren markieren Lücken.
@@ -28,6 +40,10 @@ Beide Summen laufen über die gültigen Zellen. Wir nehmen für diese Fläche di
 | 310 m | +832 m | 58,8 % |
 | 500 m | +1.122 m | 71,7 % |
 | 700 m | +1.385 m | 79,6 % |
+| 1.000 m | +1.745 m | 86,5 % |
+| 2.000 m | +2.834 m | 95,3 % |
+| 5.000 m | +5.882 m | 99,88 % |
+| 11.000 m | +11.884 m | 100 % |
 
 10 und 310 m sind Beispiele aus [ROCKE-3D](https://gmd.copernicus.org/articles/18/5825/2025/). Wir übernehmen nur die Wassermenge. Andere Annahmen über die frühe Atmosphäre führen zu Modellen, in denen sich nie Ozeane bilden, etwa [Turbet et al.](https://arxiv.org/abs/2110.08801). Die anderen Wasserstände dienen dem Vergleich. Das Modell datiert keine Küsten.
 

@@ -59,6 +59,10 @@ Nördlich von B193-104 lassen sich 84 von 86 Viererreihen samt beiden Kontrollen
 
 Der Rechtsblick fehlt. In der zusätzlichen [Lageprobe an B186-024](../survey/B192-104-alignment.json) lassen sich 57 frühere Reihen vor und nach Anpassung an ihre Umgebung vergleichen. In keinem der beiden Durchgänge kehrt eine volle Viererreihe im Gegenblick wieder. Nur zehnmal stimmen mindestens drei Außenfelder mit dem jeweiligen Median innerhalb der Toleranz überein.
 
+## Vierte Reihe · B062-016
+
+Im [Kontrollgebiet bei 50° Nord](../survey/B062-016.md) liegen die Diagonalen mit 27 von 104 Treffern vor den Kontrollen mit 21 und 19. Senkrechte und waagerechte Startreihen bleiben jeweils dahinter. Insgesamt ergeben sich 133 von 528 Treffern gegenüber 136 und 135. Zwei Seiten filterstabiler Reihen erreichen auf den ersten beiden Parallelen jeweils mindestens zwei Treffer. Nur die Diagonale in V062-020 erreicht auch in der vierten Reihe zwei. Im [senkrechten Beispiel V062-017](../survey/B062-016-four.svg) bleibt einer. Für beide fehlt der Rechtsblick.
+
 ## Ablauf bei jedem weiteren Paket
 
 1. Zunächst auf den unmarkierten Tafeln Punkte, Reihen und Spalten beschreiben. Fehlende Stellen und durchgehende Streifen beachten. Die erste Notiz festhalten, bevor die Messung sichtbar wird.

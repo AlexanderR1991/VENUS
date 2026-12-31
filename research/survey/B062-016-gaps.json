@@ -1,0 +1,250 @@
+{
+  "job": "B062-016",
+  "method": "489751943445c96a387b254395482160e84a407ab8d58f6ef21d6f519e682584",
+  "viewsChecked": 8,
+  "addedAreaKm2": 0,
+  "index": "y * width + x",
+  "onlyViewsWithPairs": false,
+  "records": [
+    {
+      "window": "V062-016",
+      "look": "Left",
+      "mode": "bright",
+      "width": 1536,
+      "standard": {
+        "cells": 3,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-016",
+      "look": "Left",
+      "mode": "dark",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-017",
+      "look": "Left",
+      "mode": "bright",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-017",
+      "look": "Left",
+      "mode": "dark",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-018",
+      "look": "Left",
+      "mode": "bright",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-018",
+      "look": "Left",
+      "mode": "dark",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-019",
+      "look": "Left",
+      "mode": "bright",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-019",
+      "look": "Left",
+      "mode": "dark",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-020",
+      "look": "Left",
+      "mode": "bright",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-020",
+      "look": "Left",
+      "mode": "dark",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-021",
+      "look": "Left",
+      "mode": "bright",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-021",
+      "look": "Left",
+      "mode": "dark",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-022",
+      "look": "Left",
+      "mode": "bright",
+      "width": 1536,
+      "standard": {
+        "cells": 1,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 1,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-022",
+      "look": "Left",
+      "mode": "dark",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-023",
+      "look": "Left",
+      "mode": "bright",
+      "width": 1536,
+      "standard": {
+        "cells": 1,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    },
+    {
+      "window": "V062-023",
+      "look": "Left",
+      "mode": "dark",
+      "width": 1536,
+      "standard": {
+        "cells": 0,
+        "edges": []
+      },
+      "openGaps": {
+        "cells": 0,
+        "edges": []
+      },
+      "maxSharedPerOriginal": []
+    }
+  ]
+}

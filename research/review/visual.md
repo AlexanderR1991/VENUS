@@ -211,4 +211,8 @@ Die [beiden anonymen Lesungen](../survey/B151-240-readings.json) empfehlen elf d
 
 Öffne den [hellen Strich](https://alexanderr1991.github.io/VENUS/?punkt=visual%3Af1ee7d81&view=1&layers=visual#radar) und die [zweite Markierung](../survey/B192-104/f1ee7d81.svg). Beide liegen auf derselben schmalen Flanke, drei Rasterpixel auseinander. Jetzt vergleiche die [erste Markierung](../../site/media/radar/visual/c7ee33a1-eb38a0bf35b6cd13.svg) und [die zweite](../survey/B192-104/c7ee33a1.svg) in V192-106. Zwei ähnliche Bündel liegen über 15 km auseinander. Die beiden Lesungen wählen dieselben fünf Bilder aus. Wie viel ihre Prüffelder gemeinsam haben, steht im [Vergleich](../survey/B192-104.md).
 
-Das [Bildregister](visual.json) umfasst bis einschließlich B192-104 insgesamt 372 Fenster mit 542 Ansichten, 318 lokalen Vergleichen und 3.788 vollständigen Texturfeldern. Die 209 Hinweise verteilen sich auf 175 Fenster.
+## B062-016 · Eine Punktreihe oder ein Streifen?
+
+Folge den [dunklen Punkten in V062-021](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A79cb8111&view=1&layers=visual#radar) von unten nach oben. Die [zweite Markierung](../survey/B062-016/79cb8111.svg) liegt 24 Zeilen höher und eine Spalte weiter links. Die Spur wechselt ihre Breite und quert Flächen verschiedener Helligkeit. Im [Vergleich von fünf Streifen](../survey/B062-016.md) zeigt der mittlere über die ganze Bildhöhe stärkere Helligkeitssprünge. Wie ließe sich mit einer anderen Radarbahn eine Bildnaht von einer ortsfesten Spur unterscheiden?
+
+Das [Bildregister](visual.json) umfasst bis einschließlich B062-016 insgesamt 380 Fenster mit 550 Ansichten, 318 lokalen Vergleichen und 3.852 vollständigen Texturfeldern. Die 216 Hinweise verteilen sich auf 182 Fenster.

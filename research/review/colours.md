@@ -35,6 +35,12 @@ Im [Code](../../tools/atlas_priority.py) stehen das Trainingsbeispiel und die Ei
 
 In [V194-106](matrix.md) betrifft Blau die mögliche Punktmatrix rechts unten. Das automatische Grün gehört zur Doppellinie rund 10,5 km nordwestlich davon. Die Aufnahme und ihre Fläche zählen je einmal.
 
+Im [Linksblick von V192-110](https://alexanderr1991.github.io/VENUS/aufnahmen.html?image=7c262083c1af71c7) gilt Blau dem dunklen Feld zwischen den beiden hellen Stegen oben links. Der helle Knoten am rechten Ende bleibt automatisch Grün. Der Gegenblick fehlt.
+
+Die Ansicht **Maße** zeigt vier von Hand gewählte Punkte in der [Übersicht](../../site/media/radar/views/7c262083c1af71c7.svg). Von links oben im Uhrzeigersinn liegen sie bei (63, 79), (125, 69), (132, 89) und (73, 102). Die Pixelzentren zählen ab null. Die Vorschau mit 608 × 304 Pixeln entspricht 1536 × 768 Rasterzellen mit rund 75 m Abstand. Der Abstand zweier Punkte in der Vorschau mal 1536/608 mal 0,075 km ergibt die Strecke in der Kartenebene. Die gestrichelten Linien verbinden die Messpunkte. Sie setzen keine durchgehenden Kanten voraus.
+
+Oben sind es rund **11,9 km**, rechts **4,0 km**, unten **11,4 km** und links **4,8 km**. Besonders unsicher ist die Ecke links unten. Setzt man sie am oberen Rand des hellen Bandes bei (73, 98) an, ergeben sich unten **11,3 km** und links **4,1 km**. Die Nachkommastelle dient dem Vergleich dieser Lesarten.
+
 Im [Linksblick von LADA-7](https://alexanderr1991.github.io/VENUS/aufnahmen.html?q=LADA-7&image=ac59102a5c270979) sind die [dunkle Gabel](../../site/media/radar/visual/ac59102a-eb38a0bf35b6cd13.svg) und die [dunkle Messfläche](../../site/media/radar/field-comparison.svg) manuell als grüne Vergleiche markiert. Die beiden Stellen liegen 23,2 km auseinander. Die Kontrastmessung an der Fläche kann die Gabel daher nicht bestätigen. Beide automatischen Bewertungen bleiben als Blau im Prüfprotokoll erhalten. Der Rechtsblick bleibt grau.
 
 ## Drei Gegenproben zum Nachmachen

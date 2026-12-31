@@ -1,0 +1,10 @@
+{
+  "id": "139-stripe-021",
+  "window": "V062-021",
+  "channel": "texture",
+  "source": "research/review/runs/B062-016-3361b4008074b2fa.json",
+  "control": "research/survey/B062-016-stripe.json",
+  "note": "Im 25 Pixel breiten Streifen um Spalte 798 liegen die mittleren absoluten Helligkeitssprünge von Zeile zu Zeile in allen acht Höhenabschnitten über denen der vier versetzten Streifen. Neun von 19.000 Paaren unterscheiden sich um mindestens 80 Grauwerte. In den vier Vergleichen sind es zusammen null von 76.000.",
+  "limit": "Nach der Sichtung gewählt. Die Spur wandert seitlich. Acht Abschnitte desselben Bildes sind abhängig. Eine Naht ist möglich, die Ursache bleibt ohne unabhängige Aufnahme offen.",
+  "nextTest": "Den Verlauf auf die Grenzen der ursprünglichen Radarstreifen legen und dieselben Bodenkoordinaten in einer anderen Bahn prüfen."
+}

@@ -272,6 +272,28 @@ def check_gallery(p, w, lang):
         net.click()
         assert "net=1" not in p.url
         p.keyboard.press("Escape")
+    if w in (1366, 320, 1280):
+        # The manual high-priority field uses the whole preview, not the clipped detail pair.
+        field = next(r for r in rows if r["id"] == "7c262083c1af71c7")
+        assert field["grade"] == "blue" and ratings[field["atlas"]]["automaticGrade"] == "green"
+        assert p.goto(base+gallery+"?colour=blue&image="+field["id"]).ok
+        crop = p.locator("#frame .metric-crop")
+        expect(crop).to_be_visible()
+        expect(crop.locator("img")).to_have_attribute("src", field["image"])
+        assert crop.locator("img").evaluate("async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]}") == [608,304]
+        labels = ["≈ 11.9 km", "≈ 4.0 km", "≈ 11.4 km", "≈ 4.8 km"]
+        expect(crop.locator("text")).to_have_text([s.replace(".", ",") if de else s for s in labels])
+        assert crop.evaluate("""c=>{const b=c.getBoundingClientRect();return [...c.querySelectorAll('text')].every(t=>{
+            const r=t.getBoundingClientRect();return r.width>0 && r.left>=b.left && r.right<=b.right && r.top>=b.top && r.bottom<=b.bottom})}""")
+        assert p.locator("#viewer-body").evaluate("e=>e.scrollWidth<=e.clientWidth")
+        switches=p.locator("#switch-image button")
+        switches.first.click()
+        expect(p.locator("#frame .photo img")).to_have_attribute("src",field["image"])
+        switches.nth(1).click()
+        expect(p.locator("#frame img")).to_have_attribute("src",field["detail"])
+        switches.last.click()
+        expect(crop).to_be_visible()
+        p.keyboard.press("Escape")
     # The direct entry from the explorer must preserve chronology and the chosen look.
     history = read(Path("research/review/runs/gallery/index.json"))["oldestFirst"]
     last = [job for job in reversed(history) if job != "legacy"][:2]

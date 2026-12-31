@@ -388,7 +388,7 @@ import {specials} from "./specials.mjs";
           zoom.onerror=()=>pair.replaceChildren(el("span","unavailable",t("Vorschau fehlt","Preview unavailable")));
           zoom.src=r.detail;
           pair.append(zoom);
-          detailScales(pair,!!opposite);
+          detailScales(pair);
           frame.replaceChildren(pair);
           $("image-label").textContent=side(r)+" / "+(opposite ?
             t("Gegenblick · Schwarz zeigt Datenlücken","Opposite look · Black marks data gaps") :

@@ -336,6 +336,15 @@ def check_gallery(p, w, lang):
         expect(bars).to_have_text(["5 km","5 km"])
         assert bars.first.evaluate("e=>Math.abs(e.offsetWidth-e.parentElement.clientWidth/9)<1")
         p.keyboard.press("Escape")
+        if w==1366:
+            # Both windows have opposite looks, but only the second crop has terrain on the right.
+            for code, count in (("0ac11bdb",1),("2aa4c54e",2)):
+                row=next(r for r in rows if r["id"].startswith(code))
+                assert p.goto(base+gallery+"?image="+row["id"]).ok
+                p.locator("#switch-image button").nth(2).click()
+                p.locator("#frame img").evaluate("img=>img.decode()")
+                expect(bars).to_have_count(count)
+                p.keyboard.press("Escape")
         # The manual high-priority field uses the whole preview, not the clipped detail pair.
         field = next(r for r in rows if r["id"] == "7c262083c1af71c7")
         assert field["grade"] == "blue" and ratings[field["atlas"]]["automaticGrade"] == "green"

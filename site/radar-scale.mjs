@@ -18,9 +18,25 @@ export function scaleBar(span, {unit="km", panels=1, panel=0, suffix=""}={}) {
 }
 
 // Two 300 px crops side by side. Do not label an empty half.
-export function detailScales(frame, paired) {
+export function detailScales(frame) {
   frame.append(scaleBar(300*cellKm,{panels:2}));
-  if(paired) frame.append(scaleBar(300*cellKm,{panels:2,panel:1}));
+  // A second swath can miss this crop. Conversely, a gap at the test point
+  // can prevent correlation even though terrain is visible beside it.
+  const img=frame.querySelector("img");
+  function checkRight(){
+    const canvas=document.createElement("canvas");
+    canvas.width=canvas.height=48;
+    const ctx=canvas.getContext("2d");
+    if(!ctx) return;
+    // Ignore the JPEG block adjoining the seam. This only controls the label.
+    ctx.drawImage(img,304,0,296,300,0,0,48,48);
+    const pixels=ctx.getImageData(0,0,48,48).data;
+    if(pixels.some((v,i)=>i%4===0 && v>8)){
+      frame.append(scaleBar(300*cellKm,{panels:2,panel:1}));
+    }
+  }
+  if(img.complete && img.naturalWidth) checkRight();
+  else img.addEventListener("load",checkRight,{once:true});
 }
 
 // A perspective view, an unregistered regional photo or a local file has no reliably

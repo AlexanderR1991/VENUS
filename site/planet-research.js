@@ -2261,7 +2261,7 @@ function researchRecords(data, lang, images, hydro, gallery) {
         image.alt = title+t(" · Radarvergleich in voller Größe öffnen", " · Open full-size radar comparison");
         link.append(image);
         link.classList.add("detail-pair");
-        gallery?.scales?.detailScales(link,row.opposite!=null);
+        gallery?.scales?.detailScales(link);
         const caption = t("Links die geprüfte Aufnahme, rechts der Gegenblick am selben Ort. Jedes Bild zeigt 22,5 km Breite. Schwarz markiert Datenlücken.",
           "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
         box.append(link, node("p", caption, "quiet"));

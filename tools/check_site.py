@@ -143,6 +143,7 @@ if "--live" in sys.argv:
                   "jpl-comparison.mjs", "midr-index.mjs", "jpl-comparison.css",
                   "media/radar/jpl/PIA00255.jpg", "media/radar/jpl/PIA00256.jpg", "media/radar/jpl/PIA00086.jpg",
                   "media/radar/jpl/PIA00234.jpg", "media/radar/jpl/PIA00093.png",
+                  "radar-scale.css", "radar-scale.mjs", "specials.mjs",
                   "radar-gallery.css", "radar-gallery.js", "radar-network.mjs", "network-view.js", "network-view.css", "second-look.js", "media/radar/second-look.json", "media/radar/forecast.json", "radar-methods.js", "radar-methods.css",
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
@@ -201,6 +202,8 @@ def check_gallery(p, w, lang):
     expect(p.locator("#jpl .jpl-grid a").first).to_contain_text("PIA00234")
     p.locator("#jpl .jpl-grid img").evaluate_all("imgs=>Promise.all(imgs.map(img=>img.decode()))")
     expect(p.locator("#jpl .jpl-mark")).to_be_visible()
+    expect(p.locator("#jpl .jpl-grid .radar-scale")).to_have_count(2)
+    expect(p.locator("#jpl .jpl-grid .radar-scale").first).to_contain_text("px")
     assert p.evaluate("document.documentElement.scrollWidth") <= w
     p.locator("#jpl summary").click()
     expect(p.locator("#language")).to_have_attribute("href","images.html" if de else "aufnahmen.html")
@@ -208,6 +211,11 @@ def check_gallery(p, w, lang):
     expect(cards).to_have_count(len(rows))
     assert cards.evaluate_all("a=>a.map(x=>x.dataset.id)")==[r["id"] for r in rows]
     assert cards.evaluate_all("a=>a.map(x=>x.dataset.grade)")==[r["grade"] or "gray" for r in rows]
+    # Check every thumbnail against the underlying grid, including nonstandard widths.
+    expect(cards.locator(".radar-scale")).to_have_count(len(rows))
+    spans=cards.locator(".radar-scale").evaluate_all("""bars=>bars.map(b=>
+        100*parseFloat(b.textContent)/parseFloat(b.style.width))""")
+    assert all(abs(n-.075*r["shape"][1])<.01 for n,r in zip(spans,rows,strict=True))
     assert p.evaluate("document.documentElement.scrollWidth")<=w
     extra=next((r for r in rows if r.get("second",{}).get("point")),None)
     if extra:
@@ -220,6 +228,7 @@ def check_gallery(p, w, lang):
     p.locator("#network summary").click()
     p.locator("#net-file").set_input_files("site/media/radar/PIA00242.png")
     expect(p.locator("#net-comparison canvas.net-overlay")).to_be_visible()
+    expect(p.locator("#net-comparison .radar-scale")).to_contain_text("px")
     assert p.locator("#net-reference").get_attribute("src").startswith("blob:")
     p.locator("#net-clear").click()
     expect(p.locator("#net-comparison")).to_be_hidden()
@@ -295,6 +304,38 @@ def check_gallery(p, w, lang):
         assert "net=1" not in p.url
         p.keyboard.press("Escape")
     if w in (1366, 320, 1280):
+        # The editorial collection is independent of evidence, ordering and other looks.
+        assert p.goto(base+gallery+"?category=special").ok
+        expect(p.locator('[data-key="special"]')).to_have_attribute("aria-pressed","true")
+        expect(p.locator(".special-intro")).to_contain_text("Besonderheiten" if de else "Curiosities")
+        crescent=p.locator('li[data-id="63fb1bbd61520c77"]')
+        expect(crescent).to_have_attribute("data-grade","white")
+        crescent.locator("button").click()
+        expect(p.locator("#viewer .special-note h3")).to_have_text("Die Sichel" if de else "The crescent")
+        assert "category=special&image=63fb1bbd61520c77" in p.locator("#language").get_attribute("href")
+        bars=p.locator("#frame .radar-scale")
+        expect(bars).to_have_text("20 km")
+        p.locator("#switch-image button").last.click()
+        expect(bars).to_have_text(["5 km"])
+        p.keyboard.press("Escape")
+        diagonal=next(r for r in rows if r["id"]=="bcbb4743750d10fc")
+        assert diagonal["grade"]=="blue" and ratings[diagonal["atlas"]]["automaticGrade"]=="white"
+        assert p.goto(base+gallery+"?colour=blue&image="+diagonal["id"]).ok
+        expect(p.locator("#frame .distance-label")).to_have_text("≈ 19,5 km" if de else "≈ 19.5 km")
+        expect(p.locator("#frame .distance-line circle")).to_have_count(2)
+        expect(bars).to_have_text("20 km")
+        assert bars.evaluate("""e=>{const r=e.getBoundingClientRect(),b=e.parentElement.getBoundingClientRect();
+            return Math.abs(r.width-b.width*20/115.2)<1 && r.left-b.left<15 && b.bottom-r.bottom<15}""")
+        assert p.locator("#viewer-body").evaluate("e=>e.scrollWidth<=e.clientWidth")
+        switches=p.locator("#switch-image button")
+        switches.nth(1).click()
+        expect(p.locator("#frame .distance-line")).to_have_count(0)
+        expect(p.locator("#frame img")).to_have_attribute("src",sides[("V260-161","Right")]["image"])
+        expect(bars).to_have_text("20 km")
+        switches.nth(2).click()
+        expect(bars).to_have_text(["5 km","5 km"])
+        assert bars.first.evaluate("e=>Math.abs(e.offsetWidth-e.parentElement.clientWidth/9)<1")
+        p.keyboard.press("Escape")
         # The manual high-priority field uses the whole preview, not the clipped detail pair.
         field = next(r for r in rows if r["id"] == "7c262083c1af71c7")
         assert field["grade"] == "blue" and ratings[field["atlas"]]["automaticGrade"] == "green"
@@ -302,6 +343,7 @@ def check_gallery(p, w, lang):
         crop = p.locator("#frame .metric-crop")
         expect(crop).to_be_visible()
         expect(crop.locator("img")).to_have_attribute("src", field["image"])
+        expect(crop.locator(".radar-scale")).to_have_text("5 km")
         assert crop.locator("img").evaluate("async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]}") == [608,304]
         labels = ["≈ 11.9 km", "≈ 4.0 km", "≈ 11.4 km", "≈ 4.8 km"]
         expect(crop.locator("text")).to_have_text([s.replace(".", ",") if de else s for s in labels])
@@ -361,6 +403,12 @@ def check_gallery(p, w, lang):
         group, crop = (panel.locator("select").nth(i) for i in (0,1))
         expect(crop.locator("option")).to_have_count(counts["stable"])
         expect(panel.locator(".look-readout")).to_contain_text("A3")
+        preview=panel.locator(".look-result .photo")
+        expect(preview.locator(".radar-scale")).to_have_text("20 km")
+        preview.click()
+        expect(preview.locator(".radar-scale")).to_have_text("5 km")
+        preview.click()
+        expect(preview.locator(".radar-scale")).to_have_text("20 km")
         repeated=panel.locator(".look-repeat")
         expect(repeated).to_have_count(0)
         crop.select_option(label="V079-010 · L · 1152, 0")

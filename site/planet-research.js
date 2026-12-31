@@ -1,5 +1,5 @@
 /* Measurements and review notes. Only the focused record creates DOM nodes. */
-function researchRecords(data, lang, images, hydro) {
+function researchRecords(data, lang, images, hydro, gallery) {
   "use strict";
   const t = (de, en) => lang === "de" ? de : en;
   const fmt = new Intl.NumberFormat(lang, {maximumFractionDigits: 5}).format;
@@ -856,6 +856,7 @@ function researchRecords(data, lang, images, hydro) {
     image.alt = t("Vergrößerung aus dem linken Radarbild. Rechts stehen vier helle Flecken untereinander.",
       "Enlargement from the left radar image. Four bright spots form a column on the right.");
     inset.append(image);
+    if(gallery?.scales) inset.append(gallery.scales.scaleBar(64*gallery.scales.cellKm));
     details.append(node("summary", t("Punktmatrix unten rechts untersuchen", "Inspect the lower-right dot pattern")), inset);
     const {svg, overlay, controls} = comparisonLayer(details, inset, t("Neun Markierungen", "Nine markers"));
     const smooth = node("button", t("Glättung 3 × 3", "3 × 3 smoothing"));
@@ -2231,7 +2232,10 @@ function researchRecords(data, lang, images, hydro) {
     const look = row.look === "Right" ? t("Rechtsblick", "Right look") : t("Linksblick", "Left look");
     const status = reviewStatus[row.status] || reviewStatus.open;
     const title = row.window+" · "+look;
+    const feature=[...gallery?.collection?.specials || []].find(([id])=>id.startsWith(row.id));
+    const pick=gallery?.priorities?.records?.["visual:"+row.id]?.targeted;
     const keywords = [t("Prüfhinweis Prüfhinweise", "Review note notes"), row.look, status, row.note,
+      feature ? "Besonderheiten Curiosities "+feature[1][lang].title : "",
       row.id === "27d6549e" ? t("Punktmatrix Punktgitter Punktmuster", "Dot matrix grid pattern") : "",
       row.id === "7dade4b0" || row.id === "b0ee626e" ? "Corona B079-016" : "",
       row.source.includes("/B161-232-") ? t("B161-232 Hochland Messfelder", "B161-232 highlands test areas") : "",
@@ -2256,9 +2260,20 @@ function researchRecords(data, lang, images, hydro) {
         image.height = 300;
         image.alt = title+t(" · Radarvergleich in voller Größe öffnen", " · Open full-size radar comparison");
         link.append(image);
+        link.classList.add("detail-pair");
+        gallery?.scales?.detailScales(link,row.opposite!=null);
         const caption = t("Links die geprüfte Aufnahme, rechts der Gegenblick am selben Ort. Jedes Bild zeigt 22,5 km Breite. Schwarz markiert Datenlücken.",
           "The reviewed image is on the left and the opposite look at the same location on the right. Each image spans 22.5 km. Black marks data gaps.");
         box.append(link, node("p", caption, "quiet"));
+        if(feature){
+          const a=node("a",t("Besonderheiten · ","Curiosities · ")+feature[1][lang].title+" →","special-link");
+          a.href=t("aufnahmen.html","images.html")+"?category=special&image="+feature[0];
+          box.append(a,node("p",feature[1][lang].question));
+        }else if(pick?.previewEndpoints || pick?.previewCorners){
+          const a=node("a",t("Maße im ganzen Bild ansehen →","See measurements in context →"));
+          a.href=t("aufnahmen.html","images.html")+"?image="+pick.sha256.slice(0,16);
+          box.append(a);
+        }
         if (row.id === "2f8894e9") forkProfile(box, link);
         if (row.id === "fddc5ca2") northernSpot(box, link);
         if (row.id === "56ebe929" || row.id === "cc62f438") chainProfile(box, link, row);
@@ -2625,6 +2640,7 @@ function researchRecords(data, lang, images, hydro) {
     });
     const visual = result[result.length-1];
     visual.numberedLabel = n => t("Prüfhinweis ", "Review note ")+n+" / "+data.visual.length+" · "+row.id;
+    if(feature) visual.special = t("Besonderheiten","Curiosities");
     visual.verdict = status;
   }
   return result;

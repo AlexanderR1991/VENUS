@@ -550,11 +550,19 @@ const venusTerrain=(async function(){
     }
     catch(error){console.warn("Research index unavailable",error)}
 
+    const comparison=import("./jpl-comparison.mjs")
+      .then(module=>module.mount($("selection"),t))
+      .catch(error=>console.warn("JPL comparison unavailable",error));
     function select(site,centre,write){
       const changed=current!==site||!!site?.setMode;
       $("share-status").hidden=true;
       current=site;
       const kind=site?.kind;
+      comparison.then(show=>{
+        if(!show || current!==site) return;
+        const window=site?.priority?.window || (kind==="radar" && site.id);
+        show(window ? {lat:site.lat,lon:site.lon,window,side:site.priority?.side||site.side||""} : null);
+      });
       $("radar-panel").hidden=kind!=="radar";
       $("cross-panel").hidden=kind!=="cross"&&kind!=="pair";
       $("water-panel").hidden=kind!=="water";

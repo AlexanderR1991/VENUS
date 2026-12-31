@@ -16,7 +16,9 @@ Das **Vergleichsraster** (2.048 × 1.024) ist die Grundlage der folgenden Tabell
 
 Der Globus berechnet Wasserfläche, Pegel und örtliche Höhen im gewählten Raster. Die drei Orte bleiben an denselben Koordinaten. Die veröffentlichten Profile zeigen weiterhin ihre ursprünglichen Höhenzellen mit der aktuellen Wasserlinie. Die Küsteneinteilung der 389 Felder bleibt an die ursprünglichen Vergleichsszenarien gebunden. Die getrennte Küstenübung und der Sonnenzeitraffer verwenden das Vergleichsraster.
 
-[Originalraster am höchsten Punkt testen](https://alexanderr1991.github.io/VENUS/?punkt=water%3A1&view=1&gtdr=8192&regler=niveau&niveau=11687&centre=65,3#wasser) · [Datenaufbereitung](../../tools/water_native.py) · [Prüfsummen](../../site/media/gtdr-v2/manifest.json)
+Im Originalraster liegt der Pegel bei 310 m globaler Wasserschicht bei +829 m (58,7 % bedeckt). Bei 10.800 m bleibt eine Zelle trocken (64,97° N, 0,46° O). Die Detailansicht zeigt die Umgebung dieser Zelle. Bei +11.687 m erreicht der Pegel die höchste gemessene Stelle. Ab +11.688 m sind alle gültigen Zellen überflutet. Die Ein-Meter-Schritte sind Rechenschritte im Modell. Sie beschreiben keine Messgenauigkeit.
+
+[Letzte trockene Zelle im Originalraster](https://alexanderr1991.github.io/VENUS/?punkt=water%3A1&view=1&layers=water&gtdr=8192&regler=niveau&niveau=11687&centre=64.97314,0.46143#wasser) · [Datenaufbereitung](../../tools/water_native.py) · [Prüfsummen](../../site/media/gtdr-v2/manifest.json)
 
 ## Wie die Karte entsteht
 

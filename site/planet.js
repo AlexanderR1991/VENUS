@@ -103,11 +103,11 @@ const venusTerrain=(async function(){
     const lang=de?"de":"en";
     const survey=scanView(lang,()=>draw());
     const fingers=t("Ziehen oder Pfeiltasten zum Drehen","Drag or use arrow keys to rotate");
-    function paint(canvas,w,h,a,b,style){
+    function paint(canvas,w,h,a,b,style,scale=195){
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
       const context=canvas.getContext("2d");
       const data=context.createImageData(w,h);
-      terrain.render(data.data,w,h,a,b,water.level,style,195);
+      terrain.render(data.data,w,h,a,b,water.level,style,scale);
       context.putImageData(data,0,0);
     }
     function draw(quick=false){
@@ -199,9 +199,32 @@ const venusTerrain=(async function(){
       toggle($("water-end"),byLevel?water.level===max:water.gel===max);
       const above=m.max-(water.level??0);
       $("summit-gap").textContent=water.level===null?t("Relief trocken","Dry terrain"):
-        (above>=0?t("Höchste Zelle über Wasser · ","Highest cell above water · "):
+        (above===0?t("Pegel auf Gipfelhöhe · ","Water at summit · "):above>0?t("Höchste Zelle über Wasser · ","Highest cell above water · "):
         t("Wasser über höchster Zelle · ","Water above highest cell · "))+meters(Math.abs(Math.round(above)));
     }
+    // At global scale the last dry cell can be smaller than a screen pixel.
+    // Use an odd pixel count to sample the actual centre even at the last metre.
+    function showSummit(){
+      const box=$("summit-detail");
+      box.hidden=water.wet<.995;
+      if(box.hidden)return;
+      const {model:m,width:W}=terrain;
+      if(!terrain.peak){
+        const i=terrain.z.indexOf(m.max);
+        terrain.peak={lat:90-(Math.floor(i/W)+.5)*360/W,lon:((i%W)+.5)*360/W-180};
+      }
+      const {lat:a,lon:b}=terrain.peak;
+      paint($("summit-view"),145,145,a,b,"local",40);
+      const angle=v=>Math.abs(v).toLocaleString(lang,{maximumFractionDigits:2})+"°";
+      $("summit-position").textContent=angle(a)+" N · "+angle(b)+(b<0?" W":t(" O"," E"));
+      $("summit-step").textContent=water.level===m.max?t("1 m höher","Raise 1 m"):
+        t("Zum Gipfel · ","Go to summit · ")+meters(m.max);
+    }
+    $("summit-step").onclick=()=>{
+      byLevel=true;
+      const peak=terrain.model.max;
+      change({level:water.level===peak?peak+1:peak});
+    };
     function refreshWater(){
       const m=terrain.model;
       water=request.level===undefined?m.flood(request.gel):
@@ -210,6 +233,7 @@ const venusTerrain=(async function(){
       if(current?.render) $("research-panel").querySelector(".terrain-comparison")?.dispatchEvent(new Event("waterchange"));
       terrainHeight();
       syncWaterControls();
+      showSummit();
       const alt=sites.map(cellAt);
       if($("shore-state")){
         const dry=alt.filter(h=>h!==-32768&&(water.level===null||h>=water.level)).length;
@@ -276,7 +300,7 @@ const venusTerrain=(async function(){
     }
     for(const el of presets){
       el.disabled=false;
-      el.onclick=()=>setDepth(Number(el.dataset.gel));
+      el.onclick=()=>el.id==="water-start"?change({gel:0}):setDepth(Number(el.dataset.gel));
     }
     $("globe-view").onclick=()=>{cancelAnimationFrame(flight);flat=false;draw()};
     $("flat-view").onclick=()=>{cancelAnimationFrame(flight);flat=true;draw()};

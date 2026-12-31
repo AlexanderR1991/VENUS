@@ -52,6 +52,10 @@
 .grid-choice button{padding:.38rem .68rem;border-radius:1.75rem;border:1px solid var(--line);color:var(--aqua);min-height:34px}
 .orbital .notches{flex-wrap:wrap;gap:.24rem .46rem;justify-content:center}
 #summit-gap{margin:0 0 .4rem}
+#summit-detail:not([hidden]){display:flex;gap:.8rem;align-items:center;margin:.55rem auto;justify-content:center;text-align:left;font:.78rem/1.5 var(--mono);color:var(--muted)}
+#summit-view{width:clamp(4rem,20vw,6rem);border-radius:.5rem;border:1px solid var(--line);image-rendering:pixelated}
+#summit-position{display:block;color:var(--ink);font-weight:500}
+#summit-step{color:var(--aqua);padding:.35rem 0;min-height:34px;text-decoration:underline;text-underline-offset:.25em}
 .tide-track{display:flex;gap:.75rem;align-items:center}
 .tide-track button{font:.79rem var(--mono);white-space:nowrap;color:var(--muted);padding:0;min-width:36px}
 .tide-track button:hover,.tide-track button[aria-pressed=true]{color:var(--aqua)}

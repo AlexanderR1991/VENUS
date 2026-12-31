@@ -463,6 +463,9 @@ def check_radar_water(p, lang):
     expect(p.locator("#waterline")).to_have_text("+11884 m")
     expect(p.locator("#water-cover")).to_contain_text("100")
     p.locator("#mode-level").click()
+    p.locator("#water-start").click()
+    expect(p.locator("#mode-level")).to_have_attribute("aria-pressed","true")
+    expect(water).to_have_value("-2885")
     water.fill("-246")
     expect(p.locator("#water-cover")).to_contain_text("4,6" if lang=="index" else "4.6")
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -471,15 +474,35 @@ def check_radar_water(p, lang):
         expect(p.locator("#grid-status")).to_contain_text("4,64 km",timeout=90000)
         expect(water).to_have_attribute("min","-2951")
         expect(water).to_have_value("-246")
-        water.fill("11687")
+        p.locator("[data-gel='310']").click()
+        expect(p.locator("#waterline")).to_have_text("+829 m")
+        expect(p.locator("#water-cover")).to_contain_text("58,7")
+        water.fill("10800")
+        expect(p.locator("#summit-position")).to_contain_text("64,97° N")
+        p.locator("#summit-step").click()
+        expect(water).to_have_value("11687")
         expect(p.locator("#water-cover")).to_contain_text(">99,9")
-        water.press("ArrowRight")
+        peak = p.locator("#summit-view")
+        centre = "c => [...c.getContext('2d').getImageData(72,72,1,1).data]"
+        red, _, blue, _ = peak.evaluate(centre)
+        assert red > blue
+        p.locator("#summit-step").click()
+        red, _, blue, _ = peak.evaluate(centre)
+        assert red < blue
         expect(p.locator("#water-cover")).to_contain_text("100")
         expect(p.locator("#summit-gap")).to_contain_text("1 m")
         p.locator("#share-view").click()
         address = p.locator("#share-status input").input_value()
         assert "niveau=11688" in address and "gtdr=8192" in address and "regler=niveau" in address
         print("GTDR native last summit",p.locator("#depth").inner_text(),address)
+        restored = p.context.new_page()
+        try:
+            assert restored.goto(address).ok
+            expect(restored.locator("#grid-status")).to_contain_text("4,64 km",timeout=90000)
+            expect(restored.locator("#water-depth")).to_have_value("11688")
+            expect(restored.locator("#summit-gap")).to_contain_text("1 m")
+        finally:
+            restored.close()
         p.locator("#native-grid").click()
         expect(water).to_have_attribute("min","-2885")
     p.locator("#default-view").click()

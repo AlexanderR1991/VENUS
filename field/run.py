@@ -22,57 +22,137 @@ second=sl.path(job,sl.method())
 visual=vr.path(job,vr.method())
 extra=grid.ROOT/'field'
 os.environ['PYTHONPATH']=str(grid.ROOT)
-assert base.exists() and numeric.exists() and second.exists(), "missing initial measurement cache"
-shutil.copyfile(extra/'notes.tsv',folder/'notes.tsv')
-part=int(sys.argv[1])
-plates=sorted((folder/'second-look').rglob('*.png'))
-print('VERIFIED cached plates',len(plates))
-if part==5:
-    command('tools.point_matrix','--id',job)
-    result=subprocess.check_output([sys.executable,str(extra/(job+'-alignment.py'))])
-    emit("alignment1.json",result)
-    print("VERIFIED control sample")
-    from tools import visual_sheets
-    import numpy as np
-    from PIL import Image
-    for v in grid.read(folder/'nested-edges.json')['views']:
-        row=next(r for r in grid.read(numeric)['records'] if r['id']==v['id'])
-        z=visual_sheets.grid(row,v['look'])
-        for i, hit in enumerate(v['candidates']):
-            e=np.array(hit['segments'])
-            x,y=np.maximum(0,np.floor(e.min(axis=(0,1))).astype(int)-24)
-            right,bottom=np.ceil(e.max(axis=(0,1))).astype(int)+25
-            pic=Image.fromarray(z[y:bottom,x:right].astype('uint8'))
-            factor=max(1,min(4,640//max(pic.size)))
-            buf=io.BytesIO()
-            pic.resize((pic.width*factor,pic.height*factor),Image.Resampling.NEAREST).save(buf,format="PNG")
-            emit(f"nested-{v['id']}-{i}-{x}-{y}-{factor}.png",buf.getvalue())
-    sys.exit(0)
-if part:
-    from PIL import Image
-    import numpy as np
-    for board in plates[part-1::4]:
-        im=Image.open(board).convert('RGB')
-        arr=np.array(im,dtype=np.uint32)
-        rgb=arr[:,:,0]*65536+arr[:,:,1]*256+arr[:,:,2]
-        pal,idx=np.unique(rgb.ravel(),return_inverse=True)
-        if len(pal)>256:
-            emit(board.name,board.read_bytes())
-            continue
-        fitted=Image.fromarray(idx.astype('uint8').reshape(rgb.shape))
-        fitted.putpalette([int(k>>shift)&255 for k in pal for shift in (16,8,0)])
-        out=io.BytesIO()
-        fitted.save(out,format='PNG')
-        assert Image.open(io.BytesIO(out.getvalue())).convert('RGB').tobytes()==im.tobytes()
-        emit(board.name,out.getvalue())
-    sys.exit(0)
-other=extra/'comparison'
-other.mkdir(exist_ok=True)
-notes=vr.notes_file(extra/'notes2.tsv')
-vr.check_notes(notes,[k for k,_,_ in vr.entries(grid.read(numeric))])
+print('Processor',next(line for line in Path('/proc/cpuinfo').read_text().splitlines() if 'model name' in line),flush=True)
 rows=api.batches(api.products()[0])[job]
-doc=vr.measure(rows,grid.read(numeric),notes,other)
-emit('diag2.json',json.dumps(doc,ensure_ascii=False).encode())
-for board in sorted(other.glob('*.png')):
-    emit('two-'+board.name,board.read_bytes())
-print('VERIFIED comparison')
+trial=extra/'trial'
+trial.mkdir(exist_ok=True)
+obs=vr.measure(rows,grid.read(numeric),vr.notes_file(folder/'notes.tsv'),trial)
+def delta(p,q,key=''):
+    if isinstance(p,list):
+        for i,(l,r) in enumerate(zip(p,q,strict=True)):
+            delta(l,r,key+'/'+str(i))
+    elif isinstance(p,dict):
+        for k in p:
+            delta(p[k],q[k],key+'/'+k)
+    elif p!=q:
+        print('DELTA',key,p,q,flush=True)
+delta(grid.read(folder/'diagnostics.json'),obs)
+previous=grid.read(folder/'diagnostics.json')
+for old, fresh in zip(previous,obs,strict=True):
+    for k in old['views']:
+        for tag in ('unusual','maxwell'):
+            # Check every change against the first run before full remeasurement.
+            a=old['views'][k]['texture'][tag]['distance']
+            b=fresh['views'][k]['texture'][tag]['distance']
+            assert abs(a-b)<0.000021
+            old['views'][k]['texture'][tag]['distance']=b
+assert previous==obs
+for img in trial.glob('*.png'):
+    assert img.read_bytes()==(folder/img.name).read_bytes()
+print('VERIFIED original pairs and diagnostic cross-check')
+print(command('tools.visual_review','focus','--id',job))
+assert grid.read(folder/'diagnostics.json')==obs
+assert (folder/'notes.tsv').read_bytes()==(extra/'notes.tsv').read_bytes()
+shutil.copyfile(extra/'follow.tsv',folder/'follow.tsv')
+print(command('tools.visual_review','seal','--id',job,'--reader','OpenAI Codex · KI-Erstlesung und Bildvergleich'))
+print(command('tools.visual_review','replay','--id',job))
+for key in vr.notes_file(folder/'follow.tsv',True):
+    evidence(vr.PREVIEWS/vr.preview_name(key,vr.method()))
+evidence(visual)
+from tools import predict
+for flag in ('--save','--check'):
+    print(command('tools.predict','--id',job,flag))
+evidence(predict.path(job,predict.method()))
+command('tools.point_matrix','--id',job)
+command('tools.point_matrix','--id',job,'--check')
+matrix=grid.ROOT/'research/review/runs/matrix'/(job+'.json')
+assert grid.read(matrix)==grid.read(folder/'point-matrix.json')
+evidence(matrix)
+network=grid.SURVEY/(job+'-network.json')
+network.write_text(command('tools.network_trial','--id',job))
+evidence(network)
+script=extra/(job+'-four.py')
+result=subprocess.check_output([sys.executable,str(script)])
+emit('fourcheck.json',result)
+nested=grid.SURVEY/(job+'-nested.json')
+nested.write_text(command('tools.nested_edges','--id',job))
+assert grid.read(nested)==grid.read(folder/'nested-edges.json')
+evidence(nested)
+for suffix in ('alignment','gaps','stripe'):
+    emit(suffix+'.json',subprocess.check_output([sys.executable,str(extra/(job+'-'+suffix+'.py'))]))
+print('VERIFIED matrix comparison, synthetic translation and gap control')
+assert json.loads(command('tools.survey','next'))['action']=='stage'
+command('tools.survey','stage')
+todo=json.loads(command('tools.atlas_priority','--pending'))
+print('PENDING',len(todo))
+emit('pending.json',json.dumps(todo).encode())
+from tools import planet_context, visual_sheets
+ctx=json.loads(planet_context.build())
+points=[r for k in ('visual','finding') for r in ctx[k] if k+':'+r['id'] in todo]
+emit('newpoints.json',json.dumps(points).encode())
+emit('summary.json', json.dumps(api.products()[1]['standardArea']).encode())
+emit('newquestions.json',json.dumps([json.loads(s) for s in (grid.ROOT/'research/review/questions.jsonl').read_text().splitlines() if job in s]).encode())
+print('VERIFIED stage')
+from tools import visual_sheets
+prior_paths=vr.CACHE,vr.RUNS,vr.PREVIEWS
+vr.CACHE=extra/'comparison'
+vr.RUNS=vr.CACHE/'runs'
+vr.PREVIEWS=vr.CACHE/'pairs'
+other=vr.CACHE/grid.identity(vr.method())[:16]/job
+other.mkdir(parents=True,exist_ok=True)
+shutil.copyfile(extra/'notes2.tsv',other/'notes.tsv')
+rows=api.batches(api.products()[0])[job]
+vr.process('focus',job,rows,None,False)
+shutil.copyfile(extra/'follow2.tsv',other/'follow.tsv')
+vr.process('seal',job,rows,'OpenAI Codex · getrennte KI-Zweitlesung, Nachprüfung durch Hauptleser',False)
+vr.process('replay',job,rows,None,False)
+archive=grid.SURVEY/(job+'-second.json')
+shutil.copyfile(vr.path(job,vr.method()),archive)
+evidence(archive)
+for code in vr.notes_file(other/'follow.tsv',True):
+    dest=grid.SURVEY/job/(code+'.svg')
+    dest.parent.mkdir(exist_ok=True)
+    shutil.copyfile(vr.PREVIEWS/vr.preview_name(code,vr.method()),dest)
+    evidence(dest)
+vr.CACHE,vr.RUNS,vr.PREVIEWS=prior_paths
+rows=api.batches(api.products()[0])[job]
+recs=grid.read(numeric)['records']
+def crop(rec,side,x,y,key):
+    pic=visual_sheets.pair(rec,side,round(x),round(y))
+    buf=io.BytesIO()
+    pic.save(buf,format="PNG")
+    emit(key+'.png',buf.getvalue())
+for p in points:
+    if 'family' not in p:
+        continue
+    rec=next(r for r in recs if r['id']==p['window'])
+    row=next(r for r in rows if r['id']==p['window'])
+    h,w=row['shape']
+    b=row['boundsDeg']
+    x=(p['lon']-b['west'])%360*w/(b['east']-b['west'])-.5
+    y=(b['north']-p['lat'])*h/(b['north']-b['south'])-.5
+    crop(rec,p['look'],x,y,p['id'])
+from tools.planet_context import template_poses
+proposals=[]
+for rec,record in zip(recs,grid.read(base)['records'],strict=True):
+    for marker, viewside, pose in template_poses(rec['id'], {k:record['standard'][k] for k,v in rec['views'].items() if v}):
+        if pose is not None:
+            proposals.append((pose['score'],rec['id'],viewside,pose))
+if proposals:
+    score,win,viewside,pose=max(proposals,key=lambda t:t[0])
+    emit('peak.json',json.dumps([win,viewside,pose]).encode())
+    crop(next(r for r in recs if r['id']==win),viewside,pose['x'],pose['y'],'peak')
+refine = max([(r['views'][k]['shapes']['refineBest']['score'],r['id'],k,r['views'][k]['shapes']['refineBest']) for r in recs for k,v in r['views'].items() if v and v['shapes']['refineBest']],default=None)
+if refine:
+    _,win,k,pose=refine
+    emit('refine.json',json.dumps(refine).encode())
+    crop(next(r for r in recs if r['id']==win),k,pose['x'],pose['y'],'refine')
+example=json.loads(result)['example']
+if example:
+    x,y=example['origin']
+    crop(next(r for r in recs if r['id']==example['window']),example['look'],x+24,y+24,'sample')
+if all(v['views']['Right'] is None for v in recs):
+    print(command('tools.survey_stereo',job,'--download','--write'))
+    print(command('tools.survey_stereo',job))
+    evidence(grid.SURVEY/(job+'-stereo.json'))
+print('VERIFIED measurements and comparisons')

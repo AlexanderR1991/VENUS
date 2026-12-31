@@ -1,4 +1,4 @@
-name: VENUS · B062-016 Messgrafik
+name: VENUS · FMAP Blindvergleich
 on:
   push:
     branches: [research/venus-fmap-0c729-nested]
@@ -15,74 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 363b277f6feba808c5a0e00dd000e95bdee2995b
           persist-credentials: false
-      - run: python -m pip install -q playwright==1.66.1
-      - name: Live gallery and fixed marker
-        run: |
-          python - <<'PY'
-          import base64, json, shutil, tempfile, subprocess
-          from pathlib import Path
-          from playwright.sync_api import sync_playwright,expect
-          with sync_playwright() as pw:
-              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
-              p=browser.new_page(viewport={"width":1248,"height":625})
-              source=Path('research/survey/B062-016-four.svg')
-              assert subprocess.check_output(['node',str(source.with_suffix('.mjs'))])==source.read_bytes()
-              p.goto(source.resolve().as_uri())
-              assert p.locator("svg circle").count()==65
-              for el in p.locator("svg text").all():
-                  b=el.bounding_box()
-                  assert b['x']>=0 and b['x']+b['width']<=1248 and b['y']+b['height']<=625, b
-              result=p.screenshot()
-              raw=base64.b64encode(result).decode()
-              print('VENUSFILE figure.png graph',len(result))
-              for start in range(0,len(raw),4800):
-                  print('VENUSDATA figure.png',start,raw[start:start+4800])
-              print("VERIFIED chart",flush=True)
-              import time,json
-              from urllib.request import urlopen
-              root='https://alexanderr1991.github.io/VENUS/'
-              def read(path):
-                  with urlopen(root+'media/radar/'+path+'.json',timeout=25) as f:
-                      assert f.status==200
-                      return json.loads(f.read())
-              for n in range(58):
-                  try:
-                      gallery=read("gallery")
-                      ratings=read("priorities")['records']
-                      if ratings['visual:7c262083']['grade']=='blue' and any(r['id']=='7c262083c1af71c7' and r['grade']=='blue' for r in gallery['rows']):
-                          break
-                  except OSError:
-                      pass
-                  time.sleep(12)
-              else:
-                  raise RuntimeError("Blue review not visible yet")
-              for page,lang,width in [('aufnahmen.html','index.html',1380),('images.html','en.html',390)]:
-                  p.set_viewport_size({'width':width,'height':920})
-                  assert p.goto(root+page+'?run=B192-104&colour=blue',wait_until='domcontentloaded').ok
-                  expect(p.locator('#pictures > li')).to_have_count(1,timeout=20000)
-                  blue = next(r for r in gallery['rows'] if r["id"] == "7c262083c1af71c7")
-                  assert blue["grade"] == "blue" and ratings[blue["atlas"]]["automaticGrade"] == "green"
-                  assert p.goto(root+page+"?colour=blue&image="+blue["id"]).ok
-                  crop = p.locator("#frame .metric-crop")
-                  expect(crop).to_be_visible()
-                  expect(crop.locator("img")).to_have_attribute("src", blue["image"])
-                  assert crop.locator("img").evaluate("async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]}") == [608,304]
-                  labels = ["≈ 11.9 km", "≈ 4.0 km", "≈ 11.4 km", "≈ 4.8 km"]
-                  expect(crop.locator("text")).to_have_text([s.replace(".", ",") if lang=="index.html" else s for s in labels])
-                  assert crop.evaluate("""c=>{const b=c.getBoundingClientRect();return [...c.querySelectorAll('text')].every(t=>{
-                      const r=t.getBoundingClientRect();return r.width>0 && r.left>=b.left && r.right<=b.right && r.top>=b.top && r.bottom<=b.bottom})}""")
-                  assert p.locator("#viewer-body").evaluate("e=>e.scrollWidth<=e.clientWidth")
-                  assert blue['atlas']=='visual:7c262083' and blue['window']=='V192-110' and blue['side']=='Left'
-                  record=ratings[blue['atlas']]
-                  assert record['grade']=='blue' and record['evidence']['reverse']=='missing'
-                  assert p.goto(root+('' if lang=='index.html' else lang)+'?punkt=visual%3A7c262083&view=1&layers=visual#radar',wait_until='domcontentloaded').ok
-                  panel=p.locator('#research-panel')
-                  expect(panel.locator('a[href^="media/radar/visual/"] img')).to_have_attribute('src',blue['detail'],timeout=25000)
-                  expect(p.locator('#record-grade')).to_have_attribute("data-grade","blue")
-                  expect(p.locator('#priority-reason')).to_have_text(record["reason"]["de" if lang=="index.html" else "en"])
-                  expect(panel.locator('.radar-links a[href$="/research/review/runs/visual/B192-104-eb38a0bf35b6cd13.json"]')).to_have_count(1)
-                  print('VERIFIED live',page,lang,width,blue['window'],p.locator('#record-grade').inner_text(),flush=True)
-              browser.close()
-          PY
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: python -m pip install -q -r requirements-scan.txt
+      - run: python -u -m field.run

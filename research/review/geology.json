@@ -2939,5 +2939,96 @@
       "en": "Locate both tips from a different viewing direction and check the gap to the diagonal below."
     },
     "input": "847ab420d121e9ae486e71a234a4fbeb2c9b2eabae2518e905c84bac408a3767"
+  },
+  "visual:0bbad5ec": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Der schmale helle Strich lässt sich auf beiden Seiten des breiten Bandes verfolgen. Ein kleiner Knick an der Kreuzung passt zu einem Bruch. Ob beide Abschnitte genau in einer Flucht liegen, ist offen.",
+      "en": "The fine bright line can be traced on both sides of the broad band. A small bend at the crossing is consistent with a fracture. The alignment of the two segments is uncertain."
+    },
+    "test": {
+      "de": "Nur den oberen Abschnitt für eine Gerade verwenden und den seitlichen Abstand der unteren Fortsetzung dazu messen.",
+      "en": "Fit a line to the upper section alone and measure how far the lower continuation falls to either side."
+    },
+    "input": "87e50de5fa329f4857af53bfe4d6a960b1964571523b2a7321e2aacb4388d05d"
+  },
+  "visual:1e47dc52": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Zwei Gruppen von Brüchen erklären die schmalen Felder. Die steilen Rippen biegen an der dunklen Rinne ab. Die Querzüge haben wechselnde Abstände und Neigungen.",
+      "en": "Two fracture sets could account for the narrow cells. The steep ridges bend near the dark trough. Spacing and slope vary across the transverse lines."
+    },
+    "test": {
+      "de": "Die Abstände beider Scharen links und rechts der Rinne getrennt messen.",
+      "en": "Measure the spacing of each set on either side of the trough."
+    },
+    "input": "4a07f8cbdbc08b041704054972b69ab9b0c8c1d9f50708a0172f985f11f6bb70"
+  },
+  "visual:3c985149": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Der dunkle Keil hat oben eine kurze gerade Kante. Unten greifen zwei Vorsprünge in die helle Fläche. Der Kontrast könnte eine Grenze zwischen unterschiedlich rauen Oberflächen zeigen.",
+      "en": "The dark wedge has a short straight upper edge. Two projections extend into the bright area below. The contrast could mark a boundary between surfaces of different roughness."
+    },
+    "test": {
+      "de": "Die Oberkante über die Spitze hinaus verlängern und die Lage der nächsten Kontrastgrenze prüfen.",
+      "en": "Extend the upper edge beyond the tip and check where the next contrast boundary lies."
+    },
+    "input": "5fe9828b59e6a0ddb8b72ea146f84923a6a7247e958d337489d87d755582dfb7"
+  },
+  "visual:5a93801a": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die helle dreieckige Stelle verbreitert einen schrägen Doppelzug. Der untere Rand zerfällt in einzelne Flecken. Eine breite, dem Radar zugewandte Flanke an einer Verzweigung passt dazu.",
+      "en": "A diagonal pair of lines widens into a bright triangle. The lower edge breaks into separate patches. A broad radar-facing slope at a fork would fit this shape."
+    },
+    "test": {
+      "de": "Die beiden kurzen Flanken im zweiten Blick suchen und die Lücken bis zur nächsten hellen Gruppe messen.",
+      "en": "Look for both short flanks in another viewing direction and measure the gaps to the next group of bright spots."
+    },
+    "input": "44529a6d3fc6c475c7f3ea90a646b14cc943c27318f314db6d2ffca0189c484f"
+  },
+  "visual:79cb8111": {
+    "geology": "mixed",
+    "place": "against",
+    "geo": {
+      "de": "Die dunklen Punkte ziehen sich fast senkrecht über mehrere Geländebänder. In allen acht Höhenabschnitten sind die Helligkeitssprünge stärker als in vier seitlich versetzten Streifen. Eine Bildnaht ist plausibel.",
+      "en": "Dark dots cross several terrain bands almost vertically. All eight height intervals show larger intensity changes than four offset strips. An image seam is plausible."
+    },
+    "test": {
+      "de": "Eine unabhängige Radarbahn am selben Ort prüfen und die Spur mit den Rändern der ursprünglichen Bildstreifen vergleichen.",
+      "en": "Inspect a separate radar track at the same location and compare the trace with the original strip boundaries."
+    },
+    "input": "dddc0a5bb5b74289e3ae809363920da00c8f5b1708c93ffc11ca3593b315acaf"
+  },
+  "visual:b018b729": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der kurze helle Bogen und sein dunkler Saum folgen der Krümmung der benachbarten längeren Rippen. Die zweite Lesung markiert einen isolierten Punkt weiter rechts.",
+      "en": "The short bright arc and its dark margin follow the curvature of nearby longer ridges. The second reading marks a separate point farther to the right."
+    },
+    "test": {
+      "de": "Entlang des Bogens die Entfernung zum nächsten Rücken messen und den Einzelpunkt getrennt im Gegenblick prüfen.",
+      "en": "Measure the distance to the next ridge along the arc and check the isolated point separately in the opposite look."
+    },
+    "input": "070dc03e5a2df5dfaf7c869ba9a790efd284cb00a83a6f27c92bf4e121ca5ba3"
+  },
+  "visual:eaf01e69": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die flacheren Querzüge schneiden die steilen Rippen unter verschiedenen Winkeln. Einzelne Linien verzweigen sich. Ein natürliches Bruchnetz erklärt die wechselnden Feldbreiten.",
+      "en": "The shallower lines cross the steep ridges at different angles. Individual traces branch. A natural fracture network accounts for the variable cell widths."
+    },
+    "test": {
+      "de": "Die Querzüge über das Bündel hinaus verfolgen und ihre Abstände auf beiden Seiten vergleichen.",
+      "en": "Trace the cross lines beyond the bundle and compare their spacing on both sides."
+    },
+    "input": "56d33c4ddb00a622b135d22eaba1b1b6f036a78016f0a53164bdef87001fe86b"
   }
 }

@@ -1,0 +1,81 @@
+{
+  "visual:27d6549e": {
+    "window": "V194-106",
+    "look": "Left",
+    "sha256": "27d6549eb82efebe65c176a1dcd08e74b58a13aa92af77652d14a24d016a7f32",
+    "input": "cab225d1285f6f2cf6b8b1c1cfc2251c1ce63f594bd918156c53eeaca126506e",
+    "automaticGrade": "green",
+    "grade": "blue",
+    "type": "manual-review",
+    "subject": "dot-matrix",
+    "crop": [620, 556, 64, 64],
+    "points": [[644,579],[651,581],[658,581],[645,586],[651,587],[658,588],[651,592],[658,593],[657,598]],
+    "source": "research/review/matrix.md",
+    "reason": {
+      "de": "Blau wurde für die mögliche Punktmatrix unten rechts von Hand gesetzt. Die neun markierten Stellen sind eine Suchfrage. Die automatische Bewertung der Doppellinie bleibt Grün.",
+      "en": "This image was manually marked blue to investigate a possible dot matrix at lower right. The nine marks are a visual lead. The original double line retains its automatic green rating."
+    }
+  },
+  "visual:ac59102a": {
+    "window": "LADA-7",
+    "look": "Left",
+    "sha256": "ac59102a5c270979e42bcf6cd8e9d5bc15b799e62ae70914708b47c5f76c5ceb",
+    "input": "8f5abef19df6d6a1849e8e885daf9fb75a391d2209a84f0f836feb88980d4ad9",
+    "automaticGrade": "blue",
+    "grade": "green",
+    "type": "manual-comparison",
+    "subject": "fork",
+    "source": "research/review/colours.md",
+    "reason": {
+      "de": "Die dunkle Gabel folgt in beiden Blicken einem hellen Band. Die 23,2 km entfernte Messfläche prüft eine andere Stelle. Manuell als grüner Vergleich markiert.",
+      "en": "The dark fork follows a bright band in both looks. The measured patch lies 23.2 km away and tests a different location. Manually marked green for comparison."
+    }
+  },
+  "finding:LADA-7-dark": {
+    "window": "LADA-7",
+    "look": "Left",
+    "sha256": "ac59102a5c270979e42bcf6cd8e9d5bc15b799e62ae70914708b47c5f76c5ceb",
+    "input": "a827c4d62d80710e30ec91316f29ec1e5e58119176ccfb3db2f9dc85aa72368f",
+    "automaticGrade": "blue",
+    "grade": "green",
+    "type": "manual-comparison",
+    "subject": "dark-patch",
+    "source": "research/review/colours.md",
+    "reason": {
+      "de": "Die dunkle Fläche hebt sich in beiden Blicken ab. Ihr Kontrast ist kein zweiter Nachweis für die 23,2 km entfernte Gabel. Manuell als grüner Vergleich markiert.",
+      "en": "The dark patch stands out in both looks. Its contrast does not independently confirm the fork 23.2 km away. Manually marked green for comparison."
+    }
+  },
+  "visual:7c262083": {
+    "window": "V192-110",
+    "look": "Left",
+    "sha256": "7c262083c1af71c7918e7bbd48800a65c2dd9700181e3e71f24ad7f1539034e4",
+    "input": "7147624c7f6d0ddebccfad703999ba446a6cbc38b9f1546427f2df9f20d386cc",
+    "automaticGrade": "green",
+    "grade": "blue",
+    "type": "manual-review",
+    "subject": "quadrilateral",
+    "previewSize": [608, 304],
+    "previewCorners": [[63,79],[125,69],[132,89],[73,102]],
+    "source": "research/review/colours.md",
+    "reason": {
+      "de": "Das dunkle Feld zwischen den beiden hellen Stegen oben links ist für eine gezielte Nachprüfung blau markiert. Unten links ist die Ecke unscharf. Für den hellen Knoten bleibt die automatische Bewertung Grün. Ein Gegenblick fehlt.",
+      "en": "The dark area between the two bright ridges at upper left was manually marked blue for closer review. Its lower left corner is unclear. The bright junction retains its automatic green rating. There is no opposite look."
+    }
+  },
+  "visual:bd9a5b18": {
+    "window": "V151-244",
+    "look": "Left",
+    "sha256": "bd9a5b1896ae34ff7a06054d22af976706085c97fbbc6d9caf7f2f30cf8bbb01",
+    "input": "bb56a4b608a5364adf315932f816d7d21aad70d661883aae2aa81077b61fe4f9",
+    "automaticGrade": "green",
+    "grade": "blue",
+    "type": "manual-review",
+    "subject": "angular-trough",
+    "source": "research/review/colours.md",
+    "reason": {
+      "de": "Der Knick rechts oben, an dem zwei dunkle Rinnen auf eine helle Querkante treffen, ist manuell zur Nachprüfung blau markiert. Im Gegenblick reichen die Kanten über die Ecken hinaus. Die automatische Bewertung bleibt Grün.",
+      "en": "The bend at upper right, where two dark troughs meet a bright crosswise edge, was manually marked blue for closer review. In the opposite look the edges extend beyond the corners. The automatic rating remains green."
+    }
+  }
+}

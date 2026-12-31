@@ -14,79 +14,38 @@ def emit(key,raw):
 def evidence(path):
     emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
 
-job='B062-016'
-folder=vr.CACHE/grid.identity(vr.method())[:16]/job
-base=grid.receipt(job,grid.version())
-numeric=sr.path_for(job,sr.method())
-second=sl.path(job,sl.method())
-visual=vr.path(job,vr.method())
-extra=grid.ROOT/'field'
-os.environ['PYTHONPATH']=str(grid.ROOT)
-from tools import atlas_priority,image_catalogue,view_previews,focus_overlap
-assert base.exists() and numeric.exists() and second.exists()
-assert not json.loads(command('tools.survey','next')).get('action') in ('resume','second-look')
-part=int(sys.argv[1])
-shutil.copytree(extra/'deliver',grid.ROOT,dirs_exist_ok=True)
-assert grid.read(visual)['reader'].startswith('OpenAI Codex')
-if part==0:
-    print(command('tools.visual_review','replay','--id',job))
-    focus_overlap.check(job,True)
-    result=subprocess.check_output([sys.executable,str(grid.SURVEY/(job+'-four.py'))])
-    assert result==(grid.SURVEY/(job+'-four.json')).read_bytes()
-    assert json.loads(command('tools.nested_edges','--id',job))==grid.read(grid.SURVEY/(job+'-nested.json'))
-    for check in ('alignment','gaps','stripe'):
-        assert subprocess.check_output([sys.executable,str(grid.SURVEY/(job+'-'+check+'.py'))])==(grid.SURVEY/(job+'-'+check+'.json')).read_bytes()
-    assert subprocess.check_output(['node',str(grid.SURVEY/(job+'-four.mjs'))])==(grid.SURVEY/(job+'-four.svg')).read_bytes()
-    from xml.etree import ElementTree
-    ElementTree.parse(grid.SURVEY/(job+'-four.svg'))
-    print('VERIFIED replays, matrix, graphic and fourth row')
-catalogue=grid.read(image_catalogue.OUTPUT)
-old_index=grid.read(image_catalogue.INDEX)
-previous=grid.read(atlas_priority.OUTPUT)
-seen=set((grid.ROOT/'research/review/runs/priorities').glob('*.json'))
-command('tools.survey','stage')
-todo=json.loads(command('tools.atlas_priority','--pending'))
-print('PENDING',todo,flush=True)
-assert todo=={}
-print('BEFORE',command('tools.survey','next')[:210],flush=True)
+from tools import atlas_priority as ap, image_catalogue as ic
+key='visual:bd9a5b18'
+old=grid.read(ap.OUTPUT)['records']
+gallery=grid.read(ic.OUTPUT)
+index=grid.read(ic.INDEX)
+assert old[key]['grade']=='green'
+shutil.copyfile('field/targeted.json','research/review/targeted.json')
+assert not json.loads(command('tools.atlas_priority','--pending'))
 command('tools.survey','build')
 command('tools.survey','check')
-files,state=api.products()
-groups=api.batches(files)
-files.update(sr.index(groups))
-files.update(sl.index(groups))
-paths=set(files) | {grid.ROOT/'site/media/radar'/p for p in ['footprints.json','context.json','scan-progress.json','priorities.json','gallery.json']}
-paths.add(image_catalogue.INDEX)
-paths.update(set((grid.ROOT/'research/review/runs/priorities').glob('*.json')) - seen)
-after=grid.read(image_catalogue.OUTPUT)
-index=grid.read(image_catalogue.INDEX)
-new=grid.read(atlas_priority.OUTPUT)
-for rec in grid.read(numeric)['records']:
-    for side, v in rec['views'].items():
-        if v:
-            paths.add(view_previews.path(rec['sha256'][side]))
-assert index['oldestFirst']==old_index['oldestFirst']+[job]
-n=len(vr.entries(grid.read(numeric)))
-rows=after['rows'][:n]
-assert {r['id'] for r in rows}=={rec['sha256'][side][:16] for _,rec,side in vr.entries(grid.read(numeric))}
-assert all(r['job']==job and 'second' in r for r in rows)
-assert [r['id'] for r in after['rows'][n:]] == [r['id'] for r in catalogue['rows']]
-assert all((r['window'],r['side']) == next((rec['id'],side) for _,rec,side in vr.entries(grid.read(numeric)) if rec['sha256'][side][:16]==r['id']) for r in rows)
-print("VERIFIED prior changes",[k for k,v in previous['records'].items() if v!=new['records'].get(k)],flush=True)
-blue=new['records']['visual:7c262083']
-assert blue['grade']=='blue' and blue['automaticGrade']=='green' and blue['evidence']['reverse']=='missing'
-assert next(r for r in after['rows'] if r['id']=='7c262083c1af71c7')['grade']=='blue'
+new=grid.read(ap.OUTPUT)['records']
+fresh=grid.read(ic.OUTPUT)
+changes=[k for k in old.keys()|new.keys() if old.get(k)!=new.get(k)]
+assert changes==[key] and new[key]['grade']=='blue'
+assert new['visual:7c262083']['grade']=='blue'
+assert new[key]['automaticGrade']==old[key]['grade'] and new[key]['automaticReason']==old[key]['reason']
+assert all(new[key][k]==v for k,v in old[key].items() if k not in ('grade','reason'))
+assert len(gallery['rows'])==len(fresh['rows'])==550
+for a,b in zip(gallery['rows'],fresh['rows']):
+    assert (dict(a,grade='blue') if a['id']=='bd9a5b1896ae34ff' else a)==b
+    if b['window']=='V151-244':
+        print('VERIFIED',b['id'],b['window'],b['side'],b['grade'])
+assert grid.read(ic.INDEX)['oldestFirst']==index['oldestFirst']
 choice=json.loads(command('tools.visual_priority','--predict','--count','1'))
-assert 'V192-110' in choice['references']
-print("VERIFIED reference",choice['references'],choice['available'],choice['sectorsStarted'])
-print('VERIFIED atlas plus gallery',index['views'],index['oldestFirst'][-2:],len(new['records']),flush=True)
-print(command('tools.survey','next')[:330],flush=True)
-print('RESULT',state['standardArea'],flush=True)
-manifest={file.relative_to(grid.ROOT).as_posix():grid.digest(file.read_bytes()) for file in sorted(paths)}
-print('VERIFIED manifest',grid.identity(manifest),len(paths))
-for file in sorted(paths):
-    if (file.relative_to(grid.ROOT).parts[0]=='site') == (part==1):
-        evidence(file)
-print('VERIFIED export',len(paths),flush=True)
-subprocess.run([sys.executable,'tools/compose_atlas.py'],check=True)
-subprocess.run(['node','tests/check.mjs'],check=True)
+assert {'V192-110','V151-244'}.issubset(choice['references'])
+print("VERIFIED references",choice['references'])
+changes=subprocess.check_output(['git','ls-files','-mo','--exclude-standard','--','research','site'],text=True).splitlines()
+print('VERIFIED changes',changes,flush=True)
+files=[grid.ROOT/p for p in changes if not p.endswith('targeted.json')]
+assert len(files)==4
+before=[f.read_bytes() for f in files]
+command('tools.survey','build')
+assert before==[f.read_bytes() for f in files]
+print("VERIFIED stable export, opposite look, remaining priorities and gallery")
+for f in files: evidence(f)

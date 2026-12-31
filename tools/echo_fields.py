@@ -161,7 +161,7 @@ def pairing(views, shared):
     return 'joint' if shared and shared > 0 else 'noJointFootprint'
 
 
-def build():
+def build(*, decoys=False):
     cv.setNumThreads(1)
     gallery = read(RADAR/'gallery.json')
     bounds = {b['id']: b for b in read(RADAR/'footprints.json')['windows']}
@@ -176,7 +176,7 @@ def build():
     if groups.keys() != bounds.keys() or groups.keys() != signed.keys():
         raise ValueError('Inconsistent coverage')
     counts, single, pairs, markers = Counter(), Counter(), Counter(), Counter()
-    output, ids = {}, set()
+    output, ids, shifted = {}, set(), Counter()
     for key in sorted(groups):
         sides, box = groups[key], bounds[key]
         kind = pairing(sides, box['sharedPixels'])
@@ -199,11 +199,20 @@ def build():
         if kind == 'joint':
             flags, fixed, maximum, _ = score(fields['Left'], fields['Right'])
             pairs.update(flags.ravel().tolist())
+            if decoys and nx >= 6:
+                # Right look three fields further east, without wrapping at the border.
+                a, b = fields['Left'], fields['Right']
+                decoy, *_ = score(
+                    dict(use=a['use'][:, :-3], valid=a['valid'][:, :-3], fields=a['fields'][:, :, :-3]),
+                    dict(use=b['use'][:, 3:], valid=b['valid'][:, 3:], fields=b['fields'][:, :, 3:]))
+                shifted.update(decoy.ravel().tolist())
             result.update(transfer=rows_of(flags),
                           examples={k: strongest(flags, fixed, maximum, k) for k in '+-'})
         output[key] = result
     summary = dict(views=len(ids), windows=len(groups), coverage=dict(counts), morphology=dict(single),
                    transfer=dict(pairs), anchors=dict(markers))
+    if decoys:
+        summary['east3'] = dict(shifted)
     return dict(schema=SCHEMA, summary=summary, windows=output)
 
 
@@ -216,6 +225,6 @@ if __name__ == '__main__':
     parser.add_argument('--window', help='Print one window, keeping the complete inventory check')
     parser.add_argument('--summary', action='store_true')
     args = parser.parse_args()
-    doc = build()
+    doc = build(decoys=True)
     print(encode(doc['summary'] if args.summary else doc['windows'][args.window] if args.window else doc),
           end='')

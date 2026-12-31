@@ -67,7 +67,7 @@ class ContrastFields(unittest.TestCase):
         self.assertEqual(ef.native(point)[0], ':')
 
     def test_complete_replay(self):
-        doc = ef.build()
+        doc = ef.build(decoys=True)
         s = doc['summary']
         print('ECHO_SUMMARY', ef.encode(s).strip(), flush=True)
         self.assertEqual(s['views'], sum(s['anchors'].values()))
@@ -75,13 +75,13 @@ class ContrastFields(unittest.TestCase):
         self.assertEqual(len(doc['windows']), s['windows'])
         hits = Counter()
         for key, w in doc['windows'].items():
+            print('ECHO_DATA', key, ef.encode(w).strip())
             self.assertEqual('transfer' in w, w['kind'] == 'joint')
             if 'transfer' in w:
                 line = ''.join(w['transfer'])
                 for sign in '+-':
                     hits[sign] += int(sign in line)
                 hits['both'] += int('+' in line and '-' in line)
-                print('ECHO_GRID', key, line, ef.encode(w['examples']).strip())
-            if key in ('PIA00149', 'V151-245', 'V260-166', 'V192-110', 'V078-191', 'A23'):
-                print('ECHO_DETAIL', key, ef.encode(w).strip())
+
+
         print('ECHO_WINDOWS', dict(hits))

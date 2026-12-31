@@ -1,16 +1,18 @@
 /* Orthographic globe / equirectangular map. Colours and illumination are illustrative. */
-function waterView(z) {
+function waterView(z,width) {
   "use strict";
-  const W=2048,H=1024,rad=Math.PI/180,clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+  const W=width||2048,H=W/2,rad=Math.PI/180,clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
   const missing=-32768;
-  const light=new Float32Array(W*H);
-  for(let i=0;i<z.length;i++){
+  // Keep the 8K grid in 64 MiB. Shade only visible samples on this layer.
+  function gradient(i){
     const x=i%W;
     const elevation=j=>z[j]===missing||z[j]===undefined?z[i]:z[j];
     const dx=elevation(i+(x===W-1?1-W:1))-elevation(i+(x===0?W-1:-1));
     const dy=elevation(i+W)-elevation(i-W);
-    light[i]=clamp((dx*.8+dy*.6)/1400,-.42,.43);
+    return clamp((dx*.8+dy*.6)*(W/2048)/1400,-.42,.43);
   }
+  const light=W===2048?new Float32Array(W*H):null;
+  if(light)for(let i=0;i<z.length;i++)light[i]=gradient(i);
   function ramp(stops){
     const map=new Uint8ClampedArray(16384*3);
     for(let i=0;i<16384;i++){
@@ -38,7 +40,7 @@ function waterView(z) {
         const d=Math.sqrt(r);
         const a=globe?Math.asin(clamp(v*c+d*s,-1,1)):regional?lat*rad+v*scale/6051:Math.PI*v/2;
         const b=globe?lon*rad+Math.atan2(u,d*c-v*s):regional?lon*rad+u*scale*(w/h)/6051/c:Math.PI*u;
-        const x=Math.floor(W*(1.5+b/(2*Math.PI)))%W,y=clamp(Math.floor(H*(.5-a/Math.PI)),0,1023);
+        const x=Math.floor(W*(1.5+b/(2*Math.PI)))%W,y=clamp(Math.floor(H*(.5-a/Math.PI)),0,H-1);
         const pos=y*W+x,el=z[pos];
         bytes[k+3]=255;
         if(el===missing){
@@ -48,7 +50,7 @@ function waterView(z) {
         const dh=dry?el:el-level;
         const q=3*clamp(Math.floor(dh)+4500,0,16383);
         const ocean=!dry&&dh<0;
-        const shade=1+light[pos]*(ocean ? .19 : 1);
+        const shade=1+(light?light[pos]:gradient(pos))*(ocean ? .19 : 1);
         let sun=1,rim=0,glint=0;
         if(globe){
           sun=.22+.95*Math.pow(Math.max(0,d*.8-u*.48+v*.34),.75);
@@ -81,7 +83,7 @@ const venusTerrain=(async function(){
   const model=buildWaterModel(z);
   const {sites,candidates}=model.select(model.flood(310).level);
   if(model.cells!==1923317||candidates!==21067||sites.length!==3)throw Error("GTDR calibration");
-  return {z,model,sites,render:waterView(z)};
+  return {z,model,sites,render:waterView(z),width:2048};
 })();
 
 (async function start(){
@@ -93,24 +95,26 @@ const venusTerrain=(async function(){
   const fmt=new Intl.NumberFormat(de?"de-DE":"en-US",{minimumFractionDigits:1,maximumFractionDigits:1,style:"percent"});
   function toggle(e,v){e.setAttribute("aria-pressed",String(v))}
   try{
-    const {z,model,sites,render}=await venusTerrain;
+    const standardTerrain=await venusTerrain;
+    const {z,sites}=standardTerrain;
+    let terrain=standardTerrain,request={gel:0},byLevel=false;
     let lat=26,lon=14,flat=false,drag,frame,timer,atlas,current;
-    let water=model.flood(0),waterEdited=false;
+    let water=terrain.model.flood(0),waterEdited=false;
     const lang=de?"de":"en";
     const [scales,collection]=await Promise.all([
       import("./radar-scale.mjs").catch(()=>null),import("./specials.mjs").catch(()=>null)
     ]);
     const survey=scanView(lang,()=>draw());
     const fingers=t("Ziehen oder Pfeiltasten zum Drehen","Drag or use arrow keys to rotate");
-    function paint(canvas,w,h,a,b,style){
+    function paint(canvas,w,h,a,b,style,scale=195){
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
       const context=canvas.getContext("2d");
       const data=context.createImageData(w,h);
-      render(data.data,w,h,a,b,water.level,style,195);
+      terrain.render(data.data,w,h,a,b,water.level,style,scale);
       context.putImageData(data,0,0);
     }
     function draw(quick=false){
-      const size=quick?320:flat?1200:800;
+      const size=quick?320:terrain.width===8192?(flat?2400:1400):(flat?1200:800);
       paint(cx,size,flat?size/2:size,lat,lon,flat?"map":"globe");
       const c=Math.cos(lat*rad),s=Math.sin(lat*rad);
       pane.classList.toggle("flat",flat);
@@ -152,70 +156,169 @@ const venusTerrain=(async function(){
       frame=requestAnimationFrame(()=>draw(true));
       timer=setTimeout(()=>{cancelAnimationFrame(frame);draw()},140);
     }
+    const chooseLayer=$("mode-layer"),chooseLevel=$("mode-level"),native=$("native-grid");
+    const status=$("grid-status"),number=new Intl.NumberFormat(lang,{maximumFractionDigits:1});
+    const meters=v=>v>0&&v<.05?t("<0,1 m","<0.1 m"):number.format(v)+" m";
+    const percent=v=>v>0&&v<.0005?"<"+fmt.format(.001):
+      v<1&&v>=.9995?">"+fmt.format(.999):fmt.format(v);
+    function cellAt(point){
+      const W=terrain.width,H=W/2;
+      const x=Math.floor(W*(1.5+point.lon/360))%W;
+      const y=Math.min(H-1,Math.max(0,Math.floor(H*(.5-point.lat/180))));
+      return terrain.z[y*W+x];
+    }
     function terrainHeight(){
       const node=$("local-height");
       node.hidden=!current;
       if(!current)return;
-      // Use the very same GTDR cell as the point under the marker.
-      const x=Math.floor(2048*(1.5+current.lon/360))%2048;
-      const y=Math.min(1023,Math.max(0,Math.floor(1024*(.5-current.lat/180))));
-      const z0=z[y*2048+x];
+      const z0=cellAt(current);
       const reference=water.level===null?t("zur Referenzkugel","vs reference sphere"):t("zum Modellpegel","vs model waterline");
       const value=z0===-32768?t("Datenlücke","Data gap"):signed(z0-(water.level??0))+" "+reference;
       node.textContent=t("Rasterzelle der Auswahl · ","Selected grid cell · ")+value;
     }
-    function refreshWater(){
-      water=model.flood(Number(slider.value));
-      if(current?.render) $("research-panel").querySelector(".terrain-comparison")?.dispatchEvent(new Event("waterchange"));
-      terrainHeight();
-      $("depth").value=water.gel+" m";
-      const share=fmt.format(water.wet);
+    // A unit switch only moves the thumb. Keep the unrounded physical state
+    // until the user actually edits a value, including across shared links.
+    function syncWaterControls(){
+      const m=terrain.model;
+      const min=byLevel?m.min:0,max=byLevel?Math.floor(m.ceiling):11000;
+      const label=byLevel?chooseLevel:chooseLayer;
+      toggle(chooseLayer,!byLevel);toggle(chooseLevel,byLevel);
+      slider.setAttribute("aria-label",label.querySelector("span").textContent);
+      slider.min=min;slider.max=max;slider.step=byLevel?1:10;
+      slider.value=byLevel?Math.round(water.level??min):Math.round(water.gel/10)*10;
+      $("water-end").textContent=meters(max);
+      $("water-end").setAttribute("aria-label",label.querySelector("span").textContent+" "+meters(max));
+      $("water-start").textContent=byLevel?meters(min):"0 m";
+      $("depth").value=meters(water.gel);
+      $("waterline").value=water.level===null?"—":signed(water.level);
+      const share=percent(water.wet);
       $("fraction").textContent=share;
       $("water-cover").textContent=share+t(" Meer"," sea");
-      slider.setAttribute("aria-valuetext",water.gel+" m · "+$("water-cover").textContent);
-      slider.style.setProperty("--filled",water.gel/Number(slider.max)*100+"%");
-      $("level").textContent=water.level===null?"—":signed(water.level);
+      $("level").textContent=$("waterline").value;
+      slider.setAttribute("aria-valuetext",(byLevel&&water.level!==null?signed(water.level):meters(water.gel))+
+        " · "+$("water-cover").textContent);
+      slider.style.setProperty("--filled",(slider.valueAsNumber-min)/(max-min)*100+"%");
       presets.forEach(x=>toggle(x,Number(x.dataset.gel)===water.gel));
+      toggle($("water-end"),byLevel?water.level===max:water.gel===max);
+      const above=m.max-(water.level??0);
+      $("summit-gap").textContent=water.level===null?t("Relief trocken","Dry terrain"):
+        (above===0?t("Pegel auf Gipfelhöhe · ","Water at summit · "):above>0?t("Höchste Zelle über Wasser · ","Highest cell above water · "):
+        t("Wasser über höchster Zelle · ","Water above highest cell · "))+meters(Math.abs(Math.round(above)));
+    }
+    // At global scale the last dry cell can be smaller than a screen pixel.
+    // Use an odd pixel count to sample the actual centre even at the last metre.
+    function showSummit(){
+      const box=$("summit-detail");
+      box.hidden=water.wet<.995;
+      if(box.hidden)return;
+      const {model:m,width:W}=terrain;
+      if(!terrain.peak){
+        const i=terrain.z.indexOf(m.max);
+        terrain.peak={lat:90-(Math.floor(i/W)+.5)*360/W,lon:((i%W)+.5)*360/W-180};
+      }
+      const {lat:a,lon:b}=terrain.peak;
+      paint($("summit-view"),145,145,a,b,"local",40);
+      const angle=v=>Math.abs(v).toLocaleString(lang,{maximumFractionDigits:2})+"°";
+      $("summit-position").textContent=angle(a)+" N · "+angle(b)+(b<0?" W":t(" O"," E"));
+      $("summit-step").textContent=water.level===m.max?t("1 m höher","Raise 1 m"):
+        t("Zum Gipfel · ","Go to summit · ")+meters(m.max);
+    }
+    $("summit-step").onclick=()=>{
+      byLevel=true;
+      const peak=terrain.model.max;
+      change({level:water.level===peak?peak+1:peak});
+    };
+    function refreshWater(){
+      const m=terrain.model;
+      water=request.level===undefined?m.flood(request.gel):
+        m.atLevel(Math.max(m.min,Math.min(request.level,Math.floor(m.ceiling))));
+      if(current?.kind==="coast")current.render($("research-panel"),water.gel);
+      if(current?.render) $("research-panel").querySelector(".terrain-comparison")?.dispatchEvent(new Event("waterchange"));
+      terrainHeight();
+      syncWaterControls();
+      showSummit();
+      const alt=sites.map(cellAt);
       if($("shore-state")){
-        const dry=sites.filter(r=>water.level===null||r.alt>=water.level).length;
-        $("shore-state").textContent=water.gel? t(dry+" von 3 Modellorten über Wasser",dry+" of 3 model sites above water"):t("Alle 3 Modellorte trocken","All 3 model sites dry");
+        const dry=alt.filter(h=>h!==-32768&&(water.level===null||h>=water.level)).length;
+        $("shore-state").textContent=alt.includes(-32768)?t("Datenlücke an einem Modellort","Gap at a model site"):
+          water.gel?t(dry+" von 3 Modellorten über Wasser",dry+" of 3 model sites above water"):t("Alle 3 Modellorte trocken","All 3 model sites dry");
       }
       if(current?.kind==="water")plots.forEach((el,i)=>{
-        const r=sites[i],b=el.querySelector("b");
+        const r=sites[i],b=el.querySelector("b"),h=alt[i];
         toggle(el,current.index===i);
         paint(el.querySelector("canvas"),144,96,r.lat,r.lon,"local");
-        b.textContent=water.level===null?t("trocken","dry"):signed(r.alt-water.level);
-        b.classList.toggle("below",water.level!==null&&r.alt<water.level);
+        b.textContent=h===-32768?"—":water.level===null?t("trocken","dry"):signed(h-water.level);
+        b.classList.toggle("below",h!==-32768&&water.level!==null&&h<water.level);
       });
     }
-    function change(quick=false){
+    function change(next,quick=false){
       waterEdited=true;
-      if(current?.kind==="coast")current.render($("research-panel"),Number(slider.value));
+      request=next;
       refreshWater();
       if(quick)queue();else draw();
     }
+    function setDepth(gel){
+      byLevel=false;
+      change({gel});
+    }
+    chooseLayer.onclick=()=>{byLevel=false;syncWaterControls()};
+    chooseLevel.onclick=()=>{byLevel=true;syncWaterControls()};
+    $("water-end").onclick=()=>change(byLevel?{level:Number(slider.max)}:{gel:11000});
+    let full,pending,wantsNative=false;
+    const standard=t("Vergleichsraster · 18,56 km","Reference grid · 18.56 km");
+    async function setNative(on){
+      wantsNative=on;
+      toggle(native,on);
+      status.textContent=standard;
+      if(on&&!full){
+        status.textContent=t("Lade Originalraster …","Loading native grid …");
+        if(pending)return;
+        try{
+          pending=loadNativeWater(n=>{
+            if(wantsNative)status.textContent=t("Lade Originalraster · ","Loading native grid · ")+n+"/8";
+          });
+          full=await pending;
+        }catch{
+          if(wantsNative){
+            status.textContent=t("Original nicht verfügbar. Vergleichsraster aktiv. Erneut versuchen.",
+              "Native grid unavailable. Reference grid active. Try again.");
+            wantsNative=false;
+            toggle(native,false);
+          }
+          return;
+        }finally{pending=null}
+        if(!wantsNative)return;
+      }
+      terrain=on?full:standardTerrain;
+      if(on)status.textContent=t("8.192 × 4.096 · 4,64 km · Profile im Vergleichsraster",
+        "8,192 × 4,096 · 4.64 km · Profiles use the reference grid");
+      native.textContent=on?t("Zum Vergleichsraster","Use reference grid"):
+        t("Originalraster","Native grid")+(full?"":" · 32 MB");
+      refreshWater();draw();
+    }
+    native.onclick=()=>setNative(!wantsNative);
     for(const [i,el] of plots.entries()){
       el.disabled=false;
       el.onclick=()=>atlas.open("water:"+(i+1));
     }
     for(const el of presets){
       el.disabled=false;
-      el.onclick=()=>{slider.value=el.dataset.gel;change()};
+      el.onclick=()=>el.id==="water-start"?change({gel:0}):setDepth(Number(el.dataset.gel));
     }
     $("globe-view").onclick=()=>{cancelAnimationFrame(flight);flat=false;draw()};
     $("flat-view").onclick=()=>{cancelAnimationFrame(flight);flat=true;draw()};
     function reset(){
       cancelAnimationFrame(flight);
       waterEdited=false;
-      slider.value=current?.kind==="water"?310:0;
-      if(current?.kind==="coast")current.render($("research-panel"),Number(slider.value));
+      byLevel=false;
+      request={gel:current?.kind==="water"?310:0};
       flat=false;
       lat=current?.lat??26;lon=normal(current?.lon??14);
       refreshWater();draw();
     }
     $("default-view").onclick=reset;
     slider.value=0;slider.disabled=false;
-    slider.oninput=()=>change(true);
+    slider.oninput=()=>change(byLevel?{level:slider.valueAsNumber}:{gel:slider.valueAsNumber},true);
     function rotate(a,b){
       cancelAnimationFrame(flight);
       lat=Math.max(-90,Math.min(90,a));lon=normal(b);queue();
@@ -270,7 +373,7 @@ const venusTerrain=(async function(){
         t("Keine zusammenhängende Spur gefunden.","No connected track found."));
       for(const b of $("beta-nav").children)toggle(b,b.dataset.id===id);
     }
-    const viewKeys=["view","layers","colours","query","hide","pegel","centre","map","extent","image","line","marks","look","zoom"];
+    const viewKeys=["view","layers","colours","query","hide","pegel","niveau","regler","gtdr","centre","map","extent","image","line","marks","look","zoom"];
     function currentUrl(){
       if(location.protocol==="file:")return;
       const link=new URL(location.href);
@@ -559,7 +662,7 @@ const venusTerrain=(async function(){
     }
     if(checks.example)records.push({...checks.example,kind:"pair",example:true});
     try{
-      const hydro={z, state:()=>water, setDepth(gel){slider.value=gel;change()}};
+      const hydro={z, state:()=>water, setDepth};
       const localized=researchRecords(context,lang,data.sites,hydro,{scales,collection,priorities});
       const alternate=researchRecords(context,lang==="de"?"en":"de",data.sites);
       for(const [i,r] of localized.entries()){
@@ -600,7 +703,7 @@ const venusTerrain=(async function(){
             drawCross();
           }
         }else if(kind==="water"){
-          if(!waterEdited)slider.value=310;
+          if(!waterEdited)request={gel:310};
           refreshWater();
         }else if(changed)site.render($("research-panel"),water.gel);
       }
@@ -679,7 +782,7 @@ const venusTerrain=(async function(){
         if(e.ctrlKey||e.metaKey||e.shiftKey)return;
         e.preventDefault();
         if(book)history.pushState(null,"",$(id).href);
-        if(id==="shore"){slider.value=310;change()}
+        if(id==="shore")setDepth(310);
         if(id==="tellus"&&book)focusPyramid("T13","single");
         else atlas.open(key);
         if(id==="trace-link"){traceMode=true;marked=true;setPreview(true);updateLink()}
@@ -691,7 +794,11 @@ const venusTerrain=(async function(){
     function snapshotURL(){
       const link=currentUrl(),p=link.searchParams;
       for(const k of [...p.keys()])if(!["punkt","bild","kreuz","spur","pose"].includes(k))p.delete(k);
-      p.set("view","1");p.set("pegel",water.gel);
+      p.set("view","1");
+      if(request.level!==undefined)p.set("niveau",request.level);
+      else p.set("pegel",request.gel);
+      if(byLevel)p.set("regler","niveau");
+      if(wantsNative)p.set("gtdr","8192");
       p.set("centre",[lat.toFixed(5),lon.toFixed(5)].join(","));
       if(flat)p.set("map","1");
       if(survey.value()!==null)p.set("extent",survey.value());
@@ -749,10 +856,15 @@ const venusTerrain=(async function(){
     };
     function restoreView(p,key){
       cancelAnimationFrame(flight);
-      const gel=Number(p.get("pegel"));
-      if(p.has("pegel")&&Number.isInteger(gel)&&gel>=0&&gel<=700&&gel%10===0){
-        slider.value=gel;waterEdited=true;refreshWater();
+      const gel=Number(p.get("pegel")),level=Number(p.get("niveau"));
+      byLevel=p.get("regler")==="niveau";
+      if(p.has("niveau")&&Number.isInteger(level)&&level>=-2951&&level<=12000){
+        request={level};waterEdited=true;
+      }else if(p.has("pegel")&&Number.isInteger(gel)&&gel>=0&&gel<=11000&&gel%10===0){
+        request={gel};waterEdited=true;
       }
+      if(wantsNative!==(p.get("gtdr")==="8192"))setNative(p.get("gtdr")==="8192");
+      refreshWater();
       flat=p.get("map")==="1";
       atlas.restore(p,key);
       const ll=(p.get("centre")||"").split(",").map(Number);

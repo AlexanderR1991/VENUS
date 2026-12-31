@@ -106,7 +106,8 @@ async function coast() {
   let frame,timer;
   function show(size) {
     const sea = model.flood(level.valueAsNumber);
-    const value = sea.gel+" m · "+format.format(sea.wet)+(en?" sea":" Meer");
+    const share = sea.wet < 1 && sea.wet >= .9995 ? ">"+format.format(.999) : format.format(sea.wet);
+    const value = sea.gel+" m · "+share+(en?" sea":" Meer");
     get("sea-share").value = value;
     level.setAttribute("aria-valuetext",value);
     const dry = sites.map(site => sea.level === null || site.alt >= sea.level);

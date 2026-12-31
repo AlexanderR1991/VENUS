@@ -1,12 +1,11 @@
-/* Magellan GTDR values in metres above the 6051 km reference sphere, 2048 × 1024. */
-function buildWaterModel(z) {
-  "use strict";
-  const W=2048,H=1024, R=6051, rad=Math.PI/180, empty=-32768;
-  if (z.length!==W*H) throw Error("Unexpected topography grid");
+/* Magellan GTDR values in metres above the 6051 km reference sphere, 2048 × 1024 or native 8192 × 4096. */
+function buildWaterModel(z,W=2048) {
+  const H=W/2, R=6051, rad=Math.PI/180, empty=-32768;
+  if (![2048,8192].includes(W)||z.length!==W*H) throw Error("Unexpected topography grid");
   const area=new Float64Array(20000), vol=new Float64Array(20000);
   const phi=y=>90-(y+.5)*180/H, lambda=x=>((x+.5)*360/W+180)%360;
   const km=R*Math.PI/H;
-  let cells=0, measured=0, total=0;
+  let cells=0, measured=0, total=0, min=Infinity, max=-Infinity;
   for(let y=0;y<H;y++){
     const weight=Math.cos(phi(y)*rad);
     total+=W*weight;
@@ -15,6 +14,8 @@ function buildWaterModel(z) {
       if(level===empty)continue;
       if(level < -4000 || level>15999) throw Error("Elevation outside range");
       area[level+4000]+=weight;
+      if(level<min)min=level;
+      if(level>max)max=level;
       cells++;measured+=weight;
     }
   }
@@ -23,13 +24,28 @@ function buildWaterModel(z) {
     vol[i]=vol[i-1]+area[i-1]/measured;
     area[i]+=area[i-1];
   }
+  // Mass conservation on valid cells. At an exact height only lower cells are wet.
+  const share=i=>i<=min+4000?0:i>max+4000?1:area[i-1]/measured;
   function flood(gel){
-    if(!Number.isFinite(gel)||gel<0||gel>1000)throw RangeError("Water depth");
+    if(!Number.isFinite(gel)||gel<0||gel>11000)throw RangeError("Water depth");
     if(gel===0)return {gel,level:null,wet:0};
-    let i=1;
-    while(i<vol.length&&vol[i]<gel)i++;
-    const level=i-4000-(vol[i]-gel)*measured/area[i-1];
-    return {gel,level,wet:area[i-1]/measured};
+    let lo=min+4000,hi=max+4000;
+    if(gel>vol[hi])return {gel,level:max+(gel-vol[hi]),wet:1};
+    while(hi-lo>1){
+      const mid=(lo+hi)>>1;
+      if(vol[mid]<gel)lo=mid;else hi=mid;
+    }
+    const wet=share(hi);
+    return {gel,level:hi-4000-(vol[hi]-gel)/wet,wet};
+  }
+  const ceiling=flood(11000).level;
+  function atLevel(level){
+    if(!Number.isFinite(level)||level<min||level>ceiling)throw RangeError("Sea level");
+    if(level===min)return flood(0);
+    const i=Math.ceil(level)+4000;
+    const wet=share(i);
+    const gel=level>max?vol[max+4000]+(level-max):vol[i]-(Math.ceil(level)-level)*wet;
+    return {gel:Math.min(11000,gel),level,wet};
   }
   function distance(a,b){
     const t=Math.sin((a.lat-b.lat)*rad/2)**2+
@@ -37,6 +53,7 @@ function buildWaterModel(z) {
     return 2*R*Math.asin(Math.sqrt(Math.min(1,t)));
   }
   function select(level){
+    if(W!==2048)throw Error("Published model sites use the 2048 grid");
     if(level===null)return {sites:[],candidates:0};
     const list=[];
     for(let y=6;y<H-6;y++){
@@ -70,5 +87,5 @@ function buildWaterModel(z) {
     }
     return {sites,candidates:list.length};
   }
-  return {cells,coverage:measured/total,flood,select};
+  return {cells,coverage:measured/total,min,max,ceiling,flood,atLevel,select};
 }

@@ -143,7 +143,7 @@ if "--live" in sys.argv:
                   "jpl-comparison.mjs", "midr-index.mjs", "jpl-comparison.css",
                   "media/radar/jpl/PIA00255.jpg", "media/radar/jpl/PIA00256.jpg", "media/radar/jpl/PIA00086.jpg",
                   "media/radar/jpl/PIA00234.jpg", "media/radar/jpl/PIA00093.png",
-                  "radar-gallery.css", "radar-gallery.js", "radar-network.mjs", "network-view.js", "network-view.css", "second-look.js", "media/radar/second-look.json", "media/radar/forecast.json", "radar-methods.js", "radar-methods.css",
+                  "radar-gallery.css", "radar-gallery.js", "radar-network.mjs", "radar-reading.mjs", "media/radar/reading.json", "network-view.js", "network-view.css", "second-look.js", "media/radar/second-look.json", "media/radar/forecast.json", "radar-methods.js", "radar-methods.css",
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
                   "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
@@ -315,6 +315,25 @@ def check_gallery(p, w, lang):
         expect(p.locator("#frame img")).to_have_attribute("src",field["detail"])
         switches.last.click()
         expect(crop).to_be_visible()
+        p.keyboard.press("Escape")
+    if w in (1366, 320, 1280):
+        report = read(Path("site/media/radar/reading.json"))
+        groups = list(report["groups"])
+        assert p.goto(base+gallery+"?sort=echo&image=7c262083c1af71c7").ok
+        expect(p.locator("#order")).to_have_value("echo")
+        ranks = [groups.index(report["rows"][r["id"]]["group"]) for r in rows]
+        expected = [r["id"] for _,r in sorted(zip(ranks,rows), key=lambda x:x[0])]
+        assert cards.evaluate_all("a=>a.map(x=>x.dataset.id)") == expected
+        echo = p.locator(".echo-reading")
+        expect(echo.locator(".echo-edges strong")).to_have_count(4)
+        expect(echo.locator(".echo-tile")).to_have_count(1)
+        expect(echo.locator(".echo-chart")).to_be_visible()
+        assert "sort=echo" in p.locator("#language").get_attribute("href")
+        assert p.locator("#viewer-body").evaluate("e=>e.scrollWidth<=e.clientWidth")
+        assert p.goto(base+gallery+"?sort=echo&image=bd9a5b1896ae34ff").ok
+        expect(echo.locator(".echo-tile")).to_have_count(2)
+        expect(echo.locator(".echo-chart svg path")).to_have_count(5)
+        assert p.locator("#viewer-body").evaluate("e=>e.scrollWidth<=e.clientWidth")
         p.keyboard.press("Escape")
     # The direct entry from the explorer must preserve chronology and the chosen look.
     history = read(Path("research/review/runs/gallery/index.json"))["oldestFirst"]

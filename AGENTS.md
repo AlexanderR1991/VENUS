@@ -75,6 +75,12 @@ Nach dem Festhalten der Erstnotizen helfen die [optionalen Gegenproben](research
 - `work` prüft die Zahlen zweimal. Zuerst `remainingReviews`, dann `remainingSecondLook` und zuletzt `remainingVisual` abarbeiten. Erst mit vollständigen Belegen erzeugt `build` den Atlas samt [Prüfprioritäten](site/media/radar/priorities.json). Für einen Methodenwechsel alle betroffenen Belege neu erzeugen. Das [Protokoll](research/review/protocol.md) beschreibt den Wiederanlauf.
 - Halte jede neue fachliche Einsicht als belegte Lektion mit Grenze und nächster Gegenprobe fest. Erhalte abgelehnte Hypothesen und historische Ergebnisse. Keine automatische Schwellenänderung aus einer Entdeckung. Verändere einen Algorithmus nur mit separaten Tests und zurückgehaltenen Vergleichen.
 
+## Was sieht das Radar?
+
+Erst nach den Blindnotizen [Radarkontext](research/review/radar-reading.md) lesen. Prüfe am tatsächlichen Ort, welche Flanke heller ist, ob der Kontrast über die vermeintliche Ecke hinausreicht und wie die Form zum regionalen Relief passt. Vergleiche beide Blicke und gleich große Nachbarstellen. Eine Fließform oder ein Aufnahmestreifen kann eine lokale Kante erklären. Nur zeitlich vergleichbare Daten erlauben Aussagen über Veränderung. Keine Tiefen oder Temperaturen aus der Helligkeit ableiten.
+
+Mit den Paketen aus `requirements-scan.txt` erzeugt `python -m tools.survey build` zusätzlich `site/media/radar/reading.json`. Mitliefern und mit `python -m unittest discover -s tests -p 'test_pyramids_reading.py'` prüfen. Die Sortierung ist von den historischen Farben getrennt.
+
 ## Übergabe und Website
 
 `build` erzeugt zu jeder geprüften Blickrichtung eine Vorschau in [views](site/media/radar/views/), die [Bildliste](site/media/radar/gallery.json) und ihren [Index](research/review/runs/gallery/index.json). Bei fehlenden Rohdaten zuerst `python -m tools.visual_review replay --id JOB --download` ausführen. Alle drei Ausgaben mitliefern. Bei parallelen Läufen die Reihenfolge aus dem aktuellen Hauptzweig im Index erhalten und die Ausgaben mit `build` neu erzeugen. Jede Bildkennung nur einmal zählen. Im Explorer sowie auf der Methoden- und Bildseite die Anzahlen abgleichen. Auch den Filter für die letzten beiden unterschiedlichen Pakete und die Zuordnung zum jeweiligen Blick prüfen.

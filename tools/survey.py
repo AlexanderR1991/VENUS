@@ -531,6 +531,11 @@ def main():
             state['canonicalPlan']['next'] = dict(job=None, action='priority',
                                                  run=ExportPending.commands['priority'])
         result = {k:state[k] for k in ('epoch', 'standardArea', 'canonicalPlan')}
+    if opt.action == 'build':
+        from tools import radar_reading
+        doc = radar_reading.build()
+        radar_reading.OUTPUT.write_text(radar_reading.encode(doc), encoding='utf-8', newline='\n')
+        result['radarContext'] = doc['groups']
     print(json.dumps(result, indent=2))
 
 

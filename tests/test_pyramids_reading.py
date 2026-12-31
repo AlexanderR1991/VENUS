@@ -73,9 +73,23 @@ class ReadRadar(unittest.TestCase):
         self.assertIsNotNone(doc['rows']['bd9a5b1896ae34ff']['echo']['other'])
         self.assertIsNotNone(doc['rows']['ac59102a5c270979']['echo']['other'])
         self.assertEqual(doc['rows']['32381c5ca4589565']['group'], 'flow')
-        import json
-        for key in ('schema','groups','original'):
-            print('READING', key, json.dumps(doc[key], separators=(',',':')))
-        for key in ('regions','rows'):
-            for identifier, item in doc[key].items():
-                print('READING', key, identifier, json.dumps(item, separators=(',',':'), allow_nan=False))
+        self.assertEqual(doc, rr.read(rr.OUTPUT),
+                         'Update radar context with python -m tools.radar_reading --write')
+
+    def test_diagonal_and_brightness_shift(self):
+        y, x = np.indices((301, 301), dtype='f')-150
+        a = 125+48*np.tanh((y*.8660254-x*.5)/2)
+        e = rr.read_echo(a, 236-a, self.step, self.origin)
+        self.assertEqual(e['relation'], 'swap')
+        self.assertTrue(all(e['here']['tails']))
+        b = rr.read_echo(a, a+14, self.step, self.origin)
+        self.assertEqual(b['relation'], 'same')
+
+    def test_open_frame(self):
+        a = np.full((301,301), 75, dtype='f')
+        a[99:102,100:201] = 190
+        a[100:201,199:202] = 190
+        a[199:202,100:201] = 190
+        sides = rr.perimeter(a, self.step, [[100,100],[200,100],[200,200],[100,200]])
+        self.assertEqual(sides[3]['percent'], 0)
+        self.assertTrue(all(s['percent'] > 95 for s in sides[:3]))

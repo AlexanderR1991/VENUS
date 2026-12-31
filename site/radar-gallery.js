@@ -36,6 +36,13 @@
   try {
     const [gallery, priorities, progress]=await Promise.all([get("gallery"),get("priorities"),get("scan-progress")]);
     const {rows,batches,scale}=gallery, records=priorities.records;
+    // The existing gallery and grades also work without the extra echo report.
+    let reading;
+    try{
+      const [module,doc]=await Promise.all([import("./radar-reading.mjs"),get("reading")]);
+      reading=module.reader(doc,{t,el,side,lang,repo});
+      order.add(new Option(t("Radarkontext","Radar context"),"echo"));
+    }catch(error){console.warn("Radar context unavailable",error)}
     const source = new Map(batches.map(b=>[b.job,b.source]));
     const palette = new Map(scale.map(g=>[g.key,g]));
     const peers = new Map(rows.map(r=>[r.window+"/"+r.side,r]));
@@ -103,6 +110,8 @@
       if(r.detail) meta.push(t("Sichthinweis","Visual alert"));
       if(r.second) meta.push(t("Zweitsicht","Second reading"));
       copy.append(el("span","meta",meta.join(" · ")),el("span","heading",title(r)),el("span","reason",overview(r)));
+      const context=reading?.label(r);
+      if(context) copy.append(el("span","echo-label",context));
       open.type="button";
       open.append(photo(r),copy);
       open.addEventListener("click",()=>inspect(r));
@@ -162,7 +171,7 @@
     run.options[1].disabled=!newest.size;
     if(source.has(initial.get("run"))||initial.get("run")==="latest") run.value=initial.get("run");
     const sort=initial.get("sort");
-    if(sort==="rank" || sort==="rank-reverse") order.value=sort;
+    if(sort==="rank" || sort==="rank-reverse" || (reading && sort==="echo")) order.value=sort;
     query.value=(initial.get("q")||"").slice(0,96);
     flagged.checked=initial.get("alerts")==="1";
     let filter=palette.has(initial.get("colour")) ? initial.get("colour") : "all";
@@ -194,6 +203,8 @@
       // Sort groups only, retaining the newest runs first within each colour.
       if(order.value==="rank") visible.sort((a,b)=>rank(a)-rank(b));
       else if(order.value==="rank-reverse") visible.sort((a,b)=>rank(b)-rank(a));
+      else if(order.value==="echo" && reading) visible.sort((a,b)=>reading.rank(a)-reading.rank(b));
+      pics.dataset.order=order.value;
       const summary=fmt(visible.length)+t(" von "," of ")+fmt(rows.length)+t(" Aufnahmen"," images");
       const recent=run.value==="latest" ? " · "+[...newest].join(" / ") : "";
       $("result-count").textContent=summary+recent;
@@ -265,6 +276,8 @@
         explanation.replaceChildren(tag(r));
         if(!de) explanation.append(el("p","meta","Original observation · German"));
         explanation.append(note);
+        const panel=reading?.panel(r,peers.get(r.window+"/"+(r.side==="Left"?"Right":"Left")),order.value==="echo");
+        if(panel) explanation.append(panel);
         if(r.second){
           const extra=el("details","second"), more=r.second;
           const link=el("a","atlas-link",t("Zweitprotokoll ↗","Second report ↗"));

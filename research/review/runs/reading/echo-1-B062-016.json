@@ -1,0 +1,719 @@
+{
+  "schema": "venus-echo-1",
+  "inputsAt": "edfa0a34a178ace20cc48d69be2e28ceb41feca3",
+  "methodAt": "3d4cd7d7cbdb8e321b57c38b3f1c2306920df81f",
+  "method": "tools/radar_reading.py",
+  "source": "site/media/radar/reading.json",
+  "job": "B062-016 and earlier",
+  "windows": 380,
+  "views": 550,
+  "addedAreaKm2": 0,
+  "original": {
+    "markers": 216,
+    "anywhere": 162,
+    "inField": 42,
+    "inDetail": 9,
+    "nine": 0
+  },
+  "groups": {
+    "paired": 0,
+    "local": 4,
+    "open": 31,
+    "terrain": 165,
+    "flow": 8,
+    "strip": 6,
+    "reference": 3,
+    "background": 333
+  },
+  "profiles": {
+    "missing": 240,
+    "weak": 218,
+    "same": 39,
+    "swap": 32,
+    "incomplete": 21
+  },
+  "partialHeights": [
+    "V180-049",
+    "V193-111",
+    "V194-111",
+    "V195-111",
+    "V209-104"
+  ],
+  "local": [
+    {
+      "window": "V260-164",
+      "side": "Left",
+      "id": "4efc2b9c4516c5da",
+      "relation": "weak",
+      "grade": "white"
+    },
+    {
+      "window": "V195-105",
+      "side": "Left",
+      "id": "63fb1bbd61520c77",
+      "relation": "missing",
+      "grade": "white"
+    },
+    {
+      "window": "V187-297",
+      "side": "Right",
+      "id": "791b908efb67c3d6",
+      "relation": "weak",
+      "grade": "white"
+    },
+    {
+      "window": "V078-231",
+      "side": "Left",
+      "id": "69ec752bf54e5c14",
+      "relation": "missing",
+      "grade": "white"
+    }
+  ],
+  "checks": [
+    {
+      "id": "7c262083c1af71c7",
+      "source": "field",
+      "point": [
+        248.97,
+        214.87
+      ],
+      "group": "reference",
+      "box": {
+        "fields": 0,
+        "details": 0,
+        "reverse": null,
+        "distance": 42.4
+      },
+      "echo": {
+        "angle": 160,
+        "width": 2.4,
+        "contrast": 44.7,
+        "n": 8,
+        "wins": 4,
+        "here": {
+          "profile": [
+            211,
+            185,
+            159,
+            129,
+            106,
+            105,
+            97,
+            100,
+            91,
+            96,
+            113,
+            120,
+            138,
+            160,
+            149,
+            110,
+            102
+          ],
+          "sign": 1,
+          "tails": [
+            true,
+            false
+          ]
+        },
+        "other": null,
+        "relation": "missing"
+      },
+      "fine": [
+        1,
+        null
+      ],
+      "edges": [
+        {
+          "km": 11.9,
+          "percent": 32,
+          "before": 27,
+          "after": 9,
+          "n": 8,
+          "wins": 8
+        },
+        {
+          "km": 4,
+          "percent": 17,
+          "before": 36,
+          "after": 36,
+          "n": 8,
+          "wins": 4
+        },
+        {
+          "km": 11.4,
+          "percent": 55,
+          "before": 0,
+          "after": 45,
+          "n": 8,
+          "wins": 8
+        },
+        {
+          "km": 4.8,
+          "percent": 33,
+          "before": 36,
+          "after": 9,
+          "n": 8,
+          "wins": 7
+        }
+      ]
+    },
+    {
+      "id": "bd9a5b1896ae34ff",
+      "source": "mark",
+      "point": [
+        1256,
+        327
+      ],
+      "group": "terrain",
+      "box": {
+        "fields": 0,
+        "details": 0,
+        "reverse": null,
+        "distance": 22.1
+      },
+      "echo": {
+        "angle": 40,
+        "width": 1.2,
+        "contrast": 70.3,
+        "n": 8,
+        "wins": 8,
+        "here": {
+          "profile": [
+            130,
+            136,
+            126,
+            136,
+            142,
+            157,
+            169,
+            128,
+            117,
+            100,
+            90,
+            91,
+            97,
+            99,
+            106,
+            101,
+            107
+          ],
+          "sign": -1,
+          "tails": [
+            true,
+            false
+          ]
+        },
+        "other": {
+          "profile": [
+            93,
+            79,
+            75,
+            95,
+            100,
+            127,
+            159,
+            144,
+            107,
+            115,
+            120,
+            115,
+            101,
+            105,
+            114,
+            113,
+            119
+          ],
+          "sign": -1,
+          "tails": [
+            false,
+            false
+          ]
+        },
+        "relation": "same"
+      },
+      "fine": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "27d6549eb82efebe",
+      "source": "dots",
+      "point": [
+        652.56,
+        587.22
+      ],
+      "group": "reference",
+      "box": {
+        "fields": 1,
+        "details": 0,
+        "reverse": null,
+        "distance": 10.4
+      },
+      "echo": {
+        "angle": 0,
+        "width": 1.2,
+        "contrast": 24.6,
+        "n": 8,
+        "wins": 1,
+        "here": {
+          "profile": [
+            70,
+            70,
+            69,
+            61,
+            61,
+            70,
+            87,
+            86,
+            72,
+            63,
+            63,
+            61,
+            63,
+            63,
+            61,
+            59,
+            59
+          ],
+          "sign": 0,
+          "tails": [
+            true,
+            false
+          ]
+        },
+        "other": null,
+        "relation": "missing"
+      },
+      "fine": [
+        0,
+        null
+      ]
+    },
+    {
+      "id": "68c56e152c6399af",
+      "source": "maxwell",
+      "point": [
+        1010,
+        231.5
+      ],
+      "group": "reference",
+      "box": {
+        "fields": 2,
+        "details": 0,
+        "reverse": null,
+        "distance": 14.8
+      },
+      "echo": {
+        "angle": 60,
+        "width": 0.6,
+        "contrast": 39.7,
+        "n": 8,
+        "wins": 6,
+        "here": {
+          "profile": [
+            125,
+            139,
+            138,
+            136,
+            139,
+            136,
+            109,
+            89,
+            110,
+            135,
+            138,
+            137,
+            138,
+            144,
+            148,
+            157,
+            140
+          ],
+          "sign": 1,
+          "tails": [
+            false,
+            false
+          ]
+        },
+        "other": null,
+        "relation": "missing"
+      },
+      "fine": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "ac59102a5c270979",
+      "source": "mark",
+      "point": [
+        761,
+        381
+      ],
+      "group": "flow",
+      "box": {
+        "fields": 0,
+        "details": 0,
+        "reverse": null,
+        "distance": 33.3
+      },
+      "echo": {
+        "angle": 140,
+        "width": 0.6,
+        "contrast": 72.1,
+        "n": 8,
+        "wins": 4,
+        "here": {
+          "profile": [
+            165,
+            165,
+            153,
+            146,
+            143,
+            142,
+            124,
+            114,
+            148,
+            188,
+            190,
+            160,
+            161,
+            172,
+            181,
+            191,
+            202
+          ],
+          "sign": 1,
+          "tails": [
+            true,
+            false
+          ]
+        },
+        "other": {
+          "profile": [
+            160,
+            161,
+            154,
+            159,
+            150,
+            133,
+            115,
+            129,
+            117,
+            126,
+            158,
+            181,
+            176,
+            158,
+            153,
+            168,
+            175
+          ],
+          "sign": 0,
+          "tails": [
+            false,
+            false
+          ]
+        },
+        "relation": "weak"
+      },
+      "fine": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "56ebe929add78935",
+      "source": "mark",
+      "point": [
+        947,
+        429
+      ],
+      "group": "terrain",
+      "box": {
+        "fields": 1,
+        "details": 1,
+        "reverse": 0,
+        "distance": 1.9
+      },
+      "echo": {
+        "angle": 20,
+        "width": 2.4,
+        "contrast": 47.8,
+        "n": 8,
+        "wins": 5,
+        "here": {
+          "profile": [
+            158,
+            118,
+            134,
+            127,
+            127,
+            163,
+            189,
+            201,
+            177,
+            175,
+            181,
+            179,
+            175,
+            171,
+            161,
+            158,
+            155
+          ],
+          "sign": 1,
+          "tails": [
+            false,
+            false
+          ]
+        },
+        "other": {
+          "profile": [
+            136,
+            123,
+            144,
+            133,
+            125,
+            118,
+            109,
+            114,
+            139,
+            137,
+            130,
+            121,
+            122,
+            131,
+            152,
+            132,
+            125
+          ],
+          "sign": 0,
+          "tails": [
+            false,
+            false
+          ]
+        },
+        "relation": "weak"
+      },
+      "fine": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "79cb8111408e3a9a",
+      "source": "mark",
+      "point": [
+        798,
+        557
+      ],
+      "group": "strip",
+      "box": {
+        "fields": 0,
+        "details": 0,
+        "reverse": null,
+        "distance": null
+      },
+      "echo": {
+        "angle": 60,
+        "width": 1.2,
+        "contrast": 47.3,
+        "n": 8,
+        "wins": 6,
+        "here": {
+          "profile": [
+            109,
+            111,
+            113,
+            112,
+            102,
+            90,
+            78,
+            84,
+            107,
+            95,
+            115,
+            117,
+            123,
+            125,
+            123,
+            111,
+            69
+          ],
+          "sign": 0,
+          "tails": [
+            false,
+            false
+          ]
+        },
+        "other": null,
+        "relation": "missing"
+      },
+      "fine": [
+        0,
+        null
+      ]
+    },
+    {
+      "id": "32381c5ca4589565",
+      "source": "mark",
+      "point": [
+        732,
+        633
+      ],
+      "group": "flow",
+      "box": {
+        "fields": 0,
+        "details": 0,
+        "reverse": null,
+        "distance": 21.5
+      },
+      "echo": {
+        "angle": 80,
+        "width": 2.4,
+        "contrast": 35.9,
+        "n": 8,
+        "wins": 8,
+        "here": {
+          "profile": [
+            50,
+            57,
+            82,
+            89,
+            86,
+            95,
+            97,
+            96,
+            103,
+            111,
+            112,
+            121,
+            125,
+            112,
+            99,
+            84,
+            68
+          ],
+          "sign": 1,
+          "tails": [
+            false,
+            false
+          ]
+        },
+        "other": {
+          "profile": [
+            63,
+            66,
+            68,
+            68,
+            64,
+            70,
+            72,
+            81,
+            95,
+            100,
+            93,
+            84,
+            84,
+            95,
+            99,
+            92,
+            84
+          ],
+          "sign": 0,
+          "tails": [
+            false,
+            true
+          ]
+        },
+        "relation": "weak"
+      },
+      "fine": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "2ca011f3cb3754d6",
+      "source": "mark",
+      "point": [
+        711,
+        605
+      ],
+      "group": "flow",
+      "box": {
+        "fields": 1,
+        "details": 0,
+        "reverse": 0,
+        "distance": 23.1
+      },
+      "echo": {
+        "angle": 40,
+        "width": 2.4,
+        "contrast": 29.6,
+        "n": 8,
+        "wins": 5,
+        "here": {
+          "profile": [
+            53,
+            57,
+            73,
+            100,
+            107,
+            117,
+            126,
+            134,
+            130,
+            115,
+            105,
+            84,
+            76,
+            76,
+            71,
+            73,
+            68
+          ],
+          "sign": -1,
+          "tails": [
+            false,
+            false
+          ]
+        },
+        "other": {
+          "profile": [
+            51,
+            45,
+            42,
+            46,
+            56,
+            61,
+            59,
+            56,
+            68,
+            72,
+            59,
+            60,
+            62,
+            65,
+            59,
+            60,
+            56
+          ],
+          "sign": 0,
+          "tails": [
+            false,
+            false
+          ]
+        },
+        "relation": "weak"
+      },
+      "fine": [
+        -1,
+        null
+      ]
+    }
+  ]
+}

@@ -156,3 +156,20 @@ dialog::backdrop{background:#03060be3;backdrop-filter:blur(4px)}
   .look-controls{gap:.35rem}
   .look-field,.look-focus{border-width:1.5px}
 }
+
+/* Echo cross-section, kept separate from regional altimetry. */
+.echo-reading{margin:.8rem 0;border-block:1px solid var(--line);font-size:.95rem;line-height:1.55}
+.echo-reading summary{padding:.75rem 0;color:var(--aqua);cursor:pointer;font-weight:600}
+.echo-reading[open]{padding-bottom:1rem}
+.echo-reading h3{margin:1rem 0 .4rem;font-size:1rem}
+.echo-tiles,.echo-edges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.echo-tiles{margin:.9rem 0}
+.echo-tile svg{width:100%;aspect-ratio:1;background:#03070b;overflow:hidden;border-radius:4px}
+.echo-tile:only-child{grid-column:1/-1;width:min(100%,360px);margin:auto}
+.echo-chart{background:#071019;border-radius:5px;padding:.65rem;margin:.75rem auto;max-width:530px;text-align:center}
+.echo-chart svg{width:100%}
+.echo-edges{grid-template-columns:repeat(auto-fit,minmax(112px,1fr));margin:.75rem 0}
+.echo-edges div{background:#132431;border-radius:4px;padding:.65rem}
+.echo-edges strong{display:block;color:#a6e4ff;font-size:1.25rem}
+.echo-label{display:none;color:var(--aqua);font-size:.9rem}
+#pictures[data-order=echo] .echo-label{display:block}

@@ -21,7 +21,7 @@ jobs:
       - name: Compare checked website trees
         run: |
           set -eu
-          git fetch --no-tags --filter=blob:none --depth=1 https://github.com/AlexanderR1991/VENUS.git +refs/heads/main:refs/remotes/sitecheck/main +refs/heads/gh-pages:refs/remotes/sitecheck/gh-pages 9d88c571210931c07c44ca7ae68c56c92d1f910a:refs/remotes/sitecheck/review
+          git fetch --no-tags --filter=blob:none --depth=3 https://github.com/AlexanderR1991/VENUS.git +refs/heads/main:refs/remotes/sitecheck/main +refs/heads/gh-pages:refs/remotes/sitecheck/gh-pages 9d88c571210931c07c44ca7ae68c56c92d1f910a:refs/remotes/sitecheck/review
           for ref in HEAD HEAD^1 HEAD~2 sitecheck/main sitecheck/gh-pages sitecheck/review; do
             if [ "$ref" = "sitecheck/gh-pages" ]; then
               echo VERIFIED "$ref" "$(git rev-parse "$ref")" "$(git rev-parse "$ref^{tree}")"

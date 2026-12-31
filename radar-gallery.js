@@ -1,4 +1,4 @@
-import {cellKm, scaleBar, detailScales} from "./radar-scale.mjs";
+import {cellKm, scaleBar, detailScales, orientation} from "./radar-scale.mjs?v=gyro1";
 import {specials} from "./specials.mjs";
 
 /* One row per available look. Priorities belong to measurements in that look. */
@@ -86,6 +86,7 @@ import {specials} from "./specials.mjs";
       image.decoding="async";
       image.onerror=()=>frame.replaceChildren(el("span","unavailable",t("Vorschau fehlt","Preview unavailable")));
       frame.append(image,scaleBar(r.shape[1]*cellKm));
+      orientation(frame,r);
       if(r.point) {
         const mark=el("span","ring");
         mark.style.left=(r.point[0]/10)+"%";
@@ -279,8 +280,21 @@ import {specials} from "./specials.mjs";
       });
       svg.setAttribute("aria-label",t("Von oben im Uhrzeigersinn · ","Clockwise from the top · ")+labels.join(" · "));
       crop.append(img,svg,scaleBar(w/width*cols*cellKm));
+      orientation(crop,r);
       return crop;
     }
+    const key=el("div","gyro-key"), gyroToggle=el("button","",t("Orientierung","Orientation"));
+    const gyroCaption=el("span");
+    gyroToggle.id="gyro-toggle";
+    gyroToggle.type="button";
+    gyroToggle.setAttribute("aria-controls","frame");
+    gyroToggle.setAttribute("aria-pressed","true");
+    key.append(gyroToggle,gyroCaption);
+    $("switch-image").after(key);
+    gyroToggle.onclick=()=>{
+      const hidden=modal.classList.toggle("gyro-off");
+      gyroToggle.setAttribute("aria-pressed",String(!hidden));
+    };
     function inspect(r){
       if(!r) return;
       position=visible.indexOf(r);
@@ -364,6 +378,12 @@ import {specials} from "./specials.mjs";
       function mode(i){
         const chosen=options[i][1];
         describe(chosen||r);
+        const paired=!chosen && opposite && !(measure && i===options.length-1);
+        const fromWest=(chosen||r).side==="Left";
+        gyroCaption.textContent=t("Der weiße Punkt zeigt den Bildort, Gold den Äquator. ","The white dot marks the site, the gold line the equator. ")+
+          (paired ? t("Die Pfeile zeigen die ungefähren Radarrichtungen.","Arrows show approximate radar directions.") :
+           fromWest ? t("Radar etwa von West nach Ost →","Radar roughly west to east →") :
+                      t("Radar etwa von Ost nach West ←","Radar roughly east to west ←"));
         for(const [j,button] of [...controls.children].entries()) button.setAttribute("aria-pressed",j===i);
         if(measure && i===options.length-1){
           if(pick.subject==="diagonal"){
@@ -388,7 +408,7 @@ import {specials} from "./specials.mjs";
           zoom.onerror=()=>pair.replaceChildren(el("span","unavailable",t("Vorschau fehlt","Preview unavailable")));
           zoom.src=r.detail;
           pair.append(zoom);
-          detailScales(pair);
+          detailScales(pair,r);
           frame.replaceChildren(pair);
           $("image-label").textContent=side(r)+" / "+(opposite ?
             t("Gegenblick · Schwarz zeigt Datenlücken","Opposite look · Black marks data gaps") :
@@ -432,7 +452,7 @@ import {specials} from "./specials.mjs";
       if(!secondLook.open || loaded) return;
       loaded=true;
       try{
-        const [module, data]=await Promise.all([import("./second-look.js?v=scale1"),get("second-look")]);
+        const [module, data]=await Promise.all([import("./second-look.js?v=gyro1"),get("second-look")]);
         module.mount(data,{t,el,fmt,side,peers,atlas,rows,patch,test,selectPatch,body:$("look-body")});
       }catch{
         loaded=false;

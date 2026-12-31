@@ -14,17 +14,18 @@
 <link rel="alternate" hreflang="en" href="search.html">
 <link rel="icon" href="media/globe.webp">
 <link rel="stylesheet" href="venus.css">
-<link rel="stylesheet" href="planet.css?v=ec633876">
+<link rel="stylesheet" href="planet.css?v=water8k">
 <link rel="stylesheet" href="atlas-view.css?v=6ce399fd">
 <link rel="stylesheet" href="solar.css">
 <script defer src="venus.js"></script>
-<script defer src="water-model.js"></script>
-<script defer src="planet-research.js?v=e576a410"></script>
+<script defer src="water-model.js?v=water8k"></script>
+<script defer src="water-native.js?v=water8k"></script>
+<script defer src="planet-research.js?v=water8k"></script>
 <script defer src="planet-atlas.js?v=de1e8a60"></script>
 <script defer src="atlas-view.js?v=9ebf2f64"></script>
 <script defer src="maxwell.js?v=be2cdd41"></script>
 <link rel="stylesheet" href="jpl-comparison.css">
-<script defer src="planet.js?v=jpl1"></script>
+<script defer src="planet.js?v=water8k"></script>
 <script defer src="solar.js"></script>
 <link rel="stylesheet" href="maxwell.css?v=5fceded7">
 <link rel="stylesheet" href="network-view.css">
@@ -195,18 +196,27 @@
           <button type="button" id="jump-to-record" hidden></button>
           <p id="move" class="quiet">Magellan GTDR · Simulierte Farben und Beleuchtung</p>
           <div class="tide" hidden>
-            <div class="readout">
-              <label for="water-depth">Wasser im Modell</label>
-              <output id="depth" for="water-depth">310 m</output>
+            <div class="readout" role="group" aria-label="Regler für Wasser">
+              <button type="button" id="mode-layer" aria-pressed="true" aria-controls="water-depth">
+                <span>Wasserschicht</span><output id="depth" for="water-depth">310 m</output>
+              </button>
+              <button type="button" id="mode-level" aria-pressed="false" aria-controls="water-depth">
+                <span>Meeresspiegel</span><output id="waterline" for="water-depth">+832 m</output>
+              </button>
               <span id="water-cover">58,8 % Meer</span>
             </div>
             <div class="tide-track">
-              <button type="button" data-gel="0" aria-label="Wasser entfernen">0 m</button>
-              <input id="water-depth" type="range" min="0" max="700" step="10" value="310" disabled aria-describedby="gel" aria-controls="ocean">
-              <button type="button" data-gel="700" aria-label="700 Meter Wasserschicht">700 m</button>
+              <button type="button" id="water-start" data-gel="0" aria-label="Wasser entfernen">0 m</button>
+              <input id="water-depth" type="range" min="0" max="11000" step="10" value="310" disabled aria-label="Wasserschicht" aria-describedby="gel" aria-controls="ocean">
+              <button type="button" id="water-end">11.000 m</button>
             </div>
+            <div id="summit-gap"></div>
           </div>
-          <div class="notches"><span>Vorgaben</span><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button></div>
+          <div class="notches"><span>Schicht</span><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button><button disabled data-gel="700" aria-pressed="false">700 m</button><button disabled data-gel="2000" aria-pressed="false">2000 m</button></div>
+          <div class="grid-choice">
+            <span id="grid-status" role="status">Vergleichsraster · 18,56 km</span>
+            <button type="button" id="native-grid" aria-controls="ocean" aria-pressed="false">Originalraster · 32 MB</button>
+          </div>
           <p id="local-height" class="quiet" hidden></p>
           <div id="shore-state"></div>
           <figcaption class="key"><span>Wasser</span><span>Land</span><span>Datenlücke</span></figcaption>
@@ -293,7 +303,7 @@
             <div><strong id="fraction">58,8 %</strong>der Fläche unter Wasser</div>
             <div><strong id="level">+832 m</strong>Pegel zur Referenzhöhe</div>
           </div>
-          <p class="quiet" id="gel">Die Schicht beschreibt die Wassermenge, gleichmäßig verteilt gedacht. Im Modell sammelt sie sich in Senken.</p>
+          <p class="quiet" id="gel">Die Wasserschicht gibt an, wie tief das Wasser auf einer glatten Venus wäre. Der Meeresspiegel ist die Höhe der Wasseroberfläche über der Referenzkugel mit 6.051 km Radius. Wähle eine der beiden Größen am Globus.</p>
           <h3>Wo wäre Platz für eine Stadt?</h3>
           <p>Wären Klima und Trinkwasser günstig, käme flaches Land in Küstennähe infrage. Drei Beispiele aus dem 310-m-Modell bleiben beim Verschieben des Reglers markiert.</p>
           <div class="places"><button class="place" type="button" aria-pressed="false" disabled><span>1</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>52,3° N · 351,7° O</span><b>+52 m</b></button>
@@ -336,6 +346,7 @@
       </div>
       <details class="math"><summary>Wie wir Wasser und Standorte berechnen</summary>
         <p>Wir füllen alle Senken bis zum gleichen Pegel relativ zur 6.051-km-Kugel. Dabei gewichten wir die Rasterzellen nach ihrer Fläche. Unsere Höhenkarte deckt 97,4 % der Oberfläche ab. Graue Lücken zählen nicht mit. Die Farben zeigen das Relief. Klima, Flüsse und frühere Landschaften bleiben offen.</p>
+        <p>Das Vergleichsraster mittelt jeweils 4 × 4 Höhenzellen. Das Originalraster berechnet Pegel, Flächen und Höhen an denselben drei Orten mit allen verfügbaren Zellen neu. Die folgenden Vergleichswerte und die Forschungsprofile beziehen sich auf das gröbere Raster.</p>
         <p>Im 310-m-Szenario suchen wir zwischen 60° Süd und 60° Nord. Die drei Punkte liegen 50 bis 250 m über Wasser. Im Umkreis von 75 km sind 55 bis 80 % der Zellen trocken. Die nächste nasse Rastermitte liegt höchstens 30 km entfernt. Aus 21.067 passenden Zellen wählen wir nach geringer Höhenstreuung an Land und mindestens 3.000 km Abstand zueinander. Eine Rasterzeile entspricht rund 19 km. Die Punkte stehen für ganze Regionen. Probiere den Regler aus. Bei 340 m liegen alle drei Punkte trocken, bei 360 m sind alle drei unter Wasser.</p>
         <p>Die Wassermengen 10 und 310 m stammen aus Klimaszenarien. Andere Modelle beschreiben eine Venus, auf der nie Ozeane entstanden.</p>
         <div class="links"><a href="https://gmd.copernicus.org/articles/18/5825/2025/">ROCKE-3D ↗</a><a href="https://arxiv.org/abs/2110.08801">Turbet et al. ↗</a><a href="https://github.com/AlexanderR1991/VENUS/tree/main/research/water">Daten & Rechenweg ↗</a></div>

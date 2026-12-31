@@ -747,8 +747,8 @@ function researchRecords(data, lang, images, hydro) {
         "The opposite look is missing for this field.")));
       if (row.id === "3-3-2-2") box.append(node("p", t("Im Gegenblick erreicht keine der beiden Vorlagen ihre Schwelle.",
         "Neither template reaches its threshold in the opposite look.")));
-      const note = node("p", t("Die Zone bezieht sich auf die Rasterzelle in der Mitte des 19,2 km breiten Feldes.",
-        "The model assigns a zone to the central grid cell of this 19.2 km field."), "quiet");
+      const note = node("p", t("Die Zone bezieht sich auf das Vergleichsraster in der Mitte des 19,2 km breiten Feldes.",
+        "Zones refer to the central cell of this 19.2 km field on the reference grid."), "quiet");
       note.append(node("br"));
       scenarios.forEach((v, i) => {
         if (i) note.append(" · ");
@@ -1190,7 +1190,8 @@ function researchRecords(data, lang, images, hydro) {
       if (jumps) {
         const low = Math.min(...points.map(p => p.data[i]));
         const gap = level === null ? t("Wasser aus", "Water off") :
-          fmt(Math.round(low-level))+t(" m über dem Pegel", " m above the waterline");
+          fmt(Math.abs(Math.round(low-level)))+(low<level?t(" m unter dem Pegel", " m below the waterline"):
+            t(" m über dem Pegel", " m above the waterline"));
         margin.textContent = t("Tiefste Zelle hier ", "Lowest cell here ")+fmt(low)+" m · "+gap;
         const active = jumpButtons.find(b => b.i === i);
         jumpButtons.forEach(b => b.button.setAttribute("aria-pressed", String(b === active)));
@@ -1202,12 +1203,13 @@ function researchRecords(data, lang, images, hydro) {
     slider.oninput = inspect;
     return current => {
       level = current;
-      const top = level === null ? 192 : y(level);
+      const row = level === null ? 192 : y(level);
+      const top = Math.max(0, Math.min(192, row));
       sea.setAttribute("y", top);
       sea.setAttribute("height", 192-top);
       waterline.setAttribute("y1", top);
       waterline.setAttribute("y2", top);
-      waterline.setAttribute("visibility", level === null ? "hidden" : "visible");
+      waterline.setAttribute("visibility", level === null || row < 0 || row > 192 ? "hidden" : "visible");
       inspect();
     };
   }
@@ -1938,6 +1940,8 @@ function researchRecords(data, lang, images, hydro) {
         gap.textContent = t("V166-287 · Tiefste Zellmitte im Profil auf 2.900 m. ",
           "V166-287 · Lowest cell centre in the strip at 2,900 m. ") +
           (level === null ? t("Die Wasserschicht ist ausgeschaltet.", "The water layer is off.") :
+            minimum<level ? t("Rund "+Math.round(level-minimum)+" m unter dem Pegel.",
+              "About "+Math.round(level-minimum)+" m below the water level.") :
             t("Abstand zum Pegel rund "+Math.round(minimum-level)+" m.",
               "About "+Math.round(minimum-level)+" m above the water level."));
       };
@@ -1965,8 +1969,9 @@ function researchRecords(data, lang, images, hydro) {
       "Try 300 and 310 m. In the southern strip 39 of 207 cells change from land to water, the largest change here for a 10 m step.")));
     function draw() {
       const {gel, level} = hydro.state();
-      description.textContent = t("Trocken bei "+gel+" m globaler Wasserschicht · mit dem Globus verbunden",
-        "Dry cells at "+gel+" m of global water · linked to globe");
+      const layer = Number.isInteger(gel) ? gel : fmt(Math.round(gel*10)/10);
+      description.textContent = t("Trocken bei "+layer+" m globaler Wasserschicht · mit dem Globus verbunden",
+        "Dry cells at "+layer+" m of global water · linked to globe");
       options.forEach(btn => btn.setAttribute("aria-pressed", String(Number(btn.value) === gel)));
       grids.forEach(update => update(level));
       if (transect) transect(level);

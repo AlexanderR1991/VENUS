@@ -41,10 +41,17 @@
 .readout label{font-weight:500}
 /* The model water layer stays in reach in both views of the globe. */
 .tide{width:min(96%,31rem);margin:0 auto 1rem;text-align:left}
-.tide .readout{gap:.6rem;flex-wrap:wrap;font-size:.92rem}
-.tide label{margin-right:auto}
-.tide output{font:1.07rem var(--mono);color:var(--aqua)}
-#water-cover{font:.8rem var(--mono);color:var(--muted);white-space:nowrap;border-left:1px solid var(--line);padding-left:.6rem}
+.tide .readout{display:grid;grid-template-columns:1fr 1fr auto;gap:.45rem;align-items:stretch}
+.tide .readout button{display:grid;text-align:left;gap:.2rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:.5rem;color:var(--muted);font:.8rem/1.35 var(--sans)}
+.tide .readout button[aria-pressed=true]{background:#8ce4e00c;border-color:#8ce4e08c;color:var(--aqua)}
+.tide .readout button:hover,.grid-choice button:hover{border-color:var(--aqua)}
+.tide .readout button output{font:1rem/1.25 var(--mono);color:inherit;white-space:nowrap}
+#water-cover{font:.8rem var(--mono);color:var(--ink);white-space:nowrap;align-self:center;text-align:right}
+#summit-gap,.grid-choice{font:.76rem/1.5 var(--mono);color:var(--muted);text-align:center}
+.grid-choice{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.35rem .7rem;margin:.5rem auto;width:min(100%,32rem)}
+.grid-choice button{padding:.38rem .68rem;border-radius:1.75rem;border:1px solid var(--line);color:var(--aqua);min-height:34px}
+.orbital .notches{flex-wrap:wrap;gap:.24rem .46rem;justify-content:center}
+#summit-gap{margin:0 0 .4rem}
 .tide-track{display:flex;gap:.75rem;align-items:center}
 .tide-track button{font:.79rem var(--mono);white-space:nowrap;color:var(--muted);padding:0;min-width:36px}
 .tide-track button:hover,.tide-track button[aria-pressed=true]{color:var(--aqua)}
@@ -57,10 +64,10 @@
 #water-depth::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border-radius:50%;border:0;background:var(--aqua)}
 @media(max-width:410px){
   .tide{width:100%;margin-bottom:.55rem}
-  .tide .readout{gap:.38rem}
-  .tide .readout label{font-size:.8rem}
-  .tide output{font-size:.94rem}
-  #water-cover{font-size:.74rem;padding-left:.38rem}
+  .tide .readout{gap:.3rem;grid-template-columns:1fr 1fr}
+  .tide .readout button{padding:.38rem .5rem}
+  #water-cover{grid-column:1/-1;text-align:center;margin-top:.3rem}
+  .tide-track{gap:.48rem}
 }
 @media(forced-colors:active){#water-depth{appearance:auto}}
 .notches button{padding:0 .28rem;font-size:.8rem}

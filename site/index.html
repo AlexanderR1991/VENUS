@@ -13,7 +13,7 @@
 <link rel="icon" href="media/globe.webp">
 <link rel="preload" as="image" href="media/gtdr.png">
 <link rel="stylesheet" href="venus.css">
-<link rel="stylesheet" href="planet.css?v=ec633876">
+<link rel="stylesheet" href="planet.css?v=water8k">
 <link rel="stylesheet" href="atlas-view.css?v=6ce399fd">
 <link rel="stylesheet" href="tellus.css">
 <link rel="stylesheet" href="book.css">
@@ -40,16 +40,17 @@
   addEventListener("DOMContentLoaded",followBookmark);
   addEventListener("hashchange",followBookmark);
 </script>
-<script defer src="water-model.js"></script>
+<script defer src="water-model.js?v=water8k"></script>
+<script defer src="water-native.js?v=water8k"></script>
 <script defer src="solar.js"></script>
-<script defer src="planet-research.js?v=e576a410"></script>
+<script defer src="planet-research.js?v=water8k"></script>
 <script defer src="planet-atlas.js?v=de1e8a60"></script>
 <script defer src="atlas-view.js?v=9ebf2f64"></script>
 <script defer src="maxwell.js?v=be2cdd41"></script>
 <link rel="stylesheet" href="jpl-comparison.css">
-<script defer src="planet.js?v=jpl1"></script>
+<script defer src="planet.js?v=water8k"></script>
 <script type="module" src="expedition.js?v=a94f8595"></script>
-<script type="module" src="book.js?v=0b02c631"></script>
+<script type="module" src="book.js?v=water8k"></script>
 <script type="module" src="research-desk.js?v=87b32df9"></script>
 <script type="module" src="tellus.js"></script>
 <link rel="stylesheet" href="maxwell.css?v=5fceded7">
@@ -203,18 +204,27 @@
             </details>
           </div>
           <div class="tide" hidden>
-            <div class="readout">
-              <label for="water-depth">Wasser im Modell</label>
-              <output id="depth" for="water-depth">310 m</output>
+            <div class="readout" role="group" aria-label="Regler für Wasser">
+              <button type="button" id="mode-layer" aria-pressed="true" aria-controls="water-depth">
+                <span>Wasserschicht</span><output id="depth" for="water-depth">310 m</output>
+              </button>
+              <button type="button" id="mode-level" aria-pressed="false" aria-controls="water-depth">
+                <span>Meeresspiegel</span><output id="waterline" for="water-depth">+832 m</output>
+              </button>
               <span id="water-cover">58,8 % Meer</span>
             </div>
             <div class="tide-track">
-              <button type="button" data-gel="0" aria-label="Wasser entfernen">0 m</button>
-              <input id="water-depth" type="range" min="0" max="700" step="10" value="310" disabled aria-describedby="gel" aria-controls="ocean">
-              <button type="button" data-gel="700" aria-label="700 Meter Wasserschicht">700 m</button>
+              <button type="button" id="water-start" data-gel="0" aria-label="Wasser entfernen">0 m</button>
+              <input id="water-depth" type="range" min="0" max="11000" step="10" value="310" disabled aria-label="Wasserschicht" aria-describedby="gel" aria-controls="ocean">
+              <button type="button" id="water-end">11.000 m</button>
             </div>
+            <div id="summit-gap"></div>
           </div>
-          <div class="notches"><span>Vorgaben</span><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button></div>
+          <div class="notches"><span>Schicht</span><button disabled data-gel="10" aria-pressed="false">10 m</button><button disabled data-gel="100" aria-pressed="false">100 m</button><button disabled data-gel="310" aria-pressed="true">310 m</button><button disabled data-gel="500" aria-pressed="false">500 m</button><button disabled data-gel="700" aria-pressed="false">700 m</button><button disabled data-gel="2000" aria-pressed="false">2000 m</button></div>
+          <div class="grid-choice">
+            <span id="grid-status" role="status">Vergleichsraster · 18,56 km</span>
+            <button type="button" id="native-grid" aria-controls="ocean" aria-pressed="false">Originalraster · 32 MB</button>
+          </div>
           <p id="local-height" class="quiet" hidden></p>
           <div id="shore-state"></div>
           <figcaption class="key"><span>Wasser</span><span>Land</span><span>Datenlücke</span></figcaption>
@@ -305,7 +315,7 @@
             <div><strong id="fraction">58,8 %</strong>der Fläche unter Wasser</div>
             <div><strong id="level">+832 m</strong>Pegel zur Referenzhöhe</div>
           </div>
-          <p class="quiet" id="gel">Die Schicht beschreibt die Wassermenge, gleichmäßig verteilt gedacht. Im Modell sammelt sie sich in Senken.</p>
+          <p class="quiet" id="gel">Die Wasserschicht gibt an, wie tief das Wasser auf einer glatten Venus wäre. Der Meeresspiegel ist die Höhe der Wasseroberfläche über der Referenzkugel mit 6.051 km Radius. Wähle eine der beiden Größen am Globus.</p>
           <h3>Wo wäre Platz für eine Stadt?</h3>
           <p>Wären Klima und Trinkwasser günstig, käme flaches Land in Küstennähe infrage. Drei Beispiele aus dem 310-m-Modell bleiben beim Verschieben des Reglers markiert.</p>
           <div class="places"><button class="place" type="button" aria-pressed="false" disabled><span>1</span><span class="inset"><canvas width="144" height="96" aria-hidden="true"></canvas></span><span>52,3° N · 351,7° O</span><b>+52 m</b></button>
@@ -387,7 +397,7 @@
     <figure class="sea">
       <div><img loading="lazy" id="sea-image" src="media/ocean.png" width="520" height="520" alt="Venus im Modell mit Wasser"><canvas id="sea-past" width="760" height="760" hidden></canvas></div>
       <div class="meter"><label for="sea-level">Wasserschicht</label><output id="sea-share" for="sea-level">310 m</output></div>
-      <input type="range" id="sea-level" min="0" max="700" step="10" value="310" disabled>
+      <input type="range" id="sea-level" min="0" max="11000" step="10" value="310" disabled>
       <div class="dry-places" aria-live="polite"><span id="dry-total"></span><span id="dry-sites"></span></div>
       <div class="scale-actions"><button data-sea="310">310 m</button><button data-sea="340">340 m</button><button data-sea="350">350 m</button><button data-sea="360">360 m</button></div>
       <figcaption>Modell auf Basis des heutigen Reliefs · Magellan GTDR</figcaption>

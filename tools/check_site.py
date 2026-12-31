@@ -146,7 +146,7 @@ if "--live" in sys.argv:
                   "radar-gallery.css", "radar-gallery.js", "radar-network.mjs", "network-view.js", "network-view.css", "second-look.js", "media/radar/second-look.json", "media/radar/forecast.json", "radar-methods.js", "radar-methods.css",
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
-                  "water-model.js", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
+                  "water-model.js", "water-native.js", "media/gtdr-v2/manifest.json", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
                   "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
                   "jelitto.css", "jelitto.js", "media/hamburg.svg", "media/jelitto.json",
                   "VENUS-01.html", "media/radar/ratings.json", "media/radar/lines.json",
@@ -437,7 +437,7 @@ def check_scan_progress(p, w, lang):
 def check_radar_water(p, lang):
     water=p.locator(".orbital #water-depth")
     assert water.is_visible() and water.is_enabled()
-    assert water.evaluate("e=>[e.type,e.min,e.max,e.step,e.value]")==["range","0","700","10","0"]
+    assert water.evaluate("e=>[e.type,e.min,e.max,e.step,e.value]")==["range","0","11000","10","0"]
     water.fill("310")
     expect(p.locator("#depth")).to_have_text("310 m")
     expect(p.locator("#water-cover")).to_contain_text("58,8" if lang=="index" else "58.8")
@@ -451,6 +451,37 @@ def check_radar_water(p, lang):
     }""")
     assert p.locator(".atlas-pin[aria-pressed=true]:visible").get_attribute("data-key")=="radar:PIA00083"
     assert p.locator("#radar-image").get_attribute("src").endswith("PIA00083.webp")
+    # Switching units must not round the physical waterline or mutate a shared layer.
+    p.locator("#mode-level").click()
+    expect(water).to_have_value("832")
+    expect(p.locator("#depth")).to_have_text("310 m")
+    p.locator("#mode-layer").click()
+    expect(water).to_have_value("310")
+    water.fill("700")
+    expect(p.locator("#waterline")).to_have_text("+1385 m")
+    water.fill("11000")
+    expect(p.locator("#waterline")).to_have_text("+11884 m")
+    expect(p.locator("#water-cover")).to_contain_text("100")
+    p.locator("#mode-level").click()
+    water.fill("-246")
+    expect(p.locator("#water-cover")).to_contain_text("4,6" if lang=="index" else "4.6")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if p.viewport_size["width"]==1366:
+        p.locator("#native-grid").click()
+        expect(p.locator("#grid-status")).to_contain_text("4,64 km",timeout=90000)
+        expect(water).to_have_attribute("min","-2951")
+        expect(water).to_have_value("-246")
+        water.fill("11687")
+        expect(p.locator("#water-cover")).to_contain_text(">99,9")
+        water.press("ArrowRight")
+        expect(p.locator("#water-cover")).to_contain_text("100")
+        expect(p.locator("#summit-gap")).to_contain_text("1 m")
+        p.locator("#share-view").click()
+        address = p.locator("#share-status input").input_value()
+        assert "niveau=11688" in address and "gtdr=8192" in address and "regler=niveau" in address
+        print("GTDR native last summit",p.locator("#depth").inner_text(),address)
+        p.locator("#native-grid").click()
+        expect(water).to_have_attribute("min","-2885")
     p.locator("#default-view").click()
     expect(water).to_have_value("0")
     water.fill("340")
@@ -2398,6 +2429,8 @@ def check_book(p,w,lang,home):
     level.scroll_into_view_if_needed()
     expect(level).to_be_enabled(timeout=20000)
     expect(p.locator("#sea-share")).to_contain_text("58,8" if de else "58.8")
+    level.fill("11000")
+    expect(p.locator("#sea-share")).to_contain_text("100")
     level.fill("390")
     expect(p.locator("#sea-share")).to_contain_text("65,2" if de else "65.2")
     enter_notebook(p)

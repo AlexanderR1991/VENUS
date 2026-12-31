@@ -2874,5 +2874,70 @@
       "en": "Measure overlap of the interiors in both views against offset controls."
     },
     "input": "5ee54b1823aa0894bedeadc7b0d4fbb9a959116a30a6414483fb88b59eb476b4"
+  },
+  "visual:2bf53fde": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Am Keil trifft eine dunkle Kerbe auf eine helle Schräge, die über die Spitze hinausläuft. Die kurzen Streifen setzen sich rechts fort. Sich kreuzende Geländerippen erklären die offenen Seiten.",
+      "en": "A dark groove meets a bright slope that extends beyond the tip of the wedge. The short streaks continue to the right. Intersecting ridges account for the open sides."
+    },
+    "test": {
+      "de": "Die Schräge über die Spitze hinaus verfolgen und im Gegenblick getrennt nach der oberen Kante suchen.",
+      "en": "Trace the diagonal beyond the tip and look for the upper edge separately in another viewing direction."
+    },
+    "input": "ea3f93c44a8780ea6db609502fb959045c57a46fba7e8e66e6b8764d0b315444"
+  },
+  "visual:7c262083": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Mehrere Äste laufen über die Ecken des kleinen Dreiecks hinaus. Die beiden hellen Stege verbinden sich nur abschnittsweise. Ein verzweigter Bruchzug passt zu diesem Verlauf.",
+      "en": "Several branches extend past the corners of the small triangle. The bright ledges connect only in places, consistent with branching fractures."
+    },
+    "test": {
+      "de": "Prüfen, ob die steile Linie den oberen Steg durchquert und sich auf der anderen Seite fortsetzt.",
+      "en": "Check whether the steep line crosses the upper ledge and continues on its far side."
+    },
+    "input": "7147624c7f6d0ddebccfad703999ba446a6cbc38b9f1546427f2df9f20d386cc"
+  },
+  "visual:b94ead07": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Die inneren Säume liegen versetzt und sind jeweils nur auf einem Teil des Umfangs hell. Einseitig beleuchtete Reliefbögen sind möglich. Der Bildrand unterbricht den äußeren Bogen.",
+      "en": "The inner rims are offset and bright over only part of their circumference. They may be curved landforms lit from one side. The frame cuts off the outer arc."
+    },
+    "test": {
+      "de": "Am südlichen Anschluss den äußeren Bogen ergänzen und die Krümmungsmittelpunkte der inneren Bögen vergleichen.",
+      "en": "Trace the outer arc into the southern tile and compare the centres of curvature of the inner arcs."
+    },
+    "input": "20078a98071084c5c25dcd8ba6f14165d52b386cd6c240f99ea91438fd270219"
+  },
+  "visual:c7ee33a1": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die gestaffelten Rücken gabeln sich bei wechselnden Abständen. Eine schräge Kerbe schneidet das untere Bündel. Die beiden Lesungen treffen verschiedene Teile des Reliefs.",
+      "en": "The stepped ridges fork at variable intervals. An oblique notch cuts the lower group. The two readings mark different parts of the terrain."
+    },
+    "test": {
+      "de": "Die Abstände beider Gruppen quer zu den Rücken messen und prüfen, welche Linien jenseits der Kerbe weiterlaufen.",
+      "en": "Measure spacing across each group of ridges and trace the individual lines beyond the notch."
+    },
+    "input": "9a0a31f26fb812543d4f86869bc94c703b6021af21b8eb6b3838223ac1427b56"
+  },
+  "visual:f1ee7d81": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Der fast senkrechte Strich ist in der Mitte breiter. Seine Richtung ähnelt den langen Brüchen links. Der dunkle Zwischenraum am unteren Ende lässt die Verbindung zur nächsten Flanke offen.",
+      "en": "The near-vertical streak widens halfway along its length. It runs roughly parallel to the long fractures on its left. A dark gap obscures any connection to the next slope below."
+    },
+    "test": {
+      "de": "Bei verändertem Blick beide Enden lokalisieren und die Lücke zum unteren Schrägzug prüfen.",
+      "en": "Locate both tips from a different viewing direction and check the gap to the diagonal below."
+    },
+    "input": "847ab420d121e9ae486e71a234a4fbeb2c9b2eabae2518e905c84bac408a3767"
   }
 }

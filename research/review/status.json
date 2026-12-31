@@ -24,34 +24,34 @@
     }
   },
   "questions": "research/review/questions.jsonl",
-  "questionCount": 230,
-  "questionsSHA256": "5b760eb8b88fb8aebd2e7bc8d557a29f1fcf36d9df51b7d266e7055158b6669c",
+  "questionCount": 232,
+  "questionsSHA256": "61e98e61ff1524f6790d14285e6361cc527546ccf8824a6ba9dcf42accdc1f1d",
   "protocol": "research/review/protocol.md",
   "examples": "research/review/README.md",
   "coverage": "research/survey/windows.jsonl",
   "addedAreaKm2": 0,
   "summary": {
-    "windows": 364,
-    "views": 534,
+    "windows": 372,
+    "views": 542,
     "pairedTests": 1323002,
     "pairPass": 0,
     "strictSide": 1,
     "strictBoth": 0,
-    "nine": 197,
+    "nine": 199,
     "reverseNine": 9,
-    "reverseMissing": 91,
+    "reverseMissing": 93,
     "localRepeat": 1,
-    "standardTests": 1786593,
+    "standardTests": 1795096,
     "standardHits": 5,
     "gridHits": 0,
     "refineHits": 11,
-    "moduleTests": 71921048,
+    "moduleTests": 72381832,
     "moduleHits": 1,
-    "localPoses": 2507640,
-    "sideTests": 86692,
-    "fields": 4223,
-    "valid": 3693,
-    "eligible": 1576,
+    "localPoses": 2512068,
+    "sideTests": 87039,
+    "fields": 4287,
+    "valid": 3757,
+    "eligible": 1599,
     "reverseJoint0to9": [
       64,
       12,
@@ -66,17 +66,17 @@
     ],
     "contours": {
       "arc": {
-        "tested": 18954617,
+        "tested": 19257209,
         "available": 321,
         "positive": 2
       },
       "dark": {
-        "tested": 18954617,
+        "tested": 19257209,
         "available": 324,
         "positive": 20
       },
       "junction": {
-        "tested": 18954617,
+        "tested": 19257209,
         "available": 317,
         "positive": 0
       }
@@ -1528,6 +1528,64 @@
           "junction": {
             "tested": 595263,
             "available": 16,
+            "positive": 0
+          }
+        },
+        "reverseNineFields": 0
+      }
+    },
+    {
+      "job": "B192-104",
+      "source": "research/review/runs/B192-104-3361b4008074b2fa.json",
+      "digest": "e787f45330b84b64e9b86e4fbfd785ba1b76167c53554cc374f1ffe52c8bafea",
+      "summary": {
+        "windows": 8,
+        "views": 8,
+        "pairedTests": 0,
+        "pairPass": 0,
+        "strictSide": 0,
+        "strictBoth": 0,
+        "nine": 2,
+        "reverseNine": 0,
+        "reverseMissing": 2,
+        "localRepeat": 0,
+        "standardTests": 8503,
+        "standardHits": 0,
+        "gridHits": 0,
+        "refineHits": 0,
+        "moduleTests": 460784,
+        "moduleHits": 0,
+        "localPoses": 4428,
+        "sideTests": 347,
+        "fields": 64,
+        "valid": 64,
+        "eligible": 23,
+        "reverseJoint0to9": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contours": {
+          "arc": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          },
+          "dark": {
+            "tested": 302592,
+            "available": 0,
+            "positive": 0
+          },
+          "junction": {
+            "tested": 302592,
+            "available": 0,
             "positive": 0
           }
         },
@@ -3482,20 +3540,30 @@
       "note": "In A4 bestehen die festen Richtungen bei 24° und 126° mit 4,350 und 4,425 km in beiden Blicken alle neun Teilprüfungen und beide Gesamtfilter. Nur drei von 81 überlappenden Ausschnitten bestehen. In den sieben anderen Fenstern besteht keines von 75 gültigen Feldern.",
       "limit": "Das Paar wurde im Linksblick ausgewählt. Die drei Ausschnitte liegen höchstens 24 Pixel vom Ausgangspunkt entfernt und beruhen fast vollständig auf denselben Bildpunkten.",
       "nextTest": "Im nächsten angrenzenden Streifen beide Richtungen mit festen Abständen vor der Sichtung testen. Nur lückenlose Felder zählen und kleine Änderungen der Ausschnittslage getrennt ausweisen."
+    },
+    {
+      "id": "138-north-107",
+      "window": "V192-107",
+      "channel": "matrix",
+      "source": "research/review/runs/B192-104-3361b4008074b2fa.json",
+      "control": "research/survey/B192-104-four.json",
+      "note": "Im 3 × 3-Mittel bei (955, 209) treffen die Diagonalen vier, drei, zwei und einen Platz. Im Rohbild, Mittel und Gauß-Filter gemeinsam bleiben nur die vier Startplätze. Alle drei vorab geeigneten Seiten des Pakets erreichen in der vierten Reihe zusammen zwei von zwölf Plätzen gegenüber sechs und drei in den Kontrollen.",
+      "limit": "Der Rechtsblick fehlt. Die Reihe wurde nach den ersten beiden Parallelreihen ausgewählt. Die Filter verwenden dieselben Pixel und benachbarte Sollplätze können dieselbe Spitze treffen.",
+      "nextTest": "Im nächsten beidseitig abgedeckten Gebiet die Achsen und Diagonalen vorab getrennt zählen. Mit und ohne Lagekorrektur dieselbe vollständige Vergleichsmaske verwenden."
     }
   ],
   "visual": {
     "epoch": "eb38a0bf35b6cd13a72f885385c4940e8021e52b73dcb80f51843be31c807858",
     "summary": {
-      "windows": 364,
-      "views": 534,
+      "windows": 372,
+      "views": 542,
       "comparisons": 318,
-      "alerts": 204,
-      "alertWindows": 170,
-      "patches": 3724,
+      "alerts": 209,
+      "alertWindows": 175,
+      "patches": 3788,
       "addedAreaKm2": 0
     },
     "index": "research/review/visual.json",
-    "sha256": "27f52254acb82899e351810d4dd900c52c1ee003b92042d2ec974e824816f6fc"
+    "sha256": "0aaf0a2c87ea681c4f02860e7d6c7f56703cc167fb8f679e6df1e270d79674b9"
   }
 }

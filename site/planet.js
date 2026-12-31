@@ -101,6 +101,9 @@ const venusTerrain=(async function(){
     let lat=26,lon=14,flat=false,drag,frame,timer,atlas,current;
     let water=terrain.model.flood(0),waterEdited=false;
     const lang=de?"de":"en";
+    const [scales,collection]=await Promise.all([
+      import("./radar-scale.mjs").catch(()=>null),import("./specials.mjs").catch(()=>null)
+    ]);
     const survey=scanView(lang,()=>draw());
     const fingers=t("Ziehen oder Pfeiltasten zum Drehen","Drag or use arrow keys to rotate");
     function paint(canvas,w,h,a,b,style,scale=195){
@@ -425,6 +428,21 @@ const venusTerrain=(async function(){
       toggle(lineButton,marked&&available);
       $("radar-values").hidden=!show;
       const loading=!preview.complete||!preview.naturalWidth;
+      const plot=$("radar-plot");
+      plot.querySelector(".image-ruler")?.remove();
+      if(scales && !loading && current?.kind==="radar"){
+        const ruler=document.createElement("span");
+        ruler.className="image-ruler";
+        plot.append(ruler);
+        if(fmap){
+          survey.windowFor(current.id).then(w=>{
+            if(w && ruler.isConnected) ruler.append(scales.scaleBar(w.width*scales.cellKm));
+          });
+        }else{
+          ruler.style.setProperty("--aspect",preview.naturalWidth/preview.naturalHeight);
+          ruler.append(scales.scaleBar(preview.naturalWidth,{unit:"px"}));
+        }
+      }
       $("beta-row").hidden=!fmap||!traceAvailable();
       toggle(traceButton,compare()&&fmap);
       tracePlot.toggleAttribute("hidden",!fmap||!marked||!compare()||loading);
@@ -557,6 +575,8 @@ const venusTerrain=(async function(){
       const w=crossZoom?Math.min(160,width):width,h=crossZoom?Math.min(160,height):height;
       const left=Math.max(0,Math.min(x-w/2,width-w)),top=Math.max(0,Math.min(y-h/2,height-h));
       crossPlot.style.aspectRatio=w+" / "+h;
+      crossPlot.querySelector(".radar-scale")?.remove();
+      if(scales) crossPlot.append(scales.scaleBar(w*scales.cellKm));
       Object.assign(crossImage.style,{left:-100*left/w+"%",top:-100*top/h+"%",width:100*width/w+"%",height:100*height/h+"%"});
       const src=crossRight?site.rightImage:site.image;
       if(crossImage.getAttribute("src")!==src)crossImage.src=src;
@@ -643,7 +663,7 @@ const venusTerrain=(async function(){
     if(checks.example)records.push({...checks.example,kind:"pair",example:true});
     try{
       const hydro={z, state:()=>water, setDepth};
-      const localized=researchRecords(context,lang,data.sites,hydro);
+      const localized=researchRecords(context,lang,data.sites,hydro,{scales,collection,priorities});
       const alternate=researchRecords(context,lang==="de"?"en":"de",data.sites);
       for(const [i,r] of localized.entries()){
         const other=alternate[i];
@@ -653,7 +673,7 @@ const venusTerrain=(async function(){
     }
     catch(error){console.warn("Research index unavailable",error)}
 
-    const comparison=import("./jpl-comparison.mjs")
+    const comparison=import("./jpl-comparison.mjs?v=scale1")
       .then(module=>module.mount($("selection"),t))
       .catch(error=>console.warn("JPL comparison unavailable",error));
     function select(site,centre,write){

@@ -77,5 +77,22 @@
       "de": "Der Knick rechts oben, an dem zwei dunkle Rinnen auf eine helle Querkante treffen, ist manuell zur Nachprüfung blau markiert. Im Gegenblick reichen die Kanten über die Ecken hinaus. Die automatische Bewertung bleibt Grün.",
       "en": "The bend at upper right, where two dark troughs meet a bright crosswise edge, was manually marked blue for closer review. In the opposite look the edges extend beyond the corners. The automatic rating remains green."
     }
+  },
+  "visual:bcbb4743": {
+    "window": "V260-161",
+    "look": "Left",
+    "sha256": "bcbb4743750d10fcec350efa12c1dccd6173c46fd7b0681bb6624a41e0446b63",
+    "input": "dfcef0eb4180cf3624b5170ac79fdb5bb0a054f46bd85dc8adddcc75ab0340f4",
+    "automaticGrade": "white",
+    "grade": "blue",
+    "type": "manual-review",
+    "subject": "diagonal",
+    "previewSize": [608, 304],
+    "previewEndpoints": [[302,116], [368,195]],
+    "source": "research/review/colours.md",
+    "reason": {
+      "de": "Der helle Winkel und die fast rechteckige Gruppe darüber sind zur Nachprüfung blau markiert. Die gewählte Diagonale misst etwa 19,5 km. Im Gegenblick verblasst der untere Schenkel. Die automatische Bewertung bleibt Weiß.",
+      "en": "The bright angle and the nearly rectangular cluster above it are marked blue for closer review. The selected diagonal spans about 19.5 km. The lower arm fades in the opposite look. The automatic rating remains white."
+    }
   }
 }

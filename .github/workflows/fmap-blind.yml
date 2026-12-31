@@ -22,4 +22,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: python -m pip install -q -r requirements-scan.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            cache
+            research/survey/runs/B062-016-*.json
+            research/review/runs/B062-016-*.json
+            research/review/runs/second/B062-016-*.json
+          key: venus-nested-0c729-v1
       - run: python -u -m field.run

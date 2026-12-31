@@ -14,10 +14,24 @@ def emit(key,raw):
 def evidence(path):
     emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
 
+job='B062-016'
+folder=vr.CACHE/grid.identity(vr.method())[:16]/job
+base=grid.receipt(job,grid.version())
+numeric=sr.path_for(job,sr.method())
+second=sl.path(job,sl.method())
+visual=vr.path(job,vr.method())
+extra=grid.ROOT/'field'
+os.environ['PYTHONPATH']=str(grid.ROOT)
 plan=json.loads(command('tools.survey','next'))
-print("VERIFIED next",plan)
-assert not plan.get('action') and plan['job']
+assert not plan.get('action') and plan['job'],plan
 command('tools.survey','check')
-choice=command('tools.visual_priority','--predict','--count','1')
-emit('selection.json',choice.encode())
-print("VERIFIED register and choice")
+choice=json.loads(command('tools.visual_priority','--predict','--count','1'))
+assert choice==grid.read(extra/(job+'-selection.json')) and choice['job']==job and not base.exists()
+print('VERIFIED baseline, next',plan['job'],flush=True)
+subprocess.run([sys.executable,'-m','tools.survey','work','--id',job,'--download','--jobs','2'],stdout=(extra/'work.txt').open('w'),check=True)
+print('VERIFIED measurements',flush=True)
+command('tools.visual_review','prepare','--id',job)
+for board in sorted(folder.glob('*.png')):
+    emit(board.name,board.read_bytes())
+emit("notes.tsv",(folder/'notes.tsv').read_bytes())
+print("VERIFIED anonymous boards")

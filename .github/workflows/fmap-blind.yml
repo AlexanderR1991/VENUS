@@ -1,4 +1,4 @@
-name: VENUS · B192-104 Galerie und Bildbelege
+name: VENUS · FMAP Blindvergleich
 on:
   push:
     branches: [research/venus-fmap-3c58-alignment]
@@ -15,80 +15,73 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 03c3cd5b285eafa38e7327c729c287bfe0ed2bb4
+          ref: 0c729bcb1cfb02804144f5c4677b3b14c462c7fa
           persist-credentials: false
-      - run: python -m pip install -q playwright==1.66.1
-      - name: Live gallery and fixed marker
-        run: |
-          python - <<'PY'
-          import base64, json, shutil, time
-          from urllib.request import urlopen
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: python -m pip install -q -r requirements-scan.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            cache
+            research/survey/runs/B192-104-*.json
+            research/review/runs/B192-104-*.json
+            research/review/runs/second/B192-104-*.json
+          key: venus-alignment-3c58a-v2
+      - run: python -m unittest discover -s tests -p 'test_pyramids_nested_edges.py' -v
+      - run: |
+          python -u - <<'PY'
+          import base64, json, os, subprocess, sys, shutil, io
           from pathlib import Path
-          from playwright.sync_api import sync_playwright,expect
-          root='https://alexanderr1991.github.io/VENUS/'
-          def read(url):
-              with urlopen(url, timeout=30) as f:
-                  assert f.status == 200
-                  return f.read()
-          with sync_playwright() as pw:
-              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
-              p=browser.new_page(viewport={"width":1248,"height":625})
-              source=Path('research/survey/B192-104-four.svg')
-              p.goto(source.resolve().as_uri())
-              assert p.locator("svg circle").count()==65
-              result=p.screenshot()
-              raw=base64.b64encode(result).decode()
-              print('VENUSFILE figure.png scientific-chart',len(result))
-              for start in range(0,len(raw),4800):
-                  print('VENUSDATA figure.png',start,raw[start:start+4800])
-              print("VERIFIED chart",flush=True)
-              for count in range(68):
-                  try:
-                      gallery=json.loads(read(root+'media/radar/gallery.json'))
-                      rows=[r for r in gallery['rows'] if r['job']=='B192-104']
-                      current=json.loads(read(root+'media/radar/scan-progress.json'))
-                      if len(rows)==8 and current['visual']['views']==len(gallery['rows']):
-                          break
-                  except OSError:
-                      pass
-                  time.sleep(12)
-              else:
-                  raise RuntimeError("New survey not visible yet")
-              assert [r['window'] for r in rows]==['V192-'+str(i).zfill(3) for i in range(104,112)]
-              assert [r['side'] for r in rows]==['Left']*8
-              assert [r['grade'] for r in rows]==['gray','gray','green','green','gray','white','green','white']
-              assert rows[5]['grade']=='white' and sum(r['grade']=='green' for r in rows)==3
-              assert len(gallery['rows'])>=542
-              assert [r['id'] for r in rows]==[r['id'] for r in json.loads(Path('site/media/radar/gallery.json').read_text())['rows'] if r['job']=='B192-104']
-              coverage=json.loads(read(root+'media/radar/scan-progress.json'))
-              assert len(gallery['rows'])==coverage['visual']['views'] and coverage['areaKm2']>=2407501
-              print("VERIFIED coverage",coverage['areaKm2'],coverage['windows'],len(gallery['rows']),flush=True)
-              for row in rows:
-                  path=row['image']
-                  assert read(root+path)==(Path('site')/path).read_bytes()
-                  if row.get('detail'):
-                      assert read(root+row['detail'])==(Path('site')/row['detail']).read_bytes()
-              print('VERIFIED 8 previews, five detail pairs',flush=True)
-              for page,lang,width in [('aufnahmen.html','index.html',1380),('images.html','en.html',390)]:
-                  p.set_viewport_size({'width':width,'height':920})
-                  assert p.goto(root+('verfahren.html' if lang=='index.html' else 'methods.html'),wait_until='domcontentloaded').ok
-                  expect(p.locator("[data-count=views]")).to_have_text(str(len(gallery['rows'])),timeout=25000)
-                  assert p.goto(root+page+'?run=B192-104',wait_until='domcontentloaded').ok
-                  expect(p.locator('#run')).to_have_value('B192-104',timeout=20000)
-                  expect(p.locator('#pictures > li')).to_have_count(8)
-                  for query,n in [('run=B192-104&colour=green',3),('run=B192-104&colour=white',2),('run=B192-104&colour=gray',3),('run=latest',sum(b['views'] for b in [t for t in gallery['batches'] if t['job']!='legacy'][:2]))]:
-                      assert p.goto(root+page+'?'+query,wait_until='domcontentloaded').ok
-                      expect(p.locator('#pictures > li')).to_have_count(n,timeout=20000)
-                  print('VERIFIED filters',page,width,flush=True)
-                  assert p.goto(root+('' if lang=='index.html' else lang)+'?punkt=visual%3Af1ee7d81&view=1&layers=visual#radar',wait_until='domcontentloaded').ok
-                  panel=p.locator('#research-panel')
-                  expect(panel.locator('a[href^="media/radar/visual/"] img')).to_have_attribute('src',rows[5]['detail'],timeout=25000)
-                  expect(panel.locator('.radar-links a[href$="/research/review/runs/visual/B192-104-eb38a0bf35b6cd13.json"]')).to_have_count(1)
-                  expect(p.locator("#gallery-count")).to_have_text(str(len(gallery['rows'])),timeout=15000)
-                  expect(p.locator("#scan-progress").get_by_role("progressbar")).to_have_attribute("aria-valuenow",str(coverage['percent']))
-                  print('VERIFIED live',page,lang,width,rows[5]['window'],flush=True)
-                  assert p.goto(root+('' if lang=='index.html' else lang)+'?punkt=visual%3A7c262083&view=1&layers=visual#radar',wait_until='domcontentloaded').ok
-                  expect(panel.locator('a[href^="media/radar/visual/"] img')).to_have_attribute('src',rows[6]['detail'],timeout=25000)
-                  print('VERIFIED live',page,lang,width,rows[6]['window'],flush=True)
-              browser.close()
+          from tools import survey as api, survey_grid as grid, survey_review as sr, visual_review as vr, second_look as sl
+          from tools.survey_worker import publish_local
+          def command(*args):
+              return subprocess.check_output([sys.executable,'-m',*args],text=True,cwd=grid.ROOT)
+          
+          def emit(key,raw):
+              data = base64.b64encode(raw).decode('ascii')
+              print('VENUSFILE', key, grid.digest(raw), len(raw), flush=True)
+              for i in range(0,len(data),4800):
+                  print('VENUSDATA',key,i,data[i:i+4800],flush=True)
+          
+          def evidence(path):
+              emit(path.relative_to(grid.ROOT).as_posix(),path.read_bytes())
+          
+          job='B192-104'
+          folder=vr.CACHE/grid.identity(vr.method())[:16]/job
+          base=grid.receipt(job,grid.version())
+          numeric=sr.path_for(job,sr.method())
+          second=sl.path(job,sl.method())
+          visual=vr.path(job,vr.method())
+          extra=grid.ROOT/'field'
+          os.environ['PYTHONPATH']=str(grid.ROOT)
+          print('Processor',next(line for line in Path('/proc/cpuinfo').read_text().splitlines() if 'model name' in line),flush=True)
+          rows=api.batches(api.products()[0])[job]
+          from tools import visual_sheets, nested_edges
+          import numpy as np
+          from PIL import Image
+          sr.restore(rows,True)
+          raw=command('tools.nested_edges','--id',job)
+          report=json.loads(raw)
+          assert report==nested_edges.replay(job)
+          assert len(report['views'])==8
+          emit('nested.json',raw.encode())
+          print('VERIFIED nested repeat',report['digest'])
+          for view in report['views']:
+              row=next(r for r in grid.read(numeric)['records'] if r['id']==view['id'])
+              assert row['sha256'][view['look']]==view['sha256']
+              z=visual_sheets.grid(row,view['look'])
+              print("VERIFIED",view['id'],view['lines'],view['tested'],view['supported'],len(view['candidates']))
+              for i, hit in enumerate(view['candidates']):
+                  e=np.array(hit['segments'])
+                  x,y=np.maximum(0,np.floor(e.min(axis=(0,1))).astype(int)-24)
+                  right,bottom=np.ceil(e.max(axis=(0,1))).astype(int)+25
+                  pic=Image.fromarray(z[y:bottom,x:right].astype('uint8'))
+                  factor=max(1,min(4,640//max(pic.size)))
+                  buf=io.BytesIO()
+                  pic.resize((pic.width*factor,pic.height*factor),Image.Resampling.NEAREST).save(buf,format="PNG")
+                  emit(f"{view['id']}-{i}-{x}-{y}-{factor}.png",buf.getvalue())
           PY

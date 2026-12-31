@@ -139,6 +139,11 @@ def relief(b):
                 east=[int(np.median(c[c != -32768])) if np.any(c != -32768) else None for c in grid.T])
 
 
+def smooth_pair(a):
+    """Keep the other look out of the smoothing kernel at the join."""
+    return np.hstack([cv.GaussianBlur(half, (5, 5), .95) for half in np.hsplit(a, 2)])
+
+
 @lru_cache(maxsize=6)
 def image(path):
     # The envelope (including the separate lossless gap mask) is checked by tools.survey.
@@ -152,6 +157,7 @@ def image(path):
         a[layers[1] == 0] = np.nan
     if '/visual/' in path:
         a[a < 8] = np.nan
+        return smooth_pair(a)
     return cv.GaussianBlur(a, (5, 5), .95)
 
 

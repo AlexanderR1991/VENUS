@@ -76,6 +76,8 @@ export function reader(data, {t,el,side,lang,repo}) {
     box.open=open;
     const p=(s,cls="")=>box.append(el("p",cls,s));
     box.append(el("summary","",t("Was sieht das Radar?","What does the radar see?")+" · "+title[d.group]));
+    p(t("Magellan sendet einen Radarimpuls schräg auf den Boden. Wo viel davon zur Sonde zurückkommt, wird das Bild hell. Stell dir einen Graben vor. Beim Blick von der anderen Seite kann die gegenüberliegende Flanke hell werden. Auch rauer Boden kann ein starkes Echo liefern.",
+        "Magellan sends a radar pulse obliquely towards the surface. Where more energy returns to the spacecraft, the image looks brighter. Imagine a trough. Viewed from the other side, its opposite wall can light up. Rough ground can also give a strong echo."));
     p(names[d.source]+" · "+r.shape.slice().reverse().map(n=>number(n*.075)).join(" × ")+t(" km im Gesamtbild"," km in the full image"),"meta");
     if(e){
       if(d.source==="field") p(t("Der Querschnitt verläuft durch die Feldmitte. Die vier Seiten sind weiter unten einzeln geprüft.",
@@ -102,6 +104,10 @@ export function reader(data, {t,el,side,lang,repo}) {
         same:t("Dieselbe Seite bleibt in beiden Blicken heller. Ein Wechsel der Bodenrauheit kann diesen Kontrast erzeugen.",
                "The same side stays brighter in both looks. A change in surface roughness can produce this contrast.")
       }[e.relation]);
+      if(r.id==="d69b1071141008e5" && e.relation==="swap"){
+        p(t("Schau auf den hellen Bogen am Rand des Fächers. Im Linksblick ist der Kreis Richtung A heller, im Rechtsblick der Richtung B. Auch im 1:1-Ausschnitt wechselt die helle Seite.",
+            "Look at the bright arc along the fan. In the left look the circle towards A marks brighter ground. In the right look the circle towards B does. The bright side also switches in the native-scale crop."));
+      }
       const tails=e.here.tails;
       p((!e.here.sign?t("Die Stufe trägt nicht über den mittleren Abschnitt.","The step is inconsistent in the central segment."):
           tails.includes(true)?t("Der Kontrast setzt sich in mindestens einem Nachbarabschnitt fort.","The contrast continues in at least one adjacent segment."):
@@ -123,9 +129,14 @@ export function reader(data, {t,el,side,lang,repo}) {
         const cell=el("div");
         cell.append(el("span","meta",labels[i]+" · "+number(s.km)+" km"),
           el("strong","",s.percent==null?"—":s.percent+" %"));
+        const pct=v=>v==null?"—":v+" %";
+        cell.append(el("p","meta",t("Davor ","Before ")+pct(s.before)),
+                    el("p","meta",t("Danach ","After ")+pct(s.after)));
         list.append(cell);
       }
       box.append(list);
+      if(r.id==="7c262083c1af71c7") p(t("Endet das Band an der Ecke? Wir folgen dem Umriss von oben links im Uhrzeigersinn und prüfen jeweils 2,4 km vor und nach jeder Seite. Rechts ist der helle Streifen auf beiden Verlängerungen häufiger als auf der Seite selbst. Unten setzt er sich über die linke Ecke hinaus fort.",
+          "Does the band end at the corner? Starting at the upper left and moving clockwise, we test 2.4 km before and after each side. The right edge shows the bright band less often than either extension. The lower band continues past the left corner."));
       p(t("Die Messlinien sind gerade. Ein gebogener Steg kann aus ihnen herauslaufen. Die Prozentwerte messen Bildkontrast.",
           "The chords are straight. A curved ridge can leave the line. Percentages describe image contrast."),"meta");
     }

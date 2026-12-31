@@ -32,6 +32,19 @@ Die Kategorien für mögliche Fließformen, vulkanische Formen und Bildnähte be
 
 Die Grenzwerte sind Arbeitshypothesen. Acht nahe Kontrollen können räumlich abhängig sein. Der Rang liefert keine Wahrscheinlichkeit für eine Zivilisation. Die Tests enthalten synthetische Stufen, Blickwechsel, verdeckte Daten, eine offene Kontur, eine schräge Kontrollfläche sowie feste Vergleiche außerhalb der drei blauen Markierungen. Eine prospektive Validierung auf neuem Gelände steht aus.
 
+## Den Blick wechseln · V153-018
+
+[Beide Blicke auf dieselbe Stelle öffnen](https://alexanderr1991.github.io/VENUS/aufnahmen.html?sort=echo&image=d69b1071141008e5)
+
+Im Linksblick umschließt ein heller Bogen eine dunkle Fläche. Von seiner Innenseite ziehen schmale, hellere Linien fächerförmig ins Feld. Stell dir vor, du könntest auf der anderen Seite der Landschaft stehen. Welche der beiden Flanken würde dann am meisten vom ausgesandten Signal zurückwerfen?
+
+| Median im Bildprofil | Kreis zu A | Kreis zu B |
+| --- | ---: | ---: |
+| Linksblick | 235 | 120 |
+| Rechtsblick | 80 | 146 |
+
+Die beiden Kreise liegen 1,2 km auseinander. Die Zahlen sind Graustufen im jeweiligen Vorschaubild. Vergleiche innerhalb jeder Zeile, welche Seite heller ist. Die Reihenfolge dreht sich um. Der 1:1-Ausschnitt zeigt den Wechsel ebenfalls. Das passt zu einer geneigten Flanke und einem Wechsel der Blickrichtung. Das Echo kann sich außerdem durch Verschiebung des abgebildeten Reliefs ändern. Wie hoch der Rand ist und ob er zu einem Rücken oder zu einer Senke gehört, bleibt offen. [JPL zeigt einen vergleichbaren Wechsel an einem Graben in Lavinia](https://www.jpl.nasa.gov/images/pia00247-venus-left-and-right-looking-images-of-lavinia-region/).
+
 ## V192-110 im Detail
 
 [Die vier Seiten öffnen](https://alexanderr1991.github.io/VENUS/aufnahmen.html?sort=echo&image=7c262083c1af71c7) · [Eckpunkte und Orientierung](colours.md)

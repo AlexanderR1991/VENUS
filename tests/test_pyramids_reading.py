@@ -24,6 +24,13 @@ class ReadRadar(unittest.TestCase):
         shifted = np.roll(self.local, 40, axis=0)
         self.assertEqual(rr.read_echo(self.local, shifted, self.step, self.origin)['relation'], 'weak')
 
+    def test_pair_boundary(self):
+        pair = np.full((20, 40), 200., dtype="f")
+        pair[:, 20:] = np.nan
+        a, b = np.hsplit(rr.smooth_pair(pair), 2)
+        np.testing.assert_allclose(a, 200., atol=.001)
+        self.assertTrue(np.all(np.isnan(b)))
+
     def test_invalid_is_not_dark(self):
         gap = self.local.copy()
         gap[135:165] = np.nan
@@ -67,6 +74,11 @@ class ReadRadar(unittest.TestCase):
         self.assertEqual(doc['rows']['68c56e152c6399af']['point'], [1010.,231.5])
         self.assertEqual(doc['rows']['7c262083c1af71c7']['box']['fields'], 0)
         self.assertEqual(doc['rows']['27d6549eb82efebe']['source'], 'dots')
+        bow = doc['rows']['d69b1071141008e5']
+        self.assertEqual((bow['echo']['relation'], bow['fine']), ('swap', [-1, 1]))
+        self.assertEqual(bow['echo']['width'], 1.2)
+        self.assertEqual([bow['echo'][s]['profile'][6:11:4] for s in ('here', 'other')],
+                         [[235, 120], [80, 146]])
         # Fixed comparison cases outside the three manually blue subjects.
         self.assertEqual(doc['rows']['96635d1dee262e09']['group'], 'background')
         self.assertEqual(doc['rows']['56ebe929add78935']['box']['reverse'], 0)

@@ -378,6 +378,8 @@ def check_gallery(p, w, lang):
         echo = p.locator(".echo-reading")
         expect(echo.locator(".echo-heights span")).to_have_count(9)
         expect(echo.locator(".echo-edges strong")).to_have_count(4)
+        expect(echo.locator(".echo-edges p")).to_have_count(8)
+        expect(echo.locator(".echo-tile text").filter(has_text="2 km")).to_have_count(1)
         expect(echo.locator(".echo-tile")).to_have_count(1)
         expect(echo.locator(".echo-chart")).to_be_visible()
         assert "sort=echo" in p.locator("#language").get_attribute("href")

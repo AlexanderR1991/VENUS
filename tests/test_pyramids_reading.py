@@ -76,12 +76,8 @@ class ReadRadar(unittest.TestCase):
         self.assertEqual(doc['rows']['7c262083c1af71c7']['near'],
                          [2041,1846,1674,1958,1663,1586,1626,1539,1513])
         self.assertEqual(doc['rows']['bcbb4743750d10fc']['source'], 'span')
-        import json
-        print('DIAGONAL', json.dumps(doc['rows']['bcbb4743750d10fc'], separators=(',',':')))
-        reference = rr.read(rr.OUTPUT)
-        reference['rows']['bcbb4743750d10fc'] = doc['rows']['bcbb4743750d10fc']
-        reference['groups'] = doc['groups']
-        self.assertEqual(doc, reference)
+        self.assertEqual(doc, rr.read(rr.OUTPUT),
+                         'Update radar context with python -m tools.radar_reading --write')
 
     def test_diagonal_and_brightness_shift(self):
         y, x = np.indices((301, 301), dtype='f')-150

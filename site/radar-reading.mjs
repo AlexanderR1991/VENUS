@@ -45,6 +45,9 @@ export function reader(data, {t,el,side,lang,repo}) {
         svg("text",{x:cx,y:cy+.24,"font-size":.68,"text-anchor":"middle",fill:"#fff"},z<0?"A":"B"));
     }
     view.append(axis);
+    view.append(svg("rect",{x:-5.8,y:4.6,width:2.7,height:1.2,rx:.1,fill:"#071019",opacity:.88}),
+      svg("path",{d:"M-5.45 5.34v.2h2v-.2",stroke:"#fff","stroke-width":.07,fill:"none"}),
+      svg("text",{x:-4.45,y:5.2,"font-size":.54,"text-anchor":"middle",fill:"#fff"},"2 km"));
     block.append(view,el("span","meta",side(r)));
     return block;
   }

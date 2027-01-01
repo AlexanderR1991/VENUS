@@ -1,0 +1,349 @@
+{
+  "job": "B245-024",
+  "sources": {
+    "research/review/runs/visual/B245-024-eb38a0bf35b6cd13.json": "063f3e4a3a2d3472b07188adb0cd8d3b7bb7d23090d06ff15a9d7b6c98bafea5",
+    "research/survey/B245-024-second.json": "cd28ba92dc47e8df210ef4da338b128594717a753c5625ec8ba804b25d76696b"
+  },
+  "addedAreaKm2": 0,
+  "views": 16,
+  "bothAlerts": 8,
+  "overlappingAlerts": 3,
+  "records": [
+    {
+      "window": "V245-024",
+      "look": "Left",
+      "code": "b7d40284",
+      "marks": [
+        [
+          1196,
+          550
+        ],
+        [
+          1299,
+          533
+        ]
+      ],
+      "distanceM": 7829.51,
+      "sharedPixels": 0,
+      "statuses": [
+        "alarm",
+        "alarm"
+      ]
+    },
+    {
+      "window": "V245-024",
+      "look": "Right",
+      "code": "e01ef881",
+      "marks": [
+        [
+          1194,
+          565
+        ],
+        [
+          1273,
+          555
+        ]
+      ],
+      "distanceM": 5972.28,
+      "sharedPixels": 0,
+      "statuses": [
+        "alarm",
+        "alarm"
+      ]
+    },
+    {
+      "window": "V245-025",
+      "look": "Left",
+      "code": "d6c34e32",
+      "marks": [
+        [
+          789,
+          49
+        ],
+        [
+          209,
+          397
+        ]
+      ],
+      "distanceM": 50729.28,
+      "sharedPixels": 0,
+      "statuses": [
+        "normal",
+        "normal"
+      ]
+    },
+    {
+      "window": "V245-025",
+      "look": "Right",
+      "code": "231a9993",
+      "marks": [
+        [
+          104,
+          571
+        ],
+        [
+          101,
+          572
+        ]
+      ],
+      "distanceM": 237.17,
+      "sharedPixels": 3968,
+      "statuses": [
+        "alarm",
+        "normal"
+      ]
+    },
+    {
+      "window": "V245-026",
+      "look": "Left",
+      "code": "f7d711e6",
+      "marks": [
+        [
+          669,
+          412
+        ],
+        [
+          1369,
+          636
+        ]
+      ],
+      "distanceM": 55122.5,
+      "sharedPixels": 0,
+      "statuses": [
+        "normal",
+        "alarm"
+      ]
+    },
+    {
+      "window": "V245-026",
+      "look": "Right",
+      "code": "c2b0a4a0",
+      "marks": [
+        [
+          635,
+          275
+        ],
+        [
+          646,
+          268
+        ]
+      ],
+      "distanceM": 977.88,
+      "sharedPixels": 3132,
+      "statuses": [
+        "alarm",
+        "alarm"
+      ]
+    },
+    {
+      "window": "V245-027",
+      "look": "Left",
+      "code": "ee53c2de",
+      "marks": [
+        [
+          1125,
+          357
+        ],
+        [
+          193,
+          362
+        ]
+      ],
+      "distanceM": 69901.01,
+      "sharedPixels": 0,
+      "statuses": [
+        "normal",
+        "normal"
+      ]
+    },
+    {
+      "window": "V245-027",
+      "look": "Right",
+      "code": "edd8577c",
+      "marks": [
+        [
+          189,
+          391
+        ],
+        [
+          184,
+          397
+        ]
+      ],
+      "distanceM": 585.77,
+      "sharedPixels": 3540,
+      "statuses": [
+        "alarm",
+        "alarm"
+      ]
+    },
+    {
+      "window": "V245-028",
+      "look": "Left",
+      "code": "f8ca3b69",
+      "marks": [
+        [
+          646,
+          587
+        ],
+        [
+          659,
+          664
+        ]
+      ],
+      "distanceM": 5856.73,
+      "sharedPixels": 0,
+      "statuses": [
+        "alarm",
+        "alarm"
+      ]
+    },
+    {
+      "window": "V245-028",
+      "look": "Right",
+      "code": "4f29d854",
+      "marks": [
+        [
+          1205,
+          326
+        ],
+        [
+          1205,
+          334
+        ]
+      ],
+      "distanceM": 600.0,
+      "sharedPixels": 3705,
+      "statuses": [
+        "normal",
+        "normal"
+      ]
+    },
+    {
+      "window": "V245-029",
+      "look": "Left",
+      "code": "a556383f",
+      "marks": [
+        [
+          981,
+          490
+        ],
+        [
+          975,
+          314
+        ]
+      ],
+      "distanceM": 13207.67,
+      "sharedPixels": 0,
+      "statuses": [
+        "alarm",
+        "alarm"
+      ]
+    },
+    {
+      "window": "V245-029",
+      "look": "Right",
+      "code": "1ca9a6a3",
+      "marks": [
+        [
+          959,
+          505
+        ],
+        [
+          962,
+          496
+        ]
+      ],
+      "distanceM": 711.51,
+      "sharedPixels": 3472,
+      "statuses": [
+        "alarm",
+        "normal"
+      ]
+    },
+    {
+      "window": "V245-030",
+      "look": "Left",
+      "code": "2a82be84",
+      "marks": [
+        [
+          665,
+          336
+        ],
+        [
+          663,
+          341
+        ]
+      ],
+      "distanceM": 403.89,
+      "sharedPixels": 3780,
+      "statuses": [
+        "alarm",
+        "alarm"
+      ]
+    },
+    {
+      "window": "V245-030",
+      "look": "Right",
+      "code": "221c6a66",
+      "marks": [
+        [
+          678,
+          614
+        ],
+        [
+          852,
+          32
+        ]
+      ],
+      "distanceM": 45559.03,
+      "sharedPixels": 0,
+      "statuses": [
+        "normal",
+        "alarm"
+      ]
+    },
+    {
+      "window": "V245-031",
+      "look": "Left",
+      "code": "7c930054",
+      "marks": [
+        [
+          835,
+          390
+        ],
+        [
+          631,
+          387
+        ]
+      ],
+      "distanceM": 15301.65,
+      "sharedPixels": 0,
+      "statuses": [
+        "alarm",
+        "alarm"
+      ]
+    },
+    {
+      "window": "V245-031",
+      "look": "Right",
+      "code": "7ca9befa",
+      "marks": [
+        [
+          714,
+          397
+        ],
+        [
+          1299,
+          480
+        ]
+      ],
+      "distanceM": 44314.4,
+      "sharedPixels": 0,
+      "statuses": [
+        "normal",
+        "normal"
+      ]
+    }
+  ]
+}

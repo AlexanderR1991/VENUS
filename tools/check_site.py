@@ -148,7 +148,7 @@ if "--live" in sys.argv:
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
                   "water-model.js", "water-native.js", "media/gtdr-v2/manifest.json", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
-                  "radar-lab.html", "radar-lab.css", "radar-lab.mjs", "terrain-model.mjs", "terrain-view.mjs", "terrain-section.mjs", "section-view.mjs",
+                  "radar-lab.html", "radar-lab.css", "radar-lab.mjs", "terrain-model.mjs", "terrain-view.mjs", "terrain-section.mjs", "section-view.mjs", "catalog-terrain.mjs",
                   "media/radar/echo-fields.json",
                   "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
                   "jelitto.css", "jelitto.js", "media/hamburg.svg", "media/jelitto.json",
@@ -278,6 +278,43 @@ def check_gallery(p, w, lang):
     cards.first.locator("img").evaluate("img=>img.decode()")
     cards.first.locator("button").click()
     expect(p.locator("#viewer")).to_be_visible()
+    surface=p.locator("#catalog-surface")
+    if w in (1366, 320, 1280):
+        expect(surface).to_have_attribute("data-image",left["id"],timeout=30000)
+        expect(surface).to_be_visible()
+        expect(p.locator("#frame")).to_be_hidden()
+        expect(p.locator("#view-relief")).to_contain_text("1×")
+        meter=p.locator(".terrain-meter")
+        expect(meter).to_contain_text("52°")
+        surface.press("ArrowRight")
+        surface.press("ArrowUp")
+        expect(meter).to_contain_text("57°")
+        expect(surface).to_have_attribute("data-image",left["id"])
+        bounds=surface.bounding_box()
+        x,y=bounds["x"]+bounds["width"]*.45,bounds["y"]+bounds["height"]*.4
+        p.mouse.move(x,y)
+        p.mouse.down()
+        p.mouse.move(x+36,y+36,steps=4)
+        p.mouse.up()
+        expect(meter).not_to_contain_text("57°")
+        angle=meter.inner_text()
+        p.locator("#view-relief").click()
+        expect(p.locator("#view-relief")).to_contain_text("6×")
+        p.locator("#switch-image button").nth(1).click()
+        expect(surface).to_have_attribute("data-image",right["id"],timeout=30000)
+        expect(meter).to_have_text(angle)
+        expect(p.locator("#view-relief")).to_contain_text("6×")
+        p.locator("#view-reset").click()
+        expect(meter).to_contain_text("52°")
+        p.locator("#view-flat").click()
+        expect(p.locator("#frame img")).to_be_visible()
+        expect(surface).to_be_hidden()
+        p.locator("#view-3d").click()
+        expect(surface).to_have_attribute("data-image",right["id"],timeout=30000)
+        p.locator("#switch-image button").first.click()
+        expect(surface).to_have_attribute("data-image",left["id"],timeout=30000)
+        assert p.locator("#viewer-body").evaluate("e=>e.scrollWidth<=e.clientWidth")
+        print("Catalogue terrain, pointer, keys and opposite look verified",w,lang)
     jpl = p.locator("#viewer .jpl-comparison")
     jpl.locator("summary").click()
     expect(jpl.locator(".jpl-mark")).to_be_visible()
@@ -288,6 +325,7 @@ def check_gallery(p, w, lang):
     net = p.locator("#viewer .net-toggle")
     expect(net).to_have_attribute("aria-pressed","false")
     net.click()
+    expect(surface).to_be_hidden()
     for i, row in ((0,left),(1,right),(0,left)):
         p.locator("#switch-image button").nth(i).click()
         expect(p.locator("#frame img")).to_have_attribute("src",row["image"])
@@ -310,6 +348,7 @@ def check_gallery(p, w, lang):
     if w in (1366, 320, 1280):
         assert p.goto(base+gallery+"?image=c15b9d8bca3f846f&net=1").ok
         expect(p.locator("#frame .net-overlay")).to_be_visible()
+        expect(surface).to_be_hidden()
         assert "net=1" in p.url and "net=1" in p.locator("#language").get_attribute("href")
         expect(p.locator("#viewer .net-result")).to_contain_text("608 × 405")
         net.click()
@@ -333,6 +372,9 @@ def check_gallery(p, w, lang):
         diagonal=next(r for r in rows if r["id"]=="bcbb4743750d10fc")
         assert diagonal["grade"]=="blue" and ratings[diagonal["atlas"]]["automaticGrade"]=="white"
         assert p.goto(base+gallery+"?colour=blue&image="+diagonal["id"]).ok
+        expect(surface).to_have_attribute("data-image",diagonal["id"],timeout=30000)
+        p.locator("#switch-image button").last.click()
+        expect(surface).to_be_hidden()
         expect(p.locator("#frame .distance-label")).to_have_text("≈ 19,5 km" if de else "≈ 19.5 km")
         expect(p.locator("#frame .distance-line circle")).to_have_count(2)
         gyro=p.locator("#frame .radar-gyro")
@@ -381,6 +423,19 @@ def check_gallery(p, w, lang):
         field = next(r for r in rows if r["id"] == "7c262083c1af71c7")
         assert field["grade"] == "blue" and ratings[field["atlas"]]["automaticGrade"] == "green"
         assert p.goto(base+gallery+"?colour=blue&image="+field["id"]).ok
+        expect(surface).to_have_attribute("data-image",field["id"],timeout=30000)
+        # A centre-only zoom would lose the upper-left field and its blue outline.
+        for _ in range(5):
+            p.locator("#view-in").click()
+        expect(p.locator("#view-in")).to_be_disabled()
+        assert surface.evaluate("""canvas=>{
+            const rgba=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data
+            let blue=0
+            for(let i=0;i<rgba.length;i+=4)
+              if(rgba[i+3] && rgba[i+2]>220 && rgba[i+2]-rgba[i]>85 && rgba[i+1]>175) blue++
+            return blue>12
+        }""")
+        p.locator("#switch-image button").last.click()
         crop = p.locator("#frame .metric-crop")
         expect(crop).to_be_visible()
         expect(crop.locator("img")).to_have_attribute("src", field["image"])
@@ -399,6 +454,9 @@ def check_gallery(p, w, lang):
         expect(p.locator("#frame img")).to_have_attribute("src",field["detail"])
         switches.last.click()
         expect(crop).to_be_visible()
+        p.locator("#view-3d").click()
+        expect(surface).to_have_attribute("data-image",field["id"],timeout=30000)
+        expect(crop).to_have_count(0)
         p.keyboard.press("Escape")
     if w in (1366, 320, 1280):
         report = read(Path("site/media/radar/reading.json"))

@@ -40,10 +40,11 @@ import {specials} from "./specials.mjs";
     const [gallery, priorities, progress]=await Promise.all([get("gallery"),get("priorities"),get("scan-progress")]);
     const {rows,batches,scale}=gallery, records=priorities.records;
     // The existing gallery and grades also work without the extra echo report.
-    let reading;
+    let reading, locations;
     try{
       const [module,doc]=await Promise.all([import("./radar-reading.mjs"),get("reading")]);
       reading=module.reader(doc,{t,el,side,lang,repo});
+      locations=doc.rows;
       order.add(new Option(t("Radarkontext","Radar context"),"echo"));
     }catch(error){console.warn("Radar context unavailable",error)}
     const source = new Map(batches.map(b=>[b.job,b.source]));
@@ -153,10 +154,12 @@ import {specials} from "./specials.mjs";
       }});
       return module.mount($("image-label"),t);
     }).catch(error=>console.warn("JPL comparison unavailable",error));
-    let network=initial.get("net")==="1";
+    let terrain, network=initial.get("net")==="1";
     $("frame").dataset.network=network?"1":"0";
     $("frame").addEventListener("networkchange",e=>{
       network=e.detail;
+      $("frame").dataset.network=network?"1":"0";
+      if(network) terrain?.original();
       sync(modal.open ? visible[position]?.id : null);
     });
     function sync(id){
@@ -322,6 +325,7 @@ import {specials} from "./specials.mjs";
       if(r.detail) options.push([opposite ? t("Detailpaar","Detail pair") : t("Ausschnitt","Close-up"),null]);
       const pick=records["visual:"+r.id.slice(0,8)]?.targeted;
       const measure=["quadrilateral","diagonal"].includes(pick?.subject) && pick.sha256.startsWith(r.id);
+      terrain?.begin(r,network,locations?.[r.id]?.point);
       if(measure) options.push([t("Maße","Lengths"),null]);
       controls.replaceChildren();
       function describe(r){
@@ -396,6 +400,9 @@ import {specials} from "./specials.mjs";
       function mode(i){
         const chosen=options[i][1];
         describe(chosen||r);
+        const target=chosen && records["visual:"+chosen.id.slice(0,8)]?.targeted;
+        terrain?.show(chosen,chosen && target?.sha256?.startsWith(chosen.id) ? target : null,
+                      chosen && special(chosen),()=>mode(0));
         const paired=!chosen && opposite && !(measure && i===options.length-1);
         const fromWest=(chosen||r).side==="Left";
         gyroCaption.textContent=t("Der weiße Punkt zeigt den Bildort, Gold den Äquator. ","The white dot marks the site, the gold line the equator. ")+
@@ -439,7 +446,7 @@ import {specials} from "./specials.mjs";
         controls.append(btn);
       });
       controls.hidden=options.length<2;
-      mode(measure && !network ? options.length-1 : 0);
+      mode(measure && !terrain && !network ? options.length-1 : 0);
       sync(r.id);
       if(!modal.open) modal.showModal();
       $("viewer-body").scrollTop=0;
@@ -453,6 +460,7 @@ import {specials} from "./specials.mjs";
       inspect(visible[position+(event.key==="ArrowLeft"?-1:1)]);
     });
     modal.addEventListener("close",()=>{
+      terrain?.close();
       sync();
       cards.get(visible[position]?.id)?.querySelector("button")?.focus({preventScroll:true});
       cards.get(visible[position]?.id)?.scrollIntoView({block:"nearest"});
@@ -490,7 +498,12 @@ import {specials} from "./specials.mjs";
     $("filters").hidden=$("result-head").hidden=false;
     $("state").hidden=true;
     if(jump) secondLook.scrollIntoView();
-    if(initial.has("image"))inspect(visible.find(r=>r.id===initial.get("image")));
+    try{
+      const {catalogTerrain}=await import("./catalog-terrain.mjs");
+      terrain=catalogTerrain(modal,{el,t});
+      if(modal.open) inspect(visible[position]);
+    }catch(error){console.warn("3D controls unavailable",error)}
+    if(initial.has("image") && !modal.open)inspect(visible.find(r=>r.id===initial.get("image")));
   } catch(error) {
     console.error(error);
     secondLook.hidden=true;

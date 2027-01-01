@@ -148,7 +148,7 @@ if "--live" in sys.argv:
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
                   "water-model.js", "water-native.js", "media/gtdr-v2/manifest.json", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
-                  "radar-lab.html", "radar-lab.css", "radar-lab.mjs", "terrain-model.mjs", "terrain-view.mjs",
+                  "radar-lab.html", "radar-lab.css", "radar-lab.mjs", "terrain-model.mjs", "terrain-view.mjs", "terrain-section.mjs", "section-view.mjs",
                   "media/radar/echo-fields.json",
                   "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
                   "jelitto.css", "jelitto.js", "media/hamburg.svg", "media/jelitto.json",

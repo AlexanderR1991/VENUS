@@ -1,8 +1,11 @@
 import {clamp, fetchOK, radar, topography} from './terrain-model.mjs';
-import {mesh, paint, profile} from './terrain-view.mjs';
+import {mesh, paint, profile} from './terrain-view.mjs?v=cuts1';
+import {ovda, preset} from './terrain-section.mjs';
+import {renderCut} from './section-view.mjs';
 
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
+const jumpToCut=location.hash==='#section';
 const en=query.get('lang')==='en', lang=en?'en':'de';
 const t=(a,b)=>en?b:a;
 const fmt=(n,d=0)=>n.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -25,8 +28,14 @@ let quick=false;
 const canvasMessage=t('Bild oder Höhendaten fehlen. Andere Aufnahme wählen.','Image or elevation unavailable. Choose a different view.');
 
 function refreshProfile(){
+  const cross=!!data.cross;
+  $('whole').setAttribute('aria-pressed',String(!cross));
+  $('across').setAttribute('aria-pressed',String(cross));
+  $('longProfile').hidden=cross;
+  $('crossProfile').hidden=!cross;
+  data.transect=null;
+  const span=cross?renderCut(data,current,other,boxes.get(current.window).sharedPixels>0,t,fmt,metres):profile(chart,data,fmt);
   const {model:m,cursor,cut}=data;
-  const span=profile(chart,data,fmt);
   $('value').textContent=metres(m.height(cursor,cut));
   $('distance').textContent=fmt(cursor*m.width,1)+t(' km von Westen · ',' km from west · ')+fmt(cut*m.depth,1)+t(' km von Norden',' km from north');
   $('spread').textContent=span?t('Profil ','Profile ')+metres(span[0])+' – '+metres(span[1]):t('Profil fehlt','Profile unavailable');
@@ -62,9 +71,13 @@ function present(){
     info.transfer+=' '+t('Gleich ','Similar ')+(s.split('+').length-1)+' · '+t('Umgekehrt ','Reversed ')+(s.split('-').length-1);
   }
   $('interpretation').textContent=info[mode]+(other&&!joint?t(' Nur lokaler Gegenblick belegt.',' Only a local comparison is documented.'):'');
-  const search='?lang='+lang+'&image='+current.id+(mode==='transfer'?'&mode=transfer':'');
-  if(location.search!==search) history.replaceState(null,'',search);
-  $('language').href=search.replace('lang='+lang,'lang='+(en?'de':'en'));
+  const sectionState=data.cross?'&section=1'+
+    ['u','v','bearing','length','shift'].map(key=>'&'+key+'='+data.cross[key]).join(''):
+    current.window===ovda?'&section=0':'';
+  const search='?lang='+lang+'&image='+current.id+(mode==='transfer'?'&mode=transfer':'')+sectionState;
+  const anchor=data.cross?'#section':'';
+  if(location.search+location.hash!==search+anchor) history.replaceState(null,'',search+anchor);
+  $('language').href=search.replace('lang='+lang,'lang='+(en?'de':'en'))+anchor;
   $('heightScale').textContent=camera.ex===1?t('1× Originalmaß','1× true scale'):t('Höhen × ','Height × ')+camera.ex;
   if(data.foot)$('heightScale').textContent+=' · Ø '+data.foot+' km';
   $('ex').value=camera.ex;$('factor').textContent=camera.ex+'×';
@@ -86,6 +99,7 @@ function present(){
 
 function lesson(){
   const cues={
+    'V151-240':[t('Ist das eine Canyonwand?','Is this a canyon wall?'),t('Unter den hellen Rippen tritt im Gegenblick ein dunkler Streifen hervor. Der voreingestellte Schnitt führt quer zum Band von Nordwest nach Südost. Die Höhen steigen regional an. Ob die Spur eine eigene Sohle zwischen zwei Hängen hat, bleibt offen.','A dark strip appears below the bright ribs in the opposite look. The default section crosses the band from northwest to southeast. The regional elevation rises. Whether a distinct floor lies between two slopes remains unresolved.')],
     'PIA00149':[t('Wie hoch ist das dunkle Dreieck?','How tall is the dark triangle?'),t('Verfolge das Gefälle von West nach Ost. Der Höhenmesser erfasst den Gebirgszug. Für das kleine Dreieck reicht seine Auflösung nicht. Hier fehlt auch der Gegenblick.','Follow the west to east descent. The altimeter resolves the mountain range. It cannot resolve the small triangle. An opposite look is also missing.')],
     'LADA-7':[t('Ein helles Band auf flachem Gelände','A bright ribbon on low relief'),t('Wechsle von Radar zu Höhe. Der helle Strom zieht durch einen Ausschnitt mit nur 80 m Höhenunterschied im Raster. Rauheit oder Material könnten zu seinem Kontrast beitragen. Kleine Stufen bleiben offen.','Switch from radar to elevation. The bright flow crosses a frame with just 80 m of gridded relief. Roughness or material could contribute to its contrast. Small steps remain unresolved.')],
     'V187-302':[t('Was ändert die Überhöhung?','What does exaggeration change?'),t('Schalte auf 1×. Die gemessene Höhenspanne bleibt gleich. Nur die Darstellung des Hangs ändert sich. Vergleiche den Maßstab mit LADA-7.','Select 1×. The measured span stays the same. Only the displayed slope changes. Compare this scale with LADA-7.')],
@@ -126,6 +140,20 @@ async function select(row,keep=false){
     data={model,texture,geometry:retained?previous.geometry:mesh(model),transfer,
       camera:retained?previous.camera:defaults(),mode:retained?previous.mode:'mix',
       cursor:retained?previous.cursor:.5,cut:retained?previous.cut:.5,foot:+$('foot').value,section:$('line').checked};
+    const first=token===1, requested=first?query.get('section'):null;
+    const startCut=requested==='1' || (row.window===ovda && requested!=='0');
+    if(retained) data.cross=previous.cross;
+    else if(startCut){
+      const c=data.cross=preset(row);
+      if(first && requested==='1'){
+        for(const [key,min,max] of [['u',0,1],['v',0,1],['bearing',0,180],['length',20,40],['shift',-10,10]]){
+          const value=query.get(key), n=Number(value);
+          if(value!==null && value.trim() && Number.isFinite(n) && n>=min && n<=max &&
+             (key!=='length'||[20,40].includes(n)) && (key!=='bearing'||Number.isInteger(n)) &&
+             (key!=='shift'||Number.isInteger(2*n))) c[key]=n;
+        }
+      }
+    }
     if(!retained && row.window==='V187-302')data.camera.ex=3;
     if(token===1 && query.get('mode')==='transfer' && transfer)data.mode='transfer';
     if(!retained && row.window==='V187-301' && transfer){
@@ -137,6 +165,7 @@ async function select(row,keep=false){
     lesson();present();
     $('status').hidden=true;
     view.dataset.image=row.id;
+    if(first && jumpToCut) $('section').scrollIntoView();
   }catch(error){
     if(token===request){$('status').textContent=canvasMessage;console.error(error);}
   }
@@ -144,7 +173,11 @@ async function select(row,keep=false){
 
 function move(u,v){
   data.cursor=clamp(u,0,1);data.cut=clamp(v,0,1);
-  data.section=$('line').checked=true; refreshProfile();schedule();
+  data.section=$('line').checked=true;
+  if(data.cross){
+    Object.assign(data.cross,{u:+data.cursor.toFixed(6),v:+data.cut.toFixed(6),shift:0});
+    present();
+  }else{refreshProfile();schedule();}
 }
 function rotate(dx,dy){
   data.camera.yaw+=dx;
@@ -159,7 +192,27 @@ $('spin').onclick=()=>{if(data)orbit(!spin);};
 $('ex').oninput=()=>{if(data){data.camera.ex=+$('ex').value;present();}};
 $('true').onclick=()=>{if(data){$('ex').value=1;$('ex').oninput();}};
 $('foot').onchange=()=>{if(data){data.foot=+$('foot').value;present();}};
-$('line').onchange=()=>{if(data){data.section=$('line').checked;schedule();}};
+$('line').onchange=()=>{if(data){data.section=$('line').checked;refreshProfile();schedule();}};
+$('whole').onclick=()=>{if(data){data.cross=null;present();}};
+function startSection(reset){
+  if(!data || (!reset && data.cross))return;
+  data.cross=preset(current);
+  if(!reset && (data.cursor!==.5 || data.cut!==.5))Object.assign(data.cross,{u:data.cursor,v:data.cut});
+  data.section=$('line').checked=true;
+  present();
+}
+$('across').onclick=()=>startSection(false);
+$('recenter').onclick=()=>startSection(true);
+for(const [id,key] of [['bearing','bearing'],['shift','shift'],['spanKm','length']]){
+  $(id).oninput=()=>{if(data?.cross){data.cross[key]=+$(id).value;present();}};
+}
+for(const img of document.querySelectorAll('.mapFrame img')){
+  img.onclick=e=>{
+    if(!data?.cross)return;
+    const rect=img.getBoundingClientRect();
+    move((e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height);
+  };
+}
 $('cut').oninput=$('cursor').oninput=()=>{if(data)move(+$('cursor').value/1000,+$('cut').value/1000);};
 chart.onclick=e=>{if(data)move((e.offsetX-10)/(chart.clientWidth-20),data.cut);};
 $('peer').onclick=()=>{if(data&&other)select(other,true);};

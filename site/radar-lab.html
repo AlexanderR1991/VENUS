@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VENUS · 3D-Radarlabor</title>
   <link rel="icon" href="media/globe.webp">
-  <link rel="stylesheet" href="radar-lab.css">
-  <script type="module" src="radar-lab.mjs"></script>
+  <link rel="stylesheet" href="radar-lab.css?v=cuts1">
+  <script type="module" src="radar-lab.mjs?v=cuts1"></script>
 </head>
 <body>
   <header><a id="home" href="./#radar">VENUS</a><span data-en="Radar lab / 3D">Radarlabor / 3D</span><a id="gallery" href="aufnahmen.html" data-en="Images ↗">Aufnahmen ↗</a><a id="language" href="?lang=en">EN</a></header>
@@ -16,7 +16,7 @@
       <label class="picker"><span data-en="Choose an image">Aufnahme wählen</span><select id="views" disabled></select></label>
     </div>
     <div id="examples" class="examples">
-      <button data-place="PIA00149">Maxwell Montes</button><button data-place="LADA-7">LADA-7</button><button data-place="V187-302" data-en="Steep relief">Steilhang</button><button data-place="V187-301" data-en="Reversing contrast">Kontrastwechsel</button><button data-place="A09">A09</button>
+      <button data-place="V151-240" data-en="Ovda · Canyon wall?">Ovda · Canyonwand?</button><button data-place="PIA00149">Maxwell Montes</button><button data-place="LADA-7">LADA-7</button><button data-place="V187-302" data-en="Steep relief">Steilhang</button><button data-place="V187-301" data-en="Reversing contrast">Kontrastwechsel</button><button data-place="A09">A09</button>
     </div>
     <div class="workspace">
       <section class="viewer">
@@ -45,12 +45,41 @@
         <dl><div><dt data-en="Map extent">Kartenausschnitt</dt><dd id="extent"></dd></div><div><dt data-en="GTDR range">Höhenbereich</dt><dd id="range"></dd></div><div><dt data-en="Vertical span">Höhenspanne</dt><dd id="relief"></dd></div></dl>
       </aside>
     </div>
-    <section class="profile">
-      <div class="profileTop"><h2 data-en="West–east profile">Profil von West nach Ost</h2><label><input id="line" type="checkbox" checked> <span data-en="Show section">Schnitt anzeigen</span></label></div>
+    <section class="profile" id="section">
+      <div class="profileTop"><div class="group" id="profileMode">
+        <button id="whole" aria-pressed="true" data-en="West–east profile">Profil West–Ost</button>
+        <button id="across" aria-pressed="false" data-en="Cross section A–B">Querschnitt A–B</button>
+      </div><label><input id="line" type="checkbox" checked> <span data-en="Show section">Schnitt anzeigen</span></label></div>
       <div class="readout"><strong id="value"></strong><span id="distance"></span><span id="spread"></span></div>
+      <div id="longProfile">
       <canvas id="chart" aria-label="Profil"></canvas>
       <div class="sliders"><label><span data-en="North → south">Nord → Süd</span><input id="cut" type="range" min="0" max="1000" value="500"></label><label><span data-en="West → east (km)">West → Ost (km)</span><input id="cursor" type="range" min="0" max="1000" value="500"></label></div>
       <p data-en="The chart rescales vertically. Heights in metres relative to the 6,051 km reference radius. The line interpolates between grid samples.">Die Kurve passt ihre Höhe dem Profil an. Höhen in Metern relativ zum Bezugsradius von 6.051 km. Zwischen den Rasterwerten wird interpoliert.</p>
+      </div>
+      <div id="crossProfile" hidden>
+        <div class="sectionControls">
+          <label><span data-en="Bearing from north">Richtung ab Nord</span> <output id="deg"></output><input id="bearing" type="range" min="0" max="180" step="1" value="90"></label>
+          <label><span data-en="Parallel offset">Parallel verschieben</span> <output id="offset"></output><input id="shift" type="range" min="-10" max="10" step=".5" value="0"></label>
+          <label><span data-en="Length">Länge</span><select id="spanKm"><option value="20">20 km</option><option value="40">40 km</option></select></label>
+          <button id="recenter" data-en="Reset section">Schnitt zurücksetzen</button>
+        </div>
+        <div id="compareMaps">
+          <figure><figcaption id="labelLeft" data-en="Radar from west →">Radar aus Westen →</figcaption><div class="mapFrame"><img id="mapLeft" alt="" draggable="false"><svg aria-hidden="true"></svg></div></figure>
+          <figure><figcaption id="labelRight" data-en="← Radar from east">← Radar aus Osten</figcaption><div class="mapFrame"><img id="mapRight" alt="" draggable="false"><svg aria-hidden="true"></svg></div></figure>
+        </div>
+        <p id="pairNote"></p>
+        <div class="sectionResult">
+          <div>
+            <div class="traceKey"><span data-en="A–B · GTDR elevation">A–B · GTDR-Höhe</span><span data-en="Offsets ±5 and ±10 km">Versatz ±5 und ±10 km</span></div>
+            <canvas id="crossPlot" role="img"></canvas>
+          </div>
+          <div aria-live="polite">
+            <small id="delta"></small><h2 id="landform"></h2>
+            <p id="consistency"></p><p id="limit" data-en="The altimeter sampled areas about 10–30 km across. Narrow troughs and individual ribs may remain unresolved.">Eine Höhenmessung erfasst etwa 10–30 km im Durchmesser. Schmale Rinnen und einzelne Rippen können darin verschwinden.</p>
+          </div>
+        </div>
+        <p data-en="North up on both maps. Select a point to move the section. The height axis adapts to the profiles. Heights are interpolated in metres relative to the 6,051 km reference radius. Parallel profiles share measurements.">Auf beiden Karten ist Norden oben. Ein Klick versetzt den Schnitt. Die Höhenachse passt sich an die Profile an. Höhen in Metern relativ zum Bezugsradius von 6.051 km, zwischen Rasterpunkten interpoliert. Die Parallelschnitte teilen Messwerte.</p>
+      </div>
     </section>
     <section class="reading">
       <div><small data-en="How to read this view">So liest du das Bild</small><h2 id="lesson"></h2><p id="guide"></p></div>

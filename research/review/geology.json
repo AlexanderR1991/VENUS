@@ -3030,5 +3030,135 @@
       "en": "Trace the cross lines beyond the bundle and compare their spacing on both sides."
     },
     "input": "56d33c4ddb00a622b135d22eaba1b1b6f036a78016f0a53164bdef87001fe86b"
+  },
+  "visual:b7d40284": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Die feine Spur quert mehrere steile Bänder. Auf dem 32,9 km langen Prüfweg wechselt der Kontrast im Gegenblick das Vorzeichen. Mit dem Versatz aus Außenfeldern erscheint die Spur wieder hell. Ein schmaler Bruch ist plausibel.",
+      "en": "The fine trace crosses several steep bands. Contrast along the 32.9 km test path changes sign in the other look. Applying the offset from surrounding patches restores a bright trace. A narrow fracture is plausible."
+    },
+    "test": {
+      "de": "Den Versatz an weiteren Außenfeldern vorhersagen und die Querungen einzeln prüfen.",
+      "en": "Predict the offset from additional external patches and test the crossings separately."
+    },
+    "input": "ea840eb95bdec557f1a71952429ab104c24cab45ea160533133bfe90369a88df"
+  },
+  "visual:e01ef881": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Der Bogen zieht über helle Rippen hinweg und nähert sich rechts einem steilen Strich. Die flache Strecke ist nach Lagekorrektur gut erkennbar. Ob sie in die steile Linie mündet, bleibt offen.",
+      "en": "The arc crosses bright ridges and approaches a steep line on the right. Alignment recovers its shallow section. Whether it joins the steep line remains unclear."
+    },
+    "test": {
+      "de": "Den steilen Teil separat verfolgen und beide Endpunkte nach lokaler Lagekorrektur vergleichen.",
+      "en": "Trace the steep segment separately and compare both endpoints after local alignment."
+    },
+    "input": "b7308007ee134decf8375d1928f4b7c07ce7a51395301f67f1fa2fa50bf9c4ef"
+  },
+  "visual:231a9993": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Zwei feine Linien rücken im Bündel so eng zusammen, dass sie sich scheinbar kreuzen. Der untere Arm ist im anderen Blick schwach. Benachbarte Brüche erklären die Form.",
+      "en": "Two fine lines converge within a bundle and appear to cross. The lower arm is weak in the other look. Adjacent fractures fit the pattern."
+    },
+    "test": {
+      "de": "Vier getrennte Arme über den engsten Punkt hinaus verfolgen.",
+      "en": "Trace four separate arms past the narrowest point."
+    },
+    "input": "6b42298f0300b005550b795fb763467527188d0052e5a5504f35e196e8823580"
+  },
+  "visual:c2b0a4a0": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die schräge Linie quert eine gewellte Rippe. Beide Blickrichtungen zeigen am Übergang einen kurzen Parallelzug. Ein gespaltenes Bruchband passt dazu.",
+      "en": "The oblique line crosses a sinuous ridge. Both looks show a short parallel trace at the crossing, consistent with a split fracture zone."
+    },
+    "test": {
+      "de": "Drei Querschnitte vor und hinter der Rippe auf zwei getrennte Spitzen prüfen.",
+      "en": "Test three cross sections on either side of the ridge for two separate peaks."
+    },
+    "input": "0df1ca9fe19e3550fbf674dde67809672f08b9108fe9dc8e0a8b5730918252d8"
+  },
+  "visual:edd8577c": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Vom scheinbaren X bleibt im Gegenbild vor allem die obere Gabel. Unten biegt ein Ast seitlich ab. Verzweigte Risse können diese Form erzeugen.",
+      "en": "The upper fork of the apparent X persists in the opposite look. A lower branch curves away. Branching fractures could create this shape."
+    },
+    "test": {
+      "de": "Die Ansätze beider Diagonalen bis zum Mittelstück getrennt kartieren.",
+      "en": "Map both diagonal approaches separately up to the central segment."
+    },
+    "input": "032e31019bf4a020efed08c49dd4ce4946bd8fd91e10b0d79023719baf15f30d"
+  },
+  "visual:f8ca3b69": {
+    "geology": "against",
+    "place": "against",
+    "geo": {
+      "de": "Der schräg begrenzte Streifen ist nur im Linksblick stark gesprenkelt. Die Helligkeitssprünge bleiben im Gegenblick auf dem Niveau der Umgebung. Eine Störung der Aufnahme ist plausibel.",
+      "en": "Only the left look shows strong speckling in the oblique strip. In the opposite look brightness jumps are comparable to the surroundings. An imaging artifact is plausible."
+    },
+    "test": {
+      "de": "Den Rand mit den Grenzen der ursprünglichen Radarstreifen vergleichen.",
+      "en": "Compare the edge with the original radar swath boundaries."
+    },
+    "input": "c304d1024c152d0b2d4f9a85ab7a91c06f6aeb6d8e544ead45dbf2dcb122b253"
+  },
+  "visual:a556383f": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Zwei gebogene Arme bilden ein Y. Der dünne Strich innen ist im Gegenblick unterbrochen. Weitere gekrümmte Züge im Umfeld sprechen für ein Bruchsystem.",
+      "en": "Two curved arms form a Y. The thin inner line breaks up in the other look. Nearby curved traces suggest a fracture system."
+    },
+    "test": {
+      "de": "Abstand und Fortsetzung des inneren Strichs in beiden Blicken vergleichen.",
+      "en": "Compare the spacing and continuation of the inner line in both looks."
+    },
+    "input": "f505d2dca6bba674eb172ddff0ec34de9045fcf831646d671f20331e21c1ca6e"
+  },
+  "visual:1ca9a6a3": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der helle Stamm gabelt sich in beiden Aufnahmen. Ein schwächerer Ast läuft links neben dem Stamm. Ein aufgespaltenes Bruchband passt zum Verlauf.",
+      "en": "The bright stem forks in both images. A fainter branch runs alongside the stem on the left. A split fracture zone fits the geometry."
+    },
+    "test": {
+      "de": "Beide Nebenäste nach Süden bis zu einer möglichen zweiten Verbindung verfolgen.",
+      "en": "Follow both side branches south to look for a second connection."
+    },
+    "input": "69836292f02bd14bb7baf7480db3c0bfb894a3ad15b18744d6a9bb3ce41846c4"
+  },
+  "visual:2a82be84": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der längere V-Arm setzt sich in fleckigem Gelände fort. Der kurze Arm verblasst im Gegenblick. Mehrere versetzte Bruchspuren erklären den Knick.",
+      "en": "The long arm of the V continues into mottled terrain. The short arm fades in the other look. Offset fracture traces could explain the bend."
+    },
+    "test": {
+      "de": "Die Abstände beider Ansätze zum langen Zug in den Originalrastern messen.",
+      "en": "Measure the distances of both branches to the long trace in the original grids."
+    },
+    "input": "326a73e089ddf7089224cf9fefe4b104bd36d8189bf8229eafbfee65733b8abf"
+  },
+  "visual:7c930054": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Der Querzug zerfällt am steilen Band in helle Punkte. Eine kurze natürliche Verzweigung ist möglich. Der dunkle Keil weiter rechts ist eine Datenlücke.",
+      "en": "The transverse trace breaks into bright dots at the steep band. A short natural branch is possible. The dark wedge farther right is a data gap."
+    },
+    "test": {
+      "de": "Die Verbindung mit parallelen Kontrollwegen innerhalb der gemeinsamen Abdeckung vergleichen.",
+      "en": "Compare the connection with parallel paths within the shared coverage."
+    },
+    "input": "83d20065b94197ace497c8d5451067f93cdba6a79d42b02c96d3a1df33b97856"
   }
 }

@@ -1,0 +1,10 @@
+{
+  "id": "140-crossing-024",
+  "window": "V245-024",
+  "channel": "texture",
+  "source": "research/review/runs/B245-024-3361b4008074b2fa.json",
+  "control": "research/survey/B245-024-arc.json",
+  "note": "Über 420 Spalten liegt die feine Querlinie links im Mittel 3,82 Grauwerte über ihren Flanken, rechts am festen Ort 2,64 darunter. Nach dem aus 14 Außenfeldern geschätzten Versatz von −18 und +12 Pixeln liegt sie rechts 5,68 darüber. Alle sieben Abschnitte haben dann positiven Kontrast.",
+  "limit": "Beide Bilder waren vor der Wahl des Prüfwegs bekannt. Acht von 14 Außenfeldern stützen den Versatz innerhalb von drei Pixeln je Achse. Die 32,9 km beschreiben einen Kartenweg. Form, Höhe und Ursprung der Spur bleiben offen.",
+  "nextTest": "Den Versatz mit weiteren, vorher festgelegten Außenfeldern vorhersagen und die Biegung am östlichen Ende getrennt prüfen."
+}

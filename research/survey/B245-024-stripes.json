@@ -1,0 +1,153 @@
+{
+  "job": "B245-024",
+  "postHoc": true,
+  "addedAreaKm2": 0,
+  "source": "44e3288d8fddfafc28c20a101d9d41fd6799c47690883dc38814b1cae1997130",
+  "secondReading": "c5b9225fdd004aa53ca113b6d902cfe449370d304b5489f2bbbf8a66802091a0",
+  "markLook": "Left",
+  "size": 65,
+  "offsetsX": [
+    -96,
+    0,
+    96
+  ],
+  "units": "DN",
+  "records": [
+    {
+      "window": "V245-026",
+      "code": "f7d711e6",
+      "centre": [
+        1369,
+        636
+      ],
+      "looks": {
+        "Left": {
+          "source": "f7d711e60cba707dc064b4491e43261c29ae89275c73c1356bf1fcb9d923d092",
+          "missingPixels": 10,
+          "fullViewStrips": {
+            "tested": 2278,
+            "count": 0,
+            "examples": []
+          },
+          "patches": [
+            {
+              "valid": 4225,
+              "pairsPerAxis": 4160,
+              "meanAbsDx": 3.894,
+              "meanAbsDy": 5.665
+            },
+            {
+              "valid": 4225,
+              "pairsPerAxis": 4160,
+              "meanAbsDx": 6.741,
+              "meanAbsDy": 9.545
+            },
+            {
+              "valid": 4225,
+              "pairsPerAxis": 4160,
+              "meanAbsDx": 4.276,
+              "meanAbsDy": 5.953
+            }
+          ]
+        },
+        "Right": {
+          "source": "c2b0a4a0cb9fd2979a41c01b101140124e84f43fe71c5b83200bb7cac966a0d5",
+          "missingPixels": 0,
+          "fullViewStrips": {
+            "tested": 2278,
+            "count": 0,
+            "examples": []
+          },
+          "patches": [
+            {
+              "valid": 4225,
+              "pairsPerAxis": 4160,
+              "meanAbsDx": 3.787,
+              "meanAbsDy": 5.711
+            },
+            {
+              "valid": 4225,
+              "pairsPerAxis": 4160,
+              "meanAbsDx": 3.567,
+              "meanAbsDy": 5.584
+            },
+            {
+              "valid": 4225,
+              "pairsPerAxis": 4160,
+              "meanAbsDx": 4.364,
+              "meanAbsDy": 6.309
+            }
+          ]
+        }
+      }
+    },
+    {
+      "window": "V245-028",
+      "code": "f8ca3b69",
+      "centre": [
+        659,
+        664
+      ],
+      "looks": {
+        "Left": {
+          "source": "f8ca3b69f751fc2b0757096b86363bef6b6621f253946240a9c8fb2d60e44492",
+          "missingPixels": 0,
+          "fullViewStrips": {
+            "tested": 2278,
+            "count": 0,
+            "examples": []
+          },
+          "patches": [
+            {
+              "valid": 4225,
+              "pairsPerAxis": 4160,
+              "meanAbsDx": 3.553,
+              "meanAbsDy": 5.251
+            },
+            {
+              "valid": 4225,
+              "pairsPerAxis": 4160,
+              "meanAbsDx": 10.046,
+              "meanAbsDy": 14.837
+            },
+            {
+              "valid": 4225,
+              "pairsPerAxis": 4160,
+              "meanAbsDx": 3.41,
+              "meanAbsDy": 5.211
+            }
+          ]
+        },
+        "Right": {
+          "source": "4f29d8546f0affed47683d85267ea9f4189e5bdb5940e0ad9b43436d1ca89853",
+          "missingPixels": 0,
+          "fullViewStrips": {
+            "tested": 2278,
+            "count": 0,
+            "examples": []
+          },
+          "patches": [
+            {
+              "valid": 4225,
+              "pairsPerAxis": 4160,
+              "meanAbsDx": 3.662,
+              "meanAbsDy": 5.864
+            },
+            {
+              "valid": 4225,
+              "pairsPerAxis": 4160,
+              "meanAbsDx": 3.586,
+              "meanAbsDy": 5.704
+            },
+            {
+              "valid": 4225,
+              "pairsPerAxis": 4160,
+              "meanAbsDx": 3.664,
+              "meanAbsDy": 5.547
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

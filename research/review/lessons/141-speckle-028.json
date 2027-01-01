@@ -1,0 +1,10 @@
+{
+  "id": "141-speckle-028",
+  "window": "V245-028",
+  "channel": "texture",
+  "source": "research/review/runs/B245-024-3361b4008074b2fa.json",
+  "control": "research/survey/B245-024-stripes.json",
+  "note": "Im schrägen Sprenkelstreifen bei (659, 664) springen benachbarte Spalten links im Mittel um 10,05 Grauwerte, in den Seitenfeldern um 3,55 und 3,41. Rechts bleiben alle drei Werte unter 3,7. Die Prüfung langer Zeilen und Spalten meldet den lokalen Streifen nicht. V245-026 zeigt ein ähnliches Muster.",
+  "limit": "Die 65 × 65 Pixel großen Felder sind vollständig belegt. Ein lokaler Kontrastwechsel in einer Blickrichtung reicht für die Diagnose einer Aufnahmestörung allein nicht aus.",
+  "nextTest": "Die beiden schrägen Grenzen mit den ursprünglichen Radarbahnen und zurückgehaltenen Streifen anderer Bilder vergleichen."
+}

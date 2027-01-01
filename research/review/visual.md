@@ -216,3 +216,9 @@ Die [beiden anonymen Lesungen](../survey/B151-240-readings.json) empfehlen elf d
 Folge den [dunklen Punkten in V062-021](https://alexanderr1991.github.io/VENUS/?punkt=visual%3A79cb8111&view=1&layers=visual#radar) von unten nach oben. Die [zweite Markierung](../survey/B062-016/79cb8111.svg) liegt 24 Zeilen höher und eine Spalte weiter links. Die Spur wechselt ihre Breite und quert Flächen verschiedener Helligkeit. Im [Vergleich von fünf Streifen](../survey/B062-016.md) zeigt der mittlere über die ganze Bildhöhe stärkere Helligkeitssprünge. Wie ließe sich mit einer anderen Radarbahn eine Bildnaht von einer ortsfesten Spur unterscheiden?
 
 Das [Bildregister](visual.json) umfasst bis einschließlich B062-016 insgesamt 380 Fenster mit 550 Ansichten, 318 lokalen Vergleichen und 3.852 vollständigen Texturfeldern. Die 216 Hinweise verteilen sich auf 182 Fenster.
+
+## B245-024 · Dieselbe Linie an verschiedenen Bildpunkten
+
+Verfolge im [Bildpaar](../../site/media/radar/visual/b7d40284-eb38a0bf35b6cd13.svg) den feinen Faden unterhalb der Mitte. Wo kreuzt er die kräftigeren Bänder? Am festen Ort kehrt sich der Kontrast um. Mit einem Versatz aus 14 umliegenden Feldern ist die Spur wieder heller als ihre Flanken. Der [Vergleich über 32,9 km](../survey/B245-024.md) zeigt beide Ergebnisse und vier Kontrollwege. Beim [körnigen Streifen](../../site/media/radar/visual/f8ca3b69-eb38a0bf35b6cd13.svg) fehlt die starke Körnung im Gegenblick.
+
+Bis einschließlich B245-024 umfasst das [Bildregister](visual.json) 388 Fenster mit 566 Ansichten, 334 lokalen Vergleichen und 3.976 vollständigen Texturfeldern. Die 226 Hinweise verteilen sich auf 190 Fenster.

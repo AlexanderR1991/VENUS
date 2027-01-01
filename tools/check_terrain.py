@@ -45,3 +45,35 @@ def verify(p, base, width, english):
     expect(p.locator('#value')).to_have_text('Data gap' if english else 'Messlücke')
     assert p.evaluate('document.documentElement.scrollWidth') <= width
     print('RADAR LAB', width, locale, '3D, profile, height range, opposite look and gap verified')
+
+    # Same map location for both looks. The independent right-look mark is elsewhere.
+    p.locator('[data-place="V151-240"]').click()
+    expect(view).to_have_attribute('data-image', '483ac63a32a680c4', timeout=30000)
+    expect(p.locator('#crossProfile')).to_be_visible()
+    expect(p.locator('#bearing')).to_have_value('150')
+    expect(p.locator('#delta')).to_contain_text('+91 m')
+    expect(p.locator('#consistency')).to_contain_text('4 of 4' if english else '4 von 4')
+    assert p.locator('#compareMaps figure:visible').count() == 2
+    p.wait_for_function("""() => [...document.querySelectorAll('#compareMaps img')].every(i => i.naturalWidth > 0)""")
+    assert p.locator('#compareMaps svg line').count() == 4
+    assert p.evaluate('document.documentElement.scrollWidth') <= width
+    p.locator('#shift').fill('5')
+    expect(p.locator('#delta')).to_contain_text('+115 m')
+    p.locator('#peer').click()
+    expect(view).to_have_attribute('data-image', '0fa80c33aced35eb', timeout=30000)
+    expect(p.locator('#delta')).to_contain_text('+115 m')
+    assert 'shift=5' in p.locator('#language').get_attribute('href')
+    p.locator('#recenter').click()
+    expect(p.locator('#delta')).to_contain_text('+91 m')
+    p.locator('#bearing').fill('90')
+    expect(p.locator('#delta')).to_contain_text('+49 m')
+    p.locator('#spanKm').select_option('40')
+    p.locator('#mapLeft').click(position={'x': 3, 'y': 10})
+    expect(p.locator('#landform')).to_have_text('Incomplete section' if english else 'Schnitt unvollständig')
+    p.locator('#whole').click()
+    expect(p.locator('#chart')).to_be_visible()
+    p.locator('[data-place="PIA00149"]').click()
+    expect(view).to_have_attribute('data-image', '68c56e152c6399af', timeout=30000)
+    p.locator('#across').click()
+    assert p.locator('#compareMaps figure:visible').count() == 1
+    print('SECTION', width, locale, 'Ovda, controls, opposite look, edge and single look verified')

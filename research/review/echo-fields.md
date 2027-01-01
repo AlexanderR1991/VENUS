@@ -49,3 +49,33 @@ python -m unittest discover -s tests -p 'test_pyramids_echo_fields.py'
 `python -m tools.survey build` aktualisiert die Ebene für die Galerie nach der Sichtprüfung. `python -m tools.echo_fields --write-overlay --summary` erzeugt die Ebene separat. Der archivierte Durchlauf bleibt als Vergleich erhalten.
 
 **English.** Drag the terrain to rotate and tilt. Click to move the section, then compare the radar look and elevation at 1×. The radar texture is much finer than the measured topography. The 10–30 km circle illustrates an altimeter footprint. Teal and orange indicate retained and reversed contrast across two scales, respectively. Neither is an identification of an object.
+
+## Ovda · Ist das eine Canyonwand?
+
+[Querschnitt A–B im Labor](https://alexanderr1991.github.io/VENUS/radar-lab.html?lang=de&image=483ac63a32a680c4#section) · [Gegenblick](https://alexanderr1991.github.io/VENUS/radar-lab.html?lang=de&image=0fa80c33aced35eb#section) · [Messlauf](runs/echo/sections-1-B062-016.json) · [Berechnung](../../site/terrain-section.mjs)
+
+In V151-240 reichen kurze helle Rippen an einen langen schrägen Saum. Im Blick aus Osten tritt daneben ein dunkler Streifen hervor. Der Schnitt geht durch die Markierung im Linksblick bei etwa 1,255° N und 82,065° O. Für beide Ansichten bleibt er bei 24,9 % der Bildbreite und 71,3 % der Bildhöhe von links oben. Die unabhängige rechte Markierung liegt rund 3,56 km entfernt. Die Kartenposition ist fest, die Lage derselben Flanke kann sich im Radarbild verschieben.
+
+Der nach Sichtung gewählte Schnitt läuft 20 km quer zum Band, von Nordwest nach Südost (150° im Uhrzeigersinn ab Nord). Die interpolierten GTDR-Höhen von A bis B in Schritten von 5 km sind 3.310, 3.326, 3.344, 3.369 und 3.401 m. Auch nach paralleler Verschiebung steigt das Gelände im Modell an.
+
+| Versatz entlang des Bandes | B minus A |
+|---|---:|
+| 10 km nach Südwest | +58 m |
+| 5 km nach Südwest | +80 m |
+| Durch die Markierung | +91 m |
+| 5 km nach Nordost | +115 m |
+| 10 km nach Nordost | +126 m |
+
+Diese Profile stützen einen **regionalen Hang**. Ein eigener Boden zwischen zwei Flanken würde die Deutung als Graben stützen. Die interpolierten Höhen lösen eine schmale Rinne hier nicht auf. Die parallelen Schnitte teilen Messflächen. Der Vergleich mit einer feineren, unabhängig bestimmten Topografie wäre die nächste Gegenprobe. [Kartierung der nördlichen Ovda Regio](https://www.lpi.usra.edu/meetings/lpsc2007/pdf/1936.pdf) · [Lavinia als Beispiel für einen Flankenwechsel](https://www.jpl.nasa.gov/images/pia00247-venus-left-and-right-looking-images-of-lavinia-region/)
+
+### Verfahren und Grenzen
+
+Alle 550 Ansichten in 380 Fenstern des Messlaufs verwenden die registrierten FMAP-Grenzen und die Höhen aus [GTDR v2](https://astrogeology.usgs.gov/search/map/venus_magellan_global_topography_4641m). Außerhalb von V151-240 beginnt der Querschnitt in West-Ost-Richtung durch die Bildmarke, ersatzweise die Bildmitte. Der Wechsel der Blickseite im Labor hält den gewählten Schnitt fest. Ein Klick in eine Radaransicht oder auf das Relief setzt die Mitte neu. Ein positiver Versatz führt nach links in Laufrichtung A–B. Der durchgezogene Kreis ist ein Beispiel für die Messfläche. Die Höhenachse ist überhöht, auch wenn die 3D-Ansicht im Originalmaß steht.
+
+Die Kurven interpolieren alle 250 m bilinear zwischen GTDR-Rasterzentren. Das ist nur der Zeichenabstand. Der Vergleich prüft die auf Meter gerundete Mitte gegen beide Enden. Liegt sie über beiden oder unter beiden, wird dies separat ausgewiesen. Sonst zählt das Vorzeichen der auf Meter gerundeten Enddifferenz. Die Zuordnung beschreibt drei Stützstellen, weder durchgehende Monotonie noch eine geologische Klasse. Messlücken oder fehlende Randabschnitte sperren den Vergleich. Die versetzten Linien zählen nur bei vollständiger Abdeckung.
+
+Im gespeicherten Stand sind 543 Hauptprofile vollständig, 7 unvollständig. Zwei Ansichten derselben Stelle können dieselben Höhen verwenden. Die 95 tiefen und 84 hohen Mitten sind keine Zählung von Schluchten oder Bergen. Die Prüfung verändert weder Farben noch Suchfläche. Die synthetischen Kontrollen prüfen Mulde, Rücken, Gefälle, Ebene, Lücke und Bildrand. Die anderen Fenster sind separate Anwendungsfälle ohne Nachjustierung der Ovda-Richtung.
+
+`node tests/terrain-section.mjs` vergleicht die Profile mit dem gespeicherten Messlauf. `node tests/terrain-section.mjs --report` gibt den aktuellen Lauf aus. Der vollständige Test umfasst auch die beiden Blickrichtungen und die Grenzen der Verschiebung.
+
+**English.** [Open the Ovda section](https://alexanderr1991.github.io/VENUS/radar-lab.html?lang=en&image=483ac63a32a680c4#section). The 20 km section rises about 91 m towards the southeast. The four parallel profiles also rise. These overlapping measurements indicate a regional slope. Neither the dark radar strip nor the interpolated terrain establishes a canyon floor or a wall height.

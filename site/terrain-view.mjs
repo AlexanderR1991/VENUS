@@ -48,6 +48,7 @@ export function paint(canvas, state, quick=false) {
   }
   const overlays=mode==='transfer' && transfer;
   const profileWidth=Math.max(.0014,1.05*dpr/(m.depth*scale));
+  const transect=state.transect;
   const gridWidth=overlays?overlays[0].length:0;
   for(const [a,b,c] of faces){
     const A=pts[a],B=pts[b],C=pts[c];
@@ -95,7 +96,14 @@ export function paint(canvas, state, quick=false) {
         if(Math.abs(d)*scale<1.6*dpr) {red=255;green=190;blue=105;}
         else if(d<0){red=red*.77+58;green=green*.77+37;blue=blue*.77+12;}
       }
-      if(state.section && Math.abs(v-cut)<profileWidth){red=84;green=246;blue=223;}
+      if(state.section){
+        const east=(u-cursor)*m.width, south=(v-cut)*m.depth;
+        const onLine=transect?
+          Math.abs(east*transect.dy-south*transect.dx)<profileWidth*m.depth &&
+          Math.abs(east*transect.dx+south*transect.dy)<=transect.length/2:
+          Math.abs(v-cut)<profileWidth;
+        if(onLine){red=84;green=246;blue=223;}
+      }
       if(state.section && Math.hypot((u-cursor)*m.width,(v-cut)*m.depth)*scale<4*dpr){red=255;green=249;blue=215;}
       px[i]=red;px[i+1]=green;px[i+2]=blue;px[i+3]=255;
     }

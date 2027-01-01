@@ -365,7 +365,9 @@ import {specials} from "./specials.mjs";
         }
         const lab=el("a","atlas-link lab-link",t("Im 3D-Radarlabor öffnen →","Open in 3D radar lab →"));
         lab.href="radar-lab.html?lang="+lang+"&image="+r.id;
-        explanation.append(lab);
+        const cut=el("a","atlas-link",t("Gelände im Querschnitt →","Terrain cross section →"));
+        cut.href="radar-lab.html?lang="+lang+"&section=1&image="+r.id+"#section";
+        explanation.append(lab,cut);
         if(!r.keys.length){
           explanation.append(el("p","",t("Für diese Blickrichtung liegt kein eigener Prüfpunkt vor.","There is no separate marker for this look.")));
         }

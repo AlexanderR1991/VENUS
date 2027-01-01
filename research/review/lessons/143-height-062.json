@@ -1,0 +1,10 @@
+{
+  "id": "143-height-062",
+  "window": "V036-062",
+  "channel": "water",
+  "source": "research/review/runs/B036-056-3361b4008074b2fa.json",
+  "control": "research/survey/B036-056-water.json",
+  "note": "Das Minimum aus 72 Planproben liegt bei 2568 m. Alle groben Zellmitten ergeben 2354 m, alle 5902 Zellmitten im Originalraster 1990 m. Damit schrumpft die geschätzte Höhenreserve. Bei 700 m globaler Wasserschicht bleiben am Tiefpunkt im Modell rund 607 m übrig.",
+  "limit": "Das Paket wurde wegen seiner hohen Proben gewählt. Der Tiefpunkt am Nordrand gilt für Zellmitten dieses Streifens. Die Umrechnung auf 75 m ergänzt keine unabhängigen Höhen. Die Pegel sind Modellannahmen.",
+  "nextTest": "In einem Paket nahe der Modellküste vor der Sichtung festlegen, wie viele Fenster bei jeder Rasterstufe von ganz trocken zu teilweise überflutet wechseln."
+}

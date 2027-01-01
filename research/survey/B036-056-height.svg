@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+<title id="title">Der tiefste Rasterpunkt liegt 607 m über dem Pegel</title>
+<desc id="desc">Höhen in acht Fenstern von West nach Ost. Modellpegel bei 700 m globaler Wasserschicht rund 1.383 m. V036-056 von 3.597 bis 4.124 m, niedrigste Planprobe 3.700 m. V036-057 von 3.542 bis 4.119 m, niedrigste Planprobe 3.781 m. V036-058 von 2.916 bis 3.903 m, niedrigste Planprobe 3.088 m. V036-059 von 3.739 bis 4.254 m, niedrigste Planprobe 3.761 m. V036-060 von 3.712 bis 4.335 m, niedrigste Planprobe 3.745 m. V036-061 von 3.096 bis 4.059 m, niedrigste Planprobe 3.207 m. V036-062 von 1.990 bis 3.879 m, niedrigste Planprobe 2.568 m. V036-063 von 2.861 bis 4.282 m, niedrigste Planprobe 3.230 m.</desc>
+<rect width="800" height="520" fill="#0d171f"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
+<text x="25" y="28" text-anchor="start" font-size="13" font-weight="700" fill="#b7c8d6">MAGELLAN   /   B036-056      ·      64° N      ·      WEST → OST</text>
+<text x="24" y="62" text-anchor="start" font-size="28" font-weight="700" fill="#f1f6fc">Der tiefste Rasterpunkt liegt 607 m über dem Pegel</text>
+<line x1="32" y1="83" x2="32" y2="102" stroke="#87aabc" stroke-width="12"/>
+<text x="49" y="98" text-anchor="start" font-size="16" font-weight="400" fill="#f1f6fc">Tiefster bis höchster Wert im Originalraster</text>
+<circle cx="422" cy="92" r="5" fill="#0d171f" stroke="#f1f6fc" stroke-width="2.5"/>
+<text x="439" y="98" text-anchor="start" font-size="16" font-weight="400" fill="#f1f6fc">Niedrigste der neun Planproben</text>
+<text x="24" y="128" text-anchor="start" font-size="14" font-weight="400" fill="#b7c8d6">Höhe in Metern über der Referenzkugel mit 6.051 km Radius</text>
+<line x1="69" y1="368.5" x2="777" y2="368.5" stroke="#304452" stroke-width="1"/>
+<text x="58" y="373.5" text-anchor="end" font-size="14" font-weight="400" fill="#b7c8d6">2.000</text>
+<line x1="69" y1="324" x2="777" y2="324" stroke="#304452" stroke-width="1"/>
+<text x="58" y="329" text-anchor="end" font-size="14" font-weight="400" fill="#b7c8d6">2.500</text>
+<line x1="69" y1="279.5" x2="777" y2="279.5" stroke="#304452" stroke-width="1"/>
+<text x="58" y="284.5" text-anchor="end" font-size="14" font-weight="400" fill="#b7c8d6">3.000</text>
+<line x1="69" y1="235" x2="777" y2="235" stroke="#304452" stroke-width="1"/>
+<text x="58" y="240" text-anchor="end" font-size="14" font-weight="400" fill="#b7c8d6">3.500</text>
+<line x1="69" y1="190.5" x2="777" y2="190.5" stroke="#304452" stroke-width="1"/>
+<text x="58" y="195.5" text-anchor="end" font-size="14" font-weight="400" fill="#b7c8d6">4.000</text>
+<line x1="69" y1="146" x2="777" y2="146" stroke="#304452" stroke-width="1"/>
+<text x="58" y="151" text-anchor="end" font-size="14" font-weight="400" fill="#b7c8d6">4.500</text>
+<rect x="69" y="423.417" width="708" height="33" fill="#133249"/>
+<line x1="69" y1="423.417" x2="777" y2="423.417" stroke="#74cfff" stroke-width="2"/>
+<text x="81" y="445.417" text-anchor="start" font-size="16" font-weight="400" fill="#74cfff">Modellpegel bei 700 m globaler Wasserschicht</text>
+<text x="763" y="445.417" text-anchor="end" font-size="17" font-weight="700" fill="#74cfff">1.383 m</text>
+<line x1="106" y1="179.464" x2="106" y2="226.367" stroke="#87aabc" stroke-width="16"/>
+<circle cx="128" cy="217.2" r="5" fill="#0d171f" stroke="#f1f6fc" stroke-width="2.5"/>
+<text x="106" y="170.464" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">4.124</text>
+<text x="113" y="474" text-anchor="middle" font-size="15" font-weight="400" fill="#f1f6fc">V036-056</text>
+<text x="106" y="246.367" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">3.597</text>
+<line x1="194" y1="179.909" x2="194" y2="231.262" stroke="#87aabc" stroke-width="16"/>
+<circle cx="216" cy="209.991" r="5" fill="#0d171f" stroke="#f1f6fc" stroke-width="2.5"/>
+<text x="194" y="170.909" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">4.119</text>
+<text x="201" y="474" text-anchor="middle" font-size="15" font-weight="400" fill="#f1f6fc">V036-057</text>
+<text x="194" y="251.262" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">3.542</text>
+<line x1="282" y1="199.133" x2="282" y2="286.976" stroke="#87aabc" stroke-width="16"/>
+<circle cx="304" cy="271.668" r="5" fill="#0d171f" stroke="#f1f6fc" stroke-width="2.5"/>
+<text x="282" y="190.133" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">3.903</text>
+<text x="289" y="474" text-anchor="middle" font-size="15" font-weight="400" fill="#f1f6fc">V036-058</text>
+<text x="282" y="306.976" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">2.916</text>
+<line x1="370" y1="167.894" x2="370" y2="213.729" stroke="#87aabc" stroke-width="16"/>
+<circle cx="392" cy="211.771" r="5" fill="#0d171f" stroke="#f1f6fc" stroke-width="2.5"/>
+<text x="370" y="158.894" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">4.254</text>
+<text x="377" y="474" text-anchor="middle" font-size="15" font-weight="400" fill="#f1f6fc">V036-059</text>
+<text x="370" y="233.729" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">3.739</text>
+<line x1="458" y1="160.685" x2="458" y2="216.132" stroke="#87aabc" stroke-width="16"/>
+<circle cx="480" cy="213.195" r="5" fill="#0d171f" stroke="#f1f6fc" stroke-width="2.5"/>
+<text x="458" y="151.685" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">4.335</text>
+<text x="465" y="474" text-anchor="middle" font-size="15" font-weight="400" fill="#f1f6fc">V036-060</text>
+<text x="458" y="236.132" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">3.712</text>
+<line x1="546" y1="185.249" x2="546" y2="270.956" stroke="#87aabc" stroke-width="16"/>
+<circle cx="568" cy="261.077" r="5" fill="#0d171f" stroke="#f1f6fc" stroke-width="2.5"/>
+<text x="546" y="176.249" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">4.059</text>
+<text x="553" y="474" text-anchor="middle" font-size="15" font-weight="400" fill="#f1f6fc">V036-061</text>
+<text x="546" y="290.956" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">3.096</text>
+<line x1="634" y1="201.269" x2="634" y2="369.39" stroke="#ffc06a" stroke-width="16"/>
+<circle cx="656" cy="317.948" r="5" fill="#0d171f" stroke="#f1f6fc" stroke-width="2.5"/>
+<text x="634" y="192.269" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">3.879</text>
+<text x="641" y="474" text-anchor="middle" font-size="15" font-weight="700" fill="#ffc06a">V036-062</text>
+<text x="616" y="374.39" text-anchor="end" font-size="17" font-weight="700" fill="#ffc06a">1.990 m</text>
+<text x="669" y="321.948" text-anchor="start" font-size="15" font-weight="400" fill="#f1f6fc">2.568 m</text>
+<line x1="634" y1="369.39" x2="634" y2="423.417" stroke="#ffc06a" stroke-width="1.5"/>
+<line x1="626" y1="369.39" x2="642" y2="369.39" stroke="#ffc06a" stroke-width="2"/>
+<line x1="626" y1="423.417" x2="642" y2="423.417" stroke="#ffc06a" stroke-width="2"/>
+<text x="648" y="402.4035" text-anchor="start" font-size="19" font-weight="700" fill="#ffc06a">607 m</text>
+<line x1="722" y1="165.402" x2="722" y2="291.871" stroke="#87aabc" stroke-width="16"/>
+<circle cx="744" cy="259.03" r="5" fill="#0d171f" stroke="#f1f6fc" stroke-width="2.5"/>
+<text x="722" y="156.402" text-anchor="middle" font-size="14" font-weight="700" fill="#f1f6fc">4.282</text>
+<text x="729" y="474" text-anchor="middle" font-size="15" font-weight="400" fill="#f1f6fc">V036-063</text>
+<text x="736" y="296.871" text-anchor="start" font-size="14" font-weight="700" fill="#f1f6fc">2.861</text>
+<text x="24" y="506" text-anchor="start" font-size="14" font-weight="400" fill="#b7c8d6">GTDR v2 · 8.192 × 4.096 Zellen im Originalraster, 2.048 × 1.024 im Planungsraster</text>
+</g>
+</svg>

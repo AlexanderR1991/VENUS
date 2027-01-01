@@ -3160,5 +3160,83 @@
       "en": "Compare the connection with parallel paths within the shared coverage."
     },
     "input": "83d20065b94197ace497c8d5451067f93cdba6a79d42b02c96d3a1df33b97856"
+  },
+  "visual:7ab64bc7": {
+    "geology": "against",
+    "place": "against",
+    "geo": {
+      "de": "Im fast rechteckigen Feld springt das Korn. Auch vor der Umrechnung in 75-m-Zellen ist der Sprung zwischen Nachbarspalten viel größer als beidseits. Beide dunklen Zellenpaare verschwinden ohne Lückenschluss. Ein Mosaikstreifen ist plausibel.",
+      "en": "Grain changes inside the nearly rectangular patch. Even before resampling to 75 m, adjacent columns differ much more inside than on either side. Both pairs of dark cells vanish without gap bridging. A mosaic strip is plausible."
+    },
+    "test": {
+      "de": "Die stufigen Ränder mit den Grenzen der ursprünglichen Aufnahmestreifen abgleichen.",
+      "en": "Compare the stepped edges with the original acquisition strip boundaries."
+    },
+    "input": "345e120f721b511c0777fa933d085dd22f414786f6a04bb194605b6d2cfdba9a"
+  },
+  "visual:c2c58c40": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die schmale helle Kante läuft über die Spitze hinweg nach Süden. Kürzere Schrägzüge schließen seitlich an. Ein längeres Bruchband mit Nebenästen passt zur Form.",
+      "en": "The narrow bright edge continues south past the tip. Shorter oblique traces join it from the side. The shape fits a longer fracture zone with branches."
+    },
+    "test": {
+      "de": "Den hellen Saum im Bereich des Keils und weiter südlich bei anderer Blickrichtung prüfen.",
+      "en": "Check the bright rim at the wedge and farther south from a different look direction."
+    },
+    "input": "8012ca1ab69fafc5d329a65573b629edc7ed98409c47662213006941d10ef81e"
+  },
+  "visual:29656d5b": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der steile Saum zieht über den scheinbaren Knick hinaus. Der Querzug ist nur stellenweise zu sehen. Ein längerer Bruch kann diesen Verlauf erklären.",
+      "en": "The steep rim continues beyond the apparent bend. Only parts of the crossing trace are visible. A longer fracture could explain this pattern."
+    },
+    "test": {
+      "de": "Den Querzug auf beiden Seiten des Saums in einem zweiten Bild verfolgen.",
+      "en": "Trace the crossing feature on both sides of the rim in a second image."
+    },
+    "input": "e537d74a368183eb629a5d3a374ee8f20822ad7832d17cd31e7d1a9c13f2f136"
+  },
+  "visual:dea6a890": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die hellen Bögen setzen sich teilweise durch die dunklen Flecken fort. Die ähnliche Biegung der Nachbarrippen passt zu einem zusammenhängenden System geneigter Flanken.",
+      "en": "Some bright arcs continue through the dark patches. Similar curvature of adjacent ridges fits a continuous set of inclined flanks."
+    },
+    "test": {
+      "de": "Bei geändertem Einfallswinkel prüfen, welche Rippen durchgängig sichtbar bleiben.",
+      "en": "Check which ridges remain continuous at a different incidence angle."
+    },
+    "input": "10fa99a7b0c0aaa3f362a8a9968dde300347f4ca203d32f6b65bbd8fd083243e"
+  },
+  "visual:506dcdf9": {
+    "geology": "mixed",
+    "place": "missing",
+    "geo": {
+      "de": "Ein heller geknickter Saum nähert sich einer Datenlücke. Die Punktfolgen darunter sind unterbrochen. Ein Geländerand und ein Übergang zwischen Aufnahmestreifen kommen infrage.",
+      "en": "A bent bright rim approaches a data gap. Dot sequences below it are interrupted. Both a terrain edge and a transition between swaths are possible."
+    },
+    "test": {
+      "de": "Saum und Punktfolgen an den Grenzen der ursprünglichen Streifen getrennt prüfen.",
+      "en": "Test the rim and the dot sequences separately at the original swath boundaries."
+    },
+    "input": "d7056f90d337312a75e307d890927e9a505720a851186847e2f0981398a9904b"
+  },
+  "visual:b99ce6ee": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Der kleine helle Haken bleibt nach links unten offen. Die Schrägzüge laufen weiter. Ein Vorsprung an einer längeren Rippe kann den dunklen Kern umrahmen.",
+      "en": "The small bright hook remains open toward the lower left. Oblique traces continue past it. A spur on a longer ridge could frame the dark core."
+    },
+    "test": {
+      "de": "In einer weiteren Aufnahme die schräge Flanke bis über beide Enden des Hakens verfolgen.",
+      "en": "Trace the sloping flank past both ends of the hook in another image."
+    },
+    "input": "d11f72dd5d338df564a0ca5f9eabda7c92cfc37639cb562bbe994bf31a4c5c42"
   }
 }

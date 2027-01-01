@@ -1,0 +1,10 @@
+{
+  "id": "142-grain-057",
+  "window": "V036-057",
+  "channel": "texture",
+  "source": "research/review/runs/B036-056-3361b4008074b2fa.json",
+  "control": "research/survey/B036-056-grain.json",
+  "note": "Im körnigen Streifen bei (540, 645) beträgt der mittlere absolute Sprung zwischen Spalten 12,79 Grauwerte gegenüber 3,75 und 3,54 seitlich. Schon im FMAP-Mosaik vor der lokalen Umrechnung betragen die Werte 6,85 gegenüber 1,91 und 1,85. Beide dunklen Zellenpaare liegen im selben Feld und verschwinden ohne Lückenschluss.",
+  "limit": "Die beiden Lesungen nutzen dasselbe Mosaik. Das Profil wurde nach der Sichtung gewählt. Verschiedene Pixelbreiten erlauben nur den Vergleich innerhalb jeder Rasterstufe. Eine Ursache bei der Aufnahme oder Mosaikbildung bleibt offen.",
+  "nextTest": "Die stufigen Übergänge mit den Grenzen der ursprünglichen Radarstreifen vergleichen und an zurückgehaltenen Streifen die Abhängigkeit der Zellenpaare vom Lückenschluss prüfen."
+}

@@ -222,3 +222,9 @@ Das [Bildregister](visual.json) umfasst bis einschließlich B062-016 insgesamt 3
 Verfolge im [Bildpaar](../../site/media/radar/visual/b7d40284-eb38a0bf35b6cd13.svg) den feinen Faden unterhalb der Mitte. Wo kreuzt er die kräftigeren Bänder? Am festen Ort kehrt sich der Kontrast um. Mit einem Versatz aus 14 umliegenden Feldern ist die Spur wieder heller als ihre Flanken. Der [Vergleich über 32,9 km](../survey/B245-024.md) zeigt beide Ergebnisse und vier Kontrollwege. Beim [körnigen Streifen](../../site/media/radar/visual/f8ca3b69-eb38a0bf35b6cd13.svg) fehlt die starke Körnung im Gegenblick.
 
 Bis einschließlich B245-024 umfasst das [Bildregister](visual.json) 388 Fenster mit 566 Ansichten, 334 lokalen Vergleichen und 3.976 vollständigen Texturfeldern. Die 226 Hinweise verteilen sich auf 190 Fenster.
+
+## B036-056 · Ein dunkles Feld mit anderer Körnung
+
+Schau zuerst auf die Unterkante des [Feldes in V036-057](https://alexanderr1991.github.io/VENUS/aufnahmen.html?run=B036-056&image=7ab64bc7506c32d8). Wie stark wechseln die Grauwerte von Punkt zu Punkt oberhalb und unterhalb dieser Grenze? Zwei getrennte Lesungen markieren denselben Streifen. Schon im [ursprünglichen Mosaik](../survey/B036-056-grain.json) ist der Wechsel innen deutlich stärker als links und rechts daneben. Die beiden Zellenpaare im Streifen hängen davon ab, ob der Filter Lücken schließt. Im [Bericht](../survey/B036-056.md) steht, wie sich das prüfen lässt. Rechtsblick und Stereoaufnahme fehlen.
+
+Bis einschließlich B036-056 umfasst das [Bildregister](visual.json) 396 Fenster mit 574 Ansichten, 334 lokalen Vergleichen und 4.024 vollständigen Texturfeldern. Die 232 Hinweise verteilen sich auf 196 Fenster.

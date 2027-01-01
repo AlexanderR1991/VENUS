@@ -1,0 +1,865 @@
+{
+  "job": "B036-056",
+  "addedAreaKm2": 0,
+  "primaryGELm": 700,
+  "gelM": [
+    100,
+    310,
+    500,
+    700
+  ],
+  "inputSHA256": {
+    "research/survey/B036-056-selection.json": "5ed01431c658b9575b6784b85e80d3bfb0d8bfd0d74370472c3766474e1b3859",
+    "research/survey/B036-056-plan.md": "58158d55b632dceb2c267eb815ac29b87c0ed4dc83d9c7c146587571948b37d4",
+    "atlas/gtdr.png": "b53b1560aa0f6b507612e0eaea4757d965e21fec13d5448dc48d228fff116fe0",
+    "research/water/scenarios.json": "1bc90bab6a86a44a0dd52995378446893a0c79c3957143b376527c98b35ace5f",
+    "atlas/sources.json": "99f91c08f59a798d95a2cc4cd3883eaf1fa1a3ed93e30d9b56ada3a2ccf73c12",
+    "site/media/gtdr-v2/manifest.json": "d3c4d726b15db3c67939b436c2f72315becc59cb05a1224f6314ecdd2ec7b896",
+    "site/terrain-model.mjs": "7461b8cfb83a9cdc823b5d063cad0428b52cdd676222b29507a2d6d6b27b55c7",
+    "site/water-model.js": "62bd66023995a018d01873a4a8a2ab36ff5d298735f73f8302a2d5f56263039c",
+    "research/survey/B036-056-water.py": "09f3b783487f048f8ba2a4a2aceff3fc49db0c42234d7db1c256d8a6fdb6f56e"
+  },
+  "nativeSource": "92dd2c8850b128f9dcceb400f1367e3df96229f5309840fee4275b74f192ea11",
+  "comparisonLevelM": {
+    "100": 364.1841258147714,
+    "310": 832.3402658997894,
+    "500": 1121.695723189379,
+    "700": 1385.1654442108586
+  },
+  "nativeLevelM": {
+    "100": 359.636709,
+    "310": 829.26666,
+    "500": 1119.160874,
+    "700": 1382.960077
+  },
+  "probeIndicators": {
+    "job": "B036-056",
+    "samples": 72,
+    "valid": 1.0,
+    "coast": 0.0,
+    "dry": 1.0,
+    "relief": 0.180556
+  },
+  "distinctProbes": 72,
+  "metricShape": [
+    768,
+    1536
+  ],
+  "stereoExtentXYWH": [
+    196896,
+    17884,
+    28128,
+    768
+  ],
+  "stereoDataChecked": false,
+  "summary": {
+    "probes": {
+      "valid": 72,
+      "missing": 0,
+      "wet": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minM": 2568.0,
+      "minWindow": "V036-062",
+      "maxM": 4156.0,
+      "marginM": [
+        2203.815874,
+        1735.659734,
+        1446.304277,
+        1182.834556
+      ],
+      "reachesMinimumGELm": 1748.000143
+    },
+    "comparison": {
+      "valid": 342,
+      "missing": 0,
+      "wet": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minM": 2354.0,
+      "minWindow": "V036-062",
+      "maxM": 4248.0,
+      "marginM": [
+        1989.815874,
+        1521.659734,
+        1232.304277,
+        968.834556
+      ],
+      "reachesMinimumGELm": 1548.01233
+    },
+    "native": {
+      "valid": 5902,
+      "missing": 0,
+      "wet": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minM": 1990.0,
+      "minWindow": "V036-062",
+      "maxM": 4335.0,
+      "marginM": [
+        1630.363291,
+        1160.73334,
+        870.839126,
+        607.039923
+      ],
+      "reachesMinimumGELm": 1217.121681
+    },
+    "interpolated": {
+      "valid": 9437184,
+      "missing": 0,
+      "wet": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minM": 1990.078772,
+      "minWindow": "V036-062",
+      "maxM": 4340.118278,
+      "marginM": [
+        1630.442063,
+        1160.812112,
+        870.917898,
+        607.118695
+      ],
+      "reachesMinimumGELm": 1217.192213
+    }
+  },
+  "windows": [
+    {
+      "id": "V036-056",
+      "boundsDeg": {
+        "west": 319.82784739,
+        "east": 322.32477303,
+        "north": 64.3651148,
+        "south": 63.81971125
+      },
+      "probeRows": [
+        146,
+        147,
+        148
+      ],
+      "probeCols": [
+        797,
+        802,
+        807
+      ],
+      "probeHeightsM": [
+        [
+          3895,
+          3990,
+          4094
+        ],
+        [
+          3816,
+          3925,
+          4070
+        ],
+        [
+          3700,
+          3883,
+          4020
+        ]
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 3700.0,
+        "maxM": 4094.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": {
+        "valid": 45,
+        "missing": 0,
+        "minM": 3650.0,
+        "maxM": 4112.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native": {
+        "valid": 741,
+        "missing": 0,
+        "minM": 3597.0,
+        "maxM": 4124.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nativeMinRowCol": [
+        595,
+        3182
+      ],
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 3587.118656,
+        "maxM": 4125.529783,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "V036-057",
+      "boundsDeg": {
+        "west": 322.32477303,
+        "east": 324.82169867,
+        "north": 64.3651148,
+        "south": 63.81971125
+      },
+      "probeRows": [
+        146,
+        147,
+        148
+      ],
+      "probeCols": [
+        812,
+        816,
+        821
+      ],
+      "probeHeightsM": [
+        [
+          4058,
+          4027,
+          3781
+        ],
+        [
+          4052,
+          3992,
+          3847
+        ],
+        [
+          3961,
+          3944,
+          3889
+        ]
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 3781.0,
+        "maxM": 4058.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": {
+        "valid": 42,
+        "missing": 0,
+        "minM": 3596.0,
+        "maxM": 4099.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native": {
+        "valid": 728,
+        "missing": 0,
+        "minM": 3542.0,
+        "maxM": 4119.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nativeMinRowCol": [
+        583,
+        3294
+      ],
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 3451.227198,
+        "maxM": 4124.292342,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "V036-058",
+      "boundsDeg": {
+        "west": 324.82169867,
+        "east": 327.31862432,
+        "north": 64.3651148,
+        "south": 63.81971125
+      },
+      "probeRows": [
+        146,
+        147,
+        148
+      ],
+      "probeCols": [
+        826,
+        830,
+        835
+      ],
+      "probeHeightsM": [
+        [
+          3088,
+          3702,
+          3744
+        ],
+        [
+          3450,
+          3742,
+          3799
+        ],
+        [
+          3693,
+          3856,
+          3860
+        ]
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 3088.0,
+        "maxM": 3860.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": {
+        "valid": 42,
+        "missing": 0,
+        "minM": 3078.0,
+        "maxM": 3879.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native": {
+        "valid": 741,
+        "missing": 0,
+        "minM": 2916.0,
+        "maxM": 3903.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nativeMinRowCol": [
+        584,
+        3307
+      ],
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 2916.352768,
+        "maxM": 3902.836712,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "V036-059",
+      "boundsDeg": {
+        "west": 327.31862432,
+        "east": 329.81554996,
+        "north": 64.3651148,
+        "south": 63.81971125
+      },
+      "probeRows": [
+        146,
+        147,
+        148
+      ],
+      "probeCols": [
+        840,
+        845,
+        849
+      ],
+      "probeHeightsM": [
+        [
+          3864,
+          4064,
+          4036
+        ],
+        [
+          3846,
+          3873,
+          3855
+        ],
+        [
+          3821,
+          3761,
+          3776
+        ]
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 3761.0,
+        "maxM": 4064.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": {
+        "valid": 42,
+        "missing": 0,
+        "minM": 3760.0,
+        "maxM": 4072.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native": {
+        "valid": 741,
+        "missing": 0,
+        "minM": 3739.0,
+        "maxM": 4254.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nativeMinRowCol": [
+        595,
+        3384
+      ],
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 3738.776172,
+        "maxM": 4259.122704,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "V036-060",
+      "boundsDeg": {
+        "west": 329.81554996,
+        "east": 332.3124756,
+        "north": 64.3651148,
+        "south": 63.81971125
+      },
+      "probeRows": [
+        146,
+        147,
+        148
+      ],
+      "probeCols": [
+        854,
+        859,
+        864
+      ],
+      "probeHeightsM": [
+        [
+          4054,
+          4074,
+          4009
+        ],
+        [
+          3873,
+          3842,
+          3881
+        ],
+        [
+          3766,
+          3745,
+          3861
+        ]
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 3745.0,
+        "maxM": 4074.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": {
+        "valid": 42,
+        "missing": 0,
+        "minM": 3735.0,
+        "maxM": 4095.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native": {
+        "valid": 741,
+        "missing": 0,
+        "minM": 3712.0,
+        "maxM": 4335.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nativeMinRowCol": [
+        594,
+        3431
+      ],
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 3711.895302,
+        "maxM": 4340.118278,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "V036-061",
+      "boundsDeg": {
+        "west": 332.3124756,
+        "east": 334.80940124,
+        "north": 64.3651148,
+        "south": 63.81971125
+      },
+      "probeRows": [
+        146,
+        147,
+        148
+      ],
+      "probeCols": [
+        868,
+        873,
+        878
+      ],
+      "probeHeightsM": [
+        [
+          3925,
+          3880,
+          3207
+        ],
+        [
+          3927,
+          3966,
+          3314
+        ],
+        [
+          3834,
+          3925,
+          3800
+        ]
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 3207.0,
+        "maxM": 3966.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": {
+        "valid": 45,
+        "missing": 0,
+        "minM": 3107.0,
+        "maxM": 4024.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native": {
+        "valid": 741,
+        "missing": 0,
+        "minM": 3096.0,
+        "maxM": 4059.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nativeMinRowCol": [
+        585,
+        3522
+      ],
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 3092.706082,
+        "maxM": 4058.906511,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "V036-062",
+      "boundsDeg": {
+        "west": 334.80940124,
+        "east": 337.30632688,
+        "north": 64.3651148,
+        "south": 63.81971125
+      },
+      "probeRows": [
+        146,
+        147,
+        148
+      ],
+      "probeCols": [
+        883,
+        887,
+        892
+      ],
+      "probeHeightsM": [
+        [
+          2977,
+          2568,
+          2594
+        ],
+        [
+          3126,
+          2864,
+          3003
+        ],
+        [
+          3330,
+          3192,
+          3275
+        ]
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 2568.0,
+        "maxM": 3330.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": {
+        "valid": 42,
+        "missing": 0,
+        "minM": 2354.0,
+        "maxM": 3556.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native": {
+        "valid": 741,
+        "missing": 0,
+        "minM": 1990.0,
+        "maxM": 3879.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nativeMinRowCol": [
+        583,
+        3560
+      ],
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 1990.078772,
+        "maxM": 3895.670066,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "V036-063",
+      "boundsDeg": {
+        "west": 337.30632688,
+        "east": 339.80325252,
+        "north": 64.3651148,
+        "south": 63.81971125
+      },
+      "probeRows": [
+        146,
+        147,
+        148
+      ],
+      "probeCols": [
+        897,
+        902,
+        906
+      ],
+      "probeHeightsM": [
+        [
+          3230,
+          3989,
+          4072
+        ],
+        [
+          3444,
+          3898,
+          4095
+        ],
+        [
+          3600,
+          3885,
+          4156
+        ]
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 3230.0,
+        "maxM": 4156.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": {
+        "valid": 42,
+        "missing": 0,
+        "minM": 3063.0,
+        "maxM": 4248.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "native": {
+        "valid": 728,
+        "missing": 0,
+        "minM": 2861.0,
+        "maxM": 4282.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nativeMinRowCol": [
+        583,
+        3580
+      ],
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 2814.22869,
+        "maxM": 4287.131681,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "northBoundary": {
+    "exploratory": true,
+    "minOnNorthEdge": true,
+    "row": 582,
+    "firstColumn": 3557,
+    "heightsM": [
+      1948,
+      1961,
+      1974,
+      1990,
+      2005,
+      2031,
+      2063
+    ]
+  },
+  "limits": [
+    "Heights are metres relative to the 6051 km sphere. Water layers are global equivalents on valid GTDR cells, not historical seas.",
+    "Wet counts and minimum margins follow gelM. Equality stays dry. The positive margin is the level rise needed to reach the minimum. reachesMinimumGELm uses the corresponding grid and is a sensitivity test beyond the four scenarios.",
+    "Probes and comparison use 2048 × 1024. Native and interpolated use 8192 × 4096. Counts are unweighted, independent of radar masks. Geographic bounds are [west,east) and (south,north]. Indices are zero-based.",
+    "The native grid samples about every 4.64 km north to south and 2.03 km east to west here. Footprints are broader. Interpolation at 75 m produces dependent estimates, not additional measurements. Edge estimates use outside neighbours.",
+    "The northern row is outside the strip and excluded. Stereo extent checks only geometric bounds, not pixel availability."
+  ]
+}

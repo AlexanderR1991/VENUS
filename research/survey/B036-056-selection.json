@@ -1,0 +1,64 @@
+{
+  "method": "planet-predict-v1",
+  "epoch": "8ebeed49bc341d4932e2356798ac260d6375090e8650dcf59d71e68d9d353bfc",
+  "slot": 0,
+  "workers": 1,
+  "reserved": false,
+  "action": "recommend",
+  "job": "B036-056",
+  "offset": 17,
+  "weightsPer20": {
+    "world": 10,
+    "coast": 2,
+    "follow": 4,
+    "control": 2,
+    "dry": 2
+  },
+  "requested": 1,
+  "gtdrSha256": "b53b1560aa0f6b507612e0eaea4757d965e21fec13d5448dc48d228fff116fe0",
+  "scenariosSha256": "1bc90bab6a86a44a0dd52995378446893a0c79c3957143b376527c98b35ace5f",
+  "levelsM": {
+    "10": -245.98428255577147,
+    "100": 364.1841258147714,
+    "310": 832.3402658997894,
+    "500": 1121.695723189379,
+    "700": 1385.1654442108586
+  },
+  "available": 8676,
+  "withLegacyOverlap": 54,
+  "followRadiusKm": 600,
+  "references": [
+    "PIA00149",
+    "V151-244",
+    "V192-110",
+    "V194-106",
+    "V260-161"
+  ],
+  "priorityDigest": "1bfcd3e8e7bc6419da3ee83791bc433dda21e3b1b983eecab8eb3ac701565295",
+  "sectors": 48,
+  "sectorsStarted": 22,
+  "picks": [
+    {
+      "job": "B036-056",
+      "samples": 72,
+      "valid": 1.0,
+      "coast": 0.0,
+      "dry": 1.0,
+      "relief": 0.180556,
+      "sector": [
+        5,
+        3
+      ],
+      "centreDeg": [
+        64.09241,
+        -30.18445
+      ],
+      "legacyOverlap": false,
+      "group": "dry",
+      "target": "dry",
+      "sectorBefore": 0,
+      "sectorJobs": 179
+    }
+  ],
+  "run": "python -m tools.survey work --id B036-056 --download --jobs 2"
+}

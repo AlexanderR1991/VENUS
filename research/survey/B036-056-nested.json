@@ -1,0 +1,100 @@
+{
+  "job": "B036-056",
+  "pilot": false,
+  "source": "b18a4618be51cabe2db1e3c45e0dd709546e2f8fe88d20b8a3ab2c452db262e0",
+  "method": {
+    "schema": "venus-nested-edges-v1",
+    "inputs": {
+      "tools/nested_edges.py": "b85d522523071f6e30f72755d5fc2734dedb3ead8f3d418c827acdc3ada88d9e",
+      "tools/visual_sheets.py": "0a6844e105b129395a605f42f9951d0fd4f289db847e79360853a1c75dc1f628",
+      "tools/pyramids.py": "9f802d3a902721ec8944220bd3bdd3d1c82e98b34c1af1440799f1a551c40228",
+      "tools/edge_trial.py": "8fb53e3fd50e5c3be1c0be4df617a597b9164e36ab4cb7ba09a94f6cfc7ff06d",
+      "requirements.txt": "294398d4ac44e71538e81e0b542ac0d007a02c5e25cec411c4566a879903b8a0",
+      "requirements-scan.txt": "082df863cf30825e363ab928b145d88f28414560e0442f3f37f6d68a04408485"
+    }
+  },
+  "addedAreaKm2": 0,
+  "views": [
+    {
+      "id": "V036-056",
+      "look": "Left",
+      "sha256": "2914ce191922f540e035578baa9c735f2c95c6986fc592d2d984a8aa8da37175",
+      "otherSha256": "065e3612bd58018a04f959659c3b314eab064fd9a59aee5e9553948242ef5c4d",
+      "lines": 32,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V036-057",
+      "look": "Left",
+      "sha256": "7ab64bc7506c32d88473666ab396779f9c58d8deafee577bb0f7e378b748456c",
+      "otherSha256": "065e3612bd58018a04f959659c3b314eab064fd9a59aee5e9553948242ef5c4d",
+      "lines": 3,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V036-058",
+      "look": "Left",
+      "sha256": "9d8478b273495dea5b466c39204f394da6187a50f93a8c7c90d3f6fc12b2f0d6",
+      "otherSha256": "065e3612bd58018a04f959659c3b314eab064fd9a59aee5e9553948242ef5c4d",
+      "lines": 94,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V036-059",
+      "look": "Left",
+      "sha256": "c2c58c40ae03b86e7b5a5e01a6b724ab98e988b92f38125476f7bd06596dff1a",
+      "otherSha256": "065e3612bd58018a04f959659c3b314eab064fd9a59aee5e9553948242ef5c4d",
+      "lines": 6,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V036-060",
+      "look": "Left",
+      "sha256": "29656d5bad18e240bd2ceea2aa21a84eb770122cb38811e6afbd44bd62a7b156",
+      "otherSha256": "065e3612bd58018a04f959659c3b314eab064fd9a59aee5e9553948242ef5c4d",
+      "lines": 2,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V036-061",
+      "look": "Left",
+      "sha256": "dea6a8900f4c12eecc5a1834e3a410fe2996b64d82d7040a07f09f6aee66023e",
+      "otherSha256": "065e3612bd58018a04f959659c3b314eab064fd9a59aee5e9553948242ef5c4d",
+      "lines": 757,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V036-062",
+      "look": "Left",
+      "sha256": "506dcdf98a547b27910007c4e24894faef7e0849c5193635e88463f638ab1c8f",
+      "otherSha256": "065e3612bd58018a04f959659c3b314eab064fd9a59aee5e9553948242ef5c4d",
+      "lines": 81,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V036-063",
+      "look": "Left",
+      "sha256": "b99ce6ee437561ae9344c9e45df48e3f10072f4ca990cdf1e2a3b032efd10ae9",
+      "otherSha256": "065e3612bd58018a04f959659c3b314eab064fd9a59aee5e9553948242ef5c4d",
+      "lines": 71,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    }
+  ],
+  "digest": "44deb9795839ac159dceeed1f59432c056455d7488a2065e396636711c330763"
+}

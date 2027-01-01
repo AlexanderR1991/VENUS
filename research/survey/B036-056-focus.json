@@ -1,0 +1,1678 @@
+{
+  "job": "B036-056",
+  "source": "research/review/runs/second/B036-056-3b7d149fb4637e64.json",
+  "digest": "8cc913b53cdd2084ecedd7422d4b1dc5a8158a08af8107ac95042dff8802de7d",
+  "basis": "Je Fenster und Blick. focus ist die Mitte in Rasterkantenkoordinaten, fields nennt Art und Ursprung der 384er-Felder. Paare nach Zusammenlegung identischer Quadrate. Getrennte Quadrate können dieselbe Flanke zeigen.",
+  "addedAreaKm2": 0,
+  "size": 48,
+  "control": {
+    "input": "384 × 768, x < 192: DN 80, x ≥ 192: DN 150",
+    "originsY": [
+      0,
+      192,
+      384
+    ],
+    "focus": [
+      [
+        192,
+        24
+      ],
+      [
+        192,
+        216
+      ],
+      [
+        192,
+        408
+      ]
+    ],
+    "summary": {
+      "boards": 3,
+      "distinct": 3,
+      "repeated": 0,
+      "pairs": 3,
+      "intersecting": 0,
+      "disjoint": 3
+    }
+  },
+  "summary": {
+    "boards": 23,
+    "distinct": 23,
+    "repeated": 0,
+    "pairs": 36,
+    "intersecting": 0,
+    "disjoint": 36
+  },
+  "overlaps": [],
+  "records": [
+    {
+      "window": "V036-057",
+      "look": "Left",
+      "focus": [
+        240,
+        672
+      ],
+      "fields": [
+        [
+          "baseline",
+          0,
+          384
+        ]
+      ],
+      "note": "Der breite blasse Zug setzt sich nach oben links fort. Seine Flanken wirken unruhig und einige schräge Striche queren ihn."
+    },
+    {
+      "window": "V036-057",
+      "look": "Left",
+      "focus": [
+        408,
+        96
+      ],
+      "fields": [
+        [
+          "recovered",
+          384,
+          0
+        ]
+      ],
+      "note": "Das Feld liegt links am Anschnitt eines hellen Bandes mit feineren schrägen Nebenlinien. Ein geschlossener Umriss fehlt."
+    },
+    {
+      "window": "V036-057",
+      "look": "Left",
+      "focus": [
+        504,
+        648
+      ],
+      "fields": [
+        [
+          "baseline",
+          384,
+          384
+        ]
+      ],
+      "note": "Die linke Kante eines viel gröber gekörnten Streifens liegt im Quadrat. Seine scharf begrenzte Unterkante fällt nach rechts leicht ab."
+    },
+    {
+      "window": "V036-057",
+      "look": "Left",
+      "focus": [
+        600,
+        672
+      ],
+      "fields": [
+        [
+          "unusual",
+          576,
+          384
+        ]
+      ],
+      "note": "Am linken Bildrand wechselt grobes Sprenkelkorn abrupt in feines. Das ist die rechte Kante desselben Feldes wie im weiter links liegenden Ausschnitt."
+    },
+    {
+      "window": "V036-057",
+      "look": "Left",
+      "focus": [
+        1032,
+        312
+      ],
+      "fields": [
+        [
+          "baseline",
+          768,
+          0
+        ]
+      ],
+      "note": "Zwei feine, ähnlich geneigte Säume laufen seitlich weiter. Der hellere knickt innerhalb des Feldes nur wenig ab."
+    },
+    {
+      "window": "V036-057",
+      "look": "Left",
+      "focus": [
+        1200,
+        288
+      ],
+      "fields": [
+        [
+          "offset",
+          1152,
+          192
+        ]
+      ],
+      "note": "Zwei nahe Linien treten am linken Bildrand in die Markierung ein und laufen rechts darunter auseinander."
+    },
+    {
+      "window": "V036-058",
+      "look": "Left",
+      "focus": [
+        336,
+        288
+      ],
+      "fields": [
+        [
+          "unusual",
+          0,
+          192
+        ]
+      ],
+      "note": "Der schmale helle Grat hat links eine schwächere, leicht versetzte Begleitlinie. Beide setzen sich weit unter den Rahmen fort."
+    },
+    {
+      "window": "V036-058",
+      "look": "Left",
+      "focus": [
+        408,
+        24
+      ],
+      "fields": [
+        [
+          "recovered",
+          384,
+          0
+        ]
+      ],
+      "note": "Die dunkle Ecke links oben grenzt an eine helle breite Flanke. Weiter unten sitzen mehrere ähnliche dunkle Zwickel zwischen den Rippen."
+    },
+    {
+      "window": "V036-058",
+      "look": "Left",
+      "focus": [
+        552,
+        408
+      ],
+      "fields": [
+        [
+          "baseline",
+          384,
+          384
+        ]
+      ],
+      "note": "Ein heller, von oben einfallender Strich verjüngt sich nach rechts unten zwischen längeren auseinanderlaufenden Säumen."
+    },
+    {
+      "window": "V036-058",
+      "look": "Left",
+      "focus": [
+        600,
+        96
+      ],
+      "fields": [
+        [
+          "offset",
+          576,
+          0
+        ]
+      ],
+      "note": "Eine dunkle Kerbe sitzt zwischen hellen schrägen Zügen, die nach rechts in feineres Korn auslaufen."
+    },
+    {
+      "window": "V036-058",
+      "look": "Left",
+      "focus": [
+        1176,
+        432
+      ],
+      "fields": [
+        [
+          "offset",
+          1152,
+          192
+        ]
+      ],
+      "note": "Im Feld am linken Rand schwankt die Helligkeit körnig. Die schwache schräge Aufhellung lässt sich im Umfeld kaum verfolgen."
+    },
+    {
+      "window": "V036-059",
+      "look": "Left",
+      "focus": [
+        360,
+        312
+      ],
+      "fields": [
+        [
+          "baseline",
+          0,
+          0
+        ]
+      ],
+      "note": "Unten rechts liegt eine diffuse dunklere Stelle. Die Graustufen gehen nach links fließend in die gekörnte Umgebung über."
+    },
+    {
+      "window": "V036-059",
+      "look": "Left",
+      "focus": [
+        1200,
+        504
+      ],
+      "fields": [
+        [
+          "unusual",
+          960,
+          384
+        ]
+      ],
+      "note": "Zwei schräg eintreffende Striche bilden eine helle Spitze an einem steilen Saum, der weit über das untere Ende hinausreicht."
+    },
+    {
+      "window": "V036-060",
+      "look": "Left",
+      "focus": [
+        168,
+        312
+      ],
+      "fields": [
+        [
+          "recovered",
+          0,
+          0
+        ]
+      ],
+      "note": "Einzelne helle Tupfen liegen im breiten Übergang zu einem hellen Band. Die Abstände schwanken und der Zug verbreitert sich."
+    },
+    {
+      "window": "V036-060",
+      "look": "Left",
+      "focus": [
+        312,
+        216
+      ],
+      "fields": [
+        [
+          "offset",
+          0,
+          192
+        ]
+      ],
+      "note": "Das dunklere Korn liegt am oberen Rand über einer breiten Aufhellung, die sich nach rechts unten in kurze helle Flecken teilt."
+    },
+    {
+      "window": "V036-060",
+      "look": "Left",
+      "focus": [
+        864,
+        120
+      ],
+      "fields": [
+        [
+          "baseline",
+          768,
+          0
+        ]
+      ],
+      "note": "Ein schmaler fast senkrechter Streifen hebt sich durch gröberes Korn quer über mehrere feine Geländezeichnungen hinweg ab."
+    },
+    {
+      "window": "V036-060",
+      "look": "Left",
+      "focus": [
+        1152,
+        96
+      ],
+      "fields": [
+        [
+          "unusual",
+          960,
+          0
+        ]
+      ],
+      "note": "Ein feiner fast senkrechter Streifen gröberen Korns begrenzt das Feld rechts. Oberhalb der Markierung setzt er plötzlich ein."
+    },
+    {
+      "window": "V036-061",
+      "look": "Left",
+      "focus": [
+        456,
+        384
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          192
+        ]
+      ],
+      "note": "Zwei helle, nach rechts unten geneigte Rippen rahmen eine schwächere Aufhellung ein und setzen sich über das Feld hinaus fort."
+    },
+    {
+      "window": "V036-061",
+      "look": "Left",
+      "focus": [
+        936,
+        264
+      ],
+      "fields": [
+        [
+          "baseline",
+          768,
+          0
+        ]
+      ],
+      "note": "Zwischen zwei steilen Rippen liegt ein dunkler Fleck. Der helle Saum links ist auch oberhalb und unterhalb erkennbar."
+    },
+    {
+      "window": "V036-061",
+      "look": "Left",
+      "focus": [
+        1032,
+        744
+      ],
+      "fields": [
+        [
+          "unusual",
+          768,
+          384
+        ]
+      ],
+      "note": "Ein schmaler heller Grat läuft schräg bis zum unteren Bildrand. Die Nachbargrate haben ähnliche Neigung und wechselnden Abstand."
+    },
+    {
+      "window": "V036-062",
+      "look": "Left",
+      "focus": [
+        676,
+        216
+      ],
+      "fields": [
+        [
+          "unusual",
+          316,
+          0
+        ]
+      ],
+      "note": "Ganz rechts verdichtet sich eine lockere Folge heller Flecken zu einem breiten Fleck. Die Fortsetzung liegt außerhalb der Tafel."
+    },
+    {
+      "window": "V036-062",
+      "look": "Left",
+      "focus": [
+        1176,
+        408
+      ],
+      "fields": [
+        [
+          "offset",
+          1152,
+          192
+        ]
+      ],
+      "note": "Das helle Band links fächert sich nach rechts in kürzere Teilzüge auf. Oberhalb verläuft ein zweites breites Band."
+    },
+    {
+      "window": "V036-063",
+      "look": "Left",
+      "focus": [
+        264,
+        648
+      ],
+      "fields": [
+        [
+          "unusual",
+          0,
+          384
+        ]
+      ],
+      "note": "Ein heller Haken sitzt neben einem dunklen Kern an einem von links unten nach rechts oben durchlaufenden Saum. Der Haken bleibt an einer Seite offen."
+    }
+  ],
+  "boundaries": {
+    "exploratory": true,
+    "filterPx": [
+      3,
+      7,
+      15
+    ],
+    "percentile": [
+      25,
+      50,
+      75
+    ],
+    "method": "Nach Sichtung gewählt. box umfasst alle zugehörigen Felder, rechts und unten exklusiv. Zeilen nach Medianfilter, Spalten nach Perzentil der gefilterten Werte. Eine Zelle unter der Schwelle gehört zum Saum, wenn mindestens einer ihrer vier direkten Nachbarn die Schwelle erreicht oder übersteigt. shared zählt die über Kante oder Ecke verbundenen Säume, die beide Quadrate treffen. null bei Datenlücken. Auch Rauschen und Verzweigungen können Säume verbinden.",
+    "pairs": [
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          240,
+          672
+        ],
+        "b": [
+          408,
+          96
+        ],
+        "box": [
+          0,
+          0,
+          768,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          240,
+          672
+        ],
+        "b": [
+          504,
+          648
+        ],
+        "box": [
+          0,
+          384,
+          768,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          240,
+          672
+        ],
+        "b": [
+          600,
+          672
+        ],
+        "box": [
+          0,
+          384,
+          960,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          240,
+          672
+        ],
+        "b": [
+          1032,
+          312
+        ],
+        "box": [
+          0,
+          0,
+          1152,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          240,
+          672
+        ],
+        "b": [
+          1200,
+          288
+        ],
+        "box": [
+          0,
+          192,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          408,
+          96
+        ],
+        "b": [
+          504,
+          648
+        ],
+        "box": [
+          384,
+          0,
+          768,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          408,
+          96
+        ],
+        "b": [
+          600,
+          672
+        ],
+        "box": [
+          384,
+          0,
+          960,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          408,
+          96
+        ],
+        "b": [
+          1032,
+          312
+        ],
+        "box": [
+          384,
+          0,
+          1152,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          408,
+          96
+        ],
+        "b": [
+          1200,
+          288
+        ],
+        "box": [
+          384,
+          0,
+          1536,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          504,
+          648
+        ],
+        "b": [
+          600,
+          672
+        ],
+        "box": [
+          384,
+          384,
+          960,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          504,
+          648
+        ],
+        "b": [
+          1032,
+          312
+        ],
+        "box": [
+          384,
+          0,
+          1152,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          504,
+          648
+        ],
+        "b": [
+          1200,
+          288
+        ],
+        "box": [
+          384,
+          192,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          600,
+          672
+        ],
+        "b": [
+          1032,
+          312
+        ],
+        "box": [
+          576,
+          0,
+          1152,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          600,
+          672
+        ],
+        "b": [
+          1200,
+          288
+        ],
+        "box": [
+          576,
+          192,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-057",
+        "look": "Left",
+        "a": [
+          1032,
+          312
+        ],
+        "b": [
+          1200,
+          288
+        ],
+        "box": [
+          768,
+          0,
+          1536,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-058",
+        "look": "Left",
+        "a": [
+          336,
+          288
+        ],
+        "b": [
+          408,
+          24
+        ],
+        "box": [
+          0,
+          0,
+          768,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "window": "V036-058",
+        "look": "Left",
+        "a": [
+          336,
+          288
+        ],
+        "b": [
+          552,
+          408
+        ],
+        "box": [
+          0,
+          192,
+          768,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-058",
+        "look": "Left",
+        "a": [
+          336,
+          288
+        ],
+        "b": [
+          600,
+          96
+        ],
+        "box": [
+          0,
+          0,
+          960,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-058",
+        "look": "Left",
+        "a": [
+          336,
+          288
+        ],
+        "b": [
+          1176,
+          432
+        ],
+        "box": [
+          0,
+          192,
+          1536,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-058",
+        "look": "Left",
+        "a": [
+          408,
+          24
+        ],
+        "b": [
+          552,
+          408
+        ],
+        "box": [
+          384,
+          0,
+          768,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-058",
+        "look": "Left",
+        "a": [
+          408,
+          24
+        ],
+        "b": [
+          600,
+          96
+        ],
+        "box": [
+          384,
+          0,
+          960,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-058",
+        "look": "Left",
+        "a": [
+          408,
+          24
+        ],
+        "b": [
+          1176,
+          432
+        ],
+        "box": [
+          384,
+          0,
+          1536,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-058",
+        "look": "Left",
+        "a": [
+          552,
+          408
+        ],
+        "b": [
+          600,
+          96
+        ],
+        "box": [
+          384,
+          0,
+          960,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-058",
+        "look": "Left",
+        "a": [
+          552,
+          408
+        ],
+        "b": [
+          1176,
+          432
+        ],
+        "box": [
+          384,
+          192,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-058",
+        "look": "Left",
+        "a": [
+          600,
+          96
+        ],
+        "b": [
+          1176,
+          432
+        ],
+        "box": [
+          576,
+          0,
+          1536,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-059",
+        "look": "Left",
+        "a": [
+          360,
+          312
+        ],
+        "b": [
+          1200,
+          504
+        ],
+        "box": [
+          0,
+          0,
+          1344,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-060",
+        "look": "Left",
+        "a": [
+          168,
+          312
+        ],
+        "b": [
+          312,
+          216
+        ],
+        "box": [
+          0,
+          0,
+          384,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-060",
+        "look": "Left",
+        "a": [
+          168,
+          312
+        ],
+        "b": [
+          864,
+          120
+        ],
+        "box": [
+          0,
+          0,
+          1152,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-060",
+        "look": "Left",
+        "a": [
+          168,
+          312
+        ],
+        "b": [
+          1152,
+          96
+        ],
+        "box": [
+          0,
+          0,
+          1344,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-060",
+        "look": "Left",
+        "a": [
+          312,
+          216
+        ],
+        "b": [
+          864,
+          120
+        ],
+        "box": [
+          0,
+          0,
+          1152,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-060",
+        "look": "Left",
+        "a": [
+          312,
+          216
+        ],
+        "b": [
+          1152,
+          96
+        ],
+        "box": [
+          0,
+          0,
+          1344,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-060",
+        "look": "Left",
+        "a": [
+          864,
+          120
+        ],
+        "b": [
+          1152,
+          96
+        ],
+        "box": [
+          768,
+          0,
+          1344,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-061",
+        "look": "Left",
+        "a": [
+          456,
+          384
+        ],
+        "b": [
+          936,
+          264
+        ],
+        "box": [
+          192,
+          0,
+          1152,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-061",
+        "look": "Left",
+        "a": [
+          456,
+          384
+        ],
+        "b": [
+          1032,
+          744
+        ],
+        "box": [
+          192,
+          192,
+          1152,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-061",
+        "look": "Left",
+        "a": [
+          936,
+          264
+        ],
+        "b": [
+          1032,
+          744
+        ],
+        "box": [
+          768,
+          0,
+          1152,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V036-062",
+        "look": "Left",
+        "a": [
+          676,
+          216
+        ],
+        "b": [
+          1176,
+          408
+        ],
+        "box": [
+          316,
+          0,
+          1536,
+          576
+        ],
+        "shared": null
+      }
+    ]
+  },
+  "reader": "OpenAI Codex · KI-Erstlesung der Detailtafeln nach den Blindnotizen"
+}

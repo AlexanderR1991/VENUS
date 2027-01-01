@@ -1,0 +1,1465 @@
+{
+  "job": "B036-056",
+  "window": "V036-057",
+  "look": "Left",
+  "postHoc": true,
+  "addedAreaKm2": 0,
+  "sourceSHA256": "7ab64bc7506c32d88473666ab396779f9c58d8deafee577bb0f7e378b748456c",
+  "mapShape": [
+    768,
+    3516
+  ],
+  "metricShape": [
+    768,
+    1536
+  ],
+  "offsetsPx": [
+    -96,
+    0,
+    96
+  ],
+  "marks": [
+    [
+      {
+        "x": 431,
+        "y": 613,
+        "rawColsHalfOpen": [
+          913,
+          1062
+        ],
+        "raw": {
+          "shape": [
+            65,
+            149
+          ],
+          "mean": 102.084,
+          "meanAbsDx": 1.847,
+          "meanAbsDy": 5.928
+        },
+        "metric": {
+          "shape": [
+            65,
+            65
+          ],
+          "mean": 102.086,
+          "meanAbsDx": 3.604,
+          "meanAbsDy": 5.602
+        }
+      },
+      {
+        "x": 527,
+        "y": 613,
+        "rawColsHalfOpen": [
+          1133,
+          1282
+        ],
+        "raw": {
+          "shape": [
+            65,
+            149
+          ],
+          "mean": 98.137,
+          "meanAbsDx": 5.018,
+          "meanAbsDy": 15.455
+        },
+        "metric": {
+          "shape": [
+            65,
+            65
+          ],
+          "mean": 98.134,
+          "meanAbsDx": 9.674,
+          "meanAbsDy": 14.518
+        }
+      },
+      {
+        "x": 623,
+        "y": 613,
+        "rawColsHalfOpen": [
+          1353,
+          1502
+        ],
+        "raw": {
+          "shape": [
+            65,
+            149
+          ],
+          "mean": 102.4,
+          "meanAbsDx": 2.27,
+          "meanAbsDy": 7.222
+        },
+        "metric": {
+          "shape": [
+            65,
+            65
+          ],
+          "mean": 102.403,
+          "meanAbsDx": 4.37,
+          "meanAbsDy": 6.815
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 645,
+        "rawColsHalfOpen": [
+          943,
+          1092
+        ],
+        "raw": {
+          "shape": [
+            65,
+            149
+          ],
+          "mean": 102.305,
+          "meanAbsDx": 1.905,
+          "meanAbsDy": 6.219
+        },
+        "metric": {
+          "shape": [
+            65,
+            65
+          ],
+          "mean": 102.307,
+          "meanAbsDx": 3.746,
+          "meanAbsDy": 5.903
+        }
+      },
+      {
+        "x": 540,
+        "y": 645,
+        "rawColsHalfOpen": [
+          1163,
+          1312
+        ],
+        "raw": {
+          "shape": [
+            65,
+            149
+          ],
+          "mean": 97.627,
+          "meanAbsDx": 6.854,
+          "meanAbsDy": 20.457
+        },
+        "metric": {
+          "shape": [
+            65,
+            65
+          ],
+          "mean": 97.623,
+          "meanAbsDx": 12.789,
+          "meanAbsDy": 18.933
+        }
+      },
+      {
+        "x": 636,
+        "y": 645,
+        "rawColsHalfOpen": [
+          1383,
+          1531
+        ],
+        "raw": {
+          "shape": [
+            65,
+            148
+          ],
+          "mean": 101.256,
+          "meanAbsDx": 1.852,
+          "meanAbsDy": 6.015
+        },
+        "metric": {
+          "shape": [
+            65,
+            65
+          ],
+          "mean": 101.255,
+          "meanAbsDx": 3.535,
+          "meanAbsDy": 5.634
+        }
+      }
+    ]
+  ],
+  "profile": [
+    [
+      {
+        "x": 444,
+        "y": 379,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 103.154,
+          "meanAbsDx": 1.736,
+          "meanAbsDy": 6.254
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 103.148,
+          "meanAbsDx": 3.685,
+          "meanAbsDy": 6.033
+        }
+      },
+      {
+        "x": 540,
+        "y": 379,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 102.054,
+          "meanAbsDx": 2.194,
+          "meanAbsDy": 7.518
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 102.055,
+          "meanAbsDx": 4.646,
+          "meanAbsDy": 7.268
+        }
+      },
+      {
+        "x": 636,
+        "y": 379,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 101.63,
+          "meanAbsDx": 1.984,
+          "meanAbsDy": 6.144
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 101.579,
+          "meanAbsDx": 4.301,
+          "meanAbsDy": 5.934
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 403,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 102.389,
+          "meanAbsDx": 1.981,
+          "meanAbsDy": 5.615
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 102.389,
+          "meanAbsDx": 3.622,
+          "meanAbsDy": 5.169
+        }
+      },
+      {
+        "x": 540,
+        "y": 403,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 102.611,
+          "meanAbsDx": 2.614,
+          "meanAbsDy": 8.298
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 102.599,
+          "meanAbsDx": 4.996,
+          "meanAbsDy": 7.704
+        }
+      },
+      {
+        "x": 636,
+        "y": 403,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 100.873,
+          "meanAbsDx": 1.899,
+          "meanAbsDy": 5.852
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 100.862,
+          "meanAbsDx": 3.691,
+          "meanAbsDy": 5.474
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 427,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 103.265,
+          "meanAbsDx": 1.864,
+          "meanAbsDy": 6.134
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 103.264,
+          "meanAbsDx": 3.637,
+          "meanAbsDy": 5.793
+        }
+      },
+      {
+        "x": 540,
+        "y": 427,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 100.352,
+          "meanAbsDx": 2.719,
+          "meanAbsDy": 8.042
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 100.374,
+          "meanAbsDx": 4.863,
+          "meanAbsDy": 7.38
+        }
+      },
+      {
+        "x": 636,
+        "y": 427,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 103.83,
+          "meanAbsDx": 1.795,
+          "meanAbsDy": 6.132
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 103.797,
+          "meanAbsDx": 3.36,
+          "meanAbsDy": 5.633
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 451,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 101.985,
+          "meanAbsDx": 1.924,
+          "meanAbsDy": 5.911
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 101.982,
+          "meanAbsDx": 3.937,
+          "meanAbsDy": 5.716
+        }
+      },
+      {
+        "x": 540,
+        "y": 451,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 101.168,
+          "meanAbsDx": 2.585,
+          "meanAbsDy": 8.67
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 101.159,
+          "meanAbsDx": 5.484,
+          "meanAbsDy": 8.336
+        }
+      },
+      {
+        "x": 636,
+        "y": 451,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 106.17,
+          "meanAbsDx": 1.837,
+          "meanAbsDy": 6.232
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 106.206,
+          "meanAbsDx": 3.704,
+          "meanAbsDy": 5.919
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 475,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 101.262,
+          "meanAbsDx": 1.878,
+          "meanAbsDy": 5.903
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 101.26,
+          "meanAbsDx": 3.509,
+          "meanAbsDy": 5.464
+        }
+      },
+      {
+        "x": 540,
+        "y": 475,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 102.166,
+          "meanAbsDx": 2.734,
+          "meanAbsDy": 8.909
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 102.185,
+          "meanAbsDx": 5.489,
+          "meanAbsDy": 8.44
+        }
+      },
+      {
+        "x": 636,
+        "y": 475,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 105.592,
+          "meanAbsDx": 1.945,
+          "meanAbsDy": 6.334
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 105.609,
+          "meanAbsDx": 4.146,
+          "meanAbsDy": 6.124
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 499,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 99.924,
+          "meanAbsDx": 1.691,
+          "meanAbsDy": 5.931
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 99.92,
+          "meanAbsDx": 3.388,
+          "meanAbsDy": 5.63
+        }
+      },
+      {
+        "x": 540,
+        "y": 499,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 100.644,
+          "meanAbsDx": 2.927,
+          "meanAbsDy": 8.518
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 100.662,
+          "meanAbsDx": 5.126,
+          "meanAbsDy": 7.75
+        }
+      },
+      {
+        "x": 636,
+        "y": 499,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 105.637,
+          "meanAbsDx": 2.032,
+          "meanAbsDy": 6.478
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 105.67,
+          "meanAbsDx": 4.059,
+          "meanAbsDy": 6.112
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 523,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 99.978,
+          "meanAbsDx": 1.848,
+          "meanAbsDy": 5.793
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 99.969,
+          "meanAbsDx": 3.86,
+          "meanAbsDy": 5.555
+        }
+      },
+      {
+        "x": 540,
+        "y": 523,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 100.832,
+          "meanAbsDx": 3.505,
+          "meanAbsDy": 9.95
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 100.842,
+          "meanAbsDx": 6.647,
+          "meanAbsDy": 9.342
+        }
+      },
+      {
+        "x": 636,
+        "y": 523,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 105.635,
+          "meanAbsDx": 1.98,
+          "meanAbsDy": 5.892
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 105.637,
+          "meanAbsDx": 3.734,
+          "meanAbsDy": 5.486
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 547,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 98.521,
+          "meanAbsDx": 1.849,
+          "meanAbsDy": 5.827
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 98.522,
+          "meanAbsDx": 3.373,
+          "meanAbsDy": 5.465
+        }
+      },
+      {
+        "x": 540,
+        "y": 547,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 99.155,
+          "meanAbsDx": 3.387,
+          "meanAbsDy": 11.292
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 99.147,
+          "meanAbsDx": 7.138,
+          "meanAbsDy": 10.835
+        }
+      },
+      {
+        "x": 636,
+        "y": 547,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 105.072,
+          "meanAbsDx": 1.929,
+          "meanAbsDy": 6.56
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 105.088,
+          "meanAbsDx": 3.62,
+          "meanAbsDy": 6.08
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 571,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 100.949,
+          "meanAbsDx": 1.899,
+          "meanAbsDy": 6.181
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 100.943,
+          "meanAbsDx": 3.605,
+          "meanAbsDy": 5.76
+        }
+      },
+      {
+        "x": 540,
+        "y": 571,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 99.265,
+          "meanAbsDx": 4.342,
+          "meanAbsDy": 12.781
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 99.248,
+          "meanAbsDx": 8.356,
+          "meanAbsDy": 11.712
+        }
+      },
+      {
+        "x": 636,
+        "y": 571,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 104.106,
+          "meanAbsDx": 1.836,
+          "meanAbsDy": 5.914
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 104.11,
+          "meanAbsDx": 3.654,
+          "meanAbsDy": 5.597
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 595,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 100.753,
+          "meanAbsDx": 1.804,
+          "meanAbsDy": 5.836
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 100.753,
+          "meanAbsDx": 3.693,
+          "meanAbsDy": 5.582
+        }
+      },
+      {
+        "x": 540,
+        "y": 595,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 97.531,
+          "meanAbsDx": 4.633,
+          "meanAbsDy": 14.17
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 97.555,
+          "meanAbsDx": 8.275,
+          "meanAbsDy": 13.093
+        }
+      },
+      {
+        "x": 636,
+        "y": 595,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 102.703,
+          "meanAbsDx": 2.104,
+          "meanAbsDy": 6.418
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 102.68,
+          "meanAbsDx": 4.439,
+          "meanAbsDy": 6.195
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 619,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 102.55,
+          "meanAbsDx": 2.088,
+          "meanAbsDy": 6.523
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 102.551,
+          "meanAbsDx": 3.817,
+          "meanAbsDy": 6.092
+        }
+      },
+      {
+        "x": 540,
+        "y": 619,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 98.054,
+          "meanAbsDx": 5.129,
+          "meanAbsDy": 16.278
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 98.046,
+          "meanAbsDx": 10.126,
+          "meanAbsDy": 15.468
+        }
+      },
+      {
+        "x": 636,
+        "y": 619,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 102.035,
+          "meanAbsDx": 1.745,
+          "meanAbsDy": 5.69
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 102.067,
+          "meanAbsDx": 3.393,
+          "meanAbsDy": 5.347
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 643,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 102.178,
+          "meanAbsDx": 1.84,
+          "meanAbsDy": 6.086
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 102.179,
+          "meanAbsDx": 3.714,
+          "meanAbsDy": 5.824
+        }
+      },
+      {
+        "x": 540,
+        "y": 643,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 95.327,
+          "meanAbsDx": 6.734,
+          "meanAbsDy": 19.84
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 95.28,
+          "meanAbsDx": 13.286,
+          "meanAbsDy": 18.305
+        }
+      },
+      {
+        "x": 636,
+        "y": 643,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 100.401,
+          "meanAbsDx": 1.818,
+          "meanAbsDy": 6.438
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 100.443,
+          "meanAbsDx": 3.455,
+          "meanAbsDy": 6.052
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 667,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 101.992,
+          "meanAbsDx": 2.005,
+          "meanAbsDy": 6.384
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 101.991,
+          "meanAbsDx": 4.138,
+          "meanAbsDy": 6.079
+        }
+      },
+      {
+        "x": 540,
+        "y": 667,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 99.185,
+          "meanAbsDx": 8.358,
+          "meanAbsDy": 23.996
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 99.228,
+          "meanAbsDx": 13.914,
+          "meanAbsDy": 21.534
+        }
+      },
+      {
+        "x": 636,
+        "y": 667,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 100.29,
+          "meanAbsDx": 1.947,
+          "meanAbsDy": 6.308
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 100.266,
+          "meanAbsDx": 3.805,
+          "meanAbsDy": 5.923
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 691,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 105.387,
+          "meanAbsDx": 1.79,
+          "meanAbsDy": 5.466
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 105.388,
+          "meanAbsDx": 3.298,
+          "meanAbsDy": 5.043
+        }
+      },
+      {
+        "x": 540,
+        "y": 691,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 102.973,
+          "meanAbsDx": 3.39,
+          "meanAbsDy": 9.468
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 103.0,
+          "meanAbsDx": 6.112,
+          "meanAbsDy": 8.737
+        }
+      },
+      {
+        "x": 636,
+        "y": 691,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 98.973,
+          "meanAbsDx": 1.841,
+          "meanAbsDy": 5.781
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 98.962,
+          "meanAbsDx": 3.796,
+          "meanAbsDy": 5.576
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 715,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 105.662,
+          "meanAbsDx": 1.778,
+          "meanAbsDy": 5.841
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 105.66,
+          "meanAbsDx": 3.669,
+          "meanAbsDy": 5.579
+        }
+      },
+      {
+        "x": 540,
+        "y": 715,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 102.886,
+          "meanAbsDx": 1.964,
+          "meanAbsDy": 6.488
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 102.888,
+          "meanAbsDx": 4.024,
+          "meanAbsDy": 6.199
+        }
+      },
+      {
+        "x": 636,
+        "y": 715,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 99.884,
+          "meanAbsDx": 1.838,
+          "meanAbsDy": 5.989
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 99.91,
+          "meanAbsDx": 3.675,
+          "meanAbsDy": 5.694
+        }
+      }
+    ],
+    [
+      {
+        "x": 444,
+        "y": 739,
+        "rawColsHalfOpen": [
+          989,
+          1046
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 104.589,
+          "meanAbsDx": 1.834,
+          "meanAbsDy": 6.166
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 104.581,
+          "meanAbsDx": 3.605,
+          "meanAbsDy": 5.823
+        }
+      },
+      {
+        "x": 540,
+        "y": 739,
+        "rawColsHalfOpen": [
+          1209,
+          1266
+        ],
+        "raw": {
+          "shape": [
+            25,
+            57
+          ],
+          "mean": 102.207,
+          "meanAbsDx": 1.946,
+          "meanAbsDy": 5.763
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 102.233,
+          "meanAbsDx": 3.468,
+          "meanAbsDy": 5.269
+        }
+      },
+      {
+        "x": 636,
+        "y": 739,
+        "rawColsHalfOpen": [
+          1428,
+          1486
+        ],
+        "raw": {
+          "shape": [
+            25,
+            58
+          ],
+          "mean": 99.977,
+          "meanAbsDx": 1.959,
+          "meanAbsDy": 5.881
+        },
+        "metric": {
+          "shape": [
+            25,
+            25
+          ],
+          "mean": 99.926,
+          "meanAbsDx": 3.593,
+          "meanAbsDy": 5.405
+        }
+      }
+    ]
+  ]
+}

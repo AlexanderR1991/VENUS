@@ -13,6 +13,7 @@ export const shelves = [
   {
     de: 'Venus im Radar', en: 'Venus in radar images', items: [
       ['Venusatlas mit allen Ebenen', 'Venus atlas with all layers', ...atlas('#radar')],
+      ['3D-Radarlabor', '3D radar lab', 'radar-lab.html?lang=de', 'radar-lab.html?lang=en'],
       ['Gizeh von oben · 30 bis 300 m', 'Giza from above · 30 to 300 m', ...atlas('#massstab')],
       ['Blindtest · sieben Radarbilder', 'Blind test · seven radar images', ...atlas('#blindtest')],
       ['Die vier Seiten · Pyramidenfilter im Vergleich', 'Four faces · comparing pyramid filters', ...atlas('#licht')],

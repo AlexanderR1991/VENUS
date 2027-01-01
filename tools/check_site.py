@@ -148,6 +148,8 @@ if "--live" in sys.argv:
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
                   "water-model.js", "water-native.js", "media/gtdr-v2/manifest.json", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
+                  "radar-lab.html", "radar-lab.css", "radar-lab.mjs", "terrain-model.mjs", "terrain-view.mjs",
+                  "media/radar/echo-fields.json",
                   "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
                   "jelitto.css", "jelitto.js", "media/hamburg.svg", "media/jelitto.json",
                   "VENUS-01.html", "media/radar/ratings.json", "media/radar/lines.json",
@@ -445,6 +447,7 @@ def check_gallery(p, w, lang):
             expect(p.locator("#frame img")).to_have_attribute("src",target["image"])
             p.locator("#frame img").evaluate("img=>img.decode()")
             expect(p.locator("#explanation .original")).to_have_text(target["note"])
+            assert p.locator("#explanation .lab-link").get_attribute("href").endswith("&image="+target["id"])
             expect(p.locator("#related details")).to_have_count(len(target["keys"]))
             p.keyboard.press("Escape")
     # Both readings refer to the same catalogue rows, including unflagged images.
@@ -2707,6 +2710,9 @@ def check_viewport(size):
         p.set_default_timeout(15000)
         errors=[]
         p.on("pageerror",lambda e: errors.append(str(e)))
+        if w in (1366, 320, 1280):
+            from check_terrain import verify
+            verify(p, base, w, lang == "en")
         check_world(p,w,lang)
         assert not errors,errors
         assert p.goto(base+("search.html" if lang=="en" else "suche.html")).ok

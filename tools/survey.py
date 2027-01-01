@@ -536,6 +536,11 @@ def main():
         doc = radar_reading.build()
         radar_reading.OUTPUT.write_text(radar_reading.encode(doc), encoding='utf-8', newline='\n')
         result['radarContext'] = doc['groups']
+        from tools import echo_fields
+        fields = echo_fields.build()
+        (echo_fields.RADAR/'echo-fields.json').write_text(
+            echo_fields.encode(echo_fields.overlay(fields)), encoding='utf-8', newline='\n')
+        result['echoFields'] = fields['summary']['transfer']
     print(json.dumps(result, indent=2))
 
 

@@ -24,7 +24,7 @@ export function mesh(model) {
 }
 
 export function paint(canvas, state, quick=false) {
-  const {model:m, geometry, texture:t, camera, cut, cursor, mode, transfer}=state;
+  const {model:m, geometry, texture:t, camera, cut, cursor, mode, transfer, ink}=state;
   const {pts,faces}=geometry;
   const dpr=quick ? .76 : Math.min(devicePixelRatio,1.65);
   const w=Math.round(canvas.clientWidth*dpr), h=Math.round(canvas.clientHeight*dpr);
@@ -87,6 +87,16 @@ export function paint(canvas, state, quick=false) {
           if(sign==='+' || sign==='-'){
             red=g*.55+(sign==='+'?16:128);green=g*.55+(sign==='+'?112:70);blue=g*.55+(sign==='+'?124:20);
           }else if(sign===':'||sign==='?'){red*=.52;green*=.52;blue*=.52;}
+        }
+      }
+      if(ink && t.data[src+3]){
+        // The same texture coordinates and depth test as the radar surface.
+        const k=4*(Math.floor(v*ink.height)*ink.width+Math.floor(u*ink.width));
+        const a=ink.data[k+3]/255;
+        if(a){
+          red+=a*(ink.data[k]-red);
+          green+=a*(ink.data[k+1]-green);
+          blue+=a*(ink.data[k+2]-blue);
         }
       }
       if(state.foot){

@@ -24,7 +24,7 @@ export function mesh(model) {
 }
 
 export function paint(canvas, state, quick=false) {
-  const {model:m, geometry, texture:t, camera, cut, cursor, mode, transfer}=state;
+  const {model:m, geometry, texture:t, camera, cut, cursor, mode, transfer, ink}=state;
   const {pts,faces}=geometry;
   const dpr=quick ? .76 : Math.min(devicePixelRatio,1.65);
   const w=Math.round(canvas.clientWidth*dpr), h=Math.round(canvas.clientHeight*dpr);
@@ -40,9 +40,15 @@ export function paint(canvas, state, quick=false) {
   const sx=Math.abs(ca)*m.width+Math.abs(sa)*m.depth;
   const sy=(Math.abs(sa)*m.width+Math.abs(ca)*m.depth)*st+ct*rise;
   const scale=zoom*Math.min(w*.90/sx,h*.81/Math.max(sy,1));
+  // Follow the original pick when zooming. Keep the centre inside the map
+  // by at least half the visible span, even for a pick close to the rim.
+  const inset=Math.min(.5,.5/zoom);
+  const offsetX=state.focus ? (clamp(state.focus[0],inset,1-inset)-.5)*m.width : 0;
+  const offsetY=state.focus ? (clamp(state.focus[1],inset,1-inset)-.5)*m.depth : 0;
   for (const p of pts) {
-    const y=sa*p.x+ca*p.y, z=(p.h-mid)*ex/1000;
-    p.X=w/2+scale*(ca*p.x-sa*p.y);
+    const x0=p.x-offsetX,y0=p.y-offsetY;
+    const y=sa*x0+ca*y0, z=(p.h-mid)*ex/1000;
+    p.X=w/2+scale*(ca*x0-sa*y0);
     p.Y=h/2+scale*(st*y-ct*z);
     p.Z=ct*y+st*z;
   }
@@ -88,6 +94,16 @@ export function paint(canvas, state, quick=false) {
           if(sign==='+' || sign==='-'){
             red=g*.55+(sign==='+'?16:128);green=g*.55+(sign==='+'?112:70);blue=g*.55+(sign==='+'?124:20);
           }else if(sign===':'||sign==='?'){red*=.52;green*=.52;blue*=.52;}
+        }
+      }
+      if(ink && t.data[src+3]){
+        // The same texture coordinates and depth test as the radar surface.
+        const k=4*(Math.floor(v*ink.height)*ink.width+Math.floor(u*ink.width));
+        const a=ink.data[k+3]/255;
+        if(a){
+          red+=a*(ink.data[k]-red);
+          green+=a*(ink.data[k+1]-green);
+          blue+=a*(ink.data[k+2]-blue);
         }
       }
       if(state.foot){

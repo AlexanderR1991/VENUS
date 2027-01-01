@@ -203,3 +203,42 @@ dialog::backdrop{background:#03060be3;backdrop-filter:blur(4px)}
 .echo-heights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:380px;margin:1rem auto;font:500 .9rem var(--mono);text-align:center}
 .echo-heights span{display:grid;place-items:center;min-height:3rem;padding:.4rem;border-radius:4px}
 .echo-centre{box-shadow:inset 0 0 0 2px var(--aqua)}
+
+/* Only the current full look can turn. The original measurements stay north-up. */
+#viewer-body .view-tools{display:flex;align-items:center;gap:.45rem .7rem;flex-wrap:wrap;margin-bottom:.75rem}
+.view-tools .net-bar{margin:0}
+.view-tools:has(.net-report:not([hidden])) .net-bar{flex:1 1 19rem}
+.terrain-modes,.terrain-buttons{display:inline-flex;align-items:center;gap:2px;border-radius:8px;
+  background:#071018eb;border:1px solid #87a7ba56;padding:2px}
+.terrain-modes button,.terrain-buttons button{display:grid;place-items:center;min-height:36px;
+  min-width:38px;border-radius:5px;font:500 .86rem var(--sans);padding:.25rem .55rem}
+.terrain-modes button{min-width:49px;letter-spacing:.03em}
+.terrain-modes button[aria-pressed=true],.terrain-buttons button[aria-pressed=true]{color:#a7fff5;background:#204043}
+.terrain-modes button:hover,.terrain-buttons button:enabled:hover{color:white;background:#2c404e}
+.terrain-buttons button:disabled{opacity:.42;cursor:default}
+.terrain-hint,.terrain-notice{margin-inline-start:auto;font-size:.84rem;color:var(--muted)}
+.terrain-notice{color:var(--gold)}
+.terrain-stage{position:relative;isolation:isolate;border-radius:6px;overflow:hidden;
+  background:radial-gradient(circle,#9be4de19 .7px,transparent 1px) center/20px 20px,
+  radial-gradient(ellipse at 48% 52%,#132531,#060c13 78%);box-shadow:inset 0 0 0 1px #91bfc628}
+#catalog-surface{width:100%;height:clamp(240px,min(52vw,53dvh),465px);
+  display:block;touch-action:none;user-select:none;cursor:grab}
+#catalog-surface:active{cursor:grabbing}
+#catalog-surface:focus-visible{outline-offset:-3px}
+.terrain-buttons{position:absolute;bottom:.6rem;right:.6rem}
+.terrain-buttons button{font-size:1.17rem}
+.terrain-buttons #view-relief{font-size:.84rem;font-variant-numeric:tabular-nums}
+.terrain-meter{pointer-events:none;position:absolute;top:.7rem;left:.7rem;
+  padding:.28rem .52rem;border-radius:4px;color:#c0d8df;background:#06121dea;font:.76rem var(--mono)}
+#viewer.terrain-on .gyro-key{display:none}
+@media(max-width:600px){
+  #viewer-body .view-tools{gap:.4rem .6rem;margin-bottom:.55rem}
+  .terrain-hint,.terrain-notice{font-size:.78rem}
+  .terrain-hint{flex:1 1 7rem;line-height:1.3}
+  .terrain-buttons{bottom:.45rem;right:.45rem}
+  .terrain-buttons button{min-height:38px;min-width:36px;padding:0 .45rem}
+  .terrain-meter{font-size:.69rem;top:.48rem;left:.48rem}
+  .terrain-modes button{min-width:43px;min-height:38px}
+  .terrain-buttons #view-relief{font-size:.78rem}
+}
+@media(max-width:465px){.terrain-hint{flex-basis:100%}}

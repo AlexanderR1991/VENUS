@@ -8,9 +8,9 @@
   <link rel="icon" href="media/globe.webp">
   <link rel="alternate" hreflang="de" href="aufnahmen.html">
   <link rel="stylesheet" href="radar-guide.css">
-  <link rel="stylesheet" href="radar-gallery.css?v=echo2">
+  <link rel="stylesheet" href="radar-gallery.css?v=angle1">
   <link rel="stylesheet" href="jpl-comparison.css">
-<script type="module" src="radar-gallery.js?v=cuts1"></script>
+<script type="module" src="radar-gallery.js?v=angle2"></script>
 <link rel="stylesheet" href="network-view.css">
 <link rel="stylesheet" href="radar-scale.css?v=gyro1">
 <script type="module" src="network-view.js?v=scale1"></script>
@@ -26,7 +26,7 @@
       <div>
         <div class="kicker">Magellan &nbsp; / &nbsp; NASA · JPL · USGS</div>
         <h1>Radar images</h1>
-        <p class="lead">Open an image to compare viewing directions. Sort by “Radar context” for locally distinct edges first. Colour retains the existing review priority.</p>
+        <p class="lead">Open an image and drag to turn the terrain. Select 2D for a top view of the radar image. Sort by “Radar context” for locally distinct edges first. Colour retains the existing review priority.</p>
       </div>
       <dl id="totals" hidden>
         <div><dt>Images</dt><dd id="total-views"></dd></div>
@@ -79,7 +79,7 @@
     <ol id="pictures"></ol>
     <footer>
       <p>Each available look gets its own row. The colour shows the highest review priority in that look. Grey also includes comparison images without a marker. Gold rings mark visual alerts. A multicoloured ring marks the Curiosities collection, independently of review priority. Open the image to see any additional reading. Its marker is a dashed turquoise ring.</p>
-      <p>Scale bars at the lower left apply to each crop. For images without a ground scale, “px” denotes image pixels. Magellan FMAP · North up · Contrast adjusted for browsing · Black marks data gaps. <a href="CREDITS.md">Credits</a></p>
+      <p>Scale bars at the lower left apply to each crop. For images without a ground scale, “px” denotes image pixels. In 2D, north is up and black marks radar gaps. In 3D, follow the north arrow. The GTDR terrain model adds shaded relief to the radar image. The scale bar applies to distances parallel to the screen. <a href="CREDITS.md">Credits</a></p>
       <a href="#gallery">Back to top ↑</a>
     </footer>
   </main>

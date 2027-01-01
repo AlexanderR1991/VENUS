@@ -40,14 +40,21 @@ export function paint(canvas, state, quick=false) {
   const sx=Math.abs(ca)*m.width+Math.abs(sa)*m.depth;
   const sy=(Math.abs(sa)*m.width+Math.abs(ca)*m.depth)*st+ct*rise;
   const scale=zoom*Math.min(w*.90/sx,h*.81/Math.max(sy,1));
+  // Follow the original pick when zooming. Keep the centre inside the map
+  // by at least half the visible span, even for a pick close to the rim.
+  const inset=Math.min(.5,.5/zoom);
+  const offsetX=state.focus ? (clamp(state.focus[0],inset,1-inset)-.5)*m.width : 0;
+  const offsetY=state.focus ? (clamp(state.focus[1],inset,1-inset)-.5)*m.depth : 0;
   for (const p of pts) {
-    const y=sa*p.x+ca*p.y, z=(p.h-mid)*ex/1000;
-    p.X=w/2+scale*(ca*p.x-sa*p.y);
+    const x0=p.x-offsetX,y0=p.y-offsetY;
+    const y=sa*x0+ca*y0, z=(p.h-mid)*ex/1000;
+    p.X=w/2+scale*(ca*x0-sa*y0);
     p.Y=h/2+scale*(st*y-ct*z);
     p.Z=ct*y+st*z;
   }
   const overlays=mode==='transfer' && transfer;
   const profileWidth=Math.max(.0014,1.05*dpr/(m.depth*scale));
+  const transect=state.transect;
   const gridWidth=overlays?overlays[0].length:0;
   for(const [a,b,c] of faces){
     const A=pts[a],B=pts[b],C=pts[c];
@@ -105,7 +112,14 @@ export function paint(canvas, state, quick=false) {
         if(Math.abs(d)*scale<1.6*dpr) {red=255;green=190;blue=105;}
         else if(d<0){red=red*.77+58;green=green*.77+37;blue=blue*.77+12;}
       }
-      if(state.section && Math.abs(v-cut)<profileWidth){red=84;green=246;blue=223;}
+      if(state.section){
+        const east=(u-cursor)*m.width, south=(v-cut)*m.depth;
+        const onLine=transect?
+          Math.abs(east*transect.dy-south*transect.dx)<profileWidth*m.depth &&
+          Math.abs(east*transect.dx+south*transect.dy)<=transect.length/2:
+          Math.abs(v-cut)<profileWidth;
+        if(onLine){red=84;green=246;blue=223;}
+      }
       if(state.section && Math.hypot((u-cursor)*m.width,(v-cut)*m.depth)*scale<4*dpr){red=255;green=249;blue=215;}
       px[i]=red;px[i+1]=green;px[i+2]=blue;px[i+3]=255;
     }

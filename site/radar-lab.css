@@ -90,3 +90,32 @@ button{padding:7px 9px}
 }
 .footprint{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--sand);gap:8px;margin-top:8px}
 .footprint select{width:auto;min-height:36px;font-size:13px;margin:0;padding:4px 8px}
+#section{scroll-margin:10px}
+#longProfile[hidden],#crossProfile[hidden],#compareMaps figure[hidden]{display:none}
+.sectionControls{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;margin:1.2rem 0}
+.sectionControls label{font-size:13px;color:var(--muted)}
+.sectionControls output{float:right;margin-left:10px}
+.sectionControls label:has(input){flex:1 1 200px;min-width:0}
+.sectionControls select{margin-top:0;min-height:34px;padding:4px 8px}
+#compareMaps,.sectionResult{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#compareMaps figure{margin:0;min-width:0}
+#compareMaps figcaption{font:12px var(--mono);letter-spacing:.03em;color:var(--muted);margin-bottom:8px}
+#compareMaps.single{grid-template-columns:minmax(0,720px)}
+.mapFrame{position:relative;background:var(--surface);border-radius:8px;overflow:hidden;cursor:crosshair}
+.mapFrame img,.mapFrame svg{display:block;width:100%;height:auto}
+.mapFrame svg{position:absolute;inset:0;height:100%;pointer-events:none}
+#pairNote{margin:8px 0 16px}
+.sectionResult{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;padding:1rem;background:var(--surface);border-radius:12px;margin-bottom:12px}
+.sectionResult h2{margin:.25rem 0 .45rem}
+.sectionResult p+p{margin-top:.55rem}
+#crossPlot{display:block;width:100%;height:175px}
+.traceKey{display:flex;gap:4px 20px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.traceKey span:before{display:inline-block;content:"";width:20px;margin-right:6px;border-bottom:solid 2px var(--sea);vertical-align:middle}
+.traceKey span+span:before{border-bottom:1px dashed #9caeb7}
+@media(max-width:780px){
+  .sectionResult,#compareMaps{grid-template-columns:minmax(0,1fr)}
+  .sectionResult{padding:12px}
+  .sectionControls{gap:12px}
+  .sectionControls label:has(input){flex-basis:100%}
+  #profileMode{width:100%}
+}

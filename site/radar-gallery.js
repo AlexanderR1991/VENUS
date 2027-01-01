@@ -40,10 +40,11 @@ import {specials} from "./specials.mjs";
     const [gallery, priorities, progress]=await Promise.all([get("gallery"),get("priorities"),get("scan-progress")]);
     const {rows,batches,scale}=gallery, records=priorities.records;
     // The existing gallery and grades also work without the extra echo report.
-    let reading;
+    let reading, locations;
     try{
       const [module,doc]=await Promise.all([import("./radar-reading.mjs"),get("reading")]);
       reading=module.reader(doc,{t,el,side,lang,repo});
+      locations=doc.rows;
       order.add(new Option(t("Radarkontext","Radar context"),"echo"));
     }catch(error){console.warn("Radar context unavailable",error)}
     const source = new Map(batches.map(b=>[b.job,b.source]));
@@ -324,7 +325,7 @@ import {specials} from "./specials.mjs";
       if(r.detail) options.push([opposite ? t("Detailpaar","Detail pair") : t("Ausschnitt","Close-up"),null]);
       const pick=records["visual:"+r.id.slice(0,8)]?.targeted;
       const measure=["quadrilateral","diagonal"].includes(pick?.subject) && pick.sha256.startsWith(r.id);
-      terrain?.begin(r,network);
+      terrain?.begin(r,network,locations?.[r.id]?.point);
       if(measure) options.push([t("Maße","Lengths"),null]);
       controls.replaceChildren();
       function describe(r){
@@ -368,7 +369,9 @@ import {specials} from "./specials.mjs";
         }
         const lab=el("a","atlas-link lab-link",t("Im 3D-Radarlabor öffnen →","Open in 3D radar lab →"));
         lab.href="radar-lab.html?lang="+lang+"&image="+r.id;
-        explanation.append(lab);
+        const cut=el("a","atlas-link",t("Gelände im Querschnitt →","Terrain cross section →"));
+        cut.href="radar-lab.html?lang="+lang+"&section=1&image="+r.id+"#section";
+        explanation.append(lab,cut);
         if(!r.keys.length){
           explanation.append(el("p","",t("Für diese Blickrichtung liegt kein eigener Prüfpunkt vor.","There is no separate marker for this look.")));
         }

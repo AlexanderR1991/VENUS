@@ -148,7 +148,7 @@ if "--live" in sys.argv:
                   "media/radar/gallery.json", catalogue_data["rows"][0]["image"],
                   "media/radar/context.json", "media/radar/atla-pairs.json", "media/radar/priorities.json",
                   "water-model.js", "water-native.js", "media/gtdr-v2/manifest.json", "planet.js", "planet.css", "media/coast.png", "media/gtdr.png", "media/ocean.png",
-                  "radar-lab.html", "radar-lab.css", "radar-lab.mjs", "terrain-model.mjs", "terrain-view.mjs", "catalog-terrain.mjs",
+                  "radar-lab.html", "radar-lab.css", "radar-lab.mjs", "terrain-model.mjs", "terrain-view.mjs", "terrain-section.mjs", "section-view.mjs", "catalog-terrain.mjs",
                   "media/radar/echo-fields.json",
                   "solar.js", "solar.css", "jelitto.html", "jelitto-en.html",
                   "jelitto.css", "jelitto.js", "media/hamburg.svg", "media/jelitto.json",
@@ -424,6 +424,17 @@ def check_gallery(p, w, lang):
         assert field["grade"] == "blue" and ratings[field["atlas"]]["automaticGrade"] == "green"
         assert p.goto(base+gallery+"?colour=blue&image="+field["id"]).ok
         expect(surface).to_have_attribute("data-image",field["id"],timeout=30000)
+        # A centre-only zoom would lose the upper-left field and its blue outline.
+        for _ in range(5):
+            p.locator("#view-in").click()
+        expect(p.locator("#view-in")).to_be_disabled()
+        assert surface.evaluate("""canvas=>{
+            const rgba=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data
+            let blue=0
+            for(let i=0;i<rgba.length;i+=4)
+              if(rgba[i+3] && rgba[i+2]>220 && rgba[i+2]-rgba[i]>85 && rgba[i+1]>175) blue++
+            return blue>12
+        }""")
         p.locator("#switch-image button").last.click()
         crop = p.locator("#frame .metric-crop")
         expect(crop).to_be_visible()

@@ -61,3 +61,4 @@ console.log('VALID test panels, fixed shifts and nonoverlapping holdout windows'
 
 await import('./network.mjs')
 await import('./jpl.mjs')
+await import('./terrain-section.mjs')

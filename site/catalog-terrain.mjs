@@ -130,7 +130,8 @@ export function catalogTerrain(modal,{el,t}){
       });
       const [surface,texture]=await Promise.all([session.surface,radar(row)]);
       if(id!==ticket || !modal.open) return;
-      scene={...surface,texture,camera:session.camera,mode:"mix",ink:marks(row,pick,special)};
+      scene={...surface,texture,camera:session.camera,focus:session.focus,mode:"mix",
+             ink:marks(row,pick,special)};
       display(true);
       draw();
     }catch(error){
@@ -146,10 +147,15 @@ export function catalogTerrain(modal,{el,t}){
     restore=overview;
     load();
   }
-  function begin(row,network){
+  function begin(row,network,point){
     const net=modal.querySelector(".net-bar");
     if(net && net.parentElement!==tools) modes.after(net);
-    if(session?.key!==row.window) session={key:row.window,camera:initial()};
+    if(session?.key!==row.window){
+      // Same 0-based FMAP cell centre as the reading panel, including manual picks.
+      const focus=point ? [(point[0]+.5)/row.shape[1],(point[1]+.5)/row.shape[0]] :
+                          row.point?.map(v=>v/1000);
+      session={key:row.window,camera:initial(),focus};
+    }
     wanted=!network;
   }
   function original(){ wanted=false;stop(); }

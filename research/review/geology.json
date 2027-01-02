@@ -3329,5 +3329,187 @@
       "en": "Compare the predicted fourth edge and the continuations of the ridges in a second image."
     },
     "input": "79eac58e569499386e530a7c28b4997e561670795409e26d9fe1ff0c1829be93"
+  },
+  "visual:c0de7b3a": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Am Querband setzt sich die schmale Spur nach Süden fort. Im Rechtsblick reicht sie bis zu einem zweiten, schwächeren Band. Das passt zu einer Bruchspur quer zu mehreren Rücken.",
+      "en": "The narrow trace continues south across the band. In the right look it reaches a second, fainter band. A fracture crossing several ridges would fit this pattern."
+    },
+    "test": {
+      "de": "Die Spur an beiden Bändern auf einen seitlichen Sprung prüfen und denselben Versatz an der nächsten parallelen Spur suchen.",
+      "en": "Check for a lateral shift at each band and look for the same offset along the next parallel trace."
+    },
+    "input": "3eedb91fb7346cd6e08dbdd189b2bc23408543bf257213107b49a56a42872baa"
+  },
+  "visual:b360b9ed": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Das schräge Band schneidet beide steilen Linien. Zwischen ihnen teilt es sich in kurze Äste. Die Linien reichen auf beiden Seiten weit über den Kontakt hinaus, wie bei zwei sich kreuzenden Bruchsystemen.",
+      "en": "The oblique band crosses both steep lines and splits into short branches between them. The lines extend well beyond both contacts, consistent with two intersecting fracture sets."
+    },
+    "test": {
+      "de": "Die beiden steilen Linien nach Norden und Süden verfolgen und ihren Abstand an weiteren Querzügen messen.",
+      "en": "Follow both steep lines north and south and measure their spacing at other crossings."
+    },
+    "input": "155f304997a6a3b940ec87c459741964abc7c2ad5e8756e3ff586e22623ff266"
+  },
+  "visual:a70883cb": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die helle Linse liegt am Rand eines dunkleren Bandes. Im Rechtsblick bleibt vor allem die untere Kante sichtbar. Eine geneigte Flanke kann je nach Blickrichtung einen flächigen oder schmalen Reflex erzeugen.",
+      "en": "The bright lens sits along a darker band. Mainly its lower edge persists in the right look. A sloping flank could produce a broad or narrow return depending on look direction."
+    },
+    "test": {
+      "de": "An beiden Enden der Linse den oberen und unteren Rand getrennt vergleichen. Die Lücke weiter östlich auslassen.",
+      "en": "Compare the upper and lower boundaries separately at both ends of the lens. Exclude the gap farther east."
+    },
+    "input": "9895f261e113df71885b0b72022abf70c1268d2694a7b10552d9be380689ea92"
+  },
+  "visual:a4f7d172": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die schmale Linie biegt an ihrem Südende leicht nach Osten. Darunter zieht ein breites Band schräg weiter. Versetzte Rippen können den Anschluss vortäuschen. Die schwarze Datenlücke liegt weit östlich der Marke.",
+      "en": "The narrow line bends slightly east at its southern end. A broad band continues obliquely below it. Offset ridges could mimic a junction. The black data gap lies well east of the mark."
+    },
+    "test": {
+      "de": "Die Linien nördlich und südlich des Bandes getrennt verlängern und die seitliche Abweichung an der Bandmitte messen.",
+      "en": "Project the lines north and south of the band separately and measure their lateral offset at its midline."
+    },
+    "input": "c8c72d820c25eb240768219cae42fb1143f518f505ac9a3426c8dd2d26926350"
+  },
+  "visual:66274ada": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Eine dunkle Flanke begleitet die schräge Linie bis zum Knie. Im Rechtsblick bleibt vor allem ein kurzes, fast senkrechtes Stück hell. Wechselnde Hangneigung entlang einer gebogenen Bruchkante könnte diesen Unterschied erklären.",
+      "en": "A dark flank follows the oblique line to the bend. In the right look mainly a short near-vertical segment stays bright. A change in slope along a curved scarp could explain the difference."
+    },
+    "test": {
+      "de": "Querprofile vor, an und hinter der Biegung auf einen Wechsel der hellen Seite prüfen.",
+      "en": "Check cross sections before, at and beyond the bend for a switch in the brighter side."
+    },
+    "input": "5384d7ceb8a4a2e63a66f1e93946bb7c51f0e19a020ca1098984491f72a3cf58"
+  },
+  "visual:e3c8d736": {
+    "geology": "against",
+    "place": "against",
+    "geo": {
+      "de": "Die untere Hälfte der scheinbaren Schleife zerfällt im Linksblick in einzelne Striche. Ein schräger Zug reicht über den Rand hinaus. Mehrere kurze Rücken im selben Band können wie ein geschlossener Saum wirken.",
+      "en": "The lower half of the apparent loop breaks into separate strokes in the left look. An oblique trace extends beyond its rim. Short ridges within the same band could resemble a closed outline."
+    },
+    "test": {
+      "de": "Den erwarteten unteren Bogen in beiden Blicken mit einer geraden Fortsetzung der Diagonale vergleichen.",
+      "en": "Compare the predicted lower arc with a straight continuation of the diagonal in both looks."
+    },
+    "input": "05e196f84b2d4e1162df6dbfbb6deef58ba82bac6d6399003890efe2d1b88147"
+  },
+  "visual:f261204c": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Der dunkle ovale Kern und sein nördlicher Bogen bleiben in beiden Blicken erkennbar. Der südliche Saum und der kleinere Nachbarbogen bleiben lückenhaft. Eine Mulde oder gebogene Rippen sind möglich. Im verwendeten Kraterkatalog fehlt ein passender Eintrag.",
+      "en": "The dark oval core and its northern arc remain visible in both looks. The southern rim and smaller neighbouring arc are incomplete. A depression or curved ridges are possible. The crater catalogue used here has no matching entry."
+    },
+    "test": {
+      "de": "Den Bogen im Linksblick anpassen und die gegenüberliegenden Randabschnitte bei festem Mittelpunkt und Radius im Rechtsblick gegen versetzte Bögen prüfen.",
+      "en": "Fit the arc in the left look. Keep its centre and radius fixed and test the opposite rim segments against shifted arcs in the right look."
+    },
+    "input": "243cb085300265540e6b005846db2c98fab5651aeb2d651d04a2c871148f1b5f"
+  },
+  "visual:07397d64": {
+    "geology": "against",
+    "place": "support",
+    "geo": {
+      "de": "Die hellen Schrägzüge im Fleck laufen im Linksblick fächerförmig auseinander. Benachbarte raue Rippen passen dazu. Der gerade schwarze Streifen westlich der Marke ist eine Datenlücke im Rechtsblick.",
+      "en": "The bright diagonal traces in the patch fan apart in the left look. Adjacent rough ridges fit the pattern. The straight black strip west of the mark is a gap in the right look."
+    },
+    "test": {
+      "de": "Die Rippen an beiden Seiten der Lücke im Linksblick verfolgen und ihre Lage außerhalb der Maske im Rechtsblick prüfen.",
+      "en": "Trace the ridges on either side of the gap in the left look and check their positions outside the mask in the right look."
+    },
+    "input": "f95c28d11617caf3134bdcfb1c3b4a2307cd312f04000779b836c9bd6540464d"
+  },
+  "visual:61e5e29e": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Im Linksblick endet der breite helle Zug in einem schmalen Haken. Im Rechtsblick laufen mehrere gekrümmte Rippen durch diese Stelle. Verschiedene Flanken desselben Bündels könnten je nach Blick das stärkste Echo liefern.",
+      "en": "The broad bright band ends in a narrow hook in the left look. Several curved ridges cross this spot in the right look. Different flanks of the same bundle could give the strongest echo in each look."
+    },
+    "test": {
+      "de": "Die dunklen Zwischenräume durch den Knick hindurch verfolgen und die hellsten Kämme auf beiden Seiten einzeln zuordnen.",
+      "en": "Trace the dark gaps through the bend and match the brightest crests individually on either side."
+    },
+    "input": "b33685fd6debb753ffa9a0df09131473a1bdac9814011321156fb6af9cc00d7b"
+  },
+  "visual:4a015460": {
+    "geology": "against",
+    "place": "against",
+    "geo": {
+      "de": "Der obere Bogen trifft auf zwei schmale, ungleich lange Striche. Unten bleibt die Form offen. Die seitlichen Linien reichen unterschiedlich weit nach Süden, wie bei gestaffelten Bruchspuren.",
+      "en": "The upper arc meets two narrow strokes of unequal length. The shape stays open below. Its sides extend different distances southward, as staggered fracture traces might."
+    },
+    "test": {
+      "de": "Die vermutete untere Verbindung in beiden Bildern gegen parallele Profile innerhalb und außerhalb der Form prüfen.",
+      "en": "Test the proposed lower connection against parallel profiles inside and outside the shape in both images."
+    },
+    "input": "07d3ac67d3098f48879f3608fcc5062bfec67bacb8d87f62641383fe88a92666"
+  },
+  "visual:e9579d62": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Der westliche Haken reicht in beiden Blicken weiter nach Süden als der östliche. Ihre hellen Spitzen ändern Breite und Krümmung. Zwei geneigte Rippen könnten das erklären. Eine durchgehende Verbindung zu den langen Linien der Umgebung bleibt offen.",
+      "en": "The western hook extends farther south than the eastern one in both looks. Their bright tips change in width and curvature. Two inclined ridges could explain this. A continuous link to the long lines nearby remains uncertain."
+    },
+    "test": {
+      "de": "Die Außenränder und die hellsten Stellen beider Haken getrennt verfolgen. Prüfen, ob beim Blickwechsel nur die Helligkeitsmaxima wandern.",
+      "en": "Trace the outer edges and brightest points of each hook separately. Check whether only the peaks in brightness shift between looks."
+    },
+    "input": "0cf9a46ddf7eb04a9d6e290e3d07611fb836f8b18eab6a4764324e18bb4839f5"
+  },
+  "visual:2e8ca2e1": {
+    "geology": "mixed",
+    "place": "support",
+    "geo": {
+      "de": "Die beiden hellen Flecken entsprechen dem Hakenpaar im Linksblick. Ein dunkler Zwischenraum trennt sie in beiden Bildern. Zwei kurze Rücken sind denkbar. Der fast senkrechte Streifen weiter westlich hat eine andere Richtung.",
+      "en": "The two bright patches match the paired hooks in the left look. A dark gap separates them in both images. Two short ridges are possible. The near-vertical streak farther west has a different orientation."
+    },
+    "test": {
+      "de": "Den Abstand der beiden Rücken quer zu ihren Längsachsen an mehreren Stellen messen und dieselben Profile neben dem Paar wiederholen.",
+      "en": "Measure the spacing across the long axes of the two ridges at several points and repeat the same profiles beside the pair."
+    },
+    "input": "942f7428cea1a325149c061bdb09463cb9b90555692b0c07abf1c7fd66ae060f"
+  },
+  "visual:082cf4ac": {
+    "geology": "against",
+    "place": "against",
+    "geo": {
+      "de": "An der Engstelle liegen im Rechtsblick mehrere gekrümmte Striche seitlich versetzt. Die vier vermeintlichen Arme haben dort keinen gemeinsamen Schnittpunkt. Gestaffelte Rippen am Rand des dunklen Feldes passen zum Verlauf.",
+      "en": "Several curved strokes are offset at the narrow point in the right look. The four apparent arms lack a common intersection there. Staggered ridges along the dark patch fit their course."
+    },
+    "test": {
+      "de": "Die Mitte verdecken und von außen für jedes Armpaar einen Schnittpunkt vorhersagen. Die Abweichung im anderen Blick messen.",
+      "en": "Mask the centre and predict an intersection for each pair of arms from the outer segments. Measure the discrepancy in the other look."
+    },
+    "input": "0d3ff06911ffb0fa7940b4a5dbc82d9861251664ede57bbb7db3658f9fdfcc09"
+  },
+  "visual:2cefefbc": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "An der Spitze der dunklen Zunge bleibt ein heller Fleck. Der feine Strich nach Osten verliert im Linksblick an Kontrast. Eine raue Stelle auf einer Flanke könnte das Echo erklären. Die Lage der einzelnen Ausläufer bleibt unsicher.",
+      "en": "A bright patch persists at the tip of the dark tongue. The fine line to the east loses contrast in the left look. A rough patch on a slope could explain the return. The positions of the individual rays remain uncertain."
+    },
+    "test": {
+      "de": "Die Aufnahmen an benachbarten Rippen ausrichten und die Ausläufer des Flecks einzeln auf Richtung und Länge prüfen.",
+      "en": "Align the images using neighbouring ridges and check the direction and length of each ray separately."
+    },
+    "input": "d52dabac50cc32b7843b5928101f8948eb19937248821bfafc11ee4ac2c0d79a"
   }
 }

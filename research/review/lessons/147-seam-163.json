@@ -1,0 +1,10 @@
+{
+  "id": "147-seam-163",
+  "window": "V259-163",
+  "channel": "texture",
+  "source": "research/review/runs/B259-160-3361b4008074b2fa.json",
+  "control": "research/survey/B259-160-seam.json",
+  "note": "Im Rechtsblick treten vier große schwarze Unterbrechungen über die Grenze zu V260-161 hinweg auf. Drei Anfänge sind vollständig im Feld. Sie liegen 467 und 466 Zeilen auseinander. Die Intervalle stehen bereits in der Maske der FMAP-Mosaike. Im Linksblick sind alle Stellen belegt.",
+  "limit": "Die Abstände beschreiben fehlende Daten. Das FMAP ist bereits ein verarbeitetes Bild. Der Vergleich bestimmt weder die Ursache des Ausfalls noch die Geometrie des Bodens darunter.",
+  "nextTest": "Im nächsten angrenzenden Streifen mit Rechtsblick die Ankunft der nächsten Lücke vorab aus den drei vollständigen Anfängen schätzen. Am selben Ort die FMAP-Maske und die Deckung der ursprünglichen Aufnahmestreifen getrennt prüfen."
+}

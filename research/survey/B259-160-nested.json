@@ -1,0 +1,180 @@
+{
+  "job": "B259-160",
+  "pilot": false,
+  "source": "016ab90a4f0ddb57a9642058390426e1d21ebd05fc386f3910f4a62dbd7baff2",
+  "method": {
+    "schema": "venus-nested-edges-v1",
+    "inputs": {
+      "tools/nested_edges.py": "b85d522523071f6e30f72755d5fc2734dedb3ead8f3d418c827acdc3ada88d9e",
+      "tools/visual_sheets.py": "0a6844e105b129395a605f42f9951d0fd4f289db847e79360853a1c75dc1f628",
+      "tools/pyramids.py": "9f802d3a902721ec8944220bd3bdd3d1c82e98b34c1af1440799f1a551c40228",
+      "tools/edge_trial.py": "8fb53e3fd50e5c3be1c0be4df617a597b9164e36ab4cb7ba09a94f6cfc7ff06d",
+      "requirements.txt": "294398d4ac44e71538e81e0b542ac0d007a02c5e25cec411c4566a879903b8a0",
+      "requirements-scan.txt": "082df863cf30825e363ab928b145d88f28414560e0442f3f37f6d68a04408485"
+    }
+  },
+  "addedAreaKm2": 0,
+  "views": [
+    {
+      "id": "V259-160",
+      "look": "Left",
+      "sha256": "c0de7b3a669767e01213dadb2f36d755bfad87d74f7135738862b85e02cc7da0",
+      "otherSha256": "b360b9edf1cb19fe97f7f3b1c29e252a16129c4b75d1f02662b110ad82eb1629",
+      "lines": 7,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-160",
+      "look": "Right",
+      "sha256": "b360b9edf1cb19fe97f7f3b1c29e252a16129c4b75d1f02662b110ad82eb1629",
+      "otherSha256": "c0de7b3a669767e01213dadb2f36d755bfad87d74f7135738862b85e02cc7da0",
+      "lines": 23,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-161",
+      "look": "Left",
+      "sha256": "a70883cbae683a39c24525eaaff367c8d4a7fde715411f8705e5c8ab0a95e1a7",
+      "otherSha256": "a4f7d17203146e8a20ae96fd8b8eb543f7aaed23f56d258af76849047019882b",
+      "lines": 7,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-161",
+      "look": "Right",
+      "sha256": "a4f7d17203146e8a20ae96fd8b8eb543f7aaed23f56d258af76849047019882b",
+      "otherSha256": "a70883cbae683a39c24525eaaff367c8d4a7fde715411f8705e5c8ab0a95e1a7",
+      "lines": 25,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-162",
+      "look": "Left",
+      "sha256": "66274adabff04033409d534c121b67fd251ff3ba500de895df29a92b369f4850",
+      "otherSha256": "e3c8d7360a1ac84577b4a85c90c8b2eb3c1186151b68fb309947b6872b80dfaa",
+      "lines": 9,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-162",
+      "look": "Right",
+      "sha256": "e3c8d7360a1ac84577b4a85c90c8b2eb3c1186151b68fb309947b6872b80dfaa",
+      "otherSha256": "66274adabff04033409d534c121b67fd251ff3ba500de895df29a92b369f4850",
+      "lines": 13,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-163",
+      "look": "Left",
+      "sha256": "f261204cb2de27468053651eed0e0b76daf3418edccdf1512038f42dbe47ab3a",
+      "otherSha256": "07397d648cc45b10baeca7e6ee1e7670cb560a99397168d876a8fbb8c400c761",
+      "lines": 10,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-163",
+      "look": "Right",
+      "sha256": "07397d648cc45b10baeca7e6ee1e7670cb560a99397168d876a8fbb8c400c761",
+      "otherSha256": "f261204cb2de27468053651eed0e0b76daf3418edccdf1512038f42dbe47ab3a",
+      "lines": 15,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-164",
+      "look": "Left",
+      "sha256": "61e5e29e135e42b18e36c175493069fcbc18d161c99b079aa97fc99fc89d6edb",
+      "otherSha256": "4a015460d5912668ec951f6625cd72830e55416a46b45f689b7bc2c18b0ed4ad",
+      "lines": 132,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-164",
+      "look": "Right",
+      "sha256": "4a015460d5912668ec951f6625cd72830e55416a46b45f689b7bc2c18b0ed4ad",
+      "otherSha256": "61e5e29e135e42b18e36c175493069fcbc18d161c99b079aa97fc99fc89d6edb",
+      "lines": 220,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-165",
+      "look": "Left",
+      "sha256": "e9579d62adbc86c3141aa2fc2fbaafd3ff2c33b546bc450f59c91ccd63caa52a",
+      "otherSha256": "2e8ca2e11e7de181315951a17e6bf432d95b1c0080db64ad74b37585c13349c6",
+      "lines": 35,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-165",
+      "look": "Right",
+      "sha256": "2e8ca2e11e7de181315951a17e6bf432d95b1c0080db64ad74b37585c13349c6",
+      "otherSha256": "e9579d62adbc86c3141aa2fc2fbaafd3ff2c33b546bc450f59c91ccd63caa52a",
+      "lines": 50,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-166",
+      "look": "Left",
+      "sha256": "f51a61cc0ddfbb96be8daf24c3952655e2a402577bbf77e906d16cba6c7d0fad",
+      "otherSha256": "e325b314028121c259837acc9d3f4526534b16f5a066891e139ffd8d15e67f28",
+      "lines": 7,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-166",
+      "look": "Right",
+      "sha256": "e325b314028121c259837acc9d3f4526534b16f5a066891e139ffd8d15e67f28",
+      "otherSha256": "f51a61cc0ddfbb96be8daf24c3952655e2a402577bbf77e906d16cba6c7d0fad",
+      "lines": 17,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-167",
+      "look": "Left",
+      "sha256": "082cf4ac2d6034a4fc710223cd7f81a00195e30c95deba6d70a7b8436d411d59",
+      "otherSha256": "2cefefbcd496e45693451dcc8c25fa673050deb54ca7832907918afd911d44ae",
+      "lines": 421,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    },
+    {
+      "id": "V259-167",
+      "look": "Right",
+      "sha256": "2cefefbcd496e45693451dcc8c25fa673050deb54ca7832907918afd911d44ae",
+      "otherSha256": "082cf4ac2d6034a4fc710223cd7f81a00195e30c95deba6d70a7b8436d411d59",
+      "lines": 420,
+      "tested": 0,
+      "supported": 0,
+      "candidates": []
+    }
+  ],
+  "digest": "d92a203ad842f50c48756325d430a8127dd2354b124f4286d1539afaa206bbc4"
+}

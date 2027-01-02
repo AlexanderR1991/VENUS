@@ -1,0 +1,133 @@
+{
+  "job": "B259-160",
+  "window": "V259-167",
+  "addedAreaKm2": 0,
+  "source": "016ab90a4f0ddb57a9642058390426e1d21ebd05fc386f3910f4a62dbd7baff2",
+  "inputs": {
+    "research/survey/B260-160-transfer.py": "3c657cd8d57277a79fa99ac448267be53152ee70ec8624ba25d48460a4af59ef",
+    "research/survey/B259-160-network.json": "c35d86032d66c295610db3d34bbadccb9d714d0596f117443bf7cff8152bfd8f",
+    "research/survey/B259-160-gaps.json": "e19200ab0e45cdf765fdd65b2ca6ff1dbb27d89e7e227ae02cf8ecc2aeab988c"
+  },
+  "sha256": {
+    "Left": "082cf4ac2d6034a4fc710223cd7f81a00195e30c95deba6d70a7b8436d411d59",
+    "Right": "2cefefbcd496e45693451dcc8c25fa673050deb54ca7832907918afd911d44ae"
+  },
+  "method": "489751943445c96a387b254395482160e84a407ab8d58f6ef21d6f519e682584",
+  "minIoU": 0.5,
+  "origin": "Zero-based pixel centres, east right, south down",
+  "scope": "All original cell pairs. Fixed opposite look, no registration adjustment.",
+  "sampleM": 75,
+  "separationM": 54760.48,
+  "records": [
+    {
+      "look": "Left",
+      "mode": "dark",
+      "edgePixels": 10,
+      "centreXY": [
+        1236.3,
+        684.1
+      ],
+      "lat": -57.746054,
+      "lonE": 160.941644,
+      "identicalEdgeWithoutClosing": false,
+      "pair": {
+        "ids": [
+          3,
+          4
+        ],
+        "unbridged": false,
+        "reverse": false
+      },
+      "cells": [
+        {
+          "size": 50,
+          "xy": [
+            1234,
+            681
+          ],
+          "unbridged": {
+            "iou": 0,
+            "match": null
+          },
+          "reverse": {
+            "iou": 0.0,
+            "match": null
+          }
+        },
+        {
+          "size": 52,
+          "xy": [
+            1237,
+            688
+          ],
+          "unbridged": {
+            "iou": 0,
+            "match": null
+          },
+          "reverse": {
+            "iou": 0.0,
+            "match": null
+          }
+        }
+      ]
+    },
+    {
+      "look": "Right",
+      "mode": "bright",
+      "edgePixels": 11,
+      "centreXY": [
+        507.0,
+        649.090909
+      ],
+      "lat": -57.721192,
+      "lonE": 159.97695,
+      "identicalEdgeWithoutClosing": true,
+      "pair": {
+        "ids": [
+          3,
+          5
+        ],
+        "unbridged": true,
+        "reverse": false
+      },
+      "cells": [
+        {
+          "size": 186,
+          "xy": [
+            508,
+            639
+          ],
+          "unbridged": {
+            "iou": 0.983957,
+            "match": [
+              "bright",
+              1
+            ]
+          },
+          "reverse": {
+            "iou": 0.0,
+            "match": null
+          }
+        },
+        {
+          "size": 133,
+          "xy": [
+            506,
+            657
+          ],
+          "unbridged": {
+            "iou": 0.970588,
+            "match": [
+              "bright",
+              2
+            ]
+          },
+          "reverse": {
+            "iou": 0.0,
+            "match": null
+          }
+        }
+      ]
+    }
+  ]
+}

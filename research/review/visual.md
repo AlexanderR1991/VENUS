@@ -234,3 +234,9 @@ Bis einschließlich B036-056 umfasst das [Bildregister](visual.json) 396 Fenster
 Folge in [V015-028](https://alexanderr1991.github.io/VENUS/aufnahmen.html?run=B015-024&image=1596b0709301e8f5) der hellen Spur rechts unten. Vergleiche die Stufen mit der Linie weiter rechts. Springt sie auf denselben Zeilen? Im [vergrößerten Ausschnitt](../survey/B015-024-step.svg) siehst du die drei Stellen. Die hellen Punkte der ersten Prüfmarke liegen weiter westlich. Im [Zeilenvergleich](../survey/B015-024.md) ist der Versatz lokal und schon vor der Umrechnung sichtbar. Die ursprünglichen Aufnahmestreifen könnten eine mögliche Naht im Mosaik klären.
 
 Bis einschließlich B015-024 umfasst das [Bildregister](visual.json) 404 Fenster mit 582 Ansichten, 334 lokalen Vergleichen und 4.088 vollständigen Texturfeldern. Die 239 Hinweise verteilen sich auf 203 Fenster.
+
+## B259-160 · Welche Bögen bleiben?
+
+Folge dem hellen Rand über dem [dunklen Oval in V259-163](https://alexanderr1991.github.io/VENUS/aufnahmen.html?run=B259-160&image=f261204cb2de2746). Wo verliert er sich im zweiten Blick? Im [Vergleich über die Fenstergrenze](../survey/B259-160-seam.svg) bleiben Teile des Bogens erhalten. Die vier schmalen schwarzen Unterbrechungen rechts davon fallen in Lücken der Datenmaske. Beim [Hakenpaar in V259-165](https://alexanderr1991.github.io/VENUS/aufnahmen.html?run=B259-160&image=2e8ca2e11e7de181) übertrifft der Kontrast in jeder Ansicht alle acht Nachbarfelder. Die [Gegenproben](../survey/B259-160.md) zeigen, wie sich die hellen Flanken zwischen den Ansichten verschieben.
+
+Bis einschließlich B259-160 umfasst das [Bildregister](visual.json) 412 Fenster mit 598 Ansichten, 350 lokalen Vergleichen und 4.208 vollständigen Texturfeldern. Die 253 Hinweise verteilen sich auf 210 Fenster.

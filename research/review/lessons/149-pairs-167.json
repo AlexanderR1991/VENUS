@@ -1,0 +1,10 @@
+{
+  "id": "149-pairs-167",
+  "window": "V259-167",
+  "channel": "network",
+  "source": "research/review/runs/B259-160-3361b4008074b2fa.json",
+  "control": "research/survey/B259-160-transfer.json",
+  "note": "In V259-167 findet der Netztest aus jeder Richtung ein Paar benachbarter Zellen. Zwischen den Mittelpunkten ihrer gemeinsamen Kanten liegen 54,76 km. Ohne Lückenschluss verschwinden die beiden dunklen Zellen links. Rechts bleiben die gemeinsame Kante und über 97 % Flächenübereinstimmung beider hellen Zellen erhalten.",
+  "limit": "Die Ortsprüfung folgte auf den Zählvergleich. Keine der vier Innenflächen überlappt eine erkannte Zelle im Gegenblick an derselben Stelle. Schon kleine Lagefehler oder Kontrastwechsel können die Erkennung einer geschlossenen Fläche verhindern.",
+  "nextTest": "Im nächsten beidseitig abgedeckten Paket vorab die Flächenüberlappung für beide Zellen und den Erhalt der gemeinsamen Kante ohne Lückenschluss prüfen. Ergebnisse an festem Ort und mit extern geschätztem Versatz getrennt melden."
+}

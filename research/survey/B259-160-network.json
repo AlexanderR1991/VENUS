@@ -1,0 +1,573 @@
+{
+  "method": "489751943445c96a387b254395482160e84a407ab8d58f6ef21d6f519e682584",
+  "addedAreaKm2": 0,
+  "views": [
+    {
+      "id": "V259-160",
+      "look": "Left",
+      "source": "c0de7b3a669767e01213dadb2f36d755bfad87d74f7135738862b85e02cc7da0",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 1457,
+        "components": 52,
+        "junctions": 1,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 1,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      },
+      "dark": {
+        "pixels": 125,
+        "components": 6,
+        "junctions": 0,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": null
+      }
+    },
+    {
+      "id": "V259-160",
+      "look": "Right",
+      "source": "b360b9edf1cb19fe97f7f3b1c29e252a16129c4b75d1f02662b110ad82eb1629",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1145669,
+      "threshold": 9,
+      "bright": {
+        "pixels": 3141,
+        "components": 102,
+        "junctions": 17,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 17,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      },
+      "dark": {
+        "pixels": 716,
+        "components": 28,
+        "junctions": 5,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 5,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      }
+    },
+    {
+      "id": "V259-161",
+      "look": "Left",
+      "source": "a70883cbae683a39c24525eaaff367c8d4a7fde715411f8705e5c8ab0a95e1a7",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 1154,
+        "components": 47,
+        "junctions": 1,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 1,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      },
+      "dark": {
+        "pixels": 101,
+        "components": 5,
+        "junctions": 0,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": null
+      }
+    },
+    {
+      "id": "V259-161",
+      "look": "Right",
+      "source": "a4f7d17203146e8a20ae96fd8b8eb543f7aaed23f56d258af76849047019882b",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1146914,
+      "threshold": 9,
+      "bright": {
+        "pixels": 2851,
+        "components": 96,
+        "junctions": 13,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 13,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      },
+      "dark": {
+        "pixels": 1282,
+        "components": 47,
+        "junctions": 13,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 13,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      }
+    },
+    {
+      "id": "V259-162",
+      "look": "Left",
+      "source": "66274adabff04033409d534c121b67fd251ff3ba500de895df29a92b369f4850",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 1134,
+        "components": 45,
+        "junctions": 1,
+        "cells": 1,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 1,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      },
+      "dark": {
+        "pixels": 195,
+        "components": 9,
+        "junctions": 1,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 1,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      }
+    },
+    {
+      "id": "V259-162",
+      "look": "Right",
+      "source": "e3c8d7360a1ac84577b4a85c90c8b2eb3c1186151b68fb309947b6872b80dfaa",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 1712,
+        "components": 65,
+        "junctions": 8,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 8,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      },
+      "dark": {
+        "pixels": 346,
+        "components": 16,
+        "junctions": 1,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 1,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      }
+    },
+    {
+      "id": "V259-163",
+      "look": "Left",
+      "source": "f261204cb2de27468053651eed0e0b76daf3418edccdf1512038f42dbe47ab3a",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 457,
+        "components": 19,
+        "junctions": 0,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": null
+      },
+      "dark": {
+        "pixels": 68,
+        "components": 3,
+        "junctions": 0,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": null
+      }
+    },
+    {
+      "id": "V259-163",
+      "look": "Right",
+      "source": "07397d648cc45b10baeca7e6ee1e7670cb560a99397168d876a8fbb8c400c761",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1143271,
+      "threshold": 9,
+      "bright": {
+        "pixels": 1750,
+        "components": 69,
+        "junctions": 11,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 11,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      },
+      "dark": {
+        "pixels": 914,
+        "components": 36,
+        "junctions": 8,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 8,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      }
+    },
+    {
+      "id": "V259-164",
+      "look": "Left",
+      "source": "61e5e29e135e42b18e36c175493069fcbc18d161c99b079aa97fc99fc89d6edb",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 4669,
+        "components": 136,
+        "junctions": 9,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 9,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      },
+      "dark": {
+        "pixels": 960,
+        "components": 37,
+        "junctions": 3,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 3,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      }
+    },
+    {
+      "id": "V259-164",
+      "look": "Right",
+      "source": "4a015460d5912668ec951f6625cd72830e55416a46b45f689b7bc2c18b0ed4ad",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 8846,
+        "components": 232,
+        "junctions": 60,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 60,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      },
+      "dark": {
+        "pixels": 2612,
+        "components": 91,
+        "junctions": 18,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 18,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      }
+    },
+    {
+      "id": "V259-165",
+      "look": "Left",
+      "source": "e9579d62adbc86c3141aa2fc2fbaafd3ff2c33b546bc450f59c91ccd63caa52a",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 2390,
+        "components": 89,
+        "junctions": 8,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 8,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 2
+        }
+      },
+      "dark": {
+        "pixels": 334,
+        "components": 13,
+        "junctions": 2,
+        "cells": 1,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 2,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      }
+    },
+    {
+      "id": "V259-165",
+      "look": "Right",
+      "source": "2e8ca2e11e7de181315951a17e6bf432d95b1c0080db64ad74b37585c13349c6",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 3604,
+        "components": 113,
+        "junctions": 13,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 13,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      },
+      "dark": {
+        "pixels": 703,
+        "components": 29,
+        "junctions": 5,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 5,
+          "fixed": 0,
+          "minus16": 2,
+          "plus16": 0
+        }
+      }
+    },
+    {
+      "id": "V259-166",
+      "look": "Left",
+      "source": "f51a61cc0ddfbb96be8daf24c3952655e2a402577bbf77e906d16cba6c7d0fad",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 1399,
+        "components": 59,
+        "junctions": 1,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 1,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      },
+      "dark": {
+        "pixels": 160,
+        "components": 7,
+        "junctions": 0,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": null
+      }
+    },
+    {
+      "id": "V259-166",
+      "look": "Right",
+      "source": "e325b314028121c259837acc9d3f4526534b16f5a066891e139ffd8d15e67f28",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 3601,
+        "components": 143,
+        "junctions": 15,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 15,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      },
+      "dark": {
+        "pixels": 716,
+        "components": 32,
+        "junctions": 7,
+        "cells": 0,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 7,
+          "fixed": 0,
+          "minus16": 0,
+          "plus16": 0
+        }
+      }
+    },
+    {
+      "id": "V259-167",
+      "look": "Left",
+      "source": "082cf4ac2d6034a4fc710223cd7f81a00195e30c95deba6d70a7b8436d411d59",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 15410,
+        "components": 342,
+        "junctions": 168,
+        "cells": 5,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 162,
+          "fixed": 4,
+          "minus16": 4,
+          "plus16": 7
+        }
+      },
+      "dark": {
+        "pixels": 7685,
+        "components": 199,
+        "junctions": 124,
+        "cells": 6,
+        "pairs": 1,
+        "reverse": {
+          "eligible": 122,
+          "fixed": 3,
+          "minus16": 6,
+          "plus16": 6
+        }
+      }
+    },
+    {
+      "id": "V259-167",
+      "look": "Right",
+      "source": "2cefefbcd496e45693451dcc8c25fa673050deb54ca7832907918afd911d44ae",
+      "shape": [
+        768,
+        1536
+      ],
+      "eligible": 1152144,
+      "threshold": 9,
+      "bright": {
+        "pixels": 19085,
+        "components": 398,
+        "junctions": 254,
+        "cells": 12,
+        "pairs": 1,
+        "reverse": {
+          "eligible": 248,
+          "fixed": 3,
+          "minus16": 6,
+          "plus16": 9
+        }
+      },
+      "dark": {
+        "pixels": 9726,
+        "components": 224,
+        "junctions": 165,
+        "cells": 7,
+        "pairs": 0,
+        "reverse": {
+          "eligible": 160,
+          "fixed": 5,
+          "minus16": 6,
+          "plus16": 2
+        }
+      }
+    }
+  ]
+}

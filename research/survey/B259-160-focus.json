@@ -1,0 +1,1291 @@
+{
+  "job": "B259-160",
+  "source": "research/review/runs/second/B259-160-3b7d149fb4637e64.json",
+  "digest": "1c39de38dc16bcf57551278166306ff5563d43967cfe78b370d2afb6ac159b2a",
+  "basis": "Je Fenster und Blick. focus ist die Mitte in Rasterkantenkoordinaten, fields nennt Art und Ursprung der 384er-Felder. Paare nach Zusammenlegung identischer Quadrate. Getrennte Quadrate können dieselbe Flanke zeigen.",
+  "addedAreaKm2": 0,
+  "size": 48,
+  "control": {
+    "input": "384 × 768, x < 192: DN 80, x ≥ 192: DN 150",
+    "originsY": [
+      0,
+      192,
+      384
+    ],
+    "focus": [
+      [
+        192,
+        24
+      ],
+      [
+        192,
+        216
+      ],
+      [
+        192,
+        408
+      ]
+    ],
+    "summary": {
+      "boards": 3,
+      "distinct": 3,
+      "repeated": 0,
+      "pairs": 3,
+      "intersecting": 0,
+      "disjoint": 3
+    }
+  },
+  "summary": {
+    "boards": 32,
+    "distinct": 30,
+    "repeated": 2,
+    "pairs": 21,
+    "intersecting": 0,
+    "disjoint": 21
+  },
+  "overlaps": [],
+  "records": [
+    {
+      "window": "V259-160",
+      "look": "Left",
+      "focus": [
+        360,
+        552
+      ],
+      "fields": [
+        [
+          "offset",
+          0,
+          192
+        ]
+      ],
+      "note": "Der breite helle Ausläufer unten rechts ist im Gegenblick körnig. Die hohe Linie links davon bleibt getrennt."
+    },
+    {
+      "window": "V259-160",
+      "look": "Left",
+      "focus": [
+        1320,
+        528
+      ],
+      "fields": [
+        [
+          "unusual",
+          1152,
+          384
+        ]
+      ],
+      "note": "Das helle Knie in der Bildmitte wechselt die helle Seite. Die dünne Diagonale läuft über die Ecke hinaus."
+    },
+    {
+      "window": "V259-160",
+      "look": "Right",
+      "focus": [
+        624,
+        24
+      ],
+      "fields": [
+        [
+          "unusual",
+          384,
+          0
+        ]
+      ],
+      "note": "Am oberen Bildrand läuft das flache helle Band aus. Im Gegenbild verliert es schon vor dem Rand seine Kontur."
+    },
+    {
+      "window": "V259-161",
+      "look": "Left",
+      "focus": [
+        216,
+        24
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          0
+        ]
+      ],
+      "note": "Ein breites Echo oben links endet am Bildrand. Darunter zieht in beiden Blicken eine feinere gewellte Kante entlang."
+    },
+    {
+      "window": "V259-161",
+      "look": "Left",
+      "focus": [
+        1512,
+        408
+      ],
+      "fields": [
+        [
+          "unusual",
+          1152,
+          384
+        ]
+      ],
+      "note": "Ein schräger heller Fleck erreicht die obere rechte Ecke. Auf dieser Tafel fehlt die Gegenansicht für die Randprüfung."
+    },
+    {
+      "window": "V259-161",
+      "look": "Right",
+      "focus": [
+        753,
+        552
+      ],
+      "fields": [
+        [
+          "unusual",
+          729,
+          384
+        ]
+      ],
+      "note": "Das kaum abgesetzte helle Korn links zeichnet im Gegenblick eine schmale Schräge. Die steile Linie steht weiter rechts."
+    },
+    {
+      "window": "V259-162",
+      "look": "Left",
+      "focus": [
+        528,
+        288
+      ],
+      "fields": [
+        [
+          "offset",
+          384,
+          192
+        ]
+      ],
+      "note": "Ein schwach welliges Band läuft flach durch die Markierung. Beide Ansichten lassen es nach rechts hin verfolgen."
+    },
+    {
+      "window": "V259-162",
+      "look": "Left",
+      "focus": [
+        600,
+        600
+      ],
+      "fields": [
+        [
+          "offset",
+          576,
+          384
+        ]
+      ],
+      "note": "Die Linie am linken Rand ist auch gegenüber hell. Erst weiter rechts kreuzt sie dort einen scharf begrenzten Sprenkelstreifen."
+    },
+    {
+      "window": "V259-162",
+      "look": "Left",
+      "focus": [
+        1512,
+        432
+      ],
+      "fields": [
+        [
+          "unusual",
+          1152,
+          384
+        ]
+      ],
+      "note": "Dicht am rechten Rand fällt ein gedrungener heller Kern mit kurzem Ausläufer auf. Die Gegenansicht zeigt den Kern ebenfalls."
+    },
+    {
+      "window": "V259-162",
+      "look": "Right",
+      "focus": [
+        672,
+        552
+      ],
+      "fields": [
+        [
+          "offset",
+          384,
+          192
+        ]
+      ],
+      "note": "Im unteren Rahmen steht ein schmaler schwarz und weiß gesprenkelter Streifen nur im Rechtsblick. Ein flächiger Ausfall ist hier nicht zu erkennen."
+    },
+    {
+      "window": "V259-162",
+      "look": "Right",
+      "focus": [
+        1224,
+        240
+      ],
+      "fields": [
+        [
+          "offset",
+          960,
+          0
+        ]
+      ],
+      "note": "Über dem langen flachen Band liegt eine kurze helle Verdickung. Sie hat gegenüber eine schwächere, ausgefranste Kontur."
+    },
+    {
+      "window": "V259-162",
+      "look": "Right",
+      "focus": [
+        1488,
+        432
+      ],
+      "fields": [
+        [
+          "unusual",
+          1152,
+          384
+        ]
+      ],
+      "note": "Das punktförmige Echo am unteren Rand der Markierung teilt sich nach oben. Der Kern bleibt in beiden Ansichten hell."
+    },
+    {
+      "window": "V259-163",
+      "look": "Left",
+      "focus": [
+        360,
+        312
+      ],
+      "fields": [
+        [
+          "offset",
+          0,
+          192
+        ]
+      ],
+      "note": "Zwei schräge Linien reichen bis zum rechten Rand. Die markierte Aufhellung wird im Gegenbild schwächer als der längere untere Ast."
+    },
+    {
+      "window": "V259-163",
+      "look": "Left",
+      "focus": [
+        744,
+        480
+      ],
+      "fields": [
+        [
+          "unusual",
+          384,
+          384
+        ]
+      ],
+      "note": "Am Ende einer flachen Schräglinie sitzt ein kleiner heller Knoten. Im Gegenblick liegt der stärkste Teil am unteren Rand des Rahmens."
+    },
+    {
+      "window": "V259-163",
+      "look": "Left",
+      "focus": [
+        936,
+        336
+      ],
+      "fields": [
+        [
+          "offset",
+          576,
+          0
+        ]
+      ],
+      "note": "Das dunklere Korn rechts unten hat keine scharfe Begrenzung. Auffälliger bleibt die geschwungene Diagonale oberhalb."
+    },
+    {
+      "window": "V259-163",
+      "look": "Right",
+      "focus": [
+        744,
+        480
+      ],
+      "fields": [
+        [
+          "baseline",
+          384,
+          384
+        ],
+        [
+          "unusual",
+          384,
+          384
+        ]
+      ],
+      "note": "Die helle Schräge im Rahmen läuft aus einer S-förmigen Linie heraus. Sie erscheint im Gegenblick breiter und endet oben stumpf. Dieselbe Tafel wie bei der regulären Auswahl rechts. Die helle Spitze des schrägen Bandes liefert hier keinen zweiten Ort."
+    },
+    {
+      "window": "V259-164",
+      "look": "Left",
+      "focus": [
+        456,
+        216
+      ],
+      "fields": [
+        [
+          "offset",
+          192,
+          0
+        ]
+      ],
+      "note": "Zwei enge helle Rippen ziehen durch die Mitte des Rahmens. Auf der Gegenseite verbreitert sich die rechte zu einem Band."
+    },
+    {
+      "window": "V259-164",
+      "look": "Left",
+      "focus": [
+        864,
+        144
+      ],
+      "fields": [
+        [
+          "offset",
+          576,
+          0
+        ]
+      ],
+      "note": "Die helle Flanke am unteren rechten Rand des Keils bleibt deutlich. Der dunkle Innenraum öffnet sich nach oben ins übrige Band."
+    },
+    {
+      "window": "V259-164",
+      "look": "Left",
+      "focus": [
+        888,
+        504
+      ],
+      "fields": [
+        [
+          "offset",
+          768,
+          192
+        ],
+        [
+          "unusual",
+          768,
+          192
+        ]
+      ],
+      "note": "Am Knick steht ein heller kurzer Ast. Unter der anderen Blickrichtung verläuft der helle Teil deutlich rechts neben der Markierung. Identisch mit dem versetzten Ausschnitt. Die zwei langen Flanken liegen im Gegenblick weiter rechts und trennen sich am Knick."
+    },
+    {
+      "window": "V259-164",
+      "look": "Right",
+      "focus": [
+        48,
+        528
+      ],
+      "fields": [
+        [
+          "offset",
+          0,
+          192
+        ]
+      ],
+      "note": "Ein breites helles Feld links unten läuft zu einem feinen Faden aus. Der Übergang hat auch gegenüber keine geschlossene Kontur."
+    },
+    {
+      "window": "V259-164",
+      "look": "Right",
+      "focus": [
+        480,
+        216
+      ],
+      "fields": [
+        [
+          "unusual",
+          192,
+          0
+        ]
+      ],
+      "note": "Die stärkere rechte Spur ragt aus einem Paar heller schräger Linien hervor. Links zeigt sich daneben noch eine feinere Parallelspur."
+    },
+    {
+      "window": "V259-164",
+      "look": "Right",
+      "focus": [
+        672,
+        360
+      ],
+      "fields": [
+        [
+          "baseline",
+          384,
+          0
+        ]
+      ],
+      "note": "Ein heller, leicht gewölbter Rand schneidet die obere Rahmenecke. Die Fläche darunter bleibt in beiden Ansichten dunkel gesprenkelt."
+    },
+    {
+      "window": "V259-164",
+      "look": "Right",
+      "focus": [
+        1272,
+        576
+      ],
+      "fields": [
+        [
+          "baseline",
+          1152,
+          384
+        ]
+      ],
+      "note": "Zwei steile helle Spuren bleiben am Hang erkennbar. Ihr Abstand variiert nach oben und die hellste Spur wechselt die Seite."
+    },
+    {
+      "window": "V259-165",
+      "look": "Left",
+      "focus": [
+        1056,
+        240
+      ],
+      "fields": [
+        [
+          "unusual",
+          960,
+          0
+        ]
+      ],
+      "note": "Ein kurzer heller Doppelstrich liegt in einer viel längeren Diagonale. Im Gegenbild rückt die stärkste Stelle an den rechten Rand."
+    },
+    {
+      "window": "V259-165",
+      "look": "Right",
+      "focus": [
+        1248,
+        120
+      ],
+      "fields": [
+        [
+          "unusual",
+          960,
+          0
+        ]
+      ],
+      "note": "Im rechten oberen Teil kreuzen sich zwei breite unruhige Bänder. Die hellen Stücke des flacheren Bandes bleiben über den Rahmen hinaus erkennbar."
+    },
+    {
+      "window": "V259-166",
+      "look": "Left",
+      "focus": [
+        72,
+        96
+      ],
+      "fields": [
+        [
+          "unusual",
+          0,
+          0
+        ]
+      ],
+      "note": "Ein sehr kurzer heller Strich steigt von links unter ein flacheres Band. Seine Spitze verliert sich gegenüber im Korn."
+    },
+    {
+      "window": "V259-166",
+      "look": "Right",
+      "focus": [
+        168,
+        120
+      ],
+      "fields": [
+        [
+          "unusual",
+          0,
+          0
+        ]
+      ],
+      "note": "Auf dem oberen Ast liegt ein heller schräger Abschnitt. Eine ähnlich gerichtete längere Linie zieht etwas weiter unten durch beide Ausschnitte."
+    },
+    {
+      "window": "V259-167",
+      "look": "Left",
+      "focus": [
+        816,
+        720
+      ],
+      "fields": [
+        [
+          "unusual",
+          576,
+          384
+        ]
+      ],
+      "note": "Drei eng gestaffelte helle Streifen enden an einer breiten Schrägkante. Das Paket liegt im Gegenbild weiter rechts."
+    },
+    {
+      "window": "V259-167",
+      "look": "Right",
+      "focus": [
+        96,
+        96
+      ],
+      "fields": [
+        [
+          "baseline",
+          0,
+          0
+        ]
+      ],
+      "note": "Ein kurzer aufrechter Strich kreuzt eine schwache Querspur. Der stärkste Fleck verlagert sich leicht nach links im Gegenblick."
+    },
+    {
+      "window": "V259-167",
+      "look": "Right",
+      "focus": [
+        1296,
+        264
+      ],
+      "fields": [
+        [
+          "unusual",
+          960,
+          192
+        ]
+      ],
+      "note": "Die Markierung erfasst mehrere helle gebogene Rippen. Gegenüber fällt hier zwischen zwei hellen Linien ein breiterer dunkler Streifen auf."
+    }
+  ],
+  "boundaries": {
+    "exploratory": true,
+    "filterPx": [
+      3,
+      7,
+      15
+    ],
+    "percentile": [
+      25,
+      50,
+      75
+    ],
+    "method": "Nach Sichtung gewählt. box umfasst alle zugehörigen Felder, rechts und unten exklusiv. Zeilen nach Medianfilter, Spalten nach Perzentil der gefilterten Werte. Eine Zelle unter der Schwelle gehört zum Saum, wenn mindestens einer ihrer vier direkten Nachbarn die Schwelle erreicht oder übersteigt. shared zählt die über Kante oder Ecke verbundenen Säume, die beide Quadrate treffen. null bei Datenlücken. Auch Rauschen und Verzweigungen können Säume verbinden.",
+    "pairs": [
+      {
+        "window": "V259-160",
+        "look": "Left",
+        "a": [
+          360,
+          552
+        ],
+        "b": [
+          1320,
+          528
+        ],
+        "box": [
+          0,
+          192,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-161",
+        "look": "Left",
+        "a": [
+          216,
+          24
+        ],
+        "b": [
+          1512,
+          408
+        ],
+        "box": [
+          192,
+          0,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-162",
+        "look": "Left",
+        "a": [
+          528,
+          288
+        ],
+        "b": [
+          600,
+          600
+        ],
+        "box": [
+          384,
+          192,
+          960,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "window": "V259-162",
+        "look": "Left",
+        "a": [
+          528,
+          288
+        ],
+        "b": [
+          1512,
+          432
+        ],
+        "box": [
+          384,
+          192,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-162",
+        "look": "Left",
+        "a": [
+          600,
+          600
+        ],
+        "b": [
+          1512,
+          432
+        ],
+        "box": [
+          576,
+          384,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-162",
+        "look": "Right",
+        "a": [
+          672,
+          552
+        ],
+        "b": [
+          1224,
+          240
+        ],
+        "box": [
+          384,
+          0,
+          1344,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-162",
+        "look": "Right",
+        "a": [
+          672,
+          552
+        ],
+        "b": [
+          1488,
+          432
+        ],
+        "box": [
+          384,
+          192,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "window": "V259-162",
+        "look": "Right",
+        "a": [
+          1224,
+          240
+        ],
+        "b": [
+          1488,
+          432
+        ],
+        "box": [
+          960,
+          0,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-163",
+        "look": "Left",
+        "a": [
+          360,
+          312
+        ],
+        "b": [
+          744,
+          480
+        ],
+        "box": [
+          0,
+          192,
+          768,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-163",
+        "look": "Left",
+        "a": [
+          360,
+          312
+        ],
+        "b": [
+          936,
+          336
+        ],
+        "box": [
+          0,
+          0,
+          960,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-163",
+        "look": "Left",
+        "a": [
+          744,
+          480
+        ],
+        "b": [
+          936,
+          336
+        ],
+        "box": [
+          384,
+          0,
+          960,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-164",
+        "look": "Left",
+        "a": [
+          456,
+          216
+        ],
+        "b": [
+          864,
+          144
+        ],
+        "box": [
+          192,
+          0,
+          960,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-164",
+        "look": "Left",
+        "a": [
+          456,
+          216
+        ],
+        "b": [
+          888,
+          504
+        ],
+        "box": [
+          192,
+          0,
+          1152,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-164",
+        "look": "Left",
+        "a": [
+          864,
+          144
+        ],
+        "b": [
+          888,
+          504
+        ],
+        "box": [
+          576,
+          0,
+          1152,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-164",
+        "look": "Right",
+        "a": [
+          48,
+          528
+        ],
+        "b": [
+          480,
+          216
+        ],
+        "box": [
+          0,
+          0,
+          576,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-164",
+        "look": "Right",
+        "a": [
+          48,
+          528
+        ],
+        "b": [
+          672,
+          360
+        ],
+        "box": [
+          0,
+          0,
+          768,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-164",
+        "look": "Right",
+        "a": [
+          48,
+          528
+        ],
+        "b": [
+          1272,
+          576
+        ],
+        "box": [
+          0,
+          192,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-164",
+        "look": "Right",
+        "a": [
+          480,
+          216
+        ],
+        "b": [
+          672,
+          360
+        ],
+        "box": [
+          192,
+          0,
+          768,
+          384
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-164",
+        "look": "Right",
+        "a": [
+          480,
+          216
+        ],
+        "b": [
+          1272,
+          576
+        ],
+        "box": [
+          192,
+          0,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-164",
+        "look": "Right",
+        "a": [
+          672,
+          360
+        ],
+        "b": [
+          1272,
+          576
+        ],
+        "box": [
+          384,
+          0,
+          1536,
+          768
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "window": "V259-167",
+        "look": "Right",
+        "a": [
+          96,
+          96
+        ],
+        "b": [
+          1296,
+          264
+        ],
+        "box": [
+          0,
+          0,
+          1344,
+          576
+        ],
+        "shared": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "reader": "OpenAI Codex · KI-Erstlesung der Detailtafeln nach den Blindnotizen"
+}

@@ -1,0 +1,723 @@
+{
+  "job": "B259-160",
+  "reference": "V260-167 B4 Left",
+  "origin": "67e6298442b4808c1b741af89d314a80995c521352d3063079a6a8490aa11a38",
+  "source": "016ab90a4f0ddb57a9642058390426e1d21ebd05fc386f3910f4a62dbd7baff2",
+  "shifts": {
+    "angles": [
+      111,
+      75
+    ],
+    "km": [
+      2.85,
+      2.625
+    ]
+  },
+  "addedAreaKm2": 0,
+  "records": [
+    {
+      "window": "V259-160",
+      "look": "Left",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-160",
+      "look": "Right",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": null,
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": null,
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-161",
+      "look": "Left",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-161",
+      "look": "Right",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": null,
+        "A4": null,
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": null,
+        "B4": null
+      }
+    },
+    {
+      "window": "V259-162",
+      "look": "Left",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-162",
+      "look": "Right",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-163",
+      "look": "Left",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-163",
+      "look": "Right",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": null,
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": null
+      }
+    },
+    {
+      "window": "V259-164",
+      "look": "Left",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-164",
+      "look": "Right",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-165",
+      "look": "Left",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-165",
+      "look": "Right",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-166",
+      "look": "Left",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-166",
+      "look": "Right",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-167",
+      "look": "Left",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    },
+    {
+      "window": "V259-167",
+      "look": "Right",
+      "fields": {
+        "A1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "A4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B1": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B2": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B3": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        },
+        "B4": {
+          "joint": 0,
+          "full": false,
+          "alternate": false
+        }
+      }
+    }
+  ]
+}

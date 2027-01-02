@@ -1,0 +1,10 @@
+{
+  "id": "148-four-160",
+  "window": "V259-160",
+  "channel": "matrix",
+  "source": "research/review/runs/B259-160-3361b4008074b2fa.json",
+  "control": "research/survey/B259-160-four.json",
+  "note": "Die vierte Reihe trifft an mindestens zwei Stellen im Linksblick auf 20 von 102 Seiten, im Rechtsblick auf 23 von 112. Bei halbem Schritt Versatz sind es links 20 und 21, rechts 23 und 25. Ab (355, 669) im Linksblick von V259-160 dünnen die Reihen von vier über zwei und zwei auf einen Treffer aus.",
+  "limit": "Der vorab festgelegte Vorsprung fehlt in beiden Blickrichtungen. Ein Treffer nahe einem einzelnen Sollpunkt sagt wenig über die Fortsetzung einer Reihe. Mehrere Sollpunkte können zu derselben Rippe gehören.",
+  "nextTest": "In einem weiteren ungesichteten Gebiet mit zwei Blickrichtungen denselben Vergleich wiederholen und getrennt zählen, wie viele Seiten an denselben zwei oder mehr Sollpunkten in beiden Ansichten treffen."
+}

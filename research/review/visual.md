@@ -228,3 +228,9 @@ Bis einschließlich B245-024 umfasst das [Bildregister](visual.json) 388 Fenster
 Schau zuerst auf die Unterkante des [Feldes in V036-057](https://alexanderr1991.github.io/VENUS/aufnahmen.html?run=B036-056&image=7ab64bc7506c32d8). Wie stark wechseln die Grauwerte von Punkt zu Punkt oberhalb und unterhalb dieser Grenze? Zwei getrennte Lesungen markieren denselben Streifen. Schon im [ursprünglichen Mosaik](../survey/B036-056-grain.json) ist der Wechsel innen deutlich stärker als links und rechts daneben. Die beiden Zellenpaare im Streifen hängen davon ab, ob der Filter Lücken schließt. Im [Bericht](../survey/B036-056.md) steht, wie sich das prüfen lässt. Rechtsblick und Stereoaufnahme fehlen.
 
 Bis einschließlich B036-056 umfasst das [Bildregister](visual.json) 396 Fenster mit 574 Ansichten, 334 lokalen Vergleichen und 4.024 vollständigen Texturfeldern. Die 232 Hinweise verteilen sich auf 196 Fenster.
+
+## B015-024 · Drei Stufen an einer hellen Spur
+
+Folge in [V015-028](https://alexanderr1991.github.io/VENUS/aufnahmen.html?run=B015-024&image=1596b0709301e8f5) der hellen Spur rechts unten. Vergleiche die Stufen mit der Linie weiter rechts. Springt sie auf denselben Zeilen? Im [vergrößerten Ausschnitt](../survey/B015-024-step.svg) siehst du die drei Stellen. Die hellen Punkte der ersten Prüfmarke liegen weiter westlich. Im [Zeilenvergleich](../survey/B015-024.md) ist der Versatz lokal und schon vor der Umrechnung sichtbar. Die ursprünglichen Aufnahmestreifen könnten eine mögliche Naht im Mosaik klären.
+
+Bis einschließlich B015-024 umfasst das [Bildregister](visual.json) 404 Fenster mit 582 Ansichten, 334 lokalen Vergleichen und 4.088 vollständigen Texturfeldern. Die 239 Hinweise verteilen sich auf 203 Fenster.

@@ -1,0 +1,267 @@
+{
+  "job": "B015-024",
+  "window": "V015-028",
+  "look": "Left",
+  "sha256": "1596b0709301e8f5a4d6208617f3ce1f106496df21f9ec24a18a7869bf9160a0",
+  "addedAreaKm2": 0,
+  "selection": "Exploratory after viewing. Three steps on one bright trace.",
+  "boxesHalfOpen": [
+    [
+      1084,
+      1224
+    ],
+    [
+      1224,
+      1364
+    ],
+    [
+      1364,
+      1504
+    ],
+    [
+      1280,
+      1350
+    ]
+  ],
+  "metricSampleM": 75,
+  "maxShiftMetricPx": 20,
+  "conventions": "Zero-based. Rank across 767 transitions in box 2. dx in each grid. Above and below use box 2. Intervals in box 4 for rows 518 and 519. No ground motion inferred.",
+  "metricWidth": 1536,
+  "originalWidth": 6154,
+  "medianMeanAbsoluteDN": 5.39036,
+  "intervalsInclusiveAndCentre": {
+    "150": [
+      [
+        1315,
+        1323,
+        1319.0
+      ],
+      [
+        1326,
+        1333,
+        1329.5
+      ]
+    ],
+    "160": [
+      [
+        1315,
+        1322,
+        1318.5
+      ],
+      [
+        1327,
+        1333,
+        1330.0
+      ]
+    ],
+    "170": [
+      [
+        1316,
+        1322,
+        1319.0
+      ],
+      [
+        1328,
+        1332,
+        1330.0
+      ]
+    ],
+    "180": [
+      [
+        1317,
+        1319,
+        1318.0
+      ],
+      [
+        1329,
+        1331,
+        1330.0
+      ]
+    ]
+  },
+  "comparisons": [
+    {
+      "lowerRow": 519,
+      "rank": 1,
+      "meanAbsoluteDN": 15.94448,
+      "metric": [
+        {
+          "dx": 1,
+          "fixed": 0.74736,
+          "best": 0.76388
+        },
+        {
+          "dx": 10,
+          "fixed": 0.11538,
+          "best": 0.86649
+        },
+        {
+          "dx": -1,
+          "fixed": 0.8939,
+          "best": 0.91097
+        },
+        {
+          "dx": 10,
+          "fixed": -0.21542,
+          "best": 0.91666
+        }
+      ],
+      "beforeResampling": [
+        {
+          "dx": 4,
+          "fixed": 0.73503,
+          "best": 0.74524
+        },
+        {
+          "dx": 40,
+          "fixed": 0.11361,
+          "best": 0.84834
+        },
+        {
+          "dx": -4,
+          "fixed": 0.8849,
+          "best": 0.90225
+        },
+        {
+          "dx": 43,
+          "fixed": -0.2144,
+          "best": 0.90829
+        }
+      ],
+      "aboveBelow": [
+        {
+          "dx": 0,
+          "fixed": 0.94689,
+          "best": 0.94689
+        },
+        {
+          "dx": 0,
+          "fixed": 0.94158,
+          "best": 0.94158
+        }
+      ]
+    },
+    {
+      "lowerRow": 609,
+      "rank": 2,
+      "meanAbsoluteDN": 12.99905,
+      "metric": [
+        {
+          "dx": 0,
+          "fixed": 0.46051,
+          "best": 0.46051
+        },
+        {
+          "dx": -8,
+          "fixed": 0.43548,
+          "best": 0.76548
+        },
+        {
+          "dx": 0,
+          "fixed": 0.92836,
+          "best": 0.92836
+        },
+        {
+          "dx": -8,
+          "fixed": 0.25317,
+          "best": 0.79027
+        }
+      ],
+      "beforeResampling": [
+        {
+          "dx": 0,
+          "fixed": 0.45461,
+          "best": 0.45461
+        },
+        {
+          "dx": -32,
+          "fixed": 0.42715,
+          "best": 0.75171
+        },
+        {
+          "dx": 0,
+          "fixed": 0.91868,
+          "best": 0.91868
+        },
+        {
+          "dx": -32,
+          "fixed": 0.24567,
+          "best": 0.77603
+        }
+      ],
+      "aboveBelow": [
+        {
+          "dx": 0,
+          "fixed": 0.93315,
+          "best": 0.93315
+        },
+        {
+          "dx": -1,
+          "fixed": 0.8843,
+          "best": 0.90497
+        }
+      ]
+    },
+    {
+      "lowerRow": 621,
+      "rank": 3,
+      "meanAbsoluteDN": 11.44443,
+      "metric": [
+        {
+          "dx": 0,
+          "fixed": 0.40731,
+          "best": 0.40731
+        },
+        {
+          "dx": 12,
+          "fixed": 0.52455,
+          "best": 0.63751
+        },
+        {
+          "dx": 0,
+          "fixed": 0.86924,
+          "best": 0.86924
+        },
+        {
+          "dx": 12,
+          "fixed": 0.18416,
+          "best": 0.88218
+        }
+      ],
+      "beforeResampling": [
+        {
+          "dx": 0,
+          "fixed": 0.41344,
+          "best": 0.41344
+        },
+        {
+          "dx": 48,
+          "fixed": 0.52005,
+          "best": 0.6248
+        },
+        {
+          "dx": 0,
+          "fixed": 0.85816,
+          "best": 0.85816
+        },
+        {
+          "dx": 47,
+          "fixed": 0.18091,
+          "best": 0.87084
+        }
+      ],
+      "aboveBelow": [
+        {
+          "dx": 0,
+          "fixed": 0.91066,
+          "best": 0.91066
+        },
+        {
+          "dx": 0,
+          "fixed": 0.92216,
+          "best": 0.92216
+        }
+      ]
+    }
+  ]
+}

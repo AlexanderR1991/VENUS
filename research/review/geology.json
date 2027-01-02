@@ -3238,5 +3238,96 @@
       "en": "Trace the sloping flank past both ends of the hook in another image."
     },
     "input": "d11f72dd5d338df564a0ca5f9eabda7c92cfc37639cb562bbe994bf31a4c5c42"
+  },
+  "visual:0aba60da": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die Haken folgen mehreren dunklen Flächen unterschiedlicher Breite. Ihre hellen Außenränder biegen verschieden stark. Geneigte Flanken können die Staffelung erklären.",
+      "en": "The hooks follow dark patches of varying width. The bright outer edges curve by different amounts. Sloping flanks could explain this sequence."
+    },
+    "test": {
+      "de": "Bei geändertem Blickwinkel prüfen, welche Außenränder hell bleiben und wo sich der Kontrast umkehrt.",
+      "en": "Check which outer edges stay bright and where contrast reverses at a different look angle."
+    },
+    "input": "c2b95c514d7ac309944502fbd7ef9c9d104f84dcfa4a12d3376d489d5bfdfa9e"
+  },
+  "visual:1596b070": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Die kurzen Punktreihen an der Marke folgen einem Bogen zwischen zwei breiten Flächen. Wechselnde Rückstreuung einer Flanke ist möglich. Die drei Stufen weiter östlich liegen außerhalb der Marke.",
+      "en": "Short rows of dots at the mark follow an arc between broad patches. Backscatter could vary along a flank. Three steps farther east lie outside the mark."
+    },
+    "test": {
+      "de": "Die Punkte mit einem zweiten Radarstreifen vergleichen und die östlichen Stufen separat an den Streifengrenzen prüfen.",
+      "en": "Compare the dots with a second swath and test the eastern steps separately against swath boundaries."
+    },
+    "input": "5d1474c6e91732df91165118f71e01793098825a9bd04f2b45ff707cf37804c4"
+  },
+  "visual:99a4013b": {
+    "geology": "mixed",
+    "place": "mixed",
+    "geo": {
+      "de": "Der Bogen liegt südlich eines breiten Bandes. Sein heller Rand verdoppelt sich im Westen und läuft im Osten aus. Ein geneigter Rand könnte zum offenen Bogen passen. Ein geschlossener Ring bleibt fraglich.",
+      "en": "The arc lies south of a broad band. Its bright rim doubles in the west and fades in the east. An inclined rim could fit the open arc. Closure is uncertain."
+    },
+    "test": {
+      "de": "In einer weiteren Aufnahme am östlichen Ende nach dem vorhergesagten Ringschluss suchen.",
+      "en": "Look for closure at the predicted eastern end in another image."
+    },
+    "input": "d0f857ab65661c28e7de08f63cc9c146f53401e220764aa70347eb680fec3e01"
+  },
+  "visual:b69bd934": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die beiden fast parallelen Linien laufen nach Süden auseinander. Die feinen Querzüge überlagern die Linien an mehreren Stellen. Zwei sich schneidende Bruchrichtungen passen dazu.",
+      "en": "Two nearly parallel lines diverge southward. Fine oblique traces cross them at several points. The pattern fits two intersecting fracture sets."
+    },
+    "test": {
+      "de": "Die Querzüge an beiden Rändern der Doppelspur in einer anderen Blickrichtung verfolgen.",
+      "en": "Trace the crossings on both sides of the double line from another look direction."
+    },
+    "input": "7b517ecb7e36ed5c88a4a4e081ddb380583c5613327cbb3c4cfbeb65bb2fd9c4"
+  },
+  "visual:baa82583": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die Arme des X teilen sich in mehrere Rippen. Ihre Abstände nehmen nach Süden zu. Sich überlagernde Fächer schmaler Rücken könnten die helle Kreuzung erzeugen.",
+      "en": "The arms of the X divide into multiple ridges. Spacing increases southward. Overlapping fans of narrow ridges could create the bright crossing."
+    },
+    "test": {
+      "de": "Die inneren Rippen beider Richtungen über den Kreuzungspunkt hinaus in einem anderen Radarstreifen verfolgen.",
+      "en": "Follow the inner ridges of both sets past the crossing in another radar swath."
+    },
+    "input": "85b7619e1ae863688e488bc6f6dafa2cd5939d37ceb207a74a83307be3fb5572"
+  },
+  "visual:c10807c7": {
+    "geology": "against",
+    "place": "mixed",
+    "geo": {
+      "de": "Die helle Zunge ist am Ende abgerundet. Ihr Rand geht an der Engstelle in eine geschwungene Linie über. Ein Wechsel der Rauigkeit entlang einer gebogenen Grenze erklärt den lokalen Kontrast.",
+      "en": "The bright tongue has a rounded end. Its rim bends into a curved line at the narrow point. A change in roughness along a curved boundary can explain the local contrast."
+    },
+    "test": {
+      "de": "Prüfen, ob ein weiterer Blick denselben Winkel zeigt oder einen durchgehenden Bogen erkennen lässt.",
+      "en": "Check whether a second look shows the same angle or reveals a continuous arc."
+    },
+    "input": "b8a4659c300a557934e6f34f5a13d92fedfa722585cd909457a32acff3b6de7b"
+  },
+  "visual:cb1bbe79": {
+    "geology": "against",
+    "place": "against",
+    "geo": {
+      "de": "Die scheinbaren Seiten des Vierecks reichen über die Ecken hinaus. Die zur Schließung nötige vierte Kante bleibt unterbrochen. Kreuzende schmale Rippen passen zum weiteren Verlauf.",
+      "en": "The apparent sides of the quadrilateral extend past its corners. The edge needed for closure is broken. Crossing narrow ridges fit the continuation."
+    },
+    "test": {
+      "de": "Den vorhergesagten vierten Rand und die Fortsetzungen der Rippen in einem zweiten Bild vergleichen.",
+      "en": "Compare the predicted fourth edge and the continuations of the ridges in a second image."
+    },
+    "input": "79eac58e569499386e530a7c28b4997e561670795409e26d9fe1ff0c1829be93"
   }
 }

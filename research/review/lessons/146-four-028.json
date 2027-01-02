@@ -1,0 +1,10 @@
+{
+  "id": "146-four-028",
+  "window": "V015-028",
+  "channel": "matrix",
+  "source": "research/review/runs/B015-024-3361b4008074b2fa.json",
+  "control": "research/survey/B015-024-four.json",
+  "note": "Im Paket treffen 36 von 152 Vorhersagen für die vierte Reihe gegenüber 28 und 30 bei halbem Schritt Versatz. Mindestens zwei Treffer pro Seite gibt es aber nur sechsmal gegenüber acht und sechs. Das Beispiel ab (1174, 263) in V015-028 verliert seinen einzigen Treffer der vierten Spalte bei Übereinstimmung aller drei Filter.",
+  "limit": "Die Vorhersagen einer Startreihe hängen zusammen. Alle Beiträge stammen aus einem Linksblick je Fenster. Keine vierte Reihe ist vollständig. Mehr belegte Einzelplätze genügen hier nicht als Nachweis eines wiederkehrenden Gitters.",
+  "nextTest": "Bei einem noch ungesehenen Paket mit Gegenblick die Zahl der Seiten mit mindestens zwei Treffern als zusätzliches Kriterium vorab festlegen. Dieselben Plätze bei festem Gegenort separat prüfen."
+}

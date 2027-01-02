@@ -1,0 +1,1524 @@
+{
+  "job": "B015-024",
+  "addedAreaKm2": 0,
+  "primaryGELm": 700,
+  "gelM": [
+    100,
+    310,
+    500,
+    700
+  ],
+  "inputSHA256": {
+    "research/survey/B015-024-selection.json": "5d01c6b2234ea2da50d248f0cc9ef5cf77da88be8e7d4d9881309188c234aa6a",
+    "research/survey/B015-024-plan.md": "97ad14972106913f395591472e4ceea215235c782f941d40e0dad1626fb08724",
+    "atlas/gtdr.png": "b53b1560aa0f6b507612e0eaea4757d965e21fec13d5448dc48d228fff116fe0",
+    "research/water/scenarios.json": "1bc90bab6a86a44a0dd52995378446893a0c79c3957143b376527c98b35ace5f",
+    "atlas/sources.json": "99f91c08f59a798d95a2cc4cd3883eaf1fa1a3ed93e30d9b56ada3a2ccf73c12",
+    "site/media/gtdr-v2/manifest.json": "d3c4d726b15db3c67939b436c2f72315becc59cb05a1224f6314ecdd2ec7b896",
+    "site/terrain-model.mjs": "7461b8cfb83a9cdc823b5d063cad0428b52cdd676222b29507a2d6d6b27b55c7",
+    "site/water-model.js": "62bd66023995a018d01873a4a8a2ab36ff5d298735f73f8302a2d5f56263039c",
+    "research/survey/B036-056-water.py": "09f3b783487f048f8ba2a4a2aceff3fc49db0c42234d7db1c256d8a6fdb6f56e",
+    "research/survey/B015-024-water.py": "21b5b78352e26c0c8e2908635d165562fa89e2d32ad33f541725914d36ec304c"
+  },
+  "nativeSource": "92dd2c8850b128f9dcceb400f1367e3df96229f5309840fee4275b74f192ea11",
+  "comparisonLevelM": {
+    "100": 364.1841258147714,
+    "310": 832.3402658997894,
+    "500": 1121.695723189379,
+    "700": 1385.1654442108586
+  },
+  "nativeLevelM": {
+    "100": 359.636709,
+    "310": 829.26666,
+    "500": 1119.160874,
+    "700": 1382.960077
+  },
+  "probeIndicators": {
+    "job": "B015-024",
+    "samples": 72,
+    "valid": 1.0,
+    "coast": 0.040278,
+    "dry": 0.680556,
+    "relief": 0.152778
+  },
+  "distinctProbes": 72,
+  "metricShape": [
+    768,
+    1536
+  ],
+  "stereoExtentXYWH": [
+    147696,
+    1756,
+    49232,
+    768
+  ],
+  "stereoDataChecked": false,
+  "summary": {
+    "probes": {
+      "valid": 72,
+      "missing": 0,
+      "wet": [
+        3,
+        12,
+        16,
+        23
+      ],
+      "minM": -424.0,
+      "minWindow": "V015-025",
+      "maxM": 3770.0,
+      "marginM": [
+        -788.184126,
+        -1256.340266,
+        -1545.695723,
+        -1809.165444
+      ],
+      "reachesMinimumGELm": 4.145769,
+      "wetShare": [
+        0.04166667,
+        0.16666667,
+        0.22222222,
+        0.31944444
+      ],
+      "classes": [
+        "mixed",
+        "mixed",
+        "mixed",
+        "mixed"
+      ]
+    },
+    "comparison": {
+      "valid": 597,
+      "missing": 0,
+      "wet": [
+        21,
+        101,
+        136,
+        188
+      ],
+      "minM": -424.0,
+      "minWindow": "V015-025",
+      "maxM": 3771.0,
+      "marginM": [
+        -788.184126,
+        -1256.340266,
+        -1545.695723,
+        -1809.165444
+      ],
+      "reachesMinimumGELm": 4.145769,
+      "wetShare": [
+        0.03517588,
+        0.16917923,
+        0.2278057,
+        0.31490787
+      ],
+      "classes": [
+        "mixed",
+        "mixed",
+        "mixed",
+        "mixed"
+      ]
+    },
+    "native": {
+      "valid": 9540,
+      "missing": 0,
+      "wet": [
+        278,
+        1607,
+        2134,
+        2905
+      ],
+      "minM": -602.0,
+      "minWindow": "V015-025",
+      "maxM": 3902.0,
+      "marginM": [
+        -961.636709,
+        -1431.26666,
+        -1721.160874,
+        -1984.960077
+      ],
+      "reachesMinimumGELm": 1.776071,
+      "wetShare": [
+        0.02914046,
+        0.16844864,
+        0.22368973,
+        0.30450734
+      ],
+      "classes": [
+        "mixed",
+        "mixed",
+        "mixed",
+        "mixed"
+      ]
+    },
+    "interpolated": {
+      "valid": 9437184,
+      "missing": 0,
+      "wet": [
+        278175,
+        1594673,
+        2114392,
+        2866687
+      ],
+      "minM": -596.2123,
+      "minWindow": "V015-025",
+      "maxM": 3925.154623,
+      "marginM": [
+        -955.849009,
+        -1425.47896,
+        -1715.373174,
+        -1979.172377
+      ],
+      "reachesMinimumGELm": 1.831863,
+      "wetShare": [
+        0.02947648,
+        0.16897763,
+        0.22404904,
+        0.30376509
+      ],
+      "classes": [
+        "mixed",
+        "mixed",
+        "mixed",
+        "mixed"
+      ]
+    }
+  },
+  "classChanges": {
+    "probesToComparison": [
+      {
+        "gelM": 100,
+        "count": 0,
+        "windows": {}
+      },
+      {
+        "gelM": 310,
+        "count": 0,
+        "windows": {}
+      },
+      {
+        "gelM": 500,
+        "count": 1,
+        "windows": {
+          "V015-026": [
+            "dry",
+            "mixed"
+          ]
+        }
+      },
+      {
+        "gelM": 700,
+        "count": 0,
+        "windows": {}
+      }
+    ],
+    "comparisonToNative": [
+      {
+        "gelM": 100,
+        "count": 0,
+        "windows": {}
+      },
+      {
+        "gelM": 310,
+        "count": 0,
+        "windows": {}
+      },
+      {
+        "gelM": 500,
+        "count": 0,
+        "windows": {}
+      },
+      {
+        "gelM": 700,
+        "count": 1,
+        "windows": {
+          "V015-025": [
+            "wet",
+            "mixed"
+          ]
+        }
+      }
+    ],
+    "nativeToInterpolated": [
+      {
+        "gelM": 100,
+        "count": 0,
+        "windows": {}
+      },
+      {
+        "gelM": 310,
+        "count": 0,
+        "windows": {}
+      },
+      {
+        "gelM": 500,
+        "count": 0,
+        "windows": {}
+      },
+      {
+        "gelM": 700,
+        "count": 0,
+        "windows": {}
+      }
+    ],
+    "probesToNative": [
+      {
+        "gelM": 100,
+        "count": 0,
+        "windows": {}
+      },
+      {
+        "gelM": 310,
+        "count": 0,
+        "windows": {}
+      },
+      {
+        "gelM": 500,
+        "count": 1,
+        "windows": {
+          "V015-026": [
+            "dry",
+            "mixed"
+          ]
+        }
+      },
+      {
+        "gelM": 700,
+        "count": 1,
+        "windows": {
+          "V015-025": [
+            "wet",
+            "mixed"
+          ]
+        }
+      }
+    ]
+  },
+  "windows": [
+    {
+      "id": "V015-024",
+      "boundsDeg": {
+        "west": 284.88793227,
+        "east": 289.2582623,
+        "north": 75.81858942,
+        "south": 75.27318587
+      },
+      "probeRows": [
+        81,
+        82,
+        83
+      ],
+      "probeCols": [
+        600,
+        609,
+        617
+      ],
+      "probeHeightsM": [
+        [
+          392,
+          540,
+          566
+        ],
+        [
+          451,
+          462,
+          204
+        ],
+        [
+          401,
+          494,
+          350
+        ]
+      ],
+      "nativeMinRowCol": [
+        333,
+        2485
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 204.0,
+        "maxM": 566.0,
+        "wet": [
+          2,
+          9,
+          9,
+          9
+        ],
+        "wetShare": [
+          0.22222222,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "classes": [
+          "mixed",
+          "wet",
+          "wet",
+          "wet"
+        ]
+      },
+      "comparison": {
+        "valid": 75,
+        "missing": 0,
+        "minM": -225.0,
+        "maxM": 670.0,
+        "wet": [
+          11,
+          75,
+          75,
+          75
+        ],
+        "wetShare": [
+          0.14666667,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "classes": [
+          "mixed",
+          "wet",
+          "wet",
+          "wet"
+        ]
+      },
+      "native": {
+        "valid": 1188,
+        "missing": 0,
+        "minM": -425.0,
+        "maxM": 688.0,
+        "wet": [
+          144,
+          1188,
+          1188,
+          1188
+        ],
+        "wetShare": [
+          0.12121212,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "classes": [
+          "mixed",
+          "wet",
+          "wet",
+          "wet"
+        ]
+      },
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": -455.13954,
+        "maxM": 687.69717,
+        "wet": [
+          144984,
+          1179648,
+          1179648,
+          1179648
+        ],
+        "wetShare": [
+          0.12290446,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "classes": [
+          "mixed",
+          "wet",
+          "wet",
+          "wet"
+        ]
+      }
+    },
+    {
+      "id": "V015-025",
+      "boundsDeg": {
+        "west": 289.2582623,
+        "east": 293.62859234,
+        "north": 75.81858942,
+        "south": 75.27318587
+      },
+      "probeRows": [
+        81,
+        82,
+        83
+      ],
+      "probeCols": [
+        625,
+        633,
+        642
+      ],
+      "probeHeightsM": [
+        [
+          724,
+          928,
+          1154
+        ],
+        [
+          459,
+          1025,
+          1175
+        ],
+        [
+          -424,
+          1002,
+          1078
+        ]
+      ],
+      "nativeMinRowCol": [
+        332,
+        2490
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": -424.0,
+        "maxM": 1175.0,
+        "wet": [
+          1,
+          3,
+          7,
+          9
+        ],
+        "wetShare": [
+          0.11111111,
+          0.33333333,
+          0.77777778,
+          1.0
+        ],
+        "classes": [
+          "mixed",
+          "mixed",
+          "mixed",
+          "wet"
+        ]
+      },
+      "comparison": {
+        "valid": 72,
+        "missing": 0,
+        "minM": -424.0,
+        "maxM": 1359.0,
+        "wet": [
+          10,
+          26,
+          59,
+          72
+        ],
+        "wetShare": [
+          0.13888889,
+          0.36111111,
+          0.81944444,
+          1.0
+        ],
+        "classes": [
+          "mixed",
+          "mixed",
+          "mixed",
+          "wet"
+        ]
+      },
+      "native": {
+        "valid": 1200,
+        "missing": 0,
+        "minM": -602.0,
+        "maxM": 1600.0,
+        "wet": [
+          134,
+          419,
+          930,
+          1177
+        ],
+        "wetShare": [
+          0.11166667,
+          0.34916667,
+          0.775,
+          0.98083333
+        ],
+        "classes": [
+          "mixed",
+          "mixed",
+          "mixed",
+          "mixed"
+        ]
+      },
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": -596.2123,
+        "maxM": 1600.182378,
+        "wet": [
+          133191,
+          415025,
+          920307,
+          1154260
+        ],
+        "wetShare": [
+          0.11290741,
+          0.35182105,
+          0.78015391,
+          0.97847833
+        ],
+        "classes": [
+          "mixed",
+          "mixed",
+          "mixed",
+          "mixed"
+        ]
+      }
+    },
+    {
+      "id": "V015-026",
+      "boundsDeg": {
+        "west": 293.62859234,
+        "east": 297.99892237,
+        "north": 75.81858942,
+        "south": 75.27318587
+      },
+      "probeRows": [
+        81,
+        82,
+        83
+      ],
+      "probeCols": [
+        650,
+        658,
+        667
+      ],
+      "probeHeightsM": [
+        [
+          1495,
+          1513,
+          1559
+        ],
+        [
+          1278,
+          1331,
+          1468
+        ],
+        [
+          1155,
+          1292,
+          1375
+        ]
+      ],
+      "nativeMinRowCol": [
+        332,
+        2653
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 1155.0,
+        "maxM": 1559.0,
+        "wet": [
+          0,
+          0,
+          0,
+          5
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.55555556
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "mixed"
+        ]
+      },
+      "comparison": {
+        "valid": 75,
+        "missing": 0,
+        "minM": 1107.0,
+        "maxM": 1559.0,
+        "wet": [
+          0,
+          0,
+          2,
+          41
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.02666667,
+          0.54666667
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "mixed",
+          "mixed"
+        ]
+      },
+      "native": {
+        "valid": 1188,
+        "missing": 0,
+        "minM": 1071.0,
+        "maxM": 1679.0,
+        "wet": [
+          0,
+          0,
+          16,
+          540
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.01346801,
+          0.45454545
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "mixed",
+          "mixed"
+        ]
+      },
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 1071.766961,
+        "maxM": 1717.077364,
+        "wet": [
+          0,
+          0,
+          14437,
+          532779
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0122384,
+          0.45164235
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "mixed",
+          "mixed"
+        ]
+      }
+    },
+    {
+      "id": "V015-027",
+      "boundsDeg": {
+        "west": 297.99892237,
+        "east": 302.3692524,
+        "north": 75.81858942,
+        "south": 75.27318587
+      },
+      "probeRows": [
+        81,
+        82,
+        83
+      ],
+      "probeCols": [
+        675,
+        683,
+        692
+      ],
+      "probeHeightsM": [
+        [
+          1516,
+          1562,
+          1543
+        ],
+        [
+          1516,
+          1554,
+          1640
+        ],
+        [
+          1481,
+          1583,
+          1674
+        ]
+      ],
+      "nativeMinRowCol": [
+        333,
+        2685
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 1481.0,
+        "maxM": 1674.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "comparison": {
+        "valid": 75,
+        "missing": 0,
+        "minM": 1446.0,
+        "maxM": 1681.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "native": {
+        "valid": 1200,
+        "missing": 0,
+        "minM": 1441.0,
+        "maxM": 1695.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 1426.779328,
+        "maxM": 1711.508734,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      }
+    },
+    {
+      "id": "V015-028",
+      "boundsDeg": {
+        "west": 302.3692524,
+        "east": 306.73958244,
+        "north": 75.81858942,
+        "south": 75.27318587
+      },
+      "probeRows": [
+        81,
+        82,
+        83
+      ],
+      "probeCols": [
+        700,
+        708,
+        716
+      ],
+      "probeHeightsM": [
+        [
+          1650,
+          1654,
+          1780
+        ],
+        [
+          1594,
+          1691,
+          1829
+        ],
+        [
+          1581,
+          1734,
+          1852
+        ]
+      ],
+      "nativeMinRowCol": [
+        324,
+        2789
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 1581.0,
+        "maxM": 1852.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "comparison": {
+        "valid": 75,
+        "missing": 0,
+        "minM": 1488.0,
+        "maxM": 2184.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "native": {
+        "valid": 1188,
+        "missing": 0,
+        "minM": 1453.0,
+        "maxM": 2411.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 1453.089614,
+        "maxM": 2410.573436,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      }
+    },
+    {
+      "id": "V015-029",
+      "boundsDeg": {
+        "west": 306.73958244,
+        "east": 311.10991247,
+        "north": 75.81858942,
+        "south": 75.27318587
+      },
+      "probeRows": [
+        81,
+        82,
+        83
+      ],
+      "probeCols": [
+        725,
+        733,
+        741
+      ],
+      "probeHeightsM": [
+        [
+          2337,
+          2620,
+          2660
+        ],
+        [
+          2197,
+          2674,
+          2739
+        ],
+        [
+          2392,
+          2576,
+          2725
+        ]
+      ],
+      "nativeMinRowCol": [
+        329,
+        2896
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 2197.0,
+        "maxM": 2739.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "comparison": {
+        "valid": 75,
+        "missing": 0,
+        "minM": 1912.0,
+        "maxM": 2954.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "native": {
+        "valid": 1188,
+        "missing": 0,
+        "minM": 1798.0,
+        "maxM": 3087.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 1798.844669,
+        "maxM": 3133.649479,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      }
+    },
+    {
+      "id": "V015-030",
+      "boundsDeg": {
+        "west": 311.10991247,
+        "east": 315.48024251,
+        "north": 75.81858942,
+        "south": 75.27318587
+      },
+      "probeRows": [
+        81,
+        82,
+        83
+      ],
+      "probeCols": [
+        750,
+        758,
+        766
+      ],
+      "probeHeightsM": [
+        [
+          3295,
+          3770,
+          3261
+        ],
+        [
+          3085,
+          3318,
+          3049
+        ],
+        [
+          3044,
+          3154,
+          2883
+        ]
+      ],
+      "nativeMinRowCol": [
+        334,
+        3082
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 2883.0,
+        "maxM": 3770.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "comparison": {
+        "valid": 75,
+        "missing": 0,
+        "minM": 2791.0,
+        "maxM": 3770.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "native": {
+        "valid": 1200,
+        "missing": 0,
+        "minM": 2762.0,
+        "maxM": 3902.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 2743.58243,
+        "maxM": 3925.154623,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      }
+    },
+    {
+      "id": "V015-031",
+      "boundsDeg": {
+        "west": 315.48024251,
+        "east": 319.85057254,
+        "north": 75.81858942,
+        "south": 75.27318587
+      },
+      "probeRows": [
+        81,
+        82,
+        83
+      ],
+      "probeCols": [
+        774,
+        783,
+        791
+      ],
+      "probeHeightsM": [
+        [
+          3232,
+          3447,
+          3457
+        ],
+        [
+          3080,
+          3409,
+          3605
+        ],
+        [
+          2898,
+          3334,
+          3663
+        ]
+      ],
+      "nativeMinRowCol": [
+        334,
+        3083
+      ],
+      "probes": {
+        "valid": 9,
+        "missing": 0,
+        "minM": 2898.0,
+        "maxM": 3663.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "comparison": {
+        "valid": 75,
+        "missing": 0,
+        "minM": 2802.0,
+        "maxM": 3771.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "native": {
+        "valid": 1188,
+        "missing": 0,
+        "minM": 2761.0,
+        "maxM": 3782.0,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      },
+      "interpolated": {
+        "valid": 1179648,
+        "missing": 0,
+        "minM": 2743.354449,
+        "maxM": 3801.622272,
+        "wet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wetShare": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "classes": [
+          "dry",
+          "dry",
+          "dry",
+          "dry"
+        ]
+      }
+    }
+  ],
+  "boundary": {
+    "postHoc": true,
+    "window": "V015-025",
+    "gelM": 700,
+    "firstRowCol": [
+      323,
+      2486
+    ],
+    "shape": [
+      12,
+      100
+    ],
+    "dryRowColHeightM": [
+      [
+        323,
+        2576,
+        1413
+      ],
+      [
+        323,
+        2577,
+        1457
+      ],
+      [
+        323,
+        2578,
+        1483
+      ],
+      [
+        323,
+        2579,
+        1509
+      ],
+      [
+        323,
+        2580,
+        1534
+      ],
+      [
+        323,
+        2581,
+        1560
+      ],
+      [
+        323,
+        2582,
+        1570
+      ],
+      [
+        323,
+        2583,
+        1580
+      ],
+      [
+        323,
+        2584,
+        1590
+      ],
+      [
+        323,
+        2585,
+        1600
+      ],
+      [
+        324,
+        2577,
+        1423
+      ],
+      [
+        324,
+        2578,
+        1462
+      ],
+      [
+        324,
+        2579,
+        1468
+      ],
+      [
+        324,
+        2580,
+        1474
+      ],
+      [
+        324,
+        2581,
+        1480
+      ],
+      [
+        324,
+        2582,
+        1496
+      ],
+      [
+        324,
+        2583,
+        1524
+      ],
+      [
+        324,
+        2584,
+        1551
+      ],
+      [
+        324,
+        2585,
+        1578
+      ],
+      [
+        325,
+        2581,
+        1385
+      ],
+      [
+        325,
+        2582,
+        1399
+      ],
+      [
+        325,
+        2583,
+        1393
+      ],
+      [
+        325,
+        2584,
+        1387
+      ]
+    ],
+    "dryAtComparisonLevel": 22
+  },
+  "limits": [
+    "Heights are metres relative to a sphere of radius 6051 km. Model water volumes use latitude-weighted valid cells on each global grid.",
+    "Arrays follow gelM. Wet means strictly below the level. Classes dry, mixed and wet mean none, some or all valid positions below it. Fractions use unweighted position counts independent of radar masks. They do not measure area.",
+    "Planner probes and comparison use 2048 × 1024. Native and interpolated use 8192 × 4096. Comparison to native changes both grid and water level.",
+    "Bounds are [west,east) and (south,north]. Indices are zero-based. Native steps here are about 4.64 km north to south and 1.16 km east to west. Bilinear interpolation at 75 m reuses observations and may include outside neighbours.",
+    "The model does not establish a historical shoreline. Stereo bounds describe geometry only. This height audit does not measure radar coverage."
+  ]
+}

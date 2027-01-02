@@ -1,0 +1,10 @@
+{
+  "id": "144-step-028",
+  "window": "V015-028",
+  "channel": "texture",
+  "source": "research/review/runs/B015-024-3361b4008074b2fa.json",
+  "control": "research/survey/B015-024-step.json",
+  "note": "In einem 140 Pixel breiten Streifen liegen die drei größten Zeilensprünge an den Stufen einer hellen Spur. Die Zeilenprofile passen nach Verschiebung um +10, −8 und +12 Pixel am besten zusammen. Vor der Umrechnung sind es +40, −32 und +48 Spalten im breiteren Raster. Die Nachbarstreifen weichen höchstens einen lokalen Pixel ab.",
+  "limit": "Der Streifen wurde nach der Sichtung gewählt. Beide Raster beruhen auf demselben Mosaik. Die scheinbaren Versätze erlauben keine Messung einer Bodenbewegung. Weder ein Rechtsblick noch Stereo decken die Spur.",
+  "nextTest": "Den Verlauf in den einzelnen Aufnahmestreifen vor dem Zusammensetzen prüfen. Bleibt die Stufe innerhalb überlappender Streifen am selben Ort, verliert eine Mosaiknaht als Erklärung an Gewicht."
+}

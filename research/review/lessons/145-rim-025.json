@@ -1,0 +1,10 @@
+{
+  "id": "145-rim-025",
+  "window": "V015-025",
+  "channel": "water",
+  "source": "research/review/runs/B015-024-3361b4008074b2fa.json",
+  "control": "research/survey/B015-024-rim.json",
+  "note": "Im Modell mit 700 m globaler Wasserschicht liegen alle 72 groben Zellmitten unter dem Pegel. Im feineren Höhenraster liegen 23 von 1.200 darüber. Ihre zusammenhängende Fläche reicht im Norden und Osten über das Fenster hinaus. Am höheren Vergleichspegel bleiben 22 verbunden.",
+  "limit": "Die Zellmitten bilden die lokale Küstenlinie nur grob ab. Der Randtest folgte auf den vorab geplanten Vergleich der Raster. Die angenommene Wassermenge ist hypothetisch.",
+  "nextTest": "Vor der nächsten Sichtung eines als nass eingestuften Randfensters festlegen, wie viele Komponenten bei beiden Pegeln übrig bleiben und welche sich außerhalb des Fensters fortsetzen."
+}
